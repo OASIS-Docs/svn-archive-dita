@@ -1,0 +1,98 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--Arbortext, Inc., 1988-2005, v.4002-->
+<!DOCTYPE concept PUBLIC "-//OASIS//DTD DITA Concept//EN"
+ "concept.dtd">
+<concept id="dita_spec_23_mapstruct" rev="1.1" xml:lang="en-us">
+<title>DITA map structure</title>
+<shortdesc>Maps organize topics into hierarchies, tables, and groups, and
+have special elements for referencing other maps.</shortdesc>
+<conbody>
+<p><draft-comment>Comment from Jeff Ogden 2007/01/22: Something that isn't
+spelled out anywhere that I know of, is when a topicref causes the topic content
+to be included in the output and when it doesn't.    The TOC attribute will
+cause an item to be included in a TOC, but the content may be included even
+if there is no TOC entry.  The print attribute can cause something to be omitted.
+   What happens when the same topic is referenced more than once outside of
+a reltable?  Are the rules the same for chunked outputs (Web, Help, ...) and
+for merged outputs (print/PDF, HTML File, ...)?  What happens when the same
+topic is referenced more than once within a reltable?  What happens when the
+same topic is referenced more than once in and outside of a reltable?</draft-comment><draft-comment>MP
+response: I think what we need here is explicit process descriptions in the
+new process section: one for aggregation, and one for related link generation.
+I think out of scope for 1.1, but hopefully can be addressed in 1.2, and we
+can work on some drafts before then in any case.</draft-comment>topicref elements
+are the basic elements of a map. A topicref can point to a DITA topic, map,
+or to any other resource that can be processed or linked to. They can also
+have a title, short description, and the same kinds of prolog-level metadata
+available in topics.</p>
+<p>topicref elements can be nested to create a hierarchy, which can be used
+to define print output, online navigation, and parent/child links. The topichead
+element can be used for nodes in the hierarchy that provide containers without
+equivalent topics: they are equivalent to topicref elements with a navtitle
+but no href or equivalent referencing attribute.</p>
+<p>Relationship tables are defined with the reltable element. Relationship
+tables can be used to define relationships among the topics in different cells
+of the same row. In a relationship table, the columns define common attributes
+or metadata for the topics in that column. The rows define relationships,
+with each cell representing a different role in the relationship. For example,
+a table with different columns for concepts, tasks, and reference topics could
+be used to define the relationship between a task and the topics that support
+it.</p>
+<p>Both hierarchies and tables can be annotated using the collection-type
+attribute to define sets of siblings that are part of a particular kind of
+collection, for example a set of choices, a sequence, or a family. These collection-types
+can affect link generation, and may be interpreted differently for different
+outputs.</p>
+<p>Groups or collections outside of a hierarchy or table can be defined with
+the topicgroup element, which is equivalent to a topicref with no referencing
+attributes or titles. Groups can be combined with hierarchies and tables,
+for example by including a group within a table cell or within a set of siblings
+in a hierarchy.</p>
+<p>Most elements in the map, including the map itself, can contain metadata,
+which typically applies to the element and its descendants, as described in <xref
+href="dita_spec_23_mapinher.dita"></xref>.<?Pub Caret?></p>
+<example><title>Example of a simple map with a relationship table</title><codeblock>&lt;map>
+&lt;reltable>
+  &lt;relheader>
+    &lt;relcolspec type="concept"/>
+    &lt;relcolspec type="task"/>
+    &lt;relcolspec type="reference"/>
+  &lt;/relheader>
+  &lt;relrow>
+    &lt;relcell>
+      &lt;topicref href="A.dita"/>
+    &lt;/relcell>
+    &lt;relcell>
+      &lt;topicref href="B.dita"/>
+    &lt;/relcell>
+    &lt;relcell>
+      &lt;topicref href="C1.dita"/>
+      &lt;topicref href="C2.dita"/>
+    &lt;/relcell>
+  &lt;/relrow>
+&lt;/reltable>
+&lt;/map></codeblock><simpletable>
+<sthead>
+<stentry>type="concept"</stentry>
+<stentry>type="task"</stentry>
+<stentry>type="reference"</stentry>
+</sthead>
+<strow>
+<stentry>A</stentry>
+<stentry>B</stentry>
+<stentry><lines>C1
+C2</lines></stentry>
+</strow>
+</simpletable><dl><dlentry>
+<dt>A</dt>
+<dd>links to B, C1, C2</dd>
+</dlentry><dlentry>
+<dt>B</dt>
+<dd>links to A, C1, C2</dd>
+</dlentry><dlentry>
+<dt>C1, C2</dt>
+<dd>link to A, B</dd>
+</dlentry></dl></example>
+</conbody>
+</concept>
+<?Pub *0000004605?>

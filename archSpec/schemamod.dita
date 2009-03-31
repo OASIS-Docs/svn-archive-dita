@@ -1,0 +1,255 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--Arbortext, Inc., 1988-2005, v.4002-->
+<!DOCTYPE concept PUBLIC "-//OASIS//DTD DITA Concept//EN"
+ "concept.dtd">
+<concept id="modSchema" rev="1.1" xml:lang="en-us">
+  <title>Creating a custom XSD</title>
+  <shortdesc>To support extensibility and pluggability, DITA requires that an XML schema
+    implementation of structural and domain specialization modules conform to well-defined design
+    patterns.</shortdesc>
+  <conbody>
+    <section id="section_BCF87DD7B17B4496B41DD9CC35754482">
+      <p>This section describes those design patterns. These design patterns realize the
+        specialization architecture with the capabilities and within the limitations of the XML
+        schema grammar.</p>
+    </section>
+  </conbody>
+  <concept id="newSpecialization">
+    <title>Structural specialization pattern</title>
+    <conbody>
+      <section>
+        <p>For each structural type, the document type shell document collects the schema documents,
+          parent structural type modules, domain type modules, and content models needed to
+          implement new topic type specializations. Each new structural type requires three files.
+          To see an example, look at the <filepath>concept.xsd</filepath> document type shell
+          document for the concept topic type. <ol id="ol_22EACC49B9314A788EC6073F0FE970E7">
+            <li id="li_DB4ACDC3098D430EAA67E7A4BE09D77F">Each structural type must define a separate
+              module schema document with a name consisting of the root structural element name and
+                <filepath>Mod.xsd</filepath></li>
+            <li id="li_6536F1BEA2C5430993F3659F98DD2F48">Each structural type must define a separate
+              model group definition schema document with a name consisting of the root structural
+              element name and <filepath>Grp.xsd</filepath></li>
+          </ol></p>
+        <p>The module schema document must define an info-type model group that is named with a
+          prefix of the topic element name and a suffix of <codeph>-info-types.</codeph> Here is an
+          example of a info-types model group that is defined in <filepath
+          >conceptMod.xsd</filepath>:
+          <codeblock id="topicinfotype">&lt;xs:group name=&quot;concept-info-types&quot;&gt;
+  &lt;xs:choice&gt;
+     &lt;xs:group ref=&quot;concept&quot;minOccurs=&quot;0&quot;/&gt;
+     &lt;xs:group ref=&quot;info-types&quot; minOccurs=&quot;0&quot;/&gt;
+  &lt;/xs:choice&gt;
+&lt;/xs:group&gt;</codeblock></p>
+        <p>The module schema document defines every specialized element used as substructure within
+          the structural type. The specialized elements must follow the rules of the architecture in
+          defining content models and attributes. The naming convention for content models must use
+          the root structural element name and<filepath>.class</filepath></p>
+        <draft-comment>ES - moved class attribute paragraph to Bindin class attr
+          topic.</draft-comment>
+        <p>As with all specializations, the root element of a structural specialization must have a
+          content model that restricts or conserves the content model of the element it specializes.
+          The root element must also reference the <codeph>DITAArchVersion</codeph> attribute and
+            <codeph>domains</codeph> attribute. For the schemas, the <codeph>domains</codeph>
+          attribute value is set in the document type shell. See <xref href="#topicShellPattern"
+            >Document type shell pattern</xref> for more information on how to set the values for
+          the <codeph>domains</codeph> attibute. In addition the last position in the content model
+          must be the nested topics entity as in the following
+          example:<codeblock>&lt;xs:complexType name=&quot;concept.class&quot;&gt;
+   &lt;xs:sequence&gt;
+      &lt;xs:group ref=&quot;title&quot;/&gt;
+      &lt;xs:group ref=&quot;titlealts&quot; minOccurs=&quot;0&quot;/&gt;
+      &lt;xs:choice minOccurs=&quot;0&quot;&gt;
+        &lt;xs:group ref=&quot;shortdesc&quot; /&gt;
+        &lt;xs:group ref=&quot;abstract&quot; /&gt;
+      &lt;/xs:choice&gt;
+      &lt;xs:group ref=&quot;prolog&quot; minOccurs=&quot;0&quot;/&gt;
+      &lt;xs:group ref=&quot;conbody&quot; minOccurs=&quot;0&quot;/&gt;
+      &lt;xs:group ref=&quot;related-links&quot; minOccurs=&quot;0&quot;/&gt;
+      &lt;xs:group ref=&quot;concept-info-types&quot; minOccurs=&quot;0&quot; maxOccurs=&quot;unbounded&quot;/&gt;
+   &lt;/xs:sequence&gt;
+   ....
+&lt;/xs:complexType&gt;
+</codeblock></p>
+        <draft-comment>ES - Removed reference to class attribute. Moved information to Class
+          attribute design pattern topic. Merge another paragraph into the paragraph prior the the
+          code block above.</draft-comment>
+        <p>These attributes give processes a reliable way to check the architecture version and look
+          up the list of domains available in the document type.</p>
+        <codeblock>&lt;xs:attribute name=&quot;id&quot; type=&quot;xs:ID&quot; use=&quot;required&quot;/&gt;
+&lt;xs:attribute ref=&quot;ditaarch:DITAArchVersion&quot; /&gt;</codeblock>
+      </section>
+      <section id="section_90F10961347A4BCAA7456638C1F6B7F0">
+        <p>The new file <varname>topictypeGrp.xsd</varname>is needed to mimic substitutionGroups in
+          XML Schema without using the inheritance model in W3C XML Schema 1.0 specification. The
+          process is very similar to the DITA DTD design pattern. For a structural type the name of
+          the schema document consists of the root structural element name and <filepath
+            >Grp.xsd</filepath> extension. To see an example of a model group schema document, look
+          at the file <filepath>conceptGrp.xsd</filepath> :
+          <codeblock>&lt;xs:group name=&quot;concept&quot;&gt;
+    &lt;xs:sequence&gt;
+      &lt;xs:element ref=&quot;concept&quot;/&gt;
+    &lt;/xs:sequence&gt;  
+&lt;/xs:group&gt;</codeblock></p>
+        <p>The model group schema document defines model groups for each new specialized element in
+          a structural type. Each structural type and domain must have a model group schema document
+          . The model group schema document is an essential part of the specialization. </p>
+      </section>
+    </conbody>
+    <concept id="classAttrDesign">
+      <title>Binding the class attribute to an element</title>
+      <conbody>
+        <section>
+          <draft-comment>ES - Added new class attribute design section </draft-comment>
+          <p>The class attribute must include the value of the class attribute of the base element
+            and append the element name qualified by the root structural element name or domain name
+            with at least one leading and trailing space. The class attribute starts with a ″-″ if
+            it is declared in a structural module, or a ″+″ if it is declared in a domain
+            module.</p>
+          <p>This attribute provides a mapping between the element’s current name and its more
+            general equivalents. It must be bound the elements declaration, and not in the
+            complexType referenced by the element. To see an example, look at the <filepath
+              >reference.xsd</filepath> schema document. </p>
+          <pre>&lt;xs:element name=&quot;reference&quot;&gt;
+  &lt;xs:complexType&gt;
+    &lt;xs:complexContent&gt;
+      &lt;xs:extension base=&quot;reference.class&quot;&gt;
+        &lt;xs:attribute ref=&quot;class&quot; default=&quot;- topic/topic reference/reference &quot;/&gt;
+      &lt;/xs:extension&gt;
+    &lt;/xs:complexContent&gt;
+  &lt;/xs:complexType&gt;
+&lt;/xs:element&gt;</pre>
+          <?Pub Caret?>
+        </section>
+      </conbody>
+    </concept>
+  </concept>
+  <concept id="newDomain">
+    <title>Domain specialization pattern</title>
+    <conbody>
+      <section id="section_04EBD53C7C3B43B0AC495952905D4EF1">
+        <p>A domain type schema document with a name consisting of the domain name and the <filepath
+            >Domain.xsd</filepath> extension.</p>
+        <p>As in a structural module, the domain module must define each specialized element, its
+          attributes and its model groups. As with any specialization, the domain element must
+          restrict the base element. The class attribute of the domain element must start with a
+          plus sign but, otherwise, follows the same rules as the class attribute for an element
+          introduced by a topic specialization. </p>
+        <p>For each element extended by one or more domains, the domain type schema document defines
+          a model group for the base element to a list of alternatives including the literal name of
+          the element and the element extension entity from each domain that is providing
+          specializations. </p>
+        <p>The schema document must define an a model group for each element extended by the domain.
+          The contents of the model group must be the list of specialized elements for the extended
+          element. The name of the model group has a prefix of the abbreviation for the domain and
+          an extension of the name of the extended element. In the following example, the user
+          interface domain (abbreviated as <codeph>ui-d</codeph>) extends the <codeph>ph</codeph>
+          element.<codeblock>&lt;xs:group name=&quot;ui-d-ph&quot;&gt;
+  &lt;xs:choice&gt;
+     &lt;xs:element ref=&quot;uicontrol&quot; /&gt;
+     &lt;xs:element ref=&quot;menucascade&quot; /&gt;
+  &lt;/xs:choice&gt; 
+&lt;/xs:group&gt;</codeblock></p>
+      </section>
+    </conbody>
+  </concept>
+  <concept id="topicShellPattern">
+    <title>Document type shell pattern</title>
+    <conbody>
+      <section>
+        <p>For each document shell type, the following named model group <varname
+            >info-types</varname>must be defined. This model group can define a list of default
+          subordinate topics. If the topic type does not have default subordinate topics, then the
+          default value for the<varname>info-types</varname> model group must be defined as an empty
+          group.<codeblock>&lt;xs:group name=&quot;info-types&quot;&gt;
+   &lt;xs:sequence/&gt;
+&lt;/xs:group&gt;</codeblock></p>
+        <p>The default values for the <codeph>domains</codeph> attributes in the base root
+          structural element and the specialized root structural elements must be defined using the
+          schema &lt;redefine&gt; mechanism to populate the <codeph>domains</codeph> attribute. It
+          identifies the domains used in the structural type. This attribute give processes a
+          reliable way to look up the list of domains available in the document type. The list the
+          domains is included in the document type as in the following
+          example:<codeblock>&lt;xs:redefine schemaLocation=&quot;topicMod.xsd&quot; &gt;
+  &lt;xs:complexType name=&quot;topic.class&quot;&gt;
+     &lt;xs:complexContent&gt;
+      &lt;xs:extension base=&quot;topic.class&quot;&gt;
+          &lt;xs:attribute
+name=&quot;domains&quot; type=&quot;xs:string&quot; default=&quot;(topic ui-d)
+(topic hi-d) (topic sw-d) (topic pr-d) (topic ut-d) (topic indexing-d)&quot;/&gt;
+       &lt;/xs:extension&gt;
+     &lt;/xs:complexContent&gt;
+   &lt;/xs:complexType&gt; 
+&lt;/xs:redefine&gt; </codeblock></p>
+        <p>For each element extended by one or more domains, the document type shell redefines the
+          model group for the element to a list of alternatives including the literal name of the
+          element and the element extension model group from each domain that is providing
+          specializations. To integrate a new domain in the document type shell use the schema
+          &lt;redefine&gt; mechanism to manage the number of domains used by the document type
+          shell. The model group requires a reference to itself to extend the base model group. To
+          see an example, look at the <filepath>topic.xsd</filepath> schema document.
+          <codeblock>&lt;xs:group name=&quot;pre&quot;&gt;   
+  &lt;xs:choice&gt;       
+    &lt;xs:group ref=&quot;pre&quot; /&gt;
+    &lt;xs:group ref=&quot;pr-d-pre&quot; /&gt;
+    &lt;xs:group ref=&quot;ui-d-pre&quot; /&gt;
+    &lt;xs:group ref=&quot;sw-d-pre&quot; /&gt;
+  &lt;/xs:choice&gt;
+&lt;/xs:group&gt;</codeblock></p>
+        <p>To add domains to a new structural type you can copy the contents of the parent
+          structural type domains schema document into the document type shell. Add or remove the
+          model group from the new domain to the appropriate named
+          group.<codeblock>&lt;xs:group name=&quot;pre&quot;&gt;
+ &lt;xs:choice&gt;
+   &lt;xs:group ref=&quot;pre&quot;/&gt;
+   &lt;xs:group ref=&quot;pr-d-pre&quot; /&gt;
+   &lt;xs:group ref=&quot;domainName-d-element&quot;/&gt;
+ &lt;/xs:choice&gt; 
+&lt;/xs:group&gt;</codeblock></p>
+        <p>For each attribute extended by one or more domains, the document type shell redefines the
+          attribute extension model group for the attribute to a list of alternatives including the
+          literal name of the attribute and the attribute extension model group from each domain
+          that is providing specializations. Attributes can only be specialized from props or base
+          in DITA 1.1. To integrate a new attribute domain in the document type shell use the schema
+          &lt;redefine&gt; mechanism to manage the number of attribute domains used by the document
+          type
+          shell.<codeblock>&lt;xs:attributeGroup name=&quot;props-attribute-extensions&quot;&gt;
+   &lt;xs:attributeGroup ref=&quot;props-attribute-extensions&quot;/&gt;
+   &lt;xs:attributeGroup ref=&quot;newAtt-d-attribute&quot;/&gt;
+   &lt;xs:attributeGroup ref=&quot;othernewAtt-d-attribute&quot;/&gt;
+&lt;/xs:attributeGroup&gt;
+    
+&lt;xs:attributeGroup name=&quot;base-attribute-extensions&quot;&gt;
+    &lt;xs:attributeGroup ref=&quot;base-attribute-extensions&quot;/&gt;
+    &lt;xs:attributeGroup ref=&quot;newfrombaseAtt-d-attribute&quot;/&gt;
+    &lt;xs:attributeGroup ref=&quot;othernewfrombaseAtt-d-attribute&quot;/&gt;
+&lt;/xs:attributeGroup&gt;
+</codeblock></p>
+      </section>
+    </conbody>
+  </concept>
+  <concept id="schemaattdomain" rev="1.1">
+    <title>Attribute domain specialization pattern </title>
+    <conbody>
+      <section>
+        <p>The attribute domain pattern is a special case of the domain specialization pattern,
+          which allows the creation of new attributes specialized from the props or base
+          attribute.</p>
+        <p>Create one module entity file per attribute, for example newAttDomain.xsd. Each module
+          should contain the following:</p>
+      </section>
+      <section>
+        <p>The entity which holds the actual declaration of the attribute in entity form. This
+          entity can then be used in document type shells to add the new attribute. For example:
+          <codeblock>&lt;xs:attributeGroup name=&quot;newAtt-d-attribute&quot;&gt;
+    &lt;xs:attribute name=&quot;new&quot; type=&quot;xs:string&quot;/&gt;
+&lt;/xs:attributeGroup&gt;</codeblock></p>
+        <p>This attribute domain declaration value can then be used in document type shells to
+          signal the availability of the attribute to DITA-aware processes. It uses the same syntax
+          as a regular domain declaration value but with the addition of a leading &quot;a&quot; to
+          signal that it is in attribute domain. For example:
+          <codeblock>&lt;xs:attribute name=&quot;domains&quot; type=&quot;xs:string&quot; default=&quot;... a(props new)&quot;/&gt;</codeblock></p>
+      </section>
+    </conbody>
+  </concept>
+</concept>
+<?Pub *0000014547?>

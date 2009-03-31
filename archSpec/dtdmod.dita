@@ -1,0 +1,267 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--Arbortext, Inc., 1988-2005, v.4002-->
+<!DOCTYPE concept PUBLIC "-//OASIS//DTD DITA Concept//EN"
+ "concept.dtd">
+<?Pub Inc?>
+<concept id="mod_dtd" rev="1.1" xml:lang="en-us">
+    <title>Creating a custom DTD</title>
+    <shortdesc>To support extensibility and pluggability, DITA requires that a DTD implementation of
+        structural and domain specialization modules conform to well-defined design
+        patterns.</shortdesc>
+    <conbody>
+        <p>This section describes those design patterns. These design patterns realize the
+            specialization architecture with the capabilities and within the limitations of the DTD
+            grammar.</p>
+    </conbody>
+    <concept id="topicpattern" xml:lang="en-us">
+        <title>Structural specialization pattern</title>
+        <conbody>
+            <p>Each structural type must be defined in a separate DTD module with a name consisting
+                of the topic element name and the <filepath>mod</filepath> extension. To see an
+                example, look at the <filepath>concepts.mod</filepath> module for the concept topic
+                type. </p>
+            <p>The structural type module must conform to the following design pattern. </p>
+            <dl>
+                <dlentry>
+                    <dt>Default element entities</dt>
+                    <dd>Each element defined in the module must have a corresponding entity whose
+                        default value is the name of the element. The following example comes from
+                        the definition for the concept
+                            topic.<codeblock><![CDATA[<!ENTITY % conbody "conbody">]]></codeblock><p
+                            >The document type shell can predefine an element entity to add domain
+                            specialized elements into every context in which the base element
+                            occurs.</p></dd>
+                </dlentry>
+                <dlentry>
+                    <dt>Default included domains entity</dt>
+                    <dd>The module must define the <codeph>included-domains</codeph> entity with a
+                        default empty that is empty as in the following
+                            example:<codeblock><![CDATA[<!ENTITY included-domains "">]]></codeblock><p
+                            >The document type shell can predefine the <codeph
+                                >included-domains</codeph> entity to list domains added to the
+                            document type.</p></dd>
+                </dlentry>
+                <dlentry>
+                    <dt>Default nested topics entity</dt>
+                    <dd>Topic type modules must define an info-types entity that is named with a
+                        prefix of the topic element name and a suffix of <codeph
+                            >-info-types.</codeph> This entity can default to a list of element
+                        entities if the topic has default subordinate topics. If the topic doesn't
+                        have default subordinate topics, the entity can default to the value of the
+                            <codeph>info-types</codeph> entity as in the following
+                            example:<codeblock><![CDATA[<!ENTITY % concept-info-types "%info-types;">]]></codeblock><p
+                            >The document type shell can then control how topics are allowed to nest
+                            by redefining the <varname>topictype</varname>-info-types entity for
+                            each topic type, or quickly create common nesting rules by redefining
+                            the main info-types entity.</p></dd>
+                </dlentry>
+                <dlentry>
+                    <dt>Structural type's root element content model</dt>
+                    <dd>As with all specializations, the root element of a structural specialization
+                        must have a content model that restricts or conserves the content model of
+                        the element it specializes. In addition, for topic types, the last position
+                        in the content model must be the nested topics entity as in the following example:<codeblock><![CDATA[<!ELEMENT concept        ((%title;), (%titlealts;)?, (%shortdesc;)?,
+        (%prolog;)?, (%conbody;), (%related-links;)?, 
+        (%concept-info-types;)* )>]]></codeblock></dd>
+                </dlentry>
+                <dlentry>
+                    <dt>Attributes</dt>
+                    <dd>As with all specializations, the root element's attributes must restrict or
+                        conserve the attributes of the element it specializes. In particular, the
+                        topic must set the <codeph>DITAArchVersion</codeph> attribute to the <codeph
+                            >DITAArchVersion</codeph> entity and the <codeph>domains</codeph>
+                        attribute to the <codeph>included-domains</codeph> entity.<codeblock><![CDATA[<!ATTLIST concept         id ID #REQUIRED
+                          ...
+                          DITAArchVersion CDATA "&DITAArchVersion;"
+                          domains CDATA "&included-domains;"
+>
+]]></codeblock><p>These attributes give processes a reliable way to check the architecture version
+                            and look up the list of domains available in the document type.</p></dd>
+                </dlentry>
+                <dlentry>
+                    <dt>Element and attribute definitions</dt>
+                    <dd>The module defines every specialized element used as substructure within the
+                        topic. The specialized elements must follow the rules of the architecture in
+                        defining content models and attributes. Content models must use element
+                        entities instead of literal element names.<p>In particular, the module
+                            defines a class attribute for every specialized element. The class
+                            attribute must include the value of the class attribute of the base
+                            element and append the element name qualified by the topic element name
+                            with at least one leading and trailing space. The class attribute for an
+                            element introduces by a structural specialization must start with a
+                            minus sign.</p></dd>
+                </dlentry>
+            </dl>
+        </conbody>
+    </concept>
+    <concept id="domainpattern" xml:lang="en-us">
+        <title>Domain specialization pattern</title>
+        <conbody>
+            <p>Each domain specialization must have two files:</p>
+            <ul>
+                <li>A DTD entity declaration file with a name consisting of the domain name and the
+                        <filepath>ent</filepath> extension. </li>
+                <li>A DTD definition module with a name consisting of the domain name and the
+                        <filepath>mod</filepath> extension. </li>
+            </ul>
+            <p>To see an example, look at the <filepath>highlightDomain.ent</filepath> and <filepath
+                    >highlightDomain.mod</filepath> files. </p>
+            <section>
+                <title>Domain entity declaration file</title>
+                <p>The domain entity declaration file must conform to the following design
+                    pattern:</p>
+                <dl>
+                    <dlentry>
+                        <dt>Element extension entity</dt>
+                        <dd>The declaration file must define an entity for each element extended by
+                            the domain. The contents of the entity must be the list of specialized
+                            elements for the extended element. The name of the entity has a prefix
+                            of the abbreviation for the domain and an extension of the name of the
+                            extended element. In the following example, the highlight domain
+                            (abbreviated as <codeph>hi-d</codeph>) extends the <codeph>ph</codeph>
+                            element.<codeblock><![CDATA[<!ENTITY % hi-d-ph "b | u | i | tt | sup | sub">]]></codeblock></dd>
+                    </dlentry>
+                    <dlentry>
+                        <dt>Domain declaration entity</dt>
+                        <dd>The declaration file must define one entity for the document type shell
+                            to register the domain. The name of the entity has a prefix of the
+                            abbreviation for the domain and an <codeph>att</codeph> extension. The
+                            value of the entity must list the dependencies of the domain module in
+                            order of dependency from left to right within enclosing parentheses,
+                            starting with the topic module and listing domain dependencies using
+                            their abbreviations (including the defining domain as the last item in
+                            the list). The following example declares the dependency of the
+                            highlight domain on the base topic module.
+                            <codeblock><![CDATA[<!ENTITY hi-d-att "(topic hi-d)">]]></codeblock></dd>
+                    </dlentry>
+                </dl>
+            </section>
+            <section>
+                <title>Domain definition module</title>
+                <p>The domain definition module conforms to the following design pattern:</p>
+                <dl>
+                    <dlentry>
+                        <dt>Default element entities</dt>
+                        <dd>As in a topic module, the domain definition module must declare a
+                            default entity for each element defined by the domain so that other
+                            domains can extend the
+                            elements.<codeblock><![CDATA[<!ENTITY % b "b">]]></codeblock></dd>
+                    </dlentry>
+                    <dlentry>
+                        <dt>Element and attribute definitions</dt>
+                        <dd>As in a topic module, the domain definition module must define each
+                            specialized element and its attributes. As with any specialization, the
+                            domain element must restrict the base element. The class attribute of
+                            the domain element must start with a plus sign but, otherwise, follows
+                            the same rules as the class attribute for an element introduced by a
+                            topic specialization. </dd>
+                    </dlentry>
+                </dl>
+            </section>
+        </conbody>
+    </concept>
+    <concept id="attdomain" rev="1.1">
+        <title>Attribute domain specialization pattern</title>
+        <shortdesc>The attribute domain pattern is a special case of the domain specialization
+            pattern, which allows the creation of new attributes specialized from the props or base
+            attribute.</shortdesc>
+        <conbody>
+            <p>Create one module entity file per attribute, for example newAttDomain.ent. Each
+                module should contain the following:<dl>
+                    <dlentry>
+                        <dt>Attribute extension entity</dt>
+                        <dd>The entity which holds the actual declaration of the attribute in entity
+                            form. This entity can then be used in document type shells to add the
+                            new attribute. For example:
+                            <codeblock>&lt;!ENTITY % newAtt-d-attribute "new   CDATA #IMPLIED"></codeblock><?Pub Caret?></dd>
+                    </dlentry>
+                    <dlentry>
+                        <dt>Domain declaration entity</dt>
+                        <dd>The entity which holds the name of the attribute domain in entity form.
+                            This entity can then be used in document type shells to signal the
+                            availability of the attribute to DITA-aware processes. It uses the same
+                            syntax as a regular domain declaration entity but with the addition of a
+                            leading "a" to signal that it is in attribute domain. For example:
+                            <codeblock>&lt;!ENTITY newAtt-d-att       "a(props new)"  ></codeblock></dd>
+                    </dlentry>
+                </dl></p>
+        </conbody>
+    </concept>
+    <concept id="doctype" rev="1.1" xml:lang="en-us">
+        <title>Document type shell pattern</title>
+        <conbody>
+            <p>The document type shell must conform to the following design pattern. To see an
+                example, look at the <filepath>concepts.dtd</filepath> module for the concept
+                document type. </p>
+            <dl>
+                <dlentry>
+                    <dt>Domain entity inclusions</dt>
+                    <dd>The document type shell starts by including the domain entity declaration
+                        files. The entity for the domain declaration consists of the domain name
+                        prefix with the <codeph>dec</codeph> suffix, as in the following examples:<codeblock><![CDATA[<!ENTITY % hi-d-dec PUBLIC
+    "-//OASIS//ENTITIES DITA Highlight Domain//EN" "highlightDomain.ent">
+    %hi-d-dec;
+]]><![CDATA[<!ENTITY % newAtt-d-dec PUBLIC
+    "-//My Company//ENTITIES new Attribute Domain//EN" "newAttDomain.ent">
+    %newAtt-d-dec;
+]]></codeblock></dd>
+                </dlentry>
+                <dlentry>
+                    <dt>Element extension redefinitions</dt>
+                    <dd>For each element extended by one or more domains, the document type shell
+                        redefines the entity for the element to a list of alternatives including the
+                        literal name of the element and the element extension entity from each
+                        domain that is providing specializations. <codeblock><![CDATA[<!ENTITY % pre
+    "pre     | %pr-d-pre;     | %sw-d-pre;     | %ui-d-pre;">]]></codeblock></dd>
+                    <dd>For each attribute extended by one or more domains, the document type shell
+                        redefines the entity for the attribute to a list of alternatives including
+                        the literal name of the attribute and the attribute extension entity from
+                        each domain that is providing specializations. Attributes can only be
+                        specialized from props or base in DITA
+                        1.1.<codeblock>&lt;!ENTITY % props-attribute-extensions
+        "%newAtt-d-attribute; 
+         %othernewAtt-d-attribute;">
+&lt;!ENTITY % base-attribute-extensions
+        "%newfrombaseAtt-d-attribute; 
+         %othernewfrombaseAtt-d-attribute;">
+</codeblock></dd>
+                </dlentry>
+                <dlentry>
+                    <dt>Topic nesting redefinitions</dt>
+                    <dd>For each topic type, the document type shell can control nesting of
+                        subtopics by redefining the nested topics entity to the literal element name
+                        for any of the topics included in the document type. The document type shell
+                        can also simply define the <codeph>info-types</codeph> entity to set the
+                        default for most topic types. Here is an
+                        example:<codeblock><![CDATA[<!ENTITY % concept-info-types "concept">]]></codeblock></dd>
+                </dlentry>
+                <dlentry>
+                    <dt>Domain declaration redefinition</dt>
+                    <dd>The document type shell redefines the <codeph>included-domains</codeph>
+                        entity to list the domains included in the document type as in the following example:<codeblock><![CDATA[<!ENTITY included-domains
+    "&ui-d-att; &hi-d-att; &pr-d-att; &sw-d-att; &ut-d-att; &newAtt-d-att">]]></codeblock></dd>
+                </dlentry>
+                <dlentry>
+                    <dt>Structural definition inclusions</dt>
+                    <dd>The document type shell includes the definitions for the structural type
+                        modules used in the document type. The entity for the structural definition
+                        consists of the structural type's name with the <codeph>type</codeph>
+                        suffix, as in the following example:<codeblock><![CDATA[<!ENTITY % topic-type PUBLIC
+    "-//OASIS//ELEMENTS DITA Topic//EN" "topic.mod">
+    %topic-type;
+]]></codeblock></dd>
+                </dlentry>
+                <dlentry>
+                    <dt>Domain definition inclusions</dt>
+                    <dd>The document type shell includes the domain definitions for the domains used
+                        in the document type. The entity for the domain definition consists of the
+                        domain name prefix with the <codeph>def</codeph> suffix, as in the following example:<codeblock><![CDATA[<!ENTITY % hi-d-def PUBLIC
+    "-//OASIS//ELEMENTS DITA Highlight Domain//EN" "highlightDomain.mod">
+    %hi-d-def;
+]]></codeblock>There are no domain definition files for attribute domains.</dd>
+                </dlentry>
+            </dl>
+        </conbody>
+    </concept>
+</concept>
+<?Pub *0000012888?>

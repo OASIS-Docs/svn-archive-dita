@@ -1,0 +1,125 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--Arbortext, Inc., 1988-2005, v.4002-->
+<!DOCTYPE concept PUBLIC "-//OASIS//DTD DITA Concept//EN"
+ "concept.dtd">
+<concept id="concept-1" xml:lang="en-us">
+<title>Specializing foreign or unknown content</title>
+<shortdesc>Specializing &lt;foreign&gt; or &lt;unknown&gt; elements is an
+open extension to the DITA Architecture that allows DITA adopters to incorporate
+new or existing standard vocabularies for non-textual content, like MathML
+and SVG, as in-line objects.</shortdesc>
+<conbody>
+<dl><dlentry>
+<dt>Incorporating foreign or unknown content</dt>
+<dd>           <p>There are three methods in which a DITA adopter can incorporate
+foreign content into DITA. <ul>
+<li>Implement &lt;foreign&gt; or &lt;unknown&gt; as a domain specialization.</li>
+<li>Implement &lt;foreign&gt; or &lt;unknown&gt; as part of a structural specialization.</li>
+<li>Do nothing; simply embed the foreign content within &lt;foreign&gt; or &lt;unknown&gt;.</li>
+</ul></p>           <p>Specialization of &lt;foreign&gt; or &lt;unknown&gt;
+should usually be implemented as a domain, but for those looking for more
+control over the content can implement foreign vocabulary as part of a structural
+specialization. </p>           <p>Embedding the content within an unspecialized &lt;foreign&gt;
+or &lt;unknown&gt; element, because of the ANY content model, offers the least
+amount of control over the content and hinders interoperability.</p>     
+              <draft-comment>MP: deleted cautions referring users to &lt;data>
+and attribute specializations - these are dissimilar enough not to require
+a relationship/link, and the cautions were potentially confusing<?Pub Caret?></draft-comment> 
+       </dd>
+</dlentry><dlentry>
+<dt>Foreign or unknown content and the architectural class attribute</dt>
+<dd>           <p>The class attribute is used for a specific purpose in DITA.
+It identifies the specialization module for the element type as well as the
+ancestor element types and the specialization modules to which they belong.
+Every DITA element has to have a class attribute. Since the elements defined
+within the foreign vocabulary are non-DITA elements, there is no requirement
+for those elements to have an architectural class attribute. Elements that
+specialize &lt;foreign&gt; or &lt;unknown&gt;, therefore a DITA element, are
+required to have a class attribute.</p>         </dd>
+</dlentry><dlentry>
+<dt>Specializing foreign or unknown content using DTDs.</dt>
+<dd>           <p>For more specific information on specializing DTDs, see <xref
+href="dtdmod.dita#mod_dtd">Modularization in DTDs</xref></p>           <pre>&lt;!-- declaration for the specialized wrapper --&gt;
+&lt;!ENTITY % svg &quot;svg&quot;&gt;
+
+&lt;!-- included SVG document type --&gt;
+&lt;!ENTITY % SVG.prefix &quot;svg&quot; &gt;
+&lt;!ENTITY % svg-qname.mod
+    PUBLIC &quot;-//W3C//ENTITIES SVG 1.1 Qualified Name//EN&quot;
+           &quot;svg-qname.mod&quot; &gt;
+
+&lt;!-- definition for the specialized wrapper  --&gt;
+&lt;!ELEMENT svg ((%SVG.svg.qname;)&gt;
+&lt;!ATTLIST svg %global-atts;
+          class CDATA &quot;+ topic/foreign svg-d/svg &quot;
+&gt; </pre>         </dd>
+</dlentry><dlentry>
+<dt><keyword>An SVG</keyword> example within a paragraph element </dt>
+<dd>           <p>             <pre>&lt;p&gt;This is an ellipse.
+  &lt;svg&gt;
+    &lt;svg:svg width=&quot;100%&quot; height=&quot;100%&quot; version=&quot;1.1&quot;
+xmlns=&quot;http://www.w3.org/2000/svg&quot;&gt;
+
+&lt;ellipse cx=&quot;300&quot; cy=&quot;150&quot; rx=&quot;200&quot; ry=&quot;80&quot;
+style=&quot;fill:rgb(200,100,50);
+stroke:rgb(0,0,100);stroke-width:2&quot;/&gt;
+
+    &lt;/svg:svg&gt;    
+  &lt;/svg&gt;.
+&lt;/p&gt; </pre>           </p>         </dd>
+</dlentry><dlentry>
+<dt>Specializing foreign content using XML Schemas</dt>
+<dd>For more specific information on specializing XML Schemas, see <xref href="schemamod.dita#modSchema">Modularization
+in schemas</xref><p>             <pre>&lt;!-- importing MathML document type --&gt; 
+&lt;xs:import namespace=&quot;http://www.w3.org/1998/Math/MathML&quot; schemaLocation=&quot;mathml2.xsd&quot;&gt;
+ 
+&lt;!-- definition for the specialized wrapper  --&gt;
+&lt;xs:element name=&quot;mathML&quot; type=&quot;mathML.class&quot; /&gt;
+&lt;xs:complexType name=&quot;mathML.class&quot;&gt;
+  &lt;xs:choice&gt;
+      &lt;xs:element ref=&quot;mml:math&quot; /&gt;
+  &lt;/xs:choice&gt;
+  &lt;xs:attribute name=&quot;outputclass&quot; type=&quot;xs:string&quot;/&gt;
+    &lt;xs:attributeGroup ref=&quot;univ-atts&quot;/&gt;
+    &lt;xs:attributeGroup ref=&quot;global-atts&quot;/&gt;
+    &lt;xs:attribute ref=&quot;class&quot; default=&quot;+ topic/foreign mathML/mathML&quot;/&gt;
+&lt;/xs:complexType&gt;
+
+&lt;!-- definition for each element extended by the domain  --&gt;    
+&lt;xs:group name=&quot;ma-d-foreign&quot;&gt;
+  &lt;xs:choice&gt;
+     &lt;xs:element ref=&quot;mathML&quot; /&gt;
+  &lt;/xs:choice&gt;
+&lt;/xs:group&gt;
+  
+&lt;!-- definition for the named model groups  --&gt;
+&lt;xs:group name=&quot;foreign&quot;&gt;
+   &lt;xs:choice&gt;
+     &lt;xs:group ref=&quot;foreign&quot;/&gt;
+     &lt;xs:group ref=&quot;ma-d-foreign&quot;/&gt;
+   &lt;/xs:choice&gt;
+&lt;/xs:group&gt;  </pre>           </p></dd>
+</dlentry><dlentry>
+<dt>An<keyword> XML Schema</keyword><keyword> MathML</keyword> specialization
+example </dt>
+<dd> Use of a specialized <keyword>&lt;foreign&gt;</keyword> element with
+a <keyword>&lt;object&gt;</keyword> element using <keyword>MathML</keyword>. <p> 
+           <pre>&lt;p&gt;... as in the formula 
+&lt;object&gt;
+  &lt;desc&gt;4 + x&lt;/desc&gt;
+  &lt;mathML&gt;
+    &lt;mml:math display=&quot;block&quot;&gt;
+      &lt;mml:mrow&gt;
+        &lt;mml:mo&gt;&amp;sum;&lt;/mml:mo&gt;
+        &lt;mml:mn&gt;4&lt;/mml:mn&gt;
+        &lt;mml:mo&gt;+&lt;/mml:mo&gt;
+        &lt;mml:mi&gt;x&lt;/mml:mi&gt;
+      &lt;/mml:mrow&gt;
+    &lt;/mml:math&gt;    
+  &lt;/mathML&gt;
+ &lt;object&gt;.
+&lt;/p&gt; </pre>           </p></dd>
+</dlentry></dl>
+</conbody>
+</concept>
+<?Pub *0000006043?>
