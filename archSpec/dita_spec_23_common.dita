@@ -1,68 +1,72 @@
-<?xml version="1.0" encoding="utf-8"?>
-<!--Arbortext, Inc., 1988-2006, v.4002-->
+<?xml version="1.0" encoding="UTF-8"?>
+<!--Arbortext, Inc., 1988-2008, v.4002-->
 <!DOCTYPE concept PUBLIC "-//OASIS//DTD DITA Concept//EN"
  "concept.dtd">
+<?Pub Sty _display FontColor="red"?>
 <?Pub Inc?>
 <concept id="dita_spec_23_common" rev="1.1" xml:lang="en-us">
 <title>Common DITA map attributes and metadata</title>
-<shortdesc>DITA maps have many of the same common attributes as DITA content,
-but also have some additional ones for controlling the way relationships are
-interpreted for different output purposes.</shortdesc>
+<shortdesc>DITA maps have many of the same common attributes as DITA
+content, but also have some additional ones for controlling the way
+relationships are interpreted for different output purposes.</shortdesc>
 <conbody>
-<p>Because DITA maps may encode structures that are wholly or partially specific
-to a particular medium or kind of output (for example, hyperlinked web pages
-or printed books), DITA maps contain attributes to help processors interpret
-the map for each kind of output. These attributes (such as print and toc)
-are not available in DITA content: individual topics, once separated from
-the high-level structures and dependencies associated with a particular kind
-of output, should be entirely reusable across multiple media.</p>
-</conbody>
-<concept id="linkatt" rev="1.1">
-<title>Linking attributes</title>
-<shortdesc>The collection-type and linking attributes affect how related links
-are generated for topics described in the map. </shortdesc>
-<conbody>
-<section><title>collection-type</title>The collection-type attribute indicates
-how a particular set of sibling topicrefs relate to each other. The collection-type
-attribute is set on the container element for the sibling topicrefs. The collection-type
-value can indicate whether to generate links among the siblings, and what
-kind of links to generate (for example, next and previous links for a sequence,
-or sibling links for a family). The collection-type attribute can also indicate
-how the parent topic should link to its children (for example, showing the
-child links as a numbered list when the collection-type is sequence).<draft-comment>Yas
-Etessam writes: re-organize that paragraph such that the 3rd and 4th sentences
-come first. now that the concept of "collection-type" has been introduced,
-the old 1st/2nd sentences can inform the users that the collection-type attribute
-needs to be set on the "containment structure" or "parent container" for the
-topicrefs. I'm not sure that the term "containment structure" has been defined
-but it might be plainer to tell the users to set the attributes on the "parent
-container". </draft-comment><draft-comment>MP response: reworded</draft-comment>Where
-the collection-type attribute is available on elements that cannot directly
-contain <?Pub Caret?>topicrefs (such as reltable and relcolspec), the behavior
-of the attribute is reserved for future use.</section>
-<section><title>linking</title><p><draft-comment>Per Jeff Ogden comment 2007/01/22:
-updated list of reciprocal relationships to be more complete, and to say relationship
-table instead of simply table.</draft-comment><draft-comment>MP: for 1.2,
-draft complete list of relationships? Would need to be careful with wording
-- nice to have common linking patterns but don't want to limit implementers</draft-comment>By
-default, relationships between topics in a map are reciprocal: children link
-to parents and vice versa; next and previous topics in a sequence link to
-each other; topics in a family link to their siblings; topics in table cells
-of the same row in a relationship table link to each other. This default behavior
-can be modified using the linking attribute, which lets a topic modify how
-it participates in a relationship:<ul>
-<li> A topic reference with linking="none" does not exist in the map for the
-purposes of calculating links</li>
-<li>linking="sourceonly" means that the topic will link to its related topics
-but not vice versa</li>
-<li>linking="targetonly" means that the related topics will link to it, but
-not vice versa</li>
-<li>linking="normal" is the default, and means that linking will be reciprocal
-(the topic will link to related topics, and they will link back to it)</li>
-</ul>You can also create links directly in a topic using the &lt;xref> or &lt;link>
-elements, but in many cases map-based linking is preferable, because links
-in topics create dependencies between topics that can hinder reuse.</p><p><fig>
-<title>Simple linking example</title>
+<p>Because DITA maps may encode structures that are wholly or partially
+specific to a particular medium or kind of output (for example, hyperlinked
+web pages or printed books), DITA maps contain attributes to help
+processors interpret the map for each kind of output. These attributes
+(such as print and toc) are not available in DITA content: individual
+topics, once separated from the high-level structures and dependencies
+associated with a particular kind of output, should be entirely reusable
+across multiple media.</p>
+<section id="linkatt" rev="1.1"><title>Linking attributes</title><p>The
+collection-type and linking attributes affect how related links are
+generated for topics described in the map. </p></section>
+<section><title>collection-type</title><p>The collection-type attribute
+indicates how a particular set of sibling topicrefs relate to each
+other. The collection-type attribute is set on the container element
+for the sibling topicrefs. The collection-type value can indicate
+whether to generate links among the siblings, and what kind of links
+to generate (for example, next and previous links for a sequence,
+or sibling links for a family). The collection-type attribute can
+also indicate how the parent topic should link to its children (for
+example, showing the child links as a numbered list when the collection-type
+is sequence).<draft-comment>Yas Etessam writes: re-organize that paragraph
+such that the 3rd and 4th sentences come first. now that the concept
+of "collection-type" has been introduced, the old 1st/2nd sentences
+can inform the users that the collection-type attribute needs to be
+set on the "containment structure" or "parent container" for the topicrefs.
+I'm not sure that the term "containment structure" has been defined
+but it might be plainer to tell the users to set the attributes on
+the "parent container". </draft-comment><draft-comment>MP response:
+reworded</draft-comment>Where the collection-type attribute is available
+on elements that cannot directly contain topicrefs (such as reltable
+and relcolspec), the behavior of the attribute is reserved for future
+use.</p></section>
+<section><title>linking</title><p><draft-comment>Per Jeff Ogden comment
+2007/01/22: updated list of reciprocal relationships to be more complete,
+and to say relationship table instead of simply table.</draft-comment><draft-comment>MP:
+for 1.2, draft complete list of relationships? Would need to be careful
+with wording - nice to have common linking patterns but don't want
+to limit implementers</draft-comment>By default, relationships between
+topics in a map are reciprocal: children link to parents and vice
+versa; next and previous topics in a sequence link to each other;
+topics in a family link to their siblings; topics in table cells of
+the same row in a relationship table link to each other. This default
+behavior can be modified using the linking attribute, which lets a
+topic modify how it participates in a relationship:<ul>
+<li> A topic reference with linking="none" does not exist in the map
+for the purposes of calculating links</li>
+<li>linking="sourceonly" means that the topic will link to its related
+topics but not vice versa</li>
+<li>linking="targetonly" means that the related topics will link to
+it, but not vice versa</li>
+<li>linking="normal" is the default, and means that linking will be
+reciprocal (the topic will link to related topics, and they will link
+back to it)</li>
+</ul>You can also create links directly in a topic using the &lt;xref>
+or &lt;link> elements, but in many cases map-based linking is preferable,
+because links in topics create dependencies between topics that can
+hinder reuse.</p><p><fig><title>Simple linking example</title>
 <codeblock>&lt;topicref href="A.dita" collection-type="sequence">
   &lt;topicref href="A1.dita"/>
   &lt;topicref href="A2.dita"/>
@@ -119,60 +123,54 @@ in topics create dependencies between topics that can hinder reuse.</p><p><fig>
 <dd>links to A as related</dd>
 </dlentry></dl>
 </fig></p></section>
-</conbody>
-</concept>
-<concept id="mediachunkatt" xml:lang="en-us">
-<title>Navigation, media, and chunking attributes</title>
-<shortdesc>There are standard attributes available for identifying output-media-specific
-content and for rechunking topics.</shortdesc>
-<conbody>
-<section><title>toc, navtitle, locktitle</title>Authors can exclude entries
-from navigation output (such as an online table of contents, or a Web site
-map) using the toc attribute. By default, hierarchies are included in navigation
-output, and tables are excluded. <p>Authors can provide a shorter version
-of the title for use in the navigation using the navtitle attribute. By default
-the navtitle attribute is ignored, and used only to help the author keep track
-of the target topic's title. The locktitle attribute can be set to ensure
-that the navtitle takes effect and overrides any title values in the target
+<section id="mediachunkatt"><title>Navigation, media, and chunking
+attributes</title>There are standard attributes available for identifying
+output-media-specific content and for rechunking topics.</section>
+<section><title>toc, navtitle, locktitle</title>Authors can exclude
+entries from navigation output (such as an online table of contents,
+or a Web site map) using the toc attribute. By default, hierarchies
+are included in navigation output, and tables are excluded. <p>Authors
+can provide a shorter version of the title for use in the navigation
+using the navtitle attribute. By default the navtitle attribute is
+ignored, and used only to help the author keep track of the target
+topic's title. The locktitle attribute can be set to ensure that the
+navtitle takes effect and overrides any title values in the target
 topic, or defined elsewhere in the topic reference metadata.</p></section>
-<section><title>print, search</title>You can set attributes on a topic to
-indicate whether it should be included in printed output and search indexes.</section>
-<section><title>chunk</title>When a set of topics is transformed using a map,
-multi-topic files can be broken into smaller files, and multiple individual
-topics can be combined into a single larger file, using the chunk attribute.
-There is no default value for the chunk attribute, but a default for an entire
-map may be established by setting the chunk attribute on the map element or
-a specialization. For a detailed description of the chunk attribute and its
-usage see <xref href="chunking.dita"></xref>.</section>
-<section><title>copy-to</title>When a set of topics is transformed using a
-map, duplicate topic versions can be created using the copy-to attribute.
-The copied topic will have a new file name or location as provided in the
-copy-to attribute, and the map can override the default title and shortdesc
-for this particular copy by providing values for them in the map using the
-topicref's navtitle and shortdesc. For information on how the copyto attribute
-can be used with the chunk attribute see <xref href="chunking.dita"></xref>.<draft-comment>MP:
-added some extra wording to clarify what the copy-to attribute actually contains
-per Yas Etessam comment and per Jeff Ogden comment. Updated both chunk and
-copy-to text per updated chunk spec text sent to TC list 2007/02/12</draft-comment></section>
-</conbody>
-</concept>
-<concept id="sharedatt" xml:lang="en-us">
-<title>Shared attributes</title>
-<shortdesc>DITA maps use the same metadata and reuse attributes that DITA
-topics use.</shortdesc>
-<conbody>
-<p><ul>
-<li>product, platform, audience, otherprops, rev, status, importance, xml:lang,
-translate</li>
+<section><title>print, search</title>You can set attributes on a topic
+to indicate whether it should be included in printed output and search
+indexes.</section>
+<section><title>chunk</title>When a set of topics is transformed using
+a map, multi-topic files can be broken into smaller files, and multiple
+individual topics can be combined into a single larger file, using
+the chunk attribute. There is no default value for the chunk attribute,
+but a default for an entire map may be established by setting the
+chunk attribute on the map element or a specialization. For a detailed
+description of the chunk attribute and its usage see <xref
+href="chunking.dita"></xref>.</section>
+<section><title>copy-to</title>When a set of topics is transformed
+using a map, duplicate topic versions can be created using the copy-to
+attribute. The copied topic will have a new file name or location
+as provided in the copy-to attribute, and the map can override the
+default title and shortdesc for this particular copy by providing
+values for them in the map using the topicref's navtitle and shortdesc.
+For information on how the copyto attribute can be used with the chunk
+attribute see <xref href="chunking.dita"></xref>.<draft-comment>MP:
+added some extra wording to clarify what the copy-to attribute actually
+contains per Yas Etessam comment and per Jeff Ogden comment. Updated
+both chunk and copy-to text per updated chunk spec text sent to TC
+list 2007/02/12</draft-comment></section>
+<section id="sharedatt"><title>Shared attributes</title><p>DITA maps
+use the same metadata and reuse attributes that DITA topics use.<ul>
+<li>product, platform, audience, otherprops, rev, status, importance,
+xml:lang, translate</li>
 <li>id, conref</li>
 <li>props, base</li>
-</ul>DITA maps also use many of the same attributes that are used with link
-or xref elements in DITA content:<ul>
+</ul>DITA maps also use many of the same attributes that are used
+with link or xref elements in DITA content:<ul>
 <li>format, scope, href, keyref, type, query</li>
-</ul></p>
-<p>When new attributes are specialized off of props or base as a domain, they
-may be incorporated into both map and topic structural types.</p>
+</ul></p><p>When new attributes are specialized off of props or base
+as a domain, they may be incorporated into both map and topic structural
+types.</p></section>
 </conbody>
-</concept>
-</concept>
-<?Pub *0000008997?>
+</concept><?Pub Caret1?>
+<?Pub *0000008871?>
