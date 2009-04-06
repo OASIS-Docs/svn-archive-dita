@@ -4,40 +4,45 @@
  "reference.dtd">
 <?Pub Inc?>
 <reference id="foreigngeneralization" rev="1.1" xml:lang="en-us">
-<title>Foreign generalization</title>
-<shortdesc>During generalization, DITA elements are modified based on the
-class attribute to use the name of an ancestor element. This cannot be done
-with the contents of a specialized &lt;foreign> element, because the contents
-are not DITA elements and do not have class attributes.</shortdesc>
-<refbody>
-<section><p>Instead, only the specialized foreign element itself should be
-generalized with normal rules. The contents of the foreign element should
-be exported to a separate file, and replaced in-line with an &lt;object> element.
-The object element should point to the generated file using its data attribute.
-The type attribute on the object element should be set to "DITA-foreign".</p><p>The
-object element is already allowed within the &lt;foreign> element. If it is
-present during generalization, it should not be exported to the separate file.
-The original object element should not be modified unless required by the
-ordinary rules of generalization. That object element is used for alternate
-content in publishing systems that cannot display the foreign content.</p><p>A
-foreign content element may contain several main elements, apart from the
-alternate content. To accommodate this, the exported content should have a
-root &lt;foreign> element.</p><p>The name of the exported file should start
-with "dita-generalized-" in order to help users recognize the origin of the
-generated files. It is recommended that the file name also contain the topic
-ID, specialization type, and element ID or generated identifier. For example,
-the first mathml object in topic "topicid" might be named "dita-generalized-topicid-mathml1.xml".</p></section>
-<example><title>Example: Simple object generalization</title><p>For example,
-a DITA document may contain a specialization of &lt;foreign> for MathML. It
-could look like this:</p><codeblock>&lt;mathml class="+ topic/foreign mathml/mathml ">
+  <title>Generalization for foreign or unknown content specializations</title>
+  <shortdesc>During generalization, DITA elements are modified based on the class attribute to use
+    the name of an ancestor element. This cannot be done with the contents of a specialized
+    &lt;foreign> element, because the contents are not DITA elements and do not have class
+    attributes.</shortdesc>
+  <refbody><section>
+      <p>Instead, only the specialized foreign element itself should be generalized with normal
+        rules. The contents of the foreign element should be exported to a separate file, and
+        replaced in-line with an &lt;object> element. The object element should point to the
+        generated file using its data attribute. The type attribute on the object element should be
+        set to "DITA-foreign".</p>
+      <p>The object element is already allowed within the &lt;foreign> element. If it is present
+        during generalization, it should not be exported to the separate file. The original object
+        element should not be modified unless required by the ordinary rules of generalization. That
+        object element is used for alternate content in publishing systems that cannot display the
+        foreign content.</p>
+      <p>A foreign content element may contain several main elements, apart from the alternate
+        content. To accommodate this, the exported content should have a root &lt;foreign>
+        element.</p>
+      <p>The name of the exported file should start with "dita-generalized-" in order to help users
+        recognize the origin of the generated files. It is recommended that the file name also
+        contain the topic ID, specialization type, and element ID or generated identifier. For
+        example, the first mathml object in topic "topicid" might be named
+        "dita-generalized-topicid-mathml1.xml".</p>
+    </section>
+    <example>
+      <title>Example: Simple object generalization</title>
+      <p>For example, a DITA document may contain a specialization of &lt;foreign> for MathML. It
+        could look like this:</p>
+      <codeblock>&lt;mathml class="+ topic/foreign mathml/mathml ">
   &lt;math xmlns="http://www.w3.org/1998/Math/MathML">
     &lt;mi>x&lt;/mi>&lt;mo>+&lt;/mo>&lt;mn>3&lt;/mn>
   &lt;/math>
   &lt;object>&lt;desc>X plus three&lt;/desc>&lt;/object>
-&lt;/mathml></codeblock><p>The mathml container, which is a normal DITA element,
-should be generalized using normal rules. The &lt;math> element, which is
-not a DITA element, will be exported to another file. The &lt;object> element
-will remain:</p><codeblock>&lt;foreign class="+ topic/foreign mathml/mathml ">
+&lt;/mathml></codeblock>
+      <p>The mathml container, which is a normal DITA element, should be generalized using normal
+        rules. The &lt;math> element, which is not a DITA element, will be exported to another file.
+        The &lt;object> element will remain:</p>
+      <codeblock>&lt;foreign class="+ topic/foreign mathml/mathml ">
   &lt;object data="dita-generalized-topicid_mathml1.xml" type="DITA-foreign"/>
   &lt;object>&lt;desc>X plus three&lt;/desc>&lt;/object>
 &lt;/foreign>
@@ -47,9 +52,12 @@ Contents of dita-generalized-topicid_mathml1.xml:
   &lt;math xmlns="http://www.w3.org/1998/Math/MathML">
     &lt;mi>x&lt;/mi>&lt;mo>+&lt;/mo>&lt;mn>3&lt;/mn>
   &lt;/math>
-&lt;/foreign></codeblock></example>
-<example><title>Example: Multiple object generalization</title><p>An object
-might also contain multiple object elements:</p><codeblock>&lt;mathml class="+ topic/foreign mathml/mathml ">
+&lt;/foreign></codeblock>
+    </example>
+    <example>
+      <title>Example: Multiple object generalization</title>
+      <p>An object might also contain multiple object elements:</p>
+      <codeblock>&lt;mathml class="+ topic/foreign mathml/mathml ">
   &lt;math xmlns="http://www.w3.org/1998/Math/MathML">
     &lt;mi>x&lt;/mi>&lt;mo>+&lt;/mo>&lt;mn>3&lt;/mn>
   &lt;/math>
@@ -57,11 +65,12 @@ might also contain multiple object elements:</p><codeblock>&lt;mathml class="+ t
   &lt;math xmlns="http://www.w3.org/1998/Math/MathML">
     &lt;mi>y&lt;/mi>&lt;mo>-&lt;/mo>&lt;mn>2&lt;/mn>
   &lt;/math>
-&lt;/mathml<?Pub Caret?>></codeblock><p>The mathml container, which is a normal
-DITA element, should be generalized using normal rules. A file should generated
-for each set of elements bounded by the container and any existing object
-elements. In this case, two files will be generated, and two new object elements
-added to the source:</p><codeblock>&lt;foreign class="+ topic/foreign mathml/mathml ">
+&lt;/mathml<?Pub Caret?>></codeblock>
+      <p>The mathml container, which is a normal DITA element, should be generalized using normal
+        rules. A file should generated for each set of elements bounded by the container and any
+        existing object elements. In this case, two files will be generated, and two new object
+        elements added to the source:</p>
+      <codeblock>&lt;foreign class="+ topic/foreign mathml/mathml ">
   &lt;object data="dita-generalized-topicid_mathml1.xml" type="DITA-foreign"/>
   &lt;object>&lt;desc>X plus three&lt;/desc>&lt;/object>
   &lt;object data="dita-generalized-topicid_mathml2.xml" type="DITA-foreign"/>
@@ -79,7 +88,8 @@ Contents of dita-generalized-topicid_mathml2.xml:
   &lt;math xmlns="http://www.w3.org/1998/Math/MathML">
     &lt;mi>y&lt;/mi>&lt;mo>-&lt;/mo>&lt;mn>2&lt;/mn>
   &lt;/math>
-&lt;/foreign></codeblock></example>
-</refbody>
+&lt;/foreign></codeblock>
+    </example>
+  </refbody>
 </reference>
 <?Pub *0000004726?>
