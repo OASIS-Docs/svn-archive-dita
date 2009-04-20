@@ -1,70 +1,78 @@
-<?xml version="1.0" encoding="utf-8"?>
-<!--Arbortext, Inc., 1988-2005, v.4002-->
+<?xml version="1.0" encoding="UTF-8"?>
+<!--Arbortext, Inc., 1988-2008, v.4002-->
 <!DOCTYPE concept PUBLIC "-//OASIS//DTD DITA Concept//EN"
  "concept.dtd">
 <concept id="dita_spec_23_mapinher" rev="1.1" xml:lang="en-us">
 <title>Inheritance of attributes and metadata in maps</title>
-<shortdesc>Some of the attributes and metadata in a map can be inherited based
-on the structures in the map.</shortdesc>
+<shortdesc>Some of the attributes and metadata in a map can be inherited
+based on the structures in the map.</shortdesc>
 <conbody>
-<p>Inheritance is additive except where this would cause a conflict. When
-there is a conflict, the value defined closest (most specifically) to the
-topicref takes effect. In a relationship table, row-level metadata is considered
-more specific than column-level metadata, as shown in the following containment
-hierarchy:<ul>
-<li>map (most general)<ul>
-<li>topichead/topicgroup/topicref container (more specific)<ul>
-<li>topicref (most specific)</li>
+<p>Inheritance is additive except where this would cause a conflict.
+When there is a conflict, the most-specific value – the value defined
+closest to the  &lt;topicref> element – takes effect. In a relationship
+table, row-level metadata is considered more specific than column-level
+metadata, as shown in the following containment hierarchy:<ul>
+<li>&lt;map> (most general)<ul>
+<li>&lt;topichead> or &lt;topicgroup> or &lt;topicref> container (more
+specific)<ul>
+<li>&lt;topicref> (most specific)</li>
 </ul></li>
-<li>reltable (more specific)<ul>
-<li>relcolspec (more specific)<ul>
-<li>relrow (more specific)<ul>
-<li>topichead/topicgroup/topicref container (more specific)<ul>
-<li>topicref (most specific)</li>
+<li>&lt;reltable> (more specific)<ul>
+<li>&lt;relcolspec> (more specific)<ul>
+<li>&lt;relrow> (more specific)<ul>
+<li>&lt;topichead> or &lt;topicgroup> or &lt;topicref> container (more
+specific)<ul>
+<li>&lt;topicref> (most specific)</li>
 </ul></li>
 </ul></li>
 </ul></li>
 </ul></li>
 </ul></li>
 </ul></p>
-<p>The following attributes and metadata elements are inheritable:<dl><dlentry>
+<p>The following attributes and metadata elements are inheritable:<dl>
+<dlentry>
 <dt>Attributes</dt>
-<dd>audience, platform, product, otherprops, rev</dd>
-<dd>props and any attribute specialized from props</dd>
-<dd>linking, toc, print, search</dd>
-<dd>format, scope, type</dd>
-<dd>xml:lang, dir, translate<draft-comment>adding translation attributes per
-JO comment 2007/01/22</draft-comment></dd>
+<dd><ul>
+<li>audience, platform, product, otherprops, rev</li>
+<li>props and any attribute specialized from props</li>
+<li>linking, toc, print, search</li>
+<li>format, scope, type</li>
+<li>xml:lang, dir, translate</li>
+</ul></dd>
 </dlentry><dlentry>
-<dt>Elements</dt>
-<dd>author, source, publisher, copyright, critdates, permissions</dd>
-<dd>audience, category, prodinfo, othermeta<draft-comment>MP: removed keywords
-from inheritable elements - per Rob Anderson's comment that index entries
-in a parent topic, for example, shouldn't be auto-added to every child topic</draft-comment></dd>
+<dt>Metadata elements</dt>
+<dd><ul>
+<li>author, source, publisher, copyright, critdates, permissions</li>
+<li>audience, category, prodinfo, othermeta</li>
+</ul></dd>
 </dlentry></dl></p>
-<p>Attributes and metadata can be defined at the root level (attributes on
-the map element itself, topicmeta as a direct child of the map element) to
-apply them to the entire map. They can also be applied at any point in a hierarchy,
-group, or table. Tables can be particularly useful for attribute and metadata
-management, since they can be applied to entire columns or rows as well as
-individual cells.<draft-comment>Comment from Jeff Ogden 2007/01/22: Is there
-a description of how conflicts are resolved?  A conflict between the type
-attribute value on a topicref and the actual type of a DITA topic.  A conflict
-between the type attribute on different topicrefs.  The same question for
-other topicref attributes: format, scope, ....</draft-comment><draft-comment>MP
-response: conflict between type on topicref and type of target should result
-in a warning when detected - effectively if someone sets type explicitly on
-a local link, it's like putting an assertion in code - you're doing it so
-you can find out when you're wrong. That should be in the language spec if
-it's not. Conflicts between topicrefs are resolved through inheritance as
-above - not sure I'm getting the question right, but hoping we can address
-for 1.2.</draft-comment></p>
-<p>While the chunk attribute no longer inherits a value from containers (new
-with DITA 1.1), specifying a value for the chunk attribute on the map or map
-specialization element establishes a default value for chunking that applies
-to the entire map unless overridden by more specific chunk attribute settings
-elsewhere within the document. <draft-comment>MP: <?Pub Caret?>Added per chunk
-specification update sent to TC list 2007/02/12</draft-comment></p>
+<p>To apply attributes and metadata to the entire map, authors can
+define them at the map level by setting attributes on the &lt;map>
+element and adding a &lt;topicmeta> element as a child of the &lt;map>
+element. These attribute and metadata also can be applied at any point
+in the hierarchy, relationship table, or group. Relationship tables
+can be particularly useful for attribute and metadata management,
+since the values can be applied to entire columns or rows as well
+as individual cells.<!--<draft-comment>Comment from Jeff Ogden 2007/01/22: Is there a description
+of how conflicts are resolved?  A conflict between the type attribute
+value on a topicref and the actual type of a DITA topic.  A conflict
+between the type attribute on different topicrefs.  The same question
+for other topicref attributes: format, scope, ....</draft-comment><draft-comment>MP
+response: conflict between type on topicref and type of target should
+result in a warning when detected - effectively if someone sets type
+explicitly on a local link, it's like putting an assertion in code
+- you're doing it so you can find out when you're wrong. That should
+be in the language spec if it's not. Conflicts between topicrefs are
+resolved through inheritance as above - not sure I'm getting the question
+right, but hoping we can address for 1.2.</draft-comment>--></p>
+<p>While the chunk attribute no longer inherits a value from containers
+(new with DITA 1.1), specifying a value for the chunk attribute on
+a map or map-specialization element establishes a default value for
+chunking that applies to the entire map. This default value then can
+be overridden by chunk attributes set at more specific elements in
+the DITA map.<!--<draft-comment>MP: Added per chunk specification update sent to TC
+list 2007/02/12</draft-comment>--><draft-comment>Kris Eberlein: Do
+we want to use the term cascading instead of inheritance?<?Pub Caret?></draft-comment></p>
 </conbody>
 </concept>
-<?Pub *0000003664?>
+<?Pub *0000003742?>
