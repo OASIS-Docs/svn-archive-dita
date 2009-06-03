@@ -1,8 +1,104 @@
-<?xml version='1.0' encoding='UTF-8'?>
-<!DOCTYPE topic PUBLIC "-//OASIS//DTD DITA Topic//EN" "http://docs.oasis-open.org/dita/v1.1/OS/dtd/topic.dtd">
-<topic id="topic-1">
-    <title>Creating a constraints domain specialization</title>
-  <body>
-    <p>Topic paragraph</p>
-  </body>
+<?xml version="1.0" encoding="UTF-8"?>
+<!--Arbortext, Inc., 1988-2008, v.4002-->
+<!DOCTYPE topic PUBLIC "-//OASIS//DTD DITA Topic//EN"
+ "http://docs.oasis-open.org/dita/v1.1/OS/dtd/topic.dtd">
+<topic id="topic-1" xml:lang="en-us"><?Pub Caret?>
+<title>Creating a constraints domain specialization</title>
+<shortdesc>As with specialization, designers must follow to some rules
+to get the benefit of constraints. The use of constraints does not
+affect content processing but, like specialization, does affect content
+interoperability. </shortdesc>
+<prolog>
+<author>Erik Hennum</author>
+</prolog>
+<body>
+<p>Constraints are implemented as follow:</p>
+<dl><dlentry>
+<dt>Restriction of content model or attributes for an element</dt>
+<dd>A reusable constraint module can redefine the class for an element's
+content model and attributes in XML Schema or predefine the entity
+for an element's content model or attributes in DTD. For inclusion
+in the document type shell, constraint modules can be nested in an
+XML Schema implementation (wrapping the vocabulary module) or sequenced
+in a DTD implementation before the vocabulary module. </dd>
+</dlentry><dlentry>
+<dt>Restriction of extension elements from a domain</dt>
+<dd>A reusable constraint module can define a subset list of extension
+elements as a group in XML Schema or as an entity in DTD. The document
+type shell can use the group or entity when extending the base element. </dd>
+</dlentry><dlentry>
+<dt>Replacement of base elements by domain extensions</dt>
+<dd>The document type shell can omit the base element when extending
+it.</dd>
+</dlentry></dl>
+<p>The implementation of constraints on different particles of the
+content model for one element cannot be combined. That is, constraints
+implementations for a specific element cannot be aggregated. </p>
+<section><title>Constraint rules</title><p>The following rules apply
+to constraints modules:</p><ul>
+<li><p>In the same way that the designer bears the responsibility
+of implementing a specialized content model that's at least as restrictive
+as its base module, the designer bears the responsibility of implementing
+a constrained content model that's more restrictive than the unconstrained
+content model for the same element.</p></li>
+<li><p>The content model and attributes of one element can be constrained
+only by one constraints module included in a document type shell.
+Other shells may include different constraints modules that restrict
+the same element in a different way.</p></li>
+<li><p>The list of extension elements provided by a domains module
+can be constrained only by one constraints module included in a document
+type shell. Other shells may include different constraints modules
+that restrict the list of extension element for the same domain in
+a different way.</p></li>
+<li><p>Each constraints module may constrain elements from only one
+vocabulary module. This rule maintains granularity of reuse at the
+module level. </p></li>
+<li><p>Constraints modules that restrict different elements within
+the same vocabulary module can be combined with one another or with
+a constraints module that selects a subset of the extension elements
+for the vocabulary. Such combinations of constraints on a single vocabulary
+module have no meaningful order or precedence. </p></li>
+<li><p>Designers have the option to declare a constraints module or
+combination of constraints modules to be more restrictive than another
+constraints module or combination of constraints modules on the same
+vocabulary module or a base vocabulary module. This option is particularly
+useful when a designer wants to constrain base and specialized elements
+in a consistent way. The advantage of declaring the consistency is
+that processors can take advantage of the consistency when converting
+document instances.</p></li>
+</ul></section>
+<section><title>Content processing</title><p>A document type with
+constraints allows a subset of the possible instances of a document
+type for the same vocabularies without constraints. To put it another
+way, all instances of the constrained document type are guaranteed
+to be valid instances of the unconstrained document type.</p><p>As
+a result, a constraint doesn't change basic or inherited content processing.
+The constrained instances remain valid instances of the element type,
+and the element retains the same semantics and class attribute declaration.
+In other words, a constraint never creates a new case for content
+processing such as output formatting.</p><p>For instance, a document
+type constrained to require the &lt;shortdesc> element allows a subset
+of the possible instances of the unconstrained document type with
+an optional &lt;shortdesc> element. Thus, the content processing for
+topic still works when topic is constrained to require a short description.</p> </section>
+<section><title>Content interoperability</title><p>DITA document instances
+declare (by means of the domains attribute and the class attribute
+for the topic or map elements) the vocabularies available in its document
+type. A processor can examine these declarations to determine whether
+a document instance uses a subset of the vocabularies in another DITA
+document type and thus is compatible with that document type.</p><p>A
+constrained document type allows only a subset of the possible instances
+of the unconstrained document type. Thus, for a processor to determine
+whether a document instance is compatible with another document type,
+the document instance must declare any constraints on the document
+type. </p><p>For instance, an unconstrained task is compatible with
+an unconstrained topic because the task can be generalized to topic.
+If, however, the topic is constrained to require the &lt;shortdesc>
+element, a document type with an unconstrained task is not compatible
+with the constrained document type because some instances of the task
+might not have a &lt;shortdesc> element. If, however, the task document
+type has also been constrained to require the &lt;shortdesc> element,
+it is compatible with the constrained topic document type. </p></section>
+</body>
 </topic>
+<?Pub *0000006129?>
