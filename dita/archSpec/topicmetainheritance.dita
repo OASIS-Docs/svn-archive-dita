@@ -1,0 +1,212 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--Arbortext, Inc., 1988-2008, v.4002-->
+<!DOCTYPE reference PUBLIC "-//OASIS//DTD DITA Reference//EN"
+ "reference.dtd">
+<?Pub Inc?>
+<reference id="topicmetainheritance" rev="1.1" xml:lang="en-us">
+<title>Metadata inheritance between maps and topics</title>
+<shortdesc>The &lt;topicmeta> element in maps contains numerous elements
+that authors can use to declare metadata. In general, specifying metadata
+in a &lt;topicmeta> element is equivalent to specifying it in the
+topic; however, specifying the metadata at the map level allows the
+topic to be reused in other maps where the metadata does not apply.
+Many items in the &lt;metadata> element also cascade to nested &lt;topic
+ref> elements within the map. </shortdesc>
+<refbody>
+<section><p><draft-comment>Jeff OGden 2007/01/22: Are there other
+elements and attributes that inherit values beyond the map elements/attributes
+described earlier and the metadata elements and attributes described
+here?  xml:lang?  dir?  translate?  format, scope, and type on link,
+linkpool, linklist, related-links in topics?  others?</draft-comment><draft-comment>MP
+response: This specific topic is only talking about topicmeta elements
+in the map, earlier topic on "inheritance of attributes and metadata"
+addresses attribute inheritance in maps. This does reinforce the need
+to reorganize the metadata topics to provide a single cohesive chapter
+on metadata - to look at for 1.2</draft-comment>For each element in
+the &lt;topicmeta> element, the following table addresses the following
+questions:<dl><dlentry>
+<dt>How does it apply to the topic?</dt>
+<dd>This describes how the metadata in a topicref interacts with the
+specified topic. In most cases, the properties are additive, <i>within
+the current context</i>. For example, when an audience is set to "user"
+within a topicref, this means that the audience for the specified
+topic is "user" when viewed within this context. This is in addition
+to any audience values specified within the topic, and does not apply
+to the topic when it is viewed in other contexts.</dd>
+</dlentry><dlentry>
+<dt>Does it cascade to other topics in the map?</dt>
+<dd>This indicates whether the specified meta value cascades to nested
+topicrefs. For example, setting an audience to "user" implicitly means
+that other topicrefs within that branch of the map also have an audience
+of "user". Elements like linktext, which can apply only to the specified
+target, do not cascade.</dd>
+</dlentry><dlentry>
+<dt>What is the purpose when specified at the map level?</dt>
+<dd>The map element allows for metadata to be specified for the entire
+map. This column describes what effect, if any, each element has when
+specified at this level.</dd>
+</dlentry></dl></p><!--<draft-comment>Jeff Ogden 2007/01/22: Hard to implement fallback processing
+correctly for specialized elements based upon the unknown element.
+ Similar issues for data, data-about, and foreign.</draft-comment><draft-comment>MP
+response: in each of these cases the fallback/default processing is
+to ignore the element, which should be very easy to implement :-)</draft-comment><draft-comment>JO
+2007/01/22: why doesn't othermeta cascade?</draft-comment><draft-comment>MP:
+because we don't know what it is, and there's a decent chance it's
+non-cascadable, e.g. a public identifier for the topic.</draft-comment><draft-comment>JO
+2007/01/22: keywords at map level might provide index entries for
+a site map/home page</draft-comment><draft-comment>MP: when there
+is a site map - leaving as-is for now.</draft-comment><draft-comment>MP:
+one more comment of my own - we need to allow draft-comment in more
+places, like between table rows, and directly in a topic body (without
+requiring a &lt;p> container that would force whitespace on output).</draft-comment>--></section>
+<table><title>Topicmeta elements and their properties</title>
+<tgroup cols="4"><colspec colname="col1"/><colspec colname="col2"/>
+<colspec colname="COLSPEC0" colwidth="1*"/><colspec colname="COLSPEC1"
+colwidth="1*"/>
+<thead>
+<row valign="bottom">
+<entry colname="col1">Element</entry>
+<entry colname="col2">How does it apply to the topic (in this context)?</entry>
+<entry colname="COLSPEC0">Does it cascade to other topics in the map?</entry>
+<entry colname="COLSPEC1">What is the purpose when specified at the
+map level?</entry>
+</row>
+</thead>
+<tbody>
+<row>
+<entry colname="col1">&lt;audience></entry>
+<entry colname="col2">Add to the topic</entry>
+<entry colname="COLSPEC0">Yes</entry>
+<entry colname="COLSPEC1">Specify an audience for the entire map</entry>
+</row>
+<row>
+<entry colname="col1">&lt;author></entry>
+<entry colname="col2">Add to the topic</entry>
+<entry colname="COLSPEC0">Yes</entry>
+<entry colname="COLSPEC1">Specify an author for the entire map</entry>
+</row>
+<row>
+<entry colname="col1">&lt;category></entry>
+<entry colname="col2">Add to the topic</entry>
+<entry colname="COLSPEC0">Yes</entry>
+<entry colname="COLSPEC1">Specify a category for the entire map</entry>
+</row>
+<row>
+<entry colname="col1">&lt;copyright></entry>
+<entry colname="col2">Add to the topic</entry>
+<entry colname="COLSPEC0">Yes</entry>
+<entry colname="COLSPEC1">Specify a copyright for the entire map</entry>
+</row>
+<row>
+<entry colname="col1">&lt;critdates></entry>
+<entry colname="col2">Add to the topic</entry>
+<entry colname="COLSPEC0">Yes</entry>
+<entry colname="COLSPEC1">Specify critical dates for the entire map</entry>
+</row>
+<row>
+<entry colname="col1">&lt;data></entry>
+<entry colname="col2">Add to the topic</entry>
+<entry colname="COLSPEC0">No, unless specialized for a purpose that
+inherits</entry>
+<entry colname="COLSPEC1">No stated purpose, until the element is
+specified</entry>
+</row>
+<row>
+<entry colname="col1">&lt;data-about></entry>
+<entry colname="col2">Add the property to the specified target</entry>
+<entry colname="COLSPEC0">No, unless specialized for a purpose that
+inherits</entry>
+<entry colname="COLSPEC1">No stated purpose, until the element is
+specified</entry>
+</row>
+<row>
+<entry colname="col1">&lt;foreign></entry>
+<entry colname="col2">Add to the topic</entry>
+<entry colname="COLSPEC0">No, unless specialized for a purpose that
+inherits</entry>
+<entry colname="COLSPEC1">No stated purpose, until the element is
+specified</entry>
+</row>
+<row>
+<entry colname="col1">&lt;keywords></entry>
+<entry colname="col2">Add to the topic</entry>
+<entry colname="COLSPEC0">No</entry>
+<entry colname="COLSPEC1">No stated purpose</entry>
+</row>
+<row>
+<entry colname="col1">&lt;linktext></entry>
+<entry colname="col2">Not added to the topic; applies only to links
+created based on this occurrence in the map</entry>
+<entry colname="COLSPEC0">No</entry>
+<entry colname="COLSPEC1">No stated purpose<draft-comment>Kris Eberlein"
+Is this really the case? Or is it used differently when the element
+is set at the root of the map versus within a &lt;topicref> element?<?Pub
+Caret?></draft-comment></entry>
+</row>
+<row>
+<entry colname="col1">&lt;othermeta></entry>
+<entry colname="col2">Add to the topic</entry>
+<entry colname="COLSPEC0">No</entry>
+<entry colname="COLSPEC1">Define metadata for the entire map</entry>
+</row>
+<row>
+<entry colname="col1">&lt;permissions></entry>
+<entry colname="col2">Add to the topic</entry>
+<entry colname="COLSPEC0">Yes</entry>
+<entry colname="COLSPEC1">Specify permissions for the entire map</entry>
+</row>
+<row>
+<entry colname="col1">&lt;prodinfo></entry>
+<entry colname="col2">Add to the topic</entry>
+<entry colname="COLSPEC0">Yes</entry>
+<entry colname="COLSPEC1">Specify product info for the entire map</entry>
+</row>
+<row>
+<entry colname="col1">&lt;publisher></entry>
+<entry colname="col2">Add to the topic</entry>
+<entry colname="COLSPEC0">Yes</entry>
+<entry colname="COLSPEC1">Specify a publisher for the map</entry>
+</row>
+<row>
+<entry colname="col1">&lt;resourceid></entry>
+<entry colname="col2">Add to the topic</entry>
+<entry colname="COLSPEC0">No</entry>
+<entry colname="COLSPEC1">Specify a resource ID for the map</entry>
+</row>
+<row>
+<entry colname="col1">&lt;searchtitle></entry>
+<entry colname="col2">Replace the one in the topic. If multiple searchtitles
+are given for one target, processors may choose to issue a warning.</entry>
+<entry colname="COLSPEC0">No</entry>
+<entry colname="COLSPEC1">No stated purpose</entry>
+</row>
+<row>
+<entry colname="col1">&lt;shortdesc></entry>
+<entry colname="col2">Not added to the topic; applies only to links
+created based on this occurrence in the map</entry>
+<entry colname="COLSPEC0">No</entry>
+<entry colname="COLSPEC1">Provide a description of the map<draft-comment>Kris
+Eberlein: Do we also need to specify how &lt;shortdesc> is handled
+when it is a child of a &lt;topicref>? In that case, it is used only
+for auto-generated links to the topic references.</draft-comment></entry>
+</row>
+<row>
+<entry colname="col1">&lt;source></entry>
+<entry colname="col2">Add to the topic</entry>
+<entry colname="COLSPEC0">No</entry>
+<entry colname="COLSPEC1">Specify a source for the map</entry>
+</row>
+<row>
+<entry colname="col1">&lt;unknown></entry>
+<entry colname="col2">Add to the topic</entry>
+<entry colname="COLSPEC0">No, unless specialized for a purpose that
+cascades</entry>
+<entry colname="COLSPEC1">No stated purpose, until the element is
+specified</entry>
+</row>
+</tbody>
+</tgroup>
+</table>
+</refbody>
+</reference>
+<?Pub *0000009376?>

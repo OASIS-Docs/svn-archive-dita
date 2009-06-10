@@ -1,0 +1,122 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--Arbortext, Inc., 1988-2008, v.4002-->
+<!DOCTYPE concept PUBLIC "-//OASIS//DTD DITA Concept//EN"
+ "concept.dtd">
+<?Pub Sty _display FontColor="red"?>
+<concept id="dita_spec_23_mapstruct" rev="1.1" xml:lang="en-us">
+<title>DITA map structure</title>
+<shortdesc>DITA maps organize topics into hierarchies, groups, and
+relationships. They also have special elements for referencing other
+maps.</shortdesc>
+<conbody>
+<section><title>Map elements</title><p><draft-comment>Comment from
+Jeff Ogden 2007/01/22: Something that isn't spelled out anywhere that
+I know of, is when a topicref causes the topic content to be included
+in the output and when it doesn't.    The TOC attribute will cause
+an item to be included in a TOC, but the content may be included even
+if there is no TOC entry.  The print attribute can cause something
+to be omitted.    What happens when the same topic is referenced more
+than once outside of a reltable?  Are the rules the same for chunked
+outputs (Web, Help, ...) and for merged outputs (print/PDF, HTML File,
+...)?  What happens when the same topic is referenced more than once
+within a reltable?  What happens when the same topic is referenced
+more than once in and outside of a reltable?</draft-comment><draft-comment>MP
+response: I think what we need here is explicit process descriptions
+in the new process section: one for aggregation, and one for related
+link generation. I think out of scope for 1.1, but hopefully can be
+addressed in 1.2, and we can work on some drafts before then in any
+case.</draft-comment></p><p>The &lt;topicref> elements are the basic
+elements of a map. A &lt;topicref> element can point to a DITA topic,
+DITA map, or to any resource that can be processed or linked to. They
+also can have a title, short description, and the same kind of prolog-level
+metadata that is available at the topic level. </p><p>The &lt;topicref>
+elements can be nested to create a hierarchy, which can be used to
+define a table of contents (TOC) for print output, online navigation,
+and parent/child links. The &lt;topichead> element can be used as
+a container; it is equivalent to a &lt;topicref> element with a navtitle
+but no href attribute.</p><p>Relationship tables are defined with
+the &lt;reltable> element. Relationship tables can be used to define
+relationships among the topics in different cells of the same row.
+In a relationship table, the columns define common attributes or metadata
+for the topics in that column. The rows define relationships, with
+each cell representing a different role in the relationship. For example,
+a table with different columns for concepts, tasks, and reference
+topics could be used to define the relationship between a task and
+the topics that support it.</p><p>Both hierarchies and relationship
+tables can be annotated using the collection-type attribute to define
+sets of siblings that are part of a particular kind of collection,
+for example a set of choices, a sequence, or a family. These collection-types
+can affect link generation, and they may be interpreted differently
+for different outputs.</p><p>Groups or collections outside of a hierarchy
+or relationship table can be defined using the &lt;topicgroup> element,
+which is equivalent to a &lt;topicref> element with no href or navtitle
+attribute. Groups can be combined with hierarchies and relationship
+tables, for example, by including a &lt;topicgroup> element within
+a table cell or within a set of siblings in a hierarchy.</p><p>Most
+map-level elements, including the map itself, can contain metadata.
+Metadata typically is applied to the element and its descendants,
+as described in <xref href="dita_spec_23_mapinher.dita"></xref>.</p><p><draft-comment>Kris
+Eberlein: While the content of the &lt;shortdesc> refers to "special
+elements for referencing other maps," there is no such content in
+the body of the topic – &lt;navref>?<?Pub Caret?></draft-comment></p></section>
+<section rev="1.2"><title>Map group elements</title><p>DITA 1.2 adds
+four new elements to make it easier for information architects and
+authors to compose maps: &lt;mapref>, &lt;topicset>, &lt;topicsetref>,
+and &lt;anchorref>. Authors now can perform the following tasks:<ul>
+<li>Import an entire DITA map, including hierarchy and relationship
+tables, into a map (Not new – but more conveniently defined; &lt;mapref>)</li>
+<li>Define a branch of navigation in a DITA map so that it can be
+reused in another DITA map (&lt;topicset></li>
+<li>Import a navigation branch that is defined in another DITA map
+(&lt;topicsetref>)</li>
+<li>Define a map fragment that is pushed to the location defined by
+an anchor (&lt;anchorref>)</li>
+</ul></p></section>
+<example><title>Example of a simple map with a relationship table</title><p>The
+following code sample contains a simple relationship table.</p><codeblock>&lt;map>
+&lt;reltable>
+  &lt;relheader>
+    &lt;relcolspec type="concept"/>
+    &lt;relcolspec type="task"/>
+    &lt;relcolspec type="reference"/>
+  &lt;/relheader>
+  &lt;relrow>
+    &lt;relcell>
+      &lt;topicref href="A.dita"/>
+    &lt;/relcell>
+    &lt;relcell>
+      &lt;topicref href="B.dita"/>
+    &lt;/relcell>
+    &lt;relcell>
+      &lt;topicref href="C1.dita"/>
+      &lt;topicref href="C2.dita"/>
+    &lt;/relcell>
+  &lt;/relrow>
+&lt;/reltable>
+&lt;/map></codeblock><p>A DITA-aware tool might represent the &lt;reltable>
+graphically:<simpletable>
+<sthead>
+<stentry>type="concept"</stentry>
+<stentry>type="task"</stentry>
+<stentry>type="reference"</stentry>
+</sthead>
+<strow>
+<stentry>A</stentry>
+<stentry>B</stentry>
+<stentry><lines>C1
+C2</lines></stentry>
+</strow>
+</simpletable></p><p>When the output is generated, the topics contain
+the following linkages:</p><dl><dlentry>
+<dt>A</dt>
+<dd>Links to B, C1, C2</dd>
+</dlentry><dlentry>
+<dt>B</dt>
+<dd>Lnks to A, C1, C2</dd>
+</dlentry><dlentry>
+<dt>C1, C2</dt>
+<dd>Link to A, B</dd>
+</dlentry></dl></example>
+</conbody>
+</concept>
+<?Pub *0000005971?>
