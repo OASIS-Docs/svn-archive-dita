@@ -2,23 +2,38 @@
 <!--Arbortext, Inc., 1988-2005, v.4002-->
 <!DOCTYPE concept PUBLIC "-//OASIS//DTD DITA Concept//EN"
  "concept.dtd">
-<concept id="domainsatt" xml:lang="en-us">
-<title>The domains attribute</title>
-<shortdesc>The domains attribute lists the names of the domains in use by
-the current document type, and the ancestry for each domain. The domains attribute
-is declared on the root element for each topic<?Pub Caret?> type.</shortdesc>
-<conbody>
-<p>Each domain in use contributes a string in parentheses that gives the names
-of each ancestor domain plus the name of the contributing domain. Within each
-set of parentheses, the domain and its ancestry should be listed starting
-with the most distant ancestor (the root type off of which the domain hierarchy
-is based) and finishing with the name of the domain in use.</p>
-<example><title>Example: task with three domains</title><codeblock>&lt;task id="mytask" class="- topic/topic task/task " 
+<concept
+  id="domainsatt"
+  xml:lang="en-us">
+  <title>Domain usage declaration (the domains attribute)</title>
+  <shortdesc>Structural types must declare the domain vocabulary modules and constraints modules
+    they use. This is done with an attribute named "domains", whose value is a sequence of
+    parenthesized module ancestry specifications. The domains attribute is declared on the root
+    element for each topic<?Pub Caret?> or map type.</shortdesc>
+  <conbody><p>Each domain defines its module ancestry as a parenthesized sequence of space-separated
+      module names from root module to provided module: '(', <varname>modulename</varname>, (' ',
+        <varname>modulename</varname>)+, ')'. The module ancestry specifications are added to the
+      effective value of the domains= attribute to form a sequence of specifications, one for each
+      domain used by the topic or map type.</p><p>The domains attribute allows processors to
+      determine whether or not two elements use compatible domains. For example, when pasting
+      content from one topic into another topic within an editor, the editor can use the domains
+      attribute to determine if the target topic's domains are compatible with the source topic's
+      domains and therefore whether or not the pasted content needs to be generalized before it can
+      be pasted. Likewise, processors can use the domains value to determine if they have whatever
+      may be necessary to support a particular domain.</p><p>The effective value of the domains
+      attribute is constructed using integration mechanisms specific to each XML document constraint
+      language. In general, each vocabulary module must also provide a domains attribute value
+      fragment that can be used by concrete document types to construct the effective domains
+      attribute value. See <xref
+        href="createCustomDocType.dita#conceptId"
+        format="dita">Concrete document types</xref>.</p>
+    <example><title>Example: task with three
+      domains</title><codeblock>&lt;task id="mytask" class="- topic/topic task/task " 
 	domains="(topic ui-d) (topic sw-d) (topic pr-d cpp-d)">
 ...
-&lt;/task></codeblock>In this example, the task allows the use of tags for
-describing user interfaces (ui-d), software (sw-d), and also C++ programming
-(cpp-d).</example>
-</conbody>
+&lt;/task></codeblock>In
+      this example, the task allows the use of elements for describing user interfaces (ui-d),
+      software (sw-d), and also C++ programming (cpp-d).</example>
+  </conbody>
 </concept>
 <?Pub *0000001257?>
