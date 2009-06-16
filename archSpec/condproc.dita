@@ -1,9 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--Arbortext, Inc., 1988-2005, v.4002-->
-<!DOCTYPE concept PUBLIC "-//OASIS//DTD DITA Concept//EN"
- "concept.dtd">
+<!DOCTYPE concept PUBLIC "-//OASIS//DTD DITA Concept//EN" "concept.dtd">
 <?Pub Inc?>
-<concept id="condproc" rev="1.1" xml:lang="en-us">
+<concept id="condproc" rev="1.2" xml:lang="en-us">
 <title>Conditional processing (profiling)</title>
 <shortdesc>Conditional processing, also known as profiling, is the filtering
 or flagging of information based on processing-time criteria. </shortdesc>
@@ -14,7 +13,7 @@ time in a general-purpose processing attribute, with meaning only to the origina
 author, we encourage the authoring of metadata using specific metadata attributes
 on content. These metadata values can then be leveraged by any number of processes,
 including filtering, flagging, search, and indexing, rather than being suitable
-for filtering only.</p>
+for filtering only. Conditinal processing can also be handled using indirect referencing enabled by the keys/keyref/conkeyref attributes. </p>
 </conbody>
 <concept id="condprocatt" rev="1.1">
 <title>Conditional processing attributes</title>
@@ -62,7 +61,7 @@ value "1.1". </dd>
 is equivalent to the othermeta element for the topic metadata. </dd>
 <dd><p>The attribute takes a blank-delimited list of values, which may or
 may not match the values of othermeta elements in the prolog. </p><p>For example,
-a simple otherprops value list: <codeph>&lt;codeblock otherprops="java cpp"></codeph></p><p><draft-comment>MP:
+a simple otherprops value list: <codeph>&lt;codeblock otherprops="java cpp"&gt;</codeph></p><p><draft-comment>MP:
 deprecated grouped value syntax per TC meeting 2007/01/02</draft-comment>The
 attribute can also take labelled groups of values, but this syntax is deprecated
 in DITA 1.1 in favor of attribute specialization. The labelled group syntax
@@ -74,7 +73,7 @@ only one additional metadata axis, in addition to the base metadata attributes
 of product, platform, and audience. The full format is similar to attribute
 specialization in that it allows two or more additional metadata axes. For
 example, a complex otherprops value list: <codeph>&lt;codeblock otherprops="proglang(java
-cpp) commentformat(javadoc html)"></codeph></p><p></p></dd>
+cpp) commentformat(javadoc html)"&gt;</codeph></p><p></p></dd>
 </dlentry><dlentry>
 <dt>props</dt>
 <dd>A generic attribute for conditional processing values. In DITA 1.1, the
@@ -88,15 +87,15 @@ props attribute can be specialized to create new conditional processing attribut
 <p>Each attribute takes zero or more space-delimited string values. For example,
 you can use the product attribute to identify that an element applies to two
 particular products. </p>
-<fig><title>Example source</title>
-<codeblock>&lt;p audience="administrator">Set the configuration options:
- &lt;ul>
-  &lt;li product="extendedprod">Set foo to bar&lt;/li>
-  &lt;li product="basicprod extendedprod">Set your blink rate&lt;/li>
-  &lt;li>Do some other stuff&lt;/li>
-  &lt;li platform="Linux">Do a special thing for Linux&lt;/li>
- &lt;/ul>
-&lt;/p>
+<fig id="fig_4573A5A5D5C44DCDB153C37AF9A909CF"><title>Example source</title>
+<codeblock>&lt;p audience="administrator"&gt;Set the configuration options:
+ &lt;ul&gt;
+  &lt;li product="extendedprod"&gt;Set foo to bar&lt;/li&gt;
+  &lt;li product="basicprod extendedprod"&gt;Set your blink rate&lt;/li&gt;
+  &lt;li&gt;Do some other stuff&lt;/li&gt;
+  &lt;li platform="Linux"&gt;Do a special thing for Linux&lt;/li&gt;
+ &lt;/ul&gt;
+&lt;/p&gt;
 </codeblock>
 </fig>
 </conbody>
@@ -110,20 +109,20 @@ in the DITA <?Pub Caret?>Language Specification). For example, a publisher
 producing information for a mixed audience using the basic product could choose
 to flag information that applies to administrators, and exclude information
 that applies to the extended product, and express those choices in a conditional
-processing profile like this:<codeblock>&lt;prop att="audience" val="administrator" action="flag" >
-  &lt;startflag>ADMIN&lt;/startflag>
-&lt;/prop>
-&lt;prop att="product"  val="extendedprod"  action="exclude"/>
+processing profile like this:<codeblock>&lt;prop att="audience" val="administrator" action="flag" &gt;
+  &lt;startflag&gt;ADMIN&lt;/startflag&gt;
+&lt;/prop&gt;
+&lt;prop att="product"  val="extendedprod"  action="exclude"/&gt;
 </codeblock></p>
 <p>At output time, the paragraph is flagged, and the first list item is excluded
 (since it applies to extendedprod), but the second list item is still included
 (even though it does apply to extendedprod, it also applies to basicprod,
 which was not excluded).</p>
-<p>The result should look something like: <fig frame="all">
-<p><b>ADMIN</b> Set the configuration options: <ul>
+<p>The result should look something like: <fig frame="all" id="fig_D5FF097923444F788FBE5176AAC4A33B">
+<p><b>ADMIN</b> Set the configuration options: <ul id="ul_0D71842616C0426D80EBAABF827B1FAD">
 <li>Set your blink rate</li>
-<li>Do some other stuff </li>
-<li>Do a special thing for Linux</li>
+<li id="li_1C42198FFB9747F694059F78C64E851F">Do some other stuff </li>
+<li id="li_9595E10312054DDBB9CD3DFFAF17DC12">Do a special thing for Linux</li>
 </ul></p>
 </fig> </p>
 </conbody>
@@ -132,10 +131,10 @@ which was not excluded).</p>
 <title>Filtering logic</title>
 <conbody>
 <p>When deciding whether to exclude a particular element, a process should
-evaluate each attribute, and then evaluate the set of attributes:<ul>
+evaluate each attribute, and then evaluate the set of attributes:<ul id="ul_E5C4EB1DD65B4143A9751556B38FAD3B">
 <li>If all the values in an attribute have been set to "exclude", the attribute
 evaluates to "exclude"</li>
-<li>If any of the attributes evaluate to exclude, the element is excluded.</li>
+<li id="li_CE8848B2ED4742B7BC8984D20C0F489D">If any of the attributes evaluate to exclude, the element is excluded.</li>
 </ul> For example, if a paragraph applies to three products and the publisher
 has chosen to exclude all of them, the process should exclude the paragraph;
 even if the paragraph applies to an audience or platform that you aren't excluding.
@@ -158,5 +157,95 @@ and filtered because of its product attribute values), the element should
 be filtered.</p>
 </conbody>
 </concept>
-</concept>
+<concept id="concept_D21C0CBCD4904BE782707FEF1B6D6E63"><title>Conditional processing using indirect referencing</title>
+<conbody><p>As an alternative to using the profiling attributes, conditional processing can also be implemented through the use of DITA's  indirect referencing features.<note>Conditional processing implemented through indirect referencing is not combined with flagging.  If the topic or topic element pointed to by a conkeyref attribute value does not exist, the attribute is ignored, <draft-comment>NH: would/should an error be generated if so?</draft-comment> with the same result as filtering using 'action="exclude"'.</note></p><p>Use of profiling attributes in conditional processing has the following drawbacks:</p><ul id="ul_2F519D7129014E3A9E7AA4F5F1CF8526">
+                <li id="li_F2403B8169E3407F9541B2E4C489120E">Several topics may need to be searched and modified to include information about
+                    another variant. This becomes especially complicated when dealing with several
+                    combinations of attributes and attribute values. .</li>
+                <li id="li_2814892115BD4E2582D07A63F742D331">Ditaval files can become confusing when including and excluding combinations of
+                    attribute values.</li>
+                <li id="li_BF26429C194545C695A2E26D27FC9119">The author is also restricted to using the conditional processing attributes
+                        (<codeph>product, platform, audience, otherprops </codeph>) when specifying
+                    conditions. The <codeph>props</codeph> attribute needs to be specialized for
+                    other types of metadata.</li>
+            </ul><p>For example, consider the case of an author who wants to  produce a guide to birds, with different types of documentation about various bird species. As part of the document, he creates the topics <filepath>birdfood.dita</filepath> and <filepath>birdhealth.dita</filepath>. Each topic has some general content and some profiled content relevant to specific bird species. </p><p><filepath>birdfood.dita</filepath> needs to contain a conditional processing attribute value for
+                every
+                variant to be produced, and if a variant is added, it must be modified.</p><codeblock>&lt;concept id="birdfood" xml:lang="en-us"&gt;
+    ...
+    &lt;conbody&gt;
+        &lt;p&gt;Bird food is an important element in the well being of birds.&lt;/p&gt;
+        &lt;!-- Add a line for every bird; in ditaval file include desired bird; exclude others --&gt;
+        &lt;p product="albatross" conref="albatrossfood.dita#albatrossfood/fooddesc"&gt;Food for
+            albatross.&lt;/p&gt;
+    &lt;/conbody&gt;
+&lt;/concept&gt;            </codeblock><p>Likewise, <filepath>birdhealth.dita</filepath> needs to contain a conditional processing
+                attribute value for every
+                variant, and to be modified whenever a new  type of bird is added.</p><codeblock>&lt;concept id="birdfood" xml:lang="en-us"&gt;
+    ...
+    &lt;conbody&gt;
+        &lt;p&gt;Birds of a feather flock together, hence infections spread quickly. Preventive healtch
+            care is important.&lt;/p&gt;
+        &lt;!-- Add a line for every bird;  in ditaval file include desired bird; exclude others --&gt;
+        &lt;p product="albatross" conref="albatrosshealth.dita#albatrosshealth/healthcaredesc"&gt;care for albatross.&lt;/p&gt;
+    &lt;/conbody&gt;
+&lt;/concept&gt;            </codeblock><p>Use of the keys / conkeyref attributes addresses the above  problems. A
+                conkeyref is similar to a conref in that it pulls in content from a referenced
+                topic's element. However, a conkeyref refers to a topic indirectly via a previously
+                defined key and not directly via a topic file name. </p><p>Using keys/conkeyref, an author could create the guide to birds  using the following method.</p><p><filepath>birdfood.dita</filepath> uses conkeyref with a key and element id to pull in
+                relevant
+                information</p><codeblock>&lt;concept id="birdfood" xml:lang="en-us"&gt;
+    &lt;!-- use conkeyref  instead of conref--&gt;
+    &lt;title conkeyref="birdfoodkey/birdtitle"&gt;Bird Food&lt;/title&gt;
+    &lt;shortdesc&gt;Bird food is tailor made for every bird.&lt;/shortdesc&gt;
+    &lt;conbody&gt;
+        &lt;p&gt;Bird food is an important element in the well being of birds.&lt;/p&gt;
+        &lt;p conkeyref="birdfoodkey/fooddesc"&gt;Description of food for birds.&lt;/p&gt;
+    &lt;/conbody&gt;
+&lt;/concept&gt;</codeblock><p><filepath>birdhealth.dita</filepath> uses conkeyref with a key and element id
+                to pull in relevant
+                information</p><codeblock>&lt;concept id="birdhealth" xml:lang="en-us"&gt;
+    &lt;!-- use conkeyref  instead of conref--&gt;
+    &lt;title conkeyref="birdhealthkey/birdtitle"&gt;Bird Health&lt;/title&gt;
+    &lt;conbody&gt;
+        &lt;p&gt;Birds of a feather flock together, hence infections spread quickly. Preventive health
+            care is important.&lt;/p&gt;        
+        &lt;p conkeyref="birdhealthkey/healthcaredesc"&gt;Description of health care for birds.&lt;/p&gt;
+    &lt;/conbody&gt;
+&lt;/concept&gt;</codeblock><p><filepath>albatross.ditamap</filepath> defines keys that point to topics
+                containing informations about albatross food and
+                health.</p><codeblock>&lt;map&gt;
+    &lt;title&gt;Albatross Guide&lt;/title&gt;
+    &lt;!-- Keys defined for bird information --&gt;
+    &lt;topicref keys="birdfoodkey" href="albatrossfood.dita" type="concept" format="dita" toc="no"/&gt;
+    &lt;topicref keys="birdhealthkey" href="albatrosshealth.dita" type="concept" format="dita" toc="no"/&gt;
+    
+    &lt;!-- Topics containing conkeyrefs that refer to the keys defined above  --&gt;
+    &lt;topicref href="birdfood.dita" type="concept"/&gt;
+    &lt;topicref href="birdhealth.dita" type="concept"/&gt;
+&lt;/map&gt;            </codeblock><p><filepath>albatrossfood.dita</filepath> contains elements with the appropriate
+                ids referenced by conkeyref in <filepath>birdfood.dita</filepath>.</p><codeblock>&lt;concept id="albatrossfood" xml:lang="en-us"&gt;
+    &lt;title id="birdtitle"&gt;Albatross Bird Food&lt;/title&gt;
+    &lt;conbody&gt;
+        &lt;p id="fooddesc"&gt;Albatross food is rich in vitamins A and B.&lt;/p&gt;
+    &lt;/conbody&gt;
+&lt;/concept&gt;</codeblock><p><filepath>albatrosshealth.dita</filepath> contains elements with the
+                appropriate ids referenced by conkeyref in <filepath>birdhealth.dita</filepath>.</p><codeblock>&lt;concept id="albatrosshealth" xml:lang="en-us"&gt;
+    &lt;title id="birdtitle"&gt;Albatross Bird Health&lt;/title&gt;
+    &lt;conbody&gt;
+        &lt;p id="healthcaredesc"&gt;Albatross need to be inspected every 3 months.&lt;/p&gt;
+    &lt;/conbody&gt;
+&lt;/concept&gt;                       </codeblock><p>The above approach to conditional processing has the following
+                advantages:</p><ul id="ul_5622CD84CC55470AB46D909BDD72E1AD">
+                <li id="li_F80DF4B9C8304DE4A699AC180C9C1B65">The base content topics (<filepath>birdfood.dita, birdhealth.dita</filepath> in
+                    this case) do not need to be modified when adding a new variant. Only the topics
+                    specific to the variant need to be added or updated (for example, <filepath>cormorantfood.dita, cormoranthealth.dita, cormorant.ditamap</filepath>).
+                    New variants will work seamlessly as long as they define the same ids referenced
+                    by the conkeyref.</li>
+                <li id="li_6048E4DA0E014A5181C45567A846FA25">An author is not restricted to specifying conditions using conditional
+                    processing attributes. Any number of variations may be created by redefining
+                    keys in different maps.</li>
+                <li id="li_8AE256B3C05144049C3AC9819AF55609">Ditaval files are not required, hence it becomes easier to debug output.</li>
+                <li id="li_B64E103EDA2F4F158ABCBC149D4C52C1">Some Content Management Systems have proprietary mechanisms that simulate
+                    similar behavior by switching object ids for topics. The keys/conkeyref mechanism is non-proprietary.</li>
+            </ul></conbody></concept></concept>
 <?Pub *0000008662?>
