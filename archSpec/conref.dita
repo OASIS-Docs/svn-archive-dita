@@ -1,17 +1,15 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--Arbortext, Inc., 1988-2005, v.4002-->
-<!DOCTYPE concept PUBLIC "-//OASIS//DTD DITA Concept//EN"
- "concept.dtd">
-<concept id="conref" rev="1.1" xml:lang="en-us">
-<title>Content inclusion (conref)</title>
-<shortdesc>The DITA conref attribute provides a mechanism for reuse of content
-fragments. The conref attribute stores a reference to another element and
-is processed to replace the referencing element with the referenced element. </shortdesc>
+<!DOCTYPE concept PUBLIC "-//OASIS//DTD DITA Concept//EN" "concept.dtd">
+<concept id="conref" rev="1.2" xml:lang="en-us">
+<title>Content inclusion </title>
+<shortdesc>DITA provides a number of mechanisms to enable reuse of content
+fragments. These mechanisms use the  keys, keyref, conkeyref, conref, conaction, and  conrefend attributes. </shortdesc>
 <conbody>
-<p>The element containing the content reference acts as a placeholder for
+<p>DITA enables both direct and indirect referencing of content. The direct method uses conref, optionally with either (but not both) conaction or conrefend. The indirect method uses keys with keyref or conkeyref, also optionally with either conaction or conrefend.   <draft-comment>NH: I think that this is the right place to introduce keys and keyref, as well as all the con* attributes, since keys/keyref are also about content reuse, but I realize there may be different opinions, expecially since JoAnn's outline separated conref* and keys/keyref in the archspec outline...</draft-comment><draft-comment>NH: I took a lot of Robert's conceptual material  on keys/keyref, conkeyref, conrefend, and conaction from the 1.2 langspec for this topic; I think it belongs here rather than there. I didn't remove it from the langspec, but I think we should probably do so, and just leave the relevant syntax there. </draft-comment></p><p>The conaction attribute, used in conjunction with conref or conkeyref, enables authors to reuse content by 'pushing' it from a source topic to a target, rather than by 'pulling' it from the target to the source. </p><p>The conrefend attribute, used in conjunction with conref or conkeyref, enables authors to reuse content from a range of  sibling elements, rather than from a single item (with its children). </p><note>The conaction and conrefend attributes are mutually exclusive. There is no way to 'push' a range of items, either directly or indirectly.  </note><section id="section_F36CBFA45EBF43EB8BBCAB3C470DC4F0"><title>Direct referencing: conref and conrefend</title><p>The conref attribute stores a reference to another element and
+is processed to replace the referencing element with the referenced element. </p><p>The element containing the content reference acts as a placeholder for
 the referenced element. The identifier for the referenced element must be
-either absolute or resolvable in the context of the referencing element. (See <xref
-href="id.dita"></xref> for the details on identifiers.)</p>
+either absolute or resolvable in the context of the referencing element. (See <xref href="id.dita"><?xm-replace_text IDs and references?></xref> for the details on identifiers.)</p>
 <p>More formally, the DITA conref attribute can be considered a transclusion
 mechanism. In that respect, conref is similar to XInclude as well as HyTime
 value references. DITA differs from these mechanisms, however, by comparing
@@ -49,15 +47,15 @@ intro sentence to establish subject (priority of attributes between source
 and target). Modified the first numbered item to clarify where the value is
 set, and reworded "note" paragraphs to remove the word "note".</draft-comment>The
 resolved element's attribute specifications can be drawn from both source
-and target elements in the following priority:<ol>
-<li>All attributes as specified on the source element except for attributes
+and target elements in the following priority:<ol id="ol_30FE22BCCFAE4770AF31CB56DFFCB7ED">
+<li id="li_6AFFA0CF373646EBB3AC13B1C4496AB7">All attributes as specified on the source element except for attributes
 which specify the value "-dita-use-conref-target"</li>
-<li>All attributes as specified on the target element except:<ol>
-<li>The id attribute</li>
-<li>Any attribute also specified on the source element such that its specified
+<li id="li_15FA4FFBB16A4F569CB0FF283007B68B">All attributes as specified on the target element except:<ol id="ol_3602B409E0B346E18B08C004E07F2D06">
+<li id="li_26A2BB364497447F8EB45F392F1C1BA1">The id attribute</li>
+<li id="li_DB80532EBEA143AABCA2E7954DD46218">Any attribute also specified on the source element such that its specified
 value (on the source element) is not "-dita-use-conref-target"</li>
 </ol></li>
-<li>The xml:lang attribute has special treatment as described in <xref href="xmllang.dita"></xref>.<draft-comment>MP:
+<li id="li_039BEB8568034A4F926A47CEA4D45745">The xml:lang attribute has special treatment as described in <xref href="xmllang.dita"><?xm-replace_text The xml:lang attribute?></xref>.<draft-comment>MP:
 added per Jeff Ogden comment 2007/01/22 - assuming that treatment does not
 apply to dir or translate.</draft-comment></li>
 </ol><draft-comment>from JO 2007/01/22: This might be better as:  2.  All
@@ -84,10 +82,28 @@ combination becoming  one of the two  elements participating in  the next
 source/target combination. The result should preserve without generalization
 all elements that are valid in the originating context, even if they are not
 valid in an intermediate context. For example, if topicA and topicC allow
-highlighting, and topicB does not, then a content reference chain of topicA->topicB->topicC
+highlighting, and topicB does not, then a content reference chain of topicA-&gt;topicB-&gt;topicC
 should preserve any highlighting elements in the referenced content. The result
 is the same as if the conref pairs are resolved recursively starting from
-the source element. </p>
-</conbody>
+the source element. </p><p>The conrefend attribute is used when referencing a range of elements with the conref mechanism. The conref attribute points to the first element in the range, while conrefend points to the last element in the range. Although the start and end elements must be of the same type as the referencing element (or specialized from that element), the intermediary, contiguous nodes in the middle of the range do not have to be the same.</p>
+</section><section id="section_48EA47190D3A49C08E7975398379031C"><title>Indirect referencing: keys and keyref/conkeyref</title><p>Whenever a topic has a reference to other content, it makes the topic less reusable because there is a dependency on the target of the reference being still available and still relevant.  Key, keyref, and conkeyref provide a simple redirection scheme that leverages existing attributes and map architectures to provide support for redirectable conrefs, topicrefs, xrefs, links, and other reference elements and attributes. They also provide a simplified architecture for managing variable or volatile content such as product names, which need to be easily swapped out when a topic is reused in new contexts.</p><p>Key definitions define global identifiers  <keyword>keys</keyword>  for resources referenced from a map. A key definition defines one or more keys and specifies the resource or resources to which the keys resolve. Map authors define keys using a topicref or topicref specialization that contains the new "keys" attribute. Keys resolve to the resources given as the href value on the key definition topicref element, to content contained within the key definition topicref element, or both.</p><p>Topic or map authors include key references (the <keyword>keyref </keyword>attribute) on xref, link, topicref, and other reference elements using the keyref attribute. Key references may also be included in the "conkeyref" attribute. A key reference consists of a key name optionally followed by a "/" character and an id of a sub-topic element.</p><p>During processing key references in topics and maps are resolved using key definitions from maps. If a key used in a keyref or conkeyref attribute is not defined, the reference is resolved using the href or conref value on the referencing element, if any, as a fallback.</p><p>A key value consists of one or more space separated key names. The following characters are prohibited in key names: "{", "}", "[", "]", "/", "#", "?", and space characters. The case of key names is significant. A key may not resolve to sub-topic elements, although a keyref attribute may do so by combining a key with a sub-topic element id.</p><p>The keyref syntax consists of a key name optionally followed by the
+character "/" and a topic element id. The values "keyname" and
+"keyname/elementid" are both valid examples of a keyref attribute.
+</p><p>The conkeyref attribute allows a key to be used when defining a conref value. The conkeyref attribute contains a key name, optionally followed by a "/" character and an id of a sub-topic element. The key itself may only refer to a topic level object or other high level object that may be referenced from a map; sub-topic targets must be defined by combining a key with the id of a sub-topic element.</p><p>When the key in a conkeyref attribute is not defined, the conref attribute itself must be used instead.</p><p>The conrefend attribute, which defines the end of a conref range,
+may not include a key. Instead the key used within the conkeyref
+attribute replaces whatever high-level object is defined in the
+conrefend attribute.
+</p></section><section id="section_1BCE962B52464127BE0BC03E08542338"><title>Conaction: pushing content to a target location </title><p>The conaction attribute allows users to push content from one
+topic into another. It causes the conref attribute to work in
+reverse, so that the content is pushed from the current topic into
+another, rather than pulled from another topic into the current
+one.</p>
+ <note>In the
+descriptions below, the word target always refers to the
+element referenced by a conref attribute.</note><p>There are three possible functions using the conaction
+attribute: </p><ul id="ul_B984835C390949CB886406D11B894A41"><li id="li_9D6ABA3CA5774956BBD36E981CD7813E">replacing an element, 'conaction="pushreplace"',</li><li id="li_ADDD3DC2490B4CFDB000C1C4807627A9">pushing content before an element 'conaction="pushbefore"', </li><li id="li_4DFE2A6C02954C52B3E8028283ABCB75">pushing content after an element, 'conaction="pushafter" </li></ul><p> The conaction attribute
+identifies the location of the content to be pushed, - pushbefore, pushreplace, pushafter -  while the conref attribute
+provides the target using the standard conref syntax. When pushing content before or after the target, the target contains both the conref attribute and the attribute 'conaction="mark"'. </p>
+</section></conbody>
 </concept>
 <?Pub *0000006162?>
