@@ -1,8 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--Arbortext, Inc., 1988-2005, v.4002-->
-<!DOCTYPE concept PUBLIC "-//OASIS//DTD DITA Concept//EN"
- "concept.dtd">
-<concept id="id" rev="1.1" xml:lang="en-us">
+<!DOCTYPE concept PUBLIC "-//OASIS//DTD DITA Concept//EN" "concept.dtd">
+<concept id="id" rev="1.2" xml:lang="en-us">
 <title>IDs and references</title>
 <shortdesc>The DITA identity attribute provides mechanisms for identifying
 content for retrieval or linking. The syntax for referencing IDs is consistent
@@ -27,7 +26,7 @@ Within the same document, the topic id alone suffices (as in <codeph>#topicid</c
 Where the topic element is the root element of the document instance, contexts
 outside the document instance may omit the topic id when referring to the
 topic element (as in <codeph>topicfile.xml</codeph>). If the target contains
-multiple peer topics organized by a &lt;dita> element (as in the ditabase
+multiple peer topics organized by a &lt;dita&gt; element (as in the ditabase
 document type), then the reference is resolved to the first topic in the target,
 except in the case of topicrefs being resolved as inclusion directives (for
 example during PDF output), in which case the entire target file is included,
@@ -44,14 +43,13 @@ being targetted. Maybe what we need longer-term is a set of processing specs
 for different transforms/behaviors, so we can agree how certain outputs will
 behave without trying to describe all behaviors everywhere. But definitely
 a future thought.</draft-comment></p><p>The topic id can be referenced by
-other elements, including topicrefs, links, xrefs, or conrefs to the topic,
-as well as being used as part of references to the topic content.</p><p>The
+other elements, including topicrefs, links, or xrefs, as well as being used as part of references to topic content through use of the keyref, conref, conkeyref, conrefend, or conaction referencing attributes. </p><p>The
 id attribute for DITA topics is of type ID in XML, and so must be unique within
 the document instance.</p></dd>
 </dlentry><dlentry>
 <dt>Element IDs within a topic</dt>
 <dd>Because topic content is always contained within a topic, the id attribute
-for a topic content element must be unique only within the one topic that
+for a topic content element is only required to be unique within the one topic that
 immediately contains it. This approach ensures maintainable references to
 content because the identifier remains valid so long as the document instance,
 topic, and content exist. The position of the content within the topic and
@@ -64,17 +62,17 @@ immediately contains the element provides scope - additional levels of containme
 do not provide new levels of scoping.</draft-comment><p>The id is optional
 and need be added only to make the content referenceable.</p><p>The complete
 identifier for topic content consists of the combination of the complete identifier
-for the topic, a separating solidus (/), and the topic content id (as in <codeph>http://some.org/some/directory/topicfile.xml#topicid/contentid</codeph
->). As noted before, the topic identifier portion can use a relative URI for
+for the topic, a separating solidus (/), and the topic content id (as in <codeph>http://some.org/some/directory/topicfile.xml#topicid/contentid</codeph>). As noted before, the topic identifier portion can use a relative URI for
 the document instance in contexts where the relative URI can be resolved (as
 in <codeph>some/directory/topicfile.xml#topicid/contentid</codeph>).</p><p>The
 containing topic id must always be included when referencing an element id.
-Otherwise, a reference to another topic couldn't be distinguished from a reference
+Otherwise, a reference to another topic cannot be distinguished from a reference
 to an element within the same topic. For references within the same document
 instance, the identifier for the document instance can be omitted altogether
 (as in <codeph>#topicid/contentid</codeph>).</p><p>The id attribute for elements
 within DITA topics is not of type ID and is not required to be unique within
-a document, although it should be unique within the topic.</p></dd>
+a document, although it should be unique within the topic.  It can be referenced by
+other elements, including topicrefs, links, and xrefs, as well as pointed to by the keyref, conref, conkeyref, conrefend, or conaction referencing attributes. </p></dd>
 </dlentry><dlentry>
 <dt>Map IDs<?Pub Caret?> and element IDs within a map</dt>
 <dd>For a map, the id of an element should be unique within the document instance.
@@ -87,7 +85,7 @@ URI for the map document instance and the element id (as in <codeph>http://some.
 id attributes for maps and anchors are of type ID and are required to be unique
 within the document instance. The id attributes for other elements in map
 are not of type ID and are not required to be unique.</p></dd>
-</dlentry></dl>
+</dlentry><dlentry><dt>Indirect referencing of IDs</dt><dd>The keys/keyref mechanism allows for indirect referencing of content using ID attributes. For more information, see <xref href="conref.dita#conref/section_indirect-ref"><?xm-replace_text Indirect referencing: keys and keyref/conkeyref?></xref> </dd></dlentry></dl>
 </conbody>
 </concept>
 <?Pub *0000006497?>
