@@ -7,8 +7,117 @@
     <author>W. Eliot Kimber</author>
   </prolog>
   <conbody>
-    <draft-comment
-      author="wek">Define the design pattern for XSD-syntax constraints domain
-      modules</draft-comment>
+    <p>A given constraint definition module corresponds to exactly one topic, map, or domain
+      vocabulary module.</p>
+    <section>
+      <title>Requirements for constraint definition modules</title>
+      <p>Topic and map type constraint modules should be named "<varname>qualifier</varname><varname
+          >tagname</varname>Constraints.xsd", where <varname>qualifier</varname> is specific to the
+        constraints module and characterizes it, e.g. "strict", "requiredTitle", etc. and <varname
+          >tagname</varname> is the name of the element type to which the constraints apply, e.g.
+        "topic", "p", "myNewTopicType", etc.</p>
+      <p>Domain constraint modules should be named "<varname>qualifier</varname><varname
+          >domain</varname>DomainConstraints.xsd", where <varname>qualifier</varname> is specific to
+        the constraints module and characterizes it, e.g. "strict", "requiredTitle", etc. and
+          <varname>domain</varname> is the name of the domain to which the constraints apply, e.g.
+        "hi-d", "pr-d", "mydomain-d", etc.</p>
+      <p>For each extension element type in the base vocabulary module whose content model or
+        attributes are to be constrained in the constraint module, there must be a xs:redefine
+        element that defines the restricted content model for the base element. Attributes for an
+        element type can be constrained as part of the redefinition of the complex type.</p>
+      <fig>
+        <title>strictTopicConstraint.xsd</title>
+        <desc>This module implements constraints on the &lt;topic> element.</desc>
+        <codeblock><![CDATA[...
+<xs:redefine schemaLocation="topicMod.xsd">
+  <!-- constrain content and attributes of <topic> element -->
+  <xs:complexType name="topic.class">
+    <xs:complexContent>
+      <xs:restriction base="topic.class">
+        <xs:sequence>
+          <xs:group ref="title"/>
+          <xs:group ref="titlealts" minOccurs="0"/>
+          <!-- make required -->
+          <xs:choice>
+            <xs:group ref="shortdesc" />
+            <xs:group ref="abstract" />
+          </xs:choice>
+          <xs:group ref="prolog" minOccurs="0"/>
+          <xs:group ref="body" minOccurs="0"/>
+          <!-- remove <related-links> -->
+          <xs:group ref="topic-info-types" minOccurs="0" maxOccurs="unbounded"/>
+        </xs:sequence>
+      </xs:restriction>
+    </xs:complexContent>
+  </xs:complexType>
+  ...
+</xs:redefine>
+...]]></codeblock>
+      </fig>
+      <p>For selective restriction there must be a group with a subset list of extension elements
+        for a domain in a reusable constraints module. The group name should be named "<varname
+          >qualifier</varname><varname>domain</varname>-c-<varname>tagname</varname>" where <varname
+          >qualifier</varname> is a for the constraint vocabulary constraint module file, <varname
+          >domain</varname> is the name of the domain, map, or topic being constrained, and <varname
+          >tagname</varname> is the name of the extension element being restricted.</p>
+      <fig>
+        <title>basicHighlightConstraint.xsd</title>
+        <desc>This module declares restrictions on the highlight domain set:</desc>
+        <codeblock><![CDATA[...
+<xs:group name="basicHighlight-c-ph">
+  <xs:choice>
+    <xs:element ref="b"/>
+    <xs:element ref="i"/>
+  </xs:choice>
+</xs:group>
+...]]></codeblock>
+      </fig>
+    </section>
+    <section>
+      <title>Requirements for Concrete Shell Schema Documents</title>
+      <p>Concrete shell schemas that integrate constraint domains must reflect these
+          requirements:<ul>
+          <li>For content model constraints, must include the constraint module instead of the
+            vocabulary module that it constrains.</li>
+          <li>For selective extension, must include the extension subset constraint module and use
+            that group for domain or topic type extension.</li>
+          <li>Must declare the constraints in the domains attribute.</li>
+        </ul><fig>
+          <title>strictTopic.xsd (shell)</title>
+          <desc>This shell assembles the constraint module instead of the wrapped vocabulary
+            module.</desc>
+          <codeblock><![CDATA[...
+<xs:include schemaLocation="basicHighlightConstraint.xsd"/>
+...
+<xs:redefine schemaLocation="commonElementGrp.xsd">
+  <xs:group name="ph">
+    <!-- drop base <ph> as well as apply basic subset of highlight domain -->
+    <xs:choice>
+      <xs:group ref="basicHighlight-c-ph"/>
+    </xs:choice>
+  </xs:group>
+  ...
+</xs:redefine>
+
+<xs:redefine schemaLocation="strictTopicConstraint.xsd">
+  <xs:complexType name="topic.class">
+    <xs:complexContent>
+      <xs:extension base="topic.class">
+        <!-- declare the constraint of topic and highlight vocabulary modules
+             and compatibility of constrained highlight with subset of 
+             topic constraints -->
+        <xs:attribute name="domains" type="xs:string"
+            default="(topic noBasePhrase-c)
+                     (topic strictTopic-c)
+                     (topic strictTopic-c hi-d basicHighlight-c)"/>
+        ...
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  ...
+</xs:redefine>
+...]]></codeblock>
+        </fig></p>
+    </section>
   </conbody>
 </concept>

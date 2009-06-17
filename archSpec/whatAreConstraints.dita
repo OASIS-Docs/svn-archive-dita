@@ -31,31 +31,39 @@
       </dlentry>
       <dlentry>
         <dt>Selective domain extension</dt>
-        <dd>In DITA 1.1, domain extension introduces all root elements provided by the domain module
-          in all contexts in which their base element type appears. This requirement arises because
-          DITA establishes vocabulary compatibility by module. For instance, if differing subsets of
-          the highlight domain were allowed, two document instances might have the same domains
-          declaration where one allowed &lt;b> and &lt;i> and the other allowed &lt;u> (resulting in
-          the need to generalize for compatibility). Because vocabulary compatibility is established
-          by module, domain extensions cannot replace a base element type but can only add
-          alternatives to the base element type. <p>A constraint can extend a base element type with
-            a subset of the specialized element types provided by domain vocabularies. In addition,
-            a constraint can omit the base element type and supply only the specialized domain
-            element types. Effectively, such replacement makes the base element type an abstract
-            element type within the document type. </p><p>For example, a constrained domain can
-            choose to extend the &lt;ph> element type with the &lt;b> and &lt;i> element types from
-            the highlight domain but omit the &lt;sub>, &lt;sup>, &lt;tt>, or &lt;u> element types,
-            which would otherwise also be included (because they are all extensions of &lt;ph>).
-          </p></dd>
+        <dd>
+          <draft-comment
+            author="WEK">Deleted this paragraph because it functions as historical information but
+            doesn't actually serve the definition of the feature: In DITA 1.1, a domain extension
+            introduces all top-level elements provided by the domain module into all contexts in
+            which  those element's base element types appear. This requirement arises because DITA
+            establishes vocabulary compatibility by module. For instance, if differing subsets of
+            the highlight domain were allowed, two document instances might have the same domains
+            declaration where one allowed &lt;b> and &lt;i> and the other allowed &lt;u> (resulting
+            in the need to generalize for compatibility). Because vocabulary compatibility is
+            established by module, domain extensions cannot replace a base element type but can only
+            add alternatives to the base element type. </draft-comment>
+          <p>A constraint can extend a base element type with a subset of the specialized element
+            types provided by domain vocabularies. In addition, a constraint can omit the base
+            element type and supply only the specialized domain element types. Effectively, such
+            replacement makes the base element type an abstract element type within the document
+            type. </p>
+          <p>For example, a constrained domain can choose to extend the &lt;ph> element type with
+            the &lt;b> and &lt;i> element types from the highlight domain but omit the &lt;sub>,
+            &lt;sup>, &lt;tt>, or &lt;u> element types, which would otherwise also be included
+            (because they are all extensions of &lt;ph>). In addition, it can omit the &lt;ph>
+            element type itself.</p>
+          <p>Selective domain extension applies to both domain vocabularies and topic type
+            vocabularies. In particular, constraints can selectively extend base topic types that
+            would be otherwise allowed as nested topic types within a given root topic. </p>
+        </dd>
       </dlentry>
     </dl>
     <p>As with specialized vocabularies, constraints are implemented using the standard mechanisms
       of XML vocabularies such as document type declarations or XML schemas. Again, as with
       specialization, the DITA architecture provides a layer on top of the basic XML rules that
-      imposes design rules and uses architectural attributes to manifest the design to processors. </p>
-    <p>DITA 1.1 allows document type shells to replace nested &lt;topic> elements without providing
-      a method by which processors can detect such restrictions. To formalize this practice,
-      constraint support for replacement domains also handles replacement of nested topics. </p>
+      imposes design rules and uses architectural attributes to manifest the design to processors.
+    </p>
   </conbody>
 </concept>
 <?Pub *0000003172?>
