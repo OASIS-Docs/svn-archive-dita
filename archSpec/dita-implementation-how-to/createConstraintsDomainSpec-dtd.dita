@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--Arbortext, Inc., 1988-2008, v.4002-->
+<!DOCTYPE task PUBLIC "-//OASIS//DTD DITA Task//EN"
+ "http://docs.oasis-open.org/dita/v1.1/OS/dtd/task.dtd">
+<task id="taskId" xml:lang="en-us"><?Pub Caret?>
+<title>Creating a constraints domain specialization (DTD syntax)</title>
+<shortdesc>The DITA design pattern for DTD modules has rules that
+make it possible for vocabularies to be constrained, that ensure that
+constraints are reusable, and that assemble constraints in document
+type shells.</shortdesc>
+<prolog>
+<author>Erik Hennum</author>
+</prolog>
+<taskbody>
+<steps>
+<step><cmd>Introduce an entity for the content model and for the attributes
+of each element (excluding the architectural attributes).</cmd><stepxmp><fig>
+<title>topic.mod</title><desc>This vocabulary module provides entities
+for content models as well as elements.</desc>
+<codeblock><![CDATA[...
+<!ENTITY % topic.content  "((%title;), (%titlealts;)?, (%shortdesc;|%abstract;)?,
+        (%prolog;)?, (%body;)?, (%related-links;)?, (%topic-info-types;)*)">
+<!ENTITY % topic.attributes
+            "id          ID                                #REQUIRED
+             conref      CDATA                             #IMPLIED
+             %select-atts;
+             %localization-atts;
+             outputclass CDATA                             #IMPLIED">
+...
+<!ELEMENT topic  %topic.content;>
+<!ATTLIST topic  %topic.attributes;>
+<!ATTLIST topic
+             %arch-atts;
+             domains    CDATA                    "&included-domains;">
+...]]></codeblock>
+</fig></stepxmp></step>
+<step><cmd>Predefine the content model or attributes entities for
+an element in a reusable constraints module.</cmd><stepxmp><fig><title>strictTopicConstraint.mod</title>
+<desc>This module implements constraints on the &lt;topic> element.</desc>
+<codeblock><![CDATA[<!ENTITY  topic-constraints  "(topic strictTopic-c)">
+...
+<!ENTITY % topic.content "((%title;), (%titlealts;)?, (%shortdesc;|%abstract;), 
+        (%prolog;)?, (%body;)?, (%topic-info-types;)*)">
+...]]></codeblock>
+</fig></stepxmp></step>
+<step><cmd>Predefine the extension list and domains attribute parenthetical
+expression for a domain in a reusable constraints module.</cmd><stepxmp><fig>
+<title>basicHighlightConstraint.ent</title><desc>This module declares
+restrictions on the highlight domain set.</desc>
+<codeblock><![CDATA[<!ENTITY % basicHighlight-c-ph  "b | i">
+
+<!ENTITY   basicHighlight-c-att   "(topic hi-d basicHighlight-c)">]]></codeblock>
+</fig></stepxmp></step>
+<step><cmd>Apply the constraints module in the document type shell.</cmd>
+<substeps>
+<substep><cmd>Include the constraints module before the vocabulary
+module that it overrides by predefinition. </cmd></substep>
+<substep><cmd>Include the extension subset constraints module before
+the domains declaration that it overrides by predefinition. </cmd>
+</substep>
+<substep><cmd>Declare the constraints in the domains architectural
+attribute.</cmd></substep>
+</substeps>
+<stepxmp><fig><title>strictTopic.dtd (shell)</title><desc>This shell
+assembles the constraint module instead of the wrapped vocabulary
+module.</desc>
+<codeblock><![CDATA[...
+<!ENTITY % basicHighlight-c-dec  SYSTEM "basicHighlightConstraint.ent">
+%basicHighlight-c-dec;
+...
+<!-- drop base <ph> as well as apply the basic subset of highlight domain -->
+<!ENTITY % ph "%basicHighlight-c-ph;">
+...
+<!ENTITY % strictTopic-c-def  SYSTEM  "strictTopicConstraint.mod">
+%strictTopic-c-def;
+...
+<!-- declare the constraint of topic and highlight vocabulary modules and
+     compatibility of constrained highlight with subset of topic constraints -->
+<!ENTITY included-domains "(topic noBasePhrase-c)
+                           (topic strictTopic-c)
+                           (topic strictTopic-c hi-d basicHighlight-c)">
+...
+<!ENTITY % topic-type  SYSTEM  "topic.mod">
+%topic-type;
+...]]></codeblock>
+</fig></stepxmp><info><note>Attributes for an element can be constrained
+by predefining the topic.attributes entity similar to the predefinition
+of the topic.content entity. </note></info></step>
+</steps>
+</taskbody>
+</task>
+<?Pub *0000004136?>
