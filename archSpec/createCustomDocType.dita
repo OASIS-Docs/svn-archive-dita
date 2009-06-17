@@ -3,7 +3,7 @@
 <concept
   id="conceptId"
   rev="1.2">
-  <title>Concrete document types</title>
+  <title>Concrete ("shell") document types</title>
   <prolog>
     <author>Eliot Kimber</author>
   </prolog>
@@ -12,12 +12,18 @@
       set of structural modules (topic or map types), domain modules, and constraints modules that
       the map or topic can use. While the DITA specification includes a starter set of concrete
       document types for common combinations of modules, those document types are not mandatory and,
-      for most DITA users, include more things than they need for their documents. In general, any
-      production use of DITA involves definition of the set of modules best suited to local
-      requirements. This always requires the creation of "local shell" document types, even if all
-      they do is omit unneeded modules or apply constraints to the standard DITA-defined vocabulary.
-      Thus you should expect in any production use of DITA that the first step is to define local
-      concrete document types.</p>
+      for most DITA users, include more things than they need for their documents. </p>
+    <p>Per the DITA implementation design patterns, concrete document types are always represented
+      by a top-level file that only includes and configures vocabulary modules—they never directly
+      define new element or attribute types. For this reason these top-level DTD and XSD schema
+      files are referred to as "shells". Shell DTDs or schemas other than those provided by the DITA
+      Technical Committee are by their nature specific to local requirements and are thus referred
+      to as "local shells".</p>
+    <p>In general, any production use of DITA involves definition of the set of modules best suited
+      to local requirements. This always requires the creation of local shell document types, even
+      if all they do is omit unneeded modules or apply constraints to the standard DITA-defined
+      vocabulary. Thus you should expect in any production use of DITA that the first step is to
+      define local concrete document types.</p>
     <note>The simplest form of local shell is an unaltered copy of one of the DITA TC-provided
       shells to which is associated a new public identifier or absolute URI, reflecting ownership of
       the new shell by its creator. For example, to create a local shell DTD for generic maps,
