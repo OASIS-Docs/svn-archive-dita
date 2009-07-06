@@ -3,14 +3,14 @@
 <!DOCTYPE concept PUBLIC "-//OASIS//DTD DITA Concept//EN"
  "concept.dtd">
 <?Pub Sty _display FontColor="red"?>
+<?Pub Inc?>
 <concept id="dita_spec_23_mapstruct" rev="1.1" xml:lang="en-us">
 <title>DITA map structure</title>
 <shortdesc rev="1.2">A DITA map describes the relationships among
 a set of DITA topics. DITA maps organize topics into hierarchies,
 groups, and relationships; they also define keys.</shortdesc>
 <conbody>
-<section><title><ph rev="1.2">Map and map group elements: DITA 1.0
-and 1.1</ph></title><!--<p><draft-comment>Comment from Jeff Ogden 2007/01/22: Something that
+<section><title><ph rev="1.2.1">Map and map group elements</ph></title><!--<p><draft-comment>Comment from Jeff Ogden 2007/01/22: Something that
 isn't spelled out anywhere that I know of, is when a topicref causes
 the topic content to be included in the output and when it doesn't.
    The TOC attribute will cause an item to be included in a TOC, but
@@ -40,39 +40,47 @@ DITA topic did not contain any such material.</draft-comment><dl>
 </dlentry><dlentry>
 <dt>topicref</dt>
 <dd><p>The &lt;topicref> elements are the basic elements of a map.
-A &lt;topicref> element can point to a DITA topic, DITA map, or to
-any resource that can be processed or linked to. They also can have
-a title, short description, and the same kind of prolog-level metadata
-that is available at the topic level. </p><p>The &lt;topicref> elements
-can be nested to create a hierarchy, which can be used to define a
-table of contents (TOC) for print output, online navigation, and parent/child
-links. Hierarchies can be annotated using the collection-type attribute
-to define a particular type of relationship, for example, for example
+A &lt;topicref> element can point to a DITA topic, DITA map, <ph
+rev="1.2.1">or to any non-DITA resource</ph>. They also can have a
+title, short description, and the same kind of prolog-level metadata
+that is <ph rev="1.2.1">available in topics</ph>. </p><p>The &lt;topicref>
+elements can be nested to create a hierarchy, which can be used to
+define a table of contents (TOC) for print output, online navigation,
+and parent/child links. Hierarchies can be annotated using the collection-type
+attribute to define a particular type of relationship, for example,
 a set of choices, a sequence, or a family. These collection-types
 can affect link generation, and they may be interpreted differently
 for different outputs.</p></dd>
 </dlentry><dlentry>
 <dt>reltable</dt>
-<dd><p>Relationship tables are defined with the &lt;reltable> element.
-Relationship tables can be used to define relationships among the
-topics in different cells of the same row. In a relationship table,
-the columns define common attributes or metadata for the topics in
-that column. The rows define relationships, with each cell representing
-a different role in the relationship. For example, a table with different
-columns for concepts, tasks, and reference topics could be used to
-define the relationship between a task and the topics that support
-it.</p><p rev="1.2">The &lt;relrow>, &lt;relcell>, &lt;relheader>,
-&lt;relcolspec> elements are used to define the components of the
-relationship table. Relationships defined in the relationship table
-also can be further refined by using the collection-type attribute.</p></dd>
+<dd><p rev="1.2.1">Relationship tables are defined with the &lt;reltable>
+element. Relationship tables can be used to define relationships between
+DITA topics or between DITA topics and non-DITA sources. In a relationship
+table, the columns define common attributes, metadata, or topic type
+for the resources referenced in that column. The rows define relationships
+between the resources referenced in different cells of the same row.</p><p
+rev="1.2">The &lt;relrow>, &lt;relcell>, &lt;relheader>, &lt;relcolspec>
+elements are used to define the components of the relationship table.
+Relationships defined in the relationship table also can be further
+refined by using the collection-type attribute.</p><draft-comment
+author="Kristen James Eberlein" time="6 July 2009">Here is the text
+that Elliot Kimber suggested in the first review:<p>A relationship
+table defines a set of relationships of a specific type among sets
+of topics or non-DITA resources. Each column in the table represents
+a specific role within the relationship type (e.g., "concept", "reference",
+and task columns in a table that establishes "related information"
+relationships") and defines common metadata for all topicrefs within
+the column. Each row of the table represents an instance of the relationship
+and each cell of the row contains topicrefs to the topics that play
+that column's row in the relationship instance.</p></draft-comment></dd>
 </dlentry><dlentry>
 <dt>topicgroup</dt>
 <dd>Groups or collections outside of a hierarchy or relationship table
 can be defined using the &lt;topicgroup> element, which is equivalent
-to a &lt;topicref> element with no href or navtitle attribute. Groups
-can be combined with hierarchies and relationship tables, for example,
-by including a &lt;topicgroup> element within a set of siblings in
-a hierarchy. or within a table cell.</dd>
+to a &lt;topicref> element with no href or <ph rev="1.2.1">navigation
+title</ph>. Groups can be combined with hierarchies and relationship
+tables, for example, by including a &lt;topicgroup> element within
+a set of siblings in a hierarchy or within a table cell.</dd>
 </dlentry><dlentry>
 <dt>metadata</dt>
 <dd>Most map-level elements, including the map itself, can contain
@@ -81,7 +89,8 @@ as described in <xref href="dita_spec_23_mapinher.dita"></xref>.</dd>
 </dlentry><dlentry>
 <dt>topichead</dt>
 <dd>The &lt;topichead> element can be used as a container; it is equivalent
-to a &lt;topicref> element with a navtitle but no href attribute.</dd>
+to a &lt;topicref> element with a navtitle but no <ph rev="1.2.1">navigation
+title</ph><?Pub Caret?>.</dd>
 </dlentry><dlentry rev="1.2">
 <dt>anchor</dt>
 <dd>The &lt;anchor> element provides an integration point that another
@@ -102,12 +111,8 @@ the referencing map to an end user.<draft-comment
 author="Kristen James Eberlein" time="16 June 2009">This is the content
 of the &lt;shortdesc> from the lang spec for the &lt;navref> topic.
 Can this material be conref'd to ensure consistency between the two
-specifications?<?Pub Caret?></draft-comment></dd>
-</dlentry></dl></p></section>
-<section rev="1.2"><title>Map group elements: New in DITA 1.2</title><p>DITA
-1.2 adds a new element to enable key definition. It also adds new
-elements to make it easier for information architects and authors
-to compose maps.<dl><dlentry>
+specifications?</draft-comment></dd>
+</dlentry><dlentry>
 <dt>keydef</dt>
 <dd>Enables authors to define keys. This element provides the same
 functionality as a &lt;topicref> element that defines a key, although
@@ -133,7 +138,7 @@ in another DITA map.</dd>
 <dd>Enables authors to define a map fragment that is pushed to the
 location defined by an anchor.</dd>
 </dlentry></dl><draft-comment author="Kristen James Eberlein"
-time="16 June 2009">Do we need to provide examples of how these new
+time="16 June 2009">Do we need to provide examples of how the new-for-1.2
 elements are used? Similar to extant example of how a relationship
 table generates links?</draft-comment></p></section>
 <example><title>Example of a simple map with a relationship table</title><draft-comment
@@ -189,4 +194,4 @@ the following linkages:</p><dl><dlentry>
 </dlentry></dl></example>
 </conbody>
 </concept>
-<?Pub *0000009294?>
+<?Pub *0000009672?>
