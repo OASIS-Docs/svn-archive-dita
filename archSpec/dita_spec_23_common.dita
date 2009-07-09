@@ -6,18 +6,19 @@
 <?Pub Inc?>
 <concept id="dita_spec_23_common" rev="1.1" xml:lang="en-us">
 <title>DITA map attributes and metadata</title>
-<shortdesc><ph rev="1.2.1"><?Pub Caret?>DITA maps and DITA topics
-share many common metadata attributes</ph>, but they also have additional
-attributes that are designed to control the way that relationships
-are interpreted for different output purposes.</shortdesc>
+<shortdesc><ph rev="1.2.1">DITA maps and DITA topics share many common
+metadata attributes</ph>, but they also have additional attributes
+that are designed to control the way that relationships are interpreted
+for different output purposes.</shortdesc>
 <conbody>
 <section id="sharedatt"><title>Attributes shared by DITA maps and
-DITA topics</title><p>DITA maps use the same metadata and reuse attributes
-that are used by DITA topics:<ul>
+DITA topics</title><p>DITA maps use the common metadata and reuse
+attributes that are used by DITA topics:<ul>
 <li>product, platform, audience, otherprops, rev, status, importance,
 xml:lang, translate</li>
 <li>id, conref</li>
 <li>props, base</li>
+<li rev="1.2.1">dir, search</li>
 </ul>DITA maps also use many of the same attributes that are used
 with link or xref elements in DITA topics:<ul>
 <li>format</li>
@@ -46,17 +47,18 @@ that is not already covered in the lang spec? If not, should it be
 removed or at least conref'd from the lang spec? How should the &lt;dlentry>
 elements be ordered?</draft-comment></p><dl><dlentry>
 <dt>collection-type</dt>
-<dd>The collection-type attribute specifies how a set of sibling &lt;topicref>
-elements relate to each other. The collection-type attribute is set
-on the parent element; it indicates whether to generate links among
-the siblings and what kind of links to generate (for example, next
-and previous links for a sequence, or sibling links for a family).
-The collection-type attribute also can indicate how the parent topic
-should link to its children (for example, showing the child links
-as a numbered list when the collection-type is sequence). Where the
-collection-type attribute is available on elements that cannot directly
-contain &lt;topicref> elements (such as &lt;reltable> and &lt;relcolspec>),
-the behavior of the attribute is reserved for future use.</dd>
+<dd>The collection-type attribute specifies how <ph rev="1.2.1">the
+children of a &lt;topicref> element relate to their parent and each
+other. This attribute, which is set on the parent element, typically
+is used by processors to determine how to generate navigation links
+in the rendered topics. For example, a collection-type value of "sequence"
+indicates that children of the specifying &lt;topicref> element represent
+an ordered sequence of topics; processors might add numbers to the
+list of children topics or generate next/previous links for online
+presentation.</ph> Where the collection-type attribute is available
+on elements that cannot directly contain elements (such as &lt;reltable>
+or &lt;relcolspec>), the behavior of the attribute is reserved for
+future use.</dd>
 </dlentry><dlentry>
 <dt>linking</dt>
 <dd><p><!--<draft-comment>Per Jeff Ogden comment 2007/01/22: updated list of
@@ -67,7 +69,7 @@ with wording - nice to have common linking patterns but don't want
 to limit implementers</draft-comment><draft-comment
 author="Kristen James Eberlein" time="16 June 2009">Michael, what
 did you have in mind here? </draft-comment>By default, the relationships
-between the topics that are referenced in a map are reciprocal: <ul>
+between the topics that are referenced in a map are reciprocal. :<ul>
 <li>Children topics link to parent topics and vice versa</li>
 <li>Next and previous topics in a sequence link to each other</li>
 <li>Topics in a family link to their sibling topics</li>
@@ -91,10 +93,15 @@ versa.</dd>
 <dt>linking="normal"</dt>
 <dd>Default value. It specifies that linking will be reciprocal (the
 topic will link to related topics, and they will link back to it).</dd>
-</dlentry></dl>You also can create links directly in a topic by using
-the &lt;xref> or &lt;link> elements, but in most cases map-based linking
-is preferable, because links in topics create dependencies between
-topics that can hinder reuse.</p></dd>
+</dlentry></dl>Authors also can create links directly in a topic by
+using the &lt;xref> or &lt;link> elements, but in most cases map-based
+linking is preferable, because links in topics create dependencies
+between topics that can hinder reuse.</p><p rev="1.2.1">Note that
+while the relationships between the topics that are referenced in
+a map are reciprocal, the relationships merely <i>imply</i> reciprocal
+links in generated output that includes links. The rendered navigation
+links are a function of the presentation style that is determined
+by the processor.</p></dd>
 </dlentry><dlentry>
 <dt>toc, navtitle, locktitle</dt>
 <dd><p>Authors can exclude entries from navigation output (such as
@@ -113,9 +120,13 @@ title set in the target topic.</p></dd>
 the topic should be included in printed output and search indexes.</dd>
 </dlentry><dlentry>
 <dt>chunk</dt>
-<dd>Authors can use the chunk attribute to specify that (when transformed)
-either multi-topic files are broken into smaller files or multiple
-individual topics are combined into a single file. There is no default
+<dd><ph rev="1.2.1">Authors can use the chunk attribute to specify
+that either multi-topic files are transformed into smaller files (for
+example, individual HTML files for each DITA topic) or multiple individual
+topics are combined into a single file. When the chunk attribute is
+specified on a &lt;topicref> element, the processor generates a new
+set of DITA topics that are chunked; these chunked files then are
+used as the input for the final processing.</ph> There is no default
 value for the chunk attribute, but a default for an entire map can
 be established by setting the chunk attribute on the map element.
 For a detailed description of the chunk attribute and its usage, see <xref
@@ -127,6 +138,21 @@ a duplicate version of the topic is created. The value of the copy-to
 attribute specifies the new file name and location. For information
 on how the copy-to attribute can be used with the chunk attribute,
 see <xref href="chunking.dita"></xref>.</dd>
+<dd><draft-comment>Review suggestion from Elliot Kimber:<p>Authors
+can use the copy-to attribute to specify that (when processed) a literal
+or virtual duplicate version of the topic is created. The value of
+the copy-to attribute specifies the new URL for the result topic by
+which the copy can be referenced for topicref, conref, and xref. For
+information on how the copy-to attribute can be used with the chunk
+attribute, see Chunking. In general, copy-to is a convenience for
+output processors that, by default, map topics to result components
+one-to-one, using the input topic's URL as a base for the result component's
+address (e.g., generating HTML pages from topics where the HTML page's
+base filename is the same as the input topic's base filename). However,
+the use of copy-to is not required simply to enable references to
+topics in a specific use context. That can be done using keys and
+keyref irrespective of how topics and result components are named
+or addressed.</p><?Pub Caret1?></draft-comment></dd>
 </dlentry><dlentry rev="1.2">
 <dt>processing-role</dt>
 <dd>The processing-role attribute specifies whether the topic referenced
@@ -142,7 +168,7 @@ element.</dd>
 not included in navigation or search results, nor is it rendered as
 a topic. This is the default value for the &lt;keydef> element.</dd>
 </dlentry></dl>If the processing-role attribute is not specified locally,
-the value cascades from ancestor topics.</dd>
+the value cascades from the <ph rev="1.2.1">closest ancestor</ph>.</dd>
 </dlentry><dlentry rev="1.2">
 <dt>scope</dt>
 <dd>The scope attribute identifies the closeness of the relationship
@@ -233,4 +259,4 @@ following linkages:<dl><dlentry>
 </dlentry></dl></p></example>
 </conbody>
 </concept>
-<?Pub *0000011262?>
+<?Pub *0000012940?>
