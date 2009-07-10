@@ -1,0 +1,136 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE reference PUBLIC "-//OASIS//DTD DITA Reference//EN"
+ "../../../dtd/reference.dtd">
+<?Pub Sty _display FontColor="red"?>
+<reference id="topicSubjectTable" rev="1.2" xml:lang="en-us">
+<title>topicSubjectTable</title>
+<shortdesc>The &lt;<keyword>topicSubjectTable</keyword>> element is
+a specialized relationship table which allows a map to use relationship
+tables to associate topics with subjects. In a &lt;topicSubjectTable>,
+the first column is reserved for references to content. Subsequent
+columns are reserved for subjects that classify the content, each
+column supplying the subjects for a different category as identified
+in the header. The table resembles a traditional relationship table
+in which the first column identifies the source and the other columns
+identify the targets, but the relationship reflects the subjects covered
+by the content rather than linking between documents.</shortdesc>
+<prolog><metadata>
+<keywords><indexterm>topicSubjectTable</indexterm></keywords>
+</metadata></prolog>
+<refbody>
+<section><note>In a traditional reltable, topics in any given column
+establish relationships with topics in every other cell of the same
+row. In a topic subject table, no relationship is implied between
+subjects in different cells of the same row.</note></section>
+<section id="contains" conref="../common/commonNavLibraryTable.dita#contentmodel-topicSubjectTable/contains" otherprops="contains"><title>Contains</title><p>The
+content model of this element may differ based on where it is used.
+Content model information is located here: <xref
+keyref="topicSubjectTable-contains"></xref></p></section>
+<section id="containedby" conref="../common/commonNavLibraryTable.dita#contentmodel-topicSubjectTable/containedby" otherprops="containedby"><title>Contained
+By</title><p>The parents of this element may differ based on where
+it is used. Content model information is located here: <xref
+keyref="topicSubjectTable-contained-by"></xref></p></section>
+<section id="inheritance" otherprops="inheritance"><title>Inheritance</title><p>+
+map/reltable classify-d/topicSubjectTable </p></section>
+<example id="example"><title>Example</title><p>The topic subject table
+below classifies topics with goals for retrieval and with operating
+systems for filtering. The map makes use of definitions in a subject
+scheme map, defined separately.</p><fig><title>Subject scheme map</title>
+<codeblock>&lt;subjectScheme>
+    &lt;hasKind>
+        &lt;subjectdef href="goalType.dita">
+            &lt;subjectdef href="performanceGoal.dita"/>
+            &lt;subjectdef href="reliabilityGoal.dita"/>
+        &lt;/subjectdef>
+        &lt;subjectdef href="operatingSystem.dita">
+            &lt;subjectdef href="linuxOS.dita"/>
+            &lt;subjectdef href="unixOS.dita"/>
+            &lt;subjectdef href="windowsOS.dita"/>
+        &lt;/subjectdef>
+    &lt;/hasKind>
+&lt;/subjectScheme></codeblock>
+</fig><fig><title>Topic subject table</title>
+<codeblock>&lt;map>
+...
+&lt;topicSubjectTable>
+  &lt;topicSubjectHeader>
+    &lt;topicCell type="task"/>
+    &lt;subjectCell>
+      &lt;topicsubject href="../controlledValues/goalType.dita"/>
+    &lt;/subjectCell>
+    &lt;subjectCell>
+      &lt;topicapply href="../controlledValues/operatingSystem.dita"/>
+    &lt;/subjectCell>
+  &lt;/topicSubjectHeader>
+  &lt;topicSubjectRow>
+    &lt;topicCell>
+      &lt;topicref href="webServerStart.dita" navtitle="Configuring cron for efficient startup"/>
+      &lt;topicref href="dbDisk.dita" navtitle="Allocating raw storage"/>
+    &lt;/topicCell>
+    &lt;subjectCell>
+      &lt;topicsubject href="../controlledValues/performanceGoal.dita"/>
+    &lt;/subjectCell>
+    &lt;subjectCell>
+      &lt;topicapply href="../controlledValues/linuxOS.dita"/>
+      &lt;topicapply href="../controlledValues/unixOS.dita"/>
+    &lt;/subjectCell>
+  &lt;/topicSubjectRow>
+  &lt;topicSubjectRow>
+    &lt;topicCell>
+      &lt;topicref href="webLogAnalyze.dita" navtitle="Analyzing web logs for service issues"/>
+      &lt;topicref href="webDenialService.dita" navtitle="Detecting denial-of-service attacks"/>
+    &lt;/topicCell>
+    &lt;subjectCell>
+      &lt;topicsubject href="../controlledValues/reliabilityGoal.dita"/>
+    &lt;/subjectCell>
+    &lt;subjectCell>
+      &lt;topicapply href="../controlledValues/linuxOS.dita"/>
+      &lt;topicapply href="../controlledValues/unixOS.dita"/>
+      &lt;topicapply href="../controlledValues/windowsOS.dita"/>
+    &lt;/subjectCell>
+  &lt;/topicSubjectRow>
+  ...
+&lt;/topicSubjectTable>
+&lt;/map></codeblock><?Pub Caret?>
+</fig></example>
+<section id="attributes"><title>Attributes</title><simpletable
+id="reltable_attr" relcolwidth="2* 3* 1* 1* 1*">
+<sthead>
+<stentry>Name</stentry>
+<stentry>Description</stentry>
+<stentry>Data Type</stentry>
+<stentry>Default Value</stentry>
+<stentry>Required?</stentry>
+</sthead>
+<strow
+conref="../common/commonLRdefs.dita#commonLRdefs/topicref-atts-no-toc">
+<stentry></stentry>
+<stentry></stentry>
+<stentry></stentry>
+<stentry></stentry>
+<stentry></stentry>
+</strow>
+<strow conref="../common/commonLRdefs.dita#commonLRdefs/univ-atts">
+<stentry></stentry>
+<stentry></stentry>
+<stentry></stentry>
+<stentry></stentry>
+<stentry></stentry>
+</strow>
+<strow conref="../common/commonLRdefs.dita#commonLRdefs/global-atts">
+<stentry></stentry>
+<stentry></stentry>
+<stentry></stentry>
+<stentry></stentry>
+<stentry></stentry>
+</strow>
+<strow conref="../common/commonLRdefs.dita#commonLRdefs/classonly">
+<stentry></stentry>
+<stentry></stentry>
+<stentry></stentry>
+<stentry></stentry>
+<stentry></stentry>
+</strow>
+</simpletable></section>
+</refbody>
+</reference>

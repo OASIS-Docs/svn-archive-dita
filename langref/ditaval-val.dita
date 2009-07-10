@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE reference PUBLIC "-//OASIS//DTD DITA Reference//EN"
+ "reference.dtd">
+<?Pub Sty _display FontColor="red"?>
+<?Pub Inc?>
+<reference id="ditaval-val" xml:lang="en-us">
+<title>val</title>
+<shortdesc>&lt;val> is the root element of a ditaval file.</shortdesc>
+<prolog><metadata>
+<keywords><indexterm>DITAVAL elements<indexterm>val (root element)</indexterm></indexterm>
+</keywords>
+</metadata></prolog>
+<refbody>
+<section otherprops="contains"><title>Contains</title><p><xref
+href="ditaval-style-conflict.dita">style-conflict</xref> (<i>optional</i>)
+then (<xref href="ditaval-prop.dita">prop</xref> <i>or</i> <xref
+href="ditaval-revprop.dita">revprop</xref>) (<i>any number</i>)</p></section>
+<example id="example" rev="1.2"><title>Example</title><fig><title>Sample
+DITAVAL file</title>
+<codeblock>&lt;val>
+   &lt;style-conflict backcolor="red"/>
+   &lt;prop action="include" att="audience" val="everybody"/>
+   &lt;prop action="flag" att="product" val="YourProd" backcolor="purple"/>
+   &lt;prop action="flag" att="product" backcolor="blue"
+         color="yellow" style="underline" val="MyProd">
+      &lt;startflag imageref="startflag.jpg">
+        &lt;alt-text>This is the start of my product info&lt;/alt-text>
+      &lt;/startflag>
+      &lt;endflag imageref="endflag.jpg">
+        &lt;alt-text>This is the end of my product info&lt;/alt-text>
+      &lt;/endflag>
+   &lt;/prop>
+   &lt;revprop action="flag" val="1.2"/>
+&lt;/val></codeblock>
+<p>This ditaval sample performs the following actions:<ul>
+<li>Elements with audience="everybody" are included without change.</li>
+<li>Elements with product="YourProd" get a background color of purple.</li>
+<li>Elements with product="MyProd" get the following actions:<ul>
+<li>The image startflag.jpg is placed at the start of the element.</li>
+<li>The image endflag.jpg is placed at the end of the element.</li>
+<li>The element gets a background color of blue.</li>
+<li>The text in the element appears in yellow, and is underlined.</li>
+</ul></li>
+<li>Elements marked with rev="1.2" are flagged with the default revision
+flags, which are implementation dependent.</li>
+<li>When there are conflicts - such as if an element is marked with
+product="MyProd YourProd" - it will be flagged with a background color
+of red.</li>
+</ul></p><?Pub Caret?>
+</fig></example>
+</refbody>
+</reference>

@@ -1,0 +1,118 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE reference PUBLIC "-//OASIS//DTD DITA Reference//EN"
+ "../../../dtd/reference.dtd">
+<?Pub Sty _display FontColor="red"?>
+<reference id="enumerationdef" rev="1.2" xml:lang="en-us">
+<title>enumerationdef</title>
+<shortdesc>The &lt;<keyword>enumerationdef</keyword>> element identifies
+one attribute and one or more categories that contain the controlled
+values for the enumeration. The type attribute has a default value
+of keys.</shortdesc>
+<prolog><metadata>
+<keywords><indexterm>enumerationdef</indexterm></keywords>
+</metadata></prolog>
+<refbody>
+<section><p>When the &lt;<keyword>enumerationdef</keyword>> element
+contains an &lt;<keyword>elementdef</keyword>> element, the enumeration
+only applies to the specified element. When there is no &lt;<keyword>elementdef</keyword>>
+element, the enumeration is bound to the attribute in all elements.</p><note>An
+enumeration can specify an empty category without children. In this
+case, no value is valid for the attribute.</note><note>Whether an
+attribute takes a single value or multiple values from the enumeration
+is part of the structural definition of the element controlled by
+the DTD or XML Schema. That is, an attribute which is defined as CDATA
+may take multiple values, while an attribute defined as NMTOKEN may
+take only one.</note></section>
+<section id="contains" conref="../common/commonNavLibraryTable.dita#contentmodel-enumerationdef/contains" otherprops="contains"><title>Contains</title><p>The
+content model of this element may differ based on where it is used.
+Content model information is located here: <xref
+keyref="enumerationdef-contains"></xref></p></section>
+<section id="containedby" conref="../common/commonNavLibraryTable.dita#contentmodel-enumerationdef/containedby" otherprops="containedby"><title>Contained
+By</title><p>The parents of this element may differ based on where
+it is used. Content model information is located here: <xref
+keyref="enumerationdef-contained-by"></xref></p></section>
+<section id="inheritance" otherprops="inheritance"><title>Inheritance</title><p>-
+map/topicref subjectScheme/enumerationdef </p></section>
+<example conref="subjectScheme.dita#subjectScheme/example" id="example"></example>
+<example><title>Example: how hierarchies affect filtering</title><p>In
+the following sample, there are subcategories within the general "os"
+category.</p><codeblock>&lt;subjectScheme>
+  &lt;subjectdef keys="os" navtitle="Operating system">
+    &lt;subjectdef keys="linux" navtitle="Linux">
+      &lt;subjectdef keys="redhat" navtitle="RedHat Linux"/>
+      &lt;subjectdef keys="suse"   navtitle="SuSE Linux"/>
+    &lt;/subjectdef>
+    &lt;subjectdef keys="mswin" navtitle="Windows"/>
+    &lt;subjectdef keys="zos"   navtitle="z/OS"/>
+  &lt;/subjectdef>
+  &lt;enumerationdef>
+    &lt;attributedef name="platform"/>
+    &lt;subjectdef keyref="os"/>
+  &lt;/enumerationdef>
+&lt;/subjectScheme></codeblock><p>The following values are valid on
+the platform attribute: os, linux, redhat, suse, mswin, zos. As a
+result, the values could be used in this way: <codeblock>&lt;p platform="linux">You must set up a cron job to ...&lt;/p>
+&lt;p platform="redhat">To set up the cron job, ...&lt;/p></codeblock></p><p>This
+hierarchical enumeration affects filtering and flagging as follows:<ul>
+<li>    When filtering includes or excludes Linux explicitly and doesn't
+identify RedHat explicitly, processes should also apply the filtering
+operation to the RedHat content because RedHat is a special kind of
+Linux.</li>
+<li>When filtering includes RedHat explicitly and doesn't explicitly
+exclude Linux, processes should include the general Linux content
+because the general Linux content applies to RedHat Linux.</li>
+<li>When filtering excludes RedHat explicitly and doesn't explicitly
+include or exclude Linux, processes should include the general Linux
+content because the exclusion doesn't necessarily apply to other kinds
+of Linux.</li><?Pub Caret?>
+<li>When flagging is set explicitly for Linux but isn't set explicitly
+for RedHat, processes should also apply the Linux flag to the RedHat
+content because RedHat is a special kind of Linux.</li>
+</ul></p></example>
+<section id="attributes"><title>Attributes</title><simpletable
+id="attribute_table" relcolwidth="2* 3* 1* 1* 1*">
+<sthead>
+<stentry>Name</stentry>
+<stentry>Description</stentry>
+<stentry>Data Type</stentry>
+<stentry>Default Value</stentry>
+<stentry>Required?</stentry>
+</sthead>
+<strow conref="../common/commonLRdefs.dita#commonLRdefs/id-atts">
+<stentry></stentry>
+<stentry></stentry>
+<stentry></stentry>
+<stentry></stentry>
+<stentry></stentry>
+</strow>
+<strow conref="../common/commonLRdefs.dita#commonLRdefs/status">
+<stentry></stentry>
+<stentry></stentry>
+<stentry></stentry>
+<stentry></stentry>
+<stentry></stentry>
+</strow>
+<strow conref="../common/commonLRdefs.dita#commonLRdefs/base">
+<stentry></stentry>
+<stentry></stentry>
+<stentry></stentry>
+<stentry></stentry>
+<stentry></stentry>
+</strow>
+<strow conref="../common/commonLRdefs.dita#commonLRdefs/global-atts">
+<stentry></stentry>
+<stentry></stentry>
+<stentry></stentry>
+<stentry></stentry>
+<stentry></stentry>
+</strow>
+<strow conref="../common/commonLRdefs.dita#commonLRdefs/classandout">
+<stentry></stentry>
+<stentry></stentry>
+<stentry></stentry>
+<stentry></stentry>
+<stentry></stentry>
+</strow>
+</simpletable></section>
+</refbody>
+</reference>

@@ -1,0 +1,101 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE reference PUBLIC "-//OASIS//DTD DITA Reference//EN"
+ "../../../dtd/reference.dtd">
+<?Pub Sty _display FontColor="red"?>
+<reference id="anchor" xml:lang="en-us">
+<title>anchor</title>
+<shortdesc rev="1.1">The &lt;<keyword>anchor</keyword>&gt; element
+provides an integration point that another map can point to in order
+to insert its navigation into the current navigation tree. For those
+familiar with Eclipse help systems, this serves the same purpose as
+the &lt;anchor&gt; element in that system. It may not be supported
+for all output formats.</shortdesc>
+<prolog><metadata>
+<keywords><indexterm>anchor</indexterm><indexterm>map reference anchor
+point</indexterm><indexterm>Map elements<indexterm>anchor</indexterm></indexterm>
+</keywords>
+</metadata></prolog>
+<refbody>
+<section>The &lt;anchor> element is typically used to allow integration
+of run-time components. For build-time integration, you can instead
+use the conref attribute on an element inside the map (for example,
+a topicref) to pull in content from a matching element (for example,
+another topicref) in another map.</section>
+<section id="contains" conref="../common/commonNavLibraryTable.dita#contentmodel-anchor/contains" otherprops="contains"><title>Contains</title><p>The
+content model of this element may differ based on where it is used.
+Content model information is located here: <xref keyref="anchor-contains"></xref></p></section>
+<section id="containedby" conref="../common/commonNavLibraryTable.dita#contentmodel-anchor/containedby" otherprops="containedby"><title>Contained
+By</title><p>The parents of this element may differ based on where
+it is used. Content model information is located here: <xref
+keyref="anchor-contained-by"></xref></p></section>
+<section id="inheritance" otherprops="inheritance"><title>Inheritance</title><p>-
+map/anchor </p></section>
+<example id="example" rev="1.2"><?Pub Caret?><title>Example</title>In
+this example, an anchor is defined with an ID of "a1". <codeblock>&lt;map&gt;
+  &lt;title>MyComponent tasks&lt;/title>
+  &lt;topicref navtitle="Start here" href="start.dita" toc="yes"&gt;
+    &lt;navref mapref="othermap2.ditamap"/&gt;
+    &lt;navref mapref="othermap3.ditamap"/&gt;
+    &lt;anchor id="a1"/&gt;
+  &lt;/topicref&gt;
+&lt;/map&gt;</codeblock>The id on &lt;anchor> can be referenced by
+the anchorref attribute on another map's &lt;map> element. For example,
+the map to be integrated at that spot would be defined as follows.<codeblock>&lt;map anchorref="a1">
+  &lt;title>This map is pulled into the MyComponent task map&lt;/title>
+  ...
+&lt;/map></codeblock></example>
+<section id="attributes"><title>Attributes</title><simpletable
+id="anchor_attr" relcolwidth="2* 3* 1* 1* 1*">
+<sthead>
+<stentry>Name</stentry>
+<stentry>Description</stentry>
+<stentry>Data Type</stentry>
+<stentry>Default Value</stentry>
+<stentry>Required?</stentry>
+</sthead>
+<strow conref="../common/commonLRdefs.dita#commonLRdefs/id-anchor">
+<stentry></stentry>
+<stentry></stentry>
+<stentry></stentry>
+<stentry></stentry>
+<stentry></stentry>
+</strow>
+<strow conref="../common/commonLRdefs.dita#commonLRdefs/conref">
+<stentry></stentry>
+<stentry></stentry>
+<stentry></stentry>
+<stentry></stentry>
+<stentry></stentry>
+</strow>
+<strow conref="../common/commonLRdefs.dita#commonLRdefs/select-atts">
+<stentry></stentry>
+<stentry></stentry>
+<stentry></stentry>
+<stentry></stentry>
+<stentry></stentry>
+</strow>
+<strow
+conref="../common/commonLRdefs.dita#commonLRdefs/localization-atts">
+<stentry></stentry>
+<stentry></stentry>
+<stentry></stentry>
+<stentry></stentry>
+<stentry></stentry>
+</strow>
+<strow conref="../common/commonLRdefs.dita#commonLRdefs/global-atts">
+<stentry></stentry>
+<stentry></stentry>
+<stentry></stentry>
+<stentry></stentry>
+<stentry></stentry>
+</strow>
+<strow conref="../common/commonLRdefs.dita#commonLRdefs/classandout">
+<stentry></stentry>
+<stentry></stentry>
+<stentry></stentry>
+<stentry></stentry>
+<stentry></stentry>
+</strow>
+</simpletable></section>
+</refbody>
+</reference>
