@@ -3,64 +3,65 @@
 <!DOCTYPE concept PUBLIC "-//OASIS//DTD DITA Concept//EN"
  "concept.dtd">
 <?Pub Sty _display FontColor="red"?>
-<concept id="topicMapMeta" rev="1.1" xml:lang="en-us">
-<title>Topic properties in topics and maps</title>
-<abstract><shortdesc>The properties of a topic (including metadata
-attributes and metadata elements) can be specified either at the map
-or topic-level</shortdesc><draft-comment author="Kristen James Eberlein"
-rev="16 June 2009">What do we mean here by "topic properties"? We
-are talking about metadata, but what else as well?</draft-comment></abstract>
+<concept id="topicMapMeta" rev="1.2.1" xml:lang="en-us">
+<title>Metadata in maps and topics</title>
+<abstract><shortdesc>Topic metadata can be specified either at the
+map or in the topics. By default, metadata in the DITA map supplements
+or overrides metadata specified at the topic level, unless the lockmeta
+attribute of the &lt;topicref> element is set to "no."</shortdesc></abstract>
 <conbody>
-<section><title><ph id="1.2">Specifying topic properties</ph></title><p>If
-a property is set at both the map and topic level , the map properties
-are additive if the property (such as the audience type) takes a list
-of values. If the property (such as the importance) takes a single
-value, the property set at the map level overrides the property set
-within the DITA topic.</p><p>DITA offers authors several levels at
-which they can specify topic properties:<dl><dlentry>
-<dt>Within the DITA topic</dt>
-<dd>Within a topic, properties can be expressed using <xref
-href="metadataAttr.dita">metadata attributes</xref> on the topic element
-or using <xref href="pubMetaElem.dita">publication</xref>, <xref
-href="mgmtMetaElem.dita">management</xref>, or <xref
-href="metaQualElem.dita">metadata</xref> elements in the topic prolog.<draft-comment
-author="Kristen James Eberlein" rev="16 June 2009">Are these in-line
-cross references necessary? And aren't all of these elements metadata
-elements?</draft-comment></dd>
+<section><title><ph id="1.2">Where metadata about topics can be specified</ph></title><p></p><p>DITA
+offers authors several levels at which they can specify information
+about topics:<dl><dlentry>
+<dt>DITA map: Attributes of the &lt;topicref> element</dt>
+<dd>At the map level, properties can be set as attributes of the &lt;topicref>
+element. </dd>
 </dlentry><dlentry>
-<dt>Attributes or child elements of the &lt;topicref> element</dt>
-<dd>At the map level, properties can be set as attributes or child
-elements of the &lt;topicref> element. <ph>The metadata elements in
-a map are the same as those in a topic, although they may be in a
-different order. The map metadata also includes a short description
-and alternate titles, which can override their equivalents in the
-content. In sum, the map can override or supplement everything about
-a topic except its content (in the topic's body element) and primary
-title.</ph><draft-comment author="Kristen James Eberlein"
-time="16 June 2009">This is not how &lt;shortdesc> functions at the
-map level, at least in the processing done by IDWB (IBM's internal
-tool) – I haven't run tests using the DITA OT 1.5. Within IDWB, the
-&lt;shortdesc> set at the map level only overrides the content of
-&lt;shortdesc> set at the topic-level for auto-generated links.</draft-comment></dd>
+<dt>DITA map: Metadata elements</dt>
+<dd>At the map level, properties can be set by using metadata elements.
+The metadata elements are authored within a &lt;topicmeta> element,
+which associates metadata with the &lt;topicref> or other element
+that contains it, plus the other children of that element. Because
+the topics in a branch of the hierarchy typically have some common
+subjects or properties, this is a convenient mechanism to set properties
+for a set of topics. For example, the &lt;topicmeta> element in a &lt;relcolspec>
+can associate metadata with all the topics that are referenced in
+the &lt;reltable> column.</dd>
+<dd>The metadata elements in a map are the same as those in a topic,
+although they may be in a different order. The map metadata elements
+also include a short description and alternate titles; <ph rev="1.2.1">the
+alternate titles</ph> can override their equivalents in the topic.
+In sum, the map can override or supplement everything about a topic
+except its <ph rev="1.2.1">primary title, short description, and body
+content</ph>.<!--<p>At the map level, properties also can be set on ancestor elements
+of the &lt;topicref> element. </p>--></dd>
 </dlentry><dlentry>
-<dt>Attributes or child elements of a ancestor topic</dt>
-<dd><p>At the map level, properties can be set on container or ancestor
-elements of the &lt;topicref> element. Because the topics in a branch
-of the hierarchy typically have some common subjects or properties,
-this is a convenient mechanism to set properties for a set of topics.</p><p>The
-metadata elements are authored within a &lt;topicmeta> element, which
-associates metadata with the &lt;topicref> or other element that contains
-it, plus the other children of that element. For example, the &lt;topicmeta>
-element in a &lt;relcolspec> can associate metadata with all the topics
-that are referenced in the &lt;reltable> column. </p></dd>
+<dt>DITA topic</dt>
+<dd>Within a topic, authors can either set metadata attributes on
+the root element or add metadata elements in the &lt;prolog> element.</dd>
 </dlentry></dl></p></section>
-<example><title>Example of audience metadata in prolog and body</title><p>At
+<section><title>How metadata set at both the map and topic level is
+handled</title><p>By default, metadata in the DITA map supplements
+or overrides metadata specified at the topic level, unless the lockmeta
+attribute of the &lt;topicref> element is set to "no." If metadata
+is set at both the map and topic level, it is additive if the property
+(such as the audience type) takes a list of values. If the property
+(such as the importance) takes a single value, the property set at
+the map level overrides the property set within the DITA topic.</p><p
+rev="1.2.1">An exception to the rule of how metadata specified by
+the &lt;topicmeta> is propagated is the &lt;navtitle> element. The
+content of the &lt;navtitle> element is only used as a navigation
+title when the locktitle attribute of the parent &lt;topicref> element
+is set to "yes".</p><?Pub Caret1?></section>
+<example><title>Example: Audience metadata in prolog and body</title><draft-comment
+author="Kristen James Eberlein" time="14 July 2009">Do we need examples
+that illustrate what is discussed earlier in this topic? The extant
+example really illustrates an edge case, rather than the basic principles.</draft-comment><p>At
 the topic level, the content of the prolog metadata elements can provide
 more information about the values that are used for attributes on
 the elements in the body of the DITA topic. However, prolog metadata
 and attribute metadata also can be used and expressed independently.
-The coordination shown here is possible but is not required.<!--<draft-comment>per Jeff Ogden comment 2007/01/22, deleted some extra
-preamble that muddied the issue here</draft-comment>--></p><codeblock>&lt;prolog>
+The coordination shown here is possible but is not required.</p><codeblock>&lt;prolog>
   &lt;metadata>
     &lt;audience name="AdminNovice"
               type="administrator"
@@ -77,23 +78,6 @@ associated with the audience element with the same name, which gives
 authors and processes more information about the audience in question:
 in this case, that the "AdminNovice" audience consists of administrators
 who are customizing and who are new at it.</p></example>
-<section><title>Shared metadata elements, and the lockmeta attribute</title><p>By
-default, metadata in the DITA map supplements or overrides metadata
-specified at the topic level. If the lockmeta attribute of the &lt;topicref>
-element is set to "no", then the metadata in the map does not take
-precedence over the metadata in the topic, and conflicts are resolved
-in favor of the topic.</p><!--<p><draft-comment>Jeff Ogden 2007/01/22: Something that always confuses
-me when I read this is what topicmeta applies to.  Does topicmeta
-apply to the topicrefs that are contained within the same element
-as the topicmeta and not to the topicref that contains the topicmeta
-or does it apply to the containing topicref as well?  How do you oerrid
-the meta data for a single topicref and its contents, but not other
-peer topicrefs?</draft-comment><draft-comment>MP response: added clarifying
-para below.</draft-comment>In a map, metadata elements are authored
-within a &lt;topicmeta> element, which associates metadata with the &lt;topicref>
-or other element that contains it, plus the other children of that
-element. For example, &lt;topicmeta> in a &lt;relcolspec> can associate
-metadata with all the topics referenced in a &lt;reltable> column. </p>--></section>
 </conbody>
-</concept><?Pub Caret1?>
-<?Pub *0000005958?>
+</concept>
+<?Pub *0000004621?>

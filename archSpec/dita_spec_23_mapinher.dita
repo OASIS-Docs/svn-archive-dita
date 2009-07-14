@@ -2,20 +2,46 @@
 <!--Arbortext, Inc., 1988-2008, v.4002-->
 <!DOCTYPE concept PUBLIC "-//OASIS//DTD DITA Concept//EN"
  "concept.dtd">
-<concept id="dita_spec_23_mapinher" rev="1.1" xml:lang="en-us">
-<title>Inheritance of attributes and metadata in maps</title>
-<shortdesc>Some of the attributes and metadata in a map can be inherited
-based on the structures in the map.</shortdesc>
+<concept id="dita_spec_23_mapinher" rev="1.2.1" xml:lang="en-us">
+<title><ph rev="1.2.1">Propagation of attributes and metadata throughout
+a map</ph></title>
+<shortdesc>Certain map-level attributes and metadata elements are
+propagated throughout the map. This facilitates attribute and metadata
+management.</shortdesc>
 <conbody>
-<p><draft-comment author="Kristen James Eberlein" time="16 June 2009">I
-have changed some but not all of the vocabulary in this topic to use
-the term cascade rather than inherit. Open questions:<ul>
-<li>Where do we define the term "cascade" in this document?</li>
-<li>There is a lot of content in this topic, despite the fact that
-it is a parent of two other topics.</li>
-</ul></draft-comment>Inheritance is additive except where this would
-cause a conflict. When there is a conflict, the most-specific value
-– the value defined closest to the  &lt;topicref> element – takes
+<p>To apply attributes and metadata to the entire map, information
+architects can define them at the map level by setting attributes
+on the &lt;map> element and adding a &lt;topicmeta> element as a child
+of the &lt;map> element. If the attributes and metadata cascade, they
+then are propagated throughout the map. Attributes and metadata also
+can be applied at any point in the map hierarchy, relationship table,
+or group. Relationship tables can be particularly useful for attribute
+and metadata management, since the values can be applied to entire
+columns or rows as well as individual cells.</p>
+<section><title>Attributes and metadata that cascade</title><p>The
+following attributes and metadata elements <ph rev="1.2">cascade</ph>:<dl>
+<dlentry>
+<dt>Attributes</dt>
+<dd><ul>
+<li>audience, platform, product, otherprops, rev</li>
+<li>props and any attribute specialized from props</li>
+<li>linking, toc, print, search</li>
+<li>format, scope, type</li>
+<li>xml:lang, dir, translate</li>
+<li rev="1.2.1">chunk</li>
+<li rev="1.2">processing-role</li>
+</ul></dd>
+</dlentry><dlentry>
+<dt>Metadata elements</dt>
+<dd><ul>
+<li>author, source, publisher, copyright, critdates, permissions</li>
+<li>audience, category, prodinfo, othermeta</li>
+</ul></dd>
+</dlentry></dl></p></section>
+<section><title>Rules for cascading in the map</title><p><ph rev="1.2.1">Cascading
+is additive for attributes and metadata elements that accept multiple
+values. For attributes that take a single value</ph>, the most-specific
+value – the value defined closest to the &lt;topicref> element – takes
 effect. In a relationship table, row-level metadata is considered
 more specific than column-level metadata, as shown in the following
 containment hierarchy:<ul>
@@ -35,54 +61,16 @@ specific)<ul>
 </ul></li>
 </ul></li>
 </ul></li>
-</ul></p>
-<p>The following attributes and metadata elements <ph rev="1.2">cascade</ph>:<dl>
-<dlentry>
-<dt>Attributes</dt>
-<dd><ul>
-<li>audience, platform, product, otherprops, rev</li>
-<li>props and any attribute specialized from props</li>
-<li>linking, toc, print, search</li>
-<li>format, scope, type</li>
-<li>xml:lang, dir, translate</li>
-<li rev="1.2.1">chunk</li>
-<li rev="1.2">processing-role</li>
-</ul></dd>
-</dlentry><dlentry>
-<dt>Metadata elements</dt>
-<dd><ul>
-<li>author, source, publisher, copyright, critdates, permissions</li>
-<li>audience, category, prodinfo, othermeta</li>
-</ul></dd>
-</dlentry></dl></p>
-<p>To apply attributes and metadata to the entire map, authors can
-define them at the map level by setting attributes on the &lt;map>
-element and adding a &lt;topicmeta> element as a child of the &lt;map>
-element. These attribute and metadata also can be applied at any point
-in the hierarchy, relationship table, or group. Relationship tables
-can be particularly useful for attribute and metadata management,
-since the values can be applied to entire columns or rows as well
-as individual cells.<!--<draft-comment>Comment from Jeff Ogden 2007/01/22: Is there a description
-of how conflicts are resolved?  A conflict between the type attribute
-value on a topicref and the actual type of a DITA topic.  A conflict
-between the type attribute on different topicrefs.  The same question
-for other topicref attributes: format, scope, ....</draft-comment><draft-comment>MP
-response: conflict between type on topicref and type of target should
-result in a warning when detected - effectively if someone sets type
-explicitly on a local link, it's like putting an assertion in code
-- you're doing it so you can find out when you're wrong. That should
-be in the language spec if it's not. Conflicts between topicrefs are
-resolved through inheritance as above - not sure I'm getting the question
-right, but hoping we can address for 1.2.</draft-comment>--></p>
-<p><!--Specifying a value for the chunk attribute on a map establishes a
-default value for chunking that applies to the entire map. This default
-value then can be overridden by chunk attributes set at more specific
-elements in the DITA map.--><?Pub Caret?><!--<draft-comment>MP: Added per chunk specification update sent to TC
-list 2007/02/12</draft-comment>--><draft-comment
-author="Kristen James Eberlein" time="16 June 2009">This &lt;p> originally
-began with the following clause: "While the chunk attribute no longer
-inherits a value from containers (new with DITA 1.1), ..." I have
-no idea what was intended here.</draft-comment></p>
+</ul><draft-comment author="Kristen James Eberlein" time="14 July 2009">Would
+a graphic better communicate what we are trying to do with an &lt;ul>?</draft-comment></p><p>Specifying
+a value for the chunk attribute on a map establishes a default value
+for chunking that applies to the entire map. This default value then
+can be overridden by chunk attributes set on more specific elements
+in the DITA map.<!--MP: Added per chunk specification update sent to TC list 2007/02/12--><draft-comment
+author="Kristen James Eberlein" time="14 July 2009">Can we remove
+the above paragraph about the chunk attribute? It does not seem necessary,
+as the chunk attribute behaves according to the general principles
+explicated.<?Pub Caret?></draft-comment></p></section>
 </conbody>
 </concept>
-<?Pub *0000004259?>
+<?Pub *0000003479?>

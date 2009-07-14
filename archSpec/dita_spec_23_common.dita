@@ -5,7 +5,7 @@
 <?Pub Sty _display FontColor="red"?>
 <?Pub Inc?>
 <concept id="dita_spec_23_common" rev="1.1" xml:lang="en-us">
-<title>DITA map attributes and metadata</title>
+<title><ph rev="1.2.1">DITA map attributes</ph></title>
 <shortdesc><ph rev="1.2.1">DITA maps and DITA topics share many common
 metadata attributes</ph>, but they also have additional attributes
 that are designed to control the way that relationships are interpreted
@@ -114,14 +114,16 @@ relationship tables are excluded.</dd>
 a navigation title (that is, a shorter version of the title for use
 in the navigation).</ph> By default, the navtitle attribute is ignored;
 it serves only to help the author keep track of the title of the topic.<note
-rev="1.2.1">The navtitle attribute is deprecated in favor of the &lt;navtitle>
-element. When both a &lt;navtitle> element and a navtitle attribute
-are specified, the navtitle element should be used.</note></dd>
-</dlentry><dlentry><?Pub Caret?>
+id="deprecated_navtitle_attribute" rev="1.2.1">The navtitle attribute
+is deprecated in favor of the &lt;navtitle> element. When both a &lt;navtitle>
+element and a navtitle attribute are specified, the navtitle element
+should be used.</note></dd>
+</dlentry><dlentry>
 <dt>locktitle</dt>
 <dd rev="1.2.1">Authors can set the locktitle attribute to "yes."
-This specifies that processors should use the navtitle attribute for
-a navigation title.</dd>
+This specifies that processors should use the content of the &lt;navtitle>
+element or the navtitle attribute for a navigation title.<note
+conref="#dita_spec_23_common/deprecated_navtitle_attribute"></note></dd>
 </dlentry><dlentry>
 <dt>print, search</dt>
 <dd>Authors can set attributes on a &lt;topicref> to indicate whether
@@ -178,26 +180,7 @@ not included in navigation or search results, nor is it rendered as
 a topic. This is the default value for the &lt;keydef> element.</dd>
 </dlentry></dl>If the processing-role attribute is not specified locally,
 the value cascades from the <ph rev="1.2.1">closest ancestor</ph>.</dd>
-</dlentry><dlentry rev="1.2">
-<dt>scope</dt>
-<dd>The scope attribute identifies the closeness of the relationship
-between the current document and the target resource. <ul>
-<li>Set scope to local when the resource is part of the current set
-of content.</li>
-<li>Set scope to peer when the resource is part of the current set
-of content but is not accessible at build time. An implementation
-may choose to open such resources in the same browser window to distinguish
-them from those with scope set to external.</li>
-<li>Set scope to external when the resource is not part of the current
-information set and should open in a new browser window.</li>
-<li>See Using the -dita-use-conref-target value for more information
-on -dita-use-conref-target.</li>
-</ul>     If no value is specified, but the attribute is specified
-on an ancestor within a map or within the related-links section, the
-value will inherit from the closest ancestor. The processing default
-is local.<draft-comment author="Kristen James Eberlein"
-rev="16 June 2009">Above content pulled verbatim from the lang spec.</draft-comment></dd>
-</dlentry></dl></section>
+</dlentry></dl><?Pub Caret1?></section>
 <example><title><ph rev="1.2">How the collection-type and linking
 attributes work in a relationship table</ph></title><draft-comment
 author="Kristen James Eberlein" rev="16 June 2009">I moved the following
@@ -268,4 +251,4 @@ following linkages:<dl><dlentry>
 </dlentry></dl></p></example>
 </conbody>
 </concept>
-<?Pub *0000013303?>
+<?Pub *0000012362?>
