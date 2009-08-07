@@ -2,7 +2,7 @@
 <!DOCTYPE concept PUBLIC "-//OASIS//DTD DITA Concept//EN" "http://docs.oasis-open.org/dita/v1.1/OS/dtd/concept.dtd">
 <concept
   id="conceptId">
-  <title>Constraints domain module XML schema design pattern</title>
+  <title>Constraints domain module XSD coding requirements</title>
   <prolog>
     <author>W. Eliot Kimber</author>
   </prolog>
@@ -11,20 +11,21 @@
       vocabulary module.</p>
     <section>
       <title>Requirements for constraint definition modules</title>
-      <p>Topic and map type constraint modules should be named "<varname>qualifier</varname><varname
-          >tagname</varname>Constraints.xsd", where <varname>qualifier</varname> is specific to the
-        constraints module and characterizes it, e.g. "strict", "requiredTitle", etc. and <varname
-          >tagname</varname> is the name of the element type to which the constraints apply, e.g.
-        "topic", "p", "myNewTopicType", etc.</p>
-      <p>Domain constraint modules should be named "<varname>qualifier</varname><varname
-          >domain</varname>DomainConstraints.xsd", where <varname>qualifier</varname> is specific to
-        the constraints module and characterizes it, e.g. "strict", "requiredTitle", etc. and
-          <varname>domain</varname> is the name of the domain to which the constraints apply, e.g.
-        "hi-d", "pr-d", "mydomain-d", etc.</p>
+      <p>Topic and map type constraint modules <keyword>should</keyword> be named "<varname
+          >qualifier</varname><varname>tagname</varname>Constraints.xsd", where <varname
+          >qualifier</varname> is specific to the constraints module and characterizes it, e.g.
+        "strict", "requiredTitle", etc. and <varname>tagname</varname> is the name of the element
+        type to which the constraints apply, e.g. "topic", "p", "myNewTopicType", etc.</p>
+      <p>Domain constraint modules <keyword>should</keyword> be named "<varname
+          >qualifier</varname><varname>domain</varname>DomainConstraints.xsd", where <varname
+          >qualifier</varname> is specific to the constraints module and characterizes it, e.g.
+        "strict", "requiredTitle", etc. and <varname>domain</varname> is the name of the domain to
+        which the constraints apply, e.g. "hi-d", "pr-d", "mydomain-d", etc.</p>
       <p>For each extension element type in the base vocabulary module whose content model or
-        attributes are to be constrained in the constraint module, there must be a xs:redefine
-        element that defines the restricted content model for the base element. Attributes for an
-        element type can be constrained as part of the redefinition of the complex type.</p>
+        attributes are to be constrained in the constraint module, there <keyword>must</keyword> be
+        a xs:redefine element that defines the restricted content model for the base element.
+        Attributes for an element type <keyword>may</keyword> be constrained as part of the
+        redefinition of the complex type.</p>
       <fig>
         <title>strictTopicConstraint.xsd</title>
         <desc>This module implements constraints on the &lt;topic> element.</desc>
@@ -54,12 +55,13 @@
 </xs:redefine>
 ...]]></codeblock>
       </fig>
-      <p>For selective restriction there must be a group with a subset list of extension elements
-        for a domain in a reusable constraints module. The group name should be named "<varname
-          >qualifier</varname><varname>domain</varname>-c-<varname>tagname</varname>" where <varname
-          >qualifier</varname> is a for the constraint vocabulary constraint module file, <varname
-          >domain</varname> is the name of the domain, map, or topic being constrained, and <varname
-          >tagname</varname> is the name of the extension element being restricted.</p>
+      <p>For selective restriction there <keyword>must</keyword> be a group with a subset list of
+        extension elements for a domain in a reusable constraints module. The group name <keyword
+          >should</keyword> be named "<varname>qualifier</varname><varname
+          >domain</varname>-c-<varname>tagname</varname>" where <varname>qualifier</varname> is a
+        for the constraint vocabulary constraint module file, <varname>domain</varname> is the name
+        of the domain, map, or topic being constrained, and <varname>tagname</varname> is the name
+        of the extension element being restricted.</p>
       <fig>
         <title>basicHighlightConstraint.xsd</title>
         <desc>This module declares restrictions on the highlight domain set:</desc>
@@ -75,13 +77,13 @@
     </section>
     <section>
       <title>Requirements for Concrete Shell Schema Documents</title>
-      <p>Concrete shell schemas that integrate constraint domains must reflect these
-          requirements:<ul>
-          <li>For content model constraints, must include the constraint module instead of the
-            vocabulary module that it constrains.</li>
-          <li>For selective extension, must include the extension subset constraint module and use
-            that group for domain or topic type extension.</li>
-          <li>Must declare the constraints in the domains attribute.</li>
+      <p>Concrete shell schemas that integrate constraint domains <keyword>must</keyword> reflect
+        these requirements:<ul>
+          <li>For content model constraints, <keyword>must</keyword> include the constraint module
+            instead of the vocabulary module that it constrains.</li>
+          <li>For selective extension, <keyword>must</keyword> include the extension subset
+            constraint module and use that group for domain or topic type extension.</li>
+          <li><keyword>Must</keyword> declare the constraints in the domains attribute.</li>
         </ul><fig>
           <title>strictTopic.xsd (shell)</title>
           <desc>This shell assembles the constraint module instead of the wrapped vocabulary

@@ -13,23 +13,22 @@
       the map or topic can use. While the DITA specification includes a starter set of concrete
       document types for common combinations of modules, those document types are not mandatory and,
       for most DITA users, include more things than they need for their documents. </p>
-    <p>Per the DITA implementation design patterns, concrete document types are always represented
-      by a top-level file that only includes and configures vocabulary modules—they never directly
-      define new element or attribute types. For this reason these top-level DTD and XSD schema
-      files are referred to as "shells". Shell DTDs or schemas other than those provided by the DITA
-      Technical Committee are by their nature specific to local requirements and are thus referred
-      to as "local shells".</p>
+    <p>Per the DITA implementation requirements, concrete document types are always represented by a
+      top-level file that only includes and configures vocabulary modules—they never directly define
+      new element or attribute types. For this reason these top-level DTD and XSD files are referred
+      to as "shells". Shell DTDs or XSDs other than those provided by the DITA Technical Committee
+      are by their nature specific to local requirements and are thus referred to as "local
+      shells".</p>
     <p>In general, any production use of DITA involves definition of the set of modules best suited
       to local requirements. This always requires the creation of local shell document types, even
       if all they do is omit unneeded modules or apply constraints to the standard DITA-defined
-      vocabulary. Thus you should expect in any production use of DITA that the first step is to
-      define local concrete document types.</p>
+      vocabulary.</p>
     <note>The simplest form of local shell is an unaltered copy of one of the DITA TC-provided
-      shells to which is associated a new public identifier or absolute URI, reflecting ownership of
-      the new shell by its creator. For example, to create a local shell DTD for generic maps,
-      simply copy the TC-provided file "map.dtd" to a local location and create an entity mapping
-      catalog that binds the new copy of map.dtd to a public ID or absolute URI you define, e.g.
-      "urn:public:example.dom/dita/doctypes/map".</note>
+      shells to which is associated a new public identifier, URN, or absolute URL, reflecting
+      ownership of the new shell by its creator. For example, to create a local shell DTD for
+      generic maps, simply copy the TC-provided file "map.dtd" to a local location and create an
+      entity mapping catalog that binds the new copy of map.dtd to a public ID or absolute URL you
+      define, e.g. "urn:example.dom:dita:doctypes:map".</note>
     <p>Concrete DITA document types must follow the implementation design patterns defined in this
       specification. This ensures consistency of implementation and also serves to make the task of
       creating concrete document types almost entirely mechanical.</p>

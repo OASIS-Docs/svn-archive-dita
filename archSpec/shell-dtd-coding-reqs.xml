@@ -1,0 +1,139 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE concept PUBLIC "-//OASIS//DTD DITA Concept//EN" "http://docs.oasis-open.org/dita/v1.1/OS/dtd/concept.dtd">
+<concept
+  id="doctype"
+  rev="1.1"
+  xml:lang="en-us">
+  <title>Document type shell coding requirements</title>
+  <conbody>
+    <p>A document type shell <keyword>must</keyword> conform to the following coding requirements.
+      To see an example, look at the <filepath>concepts.dtd</filepath> module for the concept
+      document type.</p>
+    <p>A shell document type integrates one or more topic types or map types, zero or more domain
+      modules, and zero or more constraint modules. A shell DTD is organized into sections, where
+      each section contains a specific type of declaration. Shell DTDs <keyword>may not</keyword>
+      declare element types or attributes.</p>
+    <p>Each section of the shell DTD is introduced by a comment. Shells <keyword>must</keyword> use
+      these comments to identify each section of the shell. Shell DTDs <keyword>should</keyword>
+      have an initial set of comments that describe the shell and indicates the public IDs or URIs
+      by which the shell should be referenced in DOCTYPE declarations. </p>
+    <dl>
+      <dlentry>
+        <dt>Topic or map entity inclusions</dt>
+        <dd>The topic or map entity declarations section includes the <filepath>.ent</filepath> file
+          for the top-level topic or map type the shell DTD is configuring. </dd>
+        <dd>
+          <p>Topic shells <keyword>must</keyword> use the comment:
+            <codeblock>&lt;!-- ============================================================= -->
+&lt;!--                    TOPIC ENTITY DECLARATIONS                  -->
+&lt;!-- ============================================================= -->  </codeblock></p>
+          <p>Map shells must use the
+            comment:<codeblock>&lt;!-- ============================================================= -->
+&lt;!--                    MAP ENTITY DECLARATIONS                    -->
+&lt;!-- ============================================================= --></codeblock></p>
+          <p>The section <keyword>must</keyword> declare and reference as an external parameter
+            entity the <filepath>.ent</filepath> file for the topic or map module where then entity
+            is named <codeph>%<i>typename</i>-dec</codeph>. For
+            example:<codeblock>&lt;!ENTITY % concept-dec     
+  PUBLIC "-//OASIS//ENTITIES DITA 1.2 Concept//EN" 
+         "concept.ent"
+>%concept-dec;
+</codeblock></p>
+        </dd>
+      </dlentry>
+      <dlentry>
+        <dt>Domain entity inclusions</dt>
+        <dd><p>The domain entity inclusions section is introduced with the comment:</p>In the first
+          part of the document type shell, create and then use an entity to include the domain
+          entity declaration files. The entity for the domain declaration consists of the domain
+          name plus the <codeph>dec</codeph> suffix. In the following example, the entity files for
+          the highlight domain and a new attribute are included in the document type shell:<codeblock><![CDATA[<!ENTITY % hi-d-dec PUBLIC
+    "-//OASIS//ENTITIES DITA Highlight Domain//EN" "highlightDomain.ent">
+    %hi-d-dec;
+]]><![CDATA[<!ENTITY % newAtt-d-dec PUBLIC
+    "-//My Company//ENTITIES new Attribute Domain//EN" "newAttDomain.ent">
+    %newAtt-d-dec;
+]]></codeblock></dd>
+      </dlentry>
+      <dlentry>
+        <dt>Element extension redefinitions</dt>
+        <dd>For each element that is extended by one or more domains, the document type shell
+          redefines the entity for the element. The new definition is a disjunctive list of
+          alternatives comprising the literal name of the element followed by the element extension
+          entity from each domain that is providing specializations. In the following example, the
+          entity for the &lt;pre&gt; element is redefined to allow specializations from the
+          programming, software, and user interface domains:<codeblock><![CDATA[<!ENTITY % pre
+    "pre     | %pr-d-pre;     | %sw-d-pre;     | %ui-d-pre;">]]></codeblock></dd>
+      </dlentry>
+      <dlentry>
+        <dt>Attribute extension redefinitions</dt>
+        <dd>
+          <p>Attributes can only be specialized from props or base in DITA 1.1. The entities for
+            extending the props and base attributes have a null value by default:</p>
+          <codeblock>&lt;!ENTITY % props-attribute-extensions  "" &gt;
+&lt;!ENTITY % base-attribute-extensions   "" &gt;</codeblock>
+          <p>The document type shell redefines the entity for each attribute that is extended by one
+            or more domains. The new definition is a list of the attribute extension entities for
+            the domains that are providing specializations. </p>
+          <codeblock>&lt;!ENTITY % props-attribute-extensions
+        "%newAtt-d-attribute; 
+         %othernewAtt-d-attribute;"&gt;
+&lt;!ENTITY % base-attribute-extensions
+        "%newfrombaseAtt-d-attribute; 
+         %othernewfrombaseAtt-d-attribute;"&gt;
+</codeblock>
+        </dd>
+      </dlentry>
+      <dlentry>
+        <dt>Topic nesting redefinitions</dt>
+        <dd>
+          <p>For each topic type, the document type shell can control nesting of subtopics by
+            redefining the <codeph><varname>topictype</varname>-info-types</codeph> entity. The
+            definition is a list of topics that can be nested in the document type. Use the literal
+            root element name of each topic, not the corresponding element entity, as in the
+            following example:</p>
+          <codeblock><![CDATA[<!ENTITY % concept-info-types "concept">]]></codeblock>
+          <p>The document type shell can also set the default for most topic types by defining the
+            global <codeph>info-types</codeph> entity. </p>
+        </dd>
+      </dlentry>
+      <dlentry>
+        <dt>Domain declaration redefinition</dt>
+        <dd>
+          <p>The document type shell redefines the <codeph>included-domains</codeph> entity to list
+            the domains for specializations that are to be included in the document type, as in the
+            following example:</p>
+          <codeblock><![CDATA[<!ENTITY included-domains
+    "&ui-d-att; &hi-d-att; &pr-d-att; &sw-d-att; &ut-d-att; &newAtt-d-att">]]></codeblock>
+        </dd>
+      </dlentry>
+      <dlentry>
+        <dt>Structural definition inclusions</dt>
+        <dd>
+          <p>For each of the structural types that are used in the document type, the document type
+            shell defines and uses an entity to include the structural type module. The entity name
+            consists of the name of the structural type plus a <codeph>-type</codeph> suffix. The
+            syntax is similar to a DOCTYPE declaration, as in the following example:</p>
+          <codeblock><![CDATA[<!ENTITY % topic-type PUBLIC
+    "-//OASIS//ELEMENTS DITA Topic//EN" "topic.mod">
+    %topic-type;
+]]></codeblock>
+        </dd>
+      </dlentry>
+      <dlentry>
+        <dt>Domain definition inclusions</dt>
+        <dd>
+          <p>For each of the domains used in the document type, the document type shell defines and
+            uses an entity to include the domain definition module. The entity name consists of the
+            domain name plus a <codeph>-def</codeph> suffix. The syntax is similar to a DOCTYPE
+            declaration, as in the following example:</p>
+          <codeblock><![CDATA[<!ENTITY % hi-d-def PUBLIC
+    "-//OASIS//ELEMENTS DITA Highlight Domain//EN" "highlightDomain.mod">
+    %hi-d-def;
+]]></codeblock>
+          <p>There are no domain definition files for attribute domains.</p>
+        </dd>
+      </dlentry>
+    </dl>
+  </conbody>
+</concept>

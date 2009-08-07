@@ -7,72 +7,51 @@
   id="ditaspecialization"
   xml:lang="en-us"
   rev="1.2">
-  <title>Specialization, constraints, and concrete document types</title>
-  <shortdesc>The DITA specialization mechanism allows for the creation of new element types and
-    attributes that are explicitly and formally derived from existing types in a way that allows for
-    the blind interchange of all conforming DITA content and a minimum level of common processing
-    for all DITA content. It also allows specialization-aware processors to add
-    specialization-specific processing to existing base processing. The specialization feature of
-    DITA defines both a specialization hierarchy declaration syntax used in document instances and a
-    set of manditory document type implementation design patterns. The specialization declarations
-    allow processors to determine what set of specializations and associated local constraints a
-    given DITA document uses and, for individual elements and attributes, what the type hierarchies
-    of those elements and attributes are, from which processors can determine the most appropriate
-    (or available) processing to apply. DITA documents are governed by concrete document types that
-    represent the combination of one or more structural types (maps or topics) and domain
-    vocabularies that define set of element types and attributes available to a specific document.
-    In short, DITA provides a framework by which XML vocabulary modules can be combined in an
-    infinite number of ways to create concrete document types, as well as a set of base modules that
-    serve as the base for further specialization.</shortdesc>
+  <title>Configuration and Extension</title>
+  <shortdesc>DITA provides three extension facilities: configuration of the vocabulary modules used
+    by concrete document types, constraint of base content models and attribute lists, and creation
+    of new element and attribute types (specialization). Configuration enables the definition of
+    concrete document types that include only those vocabulary modules required for a given set of
+    documents without the need to modify the vocabulary modules in any way. The constraint feature
+    enables the unilateral modification of content models and attribute lists for individual
+    elements without modifying the base vocabulary modules involved. The specialization feature
+    enables the creation of new element types in a way that preserves the ability to blindly
+    interchange those new element types with any conforming DITA application.</shortdesc>
   <body>
-    <p>In traditional XML applications, all semantics and processing for a given element instance is
-      bound to that element's element type, e.g. "&lt;para>", "&lt;title>", "&lt;address>", etc. The
-      XML specification provides no built-in mechanism for relating two element types to say
-      "element type B is a subtype of element type A". However, in most documentation-focused XML
-      applications there is often a clear hierarchy of types. For example, in a technical manual,
-      there might be generic sections and more specialized sections, e.g. "Troubleshooting" or
-      "Assembly Procedures". The presentation of the generic and specialized sections might be
-      identical, but the more specialized sections might have more restrictive constraints or
-      include additional element types relevant only to those sections. While these relationships
-      might be understood by authors and system implementors, the XML standard provides no direct
-      way to express the relationship, to say explicitly "A Troubleshooting section is a generic
-      section and must conform to all requirements of generic sections". Having created the element
-      type &lt;section> and implemented presentation processing for it and then having later created
-      the element type &lt;troubleshooting>, there is no obvious mechanism for having all
-      &lt;troubleshooting> elements <i>automatically</i> get the processing associated with
-      &lt;section> elements—to get that behavior someone has to explicilty update all processors
-      involved to apply &lt;section> processing to &lt;troubleshooting>.</p>
-    <p>The DITA specialization feature provides a standard mechanism for saying explicitly, using
-      normal XML syntax, "Troubleshooting sections are kinds of generic sections" and, having said
-      that, make it possible for generic section processing to be applied to troubleshooting
-      sections <i>with no further effort</i>.</p>
-    <p>Each DITA element type or attribute is declared in exactly one <term>vocabulary
-      module</term>. A vocabulary module uses a DITA-recognized XML document constraint mechanism
-      (e.g., DTD syntax, XSD schema) to declare element types or attributes. Each vocabulary module
-      has a globally-unique name by which it can be referenced (e.g., a PUBLIC ID or absolute URI).
-      Vocabulary modules must reflect the design patterns defined in this specification for each
-      recognized constraint mechanism.</p>
-    <note>The requirement to use a single, mandatory design pattern for vocabulary modules ensures
-      interchange of implementation knowledge, enables automation of vocabulary module creation, and
-      in general helps to make the process of implementing vocabulary modules almost entirely
-      mechanical (given a design for the markup to be defined by a given vocabulary module).</note>
-    <p>A given DITA document must have as its root element either &lt;map> or some specialization of
-      &lt;map>, &lt;topic> or some specialization of topic, or &lt;dita> (which cannot be itself
-      specialized but allows documents with multiple sibling topics). DITA documents are typically
-      governed by a conforming DITA document type or schema as defined in this section. However, the
-      conformance of a DITA document is a function of the document instance, not its governing
-      schema. Therefore conforming DITA documents are not required to use a conforming DITA DTD or
-      XSD schema. <note>Note, however, that the use of some form of formal constraint mechanism the
-        provides default attribute values avoids the need for DITA documents to specify class
+    <draft-comment
+      author="WEK">Changed section title to "Configuration and Extension" per Dana Spradley, added
+      sentence to shortdesc introducing configuration, constraints, and specialization as the three
+      forms of extension. But see comments in wiki.<p>Moved introductory material about
+        specialization to Specialization topic.</p>
+    </draft-comment>
+    <p>DITA documents are governed by concrete document types that represent the combination of one
+      or more structural types (maps or topics) and domain vocabularies that define set of element
+      types and attributes available to a specific document. In short, DITA provides a framework by
+      which XML vocabulary modules can be combined in an infinite number of ways to create concrete
+      document types, as well as a set of base modules that serve as the base for further
+      configuration, constraint, or specialization.</p>
+    <note>The requirement to use a single, mandatory implementation pattern for vocabulary modules
+      ensures interchange of implementation knowledge, enables automation of vocabulary module
+      creation, and in general helps to make the process of implementing vocabulary modules almost
+      entirely mechanical (given a design for the markup to be defined by a given vocabulary
+      module).</note>
+    <p>A given DITA document <keyword>must</keyword> have as its root element either &lt;map> or
+      some specialization of &lt;map>, &lt;topic> or some specialization of topic, or &lt;dita>
+      (which cannot be itself specialized but allows documents with multiple sibling topics). DITA
+      documents are typically governed by a conforming DITA document type or schema as defined in
+      this section. However, the conformance of a DITA document is a function of the document
+      instance, not its governing schema. Therefore conforming DITA documents are not required to
+      use a conforming DITA DTD or XSD. <note>The use of some form of formal constraint mechanism
+        that provides default attribute values avoids the need for DITA documents to specify class
         attributes (and other required, but defaulted) attributes. Thus, while it is possible to
-        have conforming DTD-less or schema-less DITA documents, authoring convenience and data size
+        have conforming DTD-less or XSD-less DITA documents, authoring convenience and data size
         reduction usually demand the use of some form of document constraint mechanism. </note></p>
-    <p>Concrete document types may include <term>constaint modules</term> that further constrain
-      included vocabulary modules, for example, to exclude unwanted element types from an included
-      domain or to make some optional elements required in a particular element provided by a
-      structural module. Constraints can be applied to otherwise unspecialized elements (that is,
-      base types defined by the DITA standard) as well as to specialized elements. Thus constraints
-      are orthogonal to specializations.</p>
+    <p>Concrete document types <keyword>may</keyword> include <term>constraint modules</term> that
+      further constrain included vocabulary modules, for example, to exclude unwanted element types
+      from an included domain or to make some optional elements required in a particular element
+      provided by a structural module. Constraints can be applied to otherwise unspecialized
+      elements (that is, base types defined by the DITA standard) as well as to specialized
+      elements. Thus constraints are orthogonal to specializations.</p>
   </body>
 </topic>
 <?Pub *0000002435?>

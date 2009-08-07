@@ -3,7 +3,7 @@
 <concept
   id="conceptId"
   rev="1.2">
-  <title>Constraints domain module DTD syntax design pattern </title>
+  <title>Constraints domain module DTD coding requirements </title>
   <prolog>
     <author>W. Eliot Kimber</author>
   </prolog>
@@ -12,85 +12,51 @@
       author="wek">Defined the design pattern for DTD-syntax constraints domain
       modules</draft-comment>
     <section>
-      <title>Requirements for specialization modules</title>
-      <p>For each element type declared in a structural or domain module there must be a
-        corresponding parameter entity that defines the base (unconstrained) content model for the
-        element type. The parameter entity must be named "%<varname>tagname</varname>.content",
-        where "<varname>tagname</varname>" is the element type name. The parameter entity must be
-        referenced as the only content model component in the element type's element
-        declaration.</p>
-      <note>E.g.:<codeblock>&lt;!ENTITY % topic.content  
-  "((%title;), (%titlealts;)?, (%shortdesc;|%abstract;)?,
-    (%prolog;)?, (%body;)?, (%related-links;)?, (%topic-info-types;)*)">
-&lt;!ELEMENT topic  %topic.content;></codeblock></note>
-      <p>For each element type declared in a structural or domain module there must be a
-        corresponding parameter entity that defines the base (unconstrained) attribute list for the
-        element type. The parameter entity must be named "%<varname>tagname</varname>.attributes",
-        where "<varname>tagname</varname>" is the element type name. The parameter entity must be
-        referenced as the only attribute list component in the element type's initial attribute list
-        declaration. Note that for topic and map types, this attribute list does not include the
-        architectural attributes %arch-atts and @domains (which cannot be constrained away and are
-        thus declared in a separate attribute list declaration). </p>
-      <note>E.g.:<codeblock><b>&lt;!ENTITY % topic.attributes
-            "id          ID                                #REQUIRED
-             conref      CDATA                             #IMPLIED
-             %select-atts;
-             %localization-atts;
-             outputclass CDATA                             #IMPLIED"></b>
-&lt;!ATTLIST topic  %topic.attributes;>
-&lt;!ATTLIST topic
-             %arch-atts;
-             domains    CDATA                    "&amp;included-domains;"></codeblock></note>
-      <p>The content and attributes parameter entities enable the configuration of more-constrained
-        working versions of the base types through the integration of corresponding constraints
-        modules into shell DTDs.</p>
-    </section>
-    <section>
       <title>Requirements for structural constraints modules</title>
       <p>A structural constraints module defines the constraints for exactly one map or topic
         element type.</p>
-      <p>Constraint modules should be named "<varname>qualifier</varname><varname
-        >tagname</varname>Constraints.mod", where <varname>qualifier</varname> is specific to the
+      <p>Constraint modules <keyword>should</keyword> be named "<varname>qualifier</varname><varname
+          >tagname</varname>Constraints.mod", where <varname>qualifier</varname> is specific to the
         constraints module and characterizes it, e.g. "strict", "requiredTitle", etc. and <varname
           >tagname</varname> is the name of the element type to which the constraints apply, e.g.
         "topic", "p", "myNewTopicType", etc.</p>
-      <p>Within the constraint module there must be a declaration for a general text entity named
-          "<varname>tagname</varname>-constraints", where <varname>tagname</varname> is the name of
-        the element type to which the constraints apply. The replacement text for the entity must be
-        of the form "(<varname>tagname</varname>
+      <p>Within the constraint module there <keyword>must</keyword> be a declaration for a general
+        text entity named "<varname>tagname</varname>-constraints", where <varname>tagname</varname>
+        is the name of the element type to which the constraints apply. The replacement text for the
+        entity <keyword>must</keyword> be of the form "(<varname>tagname</varname>
         <varname>qualifier</varname><varname>Tagname</varname>-c)", where <varname>tagname</varname>
         is the name of the element type to which the constraints apply, <varname>qualifier</varname>
         is as for the module filename (e.g., "strict"), and <varname>Tagname</varname> is the
         element type name with an initial capital (e.g. "Topic"). The literal "-c" indicates that
-        the name is the name of a constraints domain. There must also be a declaration of the
-          %<varname>tagname</varname>.content parameter entity that defines the constrained content
-        model.</p>
-      <note>E.g.:<codeblock>&lt;!ENTITY  topic-constraints  "(topic strictTopic-c)">
+        the name is the name of a constraints domain. There <keyword>must</keyword> also be a
+        declaration of the %<varname>tagname</varname>.content parameter entity that defines the
+        constrained content model. For
+        example:<codeblock>&lt;!ENTITY  topic-constraints  "(topic strictTopic-c)">
 &lt;!ENTITY % topic.content "((%title;), (%titlealts;)?, (%shortdesc;|%abstract;), 
-        (%prolog;)?, (%body;)?, (%topic-info-types;)*)"></codeblock><p>In
-          this example, the shortdesc-or-abstract choice, which is optional in the base &lt;topic>
-          content model, is required, defining a more-constrained content model.</p></note>
+        (%prolog;)?, (%body;)?, (%topic-info-types;)*)"></codeblock></p>
+      <p>In this example, the shortdesc-or-abstract choice, which is optional in the base &lt;topic>
+        content model, is required, defining a more-constrained content model.</p>
     </section>
     <section>
       <title>Requirements for domain constraints modules</title>
-      <p>A domain constraints module defines the constraints for exactly one map or topic element
-        type.</p>
-      <p>Constraint modules should be named "<varname>qualifier</varname><varname
-        >domain</varname>DomainConstraints.mod", where <varname>qualifier</varname> is specific to
-        the constraints module and characterizes it, e.g. "strict", "requiredTitle", etc. and
-          <varname>domain</varname> is the name of the domain to which the constraints apply, e.g.
-        "hi-d", "pr-d", "mydomain-d", etc.</p>
-      <p>Within the constraint module there must be a declaration for a general text entity named
-          "<varname>tagname</varname>-constraints", where <varname>tagname</varname> is the name of
-        the element type to which the constraints apply. The replacement text for the entity must be
-        of the form "(<varname>tagname</varname>
+      <p>A domain constraint module defines the constraints for exactly one element domain
+        module.</p>
+      <p>Domain constraint modules <keyword>should</keyword> be named "<varname
+          >qualifier</varname><varname>domain</varname>DomainConstraints.mod", where <varname
+          >qualifier</varname> is specific to the constraints module and characterizes it, e.g.
+        "strict", "requiredTitle", etc. and <varname>domain</varname> is the name of the domain to
+        which the constraints apply, e.g. "hi-d", "pr-d", "mydomain-d", etc.</p>
+      <p>Within the constraint module there <keyword>must</keyword> be a declaration for a general
+        text entity named "<varname>tagname</varname>-constraints", where <varname>tagname</varname>
+        is the name of the element type to which the constraints apply. The replacement text for the
+        entity <keyword>must</keyword> be of the form "(<varname>tagname</varname>
         <varname>qualifier</varname><varname>Tagname</varname>-c)", where <varname>tagname</varname>
         is the name of the element type to which the constraints apply, <varname>qualifier</varname>
         is as for the module filename (e.g., "strict"), and <varname>Tagname</varname> is the
         element type name with an initial capital (e.g. "Topic"). The literal "-c" indicates that
-        the name is the name of a constraints domain. There must also be a declaration of the
-          %<varname>tagname</varname>.content parameter entity that defines the constrained content
-        model.</p>
+        the name is the name of a constraints domain. There <keyword>must</keyword> also be a
+        declaration of the %<varname>tagname</varname>.content parameter entity that defines the
+        constrained content model.</p>
       <note>E.g.:<codeblock>&lt;!ENTITY  topic-constraints  "(topic strictTopic-c)">
 &lt;!ENTITY % topic.content "((%title;), (%titlealts;)?, (%shortdesc;|%abstract;), 
         (%prolog;)?, (%body;)?, (%topic-info-types;)*)"></codeblock><p>In
