@@ -7,7 +7,10 @@
   <title>Specializing foreign or unknown content</title>
   <shortdesc>Specializing the &lt;foreign&gt; or &lt;unknown&gt; element is an open extension to the
     DITA Architecture for the purpose of incorporating new or existing standard vocabularies for
-    non-textual content, such as MathML and SVG, as in-line objects.</shortdesc>
+    non-textual content, such as MathML and SVG, as in-line objects. <ph
+      rev="1.2">These elements <keyword>should not</keyword> be used to include textual content or
+      metadata in DITA documents except where such content acts as an example or display, rather
+      than as the primary content of a topic.</ph></shortdesc>
   <conbody><section
       id="section_C45458033A7347F8BF2D99D251A611C4">
       <title>Incorporating foreign or unknown content</title>
@@ -38,12 +41,10 @@
     </section><example
       id="example_0566553963A34B66AFC511C71D16B023">
       <title>Example of specializing foreign or unknown content using DTDs</title>
-      <draft-comment
-        author="WEK">TODO: Need to update these examples to reflect new specialization design
-        patterns.</draft-comment>
       <p>
         <note>For more specific information on specializing DTDs, see <xref
-            href="dtdmod.dita#mod_dtd">Modularization in DTDs</xref>.</note>
+            href="dtdmod.dita#mod_dtd"
+            format="dita">DTD syntax specialization module coding requirements</xref>.</note>
       </p>
       <pre>&lt;!-- declaration for the specialized wrapper --&gt;
 &lt;!ENTITY % svg "svg"&gt;
@@ -52,13 +53,19 @@
 &lt;!ENTITY % SVG.prefix "svg" &gt;
 &lt;!ENTITY % svg-qname.mod
     PUBLIC "-//W3C//ENTITIES SVG 1.1 Qualified Name//EN"
-           "svg-qname.mod" &gt;
+           "svg-qname.mod" 
+&gt;%svg-qname.mod;
 
 &lt;!-- definition for the specialized wrapper  --&gt;
-&lt;!ELEMENT svg ((%SVG.svg.qname;)&gt;
-&lt;!ATTLIST svg %global-atts;
-          class CDATA "+ topic/foreign svg-d/svg"
-&gt; </pre>
+&lt;!ENTITY % svg.content "
+     (%SVG.svg.qname;)
+">
+&lt;!ATTLIST % svg.attributes "
+">
+&lt;!ELEMENT svg %svg.content; &gt;
+&lt;!ATTLIST svg %svg.attributes; >
+
+&lt;!ATTLIST svg %global-atts; class CDATA "+ topic/foreign svg-d/svg "&gt; </pre>
     </example><example
       id="example_8C8549BD3D814F978CAC1C6667B82BE4">
       <title>Example of <keyword>SVG</keyword> within a &lt;p&gt; element </title>
@@ -78,7 +85,8 @@ stroke:rgb(0,0,100);stroke-width:2"/&gt;
       id="example_B14351B0016E4065A4D5CFE991D30BC0">
       <title>Example of specializing foreign content using XML Schemas</title>
       <p>For more specific information on specializing XML Schemas, see <xref
-          href="schemamod.dita#modSchema">Modularization in schemas</xref></p>
+          href="schemamod.dita#modSchema"
+          format="dita"/></p>
       <pre>&lt;!-- importing MathML document type --&gt; 
 &lt;xs:import namespace="http://www.w3.org/1998/Math/MathML" schemaLocation="mathml2.xsd"&gt;
  

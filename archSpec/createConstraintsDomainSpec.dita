@@ -22,49 +22,47 @@
     <author>Eliot Kimber</author>
   </prolog>
   <body>
-    <draft-comment
-      author="wek">Using "constraint domain" per Erik Hennum.</draft-comment>
-    <draft-comment
-      author="wek">Corrected unqualified "element" to "element type" when element type is what is
-      meant ("element" means "element instance" in XML jargon).</draft-comment>
-    <p>A constraint module can define any of the following types of constraint:</p>
+    <p>A constraint module <keyword>may</keyword> define any of the following types of
+      constraint:</p>
     <dl>
       <dlentry>
         <dt>Restriction of content model or attributes for an element</dt>
-        <dd>Constraint modules can modify base content models by removing optional elements, making
-          optional elements required, or requiring unordered elements to occur is a specific
-          sequence. Constraint modules <i>cannot</i> make required elements optional or change the
-          order of element occurrence for ordered elements.<note>For example, a constraint for
-            &lt;topic> could require &lt;shortdesc>, could remove &lt;abstract> altogether, and
-            could require that the first child of &lt;body> be &lt;p>. It could not allow
-            &lt;shortdesc> to follow &lt;prolog>.</note></dd>
+        <dd>Constraint modules <keyword>may</keyword> modify base content models by removing
+          optional elements, making optional elements required, or requiring unordered elements to
+          occur is a specific sequence. Constraint modules <keyword>cannot</keyword> make required
+          elements optional or change the order of element occurrence for ordered elements.<p>For
+            example, a constraint for &lt;topic> could require &lt;shortdesc>, could remove
+            &lt;abstract> altogether, and could require that the first child of &lt;body> be &lt;p>.
+            It could not allow &lt;shortdesc> to follow &lt;prolog>.</p></dd>
       </dlentry>
       <dlentry>
         <dt>Restriction of extension elements from a domain</dt>
-        <dd>Constraint modules for element domains can define a subset of the base set of extension
-          elements provided by the element domain.<note>For example, a constraint on the programming
-            domain could reduce the list of included extension elements to &lt;codeph> and
-            &lt;codeblock>.</note></dd>
+        <dd>Constraint modules for element domains <keyword>may</keyword> define a subset of the
+          base set of extension elements provided by the element domain.<p>For example, a constraint
+            on the programming domain could reduce the list of included extension elements to
+            &lt;codeph> and &lt;codeblock>.</p></dd>
       </dlentry>
       <dlentry>
         <dt>Replacement of base elements by domain extensions</dt>
-        <dd>Constraint modules can replace base element types with domain-provided extension
-            elements.<note>For example, a constraint module could replace the &lt;ph> element with
-            the domain-provided elements, making &lt;ph> unavailable.</note></dd>
+        <dd>Constraint modules <keyword>may</keyword> replace base element types with
+          domain-provided extension elements.<p>For example, a constraint module could replace the
+            &lt;ph> element with the domain-provided elements, making &lt;ph> unavailable.</p></dd>
       </dlentry>
     </dl>
-    <p>There can be at most one constraint module that defines the content model for a given element
-      type included in a given concrete document type. This means that constraints for the same
-      element type defined in two different constraint modules cannot be aggregated together.</p>
+    <p>There <keyword>may</keyword> be at most one constraint module that defines the content model
+      for a given element type included in a given concrete document type. This means that
+      constraints for the same element type defined in two different constraint modules cannot be
+      aggregated together. In that case, a new constraint module must be created that reflects the
+      aggregation of the two original constraints.</p>
     <section>
       <title>Constraint rules</title>
-      <p>The following rules apply to constraint modules:</p>
+      <p>Constraint domains <keyword>must</keyword> conform to the following requirements:</p>
       <ul>
         <li>
           <p>In the same way that designers must implement specialized content models that are at
-            least as restrictive as those of their base element types, designers must implement
-            constrained content models for element types that are more restrictive than the
-            unconstrained content models for the same element types.</p>
+            least as restrictive as those of their base element types, designers <keyword
+              >must</keyword> implement constrained content models for element types that are more
+            restrictive than the unconstrained content models for the same element types.</p>
         </li>
         <li>
           <p>The content model and attributes of one element type can be constrained only by one
@@ -75,8 +73,7 @@
           <p>The list of extension element types provided by a domain module can be constrained only
             by one constraint module included in a document type shell. Other shells may include
             different constraint modules that restrict the list of extension element for the same
-            domain in a different way.<draft-comment
-              author="wek">Corrected "domains module" to "domain module"</draft-comment></p>
+            domain in a different way.</p>
         </li>
         <li>
           <p>Each constraint module may constrain element types from only one vocabulary module.
@@ -134,13 +131,13 @@
         though their document type as configured does not guarantee compatibility.</draft-comment>
       <p>DITA document instances declare (by means of the domains attribute and the class attribute
         for the topic or map elements) the vocabularies available in its document type. A processor
-        can examine these declarations to determine whether or not a document instance uses a subset
-        of the vocabularies in another DITA document type and is thus compatible with the other DITA
-        document type.</p>
+          <keyword>may</keyword> examine these declarations to determine whether or not a document
+        instance uses a subset of the vocabularies in another DITA document type and is thus
+        compatible with the other DITA document type.</p>
       <p>A constrained document type allows only a subset of the possible instances of the
         unconstrained document type. Thus, for a processor to determine whether a document instance
-        is compatible with another document type, the document instance must declare any constraints
-        on the document type. </p>
+        is compatible with another document type, the document instance <keyword>must</keyword>
+        declare any constraints on the document type. </p>
       <p>For instance, an unconstrained task is compatible with an unconstrained topic because the
         task can be generalized to topic. If, however, the topic is constrained to require the
         &lt;shortdesc> element, a document type with an unconstrained task is not compatible with

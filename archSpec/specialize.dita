@@ -23,23 +23,23 @@
     and code as possible, and minimizing or eliminating the costs of interchange, migration, and
     maintenance. </shortdesc>
   <body>
-    <p>In traditional XML applications, all semantics and processing for a given element instance is
-      bound to that element's element type, e.g. "&lt;para>", "&lt;title>", "&lt;address>", etc. The
-      XML specification provides no built-in mechanism for relating two element types to say
+    <p>In traditional XML applications, all semantics and processing for a given element instance
+      are bound to that element's element type, e.g. "&lt;para>", "&lt;title>", "&lt;address>", etc.
+      The XML specification provides no built-in mechanism for relating two element types to say
       "element type B is a subtype of element type A". However, in most documentation-focused XML
       applications there is often a clear hierarchy of types. For example, in a technical manual,
       there might be generic sections and more specialized sections, e.g. "Troubleshooting" or
       "Assembly Procedures". The presentation of the generic and specialized sections might be
       identical, but the more specialized sections might have more restrictive constraints or
-      include additional element types relevant only to those sections. While these relationships
-      might be understood by authors and system implementors, the XML standard provides no direct
-      way to express the relationship, to say explicitly "A Troubleshooting section is a generic
-      section and must conform to all requirements of generic sections". Having created the element
-      type &lt;section> and implemented presentation processing for it and then having later created
-      the element type &lt;troubleshooting>, there is no obvious mechanism for having all
-      &lt;troubleshooting> elements <i>automatically</i> get the processing associated with
-      &lt;section> elements—to get that behavior someone has to explicilty update all processors
-      involved to apply &lt;section> processing to &lt;troubleshooting>.</p>
+      include additional element types relevant only to those section types. While these
+      relationships might be understood by authors and system implementors, the XML standard
+      provides no direct way to express the relationship, to say explicitly "A Troubleshooting
+      section is a generic section and must conform to all requirements of generic sections". Having
+      created the element type &lt;section> and implemented presentation processing for it and then
+      having later created the element type &lt;troubleshooting>, there is no obvious mechanism for
+      having all &lt;troubleshooting> elements <i>automatically</i> get the processing associated
+      with &lt;section> elements—to get that behavior someone has to explicilty update all
+      processors involved to apply &lt;section> processing to &lt;troubleshooting>.</p>
     <p>The DITA specialization feature provides a standard mechanism for saying explicitly, using
       normal XML syntax, "Troubleshooting sections are kinds of generic sections" and, having said
       that, makes it possible for generic section processing to be applied to troubleshooting
@@ -47,11 +47,11 @@
     <p>Each DITA element type or attribute is declared in exactly one <term>vocabulary
       module</term>. A vocabulary module uses a DITA-recognized XML document constraint mechanism
       (e.g., DTD syntax, XML Schema) to declare element types or attributes. Each vocabulary module
-      has a globally-unique name by which it can be referenced (e.g., a PUBLIC ID or URI).
-      Vocabulary modules must reflect the implementation requirements defined in this specification
-      for each recognized constraint mechanism. These requirements ensure that all vocabulary
-      modules of a given type follow the same basic patterns for how their components are named and
-      organized.</p>
+      has a globally-unique name by which it can be referenced (e.g., a public ID, URN, or absolute
+      URL). Vocabulary modules <keyword>must</keyword> reflect the implementation requirements
+      defined in this specification for each recognized constraint mechanism. These requirements
+      ensure that all vocabulary modules of a given type follow the same basic coding patterns for
+      how their components are named and organized.</p>
     <p>Specialization is used when new structural types or new domains are needed. DITA
       specialization can be used when you want to make changes to your design for the sake of
       increased consistency or descriptiveness or have extremely specific needs for output that
@@ -66,7 +66,9 @@
       particular information domain or subject area, such as programming, or hardware. Each of them
       represent an “is a” hierarchy, in object-oriented terms, with each structural type or domain
       being a subclass of its parent. For example, a specialization of task is still a task; and a
-      specialization of the user interface domain is still part of the user interface domain.</p>
+      specialization of the user interface domain is still part of the user interface domain. A
+      given domain can be used with any topic type. In addition, specific structural types <keyword
+        >may</keyword> require the use of specific domains.</p>
     <p>Use specialization when you are dealing with new semantics (new, meaningful categories of
       information, either in the form of new structural types or new domains). The new semantics can
       be encoded as part of a specialization hierarchy, that allows them to be transformed back to
