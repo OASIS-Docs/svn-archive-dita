@@ -4,33 +4,34 @@
   id="doctype"
   rev="1.2"
   xml:lang="en-us">
-  <title>Document type shell coding requirements</title>
+  <title>DTD doctype shell coding requirements</title>
   <conbody>
-    <p>A document type shell <keyword>must</keyword> conform to the following coding requirements.
-      To see an example, look at the <filepath>task.dtd</filepath> module for the task document
-      type.</p>
+    <p>A DTD document type shell <keyword>must</keyword> conform to the following coding
+      requirements. To see an example, look at the <filepath>task.dtd</filepath> module for the task
+      document type.</p>
     <p>A shell document type integrates one or more topic types or map types, zero or more domain
       modules, and zero or more constraint modules. A shell DTD is organized into sections, where
       each section contains a specific type of declaration. Shell DTDs <keyword>may not</keyword>
       directly declare element types or attributes.</p>
-    <p>Each section of the shell DTD is introduced by a comment. Shells <keyword>must</keyword> use
-      these comments to identify each section of the shell. Each section <keyword>must</keyword> be
-      present in the shell DTD, even if the section contains no declarations, and <keyword
-        >must</keyword> occur in the order they are presented here. The ordering is required by the
-      XML rules for entity declaration precedence. Shell DTDs <keyword>should</keyword> have an
-      initial set of comments that describe the shell and indicates the public IDs or URIs by which
-      the shell should be referenced in DOCTYPE declarations. </p>
+    <p>Each section of the shell DTD is introduced by a comment. Shells <keyword>should</keyword>
+      use these comments to identify each section of the shell. Each section <keyword
+        >should</keyword> be present in the shell DTD, even if the section contains no declarations,
+      and <keyword>must</keyword> occur in the order they are presented here. The ordering is
+      required by the XML rules for entity declaration precedence. Shell DTDs <keyword
+        >should</keyword> have an initial set of comments that describe the shell and indicates the
+      public IDs, URNs, or absolute URLs by which the shell should be referenced in DOCTYPE
+      declarations. </p>
     <dl>
       <dlentry>
         <dt>Topic or map entity inclusions</dt>
         <dd>The topic or map entity declarations section includes the <filepath>.ent</filepath> file
           for the top-level topic or map type the shell DTD is configuring. </dd>
         <dd>
-          <p>Topic shells <keyword>must</keyword> use the comment:
+          <p>Topic shells <keyword>should</keyword> use the comment:
             <codeblock>&lt;!-- ============================================================= -->
 &lt;!--                    TOPIC ENTITY DECLARATIONS                  -->
 &lt;!-- ============================================================= -->  </codeblock></p>
-          <p>Map shells <keyword>must</keyword> use the
+          <p>Map shells <keyword>should</keyword> use the
             comment:<codeblock>&lt;!-- ============================================================= -->
 &lt;!--                    MAP ENTITY DECLARATIONS                    -->
 &lt;!-- ============================================================= --></codeblock></p>
@@ -47,7 +48,7 @@
         <dt>Domain entity inclusions</dt>
         <dd>
           <p>The domain entity inclusions section includes the entity declaration files for each
-            element domain integrated by the DTD. This section <keyword>must</keyword> use the
+            element domain integrated by the DTD. This section <keyword>should</keyword> use the
             comment:<codeblock>&lt;!-- ============================================================= -->
 &lt;!--                    DOMAIN ENTITY DECLARATIONS                 -->
 &lt;!-- ============================================================= --></codeblock></p>
@@ -65,7 +66,7 @@
         <dt>Domain attribute inclusions</dt>
         <dd>
           <p>The domain attribute inclusions section includes the entity declaration files for each
-            attribute domain integrated by the DTD. This section <keyword>must</keyword> use the
+            attribute domain integrated by the DTD. This section <keyword>should</keyword> use the
             comment:</p>
           <codeblock>&lt;!-- ============================================================= -->
 &lt;!--                    DOMAIN ATTRIBUTE DECLARATIONS              -->
@@ -85,7 +86,7 @@
         <dd>
           <p>Element extension redefinition section contains redefinitions of element name parameter
             entities to reflect the integration of domain-provided element types into base content
-            models. This section <keyword>must</keyword> use the
+            models. This section <keyword>should</keyword> use the
             comment:<codeblock>&lt;!-- ============================================================= -->
 &lt;!--                    DOMAIN EXTENSIONS                          -->
 &lt;!-- ============================================================= --></codeblock></p>
@@ -138,7 +139,7 @@
         <dd>
           <p>The topic nesting section contains redefinitions of the topic nesting control parameter
             entities defined by the topic modules integrated in the shell. This section <keyword
-              >must</keyword> use the
+              >should</keyword> use the
             comment:<codeblock>&lt;!-- ============================================================= -->
 &lt;!--                    TOPIC NESTING OVERRIDE                     -->
 &lt;!-- ============================================================= --></codeblock></p>
@@ -158,7 +159,7 @@
         <dd>
           <p>The domain declaration redefinition section sets the effective value of the domains
             attribute for the topic or map types integrated into the shell. This section <keyword
-              >must</keyword> use the
+              >should</keyword> use the
             comment:<codeblock>&lt;!-- ============================================================= -->
 &lt;!--                    DOMAINS ATTRIBUTE OVERRIDE                 -->
 &lt;!-- ============================================================= --></codeblock></p>
@@ -175,16 +176,16 @@
         <dt>Content constraint module inclusions</dt>
         <dd>The content constraint module inclusion section includes constraint modules that
           override the base content models for structural or domain types integrated in the shell.
-          This section <keyword>must</keyword> use the
+          This section <keyword>should</keyword> use the
             comment:<codeblock>&lt;!-- ============================================================= -->
 &lt;!--                    CONTENT CONSTRAINT INTEGRATION             -->
 &lt;!-- ============================================================= --></codeblock><p
             >For each constraint module integrated in the shell, the shell <keyword>must</keyword>
-            declare an external parameter entity for the  constraint's <filepath>.mod</filepath>
-            file and immediately reference the entity. The entity name for the constraint
-            declaration consists of the constraint domain name plus the <codeph>-c-mod</codeph>
-            suffix. For example, this constraint inclusion for the task topic type constrains the
-            DITA 1.2 relaxed task content model to match the more constrained DITA 1.1 task content
+            declare an external parameter entity for the constraint's <filepath>.mod</filepath> file
+            and immediately reference the entity. The entity name for the constraint declaration
+            consists of the constraint domain name plus the <codeph>-c-mod</codeph> suffix. For
+            example, this constraint inclusion for the task topic type constrains the DITA 1.2
+            relaxed task content model to match the more constrained DITA 1.1 task content
             model:<codeblock>&lt;!ENTITY % strictTaskbody-c-def  
   PUBLIC "-//OASIS//ELEMENTS DITA 1.2 Strict Taskbody Constraint//EN" 
   "strictTaskbodyConstraint.mod"
@@ -195,11 +196,11 @@
         <dd>
           <p>The structural definition inclusion section includes the element type declaration
               (<filepath>.mod</filepath>) files for each topic or map type integrated into the
-            shell. For topic shells, this section must use the
+            shell. For topic shells, this section <keyword>should</keyword> use the
             comment:<codeblock>&lt;!-- ============================================================= -->
 &lt;!--                    TOPIC ELEMENT INTEGRATION                  -->
 &lt;!-- ============================================================= --></codeblock></p>
-          <p>For map shells, this section <keyword>must</keyword> use the
+          <p>For map shells, this section <keyword>should</keyword> use the
             comment:<codeblock>&lt;!-- ============================================================= -->
 &lt;!--                    MAP ELEMENT INTEGRATION                    -->
 &lt;!-- ============================================================= --></codeblock></p>
@@ -216,8 +217,8 @@
         <dt>Element domain definition inclusions</dt>
         <dd>
           <p>The element domain definition inclusion section includes the element definition files
-            for each element domain integrated into the shell. This section <keyword>must</keyword>
-            use the
+            for each element domain integrated into the shell. This section <keyword
+              >should</keyword> use the
             comment:<codeblock>&lt;!-- ============================================================= -->
 &lt;!--                    DOMAIN ELEMENT INTEGRATION                 -->
 &lt;!-- ============================================================= --></codeblock></p>
