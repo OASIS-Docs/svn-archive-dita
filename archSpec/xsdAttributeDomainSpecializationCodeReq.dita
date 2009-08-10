@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE concept PUBLIC "-//OASIS//DTD DITA Concept//EN" "http://docs.oasis-open.org/dita/v1.1/OS/dtd/concept.dtd">
+<concept
+  id="schemaattdomain"
+  rev="1.1">
+  <title>Attribute domain coding requirements </title>
+  <conbody>
+    <section
+      id="section_0223BE7C47334E7DAA29C8381A39547F">
+      <p>An attribute domain <keyword>must</keyword> consist of one file, whose name consists of the
+        module name plus Domain plus the <filepath>xsd</filepath> extension. For example:
+        newAttDomain.xsd for an attribute named "new". The file must have a single attribute group
+        definition that contains the definition of the attribute itself, where the attribute group
+        is named <codeph><varname>attname</varname>Att-d-attribute</codeph>. For example, for an
+        attribute named
+        "new":<codeblock>&lt;xs:attributeGroup name="newAtt-d-attribute"&gt;
+  &lt;xs:attribute name="new" type="xs:string"/&gt;
+&lt;/xs:attributeGroup&gt;</codeblock></p>
+      <p>The attribute must be reflected in a using shell doctype XSD by including the value
+          "<codeph>a(<varname>baseAttName</varname>
+          <varname>attname</varname>)</codeph>" in the domains attribute for the top-level type used
+        by the shell, where <varname>baseAttName</varname> is one of "base" or "props", whichever
+        the new attribute is specialized from. For example, if the attribute named "new" is a
+        specialization of the props attribute, the domains value would be "<codeph>a(props
+          new)</codeph>".</p>
+    </section>
+    <section
+      id="section_70ECA7107B644C4BBA3606FC6F65F444">
+    </section>
+  </conbody>
+</concept>
