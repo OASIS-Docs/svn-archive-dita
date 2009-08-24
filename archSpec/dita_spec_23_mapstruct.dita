@@ -12,8 +12,7 @@ topics into hierarchies, groups, and relationships; they also define
 keys.</shortdesc>
 <conbody>
 <section><title><ph rev="1.2.1">Map and map group elements</ph></title><p>A
-DITA map is composed of the following elements:<dl><?Pub Caret1?>
-<dlentry>
+DITA map is composed of the following elements:<dl><dlentry>
 <dt>map</dt>
 <dd>The &lt;map> element is the root element of the DITA map.</dd>
 </dlentry><dlentry>
@@ -132,7 +131,8 @@ helpful and appropriate? The reltable topic in the lang spec 1.2 contains
 a different and more developed example of a reltable, using the bat
 topics. Do we want to ensure that we conref and use the same material
 in both specifications?</draft-comment><p>The following code sample
-contains a simple relationship table.</p><codeblock>s&lt;map>
+contains a simple relationship table.</p><codeblock>&lt;map>
+...
 &lt;reltable>
   &lt;relheader>
     &lt;relcolspec type="concept"/>
@@ -176,6 +176,78 @@ the following linkages:</p><dl><dlentry>
 <dt>C1, C2</dt>
 <dd>Link to A, B</dd>
 </dlentry></dl></example>
+<example rev="1.2.1"><title>Example of a simple map that defines keys</title><p>The
+following code sample contains key definitions:</p><codeblock>&lt;map>
+	&lt;keydef keys="dita-tc" href="dita_technical_committee.dita"/>
+	&lt;keydef keys="dita-adoption" href="dita_adoption_technical_committee.dita"/>
+	...
+&lt;/map></codeblock><p>The map also could be tagged in either of
+the following ways:</p><dl><dlentry>
+<dt>&lt;topicref> element with @processing-role attribute set to "resource-only"</dt>
+<dd><codeblock>&lt;map>
+	&lt;topicref keys="dita-tc" href="dita_technical_committee.dita" processing-role="resource-only"/>
+	&lt;topicref keys="dita-adoption" href="dita_adoption_technical_committee.dita" processing-role="resource-only"/>
+	...
+&lt;/map></codeblock></dd>
+</dlentry><dlentry>
+<dt>&lt;topicref> element with @toc and @linking attributes set to
+"no"</dt>
+<dd><codeblock>&lt;map>
+	&lt;topicref keys="dita-tc" href="dita_technical_committee.dita" toc="no" linking="no"/>
+	&lt;topicref keys="dita-adoption" href="dita_adoption_technical_committee.dita" toc="no" linking="no"/>
+	...
+&lt;/map></codeblock></dd>
+</dlentry></dl><draft-comment author="Kristen James Eberlein"
+time="24 August 2009">Example added based on review #1 comment from
+Elliot Kimber. Exactly what do we want to communicate in this example?<ul>
+<li>Best practices for key definitions: Using a separate map, defining
+keys at beginning of map, etc.?</li>
+<li>First key encountered is used?</li>
+<li>That &lt;keydef> is equivalent to &lt;topicref processing-role="resource-only">
+or setting @toc and @linking to "no"?</li>
+</ul>Should the example include more information about why the keys
+are defined and how they would be resolved?</draft-comment></example>
+<example rev="1.2.1"><title>Example of a simple map that references
+another map</title><p>The following code sample illustrates how a
+DITA map can reference another DITA map:</p><codeblock>&lt;map>
+	&lt;title>DITA work at OASIS&lt;/title>
+	&lt;topicref href="oasis-dita-technical-committees.dita>
+		&lt;topicref href="dita_technical_committee.dita"/>
+		&lt;topicref href="dita_adoption_technical_committee.dita/>
+	&lt;/topicref>
+&lt;mapref href"oasis-processes.ditamap"/>
+...
+&lt;/map></codeblock><p>The map also could be tagged in the following
+way:</p><codeblock>&lt;map>
+	&lt;title>DITA work at OASIS&lt;/title>
+	&lt;topicref href="oasis-dita-technical-committees.dita>
+		&lt;topicref href="dita_technical_committee.dita"/>
+		&lt;topicref href="dita_adoption_technical_committee.dita/>
+	&lt;/topicref>
+&lt;topicref href"oasis-processes.ditamap" format="ditamap/>
+...
+&lt;/map></codeblock><p>With either of the above examples, during
+processing, the map is resolved in the following way:</p><codeblock>&lt;map>
+	&lt;title>DITA work at OASIS&lt;/title>
+	&lt;topicref href="oasis-dita-technical-committees.dita>
+		&lt;topicref href="dita_technical_committee.dita"/>
+		&lt;topicref href="dita_adoption_technical_committee.dita/>
+	&lt;/topicref>
+&lt;-- Contents of the oasis-processes.ditamap file -->
+&lt;topicref href"oasis-processes.dita>
+	...
+&lt;/topicref>
+...
+&lt;/map></codeblock><draft-comment author="Kristen James Eberlein"
+rev="24 August 2009">Example added based on review #1 comment from
+Elliot Kimber. Exactly what do we want to communicate with this example</draft-comment></example>
+<example><title>Example of maps that use &lt;anchor> and &lt;anchorref>
+elements</title><draft-comment author="Kristen James Eberlein"
+time="24 August 2009"><?Pub Caret?>Example added based on review #1
+comment from Elliot Kimber. The two paragraphs are conreffed from
+the Lang Spec topic.</draft-comment><p
+conref="../langref/anchor.dita#anchor/anchor"></p><p
+conref="../langref/anchor.dita#anchor/anchoref"></p></example>
 </conbody>
 </concept>
-<?Pub *0000008451?>
+<?Pub *0000012193?>
