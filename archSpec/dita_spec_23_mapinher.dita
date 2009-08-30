@@ -3,21 +3,21 @@
 <!DOCTYPE concept PUBLIC "-//OASIS//DTD DITA Concept//EN"
  "concept.dtd">
 <concept id="dita_spec_23_mapinher" rev="1.2.1" xml:lang="en-us">
-<title><ph rev="1.2.1">Propagation of attributes and metadata throughout
-a map</ph></title>
-<shortdesc>Certain map-level attributes and metadata elements are
-propagated throughout the map. This facilitates attribute and metadata
-management.</shortdesc>
+<title><ph rev="1.2.1">Cascading of attributes and metadata in a DITA
+map</ph></title>
+<shortdesc>Certain map-level attributes and metadata elements cascade
+throughout a map. This facilitates attribute and metadata management.</shortdesc>
 <conbody>
-<p>To apply attributes and metadata to the entire map, information
-architects can define them at the map level by setting attributes
-on the &lt;map> element and adding a &lt;topicmeta> element as a child
-of the &lt;map> element. If the attributes and metadata cascade, they
-then are propagated throughout the map. Attributes and metadata also
-can be applied at any point in the map hierarchy, relationship table,
-or group. Relationship tables can be particularly useful for attribute
-and metadata management, since the values can be applied to entire
-columns or rows as well as individual cells.</p>
+<p>Attributes and metadata can be applied at any point in the map
+hierarchy, relationship table, or group. To apply attributes and metadata
+to the entire map, information architects can define them at the map
+level by setting attributes on the &lt;map> element and adding a &lt;topicmeta>
+element as a child of the &lt;map> element. <ph rev="1.2.1">If the
+attributes and metadata cascade, they then apply to the elements that
+are children of the element where the attributes or metadata were
+specified.</ph> Relationship tables also can be particularly useful
+for attribute and metadata management, since the values can be applied
+to entire columns or rows as well as individual cells.</p>
 <section><title>Attributes and metadata that cascade</title><p>The
 following attributes and metadata elements <ph rev="1.2">cascade</ph>:<dl>
 <dlentry>
@@ -61,17 +61,26 @@ specific)<ul>
 </ul></li>
 </ul></li>
 </ul><draft-comment author="Kristen James Eberlein" time="14 July 2009">Would
-a graphic better communicate what we are trying to do with an &lt;ul>?</draft-comment></p><p>Specifying
-a value for the chunk attribute on a map establishes a default value
-for chunking that applies to the entire map. This default value then
-can be overridden by chunk attributes set on more specific elements
-in the DITA map.<!--MP: Added per chunk specification update sent to TC list 2007/02/12--><draft-comment
-author="Kristen James Eberlein" time="14 July 2009">Can we remove
-the above paragraph about the chunk attribute? It does not seem necessary,
-as the chunk attribute behaves according to the general principles
-explicated.</draft-comment><draft-comment author="Kristen Jame Eberlein"
-time="29 August 2009">See pers<?Pub Caret?>onal e-mail thread "cascading
-of @chunk" started by Paul Grosso on 8/7/2009.</draft-comment></p></section>
+a graphic better communicate what we are trying to do with an &lt;ul>?</draft-comment></p></section>
+<example rev="1.2.1"><title>Example of metadata elements cascading
+in a DITA map</title><p>The following code sample illustrates how
+an information architect can apply certain metadata to all the DITA
+topics in a map:<codeblock>&lt;map title="DITA maps" xml:lang="en-us">
+	&lt;topicmeta>
+		&lt;author>Kristen James Eberlein&lt;/author>
+		&lt;copyright>
+			&lt;copyryear year="2009"/>
+			&lt;copyrholder>OASIS&lt;/copyrholder>
+		&lt;/copyright>
+	&lt;/topicmeta>
+	&lt;topicref href="dita_maps.dita" navtitle="DITA maps">
+		&lt;topicref href="definition_ditamaps.dita" navtitle="Definition of DITA maps">&lt;/topicref>
+		&lt;topicref href="purpose_ditamaps.dita" navtitle="Purpose of DITA maps">&lt;/topicref>
+		<?Pub Caret?>...
+&lt;/map></codeblock></p><p>The author and copyright information cascades
+to each of the DITA topics referenced in the DITA map. When the DITA
+map is processed to XHTML, for example, each XHTML files contains
+the metadata information.</p></example>
 </conbody>
 </concept>
-<?Pub *0000003620?>
+<?Pub *0000003926?>
