@@ -1,0 +1,101 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE concept PUBLIC "-//OASIS//DTD DITA Concept//EN"
+ "concept.dtd">
+<concept id="dita_spec_2_1_info_tasks" rev="1.1" xml:lang="en-us">
+ <title>Tasks</title>
+ <shortdesc>The standard task information type, as distinguished from the generic task information
+  type, provides instructions for the completion of a procedure. It has a well-defined semantic
+  structure that describes how to perform the steps required to accomplish a specific
+  goal.</shortdesc>
+ <conbody><section>
+   <title>The purpose of the task information type</title>
+   <p>Tasks are the essential building blocks to provide procedural information. A task information
+    type answers the "How do I?" question by providing precise step-by-step instructions detailing
+    the requirements that must be fulfilled, the actions that must be performed, and the order in
+    which the actions must be performed. The task topic includes sections for describing the
+    context, prerequisites, expected results, and other aspects of a task.</p>
+  </section><section>
+   <title>The structure of the task topic</title>
+   <p>The &lt;task> element is the top-level element for a task topic. Every task topic contains a
+    &lt;title> and a &lt;taskbody> and optional &lt;titlealts>, &lt;shortdesc> or &lt;abstract>,
+    &lt;prolog>, &lt;related-links>, and nested topics<?Pub Caret?>.</p>
+   <p>The &lt;taskbody> element is the main body element inside a task topic. A task body has a very
+    specific structure, with the following elements in this order: &lt;prereq>, &lt;context>,
+    &lt;steps>, &lt;result, &lt;example> and &lt;postreq>. Each of the body sections is
+    optional.</p>
+   <dl>
+    <dlentry>
+     <dt>&lt;prereq></dt>
+     <dd>Describes information that the user needs to know or do before starting the immediate
+      task.</dd>
+    </dlentry>
+    <dlentry>
+     <dt>&lt;context></dt>
+     <dd>Provides background information for the task. This information helps the users understand
+      the purpose of the task and what they will gain by completing the task correctly. This section
+      should be brief and does not replace or recreate a concept topic on the same subject, although
+      the context section may include some conceptual information.</dd>
+    </dlentry>
+    <dlentry>
+     <dt>&lt;steps></dt>
+     <dd>Provides the main content of the task topic. A task consists of a series of steps that
+      accomplish the task. The &lt;steps> section must have one or more &lt;step> elements, which
+      provide the specifics about each step in in the task.<p>The &lt;step> element represents an
+       action that a user must follow to accomplish a task. Each step in a task must contain a
+       command &lt;cmd> element which describes the particular action the user must perform to
+       accomplish the overall task. The step element may also contain information &lt;info>,
+       substeps &lt;substeps>, tutorial information &lt;tutorialinfo>, a step example &lt;stepxmp>,
+       choices &lt;choices>, or a stepresult &lt;stepresult>, although these are optional.</p></dd>
+    </dlentry>
+    <dlentry>
+     <dt>&lt;result></dt>
+     <dd>Describes the expected outcome for the task as a whole. </dd>
+    </dlentry>
+    <dlentry>
+     <dt>&lt;example></dt>
+     <dd>Provides an example that illustrates or supports the task. </dd>
+    </dlentry>
+    <dlentry>
+     <dt>&lt;postreq></dt>
+     <dd>Describes steps or tasks that the user should do after the successful completion of the
+      current task. It is often supported by links to the next task or tasks in the
+      &lt;related-links> section.</dd>
+    </dlentry>
+   </dl>
+  </section>
+  <example>Here’s an example of a task
+   topic.<pre xml:space="preserve">&lt;task id="birdhousebuilding">
+ &lt;title>Building a bird house&lt;/title>
+ &lt;taskbody>
+  &lt;context>Each morning before breakfast you need to 
+create a fresh ERTX file.&lt;/context>
+  &lt;shortdesc>Building a birdhouse is a perfect activity 
+for adults to share with their children or grandchildren. 
+It can be used to teach about birds, as well as the proper use of tools.
+  &lt;/shortdesc>
+  &lt;prereq>You will need a complete set of tools:
+  &lt;ul>&lt;li>hand saw&lt;/li>
+      &lt;li>hammer ... &lt;/li>
+  &lt;/ul>&lt;/prereq>
+ &lt;steps>
+   &lt;step>&lt;cmd>Lay out the dimensions for the birdhouse elements.&lt;/cmd>&lt;/step>
+   &lt;step>&lt;cmd>Cut the elements to size.&lt;/cmd>&lt;/step>
+   &lt;step>&lt;cmd>Drill a 1 1/2" diameter hole for the bird entrance on the front.&lt;/cmd>
+         &lt;info>You need to look at the drawing for the correct placement of the 
+               hole.&lt;/info>&lt;/step>
+   ...
+  &lt;/steps>
+  &lt;result>You now have a beautiful new birdhouse!&lt;/result>
+  &lt;postreq>Now find a good place to hang it.&lt;/postreq>
+ &lt;/taskbody>
+&lt;/task>
+</pre></example>
+  <section>
+   <title>Modules</title>
+   <p>The following DITA modules are provided for the task topic.</p>
+   <sl>
+    <sli>task.mod (DTD)</sli>
+    <sli>taskMod.xsd, taskGrp.xsd (Schema)</sli>
+   </sl>
+  </section></conbody>
+</concept>
