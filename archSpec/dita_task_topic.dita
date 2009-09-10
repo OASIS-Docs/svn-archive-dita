@@ -1,14 +1,13 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!DOCTYPE concept PUBLIC "-//OASIS//DTD DITA Concept//EN"
  "concept.dtd">
-<concept id="dita_spec_2_1_info_tasks" rev="1.1" xml:lang="en-us">
- <title>Tasks</title>
- <shortdesc>The standard task information type, as distinguished from the generic task information
-  type, provides instructions for the completion of a procedure. It has a well-defined semantic
-  structure that describes how to perform the steps required to accomplish a specific
-  goal.</shortdesc>
+<concept id="dita_task_topic" rev="1.2" xml:lang="en-Us">
+ <title>Task topic</title>
+ <shortdesc>The standard task information type supports the development of instructions for the
+  completion of a procedure. It has a well-defined semantic structure that describes how to perform
+  the steps required to accomplish a specific goal.</shortdesc>
  <conbody><section>
-   <title>The purpose of the task information type</title>
+   <title>The purpose of the standard task information type</title>
    <p>Tasks are the essential building blocks to provide procedural information. A task information
     type answers the "How do I?" question by providing precise step-by-step instructions detailing
     the requirements that must be fulfilled, the actions that must be performed, and the order in
@@ -16,13 +15,13 @@
     context, prerequisites, expected results, and other aspects of a task.</p>
   </section><section>
    <title>The structure of the task topic</title>
-   <p>The &lt;task> element is the top-level element for a task topic. Every task topic contains a
-    &lt;title> and a &lt;taskbody> and optional &lt;titlealts>, &lt;shortdesc> or &lt;abstract>,
-    &lt;prolog>, &lt;related-links>, and nested topics<?Pub Caret?>.</p>
-   <p>The &lt;taskbody> element is the main body element inside a task topic. A task body has a very
-    specific structure, with the following elements in this order: &lt;prereq>, &lt;context>,
-    &lt;steps>, &lt;result, &lt;example> and &lt;postreq>. Each of the body sections is
-    optional.</p>
+   <p>The &lt;task> element is the top-level element for the standard task topic. The standard task
+    topic contains a &lt;title> and a &lt;taskbody> and optional &lt;titlealts>, &lt;shortdesc> or
+    &lt;abstract>, &lt;prolog>, &lt;related-links>, and nested topics<?Pub Caret?>.</p>
+   <p>The &lt;taskbody> element is the main body element inside a standard task topic. A task body
+    has a very specific structure, with the following elements in this order:
+    <codeblock>&lt;prereq>, &lt;context>, &lt;steps>, &lt;result, &lt;example> and &lt;postreq></codeblock>Each
+    of the body sections is optional.</p>
    <dl>
     <dlentry>
      <dt>&lt;prereq></dt>
@@ -45,7 +44,19 @@
        command &lt;cmd> element which describes the particular action the user must perform to
        accomplish the overall task. The step element may also contain information &lt;info>,
        substeps &lt;substeps>, tutorial information &lt;tutorialinfo>, a step example &lt;stepxmp>,
-       choices &lt;choices>, or a stepresult &lt;stepresult>, although these are optional.</p></dd>
+       choices &lt;choices>, or a stepresult &lt;stepresult>, although these are optional.</p><p
+       >DITA 1.0 and 1.1 permitted only a single set of steps in a task. In DITA 1.2, this
+       restriction is relaxed so that a task may define more than one set of steps. However, OASIS
+       will continue to distribute a sample document type that only allows a single set of steps
+       using the new constraints mechanism available with DITA 1.2, for use by those that prefer the
+       more restrictive model.<draft-comment>I can't see where this occurs in the spec. Nothing in
+        the &lt;taskbody> indicates that one can use more than one set of
+      step.</draft-comment></p></dd>
+    </dlentry>
+    <dlentry>
+     <dt>&lt;steps-unordered></dt>
+     <dd>Provides alternative content for the task topic, allowing for a single step in a procedure
+      or a set of commands that need not be performed in a specific order.</dd>
     </dlentry>
     <dlentry>
      <dt>&lt;result></dt>
