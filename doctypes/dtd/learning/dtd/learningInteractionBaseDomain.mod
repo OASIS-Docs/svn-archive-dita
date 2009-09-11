@@ -38,14 +38,14 @@ PUBLIC "-//OASIS//ELEMENTS DITA Learning Domain//EN"
      ===================================================================== -->
 
 <!ENTITY % lcInteractionBase        "lcInteractionBase">
-
+<!ENTITY % lcQuestionBase           "lcQuestionBase">
 
 <!-- =====================================================================
-     INTERACTION DEFINITIONS
+     INTERACTION BASE DEFINITIONS
      ===================================================================== -->
 <!ENTITY % lcInteractionBase.content
                        "((%title;)?,
-                         (%lcQuestion;), 
+                         (%lcQuestionBase;), 
                          (%fig.cnt;)*)"
 >
 <!ENTITY % lcInteractionBase.attributes
@@ -62,12 +62,24 @@ PUBLIC "-//OASIS//ELEMENTS DITA Learning Domain//EN"
 <!ELEMENT lcInteractionBase    %lcInteractionBase.content;>
 <!ATTLIST lcInteractionBase    %lcInteractionBase.attributes;>
 
-
+<!ENTITY % lcQuestionBase.content
+                       "(%ph.cnt;)*"
+>
+<!ENTITY % lcQuestionBase.attributes
+             "%univ-atts;
+              outputclass
+                        CDATA
+                                  #IMPLIED"
+>
+<!ELEMENT lcQuestionBase    %lcQuestionBase.content;>
+<!ATTLIST lcQuestionBase    %lcQuestionBase.attributes;>
 
 <!-- =====================================================================
      CLASS ATTRIBUTES FOR ANCESTRY DECLARATION
      ===================================================================== -->
 <!ATTLIST lcInteractionBase %global-atts;
-    class CDATA "+ topic/fig lcIteractionBase-d/lcInteractionBase ">
+    class CDATA "+ topic/fig learningIteractionBase-d/lcInteractionBase ">
+<!ATTLIST lcQuestionBase %global-atts;
+    class CDATA "+ topic/p learningInteractionBase-d/lcQuestionBase ">
 
 <!--============ End of learning interaction base module ==================-->
