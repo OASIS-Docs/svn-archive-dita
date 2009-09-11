@@ -4,7 +4,7 @@
 <!-- ============================================================= -->
 <!--  MODULE:    DITA learningBase                                 -->
 <!--  VERSION:   1.2                                               -->
-<!--  DATE:      May 2007                                          -->
+<!--  DATE:      Sept 2009                                         -->
 <!--                                                               -->
 <!-- ============================================================= -->
 
@@ -28,6 +28,11 @@ PUBLIC "-//OASIS//ELEMENTS DITA Learning Base//EN"
 <!--                                                               -->
 <!--             (C) Copyright OASIS Open 2007, 2008.              -->
 <!--             All Rights Reserved.                              -->
+<!--                                                               -->
+<!--  CHANGE LOG:                                                  -->
+<!--                                                               -->
+<!--    Sept 2009: WEK: Make learningBaseBody optional per         -->
+<!--    TC decision.                                               -->
 <!-- ============================================================= -->
 
 
@@ -66,7 +71,7 @@ PUBLIC "-//OASIS//ELEMENTS DITA Learning Base//EN"
                          (%shortdesc; | 
                           %abstract;)?,
                          (%prolog;)?,
-                         (%learningBasebody;),
+                         (%learningBasebody;)?,
                          (%related-links;)?,
                          (%learningBase-info-types;)* )"
 >
@@ -345,7 +350,7 @@ PUBLIC "-//OASIS//ELEMENTS DITA Learning Base//EN"
 
 
 <!ENTITY % lcInteraction.content
-                       "(%learning-d-fig;)*"
+                       "(%learningInteractionBase-d-lcInteractionBase;)*"
 >
 <!ENTITY % lcInteraction.attributes
              "spectitle
