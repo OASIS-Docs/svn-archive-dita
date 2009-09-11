@@ -240,7 +240,8 @@ PUBLIC "-//OASIS//ELEMENTS DITA Learning Map Domain//EN"
 
 
 <!ENTITY % learningContentRef.content
-                       "((%topicmeta;)?)"
+                       "((%topicmeta;)?,
+                         (%learningContentComponentRef;)*)"
 >
 <!ENTITY % learningContentRef.attributes
              "%learningDomain-topicref-atts-no-chunk;

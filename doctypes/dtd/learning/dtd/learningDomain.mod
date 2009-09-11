@@ -496,8 +496,8 @@ PUBLIC "-//OASIS//ELEMENTS DITA Learning Domain//EN"
                         CDATA
                                   #IMPLIED"
 >
-<!ELEMENT lcMatchingItemFeedback    % lcMatchingItemFeedback.content;>
-<!ATTLIST lcMatchingItemFeedback    % lcMatchingItemFeedback.attributes;>
+<!ELEMENT lcMatchingItemFeedback    %lcMatchingItemFeedback.content;>
+<!ATTLIST lcMatchingItemFeedback    %lcMatchingItemFeedback.attributes;>
 <!ATTLIST lcMatchingItemFeedback %global-atts;
     class CDATA "+ topic/stentry lcInteractionBase-d/stentry learning-d/lcMatchingItemFeedback "
 >

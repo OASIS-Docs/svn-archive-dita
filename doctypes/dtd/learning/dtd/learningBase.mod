@@ -350,7 +350,7 @@ PUBLIC "-//OASIS//ELEMENTS DITA Learning Base//EN"
 
 
 <!ENTITY % lcInteraction.content
-                       "(%learningInteractionBase-d-lcInteractionBase;)*"
+                       "(%lcInteractionBase;)*"
 >
 <!ENTITY % lcInteraction.attributes
              "spectitle
