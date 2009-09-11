@@ -62,7 +62,13 @@
           </xs:choice>
      </xs:group>
      
-     <xs:group name="learningPreAssessmentRef">
+  <xs:group name="learningContentComponentRef">
+    <xs:choice>
+      <xs:element ref="learningContentComponentRef" />
+    </xs:choice>
+  </xs:group>
+  
+  <xs:group name="learningPreAssessmentRef">
           <xs:sequence>
                <xs:element ref="learningPreAssessmentRef" />
           </xs:sequence>
@@ -332,6 +338,7 @@
           <xs:sequence>
             <xs:sequence>
                <xs:group ref="topicmeta" minOccurs="0"/>
+              <xs:group ref="learningContentComponentRef" minOccurs="0" maxOccurs="unbounded"/>
           </xs:sequence>
           </xs:sequence>
       </xs:group>
@@ -343,7 +350,39 @@
           <xs:attributeGroup ref="global-atts" />
       </xs:attributeGroup>
      
-     <xs:element name="learningPreAssessmentRef">
+  <xs:element name="learningContentComponentRef">
+    <xs:complexType>
+      <xs:complexContent>
+        <xs:extension base="learningContentComponentRef.class">
+          <xs:attribute ref="class" default="+ map/topicref learningmap-d/learningContentComponentRef " />
+        </xs:extension>
+      </xs:complexContent>
+    </xs:complexType>
+  </xs:element>
+  <xs:complexType name="learningContentComponentRef.class">
+    <xs:sequence>
+      <xs:group ref="learningContentComponentRef.content"/>
+    </xs:sequence>
+    <xs:attributeGroup ref="learningContentComponentRef.attributes"/>
+  </xs:complexType>
+  
+  <xs:group name="learningContentComponentRef.content">
+    <xs:sequence>
+      <xs:sequence>
+        <xs:group ref="topicmeta" minOccurs="0"/>
+        <xs:group ref="learningContentComponentRef" minOccurs="0" maxOccurs="unbounded"/>
+      </xs:sequence>
+    </xs:sequence>
+  </xs:group>
+  
+  <xs:attributeGroup name="learningContentComponentRef.attributes">
+    <xs:attributeGroup ref="learningDomain-topicref-atts"/>
+    <xs:attribute name="type" type="xs:string"/>
+    <xs:attribute name="format" type="xs:string" default="dita"/>
+    <xs:attributeGroup ref="global-atts" />
+  </xs:attributeGroup>
+  
+  <xs:element name="learningPreAssessmentRef">
           <xs:complexType>
                <xs:complexContent>
                     <xs:extension base="learningPreAssessmentRef.class">
