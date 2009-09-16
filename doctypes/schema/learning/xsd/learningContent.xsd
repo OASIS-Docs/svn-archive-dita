@@ -33,9 +33,8 @@
     <xs:include schemaLocation="urn:oasis:names:tc:dita:xsd:programmingDomain.xsd:1.2"/>
     <xs:include schemaLocation="urn:oasis:names:tc:dita:xsd:utilitiesDomain.xsd:1.2"/>
     <xs:include schemaLocation="urn:oasis:names:tc:dita:xsd:indexingDomain.xsd:1.2"/>
-    <xs:include schemaLocation="urn:oasis:names:tc:dita:spec:learning:xsd:learningInteractionBaseDomain.xsd:1.2"/>
     <xs:include schemaLocation="urn:oasis:names:tc:dita:spec:learning:xsd:learningDomain.xsd:1.2"/>
-    <xs:include schemaLocation="urn:oasis:names:tc:dita:spec:learning:xsd:learningMetadataDomain.xsd:1.2" />
+  <xs:include schemaLocation="urn:oasis:names:tc:dita:spec:learning:xsd:learningMetadataDomain.xsd:1.2" />
 
 
     <!--  ================ GROUP DEFINITIONS =====================  -->
@@ -87,18 +86,12 @@
                 <xs:group ref="pr-d-dl"/>
             </xs:choice>
         </xs:group>
-      <xs:group name="lcInteractionBase">
-        <xs:choice>
-          <xs:group ref="lcInteractionBase"/>
-          <xs:group ref="learning-d-fig"/>
-        </xs:choice>
-      </xs:group>
-      <xs:group name="fig">
+        <xs:group name="fig">
             <xs:choice>
                 <xs:group ref="fig"/>
                 <xs:group ref="pr-d-fig"/>
                 <xs:group ref="ut-d-fig"/>
-              <xs:group ref="lcInteractionBase"/>
+                <xs:group ref="learning-d-fig"/>
             </xs:choice>
         </xs:group>
         <xs:group name="index-base">
@@ -162,14 +155,15 @@
     <xs:redefine schemaLocation="urn:oasis:names:tc:dita:spec:learning:xsd:learningContentMod.xsd:1.2">
         <xs:group name="learningContent-info-types">
             <xs:sequence>
+               <xs:group ref="learningContent-info-types"/>
                 <xs:choice minOccurs="0" maxOccurs="unbounded">
                     <xs:element ref="topic"/>
                     <xs:element ref="task"/>
                     <xs:element ref="concept"/>
                     <xs:element ref="reference"/>
-                  <xs:element ref="learningAssessment" minOccurs="0"/>
-                  <xs:element ref="learningSummary" minOccurs="0"/>
                 </xs:choice>
+                <xs:element ref="learningAssessment" minOccurs="0"/>
+                <xs:element ref="learningSummary" minOccurs="0"/>
             </xs:sequence>
         </xs:group>
     </xs:redefine>
@@ -201,7 +195,7 @@
 
     <xs:attributeGroup name="domains-att">
         <xs:attribute name="domains" type="xs:string"
-          default="(topic ui-d) (topic hi-d) (topic sw-d) (topic pr-d) (topic ut-d) (topic indexing-d) (topic learningmeta-d)  (topic learningInteractionBase-d) (topic learningInteractionBase ut-d learning-d) (topic learningBase learningContent)  (topic learningBase learningAssessment) (topic learningBase learningSummary) (topic learningBase) (topic concept) (topic task) (topic reference)"
+            default="(topic ui-d) (topic hi-d) (topic sw-d) (topic pr-d) (topic ut-d) (topic indexing-d) (topic learningmeta-d) (topic ut-d learning-d) (topic learningBase learningContent)  (topic learningBase learningAssessment) (topic learningBase learningSummary) (topic learningBase) (topic concept) (topic task) (topic reference)"
         />
     </xs:attributeGroup>
 
