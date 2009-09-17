@@ -6,10 +6,36 @@
 <?Pub Inc?>
 <concept id="dita_spec_23_mapstruct" rev="1.1" xml:lang="en-us">
 <title><ph rev="1.2.1">DITA map elements</ph></title>
-<shortdesc rev="1.2.1">A DITA map describes the relationships among
-a set of DITA topics. The DITA map and map-group elements organize
+<abstract><shortdesc rev="1.2.1">A DITA map describes the relationships
+among a set of DITA topics. The DITA map and map-group elements organize
 topics into hierarchies, groups, and relationships; they also define
-keys.</shortdesc>
+keys.</shortdesc><draft-comment author="Kristen James Eberlein"
+time="17 September 2009">We have an open discussion about examples
+in the arch spec. Here is an exchange that Elliot Kimber and I had
+about this issue:<p>Eberlein, 6 July 2009] Here are my question about
+examples in the architectural spec:
+<ul>
+<li>What examples belong in the arch spec and what examples belong
+in the lang ref?</li>
+<li>How does combining the arch spec and lang ref in a merged deliverable
+affect our strategy?</li>
+</ul>I would argue that any examples that serve the same fundamental
+purpose should be conrefed; we should not have, for example, four
+different examples of simple relationship tables. 
+</p><p><?Pub Caret?>[WEK] If we combine the language spec and arch
+spec, then there should be exactly one set of examples and it should
+probably be here in the general discussion of the facility, rather
+in the language reference, where the bits are a bit scattered. Rather
+than conrefing examples, I would prefer xrefs from the reference entries
+to the overall section. Even though we know conref is an exact copy,
+readers will not know that, so any duplication raises the possibility
+of inconsistency between examples in the minds of readers and reviewers.
+Within the reference entries, I would expect to see the shortest examples
+that illustrate the relevant details (e.g., keys= can take multiple
+values, keyref with and without an element ID). In the arch spec I
+would expect longer examples that explore both typical and edge cases
+and/or reflect suggested best practice (e.g., using a separate map
+of only keydefs to organize key definitions).</p></draft-comment></abstract>
 <conbody>
 <section><title><ph rev="1.2.1">Map and map group elements</ph></title><p>A
 DITA map is composed of the following elements:<dl><dlentry>
@@ -34,10 +60,10 @@ for different outputs.</p></dd>
 <dd><p rev="1.2.1">Relationship tables are defined with the &lt;reltable>
 element. Relationship tables can be used to define relationships between
 DITA topics or between DITA topics and non-DITA sources. In a relationship
-table, the columns define common attributes, metadata, or topic type
-for the resources referenced in that column. The rows define relationships
-between the resources referenced in different cells of the same row.</p><p
-rev="1.2">The &lt;relrow>, &lt;relcell>, &lt;relheader>, &lt;relcolspec>
+table, the columns define common attributes, metadata, or information
+type for the resources referenced in that column. The rows define
+relationships between the resources referenced in different cells
+of the same row.</p><p rev="1.2">The &lt;relrow>, &lt;relcell>, &lt;relheader>, &lt;relcolspec>
 elements are used to define the components of the relationship table.
 Relationships defined in the relationship table also can be further
 refined by using the collection-type attribute.</p><draft-comment
@@ -64,8 +90,9 @@ correspond to topic types. But topic type is not the only or necessarily
 most interesting sort of role. For example, in a training context
 I might have a relationship type "associated regulation" with roles
 "regulation" and "instruction" that serve to bind specific regulations
-to specific instruction topics or map trees."</p></draft-comment><?Pub
-Caret?></dd>
+to specific instruction topics or map trees."</p></draft-comment><draft-comment
+author="Kristen James Eberlein" time="17 September 2009">Elliot, can
+you suggest an example to illustrate the point that you want to make?</draft-comment></dd>
 </dlentry><dlentry>
 <dt>topicgroup</dt>
 <dd>Groups or collections outside of a hierarchy or relationship table
@@ -86,25 +113,10 @@ to a &lt;topicref> element with a navtitle but no <ph rev="1.2.1">navigation
 title</ph>.</dd>
 </dlentry><dlentry rev="1.2">
 <dt>anchor</dt>
-<dd>The &lt;anchor> element provides an integration point that another
-map can point to in order to insert its navigation into the current
-navigation tree. For those familiar with Eclipse help systems, this
-serves the same purpose as the &lt;anchor> element in that system.
-It may not be supported for all output formats.<draft-comment
-author="Kristen James Eberlein" time="16 June 2009">This is the content
-of the &lt;shortdesc> from the lang spec for the &lt;anchor> topic.
-Can this material be conref'd to ensure consistency between the two
-specifications?</draft-comment></dd>
+<dd><ph conref="../langref/anchor.dita#anchor/anchor_shortdesc"></ph></dd>
 </dlentry><dlentry rev="1.2">
 <dt>navref</dt>
-<dd>The &lt;navref> represents a pointer to another DITA map which
-should be preserved as a transcluding link rather than resolved. Output
-formats that support such linking will integrate the target when displaying
-the referencing map to an end user.<draft-comment
-author="Kristen James Eberlein" time="16 June 2009">This is the content
-of the &lt;shortdesc> from the lang spec for the &lt;navref> topic.
-Can this material be conref'd to ensure consistency between the two
-specifications?</draft-comment></dd>
+<dd><ph conref="../langref/navref.dita#navref/navtitle_shortdesc"></ph></dd>
 </dlentry><dlentry>
 <dt>keydef</dt>
 <dd>Enables authors to define keys. <ph rev="1.2.1">This element is
@@ -135,18 +147,16 @@ branch that is defined in another DITA map.</dd>
 <dt>anchorref</dt>
 <dd>Enables authors to define a map fragment that is pushed to the
 location defined by an anchor.</dd>
-</dlentry></dl><draft-comment author="Kristen James Eberlein"
-time="16 June 2009">Do we need to provide examples of how the new-for-1.2
-elements are used? Similar to extant example of how a relationship
-table generates links?</draft-comment></p></section>
-<example><title>Example of a simple map with a relationship table</title><draft-comment
-author="Kristen James Eberlein" time="21 April 2009">This section
-contains content untouched from the 1.1 arch spec. Is this example
-helpful and appropriate? The reltable topic in the lang spec 1.2 contains
-a different and more developed example of a reltable, using the bat
-topics. Do we want to ensure that we conref and use the same material
-in both specifications?</draft-comment><p>The following code sample
-contains a simple relationship table.</p><codeblock>&lt;map>
+</dlentry></dl><!--<draft-comment author="Kristen James Eberlein" time="16 June 2009">Do
+we need to provide examples of how the new-for-1.2 elements are used?
+Similar to extant example of how a relationship table generates links?</draft-comment>--></p></section>
+<example><title>Example of a simple map with a relationship table</title><!--<draft-comment author="Kristen James Eberlein" time="21 April 2009">This
+section contains content untouched from the 1.1 arch spec. Is this
+example helpful and appropriate? The reltable topic in the lang spec
+1.2 contains a different and more developed example of a reltable,
+using the bat topics. Do we want to ensure that we conref and use
+the same material in both specifications?</draft-comment>--><p>The
+following code sample contains a simple relationship table.</p><codeblock>&lt;map>
 ...
 &lt;reltable>
   &lt;relheader>
@@ -253,15 +263,10 @@ processing, the map is resolved in the following way:</p><codeblock>&lt;map>
 	...
 &lt;/topicref>
 ...
-&lt;/map></codeblock><draft-comment author="Kristen James Eberlein"
-rev="24 August 2009">Example added based on review #1 comment from
-Elliot Kimber. Exactly what do we want to communicate with this example</draft-comment></example>
+&lt;/map></codeblock></example>
 <example><title>Example of maps that use &lt;anchor> and &lt;anchorref>
-elements</title><draft-comment author="Kristen James Eberlein"
-time="24 August 2009">Example added based on review #1 comment from
-Elliot Kimber. The two paragraphs are conreffed from the Lang Spec
-topic.</draft-comment><p conref="../langref/anchor.dita#anchor/anchor"></p><p
+elements</title><p conref="../langref/anchor.dita#anchor/anchor"></p><p
 conref="../langref/anchor.dita#anchor/anchoref"></p></example>
 </conbody>
 </concept>
-<?Pub *0000013167?>
+<?Pub *0000013656?>
