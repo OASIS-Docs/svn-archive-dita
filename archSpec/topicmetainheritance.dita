@@ -5,11 +5,54 @@
 <?Pub Inc?>
 <reference id="topicmetainheritance" rev="1.1" xml:lang="en-us">
 <title>Topicmeta elements</title>
-<shortdesc>The &lt;topicmeta> element in maps contains numerous elements
-that authors can use to declare metadata. These metadata elements
-have an effect on the parent &lt;topicref> element, any children &lt;topicref>
+<abstract><shortdesc>The &lt;topicmeta> element in maps contains numerous
+elements that authors can use to declare metadata. These metadata
+elements have an effect on the parent &lt;topicref> element, any children &lt;topicref>
 elements, and – if a direct child of the &lt;map> element – on the
-map as a whole.</shortdesc>
+map as a whole.</shortdesc><draft-comment author="Kristen James Eberlein"
+time="17 September 2009">Here is an exchange from the first review
+that has not been addressed:<p> [Paul] Does the &lt;audience> supplement
+or override like-named audience? In other words is it a wholesale
+replacement of information if the names are the same, or is it another
+audience added with the SAME name, etc. So when we say ‘add’ does
+this mean add as new, replace what may be on the topic, override some
+values that are not specified on topics, or override everything in
+a topic. This is the same for elements.</p><p>[Eberlein, 9 July]<ul>
+<li>Regarding "like-named audience": Is what you are asking how processors
+should treat the following situation? Let us assume that each of the
+topics referenced in this map also have similar content in the &lt;prolog>
+element:<codeblock>&lt;topicref href="topicMapMeta.dita" navtitle="Topic properties in topics and maps">
+&lt;topicmeta>
+&lt;audience audience="reviewers"/>
+&lt;/topicmeta>
+&lt;/topicref>
+&lt;topicref href="topicmetainheritance.dita" navtitle="Metadata inheritance between maps and topics">
+&lt;topicmeta>
+&lt;audience audience="reviewers"/>
+&lt;/topicmeta>
+&lt;/topicref></codeblock></li>
+<li>I think I understand what you are asking vis-a-vis "add as new"
+or "replace what may be on the topic," but "override some values that
+are not specified or topics" or "override everything in a topic" is
+not clear. Can you provide some concrete examples?</li>
+</ul></p><p>I will state that I think this topic should be reworked
+-- and the vocabulary made more crisp -- in order to improve readability
+and clarity.<?Pub Caret?></p><p>[David Helfinstine, 13 July 2009]
+The question is indeed about the intended end result for processors.
+The question surrounds the fact that this is an element with its own
+attributes. The end result of having &lt;audience> elements in a topicmeta
+in a map and the prolog in the topic is a group of &lt;audience> elements
+that could appear similar, or even identical. Language-wise there
+is nothing restricting that. But I read this in the mode of cascading
+attribute values, and that got me in the question of cascading elements.
+This specifically happened when I read about the @name attribute of
+the &lt;audience> element. That element is the link to the @audience
+attribute. If there were several &lt;audience> elements with the same
+@name attribute, what might that mean? That is where I had the question
+about an &lt;audience> element in a map’s metadata overriding or augmenting
+similar &lt;audience>. However, I don’t think any more needs to be
+said other than whether these &lt;audience> elements would appear
+in the topics or not. Hopefully that makes more sense. Thanks.</p></draft-comment></abstract>
 <refbody>
 <section><p> In general, specifying metadata in a &lt;topicmeta> element
 is equivalent to specifying it in the topic; however, specifying the
@@ -198,8 +241,7 @@ are given for one target, processors may choose to issue a warning.</entry>
 <entry colname="col2"><ph rev="1.2.1">Only added to the topic when
 the &lt;topicref> element specifies a copy-to attribute. Otherwise,
 it applies only to links created based on this occurrence in the map.</ph><note
-rev="1.2.1">Processors may or may not implement this behavior.</note><?Pub
-Caret1?></entry>
+rev="1.2.1">Processors may or may not implement this behavior.</note></entry>
 <entry colname="COLSPEC0">No</entry>
 <entry colname="COLSPEC1">Provide a description of the map</entry>
 </row>
@@ -222,4 +264,4 @@ specified</entry>
 </table>
 </refbody>
 </reference>
-<?Pub *0000009994?>
+<?Pub *0000012740?>
