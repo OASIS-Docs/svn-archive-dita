@@ -13,29 +13,28 @@ keys.</shortdesc><draft-comment author="Kristen James Eberlein"
 time="17 September 2009">We have an open discussion about examples
 in the arch spec. Here is an exchange that Elliot Kimber and I had
 about this issue:<p>Eberlein, 6 July 2009] Here are my question about
-examples in the architectural spec:
-<ul>
+examples in the architectural spec: <ul>
 <li>What examples belong in the arch spec and what examples belong
 in the lang ref?</li>
 <li>How does combining the arch spec and lang ref in a merged deliverable
 affect our strategy?</li>
 </ul>I would argue that any examples that serve the same fundamental
 purpose should be conrefed; we should not have, for example, four
-different examples of simple relationship tables. 
-</p><p><?Pub Caret?>[WEK] If we combine the language spec and arch
-spec, then there should be exactly one set of examples and it should
-probably be here in the general discussion of the facility, rather
-in the language reference, where the bits are a bit scattered. Rather
-than conrefing examples, I would prefer xrefs from the reference entries
-to the overall section. Even though we know conref is an exact copy,
-readers will not know that, so any duplication raises the possibility
-of inconsistency between examples in the minds of readers and reviewers.
-Within the reference entries, I would expect to see the shortest examples
-that illustrate the relevant details (e.g., keys= can take multiple
-values, keyref with and without an element ID). In the arch spec I
-would expect longer examples that explore both typical and edge cases
-and/or reflect suggested best practice (e.g., using a separate map
-of only keydefs to organize key definitions).</p></draft-comment></abstract>
+different examples of simple relationship tables.  </p><p>[WEK] If
+we combine the language spec and arch spec, then there should be exactly
+one set of examples and it should probably be here in the general
+discussion of the facility, rather in the language reference, where
+the bits are a bit scattered. Rather than conrefing examples, I would
+prefer xrefs from the reference entries to the overall section. Even
+though we know conref is an exact copy, readers will not know that,
+so any duplication raises the possibility of inconsistency between
+examples in the minds of readers and reviewers. Within the reference
+entries, I would expect to see the shortest examples that illustrate
+the relevant details (e.g., keys= can take multiple values, keyref
+with and without an element ID). In the arch spec I would expect longer
+examples that explore both typical and edge cases and/or reflect suggested
+best practice (e.g., using a separate map of only keydefs to organize
+key definitions).</p></draft-comment></abstract>
 <conbody>
 <section><title><ph rev="1.2.1">Map and map group elements</ph></title><p>A
 DITA map is composed of the following elements:<dl><dlentry>
@@ -44,15 +43,15 @@ DITA map is composed of the following elements:<dl><dlentry>
 </dlentry><dlentry>
 <dt>topicref</dt>
 <dd><p>The &lt;topicref> elements are the basic elements of a map.
-A &lt;topicref> element can point to a DITA topic, DITA map, <ph
+A &lt;topicref> element can point to a DITA topic, to a DITA map, <ph
 rev="1.2.1">or to any non-DITA resource</ph>. They also can have a
 title, short description, and the same kind of prolog-level metadata
 that is <ph rev="1.2.1">available in topics</ph>. </p><p>The &lt;topicref>
 elements can be nested to create a hierarchy, which can be used to
 define a table of contents (TOC) for print output, online navigation,
-and parent/child links. Hierarchies can be annotated using the collection-type
+and parent/child links. Hierarchies can be annotated using the @collection-type
 attribute to define a particular type of relationship, for example,
-a set of choices, a sequence, or a family. These collection-types
+a set of choices, a sequence, or a family. These collection types
 can affect link generation, and they may be interpreted differently
 for different outputs.</p></dd>
 </dlentry><dlentry>
@@ -66,7 +65,7 @@ relationships between the resources referenced in different cells
 of the same row.</p><p rev="1.2">The &lt;relrow>, &lt;relcell>, &lt;relheader>, &lt;relcolspec>
 elements are used to define the components of the relationship table.
 Relationships defined in the relationship table also can be further
-refined by using the collection-type attribute.</p><draft-comment
+refined by using the @collection-type attribute.</p><draft-comment
 author="Kristen James Eberlein" time="6 July 2009">Here is the text
 that Elliot Kimber suggested in the first review:<p>A relationship
 table defines a set of relationships of a specific type among sets
@@ -97,7 +96,7 @@ you suggest an example to illustrate the point that you want to make?</draft-com
 <dt>topicgroup</dt>
 <dd>Groups or collections outside of a hierarchy or relationship table
 can be defined using the &lt;topicgroup> element, which is equivalent
-to a &lt;topicref> element with no href or <ph rev="1.2.1">navigation
+to a &lt;topicref> element with no @href attribute or <ph rev="1.2.1">navigation
 title</ph>. Groups can be combined with hierarchies and relationship
 tables, for example, by including a &lt;topicgroup> element within
 a set of siblings in a hierarchy or within a table cell.</dd>
@@ -109,8 +108,8 @@ as described in <xref href="dita_spec_23_mapinher.dita"></xref>.</dd>
 </dlentry><dlentry>
 <dt>topichead</dt>
 <dd>The &lt;topichead> element can be used as a container; it is equivalent
-to a &lt;topicref> element with a navtitle but no <ph rev="1.2.1">navigation
-title</ph>.</dd>
+to a &lt;topicref> element with a navigation title but no <ph rev="1.2.1">@href
+attribute</ph>.</dd>
 </dlentry><dlentry rev="1.2">
 <dt>anchor</dt>
 <dd><ph conref="../langref/anchor.dita#anchor/anchor_shortdesc"></ph></dd>
@@ -121,8 +120,8 @@ title</ph>.</dd>
 <dt>keydef</dt>
 <dd>Enables authors to define keys. <ph rev="1.2.1">This element is
 a convenience element; it is a specialization of &lt;topicref> that
-sets the default value of the processing-role attribute to resource-only.
-Setting the processing-role attribute to resource-only ensures that
+sets the default value of the @processing-role attribute to resource-only.
+Setting the @processing-role attribute to resource-only ensures that
 the resource pointed to by the key definition is not directly included
 in the navigation that is defined by the map that includes the key
 definition.</ph></dd>
@@ -131,7 +130,7 @@ definition.</ph></dd>
 <dd>Enables authors to <ph rev="1.2.1">reference</ph> an entire DITA
 map, including hierarchy and relationship tables. <ph rev="1.2.1">This
 element is a convenience element; it is a specialization of &lt;topicref>
-that sets the default value of format attribute to ditamap. The &lt;mapref>
+that sets the default value of the @format attribute to ditamap. The &lt;mapref>
 element represents a reference from a parent map to a subordinate
 map.</ph></dd>
 </dlentry><dlentry>
@@ -215,11 +214,11 @@ the following ways:</p><dl><dlentry>
 	...
 &lt;/map></codeblock></dd>
 </dlentry><dlentry>
-<dt>&lt;topicref> element with @toc and @linking attributes set to
-"no"</dt>
+<dt>&lt;topicref> element with @toc, @linking, and @search attributes
+set to "no"</dt>
 <dd><codeblock>&lt;map>
-	&lt;topicref keys="dita-tc" href="dita_technical_committee.dita" toc="no" linking="no"/>
-	&lt;topicref keys="dita-adoption" href="dita_adoption_technical_committee.dita" toc="no" linking="no"/>
+	&lt;topicref keys="dita-tc" href="dita_technical_committee.dita" toc="no" linking="no" search="no"/>
+	&lt;topicref keys="dita-adoption" href="dita_adoption_technical_committee.dita" toc="no" linking="no" search="no"/>
 	...
 &lt;/map></codeblock></dd>
 </dlentry></dl><draft-comment author="Kristen James Eberlein"
@@ -229,7 +228,8 @@ Elliot Kimber. Exactly what do we want to communicate in this example?<ul>
 keys at beginning of map, etc.?</li>
 <li>First key encountered is used?</li>
 <li>That &lt;keydef> is equivalent to &lt;topicref processing-role="resource-only">
-or setting @toc and @linking to "no"?</li>
+or setting @toc, @linking, and @search attributes <?Pub Caret?>to
+"no"?</li>
 </ul>Should the example include more information about why the keys
 are defined and how they would be resolved?</draft-comment></example>
 <example rev="1.2.1"><title>Example of a simple map that references
@@ -269,4 +269,4 @@ elements</title><p conref="../langref/anchor.dita#anchor/anchor"></p><p
 conref="../langref/anchor.dita#anchor/anchoref"></p></example>
 </conbody>
 </concept>
-<?Pub *0000013656?>
+<?Pub *0000013743?>

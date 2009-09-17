@@ -37,11 +37,11 @@ are not specified or topics" or "override everything in a topic" is
 not clear. Can you provide some concrete examples?</li>
 </ul></p><p>I will state that I think this topic should be reworked
 -- and the vocabulary made more crisp -- in order to improve readability
-and clarity.<?Pub Caret?></p><p>[David Helfinstine, 13 July 2009]
-The question is indeed about the intended end result for processors.
-The question surrounds the fact that this is an element with its own
-attributes. The end result of having &lt;audience> elements in a topicmeta
-in a map and the prolog in the topic is a group of &lt;audience> elements
+and clarity.</p><p>[David Helfinstine, 13 July 2009] The question
+is indeed about the intended end result for processors. The question
+surrounds the fact that this is an element with its own attributes.
+The end result of having &lt;audience> elements in a topicmeta in
+a map and the prolog in the topic is a group of &lt;audience> elements
 that could appear similar, or even identical. Language-wise there
 is nothing restricting that. But I read this in the mode of cascading
 attribute values, and that got me in the question of cascading elements.
@@ -58,12 +58,11 @@ in the topics or not. Hopefully that makes more sense. Thanks.</p></draft-commen
 is equivalent to specifying it in the topic; however, specifying the
 metadata at the map level enables the topic to be reused in other
 maps where the metadata does not apply. Many items in the &lt;metadata>
-element also cascade to nested &lt;topicref> elements within the map.</p><p><draft-comment>Jeff
-OGden 2007/01/22: Are there other elements and attributes that inherit
-values beyond the map elements/attributes described earlier and the
-metadata elements and attributes described here?  xml:lang?  dir?
- translate?  format, scope, and type on link, linkpool, linklist,
-related-links in topics?  others?</draft-comment><draft-comment>MP
+element also cascade to nested &lt;topicref> elements within the map.</p><p><!--<draft-comment>Jeff OGden 2007/01/22: Are there other elements and
+attributes that inherit values beyond the map elements/attributes
+described earlier and the metadata elements and attributes described
+here?  xml:lang?  dir?  translate?  format, scope, and type on link,
+linkpool, linklist, related-links in topics?  others?</draft-comment>--><draft-comment>MP
 response: This specific topic is only talking about topicmeta elements
 in the map, earlier topic on "inheritance of attributes and metadata"
 addresses attribute inheritance in maps. This does reinforce the need
@@ -75,20 +74,21 @@ draft comment?</draft-comment>For each element that can be contained
 in the &lt;topicmeta> element, the following table addresses the following
 questions:<dl><dlentry>
 <dt>How does it apply to the topic referenced?</dt>
-<dd>This describes how the metadata in a topicref interacts with the
-specified topic. In most cases, the properties are additive, <i>within
+<dd>This describes how the metadata in a &lt;topicref> element interacts
+with the specified topic. In most cases, the properties are additive, <i>within
 the current context</i>. For example, when an audience is set to "user"
-within a topicref, this means that the audience for the specified
-topic is "user" when viewed within this context. This is in addition
-to any audience values that are specified within the topic; it does
-not apply to the topic when it is viewed in other contexts.</dd>
+within a &lt;topicref> element, this means that the audience for the
+specified topic is "user" when viewed within this context. This is
+in addition to any audience values that are specified within the topic;
+it does not apply to the topic when it is viewed in other contexts.</dd>
 </dlentry><dlentry>
 <dt>Does it cascade to other topics in the map?</dt>
 <dd>This indicates whether the specified meta value cascades to nested
-topicrefs. For example, setting an audience to "user" implicitly means
-that other topicrefs within that branch of the map also have an audience
-of "user". Elements such as &lt;linktext>, which can apply only to
-the specified target, do not cascade.</dd>
+&lt;topicref> elements. For example, setting the &lt;audience> element
+to "user" implicitly means that other &lt;topicref> elements within
+that branch of the map also have an &lt;audience> element set to "user".
+Elements such as &lt;linktext>, which can apply only to the specified
+target, do not cascade.</dd>
 </dlentry><dlentry>
 <dt>What is the purpose when specified at the map level?</dt>
 <dd>The map element allows metadata to be specified for the entire
@@ -157,7 +157,7 @@ element?</entry>
 <entry colname="col1">&lt;data></entry>
 <entry colname="col2">Add to the topic</entry>
 <entry colname="COLSPEC0">No, unless specialized for a purpose that
-inherits</entry>
+cascades</entry>
 <entry colname="COLSPEC1">No stated purpose, until the element is
 specified</entry>
 </row>
@@ -165,7 +165,7 @@ specified</entry>
 <entry colname="col1">&lt;data-about></entry>
 <entry colname="col2">Add the property to the specified target</entry>
 <entry colname="COLSPEC0">No, unless specialized for a purpose that
-inherits</entry>
+cascades</entry>
 <entry colname="COLSPEC1">No stated purpose, until the element is
 specified</entry>
 </row>
@@ -173,7 +173,7 @@ specified</entry>
 <entry colname="col1">&lt;foreign></entry>
 <entry colname="col2">Add to the topic</entry>
 <entry colname="COLSPEC0">No, unless specialized for a purpose that
-inherits</entry>
+cascades</entry>
 <entry colname="COLSPEC1">No stated purpose, until the element is
 specified</entry>
 </row>
@@ -193,7 +193,7 @@ created based on this occurrence in the map</entry>
 <row rev="1.2.1">
 <entry colname="col1">&lt;navtitle></entry>
 <entry colname="col2">Not added to the topic; applies only to navigation
-that is created based on this occurrence in the map. The locktitle
+that is created based on this occurrence in the map. The @locktitle
 attribute of the parent &lt;topicref> element must be set to "yes"
 in order for the navigation title to be used.</entry>
 <entry colname="COLSPEC0">No</entry>
@@ -231,15 +231,16 @@ in order for the navigation title to be used.</entry>
 </row>
 <row>
 <entry colname="col1">&lt;searchtitle></entry>
-<entry colname="col2">Replace the one in the topic. If multiple searchtitles
-are given for one target, processors may choose to issue a warning.</entry>
+<entry colname="col2">Replace the one in the topic. If multiple &lt;searchtitle>
+elements are specified for a single<?Pub Caret?>target, processors
+may choose to issue a warning.</entry>
 <entry colname="COLSPEC0">No</entry>
 <entry colname="COLSPEC1">No stated purpose</entry>
 </row>
 <row>
 <entry colname="col1">&lt;shortdesc></entry>
 <entry colname="col2"><ph rev="1.2.1">Only added to the topic when
-the &lt;topicref> element specifies a copy-to attribute. Otherwise,
+the &lt;topicref> element specifies a @copy-to attribute. Otherwise,
 it applies only to links created based on this occurrence in the map.</ph><note
 rev="1.2.1">Processors may or may not implement this behavior.</note></entry>
 <entry colname="COLSPEC0">No</entry>
@@ -264,4 +265,4 @@ specified</entry>
 </table>
 </refbody>
 </reference>
-<?Pub *0000012740?>
+<?Pub *0000012853?>
