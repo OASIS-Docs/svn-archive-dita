@@ -1,0 +1,95 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE concept PUBLIC "-//OASIS//DTD DITA Concept//EN" "http://docs.oasis-open.org/dita/v1.1/OS/dtd/concept.dtd">
+<concept id="conceptId">
+    <title>Keyref (indirect addressing)</title>
+    <shortdesc/>
+    <conbody>
+        <section id="concept_35B4A5FB6B1A45868FB94A0F059F8868">
+            <title>Indirect content inclusion: keys and conkeyref</title>
+            <draft-comment>seth park: this section came from conref.dita. would prefer to see two
+                sections: using keyref and using conkeyref</draft-comment>
+            <p>Whenever a topic has a reference to other content, it makes the topic less reusable
+                because there is a dependency on the target of the reference being still available
+                and still relevant. The keys and conkeyref attributes provide a simple redirection
+                scheme to provide support for redirectable content inclusion. They also provide a
+                simplified architecture for managing variable or volatile content such as product
+                names, which need to be easily swapped out when a topic is reused in new
+                contexts.</p>
+            <p>Key definitions (<keyword>keydef</keyword> elements) define global identifiers (using
+                the <keyword>keys</keyword> attribute) for resources referenced from a map. A key
+                definition defines one or more keys and specifies the resource or resources to which
+                the keys resolve. Map authors define keys using a topicref or topicref
+                specialization that contains the "keys" attribute, new in DITA 1.2. Keys resolve to
+                the resources given as the href value on the key definition topicref element, to
+                content contained within the key definition topicref element, or both.</p>
+            <p> Key references may thus be included in the "conkeyref" attribute. A key reference
+                consists of a key name optionally followed by a "/" character and an id of a
+                sub-topic element.</p>
+            <p>During processing key references in topics and maps are resolved using key
+                definitions from maps. If a key used in a conkeyref attribute is not defined, the
+                reference is resolved using the conref value on the referencing element, if any, as
+                a fallback.</p>
+            <p>A key value consists of one or more space separated key names. The following
+                characters are prohibited in key names: "{", "}", "[", "]", "/", "#", "?", and space
+                characters. The case of key names is significant. A key may not resolve to sub-topic
+                elements, although a keyref attribute may do so by combining a key with a sub-topic
+                element id.</p>
+            <p>The conkeyref attribute allows a key to be used when defining a conref value. The
+                conkeyref attribute contains a key name, optionally followed by a "/" character and
+                an id of a sub-topic element. The key itself may only refer to a topic level object
+                or other high level object that may be referenced from a map; sub-topic targets must
+                be defined by combining a key with the id of a sub-topic element.</p>
+            <p>Keys and the conkeyref attributes that reference them must conform to the following
+                behaviors:</p>
+            <ul id="ul_A05EBF71CC0F45D282F89B8648423B24">
+                <li id="li_CB515300A26D496EB48A3DFDD0AACE04">Keys and conkeyrefs resolve to topics,
+                    to collections of topics (ditabase), to maps, to referenceable portions of maps,
+                    to non-DITA documents, to external URIs, or to XML content contained within a
+                    key definition topic reference.</li>
+                <li id="li_173A4E0C1C56428A9B1BFD33D186411F">conkeyrefs, but not individual keys,
+                    may resolve to sub-topic elements.</li>
+                <li id="li_306C3C2A3FAD455095EF53A471CBA9D1">All href values are resolved using the
+                    standard rules for resolving URIs [RFC 3986]. A relative URI in an href
+                    attribute on a key definition is resolved relative to the location of the key
+                    definition rather than relative to the location of the key reference.
+                        <draft-comment>Need to turn RFC 3986 into a link.</draft-comment></li>
+                <li id="li_3E2758293C1545298635A2EE0092E569">Key definitions are not scoped by the
+                    map in which they occur or by the element hierarchy within a map. Key
+                    definitions made in maps are visible from other maps including referencing maps
+                    at a higher, lower, or the same level in the map hierarchy.</li>
+                <li id="li_1F66A5E56761450086FF71E262FEED86">Key definitions in referencing maps
+                    take precedence over key definitions in referenced maps.</li>
+                <li id="li_9CD90579460546D0924BF1BCDE1DA4E3">Key definitions, once made, cannot be
+                    redefined.</li>
+                <li id="li_EE6B900F090446A1BBB3C2C6E590F315">A key is defined by the first
+                    definition found in a breadth-first traversal of the hierarchy of referenced map
+                    documents. Thus a key definition in a higher level map takes precedence over key
+                    definitions in lower level maps and the first key definition in document order
+                    within a single map takes precedence over later key definitions. A duplicate
+                    definition within the branch of the map document hierarchy under the defining
+                    map is ignored without a warning. A duplicate definition within one map or
+                    outside of the branch of the map document hierarchy under the defining map is
+                    ignored, possibly with a warning. Note that the phrases "hierarchy of referenced
+                    map documents" and "map file hierarchy" mean the hierarchy of map documents or
+                    map files and not the element hierarchy within the map documents or files.</li>
+                <li id="li_1D142AB61274414B9B1C04FFEADE8906">Key definitions are part of a global
+                    key namespace that is defined by a particular map hierarchy. The order of key
+                    definitions and key references relative to one another within the map hierarchy
+                    is not significant. Keys do not need to be defined before they are referenced.
+                    Forward references are allowed. Keys defined in any map are available for use
+                    with key references from all maps and topics.</li>
+                <li id="li_C76E9A619B604E93B38C1299A0B2277C">It is an error for conkeyref attributes
+                    to be used on topicref elements or specializations that reference maps or
+                    portions of maps when the referenced maps define keys. In such cases the key
+                    definitions from the referenced maps are not used, an implementation SHOULD give
+                    an error message, and MAY (but need not) recover from the error condition by
+                    ignoring the key definitions.</li>
+            </ul>
+            <p>When the key in a conkeyref attribute is not defined, the conref attribute itself
+                must be used instead.</p>
+            <p>The conrefend attribute, which defines the end of a conref range, may not include a
+                key. Instead the key used within the conkeyref attribute replaces whatever
+                high-level object is defined in the conrefend attribute. </p>
+        </section>
+    </conbody>
+</concept>
