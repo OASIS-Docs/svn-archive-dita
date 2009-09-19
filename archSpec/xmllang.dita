@@ -11,66 +11,70 @@ element content. The intent declared with the @xml:lang attribute
 is considered to apply to all attributes and content of the element
 where it is specified, unless overridden with an instance of @xml:lang
 on another element within that content. When no @xml:lang attribute
-is specified, the processor should assume adefault value.</shortdesc>
+is specified, the processor should assume a default value.</shortdesc>
 <refbody>
-<section>This attribute must be set to a language identifier, as defined
-by IETF RFC 4646 (<xref href="http://www.ietf.org/rfc/rfc4646.txt"
-scope="external"></xref>) or successor. </section>
-<section>             <title>Recommended usage in topics</title><!--Eberlein, 18 September 2009: I'm not sure that I am using SHOULD correctly ...--><p>For
+<section><p>The @xml:lang attribute is described in the XML Recommendation
+at  <xref href="http://www.w3.org/TR/REC-xml/#sec-lang-tag"
+scope="external"></xref>.</p></section>
+<section>             <title>Recommended usage in topics</title><p>For
 a DITA document that contains a single language, the highest level
 element that contains content should set the @xml:lang attribute to
 the language (and optionally the locale) that applies to the document.
 Since the &lt;dita> element does not support the @xml:lang attribute,
 the highest level element that should set the @xml:lang attribute
-is the &lt;topic> element or a specialization of the &lt;topic> element.</p><p>For
-a DITA document that contains more than one language, the highest
-level element SHOULD set the @xml:lang attribute to the primary language
-(and optionally the locale) that applies to the document. Wherever
-an alternate language occurs in the document, the element that contains
-text or structure in the alternate language SHOULD set the @xml:lang
-attribute appropriately. The above way of overriding the default document
-language applies to both block and inline elements that use the alternate
-language.</p><p>Using markup to identify language is strongly recommended
-to make the document as portable as possible. In addition, the marked-up
-document can be read and understood by humans. Finally, when updating
-the document, the boundaries of each language are clear, which makes
-it much easier for the author to update the document. </p><p>Applications
-should ensure every highest level topic element explicitly assigns
-the @xml:lang attribute.<draft-comment>NH - the comment below is still
-relevant (MP originally deferrred till 'after 1.1'); should xml:lang
-be required for map and topic elements?</draft-comment><draft-comment>JO
-2007/01/22: The DITA Language Ref. says that xml:lang defaults to
-"EN", although this default is not  given in a DTD. This makes "EN"
-an implied default. Is that good enough? If not, perhaps xml:lang
-should be a required attribute on map and topic elements?</draft-comment></p></section>
+is the &lt;topic> element or a specialization of the &lt;topic> element.</p><p>When
+a DITA document contains more than one language, the highest level
+element should set the @xml:lang attribute to the primary language
+(and optionally the locale) that applies to the document. If part
+of a document is written in a different language, authors should ensure
+that the part is enclosed in an element with the @xml:lang attribute
+set appropriately. Processors should style each element in a way that
+is appropriate for its language as identified by the @xml:lang attribute.
+The above way of overriding the default document language applies
+to both block and inline elements that use the alternate language.</p><p>Using
+markup to identify language is strongly recommended to make the document
+as portable as possible. In addition, the marked-up document can be
+read and understood by humans. Finally, when updating the document,
+the boundaries of each language are clear, which makes it much easier
+for the author to update the document. </p><p>Applications should
+ensure every highest level topic element explicitly assigns the @xml:lang
+attribute.<draft-comment>NH - the comment below is still relevant
+(MP originally deferrred till 'after 1.1'); should xml:lang be required
+for map and topic elements?</draft-comment><draft-comment>JO 2007/01/22:
+The DITA Language Ref. says that xml:lang defaults to "EN", although
+this default is not  given in a DTD. This makes "EN" an implied default.
+Is that good enough? If not, perhaps xml:lang should be a required
+attribute on map and topic elements?</draft-comment></p></section>
 <section><title>Usage in maps</title><p>The @xml:lang attribute can
 be specified on the &lt;map> element. The @xml:lang attribute cascades
 in the map in the same way that it cascades in a topic. The primary
 language for the map should be set on the &lt;map> element; if it
 is not explicitly specified, the application should assume the default
-value. The specified language should remain in effect for all children
-&lt;topicref> elements, unless a child specifies a different value
-for the @xml:lang attribute.</p><p>Applications should ensure that
-the @xml:lang attribute is specified on the &lt;map> element.<?Pub
-Caret?></p><p>If the value of the @xml:lang attribute that is specified
-for a &lt;topicref> element does not match the value of the @xml:lang
-attribute that is set on the referenced topic, the value set on the
-topic takes precedence.</p></section>
-<section>             <title>Usage with the @conref attribute</title><p>When a @conref
-or @conkeyref attribute is used to include content from one topic
-in another topic, the value of the @xml:lang attribute must be obtained
-from the topic that is included (conrefed). If the included content
-does not explicitly set the @xml:lang attribute, the processor must
-obtain the value of the @xml:lang attribute from the closest ancestor
-of the included content. If the included content does not have a parent
-element that sets @xml:lang, the application should default to value
-that is used for topics that do not set the @xml:lang attribute explicitly.</p><p>This
-behavior is shown in the following example, where the value of the
-@xml:lang attribute of the included note is obtained from its ancestor
-section element (id="qqwwee") that sets the @xml:lang attribute. In
+value. The specified language should remain in effect for all children &lt;topicref>
+elements, unless a child specifies a different value for the @xml:lang
+attribute.</p><p>Applications should ensure that the @xml:lang attribute
+is specified on the &lt;map> element.</p><p>If the value of the @xml:lang
+attribute that is specified for a &lt;topicref> element does not match
+the value of the @xml:lang attribute that is set on the referenced
+topic, the value set on the topic takes precedence.</p></section>
+<section>             <title>Usage with the @conref attribute</title><p
+rev="1.2.1">When a @conref or @conkeyref attribute is used to include
+content from one element into another, the processor must use the
+value of the @xml:lang attribute from the source element, that is,
+the element that contains the content. If the source element does
+not have a value for the @xml:lang attribute, the processor must obtain
+the value of the @xml:lang attribute from the closest containing element
+that specifies a @xml:lang attribute. If the included content does
+not have an containing element that sets the @xml:lang attribute,
+the processor should default to using the same value that is used
+for topics that do not set the @xml:lang attribute.</p><p>This behavior
+is shown in the following example, where the value of the @xml:lang
+attribute of the included note is obtained from its parent &lt;section><?Pub
+Caret?> element (id="qqwwee") that sets the @xml:lang attribute. In
 this example, the value of the @xml:lang attribute that is applied
 to the note with the @id attribute ="mynote" is "fr".</p>        
-    <codeblock>****************installingAcme.dita*********************
+    <codeblock>&lt;-- ****************installingAcme.dita********************* -->
+
 &lt;?xml version="1.0"?&gt;
 &lt;!DOCTYPE dita PUBLIC "-//OASIS//DTD DITA Composite//EN" "ditabase.dtd"&gt;
 &lt;dita&gt;
@@ -88,8 +92,7 @@ to the note with the @id attribute ="mynote" is "fr".</p>
 &lt;/dita&gt;
 *******************************************
 
-
-****************warningsAcme.dita*********************
+&lt;-- **************** warningsAcme.dita ********************* -->
 &lt;?xml version="1.0"?&gt;
 &lt;!DOCTYPE dita PUBLIC "-//OASIS//DTD DITA Composite//EN" "ditabase.dtd"&gt;
 &lt;dita&gt;
@@ -110,7 +113,7 @@ to the note with the @id attribute ="mynote" is "fr".</p>
 &lt;/topic&gt;
 &lt;/dita&gt;
 *************************************
-</codeblock>         </section>
+</codeblock></section>
 </refbody>
 </reference>
-<?Pub *0000006311?>
+<?Pub *0000006432?>
