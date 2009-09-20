@@ -1,158 +1,85 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!--Arbortext, Inc., 1988-2008, v.4002-->
-<!DOCTYPE concept PUBLIC "-//OASIS//DTD DITA Concept//EN"
- "concept.dtd">
+<!DOCTYPE concept PUBLIC "-//OASIS//DTD DITA Concept//EN" "concept.dtd">
+<?Pub Sty _display FontColor="red"?>
 <concept id="id" rev="1.2" xml:lang="en-us">
- <title>Linking and Addressing</title>
- <shortdesc> This topic describes the method for establishing links in DITA.</shortdesc>
- <conbody>
-  <p>The method for establishing links between a DITA source element and various target types is
-   detailed in this topic. The behavior of the resolved links depends on several factors, including
-   the target type and the attribute configurations of the DITA source element. See the appropriate
-   elements in the language specification for element-specific link behavior.</p>
-  <section>
-   <title>Terminology related to linking</title>
-   <ul id="ul_3c716d88-0202-4953-b5b5-afa974b56369">
-    <li>Link source attribute -- the attribute (href, <xref href="conref.dita">conref</xref>, keys,
-     and keyref) that contains the link syntax</li>
-    <li>Link source element -- the element that contains the link source attribute, such as
-     &lt;topicref>, &lt;xref>, and &lt;keydef></li>
-    <li>Target DITA file -- the map, root topic (when topics are nested), or the first topic child
-     (when using composite DITA) of a DITA file</li>
-    <li>Target DITA fragment -- any addressable element within a DITA file, including nested
-     topics</li>
-    <li>Target DITA key -- a string token that represents a target that is defined outside of the
-     link source element.</li>
-    <li>Resolved key target -- the target that results when a keyref is resolved according to the
-     effective key definition</li>
-    <li>Non-DITA target -- any target that is not DITA</li>
-    <li>URI -- "Uniform Resource Identifier"; described by RFC 3986</li>
-    <li>Fragment identifier -- the part of the link syntax that identifies an element within a DITA
-     file</li>
-   </ul>
-  </section>
-  <section>
-   <title>URIs and the DITA fragment identifier method</title>
-   <p>DITA conforms to RFC 3986 for URI construction for linking to non-DITA targets and DITA file
-    targets. DITA URIs can be relative or absolute.</p>
-   <p>The DITA method for linking to DITA fragment targets in topic types is restricted and not the
-    same method used by Xpointer.</p>
-   <p>The DITA fragment identifier syntax for topic types is <codeph>#topicID/elementID</codeph>,
-    where the anchor ("#") indicates the beginning of a fragment identifier, "elementID" is the ID
-    attribute value of the targeted element, and "topicID" is the ID attribute value of the one
-    topic that contains the element, and the solidus ("/") separates the topic ID attribute value
-    and the element ID attribute value.</p>
-   <p>This model makes it possible to reliably address elements that are unique within a topic but
-    potentially not unique within the XML document. (See <xref href="id.dita"/> for more information
-    on ID attributes.)</p>
-   <p>The DITA fragment identifier syntax for map types requires only the element ID. This is
-    because each XML document can contain only one map.</p>
-   <p>If the target DITA fragment is within the same XML document as the element, only the full
-    fragment identifier is required.</p>
-  </section>
-  <section>
-   <title>Linking to non-DITA targets</title>
-   <p>When linking to non-DITA targets, the link syntax should conform to the URI method that is
-    appropriate to address the target. The resolution of non-DITA targets depends on the target
-    resource type and the configuration of attributes on the link source element. See the language
-    specification for element-specific attribute configuration options.</p>
-   <note>If the non-DITA target is an XML document, the fragment identifier method should conform to
-    the governing specification, even if it is different from the DITA method.</note>
-   <p>The following table shows the link syntax for common use cases.</p>
-   <simpletable frame="all">
-    <sthead>
-     <stentry>Use case</stentry>
-     <stentry>Sample syntax</stentry>
-    </sthead>
-    <strow>
-     <stentry>target a pdf at a network location</stentry>
-     <stentry>"http://example.com/file.pdf"</stentry>
-    </strow>
-    <strow>
-     <stentry>target a text file on a local file system</stentry>
-     <stentry>"../directory/file.txt"</stentry>
-    </strow>
-    <strow/>
-   </simpletable>
-  </section>
-  <section>
-   <title>Linking to DITA file targets</title>
-   <p>Some DITA elements, such as &lt;topicref> are restricted to target only DITA files. Others,
-    such as &lt;xref> can target DITA files or fragments. See the language specification for
-    element-specific target restrictions.</p>
-   <p>When linking to DITA files, use the appropriate URI construction. The fragment identifier may
-    be omitted, as shown in the following use case table.</p>
-   <simpletable frame="all">
-    <sthead>
-     <stentry>Use case</stentry>
-     <stentry>Sample syntax</stentry>
-    </sthead>
-    <strow>
-     <stentry>target a topic at a network location</stentry>
-     <stentry>"http://example.com/file.dita"</stentry>
-    </strow>
-    <strow>
-     <stentry>target a map file on a local file system</stentry>
-     <stentry>"../directory/file.ditamap"</stentry>
-    </strow>
-    <strow/>
-   </simpletable>
-  </section>
-  <section>
-   <title>Linking to DITA fragment targets</title>
-   <p>The full DITA fragment model syntax is required any time a fragment is targeted, even if the
-    target is within the same topic.</p>
-   <note>
-    <p>When creating a cross-reference, link to the element structure, not the title element of the
-     object. For example, to create a cross-reference to a figure, link to the &lt;figure> element,
-     not the &lt;title> element within the &lt;figure> element. Output processing should determine
-     whether the text of the object's title element is used.</p>
-   </note>
-   <p>The following table shows the link syntax for common use cases.</p>
-   <simpletable frame="all">
-    <sthead>
-     <stentry>Use case</stentry>
-     <stentry>Sample syntax</stentry>
-    </sthead>
-    <strow>
-     <stentry>target a table in a topic at a network location</stentry>
-     <stentry>"http://example.com/file.dita#topicID/tableID"</stentry>
-    </strow>
-    <strow>
-     <stentry>target a section in a topic on a local file system</stentry>
-     <stentry>"../directory/file.dita#topicID/sectionID"</stentry>
-    </strow>
-    <strow>
-     <stentry>target a figure contained in the same XML document</stentry>
-     <stentry>"#topicID/figureID"</stentry>
-    </strow>
-    <strow>
-     <stentry>target an element witin an map</stentry>
-     <stentry>"http://example.com/map.ditamap#elementID"</stentry>
-    </strow>
-    <strow>
-     <stentry>target a map element within the same XML document</stentry>
-     <stentry>"#elementID"</stentry>
-    </strow>
-    <strow/>
-   </simpletable>
-  </section>
-  <section><title>Linking to DITA key targets</title><p>Starting with DITA 1.2, most link source
-    elements can use the attribute "keyref" to reference a "key". A key is a string token that
-    represents a target that is defined outside of the link source element.</p>To link to a key, use
-   the key token as the value of the keyref attribute, such as, <codeph>&lt;topicref
-    keyref="keystring"/>.</codeph><p>If a resolved key target is a DITA file or fragment, descendant
-    elements of the resolved key target can be addressed by adding a solidus ("/") and the id
-    attribute value of the desired element. Observe the following example code block:
-    <codeblock>&lt;topic id="topic">
+<title>Linking and Addressing</title>
+<shortdesc> This topic describes the method for establishing links in DITA.</shortdesc>
+<conbody>
+<p>The method for establishing links between a DITA source element and various target types is    detailed in this topic. The behavior of the resolved links depends on several factors, including    the target type and the attribute configurations of the DITA source element. See the appropriate    elements in the language specification for element-specific link behavior.</p>
+<section>    <title>Terminology related to linking</title>    <ul id="ul_3c716d88-0202-4953-b5b5-afa974b56369">
+<li>Link source attribute -- the attribute (href, <xref href="conref.dita">conref</xref>, keys,      and keyref) that contains the link syntax</li>
+<li>Link source element -- the element that contains the link source attribute, such as      &lt;topicref>, &lt;xref>, and &lt;keydef></li>
+<li>Target DITA file -- the map, root topic (when topics are nested), or the first topic child      (when using composite DITA) of a DITA file</li>
+<li>Target DITA fragment -- any addressable element within a DITA file, including nested      topics</li>
+<li>Target DITA key -- a string token that represents a target that is defined outside of the      link source element.</li>
+<li>Resolved key target -- the target that results when a keyref is resolved according to the      effective key definition</li>
+<li>Non-DITA target -- any target that is not DITA</li>
+<li>URI -- "Uniform Resource Identifier"; described by RFC 3986</li>
+<li>Fragment identifier -- the part of the link syntax that identifies an element within a DITA      file</li>
+</ul>   </section>
+<section>    <title>URIs and the DITA fragment identifier method</title>    <p>DITA conforms to RFC 3986 for URI construction for linking to non-DITA targets and DITA file     targets. DITA URIs can be relative or absolute.</p>    <p>The DITA method for linking to DITA fragment targets in topic types is restricted and not the     same method used by Xpointer.</p>    <p>The DITA fragment identifier syntax for topic types is <codeph>#topicID/elementID</codeph>,     where the anchor ("#") indicates the beginning of a fragment identifier, "elementID" is the ID     attribute value of the targeted element, and "topicID" is the ID attribute value of the one     topic that contains the element, and the solidus ("/") separates the topic ID attribute value     and the element ID attribute value.</p>    <p>This model makes it possible to reliably address elements that are unique within a topic but     potentially not unique within the XML document. (See <xref href="id.dita"></xref> for more information     on ID attributes.)</p>    <p>The DITA fragment identifier syntax for map types requires only the element ID. This is     because each XML document can contain only one map.</p>    <p>If the target DITA fragment is within the same XML document as the element, only the full     fragment identifier is required.</p>   </section>
+<section>    <title>Linking to non-DITA targets</title>    <p>When linking to non-DITA targets, the link syntax should conform to the URI method that is     appropriate to address the target. The resolution of non-DITA targets depends on the target     resource type and the configuration of attributes on the link source element. See the language     specification for element-specific attribute configuration options.</p>    <note>If the non-DITA target is an XML document, the fragment identifier method should conform to     the governing specification, even if it is different from the DITA method.</note>    <p>The following table shows the link syntax for common use cases.</p>    <simpletable frame="all">
+<sthead>
+<stentry>Use case</stentry>
+<stentry>Sample syntax</stentry>
+</sthead>
+<strow>
+<stentry>target a pdf at a network location</stentry>
+<stentry>"http://example.com/file.pdf"</stentry>
+</strow>
+<strow>
+<stentry>target a text file on a local file system</stentry>
+<stentry>"../directory/file.txt"</stentry>
+</strow>
+<strow></strow>
+</simpletable>   </section>
+<section>    <title>Linking to DITA file targets</title>    <p>Some DITA elements, such as &lt;topicref> are restricted to target only DITA files. Others,     such as &lt;xref> can target DITA files or fragments. See the language specification for     element-specific target restrictions.</p>    <p>When linking to DITA files, use the appropriate URI construction. The fragment identifier may     be omitted, as shown in the following use case table.</p>    <simpletable frame="all">
+<sthead>
+<stentry>Use case</stentry>
+<stentry>Sample syntax</stentry>
+</sthead>
+<strow>
+<stentry>target a topic at a network location</stentry>
+<stentry>"http://example.com/file.dita"</stentry>
+</strow>
+<strow>
+<stentry>target a map file on a local file system</stentry>
+<stentry>"../directory/file.ditamap"</stentry>
+</strow>
+</simpletable>   </section>
+<section>    <title>Linking to DITA fragment targets</title>    <p>The full DITA fragment model syntax is required any time a fragment is targeted, even if the     target is within the same topic.</p>    <note>     <p>When creating a cross-reference, link to the element structure, not the title element of the      object. For example, to create a cross-reference to a figure, link to the &lt;figure> element,      not the &lt;title> element within the &lt;figure> element. Output processing should determine      whether the text of the object's title element is used.</p>    </note>    <p>The following table shows the link syntax for common use cases.</p>    <simpletable frame="all">
+<sthead>
+<stentry>Use case</stentry>
+<stentry>Sample syntax</stentry>
+</sthead>
+<strow>
+<stentry>target a table in a topic at a network location</stentry>
+<stentry>"http://example.com/file.dita#topicID/tableID"</stentry>
+</strow>
+<strow><?Pub Caret?>
+<stentry>target a section in a topic on a local file system</stentry>
+<stentry>"../directory/file.dita#topicID/sectionID"</stentry>
+</strow>
+<strow>
+<stentry>target a figure contained in the same XML document</stentry>
+<stentry>"#topicID/figureID"</stentry>
+</strow>
+<strow>
+<stentry>target an element witin an map</stentry>
+<stentry>"http://example.com/map.ditamap#elementID"</stentry>
+</strow>
+<strow>
+<stentry>target a map element within the same XML document</stentry>
+<stentry>"#elementID"</stentry>
+</strow>
+</simpletable>   </section>
+<section><title>Linking to DITA key targets</title><p>Starting with DITA 1.2, most link source     elements can use the attribute "keyref" to reference a "key". A key is a string token that     represents a target that is defined outside of the link source element.</p>To link to a key, use    the key token as the value of the keyref attribute, such as, <codeph>&lt;topicref     keyref="keystring"/>.</codeph><p>If a resolved key target is a DITA file or fragment, descendant     elements of the resolved key target can be addressed by adding a solidus ("/") and the id     attribute value of the desired element. Observe the following example code block:     <codeblock>&lt;topic id="topic">
  &lt;title>Example target topic&lt;/title>
  &lt;body>
   &lt;p id="paragraph">Some content.&lt;/p>
  &lt;/body>
-&lt;/topic></codeblock></p><p>If
-    there were a key called "myexample" that was defined as <codeph>"file.dita"</codeph>, a keyref
-    of <codeph>"myexample/paragraph</codeph> would resolve to the &lt;p> element in the example code
-    block.</p><p>Keys are defined by the "keys" attribute using the same link syntax rules as any
-    other link source attribute.</p></section>
- </conbody>
+&lt;/topic></codeblock></p><p>If     there were a key called "myexample" that was defined as <codeph>"file.dita"</codeph>, a keyref     of <codeph>"myexample/paragraph</codeph> would resolve to the &lt;p> element in the example code     block.</p><p>Keys are defined by the "keys" attribute using the same link syntax rules as any     other link source attribute.</p></section>
+</conbody>
 </concept>
+<?Pub *0000007875?>
