@@ -14,8 +14,8 @@
 <!--                                                               -->
 <!--  Refer to this file by the following public identifier or an 
       appropriate system identifier 
-PUBLIC "-//OASIS//ELEMENTS DITA Glossary//EN"
-      Delivered as file "glossary.mod"                             -->
+PUBLIC "-//OASIS//ELEMENTS DITA Glossary Entry//EN"
+      Delivered as file "glossentry.mod"                             -->
 
 <!-- ============================================================= -->
 <!-- SYSTEM:     Darwin Information Typing Architecture (DITA)     -->
@@ -34,6 +34,7 @@ PUBLIC "-//OASIS//ELEMENTS DITA Glossary//EN"
 <!--    2008.01.30 RDA: Replace @conref defn. with %conref-atts;   -->
 <!--    2008.02.12 RDA: Expand glossary for DITA 1.2               -->
 <!--    2008.02.13 RDA: Create .content and .attributes entities   -->
+<!--    2009.09.21 WEK: Renamed glossentry.mod                     -->
 <!-- ============================================================= -->
 
 <!-- ============================================================= -->
