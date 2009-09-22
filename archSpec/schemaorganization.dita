@@ -1,327 +1,235 @@
-<?xml version="1.0" encoding="utf-8"?>
-<!--Arbortext, Inc., 1988-2005, v.4002-->
+<?xml version="1.0" encoding="UTF-8"?>
+<!--Arbortext, Inc., 1988-2008, v.4002-->
 <!DOCTYPE concept PUBLIC "-//OASIS//DTD DITA Concept//EN"
  "concept.dtd">
-<concept
-  id="schemaorganization"
-  rev="1.1"
-  xml:lang="en-us">
-  <title>XML Schema organization</title>
-  <shortdesc>The OASIS DITA document types are implemented with a set of schema modules. Some of
-    these modules are used by every DITA schema document; others are only used by topics or by maps,
-    and some are only used in specific specializations.</shortdesc>
-  <conbody>
-    <section>
-      <title>XML Schemas versus Modules</title>
-      <p>A significant feature of the DITA implementation is that it places more importance on the
-        modules than on the actual head schema. All element and attribute type declarations are made
-        in modules, which are then integrated into a document type using a head schema. Implementors
-        are free to create new head schemas that reorganize the modules, introduce new modules,
-        redefine modules, or remove modules as appropriate. For example, the standard topic XML
-        Schema from OASIS includes all of the standard topic domains; in addition, while the default
-        topic XML Schema allows topics to nest, it is not possible to include concepts. A new XML
-        Schema can change one or both of these features and still be valid; the XML Schema may add
-        or remove domains, and it may allow topic to nest concepts, or allow authoring of different
-        types at the same level, as in the ditabase document type. </p>
-    </section>
-    <section>
-      <title>Description of DITA Modules</title>
-      <p>Each specialization requires one or more modules to define elements for that
-        specialization. Any XML Schema that makes use of a specialization must include the modules
-        for that specialization.</p>
-      <p>In addition to the modules specific to a specialization, there are several files that are
-        used by every DITA XML Schema. These are included in the base topic or map modules, so they
-        do not need to be referenced in the XML Schema – they are already included simply by
-        including the topic or map module.</p>
-      <p>The tables below describe each of the XML Schema modules that come with the OASIS DITA
-          standard.<draft-comment>MP: Stan Doherty comment for 1.2: consider providing table with
-          one column per using <?Pub Caret?>doctype to make doctype usage of modules easier to
-          scan</draft-comment></p>
-      <table>
-        <title>Description of topic and its specialization module</title>
-        <tgroup
-          cols="3">
-          <colspec
-            colname="col1"/>
-          <colspec
-            colname="col2"/>
-          <colspec
-            colname="col3"/>
-          <thead>
-            <row
-              valign="bottom">
-              <entry
-                colname="col1">Common module file</entry>
-              <entry
-                colname="col2">Purpose</entry>
-              <entry
-                colname="col3">Used within XML Schema</entry>
-            </row>
-          </thead>
-          <tbody>
-            <row>
-              <entry
-                colname="col1">topicMod.xsd, topicGrp.xsd</entry>
-              <entry
-                colname="col2">Defines all elements that may be used within the base topic
-                type.</entry>
-              <entry
-                colname="col3">Must be included in any topic-based DITA XML Schema.</entry>
-            </row>
-            <row>
-              <entry
-                colname="col1">conceptMod.xsd, conceptGrp.xsd</entry>
-              <entry
-                colname="col2">Defines elements used within the concept specialization.</entry>
-              <entry
-                colname="col3">concept.xsd, ditabase.xsd</entry>
-            </row>
-            <row>
-              <entry
-                colname="col1">glossaryMod.xsd, glossaryGrp.xsd</entry>
-              <entry
-                colname="col2">Defines elements used within the glossary specialization</entry>
-              <entry
-                colname="col3">glossary.xsd, ditabase.xsd</entry>
-            </row>
-            <row>
-              <entry
-                colname="col1">referenceMod.xsd, referenceGrp.xsd</entry>
-              <entry
-                colname="col2">Defines elements used within the reference specialization.</entry>
-              <entry
-                colname="col3">reference.xsd, ditabase.xsd</entry>
-            </row>
-            <row>
-              <entry
-                colname="col1">taskMod.xsd, taskGrp.xsd</entry>
-              <entry
-                colname="col2">Defines elements used within the task specialization.</entry>
-              <entry
-                colname="col3">task.xsd, ditabase.xsd</entry>
-            </row>
-          </tbody>
-        </tgroup>
-      </table>
-      <table>
-        <title>Description of map and its specialization modules</title>
-        <tgroup
-          cols="3">
-          <colspec
-            colname="col1"/>
-          <colspec
-            colname="col2"/>
-          <colspec
-            colname="col3"/>
-          <thead>
-            <row
-              valign="bottom">
-              <entry
-                colname="col1">Common module file</entry>
-              <entry
-                colname="col2">Purpose</entry>
-              <entry
-                colname="col3">Used within DTD</entry>
-            </row>
-          </thead>
-          <tbody>
-            <row>
-              <entry
-                colname="col1">mapMod.xsd</entry>
-              <entry
-                colname="col2">Defines all elements that may be used within the base map
-                type.</entry>
-              <entry
-                colname="col3">Must be included in any map-based DITA XML Schema.</entry>
-            </row>
-            <row>
-              <entry
-                colname="col1">bookmapMod.xsd</entry>
-              <entry
-                colname="col2">Defines elements used within the bookmap specialization.</entry>
-              <entry
-                colname="col3">bookmap.xsd</entry>
-            </row>
-          </tbody>
-        </tgroup>
-      </table>
-      <table>
-        <title>Description of domain modules</title>
-        <tgroup
-          cols="3">
-          <colspec
-            colname="col1"/>
-          <colspec
-            colname="col2"/>
-          <colspec
-            colname="col3"/>
-          <thead>
-            <row
-              valign="bottom">
-              <entry
-                colname="col1">Common module file</entry>
-              <entry
-                colname="col2">Purpose</entry>
-              <entry
-                colname="col3">Used within DTD</entry>
-            </row>
-          </thead>
-          <tbody>
-            <row>
-              <entry
-                colname="col1">indexingDomainMod.xsd</entry>
-              <entry
-                colname="col2">Defines entities and elements used by the indexing domain.</entry>
-              <entry
-                colname="col3">bookmap.xsd, concept.xsd, ditabase.xsd, glossary.xsd, map.xsd
-                reference.xsd, task.xsd, topic.xsd</entry>
-            </row>
-            <row>
-              <entry
-                colname="col1">highlightDomainMod.xsd</entry>
-              <entry
-                colname="col2">Defines entities and elements used by the highlighting
+<concept id="schemaorganization" rev="1.1" xml:lang="en-us">
+<title>XML schema organization</title><?Pub Caret1?>
+<shortdesc>The OASIS DITA document types are implemented with a set
+of schema modules. Some of     these modules are used by every DITA
+schema document; others are only used by topics or by maps,     and
+some are only used in specific specializations.</shortdesc>
+<conbody>
+<section>       <title>XML schemas versus modules</title>       <p>A
+significant feature of the DITA implementation is that it places more
+importance on the         modules than on the actual head schema.
+All element and attribute type declarations are made         in modules,
+which are then integrated into a document type using a head schema.
+Implementors         are free to create new head schemas that reorganize
+the modules, introduce new modules,         redefine modules, or remove
+modules as appropriate. For example, the standard topic XML      
+  Schema from OASIS includes all of the standard topic domains; in
+addition, while the default         topic XML Schema allows topics
+to nest, it is not possible to include concepts. A new XML       
+ Schema can change one or both of these features and still be valid;
+the XML Schema may add         or remove domains, and it may allow
+topic to nest concepts, or allow authoring of different         types
+at the same level, as in the ditabase document type. </p>     </section>
+<section>       <title>Description of DITA modules</title>       <p>Each
+specialization requires one or more modules to define elements for
+that         specialization. Any XML Schema that makes use of a specialization
+must include the modules         for that specialization.</p>    
+  <p>In addition to the modules specific to a specialization, there
+are several files that are         used by every DITA XML Schema.
+These are included in the base topic or map modules, so they     
+   do not need to be referenced in the XML Schema – they are already
+included simply by         including the topic or map module.</p> 
+     <p>The tables below describe each of the XML Schema modules that
+come with the OASIS DITA           standard.<draft-comment>MP: Stan
+Doherty comment for 1.2: consider providing table with           one
+column per using doctype to make doctype usage of modules easier to
+          scan</draft-comment></p>       <table><title>Description
+of topic and its specialization module</title>
+<tgroup cols="3"><colspec colname="col1"/><colspec colname="col2"/>
+<colspec colname="col3"/>
+<thead>
+<row valign="bottom">
+<entry colname="col1">Common module file</entry>
+<entry colname="col2">Purpose</entry>
+<entry colname="col3">Used within XML Schema</entry>
+</row>
+</thead>
+<tbody>
+<row>
+<entry colname="col1">topicMod.xsd, topicGrp.xsd</entry>
+<entry colname="col2">Defines all elements that may be used within
+the base topic                 type.</entry>
+<entry colname="col3">Must be included in any topic-based DITA XML
+Schema.</entry>
+</row>
+<row>
+<entry colname="col1">conceptMod.xsd, conceptGrp.xsd</entry>
+<entry colname="col2">Defines elements used within the concept specialization.</entry>
+<entry colname="col3">concept.xsd, ditabase.xsd</entry>
+</row>
+<row>
+<entry colname="col1">glossaryMod.xsd, glossaryGrp.xsd</entry>
+<entry colname="col2">Defines elements used within the glossary specialization</entry>
+<entry colname="col3">glossary.xsd, ditabase.xsd</entry>
+</row>
+<row>
+<entry colname="col1">referenceMod.xsd, referenceGrp.xsd</entry>
+<entry colname="col2">Defines elements used within the reference specialization.</entry>
+<entry colname="col3">reference.xsd, ditabase.xsd</entry>
+</row>
+<row>
+<entry colname="col1">taskMod.xsd, taskGrp.xsd</entry>
+<entry colname="col2">Defines elements used within the task specialization.</entry>
+<entry colname="col3">task.xsd, ditabase.xsd</entry>
+</row>
+</tbody>
+</tgroup>
+</table>       <table><title>Description of map and its specialization
+modules</title>
+<tgroup cols="3"><colspec colname="col1"/><colspec colname="col2"/>
+<colspec colname="col3"/>
+<thead>
+<row valign="bottom">
+<entry colname="col1">Common module file</entry>
+<entry colname="col2">Purpose</entry>
+<entry colname="col3">Used within DTD</entry>
+</row>
+</thead>
+<tbody>
+<row>
+<entry colname="col1">mapMod.xsd</entry>
+<entry colname="col2">Defines all elements that may be used within
+the base map                 type.</entry>
+<entry colname="col3">Must be included in any map-based DITA XML Schema.</entry>
+</row>
+<row>
+<entry colname="col1">bookmapMod.xsd</entry>
+<entry colname="col2">Defines elements used within the bookmap specialization.</entry>
+<entry colname="col3">bookmap.xsd</entry>
+</row>
+</tbody>
+</tgroup>
+</table>       <table><title>Description of domain modules</title>
+<tgroup cols="3"><colspec colname="col1"/><colspec colname="col2"/>
+<colspec colname="col3"/>
+<thead>
+<row valign="bottom">
+<entry colname="col1">Common module file</entry>
+<entry colname="col2">Purpose</entry>
+<entry colname="col3">Used within DTD</entry>
+</row>
+</thead>
+<tbody>
+<row>
+<entry colname="col1">indexingDomainMod.xsd</entry>
+<entry colname="col2">Defines entities and elements used by the indexing
+domain.</entry>
+<entry colname="col3">bookmap.xsd, concept.xsd, ditabase.xsd, glossary.xsd,
+map.xsd                 reference.xsd, task.xsd, topic.xsd</entry>
+</row>
+<row>
+<entry colname="col1">highlightDomainMod.xsd</entry>
+<entry colname="col2">Defines entities and elements used by the highlighting
                 domain.</entry>
-              <entry
-                colname="col3">concept.xsd, ditabase.xsd, glossary.xsd, reference.xsd, task.xsd,
-                topic.xsd</entry>
-            </row>
-            <row>
-              <entry
-                colname="col1">programmingDomainMod.xsd</entry>
-              <entry
-                colname="col2">Defines entities and elements used by the programming domain.</entry>
-              <entry
-                colname="col3">concept.xsd, ditabase.xsd, glossary.xsd, reference.xsd, task.xsd,
-                topic.xsd</entry>
-            </row>
-            <row>
-              <entry
-                colname="col1">softwareDomainMod.xsd</entry>
-              <entry
-                colname="col2">Defines entities and elements used by the software domain.</entry>
-              <entry
-                colname="col3">concept.xsd, ditabase.xsd, glossary.xsd, reference.xsd, task.xsd,
-                topic.xsd</entry>
-            </row>
-            <row>
-              <entry
-                colname="col1">uiDomainMod.xsd</entry>
-              <entry
-                colname="col2">Defines entities and elements used by the user interface
-                domain.</entry>
-              <entry
-                colname="col3">concept.xsd, ditabase.xsd, glossary.xsd, reference.xsd, task.xsd,
-                topic.xsd</entry>
-            </row>
-            <row>
-              <entry
-                colname="col1">utilitiesDomainMod.xsd</entry>
-              <entry
-                colname="col2">Defines entities and elements used by the utilities domain.</entry>
-              <entry
-                colname="col3">concept.xsd, ditabase.xsd, glossary.xsd, reference.xsd, task.xsd,
-                topic.xsd</entry>
-            </row>
-            <row>
-              <entry
-                colname="col1">mapGroupMod.xsd</entry>
-              <entry
-                colname="col2">Defines entities and elements used by the map group domain.</entry>
-              <entry
-                colname="col3">map.xsd, bookmap.xsd</entry>
-            </row>
-            <row>
-              <entry
-                colname="col1">xnalDomainMod.xsd</entry>
-              <entry
-                colname="col2">Defines entities and elements used by the XNAL domain.</entry>
-              <entry
-                colname="col3">bookmap.xsd</entry>
-            </row>
-          </tbody>
-        </tgroup>
-      </table>
-      <table>
-        <title>Description of other common modules used by the files above</title>
-        <tgroup
-          cols="3">
-          <colspec
-            colname="col1"/>
-          <colspec
-            colname="col2"/>
-          <colspec
-            colname="col3"/>
-          <thead>
-            <row
-              valign="bottom">
-              <entry
-                colname="col1">Common module file</entry>
-              <entry
-                colname="col2">Purpose</entry>
-              <entry
-                colname="col3">Used within module</entry>
-            </row>
-          </thead>
-          <tbody>
-            <row>
-              <entry
-                colname="col1">commonElementsMod.xsd, commonElementsGrp.xsd</entry>
-              <entry
-                colname="col2">Defines all content elements that may appear in both maps and
-                topics.</entry>
-              <entry
-                colname="col3">topic.mod, map.mod (this makes it a part of any DITA XML
-                Schema)</entry>
-            </row>
-            <row>
-              <entry
-                colname="col1">metaDeclMod.xsd, metaDeclGrp.xsd</entry>
-              <entry
-                colname="col2">Defines meta elements that may appear in both maps and topics</entry>
-              <entry
-                colname="col3">topic.mod, map.mod (this makes it a part of any DITA XML
-                Schema)</entry>
-            </row>
-            <row>
-              <entry
-                colname="col1">tblDeclMod.xsd, tblDeclGrp.xsd</entry>
-              <entry
-                colname="col2">Defines the complex tables used within DITA, based on the OASIS
-                Exchange Table model.</entry>
-              <entry
-                colname="col3">commonElements.mod (this makes it a part of any DITA XML
-                Schema)</entry>
-            </row>
-            <row>
-              <entry>ditaarch.xsd</entry>
-              <entry>Defines the attribute that defines DITA&apos;s architectural version</entry>
-              <entry
-                colname="col3">Must be imported in any topic-based DITA XML Schema.</entry>
-            </row>
-            <row>
-              <entry>xml.xsd</entry>
-              <entry>Defines the attributes with the XML namespace</entry>
-              <entry
-                colname="col3">Must be imported in any topic-based DITA XML Schema.</entry>
-            </row>
-          </tbody>
-        </tgroup>
-      </table>
-    </section>
-  </conbody>
-  <concept
-    id="systemtIdentifiers">
-    <title>XML Schema catalog identifiers</title>
-    <shortdesc>An XML resolver needs to be able to uniquely identify an XML Schema in order to map
-      to a local resource. </shortdesc>
-    <conbody>
-      <section>
-        <draft-comment>ES - Added new catalog identifier topic</draft-comment>
-        <p>In a catalog, DITA XML Schemas must be uniquely identified using a URL location. The URLs
-          can be used as the xsi:noNamespaceSchemaLocation value to reference a schema.</p>
-        <p>
-          <lines>http://docs.oasis-open.org/dita/v1.2/schema/topic.xsd
+<entry colname="col3">concept.xsd, ditabase.xsd, glossary.xsd, reference.xsd,
+task.xsd,                 topic.xsd</entry>
+</row>
+<row>
+<entry colname="col1">programmingDomainMod.xsd</entry>
+<entry colname="col2">Defines entities and elements used by the programming
+domain.</entry>
+<entry colname="col3">concept.xsd, ditabase.xsd, glossary.xsd, reference.xsd,
+task.xsd,                 topic.xsd</entry>
+</row>
+<row>
+<entry colname="col1">softwareDomainMod.xsd</entry>
+<entry colname="col2">Defines entities and elements used by the software
+domain.</entry>
+<entry colname="col3">concept.xsd, ditabase.xsd, glossary.xsd, reference.xsd,
+task.xsd,                 topic.xsd</entry>
+</row>
+<row>
+<entry colname="col1">uiDomainMod.xsd</entry>
+<entry colname="col2">Defines entities and elements used by the user
+interface                 domain.</entry>
+<entry colname="col3">concept.xsd, ditabase.xsd, glossary.xsd, reference.xsd,
+task.xsd,                 topic.xsd</entry>
+</row>
+<row>
+<entry colname="col1">utilitiesDomainMod.xsd</entry>
+<entry colname="col2">Defines entities and elements used by the utilities
+domain.</entry>
+<entry colname="col3">concept.xsd, ditabase.xsd, glossary.xsd, reference.xsd,
+task.xsd,                 topic.xsd</entry>
+</row>
+<row>
+<entry colname="col1">mapGroupMod.xsd</entry>
+<entry colname="col2">Defines entities and elements used by the map
+group domain.</entry>
+<entry colname="col3">map.xsd, bookmap.xsd</entry>
+</row>
+<row>
+<entry colname="col1">xnalDomainMod.xsd</entry>
+<entry colname="col2">Defines entities and elements used by the XNAL
+domain.</entry>
+<entry colname="col3">bookmap.xsd</entry>
+</row>
+</tbody>
+</tgroup>
+</table>       <table><title>Description of other common modules used
+by the files above</title>
+<tgroup cols="3"><colspec colname="col1"/><colspec colname="col2"/>
+<colspec colname="col3"/>
+<thead>
+<row valign="bottom">
+<entry colname="col1">Common module file</entry>
+<entry colname="col2">Purpose</entry>
+<entry colname="col3">Used within module</entry>
+</row>
+</thead>
+<tbody>
+<row>
+<entry colname="col1">commonElementsMod.xsd, commonElementsGrp.xsd</entry>
+<entry colname="col2">Defines all content elements that may appear
+in both maps and                 topics.</entry>
+<entry colname="col3">topic.mod, map.mod (this makes it a part of
+any DITA XML                 Schema)</entry>
+</row>
+<row>
+<entry colname="col1">metaDeclMod.xsd, metaDeclGrp.xsd</entry>
+<entry colname="col2">Defines meta elements that may appear in both
+maps and topics</entry>
+<entry colname="col3">topic.mod, map.mod (this makes it a part of
+any DITA XML                 Schema)</entry>
+</row>
+<row>
+<entry colname="col1">tblDeclMod.xsd, tblDeclGrp.xsd</entry>
+<entry colname="col2">Defines the complex tables used within DITA,
+based on the OASIS                 Exchange Table model.</entry>
+<entry colname="col3">commonElements.mod (this makes it a part of
+any DITA XML                 Schema)</entry>
+</row>
+<row>
+<entry>ditaarch.xsd</entry>
+<entry>Defines the attribute that defines DITA&apos;s architectural
+version</entry>
+<entry colname="col3">Must be imported in any topic-based DITA XML
+Schema.</entry>
+</row>
+<row>
+<entry>xml.xsd</entry>
+<entry>Defines the attributes with the XML namespace</entry>
+<entry colname="col3">Must be imported in any topic-based DITA XML
+Schema.</entry>
+</row>
+</tbody>
+</tgroup>
+</table>     </section>
+</conbody>
+<concept id="systemtIdentifiers">
+<title>XML Schema catalog identifiers</title>
+<shortdesc>An XML resolver needs to be able to uniquely identify an
+XML Schema in order to map       to a local resource. </shortdesc>
+<conbody>
+<section>         <draft-comment>ES - Added new catalog identifier
+topic</draft-comment>         <p>In a catalog, DITA XML Schemas must
+be uniquely identified using a URL location. The URLs           can
+be used as the xsi:noNamespaceSchemaLocation value to reference a
+schema.</p>         <p>           <lines>http://docs.oasis-open.org/dita/v1.2/schema/topic.xsd
 http://docs.oasis-open.org/dita/v1.1/schema/topic.xsd
 http://docs.oasis-open.org/dita/v1.0/schema/topic.xsd
 
@@ -349,10 +257,9 @@ http://docs.oasis-open.org/dita/v1.2/schema/bookmap.xsd
 http://docs.oasis-open.org/dita/v1.1/schema/bookmap.xsd
 
 http://docs.oasis-open.org/dita/v1.2/schema/glossary.xsd
-http://docs.oasis-open.org/dita/v1.1/schema/glossary.xsd</lines>
-        </p>
-      </section>
-    </conbody>
-  </concept>
+http://docs.oasis-open.org/dita/v1.1/schema/glossary.xsd</lines> 
+       </p>       </section>
+</conbody>
 </concept>
-<?Pub *0000008674?>
+</concept>
+<?Pub *0000010908?>

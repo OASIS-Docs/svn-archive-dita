@@ -1,51 +1,66 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!DOCTYPE concept PUBLIC "-//OASIS//DTD DITA Concept//EN" "http://docs.oasis-open.org/dita/v1.1/OS/dtd/concept.dtd">
-<concept
-  id="conceptId">
-  <title>Concrete Document Types and Modules</title>
-  <shortdesc>DITA is unlike other XML standards in that it does not define a single, manditory
-    document type, or even a set of related document types. Rather it provides a mechanism for
-    constructing use-case-specific concrete document types assembled from both standard DITA-defined
-    and non-standard (but DITA-conforming) declaration <term>modules</term>. </shortdesc>
-  <prolog>
-    <author>W. Eliot Kimber</author>
-  </prolog>
-  <conbody>
-    <p>An XML application defines a set of <term>element types</term>. Within an XML document, each
-      element has a <term>tagname</term>, which names the element type of the element. For XML
-      documents with no associated document type declaration (<term>DTD</term>) or schema, the set
-      of element types is unconstrained and unpredictable. </p>
-    <p>The W3C provides two standard mechanisms for associating element type constraints with
-      documents: document type declarations and XSD schemas. A DTD defines the constraints for the
-      entire XML document that uses it. An XSD schema governs the element that points to it (and, by
-      implication, its descendants). When a document has a document type declaration and is
-      validated against it, every unique element type in the document must be declared in the DTD.
-      XSD schemas need not declare all element types in a document (if the schema allows the content
-      of specific elements to include unknown element types).</p>
-    <p>For the purpose of this architectural specification, the document type declaration or XSD
-      schema by which a given XML document is directly governed is referred to as the document's
-        <term>concrete document type</term>. These concrete document types are implemented using
-        <term>shell</term> document type declarations or head XSD schema documents (see ). The
-      shells simply include document type modules, which provide all the actual declarations that
-      make up the working, concrete document type.</p>
-    <p>In DITA, there can be an unbounded set of concrete DTDs and schemas for use by conforming
-      DITA documents. The DITA standard defines a set of normative document type and schema <term
-        >modules</term> that are used to construct concrete DTDs optimized for specific uses. The
-      DITA standard also provides facilities for creating new document type and schema modules,
-      based on the standard-defined modules, that can be used along with the standard-defined
-      modules. For this reason, there is no useful notion of a single DITA DTD or set of standard,
-      and invariant, DITA DTDs. Other than the base topic and map type modules, no DITA-defined
-      module is mandatory.</p>
-    <p>DITA can thus be viewed as a standardized application <term>framework</term> that provides
-      the building blocks and extension rules by which concrete DITA-based applications can be
-      constructed in such a way that interchange and interoperation of all DITA-based documents is
-      ensured for those aspects of the documents that are defined by the DITA standard. </p>
-    <p>While the DITA standard provides a starter set of shell DTDs and schemas, these shells are
-      not normative. What is normative are the shell and module implementation design patterns to
-      which all conforming shell DTDs, schemas, and modules must conform. </p>
-    <p>Standard DITA practice for the production use of DITA is to create <term>local shells</term>
-      that both reflect the local requirements for modules to use or not use and provide for future
-      extension and configuration without the need to change the DOCTYPE declarations or XSD schema
+<!--Arbortext, Inc., 1988-2008, v.4002-->
+<!DOCTYPE concept PUBLIC "-//OASIS//DTD DITA Concept//EN"
+ "http://docs.oasis-open.org/dita/v1.1/OS/dtd/concept.dtd">
+<concept id="conceptId" xml:lang="en-us">
+<title>Concrete document types and modules</title><?Pub Caret1?>
+<shortdesc>DITA is unlike other XML standards in that it does not
+define a single, manditory     document type, or even a set of related
+document types. Rather it provides a mechanism for     constructing
+use-case-specific concrete document types assembled from both standard
+DITA-defined     and non-standard (but DITA-conforming) declaration <term>modules</term>. </shortdesc>
+<prolog>
+<author>W. Eliot Kimber</author>
+</prolog>
+<conbody>
+<p>An XML application defines a set of <term>element types</term>.
+Within an XML document, each       element has a <term>tagname</term>,
+which names the element type of the element. For XML       documents
+with no associated document type declaration (<term>DTD</term>) or
+schema, the set       of element types is unconstrained and unpredictable. </p>
+<p>The W3C provides two standard mechanisms for associating element
+type constraints with       documents: document type declarations
+and XSD schemas. A DTD defines the constraints for the       entire
+XML document that uses it. An XSD schema governs the element that
+points to it (and, by       implication, its descendants). When a
+document has a document type declaration and is       validated against
+it, every unique element type in the document must be declared in
+the DTD.       XSD schemas need not declare all element types in a
+document (if the schema allows the content       of specific elements
+to include unknown element types).</p>
+<p>For the purpose of this architectural specification, the document
+type declaration or XSD       schema by which a given XML document
+is directly governed is referred to as the document's         <term>concrete
+document type</term>. These concrete document types are implemented
+using         <term>shell</term> document type declarations or head
+XSD schema documents (see ). The       shells simply include document
+type modules, which provide all the actual declarations that     
+ make up the working, concrete document type.</p>
+<p>In DITA, there can be an unbounded set of concrete DTDs and schemas
+for use by conforming       DITA documents. The DITA standard defines
+a set of normative document type and schema <term>modules</term> that
+are used to construct concrete DTDs optimized for specific uses. The
+      DITA standard also provides facilities for creating new document
+type and schema modules,       based on the standard-defined modules,
+that can be used along with the standard-defined       modules. For
+this reason, there is no useful notion of a single DITA DTD or set
+of standard,       and invariant, DITA DTDs. Other than the base topic
+and map type modules, no DITA-defined       module is mandatory.</p>
+<p>DITA can thus be viewed as a standardized application <term>framework</term> that
+provides       the building blocks and extension rules by which concrete
+DITA-based applications can be       constructed in such a way that
+interchange and interoperation of all DITA-based documents is    
+  ensured for those aspects of the documents that are defined by the
+DITA standard. </p>
+<p>While the DITA standard provides a starter set of shell DTDs and
+schemas, these shells are       not normative. What is normative are
+the shell and module implementation design patterns to       which
+all conforming shell DTDs, schemas, and modules must conform. </p>
+<p>Standard DITA practice for the production use of DITA is to create <term>local
+shells</term>       that both reflect the local requirements for modules
+to use or not use and provide for future       extension and configuration
+without the need to change the DOCTYPE declarations or XSD schema
       bindings of existing documents.</p>
-  </conbody>
+</conbody>
 </concept>
+<?Pub *0000004012?>
