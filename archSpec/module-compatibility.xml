@@ -1,39 +1,18 @@
-<?xml version='1.0' encoding='UTF-8'?>
+<?xml version="1.0" encoding="UTF-8"?>
+<!--Arbortext, Inc., 1988-2008, v.4002-->
 <!DOCTYPE topic PUBLIC "-//OASIS//DTD DITA Topic//EN" "http://docs.oasis-open.org/dita/v1.1/OS/dtd/topic.dtd">
-<topic
-  id="module-compatibility"
-  xml:lang="en-US"
-  rev="1.2.1">
-  <title>Module compatibility and the domains attribute</title>
-  <shortdesc>A given DITA document declares, through the @domains attribute on map and topic
-    elements, the set of vocabulary modules it depends on.</shortdesc>
-  <body>
-    <draft-comment
-      author="WEK">I think this topic is essential to have in the spec but I'm not sure where it
-      should go.</draft-comment>
-    <p>The @domains attribute serves two primary purposes:</p>
-    <ul
-      id="ul_f7c819ec-64e3-42be-b478-d5bf7a99ffda">
-      <li>To indicate to DITA processors the specific features they should or must provide in order
-        to completely process the document.</li>
-      <li>To enable the determination if elements copied into a DITA document from a different DITA
-        document will not be valid in the target document. This copying may be via the DITA content
-        reference facility or in the context of editing a DITA document.</li>
-    </ul>
-    <p>Processors can examine the value of the @domains attribute and compare the set of modules
-      listed to the set of modules for which it provides direct support and take appropriate action
-      in the case where it does not provide support for a given module (such as issuing a warning
-      message before applying fallback processing).</p>
-    <p>When copying, it is necessary to determine if the data being copied (the copy source)
-      requires modules not required by the document into which the data is to be copied (the copy
-      target). Such a copy is always safe if the copy source requires a subset of the modules
-      required by the copy target. Such a copy is unsafe if the copy source requires any modules not
-      also required by the copy target. </p>
-    <p>In the case of an unsafe copy, processors <keyword>should</keyword> examine the copy source
-      to determine if any attributes or elements are from modules not required by the copy target
-      and are not constrained by constraint modules not required by the copy target. In that case,
-      processors <keyword>may</keyword> disallow the copy entirely or <keyword>may</keyword>
-      generalize the copy source such that the resulting element and attribute types used are from
-      modules required by the copy target.</p>
-  </body>
+<topic id="module-compatibility" rev="1.2.1" xml:lang="en-US">
+<title>Module compatibility and the domains attribute</title>
+<shortdesc>A given DITA document declares, through the @domains attribute on &lt;map> and &lt;topic> elements, the set of vocabulary and constraint modules on which it depends.</shortdesc>
+<body>
+<p><draft-comment author="WEK">I think this topic is essential to have in the spec but I'm not sure where it <?Pub Caret?>should go.</draft-comment>The @domains attribute serves two primary purposes:</p>
+<ul>
+<li>To indicate to DITA processors the specific features that they should or must provide in order to completely process the document.</li>
+<li>To determine the validity of elements that are copied from one DITA document to another. This copying may occur as the result of a content reference (conref) or may occur in the context of an author editing a DITA document.</li>
+</ul>
+<p>A processor can examine the value of the @domains attribute and compare the set of modules listed to the set of modules for which it provides direct support. It then can take appropriate action if it does not provide support for a given module, for example, issuing a warning before applying fallback processing.</p>
+<p>When copying, it is necessary to determine if the data being copied (the copy source) requires modules that are not required by the document into which the data is to be copied (the copy target). Such a copy operation is always safe if the copy source requires a subset of the modules that are required by the copy target. Such a copy is unsafe if the copy source requires modules not required by the copy target. </p>
+<p>In the case of an unsafe copy, processors <keyword>should</keyword> examine the copy source to determine if any attributes or elements are from modules not required by the copy target and are not constrained by constraint modules not required by the copy target. In that case, processors <keyword>may</keyword> disallow the copy entirely or <keyword>may</keyword> generalize the copy source such that the resulting element and attribute types used are from modules that are required by the copy target.</p>
+</body>
 </topic>
+<?Pub *0000002390?>
