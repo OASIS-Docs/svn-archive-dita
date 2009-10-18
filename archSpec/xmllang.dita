@@ -1,133 +1,129 @@
 <?xml version="1.0" encoding="UTF-8"?>
+<!--Arbortext, Inc., 1988-2008, v.4002-->
 <!DOCTYPE reference PUBLIC "-//OASIS//DTD DITA Reference//EN"
  "reference.dtd">
 <reference id="xmllang" rev="1.2" xml:lang="en-US">
-    <title>The xml:lang attribute</title>
-    <shortdesc>Specifies the language (and optionally the locale) of the element content. The
-        xml:lang attribute applies to all attributes and content of the element where it is
-        specified, unless it is overridden with xml:lang on another element within that content.
-        When no xml:lang attribute is specified, the processor should assume a default value. <ph
-            rev="1.2.2">The xml:lang attribute, when used together with the dir attribute, is
-            sufficient to set the right-to-left or left-to-right direction of the content with most
-            rendering mechanisms. See the dir attribute for a more detailed discussion of text
-            direction.</ph></shortdesc>
-    <refbody>
-        <section>
-            <draft-comment>JTH: 091709 Removed all uses of the @ sign as superfluous since the word
-                attribute follows each designation. Revised the section titles and simplified the
-                language of the short desc. Clarified the reason for including the xml:lang as a
-                default in the source language.</draft-comment>
-            <p>The xml:lang attribute is described in the XML Recommendation at <xref
-                    href="http://www.w3.org/TR/REC-xml/#sec-lang-tag" scope="external"/>. Note that
-                the recommended style for the xml:lang attribute is lower case language and
-                uppercase locale, separated by a hyphen, i.e., en-US or sp-SP.</p>
-        </section>
-        <section>
-            <title>Recommended use in topics</title>
-            <p>For a DITA document that contains a single language, the highest level element that
-                contains content should set the xml:lang attribute to the language (and optionally
-                the locale) that applies to the document. Since the &lt;dita> element does not
-                support the xml:lang attribute, the highest level element that should set the
-                xml:lang attribute is the &lt;topic> element or a specialization of the &lt;topic>
-                element. It is highly recommended that the xml:lang attribute be completed in all
-                source-language topics to allow for its simple change in target-language topics. </p>
-            <p>When a DITA document contains more than one language, the highest level element
-                should set the xml:lang attribute to the primary language (and optionally the
-                locale) that applies to the document. If part of a document is written in a
-                different language, authors should ensure that the part is enclosed in an element
-                with the xml:lang attribute set appropriately. Processors should style each element
-                in a way that is appropriate for its language as identified by the xml:lang
-                attribute. This method of overriding the default document language applies to both
-                block and inline elements that use the alternate language.</p>
-            <p>Using markup to identify language is strongly recommended to make the document as
-                portable as possible. The marked-up document can be read and understood by humans.
-                Because the boundaries of each language are clear, it is much easier for the author
-                to update the document. </p>
-            <p>Applications should ensure that every highest level topic element explicitly assigns
-                the xml:lang attribute. Authors are urged to set the xml:lang attribute in the
-                source language so that the translator may change it in the target language. Because
-                some translation software does not permite translators to add elements, the absence
-                of the xml:lang element from the source lanaguage may result in higher
-                administrative costs for translation.<draft-comment>NH - the comment below is still
-                    relevant (MP originally deferred till 'after 1.1'); should xml:lang be required
-                    for map and topic elements?</draft-comment><draft-comment>JO 2007/01/22: The
-                    DITA Language Ref. says that xml:lang defaults to "en", although this default is
-                    not given in a DTD. This makes "en" an implied default. Is that good enough? If
-                    not, perhaps xml:lang should be a required attribute on map and topic elements?
-                    JTH: 091609 Yes, it should be required. see note in the text about the
-                    difficulty of setting the attribute by the translator if none is set in the
-                    source language.</draft-comment></p>
-        </section>
-        <section>
-            <title>Use in maps</title>
-            <p>The xml:lang attribute can be specified on the &lt;map> element. The xml:lang
-                attribute cascades in the map in the same way that it cascades in a topic. The
-                primary language for the map should be set on the &lt;map> element; if it is not
-                explicitly specified, the application should assume the default value. The specified
-                language should remain in effect for all child &lt;topicref> elements, unless a
-                child specifies a different value for the xml:lang attribute.</p>
-            <p>Applications should ensure that the xml:lang attribute is specified on the &lt;map>
-                element.</p>
-            <p>If the value of the xml:lang attribute that is specified for a &lt;topicref> element
-                does not match the value of the xml:lang attribute that is set on the referenced
-                topic, the value set on the topic takes precedence.</p>
-        </section>
-        <section>
-            <title>Use with the conref attribute</title>
-            <p rev="1.2.1">When a conref or conkeyref attribute is used to include content from one
-                element into another, the processor must use the value of the xml:lang attribute
-                from the source element, that is, the element that contains the content. If the
-                source element does not have a value for the xml:lang attribute, the processor must
-                obtain the value of the xml:lang attribute from the closest containing element that
-                specifies a xml:lang attribute. If the included content does not have an containing
-                element that sets the xml:lang attribute, the processor should default to using the
-                same value that is used for topics that do not set the xml:lang attribute.</p>
-            <p>This behavior is shown in the following example, where the value of the xml:lang
-                attribute of the included note is obtained from its parent &lt;section> element
-                (id="qqwwee") that sets the xml:lang attribute. In this example, the value of the
-                xml:lang attribute that is applied to the note with the id attribute ="mynote" is
-                "fr".</p>
-            <codeblock>&lt;-- ****************installingAcme.dita********************* -->
+<title>The xml:lang attribute</title>
+<shortdesc>Specifies the language (and optionally the locale) of the
+element content. The         xml:lang attribute applies to all attributes
+and content of the element where it is specified, unless it is overridden
+with xml:lang on another element within that content. When no xml:lang
+attribute is specified, the processor should assume a default value. <ph
+rev="1.2.2">The xml:lang attribute, when used together with the dir
+attribute, is sufficient to set the right-to-left or left-to-right
+direction of the content with most rendering mechanisms. See the dir
+attribute for a more detailed discussion of text direction.</ph></shortdesc>
+<refbody>
+<section>                         <p>The xml:lang attribute is described
+in the XML Recommendation at <xref
+href="http://www.w3.org/TR/REC-xml/#sec-lang-tag" scope="external"
+></xref>. Note that      the recommended style for the xml:lang attribute
+is lower case language and uppercase locale (if used), separated by
+a hyphen, i.e., en-US or sp-SP. </p></section>
+<section>             <title>Recommended use in topics</title>   
+         <p>For a DITA document that contains a single language, the
+highest level element that                 contains content should
+set the xml:lang attribute to the language (and optionally       
+         the locale) that applies to the document. Since the &lt;dita>
+element does not support the xml:lang attribute, the highest level
+element that should set the xml:lang attribute is the &lt;topic> element
+or a specialization of the &lt;topic> element. It is highly recommended
+that the xml:lang attribute be completed in all source-language topics
+to allow for its simple change in target-language topics. </p>   
+         <p>When a DITA document contains more than one language,
+the highest level element                 should set the xml:lang
+attribute to the primary language (and optionally the  locale) that
+applies to the document. If part of a document is written in a different
+language, authors should ensure that the part is enclosed in an element
+with the xml:lang attribute set appropriately. Processors should style
+each element in a way that is appropriate for its language as identified
+by the xml:lang attribute. This method of overriding the default document
+language applies to both block and inline elements that use the alternate
+language.</p>             <p>Using markup to identify language is
+strongly recommended to make the document as        <?Pub Caret?>portable
+as possible. The marked-up document can be read and understood by
+humans.       Because the boundaries of each language are clear, it
+is much easier for the author  to update the document. </p>      
+      <p>Applications should ensure that every highest level topic
+element explicitly assigns                 the xml:lang attribute.
+Authors are urged to set the xml:lang attribute in the source language
+so that the translator may change it in the target language. Because
+some translation software does not permite translators to add elements,
+the absence of the xml:lang element from the source lanaguage may
+result in higher administrative costs for translation.</p>       
+ </section>
+<section>             <title>Use in maps</title>             <p>The
+xml:lang attribute can be specified on the &lt;map> element. The xml:lang
+                attribute cascades in the map within the same way
+that it cascades within a topic. The xml:lang value does not cascade
+from one map to another or from a map to a topic, and an xml:lang
+value specified in a map does not override xml:lang values specified
+in other maps or in topics. </p><p>The primary language for the map
+should be set on the &lt;map> element; if it is not              
+  explicitly specified, the application should assume the default
+value. The specified                 language should remain in effect
+for all child &lt;topicref> elements, unless a child specifies a different
+value for the xml:lang attribute.</p><p>When no xml:lang value is
+supplied locally or on an ancestor, a processor determined default
+value is assumed.</p>  </section>
+<section>             <title>Use with the conref attribute</title
+>             <p rev="1.2.1">When a conref or conkeyref attribute
+is used to include content from one            element into another,
+the processor must use the effective value of the xml:lang attribute
+from the referenced element, that is, the element that contains the
+content. If the reference element does not have an explicit value
+for the xml:lang attribute, the effective value for its xml:lang attribute
+is determined by using the standard xml:lang inheritance from the
+referenced source.. If this action results in no effective value for
+xml:lang, the processor should default to using the same value that
+is used for topics that do not set the xml:lang attribute.</p>   
+         <p>This behavior is shown in the following example, where
+the value of the xml:lang                 attribute of the included
+note is obtained from its parent &lt;section> element            
+    (id="qqwwee") that sets the xml:lang attribute. In this example,
+the value of the                 xml:lang attribute that is applied
+to the note with the id attribute ="mynote" is                 "fr".</p
+>             <codeblock>&lt;-- ****************installingAcme.dita********************* -->
                 
-                &lt;?xml version="1.0"?&gt;
-                &lt;!DOCTYPE dita PUBLIC "-//OASIS//DTD DITA Composite//EN" "ditabase.dtd"&gt;
-                &lt;dita&gt;
-                &lt;topic xml:lang="en"&gt;
-                &lt;title&gt;Installing Acme&lt;/title&gt;
-                &lt;shortdesc&gt;Step-by-step details about how to install Acme.&lt;/shortdesc&gt;
-                &lt;body&gt;
-                &lt;section&gt;
-                &lt;title&gt;Before you begin&lt;/title&gt;
-                &lt;p&gt;Special notes when installing Acme in France:&lt;/p&gt;
-                &lt;note conref="warningsAcme.dita#topic_warnings/frenchwarnings"&gt;&lt;/note&gt;
-                &lt;/section&gt;
-                &lt;/body&gt;
-                &lt;/topic&gt;
-                &lt;/dita&gt;
+                &lt;?xml version="1.0"?>
+                &lt;!DOCTYPE dita PUBLIC "-//OASIS//DTD DITA Composite//EN" "ditabase.dtd">
+                &lt;dita>
+                &lt;topic xml:lang="en">
+                &lt;title>Installing Acme&lt;/title>
+                &lt;shortdesc>Step-by-step details about how to install Acme.&lt;/shortdesc>
+                &lt;body>
+                &lt;section>
+                &lt;title>Before you begin&lt;/title>
+                &lt;p>Special notes when installing Acme in France:&lt;/p>
+                &lt;note conref="warningsAcme.dita#topic_warnings/frenchwarnings">&lt;/note>
+                &lt;/section>
+                &lt;/body>
+                &lt;/topic>
+                &lt;/dita>
                 *******************************************
                 
                 &lt;-- **************** warningsAcme.dita ********************* -->
-                &lt;?xml version="1.0"?&gt;
-                &lt;!DOCTYPE dita PUBLIC "-//OASIS//DTD DITA Composite//EN" "ditabase.dtd"&gt;
-                &lt;dita&gt;
-                &lt;topic id="topic_warnings"&gt;
-                &lt;title&gt;Warnings&lt;/title&gt;
-                &lt;body&gt;
-                &lt;section id="qqwwee" xml:lang="fr"&gt;
-                &lt;title&gt;French warnings&lt;/title&gt;
-                &lt;p&gt;These are our French warnings.&lt;/p&gt;
-                &lt;note id="frenchwarnings"&gt;Note in French!&lt;/note&gt;
-                &lt;/section&gt;
-                &lt;section xml:lang="en"&gt;
-                &lt;title&gt;English warnings&lt;/title&gt;
-                &lt;p&gt;These are our English warnings.&lt;/p&gt;
-                &lt;note id="englishwarnings"&gt;Note in English!&lt;/note&gt;
-                &lt;/section&gt;
-                &lt;/body&gt;
-                &lt;/topic&gt;
-                &lt;/dita&gt;
+                &lt;?xml version="1.0"?>
+                &lt;!DOCTYPE dita PUBLIC "-//OASIS//DTD DITA Composite//EN" "ditabase.dtd">
+                &lt;dita>
+                &lt;topic id="topic_warnings">
+                &lt;title>Warnings&lt;/title>
+                &lt;body>
+                &lt;section id="qqwwee" xml:lang="fr">
+                &lt;title>French warnings&lt;/title>
+                &lt;p>These are our French warnings.&lt;/p>
+                &lt;note id="frenchwarnings">Note in French!&lt;/note>
+                &lt;/section>
+                &lt;section xml:lang="en">
+                &lt;title>English warnings&lt;/title>
+                &lt;p>These are our English warnings.&lt;/p>
+                &lt;note id="englishwarnings">Note in English!&lt;/note>
+                &lt;/section>
+                &lt;/body>
+                &lt;/topic>
+                &lt;/dita>
                 *************************************
-            </codeblock>
-        </section>
-    </refbody>
+            </codeblock>         </section>
+</refbody>
 </reference>
+<?Pub *0000007544 0?>
