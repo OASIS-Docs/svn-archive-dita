@@ -7,85 +7,54 @@
  <title>ID Attribute</title>
  <shortdesc>The DITA identity attribute provides a mechanisms for identifying content for linking. </shortdesc>
  <conbody>
-  <p>The id attribute assigns a unique identifier to an DITA types so the elements can be
-   referenced. </p>
-  <p>The id attribute is available for most elements. For an element to be a link target, it must
-   have an id attribute with a valid value. The one exception is when targeting a map file, the root
-   topic, or first topic of a topic file; however, even though the id attribute is not part of the
-   link syntax, the id attribute is always required on map and topic. </p>
-  <p>The rules for the id attribute differ depending on whether it is used on a topic type, map
-   type, or element type. The DITA type-specific rules are detailed in the following sections.</p>
-  <section>
-   <title>Map type IDs </title>
-   <simpletable id="simpletable_f92a4164-fcd7-4e54-948a-f8566a3ca2f6">
-    <strow>
-     <stentry><b>XML attribute type</b></stentry>
-     <stentry>ID </stentry>
-    </strow>
-    <strow>
-     <stentry><b>Uniqueness scope</b></stentry>
-     <stentry>XML document</stentry>
-    </strow>
-    <strow>
-     <stentry><b>Required?</b></stentry>
-     <stentry>Yes</stentry>
-    </strow>
-    <strow>
-     <stentry><b>Value data type</b></stentry>
-     <stentry>NCName</stentry>
-    </strow>
-   </simpletable>
-  </section>
-  <section>
-   <title>Topic type IDs</title>
-   <simpletable>
-    <strow>
-     <stentry><b>XML attribute type</b></stentry>
-     <stentry>ID </stentry>
-    </strow>
-    <strow>
-     <stentry><b>Uniqueness scope</b></stentry>
-     <stentry>XML document</stentry>
-    </strow>
-    <strow>
-     <stentry><b>Required?</b></stentry>
-     <stentry>Yes</stentry>
-    </strow>
-    <strow>
-     <stentry><b>Value data type</b></stentry>
-     <stentry>NCName</stentry>
-    </strow>
-   </simpletable>
-  </section>
-  <section>
-   <title>Element type IDs within a topic or map</title>
-   <simpletable>
-    <strow>
-     <stentry><b>XML attribute type</b></stentry>
-     <stentry>NMTOKEN</stentry>
-    </strow>
-    <strow>
-     <stentry><b>Uniqueness scope</b></stentry>
-     <stentry>DITA topic type</stentry>
-    </strow>
-    <strow>
-     <stentry><b>Required?</b></stentry>
-     <stentry>No, except for <xref href="#id/exceptions"/></stentry>
-    </strow>
-    <strow>
-     <stentry><b>Value data type</b></stentry>
-     <stentry>Any legal XML name token</stentry>
-    </strow>
-   </simpletable>
-   <p>
-    <note>Though the id attribute for elements is not required to be unique by DTD or schema,
-     element ids should be unique within the topic to enable reliable addressing.</note>
-   </p>
-  </section>
-  <section id="exceptions">
-   <title>Exceptions and Special Cases</title>
-   <p>The element &lt;anchor> uses the XML ID attribute type and must be unique within the XML
-    document.</p>
-  </section>
+  <p>The id attribute assigns an identifier to DITA elements so the elements can be referenced. The
+   id attribute is available for most elements. Some id attributes are required, but are optional.
+   For a specific element to be referenced, it must have an id attribute with a valid value,
+   although entire maps and the first or only topic in a topic document may be referenced without
+   using an id. The id attribute is declared to be of type XML ID on some elements, but is declared
+   to be of type NMTOKEN on most others. The uniqueness of XML IDs within a single document is
+   enforced by the DTD or XML schema. The uniqueness of NMTOKEN IDs is not enforced by the DTD or
+   XML schema, but the IDs should be unique within a map or within a single topic. The requirements
+   for the id attribute differ depending on whether it is used on a topic element, a map element, or
+   an element within a topic or map.</p>
+  <simpletable frame="none" id="simpletable_47804167-3e9d-4f6a-b6c2-484a9436ab95">
+   <sthead>
+    <stentry>Element</stentry>
+    <stentry>Attribute type</stentry>
+    <stentry>Unique within</stentry>
+    <stentry>Required</stentry>
+    <stentry>Value type</stentry>
+   </sthead>
+   <strow>
+    <stentry>map</stentry>
+    <stentry>ID</stentry>
+    <stentry>document</stentry>
+    <stentry>No</stentry>
+    <stentry>XML non-colonized name token</stentry>
+   </strow>
+   <strow>
+    <stentry>topic</stentry>
+    <stentry>ID</stentry>
+    <stentry>document</stentry>
+    <stentry>Yes</stentry>
+    <stentry>XML non-colonized name token</stentry>
+   </strow>
+   <strow>
+    <stentry>sub-map</stentry>
+    <stentry>NMTOKEN</stentry>
+    <stentry>document</stentry>
+    <stentry>Usually no, with some exceptions</stentry>
+    <stentry>Any legal XML name token</stentry>
+   </strow>
+   <strow>
+    <stentry>sub-topic</stentry>
+    <stentry>NMTOKEN</stentry>
+    <stentry>individual topic</stentry>
+    <stentry>Usually no, with some exceptions</stentry>
+    <stentry>Any legal XML name token</stentry>
+   </strow>
+  </simpletable>
+  <p>Check the individual element descriptions in the Language Reference for element-specific id
+   attribute declarations. </p>
  </conbody>
 </concept>
