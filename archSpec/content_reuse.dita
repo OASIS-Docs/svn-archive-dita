@@ -5,9 +5,12 @@
 <?Pub Sty _display FontColor="red"?>
 <topic id="content-reuse-intro" rev="1.2.1" xml:lang="en-US">
 <title>Content reuse</title>
-<shortdesc>Content reuse is a fundamental feature of DITA.</shortdesc>
+<shortdesc>Content reuse is a fundamental feature of DITA. DITA includes
+multiple mechanisms that facilitate reuse, including DITA topics in
+different DITA maps, the conref feature, keyref feature, and the ability
+to set metadata at the DITA map level.</shortdesc>
 <body>
-<p>The primary reuse mechanism is that DITA topics can referenced
+<p>The primary reuse mechanism is that DITA topics can be referenced
 by an indefinite number of DITA maps.</p>
 <p>Elements within topics can be reused by means of the content reference
 (conref) mechanism. Any DITA element can point to another element
@@ -17,51 +20,35 @@ the referencing element when the topic or map that contains the reference
 is processed. For example, technical documentation often includes
 legal warning that must be rendered precisely. Using the conref mechanism
 to include such legal warnings eliminates errors that might be introduced
-by cutting and pasting. <?Pub Caret?>The content reference facility
-also allows       content to be "pushed" into topics. For example,
-you can have a base task to which       model-specific steps are pushed
-in order to dynamically create a complete, content-specific      
-task.</p>
-<p>Content reuse is also supported by the DITA key reference ("keyref")
-facility, which makes it       possible to have references from topics
-and maps that can be resolved to different targets in       the context
-of different root (top-level) maps. </p>
-<p>For example, in the documentation for a family of products that
-use common components, you       may have generic topics that describe
-the common components. These topics are generic in that       they
-do not themselves mention any specific product or model. However,
-they may need to refer       to product-specific content or topics.
-For example, a generic "change the toner cartridge"       task might
-need to include model-specific graphics even though the task itself
-is the same for       all printer models. The key reference facility
-enables this by providing a mechanism that uses       maps to bind
-invariant "keys" to specific topics or non-DITA resources such as
-graphics.       Within topics and maps, keys are used in place of
-direct URL references.  DITA processors       resolve the keys to
-specific resources based on the root map in use for a specific processing
-      instance. Different maps can bind the same key to different
-resources. For example, in an       information set for printers,
-you can have one root map for each printer model, where each map 
-     binds the same key for the "change toner task illustration" graphic
-to different       model-specific graphics. Thus, a single generic
-topic will be rendered with the appropriate       model-specific graphic
-when processed in the context of a model-specific root map.</p>
-<p>Key references can be used with any of DITA's links or references.</p>
-<p>Content reuse is also supported by features of maps that enable
-the imposition of metadata       and some content onto topics. For
-example, maps can impose specific navigation titles and       short
-descriptions onto topics. This allows an otherwise generic topic to
-better reflect its       use context. For example, in the printer
-example, the generic "change the toner cartridge"       task might
-have as its base title "Change the toner cartridge". However, when
-used in the       context of a specific model, it might be appropriate
-to have the title that shows up in       navigation (e.g., in the
-table of contents of a manual or online help set) be "Change the 
-     Model XXX toner cartridge". This can be accomplished by setting
-the effective navigation title       for the topic on the topic reference
-in each model-specific map.</p>
-<p>See <xref format="dita" href="ditamarkup.dita#ditamarkup">DITA
-markup</xref> for more information on these facilities.</p>
+by cutting and pasting. The content reference facility also allows
+content to be pushed into topics. For example, you can have a generic
+task to which model-specific steps are pushed in order to dynamically
+create a complete, context-specific task.</p>
+<p>Content reuse is also supported by the DITA key reference (keyref)
+feature. This makes it possible for DITA editors and processors to
+resolve references to topics, DITA maps, and certain elements based
+on key definitions in the root maps. For example, the documentation
+for a family of printers contains topics that are common for several
+different product lines; each topic, however, needs to include model-specific
+graphics when it is rendered. Prior to DITA 1.2, this could be handled
+only by conditional processing; now it can be accomplished by using
+the keyref mechanism. </p>
+<p>The keyref facility provides a mechanism by which invariant keys
+can be bound to DITA topics, maps, and elements. Within DITA maps
+and topics, keys can be used in placed of direct URI references. DITA
+processors and editors resolve the keys to resources specified by
+the root map; different root maps then can bind the same key to different
+resources. Using our example of a documentation library for a family
+of desktop printers, the writing team could designate a different
+root map for each printer model. Each root map would specify a different
+key definition, ensuring that model-specific graphics would be rendered
+when the model-specific root map was rendered.</p>
+<p>Metadata attributes and elements also enable content reuse. For
+example, an information can set navigation titles and short descriptions
+in a DITA map in order to define a more-specific use context for a
+generic topic. Given a generic topic with the title "Changing the
+ink cartridge," the navigation title of "Changing the ink cartridge
+for model 3556 printer" could be set in the DITA map.</p>
 </body>
-</topic>
-<?Pub *0000004061?>
+</topic><?Pub Caret?>
+<?Pub *0000003238?>
