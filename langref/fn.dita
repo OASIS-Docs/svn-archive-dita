@@ -1,4 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
+<!--Arbortext, Inc., 1988-2009, v.4002-->
 <!DOCTYPE reference PUBLIC "-//OASIS//DTD DITA Reference//EN"
  "../../../dtd/reference.dtd">
 <?Pub Sty _display FontColor="red"?>
@@ -19,17 +20,14 @@ and rendered elsewhere, according to these rules: <ul>
 is a <b>single-use</b> footnote. Upon output, it generates a number
 as a superscript <q>callout</q> that is linked to the placement of
 the footnote, usually at the bottom of the immediate printed page
-or at the end of the Web article. Subsequent footnotes in the same
-topic will have the next number in sequence for their callouts. If
-you enter a particular character in the <i><keyword>callout</keyword></i> attribute
-for the footnote, that character will be used as the superscript <q>callout</q> that
-is linked to the placement of the footnote.                      
-                </li>
-<li>A footnote entered with an <?Pub Caret?><i><keyword>id</keyword></i> attribute
+or at the end of the Web article. If a character is specified in the <i><keyword>callout</keyword></i> attribute
+for the footnote, that character should be used as the superscript <q>callout</q> that
+is linked to the placement of the footnote.</li>
+<li>A footnote entered with an <i><keyword>id</keyword></i> attribute
 is a <b>use-by-reference</b> footnote. Upon output, it does not appear
 anywhere unless it has been referenced using an &lt;<keyword>xref</keyword>&gt;
 with the <i><keyword>type</keyword></i> attribute set to <q>fn</q>.
-The same callout behaviors will apply.</li>
+</li>
 <li>Ordinarily, a footnote in one topic can't be referenced in another
 topic. The previous behaviors are local to each topic. But by using
 the &lt;<keyword>conref</keyword>&gt; mechanism, you can instance
@@ -47,14 +45,21 @@ in the second bullet. That is, the &lt;fn> element creates a local
 copy of the footnote with an id of "thisid"; that local copy is then
 referenced by the &lt;xref> element.</li>
 </ul></li>
-</ul></section>
-<section id="contains" conref="../common/commonNavLibraryTable.dita#contentmodel-fn/contains" otherprops="contains"><title>Contains</title><p>The
+</ul><note>The details of footnote processing and styling are implementation
+and/or stylesheet dependent. For example, a tool that renders DITA
+as PDF may lack support for the <i>callout</i> attribute, or footnotes
+may be collected as endnotes for certain types of Web publications.</note><?Pub
+Caret -1?></section>
+<section
+conref="../common/commonNavLibraryTable.dita#contentmodel-fn/contains"
+id="contains" otherprops="contains"><title>Contains</title><p>The
 content model of this element may differ based on where it is used.
 Content model information is located here: <xref keyref="fn-contains"></xref></p></section>
-<section id="containedby" conref="../common/commonNavLibraryTable.dita#contentmodel-fn/containedby" otherprops="containedby"><title>Contained
-By</title><p>The parents of this element may differ based on where
-it is used. Content model information is located here: <xref
-keyref="fn-contained-by"></xref></p></section>
+<section
+conref="../common/commonNavLibraryTable.dita#contentmodel-fn/containedby"
+id="containedby" otherprops="containedby"><title>Contained By</title><p>The
+parents of this element may differ based on where it is used. Content
+model information is located here: <xref keyref="fn-contained-by"></xref></p></section>
 <section id="inheritance" otherprops="inheritance"><title>Inheritance</title><p>-
 topic/fn </p></section>
 <example id="example" rev="1.1"><title>Example</title><p>The first
@@ -84,11 +89,7 @@ cat&lt;xref href="#topic/reuse-fn" type="fn"/&gt;, and a
 llama&lt;xref href="#topic/reuse-fn" type="fn"/&gt;.</codeblock>and
 may produce output similar to the following:<lq><p>I like pets. At
 my house, I have a dog<sup>1</sup>, a cat<sup>1</sup>, and a llama<sup>1</sup>.</p><p><codeph>......</codeph></p><p><sup>1</sup>This
-is the name of an animal.</p><p>----- [bottom of page] -----------------------------------------------------------------</p></lq></p><note>Footnote
-support may vary between different output types, depending on conventions
-and capabilities. For example, PDF output may lack support for the <i>callout</i> attribute,
-or footnotes may be collected as endnotes for certain types of Web
-publications.</note></example>
+is the name of an animal.</p><p>----- [bottom of page] -----------------------------------------------------------------</p></lq></p></example>
 <section id="attributes"><title>Attributes</title><simpletable
 id="fn_attr" relcolwidth="2* 3* 1* 1* 1*">
 <sthead>
@@ -129,3 +130,4 @@ id="fn_attr" relcolwidth="2* 3* 1* 1* 1*">
 </simpletable></section>
 </refbody>
 </reference>
+<?Pub *0000007064?>
