@@ -1,0 +1,302 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE concept PUBLIC "-//OASIS//DTD DITA Concept//EN" "http://docs.oasis-open.org/dita/v1.1/OS/dtd/concept.dtd">
+<concept
+  id="conceptId">
+  <title>Key-based (indirect) addressing</title>
+  <shortdesc>When using content in the context of different maps, it is often necessary to have the
+    same semantic or rhetorical relationship resolve to different resources in different map
+    contexts. For example, a content reference to a phrase element containing the product name needs
+    to resolve to different phrase elements in different product-specific maps. The DITA key
+    reference facility satisfies this requirement by providing an indirect addressing mechanism that
+    separates references (topicrefs, conrefs, cross references, etc.) from the direct address of the
+    target. Linking elements can refer to "keys" that are then bound to specific resources by maps.
+    Different maps can bind the same keys to different resources. This form of indirection is "late
+    bound" because the binding of keys to resources is determined at processing time based on the
+    current set of key definitions for the map context rather than from a static binding created
+    when a topic or map is authored. </shortdesc>
+  <conbody>
+    <section>
+      <title>Defining keys </title>
+      <p>Keys are defined within maps. A key definition may be bound to DITA topics, DITA maps,
+        branches within DITA maps, or non-DITA resources. Keys by themselves cannot be bound to
+        elements within topics. However, for elements that may otherwise address elements within
+        topics, key references may be combined with ID references to address elements within topics
+        bound to keys.</p>
+      <p>A root map and its directly-addressed descendant maps establish a unique "key space" within
+        which each unique key has exactly one binding to a set of resources. </p>
+      <p>Keys are defined using topicref elements via the <keyword>keys</keyword> attribute. A given
+        key is bound to any resource that is directly or indirectly addressed by the topicref on
+        which the key is defined as well as to subelements of the key-defining topicref's <keyword
+          >topicmeta</keyword> element, if any. A single topicref element may define zero or more
+        keys. A key-defining topicref may itself use a key reference to a different key to address
+        the resource to which the key-defining topicref's keys are bound. It is an error for a
+        topicref to directly or indirectly refer to the keys it defines.</p>
+      <p>The value of the <keyword>keys</keyword> attribute is one or more space separated key
+        names. The following characters are prohibited in key names: "{", "}", "[", "]", "/", "#",
+        "?", and space characters. The case of key names is significant.</p>
+      <p>It is not an error for the same key to be defined multiple times within a map or map tree.
+        However, only one definition for a given key will be effective in a given key space.
+        Duplicate key definitions <keyword>should</keyword> be ignored without warning. </p>
+      <p>For the purposes of determining effective key definitions for a key space represented by a
+        given root map, a map tree is determined by considering only directly-addressed maps
+        descending from the root map.  The order of subordinate maps is determined by the document
+        order of the topicrefs that point to them. Topicrefs that address subordinate maps by key or
+        that use <keyword>conkeyref</keyword> without a fallback <keyword>conref</keyword> value do
+        not contribute to the map tree for the purpose of determining the key space.</p>
+      <p>For a given key there is at most one effective definition within a key space. A key
+        definition is the effective definition for a given key if the key definition is the first
+        definition, in document order, of the key within the map document that contains it and is
+        the first definition of the key in the map tree in breadth-first order. Key definitions are
+        not scoped by the map document within which they occur or the element hierarchy of their
+        containing map document. Keys do not have to be declared before they are referenced.  Keys
+        defined in any map in the map tree are available for use with key references from all maps
+        and topics processed in the context of the root map. The order of key definitions and key
+        references relative to one another within the map hierarchy is not significant. </p>
+      <note>These rules mean that key definitions higher in the map tree hierarchy take precedence
+        over key definitions lower in the map tree and that key definitions in referencing maps
+        always take precedence over key definitions in referenced maps.</note>
+      <note>Because keys are defined in maps all key-based processing must be done in the context of
+        a literal or virtual root map that establishes the effective key space. For example, content
+        management systems may provide a </note>
+      <note>Any topicref element for which the <keyword>keys</keyword> attribute is allowed may
+        define keys in addition to any other purpose it may serve in the map. However, common
+        practice is to define most or all keys separately from topicrefs used to establish
+        navigation hierarchies and relationships, allowing, for example, creating separate submaps
+        that contain only key definitions. Key definitions of this type should specify the value
+        "resource-only" for the <keyword>processing-role</keyword> attribute. The standard map group
+        vocabulary module includes a convenience specialization of topicref, <keyword
+          >keydef</keyword>, that sets <keyword>processing-role</keyword> to "resource-only".</note>
+      <p>Conditional processing (filtering) <keyword>should</keyword> be applied before determining
+        effective key definitions.<note>This means that the same root map may result in different
+          effective key spaces for different sets of conditions. For processors that provide sets of
+          available keys within an information set, such as authoring support systems, keys may need
+          to be associated with the conditions specified on their key definitions. For example,
+          given a map that defines the key "os-name" twice with different conditions, an author may
+          need to know both that the key has two possible bindings within the key space and what the
+          conditions are under which those bindings are effective. It also means that processors may
+          need to take both a root map and a set of active conditions (e.g., a ditaval document) in
+          order to correctly determine the effective key space.</note><draft-comment
+          author="WEK">There is an open issue as to whether the statement about filtering should be
+          a "should" or a "must". WEK, Gershon assert it should be "must", Jeff O prefers "should".
+          I have included the "should" wording here since it is less restrictive.
+        </draft-comment></p>
+      <p>Key defining topicrefs can only address topics, maps, branches within maps, or non-DITA
+        resources. A relative URI reference for a key definition is resolved relative to the
+        location of the key definition rather than relative to the locations of any references to
+        the key. <draft-comment
+          author="WEK">This latest statement is true (I carried it over from the original "using
+          keys and keyrefs". However, it is just restating normal topicref processing behavior, so
+          I'm not sure its necessary to restate it.</draft-comment></p>
+    </section>
+    <section>
+      <title>Addressing DITA resources and elements via key</title>
+      <p>For navigation link relationships, topic references, and image references, resources may be
+        addressed by key using the @keyref attribute. For content reference relationships, resources
+        may be addressed by key using the @conkeyref attribute.</p>
+      <p>If both @keyref and @href are specified, the @href value is used as a fallback address when
+        the key reference cannot be resolved. If both @conkeyref and @conref are specified, the
+        @conref value is used as a fallback address when the key cannot be resolved.</p>
+      <p>For references to non-DITA resources, topics, and maps, a key reference is simply a key:
+          <codeph>keyref="some-key"</codeph>. For references to elements within maps and references
+        to non-topic elements within topics, the key reference is a key name, a solidus ("/"), and
+        the ID of the target element: <codeph>keyref="topic-key/some-element-id"</codeph>. </p>
+      <p>For example, given this topic in the document "file.dita":
+        <codeblock>&lt;topic id="topicid">
+ &lt;title>Example target topic&lt;/title>
+ &lt;body>
+  &lt;p id="para-01">Some content.&lt;/p>
+ &lt;/body>
+&lt;/topic></codeblock>and
+        this key
+        definition:<codeblock>&lt;map>
+  &lt;topicref keys="myexample"
+    href="file.dita"
+  />
+&lt;/map></codeblock></p>
+      <p>then a keyref of <codeph>"myexample/para-01</codeph> would resolve to the &lt;p> element in
+        the topic. The key reference would be equivalent, in the context of this map, to the URI
+        reference "file.dita#topicid/para-01".</p>
+    </section>
+    <section>
+      <title>Examples</title>
+      <p>(Non normative)</p>
+      <p>A generic topicref element used to define a key bound to a topic:</p>
+      <p>
+        <codeblock>&lt;map>
+  ...
+  &lt;topicref keys="apple-definition"
+    href="topics/glossary/apple-gloss-en-US.dita"
+  />
+  ...
+&lt;/map></codeblock>
+      </p>
+      <p>In this example, the topicref is acting as both a key definition an contributing to the
+        navigation structure of the map, meaning the topic <filepath
+          >apple-gloss-en-US.dita</filepath> will be processed as it would be if the <keyword
+          >keys</keyword> attribute were not present.</p>
+      <p>The same key definition using the <keyword>keydef</keyword> topicref
+        specialization:<codeblock>&lt;map domains="(map mapgroup)">
+  ...
+  &lt;keydef keys="apple-definition"
+    href="topics/glossary/apple-gloss-en-US.dita"
+  />
+  ...
+&lt;/map></codeblock></p>
+      <p>Because the <keyword>keydef</keyword> element sets the default value of the <keyword
+          >processing-role</keyword> attribute to "resource-only", the key definition does not
+        contribute to the map's navigation structure, but only serves to establish the
+        key-to-resource binding for the key "apple-definition".</p>
+      <p>Duplicate definition of the same
+        key:<codeblock>&lt;map domains="(map mapgroup)">
+  ...
+  &lt;keydef keys="load-toner"
+    href="topics/tasks/model-1235-load-toner-proc.dita"
+  />
+  &lt;keydef keys="load-toner"
+    href="topics/tasks/model-4545-load-toner-proc.dita"
+  />
+  ...
+&lt;/map></codeblock></p>
+      <p>In this example, only the first definition in document order of the "load-toner" key is
+        effective, so all references to the key within the scope of the root map will resolve to the
+        topic <filepath>model-1235-load-toner-proc.dita</filepath>, not topic <filepath
+          >model-4545-load-toner-proc.dita</filepath>.</p>
+      <p>Duplicate definitions with different
+        conditions:<codeblock>&lt;map domains="(map mapgroup)">
+  ...
+  &lt;keydef keys="file-chooser-dialog"
+    href="topics/ref/file-chooser-osx.dita"
+    <b>platform="osx"</b>
+  />
+  &lt;keydef keys="file-chooser-dialog"
+    href="topics/tasks/file-chooser-win7.dita"
+    <b>platform="windows7"</b>
+  />
+  ...
+&lt;/map></codeblock></p>
+      <p>In this example, both key definitions use the <keyword>platform</keyword> metadata
+        attribute to indicate they apply to different operating system platforms. In this case, the
+        effective key definition is determined not just by the order the definitions occur but
+        whether the active platform value is "osx" or "windows7" when the key space is determined or
+        the key is resolved. In this case both key definitions are <i>potentially</i> effective
+        because they have distinct values for conditional attributes. Note that if the no active
+        value is specified for the platform condition when determining the effective keys then
+        neither of the definitions would be effective and the key would be effectively undefined.
+        That case can be avoided by specifying an unconditional key definition after any conditional
+        key definitions,
+        e.g.:<codeblock>&lt;map domains="(map mapgroup)">
+  ...
+  &lt;keydef keys="file-chooser-dialog"
+    href="topics/ref/file-chooser-osx.dita"
+    platform="osx"
+  />
+  &lt;keydef keys="file-chooser-dialog"
+    href="topics/tasks/file-chooser-win7.dita"
+    platform="windows7"
+  />
+  <b>&lt;keydef keys="file-chooser-dialog"
+    href="topics/tasks/file-chooser-generic.dita"
+  /></b>
+  ...
+&lt;/map></codeblock></p>
+      <p>In this case, if no active value for the platform condition is specified, the third
+        definition will be the effective definition, binding the key "file-chooser-dialog" to the
+        topic <filepath>file-chooser-generic.dita</filepath>.</p>
+      <p>In this example, the root map includes two subordinate maps, <filepath
+          >submap-01.ditamap</filepath> and <filepath
+        >submap-02.ditamap</filepath>:<codeblock>Root map:
+
+&lt;map domains="(map mapgroup)">
+  <b>&lt;keydef keys="toner-specs"
+   href="topics/reference/toner-type-a-specs.dita"
+  /></b>
+  &lt;mapref href="submap-01.ditamap"/>
+  &lt;mapref href="submap-02.ditamap"/>
+&lt;/map>
+
+submap-01.ditamap:
+
+&lt;map domains="(map mapgroup)">
+  &lt;keydef keys="toner-specs"
+   href="topics/reference/toner-type-b-specs.dita"
+  />
+  <b>&lt;keydef keys="toner-handling"
+   href="topics/concepts/toner-type-b-handling.dita"
+  /></b>
+&lt;/map>
+
+submap-02.ditamap:
+
+&lt;map domains="(map mapgroup)">
+  &lt;keydef keys="toner-specs"
+   href="topics/reference/toner-type-c-specs.dita"
+  />
+  &lt;keydef keys="toner-handling"
+   href="topics/concepts/toner-type-c-handling.dita"
+  />
+  <b>&lt;keydef keys="toner-disposal"
+   href="topics/tasks/toner-type-c-disposal.dita"
+  /></b>
+&lt;/map></codeblock></p>
+      <p>In this example the effective key space is:<simpletable
+          frame="none"
+          id="simpletable_a459d096-5695-474b-9e7f-3797b458437c">
+          <sthead>
+            <stentry>Key</stentry>
+            <stentry>Bound resource</stentry>
+          </sthead>
+          <strow>
+            <stentry>toner-specs</stentry>
+            <stentry>toner-type-a-specs.dita</stentry>
+          </strow>
+          <strow>
+            <stentry>toner-handling</stentry>
+            <stentry>toner-type-b-handling.dita</stentry>
+          </strow>
+          <strow>
+            <stentry>toner-disposal</stentry>
+            <stentry>toner-type-c-disposal.dita</stentry>
+          </strow>
+        </simpletable></p>
+      <p>The binding for the key "toner-specs" in the root map is effective because it is the first
+        a breadth-first traversal of the map tree. The binding for the key "toner-handling" to the
+        definition in submap-01.ditamap is effective because submap-01 is included before submap-02
+        and therefore comes first in the map tree. The binding for the key "toner-disposal" is
+        effective because it is the only definition of the key in the map tree.</p>
+      <p>A key definition that uses elements within the key definition rather than a
+        separately-addressed
+        resource:<codeblock>&lt;map domains="(map mapgroup)">
+  &lt;keydef keys="product-name">
+    &lt;topicmeta>
+     &lt;keywords>
+       <b>&lt;keyword>Thing-O-Matic&lt;/keyword></b>
+     &lt;/keywords>
+    &lt;/topicmeta>
+  &lt;/keydef>
+&lt;/map></codeblock></p>
+      <p>This form of key definition would normally be used from a <keyword>keyword</keyword>
+        element in order to use the value defined in the key
+        definition:<codeblock>&lt;topic id="topicid">
+  &lt;title>About the &lt;keyword keyref="product-name"/> product&lt;/title>
+&lt;/topic></codeblock></p>
+      <p>Normal processing would result in the effective title text "About the Thing-O-Matic
+        product".</p>
+      <p>A key definition that uses both elements within the key definition and points to a
+        resource:<codeblock>&lt;map domains="(map mapgroup)">
+  &lt;keydef keys="yaw-restrictor"
+    <b>href="parts/subassem/subassm-9414-C.dita"</b>
+  >
+    &lt;topicmeta>
+     &lt;keywords>
+       <b>&lt;keyword>yaw restrictor assembly&lt;/keyword></b>
+     &lt;/keywords>
+    &lt;/topicmeta>
+  &lt;/keydef>
+&lt;/map></codeblock></p>
+      <p>When referenced from a <keyword>keyword</keyword> element with no directly-specified
+        content, normal processing would set the effective content of the keyword to "yaw restrictor
+        assembly" and make the keyword a navigation link to the topic <filepath
+          >subassm-9414-C.dita</filepath>.</p>
+    </section>
+  </conbody>
+</concept>
