@@ -414,13 +414,14 @@ the DITA Architectural Specification.</p></stentry>
 </strow>
 <strow id="class">
 <stentry>class</stentry>
-<stentry><i><keyword>Not for use by authors. If an editor displays
-class attribute values, do not edit them.</keyword></i> The class
+<stentry><i>Not for use by authors. If an editor displays
+class attribute values, do not edit them.</i> The class
 attribute supports specialization. Its predefined values allow DITA
 tools to work correctly with ranges of related content. In a generalized
 DITA document the class attribute value in the generalized instance
 may differ from the default value for the class attribute for the
-element as given in the DTD or schema.<indexterm>class attribute</indexterm></stentry>
+element as given in the DTD or schema. See <xref
+href="../archSpec/classatt.dita"/> for more information.<indexterm>class attribute</indexterm></stentry>
 <stentry>CDATA</stentry>
 <stentry><i>Default value differs for each element</i></stentry>
 <stentry>Yes</stentry>
@@ -459,17 +460,21 @@ id="att-codetype">codetype attribute</indexterm></stentry>
 <strow id="collection-type">
 <stentry>collection-type</stentry>
 <stentry>Collection types describe how links relate to each other.
-A family collection represents a tight grouping in which each of the
-referenced topics not only relates to the current topic but also relate
-to each other. Sequence indicates that the order of the child topics
+The processing default is "unordered", although no default is specified
+in the DTD or Schema.<dl id="colltypevalues">
+<dlentry><dt>unordered</dt><dd>Indicates that the order of the child topics is not significant.</dd></dlentry>
+<dlentry><dt>sequence</dt><dd>Indicates that the order of the child topics
 is significant; output processors will typically link between them
-in order. Unordered indicates that the order is not significant. Choice
-indicates that one of the children should be selected. If no value
-is specified, processors should treat the default as "unordered",
-although no default is specified in the DTD. See <xref
-href="ditauseconreftarget.dita"></xref> for more information on the
--dita-use-conref-target value.<indexterm id="att-collection-type">collection-type
-attribute</indexterm><p>Usage of the collection-type attribute on &lt;reltable>
+in order.</dd></dlentry>
+<dlentry><dt>choice</dt><dd>Indicates that one of the children should be selected.</dd></dlentry>
+<dlentry><dt>family</dt><dd>Represents a tight grouping in which each of the
+referenced topics not only relates to the current topic but also relate
+to each other.</dd></dlentry>
+<dlentry conref="#commonLRdefs/ditauseconref">
+<dt></dt>
+<dd></dd>
+</dlentry>
+</dl><p>Usage of the collection-type attribute on &lt;reltable>
 and &lt;relcolspec> is currently undefined and reserved for future
 use.</p></stentry>
 <stentry>(unordered | sequence | choice | family | -dita-use-conref-target)</stentry>
@@ -479,31 +484,28 @@ use.</p></stentry>
 <strow id="collection-type-relatedSubjects">
 <stentry>collection-type</stentry>
 <stentry>Collection types describe how links relate to each other.
-A family collection represents a tight grouping in which each of the
-referenced topics not only relates to the current topic but also relate
-to each other. Sequence indicates that the order of the child topics
-is significant; output processors will typically link between them
-in order. Unordered indicates that the order is not significant. Choice
-indicates that one of the children should be selected. If no value
-is specified, processors should treat the default as "unordered",
-although no default is specified in the DTD. See <xref
-href="ditauseconreftarget.dita"></xref> for more information on the
--dita-use-conref-target value.<p>Usage of the collection-type attribute
-on &lt;reltable> and &lt;relcolspec> is currently undefined and reserved
-for future use.</p></stentry>
+<dl conref="#commonLRdefs/colltypevalues">
+<dlentry><dt/><dd/></dlentry>
+</dl></stentry>
 <stentry>(unordered | sequence | choice | family | -dita-use-conref-target)</stentry>
 <stentry>family</stentry>
 <stentry>No</stentry>
 </strow>
 <strow id="collection-type-subjectHead">
 <stentry>collection-type</stentry>
-<stentry>The collection type describes how subjects relate to each
-other. Sequence indicates that the order of the child topics is significant;
-output processors will typically link between them in order. Unordered
-indicates that the order is not significant. If no value is specified,
-processors should treat the default as "unordered", although no default
-is specified in the DTD. See <xref href="ditauseconreftarget.dita">this
-topic</xref> for more information on the -dita-use-conref-target value.</stentry>
+<stentry>Collection types describe how links relate to each other.
+The processing default is "unordered", although no default is specified
+in the DTD or Schema.
+<dl id="colltypevalues">
+<dlentry><dt>unordered</dt><dd>Indicates that the order of the child topics is not significant.</dd></dlentry>
+<dlentry><dt>sequence</dt><dd>Indicates that the order of the child topics
+is significant; output processors will typically link between them
+in order.</dd></dlentry>
+<dlentry conref="#commonLRdefs/ditauseconref">
+<dt></dt>
+<dd></dd>
+</dlentry>
+</dl></stentry>
 <stentry>(unordered | sequence | -dita-use-conref-target)</stentry>
 <stentry>#IMPLIED</stentry>
 <stentry>No</stentry>
@@ -802,7 +804,7 @@ attribute</indexterm></stentry>
 <strow id="format">
 <stentry>format</stentry>
 <stentry>The format attribute identifies the format of the resource
-being cross referenced. See <xref href="theformatattribute.dita"></xref> for
+being referenced. See <xref href="theformatattribute.dita"></xref> for
 details on supported values.<indexterm id="att-format">format attribute</indexterm></stentry>
 <stentry>CDATA</stentry>
 <stentry>#IMPLIED</stentry>
@@ -811,7 +813,7 @@ details on supported values.<indexterm id="att-format">format attribute</indexte
 <strow id="format-lq" rev="1.2">
 <stentry>format</stentry>
 <stentry>The format attribute identifies the format of the resource
-being cross referenced. See <xref href="theformatattribute.dita"></xref> for
+being referenced. See <xref href="theformatattribute.dita"></xref> for
 details on supported values. In the absence of an explicit specification
 for the format attribute, an explicit value of type="internal" implies
 format="dita".</stentry>
@@ -822,7 +824,7 @@ format="dita".</stentry>
 <strow id="format-mapref" rev="1.2">
 <stentry>format</stentry>
 <stentry>The format attribute identifies the format of the resource
-being cross referenced. For elements like this one that are designed
+being referenced. For elements like this one that are designed
 to reference another map, the value defaults to "ditamap". See <xref
 href="theformatattribute.dita"></xref> for details on other supported
 values.</stentry>
@@ -1545,17 +1547,15 @@ information from the topic.<indexterm id="att-lockmeta">lockmeta attribute</inde
 </strow>
 <strow id="locktitle">
 <stentry>locktitle</stentry>
-<stentry>This attribute makes sure the <i>               <keyword>navtitle</keyword> 
-           </i> attribute is used if it is present; if <i>       
-       <keyword>locktitle</keyword>             </i> isn&apos;t set
-to <q>yes</q>, the <i>               <keyword>navtitle</keyword> 
-           </i> attribute is ignored and text is retrieved from the
-target<dl><dlentry>
+<stentry>This attribute makes sure the navtitle element or attribute is used if it is present.
+If <i><keyword>locktitle</keyword></i> isn&apos;t set
+to <q>yes</q>, the navtitle is ignored and text is retrieved from the
+target.<dl><dlentry>
 <dt>yes</dt>
 <dd>The navtitle in the map is used.</dd>
 </dlentry><dlentry>
 <dt>no</dt>
-<dd>Default. The navtitle or title of the topic is used.</dd>
+<dd>The navtitle or title of the topic is used. This is the processing default.</dd>
 </dlentry><dlentry conref="#commonLRdefs/ditauseconref">
 <dt></dt>
 <dd></dd>
@@ -1865,18 +1865,21 @@ not be rendered on its own.</dd>
 </strow>
 <strow id="print">
 <stentry>print</stentry>
-<stentry>Specifies whether the topic should be included in a portable
-document format (PDF) file. <ph conref="#commonLRdefs/inherit-in-map"></ph><dl>
+<stentry>Specifies whether the topic should be included in a
+print-specific rendition, such as PDF. The processing default is "yes".
+<ph conref="#commonLRdefs/inherit-in-map"></ph><dl id="printvalues">
 <dlentry>
 <dt>yes</dt>
-<dd>Include the topic in a PDF file.</dd>
+<dd>Include the topic in the print-oriented file.</dd>
 </dlentry><dlentry>
 <dt>no</dt>
-<dd>Do not include the topic in a PDF file.</dd>
+<dd>Do not include the topic in a print-oriented file.</dd>
 </dlentry><dlentry>
 <dt>printonly</dt>
-<dd>Directs processing to skip the parent topic for non-print outputs
-of map.</dd>
+<dd>Only include the topic when rendering the DITA
+content in a print-oriented context; the topic should not be
+included in other contexts, such as when rendering as HTML.<!--Directs processing to skip the parent topic for non-print outputs
+of map.--></dd>
 </dlentry><dlentry conref="#commonLRdefs/ditauseconref">
 <dt></dt>
 <dd></dd>
@@ -1887,19 +1890,9 @@ of map.</dd>
 </strow>
 <strow id="print-default-no" rev="1.2">
 <stentry>print</stentry>
-<stentry>Specifies whether the referenced topic should be included
-in a portable document format (PDF) file. On this element the value
-defaults to "no".<dl><dlentry>
-<dt>yes</dt>
-<dd>Include the topic in a PDF file.</dd>
-</dlentry><dlentry>
-<dt>no</dt>
-<dd>Do not include the topic in a PDF file.</dd>
-</dlentry><dlentry>
-<dt>printonly</dt>
-<dd>Directs processing to skip the parent topic for non-print outputs
-of map.</dd>
-</dlentry><dlentry conref="#commonLRdefs/ditauseconref">
+<stentry>Specifies whether the topic should be included in a
+print-specific rendition, such as PDF. On this element the value
+defaults to "no".<dl conref="#commonLRdefs/printvalues"><dlentry>
 <dt></dt>
 <dd></dd>
 </dlentry></dl></stentry>
@@ -2230,9 +2223,9 @@ attribute</indexterm></stentry>
 <strow id="toc">
 <stentry>toc</stentry>
 <stentry>Specifies whether a topic appears in the table of contents
-(toc). <ph id="inherit-in-map">If the value is not specified locally,
-but it specified on an ancestor, it will inherit the value of on the
-ancestor.</ph><indexterm>toc attribute</indexterm></stentry>
+(TOC). <ph id="inherit-in-map">If the value is not specified locally,
+but is specified on an ancestor, the value will cascade from the
+closest ancestor.</ph><indexterm>toc attribute</indexterm></stentry>
 <stentry>(yes | no | <xref href="ditauseconreftarget.dita">-dita-use-conref-target</xref>)</stentry>
 <stentry>#IMPLIED</stentry>
 <stentry>No</stentry>
@@ -2289,7 +2282,7 @@ id="att-translate-content">translate-content attribute</indexterm></stentry>
 </strow>
 <strow id="type">
 <stentry>type</stentry>
-<stentry>Describes the target of a cross-reference. See <xref
+<stentry>Describes the target of a reference. See <xref
 href="thetypeattribute.dita"></xref> for detailed information on supported
 values and processing implications.</stentry>
 <stentry>CDATA</stentry>
@@ -2333,7 +2326,7 @@ values are:<dl><dlentry>
 </strow>
 <strow id="type-author" rev="1.2">
 <stentry>type</stentry>
-<stentry>Describes the target of a cross-reference. See <xref
+<stentry>Describes the target of a reference. See <xref
 href="thetypeattribute.dita"></xref> for detailed information on supported
 values and processing implications. <ph
 conref="#commonLRdefs/nonstandard-type"></ph> Beginning with DITA
@@ -2702,7 +2695,7 @@ id="att-xmllang">xml:lang attribute</indexterm></stentry>
 <stentry>xml:space</stentry>
 <stentry>This attribute is provided on &lt;<keyword>pre</keyword>&gt;, &lt;<keyword>lines</keyword>&gt;,
 and on elements specialized from them. It ensures that parsers in
-editors and transforms respect the line-end characters that are part
+editors and transforms respect the white space, including line-end characters, that is part
 of the data in those elements. It is intended to be part of the default
 properties of these elements, and not for authors to change or delete.<indexterm
 id="att-xmlspace">xml:space attribute</indexterm></stentry>
