@@ -1,0 +1,192 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html
+  PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang="en-us" xml:lang="en-us">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8"/>
+<meta name="copyright" content="(C) Copyright 2005"/>
+<meta name="DC.rights.owner" content="(C) Copyright 2005"/>
+<meta name="DC.Type" content="topic"/>
+<meta name="DC.Title" content="URI-based (direct) addressing"/>
+<meta name="abstract" content="Content reference and link relationships can be established from DITA elements using URI references to point directly to targets."/>
+<meta name="description" content="Content reference and link relationships can be established from DITA elements using URI references to point directly to targets."/>
+<meta name="DC.Relation" scheme="URI" content="../archSpec/ditaaddressing.html"/>
+<meta name="DC.Format" content="XHTML"/>
+<meta name="DC.Identifier" content="uri-based-addressing"/>
+<link rel="stylesheet" type="text/css" href="../commonltr.css"/>
+<title>URI-based (direct) addressing</title>
+</head>
+<body id="uri-based-addressing"><a name="uri-based-addressing"><!-- --></a>
+
+
+  <h1 class="topictitle1">URI-based (direct) addressing</h1>
+
+  
+  <div><p>Content reference and link relationships can be established from DITA elements using
+    URI references to point directly to targets. </p>
+
+    <p>URIs address "resources" and, optionally, subcomponents of those resources. In the context of
+      DITA, a resource is a DITA document (map, topic, or DITA base document) or a non-DITA resource
+      (e.g., a Web page, a PDF document, etc.). For DITA resources, fragment identifiers can be used
+      with the URI to address individual elements. The fragment identifier is the part of the URI
+      that starts with a number sign ("#"), e.g., "#topicid/elementid".</p>
+
+    <div class="section"><h2 class="sectiontitle">URIs and DITA fragment identifiers</h2>
+      
+      <p>DITA uses URI references in @href, @conref, or other attributes for all direct addressing
+        of resources. </p>
+
+      <p>For addressing DITA elements, URIs <dfn class="term">must</dfn> use the appropriate DITA-defined
+        fragment identifier.  URI references may be relative or absolute. A relative URI reference
+        may consist of just a fragment identifier. Such a reference is a reference to the document
+        that contains the reference.</p>
+
+      <p>When addressing a DITA topic element, URI references may include a fragment identifier that
+        includes the ID of the topic element (filename.dita#topicId or #topicId). Topic element IDs
+        are XML IDs and therefore must be unique within the scope of the XML document that contains
+        the topic element.</p>
+
+      <p>When addressing a non-topic element within a DITA topic, a URI references must use a
+        fragment identifier that contains the ID of the immediate parent topic element that contains
+        the non-topic element being referenced, a solidus ("/"), and the ID of the non-topic element
+        (filename.dita#topicId/elementId or #topicId/elementId).</p>
+
+      <p>This addressing model makes it possible to reliably address elements that are unique within
+        a single DITA topic but which may not be unique within a larger XML document that contains
+        multiple DITA topics. (See <a href="id.html" title="The DITA identity attribute provides a mechanism for identifying elements so that they can then be addressed by navigation or use-by-reference (content reference) links.">ID Attribute</a> for more information on ID attributes.)</p>
+
+      <p>When addressing a DITA map element, URI references may include a fragment identifier that
+        includes the ID of the map element (filename.ditamap#mapId or #mapId). </p>
+
+      <p>If a target DITA fragment is within the same XML document as the element making the
+        reference, the URI <span class="keyword">may</span> consist of only the fragment identifier (including
+        the "#" (number sign) character).</p>
+
+    </div>
+
+    <div class="section"><h2 class="sectiontitle">Addressing non-DITA targets via URI</h2>
+      
+      <p>All resources, regardless of type, are directly addressed by URI references from DITA
+        elements. When addressing targets within non-DITA resources, any fragment identifier used
+          <span class="keyword">must</span> conform to the fragment identifier requirements defined for the
+        target media type, including references to non-DITA XML resources.</p>
+
+    </div>
+
+    <div class="section"><h2 class="sectiontitle">Addressing DITA topics via URI</h2>
+      
+      <p> Topics can always be addressed by a URI reference whose fragment identifier consists of
+        the topic's ID. Furthermore, a URI reference with no fragment identifier (and that therefore
+        addresses the entire resource) is considered for the purposes of DITA addressing to
+        reference the first topic element (in document order) within the resource addressed by the
+        URI reference. </p>
+
+      <p>For example, given a document whose root element is a topic, a URI reference (with no
+        fragment identifier) addressing that document implicitly references the topic element that
+        is the document. Given a &lt;dita&gt; document containing multiple topics, a URI reference
+        addressing the &lt;dita&gt; document implicitly addresses the first child topic of the
+        &lt;dita&gt; element. </p>
+
+    </div>
+
+    <div class="section"><h2 class="sectiontitle">Addressing non-topic DITA elements via URI</h2>
+      
+      <p>To address non-topic elements within topics via URI, a topicID/elementID fragment
+        identifier <span class="keyword">must</span> be used.</p>
+
+      <p>To address elements within a DITA map via URI, an elementID fragment identifier <span class="keyword">must</span> be used.</p>
+
+    </div>
+
+    <div class="section"><h2 class="sectiontitle">URI reference syntax examples</h2>
+      
+      <p>The following table shows the URI syntax for common use cases.</p>
+
+      <a name="uri-based-addressing__simpletable_6efa4951-372c-40e4-bea7-59573316ed90"><!-- --></a><table cellpadding="4" cellspacing="0" summary="" id="uri-based-addressing__simpletable_6efa4951-372c-40e4-bea7-59573316ed90" border="1" class="simpletableborder"><tr>
+          <th valign="bottom" align="left" id="d3717e111">Use case</th>
+
+          <th valign="bottom" align="left" id="d3717e114">Sample syntax</th>
+
+        </tr>
+<tr>
+          <td valign="top" headers="d3717e111">target a table in a topic at a network location</td>
+
+          <td valign="top" headers="d3717e114">"http://example.com/file.dita#topicID/tableID"</td>
+
+        </tr>
+<tr>
+          <td valign="top" headers="d3717e111">target a section in a topic on a local file system</td>
+
+          <td valign="top" headers="d3717e114">"../directory/file.dita#topicID/sectionID"</td>
+
+        </tr>
+<tr>
+          <td valign="top" headers="d3717e111">target a figure contained in the same XML document</td>
+
+          <td valign="top" headers="d3717e114">"#topicID/figureID"</td>
+
+        </tr>
+<tr>
+          <td valign="top" headers="d3717e111">target an element within an map</td>
+
+          <td valign="top" headers="d3717e114">"http://example.com/map.ditamap#elementID"</td>
+
+        </tr>
+<tr>
+          <td valign="top" headers="d3717e111">target a map element within the same map document</td>
+
+          <td valign="top" headers="d3717e114">"#elementID"</td>
+
+        </tr>
+<tr>
+          <td valign="top" headers="d3717e111">reference an external Web site </td>
+
+          <td valign="top" headers="d3717e114">"http://www.somesite.com",  "http://www.somesite.com#somefragment" or any other
+            valid URI</td>
+
+        </tr>
+<tr>
+          <td valign="top" headers="d3717e111">reference an element within a local map</td>
+
+          <td valign="top" headers="d3717e114"> "filename.ditamap#elementid"</td>
+
+        </tr>
+<tr>
+          <td valign="top" headers="d3717e111">reference a local map </td>
+
+          <td valign="top" headers="d3717e114">"filename.ditamap" (and a value of "ditamap" for the <em><span class="keyword">format</span></em> attribute)</td>
+
+        </tr>
+<tr>
+          <td valign="top" headers="d3717e111">reference a local topic </td>
+
+          <td valign="top" headers="d3717e114"> reference a local topic "filename.dita" or "path/filename.dita"</td>
+
+        </tr>
+<tr>
+          <td valign="top" headers="d3717e111">reference a specific topic in a local document </td>
+
+          <td valign="top" headers="d3717e114">"filename.dita#topicid" or "path/filename.dita#topicid"</td>
+
+        </tr>
+<tr>
+          <td valign="top" headers="d3717e111">reference a specific topic in the same file</td>
+
+          <td valign="top" headers="d3717e114">"#topicid"</td>
+
+        </tr>
+<tr/>
+</table>
+
+    </div>
+
+  </div>
+
+<div>
+<div class="familylinks">
+<div class="parentlink"><strong>Parent topic:</strong> <a href="../archSpec/ditaaddressing.html" title="DITA provides a number of facilities for establishing relationships among DITA elements and between DITA elements and non-DITA resources. All DITA relationships use the same addressing facilities irrespective of the semantic of the relationship established. DITA addresses are either direct, URI-based addresses, or indirect key-based addresses. Within DITA documents, individual elements are addressed by unique IDs specified on the common id attribute. DITA defines two fragment identifier syntaxes for addressing DITA elements, one for topics and elements within maps and one for non-topic elements within topics.">DITA addressing</a></div>
+</div>
+</div>
+
+</body>
+</html>
