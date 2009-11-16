@@ -49,8 +49,7 @@ Delivered as file "sidsc-design.mod"
  
 <!ELEMENT parameter ((%key;),(%value;)) >
 
-<!ATTLIST parmeter
-    %univ-atts;>
+<!ATTLIST parmeter %univ-atts;>
  
  <!ELEMENT key (%data.cnt;)* >
 
