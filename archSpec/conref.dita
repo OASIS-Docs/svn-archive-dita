@@ -2,131 +2,81 @@
 <!--Arbortext, Inc., 1988-2005, v.4002-->
 <!DOCTYPE concept PUBLIC "-//OASIS//DTD DITA Concept//EN" "concept.dtd">
 <concept id="conref" rev="1.2" xml:lang="en-us">
- <title>Content reference</title>
- <shortdesc>DITA provides a general mechanism, "content reference" by which individual elements can
-  be used by reference from within topics or maps. </shortdesc>
+ <title>Use by reference</title>
+ <shortdesc>DITA supports content use by reference with several interrelated mechanisms. These mechanisms use the  <keyword>keys</keyword>, <keyword>keyref</keyword>, <keyword>conkeyref</keyword>, <keyword>conref</keyword>, <keyword>conaction</keyword>, and  <keyword>conrefend</keyword> attributes, and the &lt;topicref&gt; and &lt;keydef&gt; elements. </shortdesc>
  <conbody>
-  <section>
-   <p>DITA provides a general mechanism, "content reference" by which individual elements can be
-    used by reference from within topics or maps. This allows common content to be stored once and
-    used where needed. It also allows content to be organized for storage and authoring separate
-    from how the content is organized for delivery or publication. Any DITA element can create a
-    content reference to another element or set of elements of the same type or a more specialized
-    type. Content reference can be a "pull", where the using element points to the element to be
-    used, or "push", where a used element is imposed into a specific context. This allows authors to
-    both create new topics or maps from existing components as well as unilaterally augment topics
-    when used in a specific context. A content reference can be a from one element to one other
-    element or from one element to a set of elements. For example, from a single list item, you can
-    create a content reference to a sequence of list items. Content references use either direct or
-    indirect addressing.</p>
-   <p>Content references are created using the content reference attributes conref, conkeyref,
-    conrefend, and conaction attributes. Pull content reference uses the conref or conkeyref
-    attribute, in conjunction with the conrefend attribute (to use multiple elements at once). Push
-    content reference uses the conaction attribute to change the meaning of the conref or conkeyref
-    attribute from "pull" to "push".</p>
-  </section>
-  <section>
-   <title>Creating and resolving content references</title>
-   <p>The conref attribute stores a reference to another element and is processed to replace the
-    referencing element with the referenced element. </p>
-   <p>The element containing the content reference acts as a placeholder for the referenced element.
-    The identifier for the referenced element must be either absolute or resolvable in the context
-    of the referencing element. (See <xref href="id.dita"/> for the details on identifiers.)</p>
-   <p>If the referenced element is the same type as the referencing element and the list of domains
-    in the referenced topic instance (declared on the domains attribute) is the same as or a subset
-    of the list of domains in the referencing document, the element set allowed in the referenced
-    element is guaranteed to be the same as, or a subset of, the element set allowed in the
-    placeholder element. In the preferred approach, a processor resolving a conref should tolerate
-    specializations of valid elements and generalize elements in the content fragment as needed for
-    the referencing context.</p>
-   <p>Replacement of the placeholder occurs after parsing of the document but prior to any styling
-    or other transformational or presentational operations on the full topic.</p>
-   <p>The target of the conref may be substituted based on build-time or runtime conditions. For
-    example, content such as product names or install paths can be separated out from topic content
-    since they change when the topic is reused by other products; the reusing product can substitute
-    their own targets for the conref to allow resolution to their own product name and install
-    paths, and so on.</p>
-   <p>The target of a conref must be within a DITA topic or DITA map (or point to the entire topic
-    or map). Fragments of DITA content (such as a document containing only a single paragraph) do
-    not contain enough information on their own to allow the conref processor to determine the
-    validity of a reference to them.</p>
-   <p>The resolved element's attribute specifications can be drawn from both source and target
-    elements in the following priority:<ol id="ol_30FE22BCCFAE4770AF31CB56DFFCB7ED">
-     <li id="li_6AFFA0CF373646EBB3AC13B1C4496AB7">All attributes as specified on the source element
-      except for attributes which specify the value "-dita-use-conref-target"</li>
-     <li id="li_15FA4FFBB16A4F569CB0FF283007B68B">All attributes as specified on the target element
-       except:<ol id="ol_3602B409E0B346E18B08C004E07F2D06">
-       <li id="li_26A2BB364497447F8EB45F392F1C1BA1">The id attribute</li>
-       <li id="li_DB80532EBEA143AABCA2E7954DD46218">Any attribute also specified on the source
-        element such that its specified value (on the source element) is not
-        "-dita-use-conref-target"</li>
-      </ol></li>
-     <li id="li_039BEB8568034A4F926A47CEA4D45745">The xml:lang attribute has special treatment as
-      described in <xref href="xmllang.dita"/>.<draft-comment>MP: added per Jeff Ogden comment
-       2007/01/22 - assuming that treatment does not apply to dir or translate.</draft-comment></li>
-    </ol><draft-comment>from JO 2007/01/22: This might be better as: 2. All attributes as specified
-     on the target element: a. But the id attribute from the target is never used as an id in the
-     context of the source element b. Any attribute also specified on the source element unless the
-     value specified on the source element is "-dita-use-conref-target"</draft-comment></p>
-   <p>The only time the resolved element would include an attribute whose specified value is
-    "-dita-use-conref-target" is when the target element had that attribute specified with the
-    "-dita-use-conref-target" value and the source element either had no specification for that
-    attribute or had it specified with the "-dita-use-conref-target" value. If the final resolved
-    element (after the complete resolution of any conref chain) has an attribute with the
-    "-dita-use-conref-target" value, that should be treated as equivalent to having that attribute
-    unspecified.</p>
-   <p>A given attribute value on the resolved element comes in its entirety from either the source
-    or target: the attribute values of the target and source for a given attribute are never
-    additive, even if the property (such as the audience type) takes a list of values.</p>
-   <p>If the target element has a conref attribute specified, the above rules should be applied
-    recursively with the resolved element from one source/target combination becoming one of the two
-    elements participating in the next source/target combination. The result should preserve without
-    generalization all elements that are valid in the originating context, even if they are not
-    valid in an intermediate context. For example, if topicA and topicC allow highlighting, and
-    topicB does not, then a content reference chain of topicA-&gt;topicB-&gt;topicC should preserve
-    any highlighting elements in the referenced content. The result is the same as if the conref
-    pairs are resolved recursively starting from the source element. </p>
-   <p>The conrefend attribute is used when referencing a range of elements with the conref
-    mechanism. The conref attribute points to the first element in the range, while conrefend points
-    to the last element in the range. Although the start and end elements must be of the same type
-    as the referencing element (or specialized from that element), the intermediary, contiguous
-    nodes in the middle of the range do not have to be the same.</p>
-  </section>
-  <section id="concept_35B4A5FB6B1A45868FB94A0F059F8868">
-   <title>Indirect content reference with conkeyref</title>
-   <p>Content references may be established indirectly using "conkeyref" attribute.</p>
-   <p>See <xref href="keyref.dita"/> for details.</p>
-   <p>When the key in a conkeyref attribute is not defined, the conref attribute itself must be used
-    instead.</p>
-  </section>
-  <section>
-   <title>Specifying a range of content reference with conrefend</title>
-   <p>The conrefend attribute, which defines the end of a conref range, may not include a key.
-    Instead the key used within the conkeyref attribute replaces whatever high-level object is
-    defined in the conrefend attribute. </p>
-  </section>
-  <section id="concept_8908F1FABF284400AECF7F6EFD5F8547">
-   <title>Specifying content reference behavior with conaction </title>
-   <p>The conaction attribute allows users to push content from one topic into another. It causes
-    the conref attribute to work in reverse, so that the content is pushed from the current topic
-    into another, rather than pulled from another topic into the current one.</p>
-   <note>In the descriptions below, the word target always refers to the element referenced by a
-    conref attribute.</note>
-   <p>There are three possible functions using the conaction attribute: </p>
-   <ul id="ul_B984835C390949CB886406D11B894A41">
-    <li id="li_9D6ABA3CA5774956BBD36E981CD7813E">replacing an element,
-     'conaction="pushreplace"',</li>
-    <li id="li_ADDD3DC2490B4CFDB000C1C4807627A9">pushing content before an element
-     'conaction="pushbefore"', </li>
-    <li id="li_4DFE2A6C02954C52B3E8028283ABCB75">pushing content after an element,
-     'conaction="pushafter" </li>
-   </ul>
-   <p> The conaction attribute identifies the location of the content to be pushed, - pushbefore,
-    pushreplace, pushafter - while the conref attribute provides the target using the standard
-    conref syntax. When pushing content before or after the target, the target contains both the
-    conref attribute and the attribute 'conaction="mark"'. </p>
-   <note>The conaction and conrefend attributes must not be used in tandem. There is no way to
-    'push' a range of items, either directly or indirectly. </note>
-  </section>
- </conbody>
-</concept>
+  <section><title>Topic reference</title><p>The &lt;topicref&gt; element is used to assemble DITA topics and maps  in a map. </p></section><section><title>Content reference within a topic</title><p>DITA provides a set of content inclusion mechanisms to establish a relationship between a referring element and a referenced element. There are three ways to do this.</p><p>The <keyword>conref</keyword> attribute on an element references an element in a different topic or map. This can be used to pull the referenced content into the location of the referencing element, or to push content from the referencing element to the location of the referenced element. </p><dl><dlentry><dt>conref pull</dt><dd><p>When the <keyword>conref</keyword> attribute is used alone, the referring element acts as a placeholder for
+the referenced element, and the content of the referenced element is rendered in place of the referring element.</p><p>When it is used in combination with the <keyword>conrefend</keyword> attribute, a simple conref pull operation can be made to refer to a range of sibling elements. </p></dd></dlentry><dlentry><dt>conref push</dt><dd><p>When the <keyword>conref</keyword> attribute is used in combination with the <keyword>conaction</keyword> attribute, the content of the referring element can be rendered before, after, or in place of the referenced element. </p><p>(The <keyword>conaction</keyword> and <keyword>conrefend</keyword> attributes cannot both be used within the same referring element, so it is not possible to push a range of elements.)</p></dd></dlentry></dl><p>The identifier for the referenced element must be
+either absolute or resolvable in the context of the referencing element. (See <xref href="id.dita"><?xm-replace_text ID Attribute?></xref> for the details on identifiers.)</p><p>More formally, the DITA <keyword>conref</keyword> attribute can be considered a transclusion
+mechanism similar to XInclude and to HyTime
+value references. DITA differs from these mechanisms, however, in that conref validity does not apply
+simply to the current content at the time of replacement, but to the ranges
+of possible content given the constraints of both  the referencing document type and the referenced document type. DITA compares
+the constraints of each context to ensure the continued validity of the replacement
+content in its new context. A valid
+conref processor does not permit  resolution of a reuse relationship that
+could be rendered invalid under the rules of either the reused or reusing
+content.</p>
+<p> If the referenced element is the same type as the referencing element,
+and the list of domains declared on the
+<keyword>domains</keyword> attribute in the referenced topic instance is the same as or a subset of the list of domains declared in the
+referencing document, the element set allowed in the referenced element is
+guaranteed to be the same as, or a subset of, the element set allowed in the
+referencing element. In the preferred approach, a processor resolving a conref
+should tolerate specializations of valid elements and should generalize elements
+in the content fragment as needed for the referencing context.</p>
+<p>Replacement of the referencing element occurs after parsing of the document but
+prior to any styling or other transformational or presentational operations
+on the full topic.</p>
+<p>The referenced element may replace the referencing element based on build-time or runtime
+conditions. For example, content such as product names or install paths may differ from one product to another. It is advantageous to separate such content from topic content which is reused for more than one product. When the content is reused in a different context, different resources are substituted as reference elements (see <xref href="section_2795104536784EC4953EF82CDE67D98B">Indirect referencing with keys</xref>).</p>
+<p>A fragment of DITA content, such as a document
+containing only a single paragraph, does not contain enough information for the conref processor to be able to determine the validity of a reference
+to it. Consequently, the value of a conref must specify a referenced element  within a DITA topic or DITA map (or it may point
+to the entire topic or map). </p>
+<p><draft-comment>MP: including revised text from Paul Grosso here. Modified
+intro sentence to establish subject (priority of attributes between source
+and target). Modified the first numbered item to clarify where the value is
+set, and reworded "note" paragraphs to remove the word "note".</draft-comment>The
+attribute specifications on the resolved element can be drawn from both the referencing
+element and the referenced element, according to the following priority:<ol>
+<li>All attributes as specified on the referencing element, except for attributes
+which specify the value "-dita-use-conref-target". (The term "target" here refers to the referenced element.)</li>
+<li>All attributes as specified on the referenced element except:<ol>
+<li>The id attribute</li>
+<li>Any attribute that is also specified on the referencing element, except when the value specified
+on the referencing element is "-dita-use-conref-target"</li>
+</ol></li>
+<li>The xml:lang attribute has special treatment as described in <xref href="xmllang.dita"><?xm-replace_text The xml:lang attribute?></xref>.<draft-comment>MP:
+added per Jeff Ogden comment 2007/01/22 - assuming that treatment does not
+apply to dir or translate.</draft-comment></li>
+</ol><draft-comment>from JO 2007/01/22: This might be better as:  2.  All
+attributes as specified on the target element:  a. But the id attribute from
+the target is never used as an id in the context of the source element b.
+Any attribute also specified on the source element unless the value specified
+on the source element is "-dita-use-conref-target"</draft-comment><draft-comment>MP:
+leaving as-is since existing wording has been approved. Can reconsider for
+future draft.<?Pub Caret?></draft-comment></p>
+<p>The only time the resolved element would include an attribute whose specified
+value is "-dita-use-conref-target" is when  the  referenced element had that attribute
+specified with the "-dita-use-conref-target" value  and the referencing element
+either had no specification for  that attribute or had it also specified with the
+"-dita-use-conref-target" value. If the final resolved element (after the
+complete resolution of any  conref chain, as explained below) has an attribute with the "-dita-use-conref-target"
+value, that should be treated as equivalent to having that attribute  unspecified.</p>
+<p>A given attribute value on the resolved element comes in its entirety from
+either the referencing element  or the referenced element; the attribute values of the  referencing and referenced elements
+for a given attribute are never additive, even if the property (such as the
+audience type) takes a list of values.</p>
+<p>If the referenced element has a <keyword>conref</keyword> attribute specified, the above rules
+should be applied recursively with the resolved element from one  referencing/referenced combination becoming  one of the two  elements participating in  the next
+referencing/referenced combination. The result should preserve without generalization
+all elements that are valid in the originating context, even if they are not
+valid in an intermediate context. For example, if topicA and topicC allow
+highlighting, and topicB does not, then a content reference chain of topicA-&gt;topicB-&gt;topicC
+should preserve any highlighting elements in the referenced content. The result
+is the same as if the conref pairs are resolved recursively starting from
+the referencing element. <!--What do you mean "as if"? There's been no mention of the converse. Should this say "the result is the same whether the recursive resolution of conref pairs starts from the referencing element or from the referenced element"?--></p><p>The <keyword>conrefend</keyword> attribute is used when referencing a range of elements with the conref mechanism. The <keyword>conref </keyword>attribute points to the first element in the range, while <keyword>conrefend</keyword> points to the last element in the range. Although the start and end referenced elements must both be of the same type as the referencing element (or specialized from that element type), the intermediary, contiguous nodes in the middle of the range do not have to be the same.</p></section><section><title>Indirect addressing with keys</title><p>DITA provides an indirect addressing mechanism in which resources   are bound to abstract names, called keys. The keys are defined in a map, and are used as values in referring elements within the map and in content referenced by the map. The key space defined in a map is effective on all referring elements that use those keys, throughout  the DITA document that is aggregated using the map. </p><p>The same key can have different bindings in different use contexts. If an identical map is used, except with different key definitions, then a different key space is defined. In this way, alternative maps may be created with different values for the <keyword>keys</keyword> attribute, with the result that references using those keys in DITA content are resolved in different ways, depending upon which map is used to aggregate that content. This greatly enhances the portability of DITA topics, simplifies update when references change, supports particularized variants of complex content, and supports methods of conditional processing that scale far better than those provided in prior releases of DITA. </p><p>Keys are defined in a &lt;topicref&gt; or &lt;keydef&gt; element in a map. A key so defined is then used as the value of the <keyword>keyref</keyword> attribute on any element that has either a <keyword>conref</keyword> attribute or an <keyword>href</keyword> attribute. If a <keyword>keyref</keyword> attribute value cannot be resolved (for example, if the key name is not defined in a governing map), the <keyword>href</keyword> or <keyword>conref</keyword> attribute on that referring element acts as a fallback. </p><p>The binding of the key is established at the time that the map is processed. It is not possible to redefine a key in a submap. The first definition that the processor encounters is determinative, and any subsequent definitions of the same key are ignored.</p><p>A key is bound to the resource addressed by the &lt;topicref&gt; or &lt;keyref&gt; in which it is defined, if it is provided. <!--What happens if  none is provided? It can't be resolved? -->The resource to which a key is bound may be a DITA map or topic, or it may be a non-DITA resource such as a graphic or an object specified by an external URI. </p><p>A key may also be bound to an element within the &lt;topicmeta&gt; of the key-defining &lt;keydef&gt; or &lt;topicref&gt;. The content of that element is rendered as the content of the referenced element. A referenced element thus bound can therefore be used as a variable, and the content of the bound element in  the definition provides a way to set the variable's value in the map. </p><p>Keys may also be used for values that are rendered as navigation links as well as for content inclusion.</p></section><!--<section><title>Footnote reuse by reference</title>
+  
+ <p>When the &lt;fn&gt; element has its <keyword>id</keyword> attribute set, it is not rendered. An &lt;xref&gt; element must be employed to use it by reference. In the &lt;xref&gt; element, the <keyword>type</keyword> attribute is set to "fn" and the <keyword>href</keyword> attribute is set to the <keyword>id</keyword>  value of the &lt;fn&gt; element. The content of the &lt;fn&gt; element is then rendered at the location of the &lt;xref&gt; element. By this means, the same footnote content may be rendered in more than one place.</p> </section>--></conbody>
+<related-links><linklist><link href="maps.dita"><linktext>Definition of DITA maps</linktext></link><link href="topics_and_maps.dita"><linktext>Topics and maps</linktext></link><link href="content_reuse.dita"><linktext>Content reuse</linktext></link><link href="keyref.ditaKeyr"><linktext>Keyref (indirect addressing)</linktext></link><link href="conditional-with-indirect.dita"><linktext>Conditional processing using indirect referencing</linktext></link><link href="uri-based-addressing.xml"><linktext>URI-based addressing</linktext></link><link href="../common/complexattributedefinitions.dita"><linktext>Complex attribute definitions</linktext><!--Don't know how to make link to this submap rather than to this stub topic.--></link></linklist></related-links></concept>
