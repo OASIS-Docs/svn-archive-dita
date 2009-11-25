@@ -84,7 +84,7 @@ for attributes which specify the value "-dita-use-conref-target".
 (The term "target" here refers to the referenced element.)</li>
 <li id="li_B4434453147341FE9F643AAB82A0097A">All attributes as specified on the referenced element except:<ol id="ol_20EB0FF690F94E6AAD1D83BD65A1D84C">
 <li id="li_854F74000BF64F7CBB4F2C84B7DEA291">The id attribute</li>
-<li>Any attribute that is also specified on the referencing element,
+<li id="li_64EB0551AE7B48D8B5D01A759C974DB1">Any attribute that is also specified on the referencing element,
 except when the value specified on the referencing element is "-dita-use-conref-target"</li>
 </ol></li>
 <li id="li_C5B5809BD36D4043BD913CB24D1CC7A3">The xml:lang attribute has special treatment as described in <xref href="xmllang.dita"><?xm-replace_text The xml:lang attribute?></xref>.<draft-comment>MP:
@@ -151,20 +151,16 @@ or an <keyword>href</keyword> attribute. If a <keyword>keyref</keyword> attribut
 value cannot be resolved (for example, if the key name is not defined
 in a governing map), the <keyword>href</keyword> or <keyword>conref</keyword> attribute
 on that referring element acts as a fallback. </p><p>The binding of
-the key is established at the time that the map is processed. It is
-not possible to redefine a key in a submap. The first definition that
+the key is established at the time that the map is processed. The first definition that
 the processor encounters is determinative, and any subsequent definitions
-of the same key are ignored.</p><p>A key is bound to the resource addressed by the &lt;<keyword>topicref</keyword>&gt; or &lt;<keyword>keydef</keyword>&gt; in which
-it is defined. The
-resource to which a key is bound may be a DITA map or topic, or it
-may be a non-DITA resource such as a graphic or an object specified
-by an external URI. If no address is provided, the key is bound to the
-information provided by the &lt;<keyword>topicref</keyword>&gt; or &lt;<keyword>keydef</keyword>&gt;, such as a title and metadata.
-</p><p>When  a key is bound to an element within
-the &lt;<keyword>topicmeta</keyword>&gt; of the key-defining &lt;<keyword>keydef</keyword>&gt; or &lt;<keyword>topicref</keyword>&gt;, the content of that element is rendered as the content of the referenced
-element. By this means, the referenced element can be used as
-a variable, and the content of the bound element in  the definition in the map
-provides a way to set the variable's value wherever that key occurs within the document aggregated by that map. </p><p>Keys
+of the same key are ignored. Consequently, it is
+not possible to redefine a key in a submap. </p><p>A key is bound to resources specified in a key definition. A key definition is created in a map using the <keyword>keys</keyword> attribute on a  &lt;<keyword>topicref</keyword>&gt; or &lt;<keyword>topicref</keyword>&gt; specialization (such as &lt;<keyword>keydef</keyword>&gt;). The
+resources specified in the key definition may include:</p><ul id="ul_05A58DAEE7464F15BC959EFC5C2FE5C7"><li id="li_91F0B2EC5AA0409C85EB1BD9F14DB4F6"><p> Items addressed by the <keyword>href</keyword> attribute, such as a DITA map or topic, or a non-DITA resource such as a graphic, or an object specified
+by an external URI</p></li><li id="li_029F448BDC9A44629FB8A528837C8224"><p>Items specified by other attributes on the &lt;<keyword>topicref</keyword>&gt;  element</p></li><li id="li_FE5F7805CF3A472FA5099EF47F0014FF"><p>Child elements of &lt;<keyword>topicmeta</keyword>&gt;  in the map that contains the key definition, such as titles and other metadata</p></li></ul><p> Which resources are actually used depends upon the context in which the key reference occurs.
+</p><p>When  a key definition specifies a child element of
+&lt;<keyword>topicmeta</keyword>&gt; as a resource, that element may be rendered as all or part of the content in the element that bears the key reference. By this means, the key reference can be used as
+a variable, and the content of the resource
+provides a way to set the variable's value wherever a key reference using that key name occurs within the document(s) aggregated by the map(s) containing that key definition. </p><p>Keys
 may also be used for values that are rendered as navigation links
 as well as for content inclusion.</p></section>
 <!--<section><title>Footnote reuse by reference</title>
