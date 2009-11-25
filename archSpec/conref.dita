@@ -1,18 +1,17 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!--Arbortext, Inc., 1988-2008, v.4002-->
-<!DOCTYPE concept PUBLIC "-//OASIS//DTD DITA Concept//EN"
- "concept.dtd">
+<!DOCTYPE concept PUBLIC "-//OASIS//DTD DITA Concept//EN" "concept.dtd">
 <?Pub Sty _display FontColor="red"?>
 <concept id="conref" rev="1.2" xml:lang="en-us">
 <title>Use by reference</title>
 <shortdesc>DITA supports content use by reference with several interrelated
 mechanisms. These mechanisms use the  <keyword>keys</keyword>, <keyword>keyref</keyword>, <keyword>conkeyref</keyword>, <keyword>conref</keyword>, <keyword>conaction</keyword>,
-and  <keyword>conrefend</keyword> attributes, and the &lt;topicref&gt;
-and &lt;keydef&gt; elements. </shortdesc>
+and  <keyword>conrefend</keyword> attributes, and the &lt;<keyword>topicref</keyword>&gt;
+and &lt;<keyword>keydef</keyword>&gt; elements. </shortdesc>
 <conbody>
-<section><title>Topic reference</title><p>The &lt;topicref&gt; element
+<section id="section_9FF4AB6373A9484CBB482D861E49693D"><title>Topic reference</title><p>The &lt;<keyword>topicref</keyword>&gt; element
 is used to assemble DITA topics and maps  in a map. </p></section>
-<section><title>Content reference within a topic</title><p>DITA provides
+<section id="section_E4868E275AAB4A2291042BBB12593758"><title>Content reference within a topic</title><p>DITA provides
 a set of content inclusion mechanisms to establish a relationship
 between a referring element and a referenced element. There are three
 ways to do this.</p><p>The <keyword>conref</keyword> attribute on
@@ -79,17 +78,16 @@ the first numbered item to clarify where the value is set, and reworded
 "note" paragraphs to remove the word "note".</draft-comment>The attribute
 specifications on the resolved element can be drawn from both the
 referencing element and the referenced element, according to the following
-priority:<ol>
-<li>All attributes as specified on the referencing element, except
+priority:<ol id="ol_46883DE6DCD048C3AFB9F0A2F2A65233">
+<li id="li_C67EB3B78B1A49F888CCFC1D6E79545E">All attributes as specified on the referencing element, except
 for attributes which specify the value "-dita-use-conref-target".
 (The term "target" here refers to the referenced element.)</li>
-<li>All attributes as specified on the referenced element except:<ol>
-<li>The id attribute</li>
+<li id="li_B4434453147341FE9F643AAB82A0097A">All attributes as specified on the referenced element except:<ol id="ol_20EB0FF690F94E6AAD1D83BD65A1D84C">
+<li id="li_854F74000BF64F7CBB4F2C84B7DEA291">The id attribute</li>
 <li>Any attribute that is also specified on the referencing element,
 except when the value specified on the referencing element is "-dita-use-conref-target"</li>
 </ol></li>
-<li>The xml:lang attribute has special treatment as described in <xref
-href="xmllang.dita"><?xm-replace_text The xml:lang attribute?></xref>.<draft-comment>MP:
+<li id="li_C5B5809BD36D4043BD913CB24D1CC7A3">The xml:lang attribute has special treatment as described in <xref href="xmllang.dita"><?xm-replace_text The xml:lang attribute?></xref>.<draft-comment>MP:
 added per Jeff Ogden comment 2007/01/22 - assuming that treatment
 does not apply to dir or translate.</draft-comment></li>
 </ol><draft-comment>from JO 2007/01/22: This might be better as: 
@@ -121,8 +119,7 @@ are valid in the originating context, even if they are not valid in
 an intermediate context. For example, if topicA and topicC allow highlighting,
 and topicB does not, then a content reference chain of topicA-&gt;topicB-&gt;topicC
 should preserve any highlighting elements in the referenced content.
-The result is the same as if the conref pairs are resolved recursively
-starting from the referencing element. <!--What do you mean "as if"? There's been no mention of the converse. Should this say "the result is the same whether the recursive resolution of conref pairs starts from the referencing element or from the referenced element"?--></p><p>The <keyword>conrefend</keyword> attribute
+The result, however it is achieved, must be  equivalent to the result of resolving the conref pairs recursively starting from the referencing element.</p><p>The <keyword>conrefend</keyword> attribute
 is used when referencing a range of elements with the conref mechanism.
 The <keyword>conref </keyword>attribute points to the first element
 in the range, while <keyword>conrefend</keyword> points to the last
@@ -130,7 +127,7 @@ element in the range. Although the start and end referenced elements
 must both be of the same type as the referencing element (or specialized
 from that element type), the intermediary, contiguous nodes in the
 middle of the range do not have to be the same.</p></section>
-<section><title>Indirect addressing with keys</title><p>DITA provides
+<section id="section_7DF48F13C24E4BCEB045E1ACB692E3A3"><title>Indirect addressing with keys</title><p>DITA provides
 an indirect addressing mechanism in which resources   are bound to
 abstract names, called keys. The keys are defined in a map, and are
 used as values in referring elements within the map and in content
@@ -147,7 +144,7 @@ content. This greatly enhances the portability of DITA topics, simplifies
 update when references change, supports particularized variants of
 complex content, and supports methods of conditional processing that
 scale far better than those provided in prior releases of DITA. </p><p>Keys
-are defined in a &lt;topicref&gt; or &lt;keydef&gt; element in a map.
+are defined in a &lt;<keyword>topicref</keyword>&gt; or &lt;<keyword>keydef</keyword>&gt; element in a map.
 A key so defined is then used as the value of the <keyword>keyref</keyword> attribute
 on any element that has either a <keyword>conref</keyword> attribute
 or an <keyword>href</keyword> attribute. If a <keyword>keyref</keyword> attribute
@@ -157,17 +154,17 @@ on that referring element acts as a fallback. </p><p>The binding of
 the key is established at the time that the map is processed. It is
 not possible to redefine a key in a submap. The first definition that
 the processor encounters is determinative, and any subsequent definitions
-of the same key are ignored.</p><p>A key is bound to the resource
-addressed by the &lt;topicref&gt; or &lt;keyref&gt; in which it is
-defined, if it is provided. <!--What happens if  none is provided? It can't be resolved? -->The
+of the same key are ignored.</p><p>A key is bound to the resource addressed by the &lt;<keyword>topicref</keyword>&gt; or &lt;<keyword>keydef</keyword>&gt; in which
+it is defined. The
 resource to which a key is bound may be a DITA map or topic, or it
 may be a non-DITA resource such as a graphic or an object specified
-by an external URI. </p><p>A key may also be bound to an element within
-the &lt;topicmeta&gt; of the key-defining &lt;keydef&gt; or &lt;topicref&gt;.
-The content of that element is rendered as the content of the referenced
-element. A referenced element thus bound can therefore be used as
-a variable, and the content of the bound element in  the definition
-provides a way to set the variable's value in the map. </p><p>Keys
+by an external URI. If no address is provided, the key is bound to the
+information provided by the &lt;<keyword>topicref</keyword>&gt; or &lt;<keyword>keydef</keyword>&gt;, such as a title and metadata.
+</p><p>When  a key is bound to an element within
+the &lt;<keyword>topicmeta</keyword>&gt; of the key-defining &lt;<keyword>keydef</keyword>&gt; or &lt;<keyword>topicref</keyword>&gt;, the content of that element is rendered as the content of the referenced
+element. By this means, the referenced element can be used as
+a variable, and the content of the bound element in  the definition in the map
+provides a way to set the variable's value wherever that key occurs within the document aggregated by that map. </p><p>Keys
 may also be used for values that are rendered as navigation links
 as well as for content inclusion.</p></section>
 <!--<section><title>Footnote reuse by reference</title>
