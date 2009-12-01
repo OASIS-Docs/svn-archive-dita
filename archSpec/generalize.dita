@@ -2,34 +2,35 @@
 <!--Arbortext, Inc., 1988-2005, v.4002-->
 <!DOCTYPE concept PUBLIC "-//OASIS//DTD DITA Concept//EN"
  "concept.dtd">
-<concept id="generalize" xml:lang="en-us">
+<concept
+  id="generalize"
+  xml:lang="en-us">
   <title>Generalization</title>
   <shortdesc>Specialized content can be generalized to any ancestor type. The generalization process
     can preserve information about the former level of specialization to allow round-tripping
     between specialized and unspecialized forms of the same content.</shortdesc>
   <conbody>
-    <p>The generalization can either be for the purpose of migration (for example, when retiring an
-      unsuccessful specialization) or for temporary round-tripping (for example, when moving content
-      through a process that is not specialization aware and has only been enabled for instances of
-      the base structural type). When generalizing for migration, the class attribute and domains
-      attribute should be absent from the generalized instance document so that the default values
-      in the general DTD or schema will be used. When generalizing for round-tripping, the class
-      attribute and domains attribute <keyword>should</keyword> retain the original specialized
-      values in the generalized instance document.</p>
-    <p>Any DITA document can contain a mix of markup from at least one structural type and zero or
-      more domains. The structural types and domains allowed in a particular document type are
-      defined by the document type shell.</p>
-    <p>When generalizing the document, the generalizer may choose to leave a structural type or
-      domain as-is, or may choose to generalize that type or domain to any of its ancestors.</p>
+    <p>Among the purposes of generalization, it can be used for migration (for example, when
+      retiring an unsuccessful specialization), for temporary round-tripping (for example, when
+      moving content through a process that is not specialization aware and has only been enabled
+      for instances of the base structural type), or when specialized content is reused in an
+      environment that does not support one or more of its specializations (which may be thought of
+      as a special case of round-tripping). When generalizing for migration, the class attribute and
+      domains attribute should be absent from the generalized instance document so that the default
+      values in the general DTD or schema will be used. When generalizing for round-tripping, the
+      class attribute and domains attribute <keyword>should</keyword> retain the original
+      specialized values in the generalized instance document.</p>
+    <p>All DITA documents contain a mix of markup from at least one structural type and zero or more
+      domains. When generalizing the document, the generalizer may choose to leave a structural type
+      or domain as-is, or may choose to generalize that type or domain to any of its ancestors.</p>
     <p>The generalizer can supply the source and target for each
-      generalization<?oxy_delete author="sethpark" timestamp="20091002T121506-0500" content=":"?><?oxy_insert_start author="sethpark" timestamp="20091002T121506-0500"?>;<?oxy_insert_end?>
+      generalization<?oxy_delete author="sethpark" timestamp="20091002T121506-0500" content=":"?>
       for example,
       <?oxy_insert_start author="sethpark" timestamp="20091002T121524-0500"?>"<?oxy_insert_end?>generalize
       from reference to
       topic<?oxy_insert_start author="sethpark" timestamp="20091002T121529-0500"?>"<?oxy_insert_end?>.
       The generalizer can specify multiple targets in one
-      pass<?oxy_delete author="sethpark" timestamp="20091002T121557-0500" content=":"?><?oxy_insert_start author="sethpark" timestamp="20091002T121557-0500"?>;<?oxy_insert_end?>
-      for example,
+      pass<?oxy_delete author="sethpark" timestamp="20091002T121557-0500" content=":"?> for example,
       <?oxy_insert_start author="sethpark" timestamp="20091002T121603-0500"?>"<?oxy_insert_end?>generalize
       from reference to topic and from ui-d to
       topic<?oxy_insert_start author="sethpark" timestamp="20091002T121612-0500"?>"<?oxy_insert_end?>.
@@ -38,11 +39,13 @@
       <?oxy_insert_start author="sethpark" timestamp="20091002T121644-0500"?>is performed
       <?oxy_insert_end?>for domains. </p>
     <p>The generalizer can also supply the target document type. When the target document type is
-      not supplied, the generalized document will not contain a DTD or XSD reference. At some time
-      in the future it may be possible to automatically generate a document type shell and target
-      document type based on the class and domains attributes in the generalized document.</p>
-    <p>A generalization process <keyword>should</keyword> be able to handle cases where it is given
-        <ul id="ul_049703e0-066c-4184-8cbf-11f1acc0df20">
+      not supplied, the generalized document will not contain a DTD or XSD reference. With the
+      exception of topic nesting constraints, it is possible to generate a document type shell based
+      on the class and domains attributes in the specialized documents. If the domains attribute
+      includes all structural modules used, the domains attribute alone is sufficient to enable
+      generation of a document type shell.</p>
+    <p>A generalization process <keyword>should</keyword> be able to handle cases where it is given <ul
+        id="ul_049703e0-066c-4184-8cbf-11f1acc0df20">
         <li>just sources for generalization (in which case the designated source types are
           generalized to topic or map), </li>
         <li>just targets for generalization (in which case all descendants of the target are
@@ -59,7 +62,8 @@
       invalid content model, since any elements it reuses from "reference" would have been renamed
       to topic-level equivalents.</p>
     <p>The class attribute for the root element of the structural type is checked before
-      generalizing structural types:<simpletable keycol="1">
+      generalizing structural types:<simpletable
+        keycol="1">
         <sthead>
           <stentry>Target and source</stentry>
           <stentry>Source unspecified</stentry>
@@ -86,7 +90,8 @@
       </simpletable></p>
     <?Pub Caret1?>
     <p>The domains attribute for the root element of the structural type is checked before
-      generalizing domains:<simpletable keycol="1">
+      generalizing domains:<simpletable
+        keycol="1">
         <sthead>
           <stentry>Target and source</stentry>
           <stentry>Source unspecified</stentry>
@@ -111,7 +116,8 @@
             for generalization.</stentry>
         </strow>
       </simpletable></p>
-    <p>For each element in a candidate structural type instance:<simpletable keycol="1">
+    <p>For each element in a candidate structural type instance:<simpletable
+        keycol="1">
         <sthead>
           <stentry>Target and source</stentry>
           <stentry>Source unspecified</stentry>
