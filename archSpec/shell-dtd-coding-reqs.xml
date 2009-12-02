@@ -1,6 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE concept PUBLIC "-//OASIS//DTD DITA Concept//EN" "http://docs.oasis-open.org/dita/v1.1/OS/dtd/concept.dtd">
-<concept id="doctype" rev="1.2" xml:lang="en-us">
+<concept
+  id="doctype"
+  rev="1.2"
+  xml:lang="en-us">
   <title>DTD doctype shell coding requirements</title>
   <conbody>
     <p>A DTD document type shell <keyword>must</keyword> conform to the following coding
@@ -33,7 +36,7 @@
 &lt;!--                    MAP ENTITY DECLARATIONS                    -->
 &lt;!-- ============================================================= --></codeblock></p>
           <p>This section <keyword>must</keyword> declare and reference as an external parameter
-            entity the <filepath>.ent</filepath> file for the topic or map module where then entity
+            entity the <filepath>.ent</filepath> file for the topic or map module where the entity
             is named <codeph>%<i>typename</i>-dec</codeph>. For
             example:<codeblock>&lt;!ENTITY % concept-dec     
   PUBLIC "-//OASIS//ENTITIES DITA 1.2 Concept//EN" 
@@ -55,7 +58,8 @@
             the domain name plus the <codeph>dec</codeph> suffix. In the following example, the
             entity files for the highlight domain is included in the document type shell:</p>
           <codeblock><![CDATA[<!ENTITY % hi-d-dec PUBLIC
-    "-//OASIS//ENTITIES DITA Highlight Domain//EN" "highlightDomain.ent"
+    "-//OASIS//ENTITIES DITA Highlight Domain//EN" 
+    "highlightDomain.ent"
 >%hi-d-dec;]]></codeblock>
         </dd>
       </dlentry>
@@ -74,16 +78,17 @@
             the domain name plus the <codeph>ent</codeph> suffix. In the following example, the
             entity files for a new attribute domain is included in the document type shell:</p>
           <codeblock><![CDATA[<!ENTITY % newAtt-d-dec PUBLIC
-    "urn:example.com:dita:domains:newatt" "newAttDomain.ent"
+    "urn:example.com:dita:domains:newatt" 
+    "newAttDomain.ent"
 >%newAtt-d-dec;]]></codeblock>
         </dd>
       </dlentry>
       <dlentry>
         <dt>Element extension redefinitions</dt>
         <dd>
-          <p>Element extension redefinition section contains redefinitions of element name parameter
-            entities to reflect the integration of domain-provided element types into base content
-            models. This section <keyword>should</keyword> use the
+          <p>The element extension redefinition section contains redefinitions of element name
+            parameter entities to reflect the integration of domain-provided element types into base
+            content models. This section <keyword>should</keyword> use the
             comment:<codeblock>&lt;!-- ============================================================= -->
 &lt;!--                    DOMAIN EXTENSIONS                          -->
 &lt;!-- ============================================================= --></codeblock></p>
@@ -138,7 +143,7 @@
             entities defined by the topic modules integrated in the shell. This section <keyword
               >should</keyword> use the
             comment:<codeblock>&lt;!-- ============================================================= -->
-&lt;!--                    TOPIC NESTING OVERRIDE                     -->
+&lt;!--                    TOPIC NESTING OVERRIDES                    -->
 &lt;!-- ============================================================= --></codeblock></p>
           <p>For each topic type integrated in the shell, the document type shell <keyword
               >may</keyword> control nesting of subtopics by redefining the <codeph><varname
@@ -148,7 +153,8 @@
             following example:</p>
           <codeblock><![CDATA[<!ENTITY % concept-info-types "concept | myTopicType">]]></codeblock>
           <p>The document type shell <keyword>may</keyword> also set the default for most topic
-            types by defining the global <codeph>info-types</codeph> entity. </p>
+            types by defining the global <codeph>info-types</codeph> entity, for example:
+            <codeblock>&lt;!ENTITY % info-types "concept | myTopicType"></codeblock></p>
         </dd>
       </dlentry>
       <dlentry>
@@ -206,7 +212,8 @@
             structural type module's <filepath>.mod</filepath> file. The entity name consists of the
             name of the structural type plus a <codeph>-type</codeph> suffix. For example:</p>
           <codeblock><![CDATA[<!ENTITY % topic-type PUBLIC
-    "-//OASIS//ELEMENTS DITA Topic//EN" "topic.mod"
+    "-//OASIS//ELEMENTS DITA Topic//EN" 
+    "topic.mod"
 >%topic-type;]]></codeblock>
         </dd>
       </dlentry>
@@ -224,9 +231,9 @@
             definition module file (<filepath>.mod</filepath>). The entity name consists of the
             domain name plus a <codeph>-def</codeph> suffix. For example:</p>
           <codeblock><![CDATA[<!ENTITY % hi-d-def PUBLIC
-    "-//OASIS//ELEMENTS DITA Highlight Domain//EN" "highlightDomain.mod"
+    "-//OASIS//ELEMENTS DITA Highlight Domain//EN" 
+    "highlightDomain.mod"
 >%hi-d-def;]]></codeblock>
-          <p>There are no domain definition files for attribute domains.</p>
         </dd>
       </dlentry>
     </dl>
