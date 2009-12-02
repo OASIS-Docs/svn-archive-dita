@@ -1,278 +1,227 @@
 <?xml version="1.0" encoding="UTF-8"?>
+<!--Arbortext, Inc., 1988-2008, v.4002-->
 <!DOCTYPE concept PUBLIC "-//OASIS//DTD DITA Concept//EN"
  "concept.dtd">
 <?Pub Sty _display FontColor="red"?>
 <?Pub Inc?>
-<concept id="terminology" xml:lang="en-us"><title>Terminology</title>
- <abstract>
-  <shortdesc>The DITA specification uses specific terms to define components of the DITA standard.
-   This terminology is not intended to provide a user-friendly introduction to the DITA
-   standard.</shortdesc>
- </abstract>
- <conbody>
-  <section>
-   <title>Basic DITA terminology</title>
-   <p>The following terminology is used to discuss basic DITA concepts:</p>
-   <dl>
-    <dlentry>
-     <?Pub Caret?>
-     <dt>DITA attribute type</dt>
-     <dd>An attribute type that is either one of the base types defined by the DITA specification or
-      a specialization of either the @base or @props attribute.</dd>
-    </dlentry>
-    <dlentry>
-     <dt>DITA document</dt>
-     <dd>An XML document that conforms to the requirements of this specification. A DITA document
-       <keyword>must</keyword> have as its root element one of the following elements:<ul
-       id="ul_7be4c789-78fb-4d45-b5f6-d3a8eea98a20">
-       <li>&lt;map> or a specialization of the &lt;map> element</li>
-       <li>&lt;topic> or a specialization of the &lt;topic> element</li>
-       <li>&lt;dita>, which cannot be specialized but allows documents with multiple sibling
-        topics</li>
-      </ul><draft-comment author="Gershon">Move this &lt;p> to an appropriate place in the spec.<p
-        >All DITA documents include the @DITAArchVersion attribute in the namespace
-        http://dita.oasis-open.org/architecture/2005/ on their root elements. Typically, the
-        @DITAArchVersion attribute is declared with a default attribute value in the DTD or schema
-        rather than directly in the document instance. The @DITAArchVersion attribute should not be
-        modified by authors.</p></draft-comment></dd>
-    </dlentry>
-    <dlentry>
-     <dt>DITA document type</dt>
-     <dd>A unique set of structural modules, domain modules, and constraint modules that taken
-      together provide the XML element and attribute declarations that define the structure of DITA
-      documents. DITA document types are normally implemented using <term>DITA document type
-       shells</term>.</dd>
-    </dlentry>
-    <dlentry>
-     <dt>DITA document type shell</dt>
-     <dd>A set of DTD or XSD declarations that implements a <term>DITA document type</term> using
-      the rules and design patterns included in the DITA specification. A DITA document type shell
-      includes and configures one or more <term>structural modules</term>, zero or more <term>domain
-       modules</term>, and zero or more <term>constraint modules</term>. With the exception of the
-      optional declarations for the &lt;dita> element and its attributes, DITA document type shells
-      do not declare any element or attribute types directly.</dd>
-    </dlentry>
-    <dlentry>
-     <dt>DITA element</dt>
-     <dd>An XML element instance whose type is a DITA element type. DITA elements must exhibit a
-      @class attribute whose value conforms to the rules for specialization hierarchy specifications
-      (see <xref format="dita" href="classatt.dita">Element type class hierarchy declaration (the
-       class attribute)</xref> for details).</dd>
-    </dlentry>
-    <dlentry>
-     <dt>DITA element type</dt>
-     <dd>One of the base types defined by the DITA specification or a specialization of one of the
-      base types. It is declared in exactly one vocabulary module. DITA element types may only
-      exhibit attributes that are DITA attribute types.</dd>
-    </dlentry>
-    <dlentry>
-     <dt>Map instance </dt>
-     <dd>An occurrence of a map type in a document.</dd>
-     <!--Used in "Implemention file naming conventions" topic-->
-    </dlentry>
-    <dlentry>
-     <dt>Map type</dt>
-     <dd>An element type that defines a set of relationships among topic instances. The map type
-      provides the root element and, through contained element types, the substructure for the map
-      instances. The map substructure provides hierarchy, group, and matrix organization of
-      references to topic instances.</dd>
-    </dlentry>
-    <dlentry>
-     <dt>Structural type instance</dt>
-     <dd>An occurrence of a topic type or a map type in a document.</dd>
-     <!--Used in "Generalization" topic-->
-    </dlentry>
-    <dlentry>
-     <dt>Topic instance </dt>
-     <dd>An occurrence of a topic type in a document.</dd>
-     <!--Used in "Topics and maps," "Content reference," and "Implemention file naming conventions"-->
-    </dlentry>
-    <dlentry>
-     <dt>Topic type</dt>
-     <dd>An element type that defines a complete unit of content. The topic type provides the root
-      element for the topic and, through contained element types, the substructure for the topic
-      instances. The root element of the topic type is not necessarily the same as the root element
-      of a document type: document types may nest multiple topic types and may also declare non-DITA
-      wrapper elements as the root element for compatibility with other processes.</dd>
-    </dlentry>
-   </dl>
-  </section>
-  <section>
-   <title>Specialization terminology</title>
-   <p>The following terminology is used to discuss DITA specialization:</p>
-   <dl>
-    <dlentry>
-     <dt>Base content model</dt>
-     <dd>The content model of a DITA element as defined in its defining vocabulary module, before
-      any constraints or extensions are applied (for element types being constrained using a
-      constraint module) or by its specialization parent (for specialized element types).</dd>
-    </dlentry>
-    <dlentry>
-     <dt>Base type</dt>
-     <dd>An element or attribute type that is not a specialization of any other type. All base DITA
-      types are defined by the DITA specification.</dd>
-    </dlentry>
-    <dlentry>
-     <dt>Extension element</dt>
-     <dd>Within a <term>vocabulary module</term>, an element type that can be extended, replaced, or
-      constrained for use in a <term>DITA document type</term></dd>
-     <!--New term, used infrequently, only in new Arch Spec topics-->
-    </dlentry>
-    <dlentry>
-     <dt>Generalization</dt>
-     <dd>The process by which a specialized element is transformed into a less-specialized
-      ancestor-element type or a specialized attribute is transformed into a less-specialized
-      ancestor attribute. The original specialization-hierarchy information may be preserved in the
-      generalized instance, thus allowing the original specialized type to be recreated from the
-      generalized instance.</dd>
-     <!--Used in MANY topics-->
-    </dlentry>
-    <dlentry>
-     <dt>Restricted content model</dt>
-     <dd>For a <term>DITA element type</term>, a content model that has been restricted from that
-      element type's <term>base content model</term> by the removal of optional elements, the
-      requiring of optional elements, the ordering of unordered elements, or limiting the
-      repeatability of repeatable (but optional) elements. Content models may be restricted through
-      the use of <term>constraint modules</term> or through <term>specialization</term>.</dd>
-    </dlentry>
-    <dlentry>
-     <dt>Selective domain extension</dt>
-     <dd>An extension that replaces a extension element with element types defined in an domain
-      module, making the base type unavailable in the concrete document type that configures the
-      extension.</dd>
-    </dlentry>
-    <dlentry>
-     <dt>Specialization</dt>
-     <dd>(1) The act of defining new element or attribute types as a semantic refinement of other
-      element or attribute types</dd>
-     <dd>(2) An element or attribute type that is a specialization of a base type</dd>
-     <!--Used in MANY topics-->
-    </dlentry>
-    <dlentry>
-     <dt>Specialization hierarchy</dt>
-     <dd>The sequence of element or attribute types, from most general to most specialized and
-      starting with a DITA-defined base type, from which a given element or attribute type is
-      ultimately specialized. A given DITA element's specialization hierarchy is formally declared
-      through its @class attribute.</dd>
-     <!--Used in five topics-->
-    </dlentry>
-    <dlentry>
-     <dt>Specialization parent</dt>
-     <dd>For a given DITA element type, the most specialized of its ancestors in its specialization
-      hierarchy (i.e., the immediately preceding type as declared by the element's @class
-      attribute). </dd>
-     <!--Not currently used, except in definition of "Base content model".-->
-    </dlentry>
-    <dlentry>
-     <dt>Specialized attribute type</dt>
-     <dd>An attribute type that is defined as a semantic refinement of another attribute type. The
-      attribute type must specialize the @base or @props attribute, and its allowed value must be a
-      subset of or identical to the value allowed by the original attribute type.</dd>
-     <!--Not currently used-->
-    </dlentry>
-    <dlentry>
-     <dt>Specialized element type</dt>
-     <dd>An element type that is defined as a semantic refinement of another element type. The
-      content allowed by the specialized element type must be a subset of or identical to the
-      content allowed by the original element type. Within a DITA document, all specialized element
-      types must be refinements of one of the standard-defined base types, except for elements that
-      are used in the context of &lt;foreign> or &lt;unknown>
-      elements.<!--<draft-comment>MP: to do per jeff ogden: add equivalent wording for attribute type, specialized attribute type here and in equivalent declaration and instance sections JTH: see below for attribute type and specialized attribute type. WEK: Done in Tech Draft 2.</draft-comment>--><!--Used in five topics--></dd>
-    </dlentry>
-    <dlentry>
-     <dt>Structural type</dt>
-     <dd>A topic type or map type.</dd>
-    </dlentry>
-    <!--Not currently used-->
-   </dl>
-  </section>
-  <section>
-   <title>DITA modules</title>
-   <p>The following terminology is used to discuss DITA modules:</p>
-   <dl>
-    <dlentry>
-     <dt>Attribute domain module</dt>
-     <dd>A domain module that defines exactly one specialization of either the @base or @props
-      attribute.</dd>
-    </dlentry>
-    <dlentry>
-     <dt>Constraint module</dt>
-     <dd>A set of declarations that imposes additional constraints onto the element types or
-      attribute types defined in a specific vocabulary module. Constraints do not change the
-      semantics of the element types and attribute types that are constrained.</dd>
-    </dlentry>
-    <dlentry>
-     <dt>Domain module</dt>
-     <dd>A set of element types or an attribute type that supports a specific subject or functional
-      area. Element types or attribute types in a domain can be integrated with topic types or map
-      types to enhance their semantic support for particular kinds of content. For example, the
-      structural type &lt;topic> declares the &lt;keyword> element; when integrated with a domain
-      for describing user interfaces, new keyword specializations (such as &lt;wintitle>) become
-      available wherever &lt;keyword> was allowed in the original structural type.</dd>
-    </dlentry>
-    <dlentry>
-     <dt>Element domain module</dt>
-     <dd>A domain module that defines one or more element types for use within maps or topics.</dd>
-    </dlentry>
-    <dlentry>
-     <dt>Map module</dt>
-     <dd>A structural module that defines a single map type.</dd>
-    </dlentry>
-    <dlentry>
-     <dt>Structural module</dt>
-     <dd>A vocabulary module that defines exactly one top-level map type or topic type. Structural
-      modules <keyword>may</keyword> also define specializations of elements from domain
-      modules.</dd>
-    </dlentry>
-    <dlentry>
-     <dt>Topic module</dt>
-     <dd>A <term>structural module</term> that defines a single top-level topic type.<draft-comment
-       author="Gershon">Delete this note after checking that the info is covered in an appropriate
-       place in the arch spec.<note>Because topics may nest, a topic module may declare additional
-        topic types for exclusive use within the context of the main topic type. Such topic types
-         <keyword>may not</keyword> be used as the root elements of topic documents. Any such topic
-        type can be made into a root topic type by moving its declaration into its own structural
-        module. Note also that, through integration, any topic type may be configured so as to allow
-        any given topic type as a subordinate topic.</note></draft-comment></dd>
-    </dlentry>
-    <dlentry>
-     <dt>Vocabulary module</dt>
-     <dd>A uniquely-named unit of element type or attribute type declaration. There are two types of
-      vocabulary modules: structural modules and domain modules. For a given map type, topic type,
-      or domain, there is exactly one vocabulary module that defines it. An abstract module may be
-      implemented by any number of different constraint mechanisms (DTDs, XSDs, etc.). However, for
-      a given constraint mechanism, there <keyword>should</keyword> be at most one authoritative
-      declaration of the module.</dd>
-    </dlentry>
-   </dl>
-  </section>
-  <section>
-   <title>Content and key reference terminology</title>
-   <p>The following terminology is used to discuss content and key references:</p>
-   <dl>
-    <dlentry>
-     <dt>Referenced element</dt>
-     <dd>Needs definition</dd>
-    </dlentry>
-    <dlentry>
-     <dt>Referencing element</dt>
-     <dd>Needs definition</dd>
-    </dlentry>
-    <dlentry>
-     <dt>Root map</dt>
-     <dd>The DITA map that establishes the context for resolving key references. Within a root map,
-      a key has at most one binding, as determined by the rules for key definition precedence.</dd>
-    </dlentry>
-   </dl>
-  </section>
-  <section>
-   <title>Title needed</title>
-   <p>The following illustrates demonstrates XXX:</p>
-   <fig><title>Instances, modules, and declarations</title><image
-     href="../resources/instances-modules-declarations-01.jpg"
-     id="image_848b71e5-3709-40ae-b52c-3167b94cf330" width="5in">
-     <alt>Shows the relationship between a DITA document, its concrete document type (a shell DTD),
-      and the various document type modules that it uses.</alt>
-    </image></fig>
-  </section>
- </conbody></concept>
+<concept id="terminology" xml:lang="en-us">
+<title>Terminology</title>
+<shortdesc>The DITA specification uses specific terms to define the
+components of the DITA standard. This terminology is not intended
+to serve as a tutorial or provide a user-friendly introduction to
+the DITA standard.</shortdesc>
+<conbody>
+<section>    <title>Basic DITA terminology</title>    <p>The following
+terminology is used to discuss basic DITA concepts:</p>    <dl><dlentry>
+<dt>DITA attribute type</dt>
+<dd>An attribute type that is one of the following:<ul>
+<li>One of the base attribute types that are defined by the DITA specification</li>
+<li>A specialization of the either the @base or @props attribute</li>
+</ul></dd>
+</dlentry><dlentry>
+<dt>DITA document</dt>
+<dd>An XML document that conforms to the requirements of this specification.
+A DITA document <keyword>must</keyword> have as its root element one
+of the following elements:<ul>
+<li>&lt;map> or a specialization of the &lt;map> element</li>
+<li>&lt;topic> or a specialization of the &lt;topic> element</li>
+<li>&lt;dita>, which cannot be specialized but which allows documents
+with multiple sibling topics</li>
+</ul></dd>
+</dlentry><dlentry>
+<dt>DITA document type</dt>
+<dd>A unique set of structural modules, domain modules, and constraint
+modules that taken together provide the XML element and attribute
+declarations that define the structure of DITA documents. DITA document
+types normally are implemented using DITA document-type shells.</dd>
+</dlentry><dlentry>
+<dt>DITA document-type shell</dt>
+<dd>A set of DTD or XSD declarations that implement a DITA document
+type by using the rules and design patterns that are included in the
+DITA specification. A DITA document-type shell       includes and
+configures one or more structural modules, zero or more domain modules,
+and zero or more constraint modules. With the exception of the optional
+declarations for the &lt;dita> element and its attributes, DITA document-type
+shells do not declare any element or attribute types directly.</dd>
+</dlentry><dlentry>
+<dt>DITA element</dt>
+<dd>An XML element instance whose type is a DITA element type. DITA
+elements must exhibit a @class attribute that has a value that conforms
+to the rules for specialization hierarchy specifications.</dd>
+</dlentry><dlentry>
+<dt>DITA element type</dt>
+<dd>An element type that is one of the following:<ul>
+<li>One of the base element types that are defined by the DITA specification</li>
+<li>A specialization of one of the base element types</li>
+</ul>A DITA element type is declared in exactly one vocabulary module.
+DITA element types may only exhibit attributes that are DITA attribute
+types.</dd>
+</dlentry><dlentry>
+<dt>Map instance </dt>
+<dd>An occurrence of a map type in a document.</dd>
+</dlentry><dlentry>
+<dt>Map type</dt>
+<dd>An element type that defines a set of relationships among topic
+instances. The map type provides the root element and, through the
+contained element types, the substructure for the map       instances.
+The map substructure provides hierarchy, group, and matrix organization
+of references to topic instances.</dd>
+</dlentry><dlentry>
+<dt>Structural type instance</dt>
+<dd>An occurrence of a topic type or a map type in a document.</dd>
+</dlentry><dlentry>
+<dt>Topic instance </dt>
+<dd>An occurrence of a topic type in a document.</dd>
+</dlentry><dlentry>
+<dt>Topic type</dt>
+<dd>An element type that defines a complete unit of content. The topic
+type provides the root element for the topic and, through the contained
+element types, the substructure for the topic instances. The root
+element of the topic type is not necessarily the same as the root
+element of a document type; document types may nest multiple topic
+types and may also declare non-DITA wrapper elements as the root element
+for compatibility with other processes.</dd>
+</dlentry></dl>   </section>
+<section>    <title>Specialization terminology</title>    <p>The following
+terminology is used to discuss DITA specialization:</p>    <dl><dlentry>
+<dt>Base content model</dt>
+<dd>The content model of a DITA element before specialization or the
+application of constraints or extensions.</dd>
+</dlentry><dlentry>
+<dt>Base type</dt>
+<dd>An element or attribute type that is not a specialization. All
+base DITA types are defined by the DITA specification.</dd>
+</dlentry><dlentry>
+<dt>Extension element</dt>
+<dd>Within a vocabulary module, an element type that can be extended,
+replaced, or constrained for use in a DITA document type.</dd>
+</dlentry><dlentry>
+<dt>Generalization</dt>
+<dd>The process by which a specialized element is transformed into
+a less-specialized ancestor-element type or a specialized attribute
+is transformed into a less-specialized ancestor attribute. The original
+specialization-hierarchy information may be preserved in the generalized
+instance, thus allowing the original specialized type to be recreated
+from the generalized instance.</dd>
+</dlentry><dlentry>
+<dt>Restricted content model</dt>
+<dd>For a DITA element type, a content model that has been restricted
+from the base content model for the element type by one (or more?)
+of the following mechanisms:<ul>
+<li>Removing optional elements</li>
+<li>Requiring optional elements</li>
+<li>Ordering of unordered elements</li>
+<li>Restricting repeatable (but optional) elements from repeating</li>
+</ul>Content models may be restricted through the use of constraint
+modules or through specialization.</dd>
+</dlentry><dlentry>
+<dt>Selective domain extension</dt>
+<dd>An extension that replaces a extension element with element types
+that are defined in an domain module, thus making the base type unavailable
+in the DITA document-type shell that configures the       extension.</dd>
+</dlentry><dlentry>
+<dt>Specialization</dt>
+<dd>(1) The act of defining new element or attribute types as a semantic
+refinement of existing element or attribute types</dd>
+<dd>(2) An element or attribute type that is a specialization of a
+base type</dd>
+<dd>(3) A process by which a generalized element is transformed into
+one of its more specialized element types or a generalized attribute
+is transformed into a more specialized attribute.<?Pub Caret?></dd>
+</dlentry><dlentry>
+<dt>Specialization hierarchy</dt>
+<dd>The sequence of element or attribute types, from the most general
+to most specialized, from which a given element or attribute type
+is specialized. The specialization hierarchy for a DITA element is
+formally declared through its @class attribute.</dd>
+</dlentry><dlentry>
+<dt>Specialization parent</dt>
+<dd>For a given DITA element type, the most specialized of its ancestors
+in its specialization hierarchy.</dd>
+</dlentry><dlentry>
+<dt>Specialized attribute type</dt>
+<dd>An attribute type that is defined as a semantic refinement of
+another attribute type. The attribute type be specialized from either
+the @base or @props attribute, and its value must be a subset of or
+identical to the values allowed by the original attribute type.</dd>
+</dlentry><dlentry>
+<dt>Specialized element type</dt>
+<dd>An element type that is defined as a semantic refinement of an
+existing element type. The content allowed by the specialized element
+type must be a subset of or identical to the content allowed by the
+original element type. Within a DITA document, all specialized element
+types must be refinements of one of the base element types, with the
+exception of elements that are used in the context of &lt;foreign>
+or &lt;unknown> elements.</dd>
+</dlentry><dlentry>
+<dt>Structural type</dt>
+<dd>A topic type or map type.</dd>
+</dlentry></dl>   </section>
+<section>    <title>DITA modules</title>    <p>The following terminology
+is used to discuss DITA modules:</p>    <dl><dlentry>
+<dt>Attribute domain module</dt>
+<dd>A domain module that defines exactly one specialization of either
+the @base or @props attribute.</dd>
+</dlentry><dlentry>
+<dt>Constraint module</dt>
+<dd>A set of declarations that impose additional constraints onto
+the element or attribute types that are defined in a specific vocabulary
+module.</dd>
+</dlentry><dlentry>
+<dt>Domain module</dt>
+<dd>A set of element types or an attribute type that supports a specific
+subject or functional area. Element types or attribute types in a
+domain can be integrated with topic types or map types to enhance
+semantic support for particular kinds of content. For example, the
+structural type &lt;topic> declares the &lt;keyword> element; when
+integrated with a domain for describing user interfaces, new keyword
+specializations (such as &lt;wintitle>) become available wherever &lt;keyword>
+was allowed in the original structural type.</dd>
+</dlentry><dlentry>
+<dt>Element domain module</dt>
+<dd>A domain module that defines one or more element types for use
+within maps or topics.</dd>
+</dlentry><dlentry>
+<dt>Map module</dt>
+<dd>A structural module that defines a single map type.</dd>
+</dlentry><dlentry>
+<dt>Structural module</dt>
+<dd>A vocabulary module that defines exactly one top-level map type
+or topic type. Structural modules <keyword>may</keyword> also define
+specializations of elements from domain modules.</dd>
+</dlentry><dlentry>
+<dt>Topic module</dt>
+<dd>A structural module that defines a single top-level topic type.</dd>
+</dlentry><dlentry>
+<dt>Vocabulary module</dt>
+<dd>A uniquely-named unit of element type or attribute type declaration.
+There are two types of vocabulary modules: structural modules and
+domain modules. For a given map type, topic type, or domain, there
+is exactly one vocabulary module that defines it.</dd>
+</dlentry></dl>   </section>
+<section>    <title>Content and key reference terminology</title> 
+  <p>The following terminology is used to discuss content and key
+references:</p>    <dl><dlentry>
+<dt>Referenced element</dt>
+<dd>Needs definition</dd>
+</dlentry><dlentry>
+<dt>Referencing element</dt>
+<dd>Needs definition</dd>
+</dlentry><dlentry>
+<dt>Root map</dt>
+<dd>The DITA map that establishes the context for resolving key references.
+Within a root map, a key has at most one binding, as determined by
+the rules for key definition precedence.</dd>
+</dlentry></dl>   </section>
+<section>    <title>Example</title>    <p>The following figure illustrates
+the relationship between a DITA document, its DITA document-type shell,
+and the various vocabulary modules that it uses.</p>    <fig><title>Instances,
+modules, and declarations</title><image
+href="../resources/instances-modules-declarations-01.jpg"
+id="image_848b71e5-3709-40ae-b52c-3167b94cf330" width="5in"><alt>Shows
+the relationship between a DITA document, its DITA document-type shell,
+and the various document-type modules that it uses.</alt></image></fig> 
+ </section>
+</conbody>
+</concept>
+<?Pub *0000010941?>
