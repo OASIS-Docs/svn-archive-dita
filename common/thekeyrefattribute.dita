@@ -3,118 +3,31 @@
  "reference.dtd">
 <?Pub Sty _display FontColor="red"?>
 <?Pub Inc?>
-<reference id="thekeyrefattribute" rev="1.2" xml:lang="en-us">
-<title>The keyref attribute</title>
-<shortdesc>The keyref attribute provides an indirect reference to
-topics, to collections of topics (ditabase), to maps, to referenceable
-portions of maps, to non-DITA documents, to external URIs, or to XML
-content contained within a key definition topic reference. When the
-DITA content is processed, the key references are resolved using key
-definitions from DITA maps.</shortdesc>
-<prolog><metadata>
-<keywords><indexterm>keyref attribute</indexterm></keywords>
-</metadata></prolog>
-<refbody>
-<section><p>The keyref syntax consists of a key name optionally followed
-by the character "/" and a topic element id. The values "keyname"
-and "keyname/elementid" are both valid examples of a keyref attribute.</p></section>
-<section><title>Overview of what keyref may do</title><draft-comment>Is
-the following overview correct?</draft-comment><ul>
-<li>When used on an element that takes the href attribute, a keyref
-value defines a new or replacement value for that href. It may also
-define link text for that link.</li>
-<li>When defined on an element that does not allow the href attribute
-(such as cite, dt, keyword, term, ph, indexterm, and index-base):<ul>
-<li>A keyref may convert the contents of that element into an inline
-link.</li>
-<li>A keyref may also define text that will be placed into the referencing
-element.</li>
-</ul> </li>
-</ul></section>
-<section><title>Resolving keyref</title><ul>
-<li>Key references are resolved as follows.<ol>
-<li>For a matching key definition that includes an href attribute:<p>The
-key reference element should be turned into a link to the referenced
-target; if the key reference element is empty of text or element nodes,
-matching element content, if any, from the key definition element
-is used.<draft-comment>After a comment - changed this to "text or
-element nodes" - but should it include all nodes? Should a comment
-or PI prevent text from being inserted?</draft-comment><?Pub Caret?></p><p>If
-there is no matching content from the key definition element, the
-key reference element remains empty and normal link processing should
-pull linktext or description (desc) content from the target of the
-href or use the @navtitle value from the key definition as would normally
-occur when processing an xref element or specialization.</p><p>When
-@linking="none" is in effect for the key definition, a key reference
-element such as term or keyword that does not carry an href attribute
-is not turned into a link, but other processing occurs as usual based
-on the context of the reference including the potential pulling of
-link or description text from the reference target.</p></li>
-<li>For a matching key definition with matching content, but without
-an href attribute:<p>The key reference element is not turned into
-a link. If the key reference element is empty, matching element content
-from the key definition element is used.</p></li>
-<li>For a matching key definition without matching content and without
-an href attribute:<p>The key reference element is not turned into
-a link. If the key reference element is empty, the element remains
-empty.<draft-comment>When the keydef has a key but no href or text:<ul>
-<li>&lt;xref keyref="a" href="thing.dita"/> does not link - is there
-a warning?</li>
-<li>&lt;xref keyref="a" href="thing.dita">With Text&lt;/xref> does
-not link - is there a warning?</li>
-<li>&lt;link keyref="a" href="thing.dita"/> - the link is removed</li>
-<li>&lt;link keyref="a" href="thing.dita">&lt;linktext>TEXT&lt;/linktext>&lt;/link>
-- is this removed?</li>
-</ul></draft-comment></p></li>
-<li>When there is no matching key definition:<p>If there is an href
-or mapref attribute on the referencing element, the value of the href
-or mapref attribute is used as the reference and the key reference
-element is processed as if there were no key reference. Otherwise
-the key reference element is not turned into a link; in this case
-it is an error for the element to be empty, and an implementation
-may (but need not) give an error message, and may (but need not) recover
-from this error condition by leaving the key reference element empty. </p></li>
-</ol></li>
-<li>Matching element content falls into one of two categories.<ol>
-<li>Matching content for key references contained in keyref or conkeyref
-attributes on elements which do not also carry an href or mapref attribute
-(cite, dt, keyword, term, ph, indexterm, index-base, and indextermref
-and their specializations) is taken from the keyword or term elements
-within keywords within topicmeta. If more than one keyword or term
-element is present, the matching content is taken from the first element.</li>
-<li>Matching content for key reference elements that carry the keyref
-attribute, but which do carry an href or mapref attribute (author,
-data, data-about, image, link, lq, navref, publisher, source, topicref,
-xref, and their specializations) includes all elements from within
-the key definition element that are in context within the key reference.
-Elements that are not in context within the key reference element
-directly or after generalization are not included or are filtered
-out.</li>
-</ol></li>
-<li>The common attributes between a key reference element and a key
-definition element other than the keys and id attributes are combined
-in the same way as attributes on source and target conref elements
-are combined including the special processing for the xml:lang, dir,
-and translate attributes. There is no special processing associated
-with either the locktitle or the lockmeta attributes when attributes
-are combined.</li>
-<li>When attributes are combined, the attributes on a key definition
-element take precedence over the attributes on a key reference element.
-For a chain of key reference elements the priority for combining attributes
-is:<ol>
-<li>1st keys definition element</li>
-<li>2nd keys definition element</li>
-<li>...</li>
-<li>last keys definition element</li>
-<li>key reference element</li>
-</ol></li>
-<li>Content from a key reference element and a key definition element
-is combined following the same procedures that are used for combining
-metadata between maps and other maps and between maps and topics.
-The lockmeta attribute is honored when metadata content is combined.</li>
-<li>The combined attributes and content cascade from one map to another
-or from a map to a topic, but this is controlled by existing rules
-for cascading which do not change with the use of key references.</li>
-</ul></section>
-</refbody>
+<reference
+  id="thekeyrefattribute"
+  rev="1.2"
+  xml:lang="en-us">
+  <title>The keyref attribute</title>
+  <shortdesc>The keyref attribute provides an indirect reference to topics, to collections of topics
+    (ditabase), to maps, to referenceable portions of maps, to non-DITA documents, to external URIs,
+    or to XML content contained within a key definition topic reference. When the DITA content is
+    processed, the key references are resolved using key definitions from DITA maps.</shortdesc>
+  <prolog>
+    <metadata>
+      <keywords><indexterm>keyref attribute</indexterm></keywords>
+    </metadata>
+  </prolog>
+  <refbody>
+    <section>
+      <p>For elements that may only refer to topics or non-DITA resources, the value of the <keyword
+          >keyref</keyword> attribute is a key name. For elements that may refer to elements within
+        maps or topics, the value of the <keyword>keyref</keyword> attribute is a key name, a
+        solidus ("/"), and the ID of the target element, where the key name must be bound to either
+        the map or topic that contains the target element. </p>
+    </section>
+  </refbody>
+  <related-links>
+    <link
+      href="../archSpec/keyref.dita#conceptId"/>
+  </related-links>
 </reference>

@@ -5,15 +5,16 @@
 <?Pub Inc?>
 <reference id="theconrefendattribute" rev="1.2" xml:lang="en-us">
 <title>The conrefend attribute</title>
-<shortdesc>The conrefend attribute is used when referencing a range
-of elements with the conref mechanism. The conref attribute points
-to the first element in the range, while conrefend points to the last
-element in the range. Although the start and end elements must be
-of the same type as the referencing element (or specialized from that
-element), the intermediary, contiguous nodes in the middle of the
-range do not have to be the same.</shortdesc>
-<prolog><metadata>
-<keywords><indexterm id="att-conref-topicref">conrefend attribute</indexterm>
+  <shortdesc>The conrefend attribute is used when referencing a range of elements with the conref
+    mechanism. The conref or conkeyref attribute points to the first element in the range, while
+    conrefend points to the last element in the range. Although the start and end elements must be
+    of the same type as the referencing element (or specialized from that element), the
+    intermediary, contiguous nodes in the middle of the range do not have to be the
+    same.</shortdesc>
+  <prolog>
+    <metadata>
+      <keywords><indexterm
+          id="att-conref-topicref">conrefend attribute</indexterm>
 </keywords>
 </metadata></prolog>
 <refbody>
@@ -145,26 +146,25 @@ level example: Processed result of reusing topic</title>
  	&lt;/body&gt;
 &lt;/topic&gt;
 </codeblock>
-</fig></example>
-<section id="conkeyref"><title>Using conrefend together with conkeyref</title><p>When
-the conkeyref attribute is used in place of conref, a key is used
-to indicate the target of the reference. The conrefend attribute,
-which indicates the end of a conref range, may not use a key.  Instead
-the resolved referenced object of a conkeyref attribute is implied
-by the object referenced by the conkeyref attribute. The referenced
-object (file or CMS object, topic, map, or sub-map element) from the
-key portion of  a conkeyref attribute value overrides and replaces
-the portion of the conrefend attribute value that refers to the same
-level object (file or CMS object, topic, map, or sub-map element).
-The referenced object from the key portion of the conkeyref attribute
-value is combined with the remaining portion of the conrefend attribute
-to define the end of the conref range.</p><p>For example, if conkeyref="config/step1"
-and conrefend="defaultconfig.dita#config/laststep", the conref range
-will end with the step that has id="laststep" in whatever topic is
-represented by the "config" key. If the key "config" is not defined,
-and the conref attribute itself is not present for fallback, the conrefend
-attribute is ignored.</p></section>
-<example><title>Example: Combining conrefend with conkeyref</title><fig>
+      </fig>
+    </example>
+    <section
+      id="conkeyref">
+      <title>Using conrefend together with conkeyref</title>
+      <p>When the conkeyref attribute is used in place of conref, a key is used to address the
+        target of the reference. The conrefend attribute, which indicates the end of a conref range,
+        may not use a key. Instead the the map or topic element addressed by the key name component
+        of the <keyword>conkeyref</keyword> is used in place of whatever map or topic element is
+        addressed by the conrefend attribute.</p>
+      <p>For example, if the value of the conkeyref attribute is "config/step1" and the value of the
+        conrefend is "defaultconfig.dita#config/laststep", the conref range will end with the step
+        that has id="laststep" in whatever topic is addressed by the key name  "config". If the key
+        name "config" is not defined, and the conref attribute itself is not present for fallback,
+        the conrefend attribute is ignored.</p>
+    </section>
+    <example>
+      <title>Example: Combining conrefend with conkeyref</title>
+      <fig>
 <title>Defining and referencing a key with conkeyref</title>
 <p>In this example the key "xmp" is defined as the first topic in
 the file examples.dita.</p>
