@@ -4,7 +4,7 @@
 <!-- ============================================================= -->
 <!--  MODULE:    DITA Learning Map Domain                          -->
 <!--  VERSION:   1.2                                               -->
-<!--  DATE:      Aug 2009                                          -->
+<!--  DATE:      November 2009                                     -->
 <!--                                                               -->
 <!-- ============================================================= -->
 
@@ -26,7 +26,7 @@ PUBLIC "-//OASIS//ELEMENTS DITA Learning Map Domain//EN"
 <!-- ORIGINAL CREATION DATE:                                       -->
 <!--             May 2007                                          -->
 <!--                                                               -->
-<!--             (C) Copyright OASIS Open 2007, 2008               -->
+<!--             (C) Copyright OASIS Open 2007, 2009               -->
 <!--             All Rights Reserved.                              -->
 <!--                                                               -->
 <!--                                                               -->

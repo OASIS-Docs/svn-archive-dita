@@ -4,7 +4,7 @@
 <!-- ============================================================= -->
 <!--  MODULE:    DITA learningBase                                 -->
 <!--  VERSION:   1.2                                               -->
-<!--  DATE:      Sept 2009                                         -->
+<!--  DATE:      November 2009                                     -->
 <!--                                                               -->
 <!-- ============================================================= -->
 
@@ -26,7 +26,7 @@ PUBLIC "-//OASIS//ELEMENTS DITA Learning Base//EN"
 <!-- ORIGINAL CREATION DATE:                                       -->
 <!--             May 2007                                          -->
 <!--                                                               -->
-<!--             (C) Copyright OASIS Open 2007, 2008.              -->
+<!--             (C) Copyright OASIS Open 2007, 2009.              -->
 <!--             All Rights Reserved.                              -->
 <!--                                                               -->
 <!--  CHANGE LOG:                                                  -->
@@ -97,7 +97,19 @@ PUBLIC "-//OASIS//ELEMENTS DITA Learning Base//EN"
 
 
 <!ENTITY % learningBasebody.content
-                       "((%section;)*)"
+                       "((%lcAudience; |
+                          %lcChallenge; |
+                          %lcDuration; |
+                          %lcInstruction; |
+                          %lcInteraction; |
+                          %lcIntro; |
+                          %lcNextSteps; |
+                          %lcObjectives; |
+                          %lcPrereqs; |
+                          %lcResources; |
+                          %lcReview; |
+                          %lcSummary; |
+                          %section;)*)"
 >
 <!ENTITY % learningBasebody.attributes
              "%univ-atts;

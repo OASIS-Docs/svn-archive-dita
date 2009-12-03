@@ -4,7 +4,7 @@
 <!-- ============================================================= -->
 <!--  MODULE:    DITA Learning Domain                              -->
 <!--  VERSION:   1.2                                               -->
-<!--  DATE:      Sept 2009                                         -->
+<!--  DATE:      November 2009                                     -->
 <!--                                                               -->
 <!-- ============================================================= -->
 
@@ -26,7 +26,7 @@ PUBLIC "-//OASIS//ELEMENTS DITA Learning Domain//EN"
 <!-- ORIGINAL CREATION DATE:                                       -->
 <!--             May 2007                                          -->
 <!--                                                               -->
-<!--             (C) Copyright OASIS Open 2007, 2008.              -->
+<!--             (C) Copyright OASIS Open 2007, 2009.              -->
 <!--             All Rights Reserved.                              -->
 <!--                                                               -->
 <!--  CHANGE LOG:                                                  -->
@@ -500,9 +500,6 @@ PUBLIC "-//OASIS//ELEMENTS DITA Learning Domain//EN"
 >
 <!ELEMENT lcMatchingItemFeedback    %lcMatchingItemFeedback.content;>
 <!ATTLIST lcMatchingItemFeedback    %lcMatchingItemFeedback.attributes;>
-<!ATTLIST lcMatchingItemFeedback %global-atts;
-    class CDATA "+ topic/stentry learningInteractionBase-d/stentry learning-d/lcMatchingItemFeedback "
->
 
 
 <!ENTITY % lcHotspotMap.content
@@ -672,7 +669,7 @@ PUBLIC "-//OASIS//ELEMENTS DITA Learning Domain//EN"
     class CDATA "+ topic/data learningInteractionBase-d/data learning-d/lcCorrectResponse ">
 
 <!ATTLIST lcHotspotMap %global-atts; 
-   class CDATA "+ topic/fig learningInteractionBase-d/imagemap learning-d/lcHotspotMap " >
+   class CDATA "+ topic/fig learningInteractionBase-d/figgroup learning-d/lcHotspotMap " >
 <!ATTLIST lcArea       %global-atts; 
    class CDATA "+ topic/figgroup learningInteractionBase-d/figgroup learning-d/lcArea ">
 <!ATTLIST lcAreaShape    %global-atts;  
