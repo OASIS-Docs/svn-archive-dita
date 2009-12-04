@@ -5,8 +5,8 @@
 <concept id="conref" rev="1.2" xml:lang="en-us">
 <title>Use by reference</title>
 <shortdesc>DITA supports content use by reference with several interrelated
-mechanisms. These mechanisms use the  <keyword>keys</keyword>, <keyword>keyref</keyword>, <keyword>conkeyref</keyword>, <keyword>conref</keyword>, <keyword>conaction</keyword>,
-and  <keyword>conrefend</keyword> attributes, and the &lt;<keyword>topicref</keyword>&gt;
+mechanisms. These mechanisms use the   <keyword>conref</keyword>, <keyword>conaction</keyword>,
+  <keyword>conrefend</keyword> <keyword>conkeyref</keyword>, <keyword>keys</keyword>, and <keyword>keyref</keyword>, attributes, and the &lt;<keyword>topicref</keyword>&gt;
 and &lt;<keyword>keydef</keyword>&gt; elements. </shortdesc>
 <conbody>
 <p>DITA provides a set of content inclusion mechanisms to establish
@@ -16,27 +16,26 @@ There are three ways to do this.</p>
 reference</title><p>The &lt;<keyword>topicref</keyword>&gt; element
 is used to assemble DITA topics and maps  in a map. </p></section>
 <section id="section_E4868E275AAB4A2291042BBB12593758"><title>Reference
-to content within a topic</title><p>The <keyword>conref</keyword> attribute
-on an element references an element in a different topic or map. This
-can be used to pull the referenced content into the location of the
-referencing element, or to push content from the referencing element
-to the location of the referenced element. </p><dl><dlentry>
-<dt>conref pull</dt>
-<dd><p>When the <keyword>conref</keyword> attribute is used alone,
+to content within a topic</title><p>The <keyword>conref</keyword>, <keyword>conkeyref</keyword>, and  <keyword>conrefend</keyword> attributes 
+on a topic or map element can be used to reference content in a different topic or map. </p><ul id="ul_B6BE8D8137714271A5A19785B69BE6F3"><li id="li_B45857AFFE264B05A0AC9CD600AD2AE4"><p>The <keyword>conref</keyword> or <keyword>conkeyref</keyword> attribute can be used to pull the referenced content into the location of the
+referencing element. The combination of either of these attributes with the <keyword>conrefend</keyword> attribute can be used to pull the content of a range of elements.</p></li><li id="li_EE15600CC4D34206AE7CCF84612F43AA"><p>The <keyword>conref</keyword> attribute can be used   in combination
+with the <keyword>conaction</keyword> attribute to push content from the referencing element
+to the location of the referenced element. </p></li></ul><dl><dlentry>
+<dt>Pulling content to the referring element</dt>
+<dd><p>When the <keyword>conref</keyword> or <keyword>conkeyref</keyword> attribute is used alone,
 the referring element acts as a placeholder for the referenced element,
 and the content of the referenced element is rendered in place of
-the referring element.</p><p>When it is used in combination with the <keyword>conrefend</keyword> attribute,
-a simple conref pull operation can be made to refer to a range of
-sibling elements. </p></dd>
+the referring element.</p><p>The combination of the <keyword>conrefend</keyword> attribute with either <keyword>conref</keyword> or <keyword>conkeyref</keyword> specifies a range of
+sibling elements which is rendered in place of the referring element.</p><p>The <keyword>conkeyref</keyword> attribute depends upon indirect addressing with keys.</p></dd>
 </dlentry><dlentry>
-<dt>conref push</dt>
-<dd><p>When the <keyword>conref</keyword> attribute is used in combination
+<dt>Pushing content from the referring element</dt>
+<dd><p>The <keyword>conaction</keyword> attribute reverses the direction of reuse from pull to push. When the <keyword>conref</keyword> or <keyword>conkeyref</keyword> attribute is used in combination
 with the <keyword>conaction</keyword> attribute, the content of the
 referring element can be rendered before, after, or in place of the
-referenced element. </p><p>(The <keyword>conaction</keyword> and <keyword>conrefend</keyword> attributes
+referenced element, depending on the value of the <keyword>conaction</keyword> attribute. </p><note><p>The <keyword>conaction</keyword> and <keyword>conrefend</keyword> attributes
 cannot both be used within the same referring element, so it is not
-possible to push a range of elements.)</p></dd>
-</dlentry></dl><p>The identifier for the referenced element must be
+possible to push a range of elements. </p></note></dd>
+</dlentry></dl><draft-comment>091204.13:50 EST BN: Still in process</draft-comment><p>The identifier for the referenced element must be
 either absolute or resolvable in the context of the referencing element.
 (See <xref href="id.dita"><?xm-replace_text ID Attribute?></xref> for
 the details on identifiers.)</p><p>More formally, the DITA <keyword>conref</keyword> attribute
@@ -212,8 +211,8 @@ href="http://www.apple.com"&gt;Apple&lt;/a&gt; products ...&lt;/p&gt;</codeblock
 </link>
 <link href="content_reuse.dita"><linktext>Content reuse</linktext>
 </link>
-<!--<link href="keyref.ditaKeyr"><linktext>Keyref (indirect addressing)</linktext>
-</link>-->
+<link href="keyref.dita"><linktext>Keyref (indirect addressing)</linktext>
+</link>
 <link href="conditional-with-indirect.dita"><linktext>Conditional
 processing using indirect referencing</linktext></link>
 <link href="uri-based-addressing.xml"><linktext>URI-based addressing</linktext>
