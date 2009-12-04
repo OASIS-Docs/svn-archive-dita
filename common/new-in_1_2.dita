@@ -1,0 +1,125 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE concept PUBLIC "-//OASIS//DTD DITA Concept//EN" "http://docs.oasis-open.org/dita/v1.1/OS/dtd/concept.dtd">
+<concept
+  id="conceptId">
+  <title>Changes from DITA 1.1 to 1.2</title>
+  <shortdesc>DITA 1.2 adds a number of new features to DITA, including indirect addressing via
+    map-defined keys, ability to define per-element-type content model constraints in DITA document
+    types, specializations for learning content; then machine industry; and taxonomies, ontologies,
+    and controlled vocabularies. Other refinements include extended markup for glossaries and
+    terminology, ???.</shortdesc>
+  <conbody>
+    <p>The following features are new in DITA 1.2:<ul
+        id="ul_1ac2153a-8d0c-49ca-879b-76a85f2393fe">
+        <li>Keys and key references. See <xref
+            href="keysandkeyref.dita#keysandkeyref"
+            format="dita">Using keys and keyref</xref>.</li>
+        <li>Constraint modules. See <xref
+            href="../archSpec/createConstraintsDomainSpec.dita#topic-1"
+            format="dita">Constraint domains</xref>.</li>
+        <li>Topic and map specializations for learning and training information. See <xref
+            href="../archSpec/lc_spec_LearnSpec_top.dita#topbeneOverview"
+            format="dita">The DITA learning and training content specialization</xref>.</li>
+        <li>New elements for use with glossary entry topics for more complete description of terms,
+          definition of acronyms, and so on. </li>
+        <li>New map specialization for defining controlled vocabularies and taxonomies. See <xref
+            href="../langref/subjectScheme.dita#subjectScheme"
+            format="dita">subjectScheme</xref>. </li>
+        <li>New machine-industry task specialization. See <xref
+            href="../archSpec/dita_machinerytask_topic.dita#dita_spec_2_1_info_tasks"
+            format="dita">Machinery task topic</xref>.</li>
+      </ul></p>
+    <p>The following base element types are new in DITA 1.2:<dl>
+        <dlentry>
+          <dt>&lt;text></dt>
+          <dd>Allowed in most contexts where text is allowed but neither &lt;ph> nor &lt;keyword>
+            are allowed. Enables reuse of text in almost any context.</dd>
+        </dlentry>
+        <dlentry>
+          <dt>&lt;bodydiv></dt>
+          <dd>Allows creation of untitled containers within topic bodies. Intended primarily for
+            specialization.</dd>
+        </dlentry>
+        <dlentry>
+          <dt>&lt;sectiondiv></dt>
+          <dd>Allows creation of untitled containers within sections. Intended primarily for
+            specialization.</dd>
+        </dlentry>
+        <dlentry>
+          <dt>&lt;keydef></dt>
+          <dd>Topicref specialization for defining keys. Sets the default for the processing-role
+            attribute to "resource-only".</dd>
+        </dlentry>
+        <dlentry>
+          <dt>&lt;mapref></dt>
+          <dd>Topicref specialization for refering to DITA maps. Sets the default for the format
+            attribute to "ditamap".</dd>
+        </dlentry>
+        <dlentry>
+          <dt>&lt;topicset></dt>
+          <dd>Used to define sets of topicrefs that represent an atomic unit of reusable navigation
+            structure. Requires that the id attribute be specified.</dd>
+        </dlentry>
+        <dlentry>
+          <dt>&lt;topicsetref></dt>
+          <dd>Refers to a &lt;topicset>. Enables preservation the identity of the referenced
+            topicset.</dd>
+        </dlentry>
+        <dlentry>
+          <dt>&lt;anchor></dt>
+          <dd>Defines a point within a map to which topicrefs can be bound using the &lt;anchorref>
+            element.</dd>
+        </dlentry>
+        <dlentry>
+          <dt>&lt;anchorref></dt>
+          <dd>"Pushes" one or more topicrefs onto an anchor point defined by an &lt;anchor> element.
+            Similar to a conref push but allows the relationship to be managed dynamically by the
+            renderer.</dd>
+        </dlentry>
+      </dl></p>
+    <p>DITA 1.2 provides the following refinements and extensions to existing features:<ul
+        id="ul_65b6a262-1862-4ce2-a07f-4a5469f6f974">
+        <li>New topicref attribute processing-role. Indicates whether or not a topic reference
+          contributes to the navigation structure of the containing map.</li>
+        <li>A number of content elements allow the new keyref attribute, including <keyword
+            >ph</keyword>, <keyword>keyword</keyword>, <keyword>term</keyword>. When using the
+          keyref attribute, these elements can get their effective content from the key-defining
+          topicref and may also be treated as navigation links to the resource pointed to by the
+          key-defining topicref, if any. For example, a term element can use keyref to link to the
+          glossary entry topics for term.</li>
+        <li>Content references may now point to ranges of elements. For example, a single content
+          reference from a &lt;step> element can include a sequence of &lt;step> elements.</li>
+        <li>Content references can "push" elements into a target context, allowing unilateral
+          augmentation of topics from other topics. For example, given a base topic with generic
+          content, a using map could include both the generic topic and a separate topic that uses
+          conref push to add map-specific content to the generic topic.</li>
+        <li>Content reference resolution can be deferred so that it is done later in a rendition
+          process or completely deferred so that it may be done by a separate delivery mechanism
+          (e.g., Eclipse info centers).</li>
+        <li>Structural and domain vocabulary modules may now both be listed in the domains
+          attribute. Structural modules can depend on and specialize elements from domains. For
+          example, a structural domain for reference topics for a specific programming language
+          could depend on the Programming domain (pr-d) and specialize elements from that
+          domain.</li>
+        <li>The base task topic type has a more relaxed content model. This enables creation of a
+          wider variety of specialized tasks, including tasks specializations that do not have
+          formal markup for individual steps. The OASIS-defined task shell document type integrates
+          a constraint module that imposes the same constrained content models as defined in the
+          DITA 1.1 task topic type.</li>
+        <li>The &lt;image> element takes the new scalefit attribute, which indicates whether or not
+          the image should be scaled to fit the presentation context.</li>
+        <li>Maps and topicrefs may now contain the same metadata elements as topic prologs.</li>
+        <li>Topicref elements may use the &lt;navtitle> element in place of the navtitle
+          attribute.</li>
+        <li>Map elements may use the &lt;title> element in place of the title attribute.</li>
+        <li>Relationship table elements may have &lt;title> as an optional first child.</li>
+        <li>Most attributes that had enumerated values in DITA 1.1 are now unenumerated, allowing
+          specializations to define different enumerations if they choose.</li>
+        <li>The &lt;draft-comment> element is now allowed in most contexts.</li>
+        <li>The &lt;figgroup> element now allows &lt;data> as a subelement.</li>
+        <li>The &lt;dita> element now has the DITAArchVersion attribute.</li>
+        <li>A number of processing details have been clarified where they were underspecified in
+          DITA 1.1.</li>
+      </ul></p>
+  </conbody>
+</concept>
