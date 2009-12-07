@@ -4,7 +4,7 @@
  "concept.dtd">
 <?Pub Inc?>
 <concept id="chunking" rev="1.1" xml:lang="en-us">
-<title>Chunking</title>
+<title>Chunking</title><?Pub Caret -2?>
 <shortdesc>Content may be chunked (divided or merged into new output
 documents) in different ways for the purposes of authoring, for delivering
 content, and for navigation. For example, something best authored
@@ -13,10 +13,10 @@ page. A map author can use the chunk attribute to split up single
 documents into component topics or combine multiple topics into a
 single document as part of output processing. </shortdesc>
 <conbody>
-<example><title>Examples of use</title>       <draft-comment>MP: Text
-of this section updated per chunk attribute revised text sent to TC
-list 2007/02/12</draft-comment><p>Here are some examples of potential
-uses of the chunk attribute:</p>       <dl><dlentry>
+<example><title>Examples of use</title><draft-comment>MP: Text of
+this section updated per chunk attribute revised text sent to TC list
+2007/02/12</draft-comment><p>Here are some examples of potential uses
+of the chunk attribute:</p><dl><dlentry>
 <dt>Reuse of a nested topic</dt>
 <dd>A content provider creates a set of topics as a single document.
 Another user wants to incorporate only one of the nested topics from
@@ -35,7 +35,7 @@ as a unit before generating the SCORM manifest. </dd>
 </dlentry></dl></example>
 </conbody>
 <concept id="usageofthechunkattribute" xml:lang="en-us">
-<title>Usage of the chunk attribute</title>
+<title>Using the chunk attribute</title>
 <shortdesc>When a set of topics is processed for output using a map,
 the map author may use the chunk attribute to override whatever default
 chunking behavior is set by the processor. The chunk attribute allows
@@ -77,7 +77,7 @@ a policy for the entire map.<ul>
 <li><b><codeph>by-topic</codeph></b>: The "by-topic" token establishes
 a policy for the current topicref (or topicref specialization) where
 a separate output chunk is produced for each of the selected topics. </li>
-<li><b><codeph>by-document</codeph></b>: The "by-topic" token establishes
+<li><b><codeph>by-document</codeph></b>: The "by-document" token establishes
 a policy for the current topicref (or topicref specialization) where
 a single output chunk is produced for the referenced topic or topics. </li>
 </ul></dd>
@@ -127,7 +127,7 @@ attribute does not inherit values from container elements, meaning
 that the chunk value on one topicref is not passed to its children.
 A default by-xxx policy for an entire map may be established by setting
 the chunk attribute on the map element, which will apply to any topicref
-that does not specify its own by-xxx policy.</p><?Pub Caret 222?>
+that does not specify its own by-xxx policy.</p>
 <p>When no chunk attribute values are given, chunking behavior is
 implementation dependent and may vary for different implementations.
  When variations of this sort are not desired, a default for a specific
@@ -141,16 +141,19 @@ the name of the map.</li>
 <li>From the copy-to attribute, if the copy-to attribute is specified.</li>
 <li>If copy-to is not specified and the by-topic policy is in effect,
 the name is taken from the id attribute of the topic.</li>
-<li>If copy-to is not speified and the by-document policy is in effect,
+<li>If copy-to is not specified and the by-document policy is in effect,
 the name is taken from the name of the referenced document.</li>
 </ol></p>
-<example><title>Examples </title><p>The examples below assume the
-existence of the following files:<ul>
+<example><title>Examples </title><p rev="1.2">In the examples below,
+an extension of ".xxxx" is used in place of the actual extensions
+that will vary by output format. For example, when the output format
+is HTML, the extension may actually be ".html", but this is not required.</p><p>The
+examples below assume the existence of the following files:<ul>
 <li>parent1.dita, parent2.dita, etc., each containing a single topic
 with id P1, P2, etc.</li>
-<li>child1.dita, chil2.dita, etc., each containing a single topic
+<li>child1.dita, child2.dita, etc., each containing a single topic
 with id C1, C2, etc.</li>
-<li>grandchild1.dita, grandchil2.dita, etc., each containing a single
+<li>grandchild1.dita, grandchild2.dita, etc., each containing a single
 topic with id GC1, GC2, etc.</li>
 <li>nested1.dita, nested2.dita, etc., each containing two topics:
 parent topics with id N1, N2, etc., and child topics with ids N1a,
@@ -194,7 +197,8 @@ it will result in the topics P1.xxxx, N1.xxxx, and N1a.xxxx.<codeblock>&lt;map c
    &lt;/topicref> 
 &lt;/map> </codeblock></li>
 <li>The following map will produce a single output chunk named parent1.xxxx,
-containing topic P1 with topic Y1, but without topic Y1a.<codeblock>&lt;map chunk="by-document"> 
+containing topic P1, with topic Y1 nested within P1, but without topic
+Y1a.<codeblock>&lt;map chunk="by-document"> 
    &lt;topicref href="parent1.dita" chunk="to-content"> 
       &lt;topicref href="ditabase.dita#Y1" 
          chunk="select-topic"/> 
@@ -224,7 +228,7 @@ and N1a will be nested within N1.<codeblock>&lt;map chunk="by-document">
    &lt;/topicref> 
  &lt;/map> </codeblock></li>
 <li>The following map will produce two output chunks. The first chunk
-named parentchunk.xxxx will contain the topics P1, C1, C2, and GC3.
+named parentchunk.xxxx will contain the topics P1, C1, C3, and GC3.
 The "to-content" token on the reference to child2.dita causes that
 branch to begin a new chunk named child2chunk.xxxx, which will contain
 topics C2 and GC2.<codeblock>&lt;map chunk="by-document"> 
@@ -284,4 +288,4 @@ chunking method. </section>
 </conbody>
 </concept>
 </concept>
-<?Pub *0000015028?>
+<?Pub *0000015282?>
