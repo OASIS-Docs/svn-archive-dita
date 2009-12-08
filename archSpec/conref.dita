@@ -5,40 +5,40 @@
 <concept id="conref" rev="1.2" xml:lang="en-us">
 <title>Use by reference</title>
 <shortdesc>DITA supports content use by reference with several interrelated
-mechanisms. These mechanisms use the   <keyword>conref</keyword>, <keyword>conaction</keyword>,
-  <keyword>conrefend</keyword> <keyword>conkeyref</keyword>, <keyword>keys</keyword>, and <keyword>keyref</keyword>, attributes, and the &lt;<keyword>topicref</keyword>&gt;
-and &lt;<keyword>keydef</keyword>&gt; elements. </shortdesc>
+mechanisms. These mechanisms use the   @conref, @conaction,
+  @conrefend, @conkeyref, @keys, and @keyref attributes, and the &lt;topicref&gt;
+and &lt;keydef&gt; elements. </shortdesc>
 <conbody>
 <p>DITA provides a set of content inclusion mechanisms to establish
 a relationship between a referring element and a referenced element.
 There are three ways to do this.</p>
 <section id="section_9FF4AB6373A9484CBB482D861E49693D"><title>Topic
-reference</title><p>The &lt;<keyword>topicref</keyword>&gt; element
+reference</title><p>The &lt;topicref&gt; element
 is used to assemble DITA topics and maps  in a map. </p></section>
 <section id="section_E4868E275AAB4A2291042BBB12593758"><title>Reference
-to content within a topic</title><p>The <keyword>conref</keyword>, <keyword>conkeyref</keyword>, and  <keyword>conrefend</keyword> attributes 
-on a topic or map element can be used to reference content in a different topic or map. </p><ul id="ul_B6BE8D8137714271A5A19785B69BE6F3"><li id="li_B45857AFFE264B05A0AC9CD600AD2AE4"><p>The <keyword>conref</keyword> or <keyword>conkeyref</keyword> attribute can be used to pull the referenced content into the location of the
-referencing element. The combination of either of these attributes with the <keyword>conrefend</keyword> attribute can be used to pull the content of a range of elements.</p></li><li id="li_EE15600CC4D34206AE7CCF84612F43AA"><p>The <keyword>conref</keyword> attribute can be used   in combination
-with the <keyword>conaction</keyword> attribute to push content from the referencing element
+to content within a topic</title><p>The @conref, @conkeyref, and  @conrefend attributes 
+on a topic or map element can be used to reference content in a different topic or map. </p><ul id="ul_B6BE8D8137714271A5A19785B69BE6F3"><li id="li_B45857AFFE264B05A0AC9CD600AD2AE4"><p>The @conref or @conkeyref attribute can be used to pull the referenced content into the location of the
+referencing element. The combination of either of these attributes with the @conrefend attribute can be used to pull the content of a range of elements.</p></li><li id="li_EE15600CC4D34206AE7CCF84612F43AA"><p>The @conref attribute can be used   in combination
+with the @conaction attribute to push content from the referencing element
 to the location of the referenced element. </p></li></ul><dl><dlentry>
 <dt>Pulling content to the referring element</dt>
-<dd><p>When the <keyword>conref</keyword> or <keyword>conkeyref</keyword> attribute is used alone,
+<dd><p>When the @conref or @conkeyref attribute is used alone,
 the referring element acts as a placeholder for the referenced element,
 and the content of the referenced element is rendered in place of
-the referring element.</p><p>The combination of the <keyword>conrefend</keyword> attribute with either <keyword>conref</keyword> or <keyword>conkeyref</keyword> specifies a range of
-sibling elements which is rendered in place of the referring element.</p><p>The <keyword>conkeyref</keyword> attribute depends upon indirect addressing with keys.</p></dd>
+the referring element.</p><p>The combination of the @conrefend attribute with either @conref or @conkeyref specifies a range of
+sibling elements which is rendered in place of the referring element.</p><p>The @conkeyref attribute depends upon indirect addressing with keys.</p></dd>
 </dlentry><dlentry>
 <dt>Pushing content from the referring element</dt>
-<dd><p>The <keyword>conaction</keyword> attribute reverses the direction of reuse from pull to push. When the <keyword>conref</keyword> or <keyword>conkeyref</keyword> attribute is used in combination
-with the <keyword>conaction</keyword> attribute, the content of the
+<dd><p>The @conaction attribute reverses the direction of reuse from pull to push. When the @conref or @conkeyref attribute is used in combination
+with the @conaction attribute, the content of the
 referring element can be rendered before, after, or in place of the
-referenced element, depending on the value of the <keyword>conaction</keyword> attribute. </p><note><p>The <keyword>conaction</keyword> and <keyword>conrefend</keyword> attributes
+referenced element, depending on the value of the @conaction attribute. </p><note><p>The @conaction and @conrefend attributes
 cannot both be used within the same referring element, so it is not
 possible to push a range of elements. </p></note></dd>
 </dlentry></dl><draft-comment>091204.13:50 EST BN: Still in process</draft-comment><p>The identifier for the referenced element must be
 either absolute or resolvable in the context of the referencing element.
 (See <xref href="id.dita"><?xm-replace_text ID Attribute?></xref> for
-the details on identifiers.)</p><p>More formally, the DITA <keyword>conref</keyword> attribute
+the details on identifiers.)</p><p>More formally, the DITA @conref attribute
 can be considered a transclusion mechanism similar to XInclude and
 to HyTime value references. DITA differs from these mechanisms, however,
 in that conref validity does not apply simply to the current content
@@ -115,7 +115,7 @@ from either the referencing element  or the referenced element; the
 attribute values of the  referencing and referenced elements for a
 given attribute are never additive, even if the property (such as
 the audience type) takes a list of values.</p> <p>If the referenced
-element has a <keyword>conref</keyword> attribute specified, the above
+element has a @conref attribute specified, the above
 rules should be applied recursively with the resolved element from
 one  referencing/referenced combination becoming  one of the two 
 elements participating in  the next referencing/referenced combination.
@@ -126,9 +126,9 @@ and topicB does not, then a content reference chain of topicA-&gt;topicB-&gt;top
 should preserve any highlighting elements in the referenced content.
 The result, however it is achieved, must be  equivalent to the result
 of resolving the conref pairs recursively starting from the referencing
-element.</p><p>The <keyword>conrefend</keyword> attribute is used
-when referencing a range of elements with the conref mechanism. The <keyword>conref </keyword>attribute
-points to the first element in the range, while <keyword>conrefend</keyword> points
+element.</p><p>The @conrefend attribute is used
+when referencing a range of elements with the conref mechanism. The @conref attribute
+points to the first element in the range, while @conrefend points
 to the last element in the range. Although the start and end referenced
 elements must both be of the same type as the referencing element
 (or specialized from that element type), the intermediary, contiguous
@@ -143,40 +143,13 @@ that use those keys, throughout  the DITA document that is aggregated
 using the map. </p><p>The same key can have different bindings in
 different use contexts. If an identical map is used, except with different
 key definitions, then a different key space is defined. In this way,
-alternative maps may be created with different values for the <keyword>keys</keyword> attribute,
+alternative maps may be created with different values for the @keys attribute,
 with the result that references using those keys in DITA content are
 resolved in different ways, depending upon which map is used to aggregate
 that content. This greatly enhances the portability of DITA topics,
 simplifies update when references change, supports particularized
 variants of complex content, and supports methods of conditional processing
-that scale far better than those provided in prior releases of DITA. </p><p>Keys
-are defined in a &lt;<keyword>topicref</keyword>&gt; or &lt;<keyword>keydef</keyword>&gt;
-element in a map. A key so defined is then used as the value of the <keyword>keyref</keyword> attribute
-on any element that has either a <keyword>conref</keyword> attribute
-or an <keyword>href</keyword> attribute. If a <keyword>keyref</keyword> attribute
-value cannot be resolved (for example, if the key name is not defined
-in a governing map), the <keyword>href</keyword> or <keyword>conref</keyword> attribute
-on that referring element acts as a fallback. </p><p>The binding of
-the key is established at the time that the map is processed. The
-first definition that the processor encounters is determinative, and
-any subsequent definitions of the same key are ignored. Consequently,
-it is not possible to redefine a key in a submap. </p><p>A key is
-bound to resources specified in a key definition. A key definition
-is created in a map using the <keyword>keys</keyword> attribute on
-a  &lt;<keyword>topicref</keyword>&gt; or &lt;<keyword>topicref</keyword>&gt;
-specialization (such as &lt;<keyword>keydef</keyword>&gt;). The resources
-specified in the key definition may include:</p><ul id="ul_05A58DAEE7464F15BC959EFC5C2FE5C7">
-<li id="li_91F0B2EC5AA0409C85EB1BD9F14DB4F6"><p> Items addressed by
-the <keyword>href</keyword> attribute, such as a DITA map or topic,
-or a non-DITA resource such as a graphic, or an object specified by
-an external URI</p></li>
-<li id="li_029F448BDC9A44629FB8A528837C8224"><p>Items specified by
-other attributes on the &lt;<keyword>topicref</keyword>&gt;  element</p></li>
-<li id="li_FE5F7805CF3A472FA5099EF47F0014FF"><p>Child elements of &lt;<keyword>topicmeta</keyword>&gt;
- in the map that contains the key definition, such as titles and other
-metadata</p></li>
-</ul><p> Which resources are actually used depends upon the context
-in which the key reference occurs. </p><p>When  a key definition specifies
+that scale far better than those provided in prior releases of DITA. </p><p>When  a key definition specifies
 a child element of &lt;<keyword>topicmeta</keyword>&gt; as a resource,
 that element may be rendered as all or part of the content in the
 element that bears the key reference. By this means, the key reference
@@ -184,38 +157,23 @@ can be used as a variable, and the content of the resource provides
 a way to set the variable's value wherever a key reference using that
 key name occurs within the document(s) aggregated by the map(s) containing
 that key definition. </p><p>Keys may also be used for values that
-are rendered as navigation links as well as for content inclusion.</p></section>
-<example id="example_5A14307C446C48B5B730545FC92E4E56"><title>Examples using keys</title><p>The following example illustrates use of a key reference in an empty &lt;<keyword>keyword </keyword>&gt;element to render link text and a link to a glossary definition. Assume the following DITA content:</p><codeblock>&lt;p&gt;To make an &lt;keyword keyref="apple-gloss"/&gt; pie ...&lt;/p&gt;</codeblock><p>Assume that the following is the effective definition of the key name "apple-gloss" in that content:</p><codeblock>&lt;keydef keys="apple-gloss"
-  href="glossary/apple-fruit-enUS.dita"
-  &lt;topicmeta&gt;
-   &lt;keywords&gt;
-   &lt;keyword&gt;apple&lt;/keyword&gt;
-   &lt;/keywords&gt;
-  &lt;/topicmeta&gt;
-&lt;/keydef&gt;</codeblock><note><p>The effective definition is the first definition of the given key name in the governing map.</p></note><p>In an HTML rendition the expected output is a navigable link to the glossary entry apple-fruit-enUS.dita with link text "apple", as follows:</p><codeblock>&lt;p&gt;To make an &lt;a href="glossary/apple-fruit-enUS.html"&gt;apple&lt;/a&gt; pie ...&lt;/p&gt;</codeblock><p>The following example illustrates use of a key reference in a &lt;term&gt; element to render link text and a link to a corporate website. Assume the following DITA content:</p>
-<codeblock>&lt;p&gt;For &lt;term keyref="stock-APPL"/&gt; products ...&lt;/p&gt;</codeblock><p>Assume that the following is the effective definition of the key name "stock-APPL" in that content:</p><codeblock>&lt;keydef keys="stock-APPL"
-  href="http://www.apple.com"
-  format="html"
-  scope="external"
-  &lt;linktext&gt;&lt;term&gt;Apple&lt;/term&gt;&lt;/linktext&gt;
-&lt;/keydef&gt;</codeblock><p>In an HTML rendition the expected output is a navigable link to the Apple corporate website with link text "Apple", as follows:</p><codeblock>&lt;p&gt;For &lt;a
-href="http://www.apple.com"&gt;Apple&lt;/a&gt; products ...&lt;/p&gt;</codeblock><note></note><p>In both examples, if the referring element is not empty, its content is rendered as the link text. If the aim is to override such content when the key reference can be resolved and for it to provide fallback link text otherwise, you must create a referenced element in a referenced topic and use the conkeyref attribute.</p></example><!--<section><title>Footnote reuse by reference</title>
+are rendered as navigation links as well as for content inclusion.</p><p>For detailed information and examples, see <xref href="keyref.dita" format="dita">Use by reference</xref>.</p></section>
+<!--<section><title>Footnote reuse by reference</title>
   
  <p>When the &lt;fn&gt; element has its <keyword>id</keyword> attribute set, it is not rendered. An &lt;xref&gt; element must be employed to use it by reference. In the &lt;xref&gt; element, the <keyword>type</keyword> attribute is set to "fn" and the <keyword>href</keyword> attribute is set to the <keyword>id</keyword>  value of the &lt;fn&gt; element. The content of the &lt;fn&gt; element is then rendered at the location of the &lt;xref&gt; element. By this means, the same footnote content may be rendered in more than one place.</p> </section>-->
 </conbody>
 <related-links>
 <linklist>
-<link href="maps.dita"><linktext>Definition of DITA maps</linktext>
+<link href="maps.dita">
 </link>
-<link href="topics_and_maps.dita"><linktext>Topics and maps</linktext>
+<link href="topics_and_maps.dita">
 </link>
-<link href="content_reuse.dita"><linktext>Content reuse</linktext>
+<link href="content_reuse.dita">
 </link>
-<link href="keyref.dita"><linktext>Keyref (indirect addressing)</linktext>
+<link href="keyref.dita">
 </link>
-<link href="conditional-with-indirect.dita"><linktext>Conditional
-processing using indirect referencing</linktext></link>
-<link href="uri-based-addressing.xml"><linktext>URI-based addressing</linktext>
+<link href="conditional-with-indirect.dita"><?xm-replace_text Conditional processing using indirect referencing?></link>
+<link href="uri-based-addressing.xml">
 </link>
 <link href="../common/keysandkeyref.dita"><?xm-replace_text Using keys and keyref?></link><?Pub Caret?>
 </linklist>
