@@ -49,10 +49,9 @@ it, and is         the first in the map tree
 in breadth-first order. It is not an error for the same key name to be defined more than once within a map or map         tree, and duplicate key definitions <keyword>should</keyword> be ignored without
 warning. </p> 
       
-            <note>A given &lt;topicref&gt; or &lt;keydef&gt; element element that defines more than one
-key name may be the effective           definition for some of its
-keys but not for others. It is the duplicate key name/definition binding   
-       that is ignored, not the key-defining topic reference as a whole.</note>       <p>Key definitions
+            <note>A given &lt;topicref&gt; or &lt;keydef&gt; element that defines more than one
+key may be the effective           definition for some of its
+keys but not for others. It is the duplicate binding of key name to definition that is ignored, not the key-defining topic reference as a whole.</note>       <p>Key definitions
 are not scoped by the map document within which they occur or by the
 element         hierarchy of their containing map document. Keys do
 not have to be declared before they are         referenced. The key space is effective for the entire document, so the order of         key definitions and key references
@@ -84,7 +83,7 @@ The maps ultimately referenced by such topicrefs will contribute
        to the map tree but only at the locations where those maps
 are directly addressed. This         means that such maps may occur
 in the map tree in a different position than they would if       
- the key-based address was a direct address. </p>--><!--Above needs clarification. The following is the proposed replacement.-->       <p>For key definitions in a submap to be included in the key space, there must be a direct URI reference to that submap in the root map. Key references using those key definitions from the submap can then take effect when the map is processed. However, if that same submap is referenced indirectly and has no direct URI reference as a backup (using @keyref without providing a fallback @href value, or using @conkeyref without providing a fallback @conref value), that reference is ignored for purposes of constructing the key space, and the definitions in that submap consequently do not enter into the construction of the key space at that point. Confusion about this point can lead to an expectation that a key definition in a submap is first, and therefore determinative, when it is not, with effects on subsequent key references.</p><p>The effective keys for a given
+ the key-based address was a direct address. </p>--><!--Above needs clarification. The following is the proposed replacement.-->       <p>For key definitions in a submap to be included in the key space, there must be a direct URI reference to that submap in the root map. However, if that same submap is referenced indirectly and has no direct URI reference as a backup (using @keyref without providing a fallback @href value, or using @conkeyref without providing a fallback @conref value), that reference is ignored for purposes of constructing the key space, and the definitions in that submap consequently do not enter into the construction of the key space at that point. Confusion about this point can lead to an expectation that a key definition in a submap is first, and therefore determinative, when it is not, with effects on subsequent key references.</p><p>The effective keys for a given
 map may be affected by conditional processing (filtering). Filtering <keyword>should</keyword> be applied before
 determining         effective key definitions. However, processors <keyword>may</keyword> determine
 effective key bindings before filtering. Consequently, 
