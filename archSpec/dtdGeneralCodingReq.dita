@@ -14,10 +14,10 @@
       <p>Each vocabulary module has a short name that is used to construct file names, entity names,
         and other names used in associated declarations.</p>
       <p>For structural modules, the module name <keyword>must</keyword> be the element type name of
-        the top-level topic or map type defined by the module, e.g. "concept", "bookmap", etc.</p>
+        the top-level topic or map type defined by the module, e.g. "concept", "bookmap".</p>
       <p>For element domain modules, the module name <keyword>must</keyword> be a name that reflects
-        the subject domain to which the domain applies, e.g. "highlight", "software", etc. Domain
-        module names should be sufficiently unique that they are unlikely to conflict with any other
+        the subject domain to which the domain applies, e.g. "highlight", "software". Domain module
+        names should be sufficiently unique that they are unlikely to conflict with any other
         domains.</p>
       <p>For attribute domain modules, the module name <keyword>must</keyword> be the name of the
         attribute defined by the module plus "Att" (to avoid conflict with similarly-named
@@ -35,7 +35,7 @@
             module into a shell DTD. </p>
           <p>For structural modules, the file name is the module name plus the <filepath
               >ent</filepath> extension, e.g. <filepath>concept.ent</filepath>.</p>
-          <p>For domain modules the file name is the domain name plus <filepath>Domain</filepath>
+          <p>For domain modules, the file name is the domain name plus <filepath>Domain</filepath>
             plus the <filepath>ent</filepath> extension, e.g. <filepath
               >highlightDomain.ent</filepath>, <filepath>newAttDomain.ent</filepath>.</p>
         </li>
@@ -105,16 +105,19 @@
         any use in content models declared in the same module. The declarations <keyword
           >may</keyword> occur in any order. By convention, they are usually ordered alphabetically
         or grouped logically. </p>
+      <p>For each element type, the content model and attribute list declarations <keyword
+          >should</keyword> start with a descriptive comment. For
+        example:<codeblock>&lt;!--                    LONG NAME: Topic Head                      --></codeblock></p>
       <p>Each element type <keyword>must</keyword> have a corresponding content model parameter
         entity named <codeph>%<i>tagname</i>.content</codeph>. The value of the entity <keyword
           >must</keyword> be the complete content model definition. For
         example:<codeblock>&lt;!ENTITY % topichead.content
-          "((%topicmeta;)?, 
-          (%anchor; | 
-          %data.elements.incl; | 
-          %navref; | 
-          %topicref;)* )"
-          ></codeblock></p>
+  "((%topicmeta;)?, 
+    (%anchor; | 
+     %data.elements.incl; | 
+     %navref; | 
+     %topicref;)*)
+"></codeblock></p>
       <p>The content model parameter entity <keyword>may</keyword> be overridden in shell DTDs or
         constraint modules to further constrain the content model for the element type.</p>
       <p>Each element type must have a corresponding attribute list parameter entity named <codeph
@@ -123,18 +126,18 @@
           >%global-atts;</codeph> parameter entity, which is always referenced as part of the
         attribute list declaration for an element's class attribute). For
         example:<codeblock>&lt;!ENTITY % topichead.attributes
-          "navtitle 
-          CDATA 
+ "navtitle 
+     CDATA 
           #IMPLIED
-          outputclass 
-          CDATA 
+   outputclass 
+     CDATA 
           #IMPLIED
-          keys 
-          CDATA 
+   keys 
+     CDATA 
           #IMPLIED
-          %topicref-atts;
-          %univ-atts;"
-          ></codeblock></p>
+   %topicref-atts;
+   %univ-atts;"
+></codeblock></p>
       <p>The ELEMENT declaration for each element type <keyword>must</keyword> consist entirely of a
         reference to the corresponding content model parameter
         entity:<codeblock>&lt;!ELEMENT topichead    %topichead.content;></codeblock></p>
@@ -145,30 +148,28 @@
         and ATTLIST declaration <keyword>should</keyword> be grouped together within the module.
         Each such group of declarations may occur in any order within the module. For
         example:<codeblock>&lt;!--                    LONG NAME: Topic Head                      -->
-          &lt;!ENTITY % topichead.content
-          "((%topicmeta;)?, 
-          (%anchor; | 
-          %data.elements.incl; | 
-          %navref; | 
-          %topicref;)* )"
-          >
-          &lt;!ENTITY % topichead.attributes
-          "navtitle 
-          CDATA 
+&lt;!ENTITY % topichead.content
+  "((%topicmeta;)?, 
+    (%anchor; | 
+     %data.elements.incl; | 
+     %navref; | 
+     %topicref;)* )
+">
+&lt;!ENTITY % topichead.attributes
+  "navtitle 
+      CDATA 
           #IMPLIED
-          outputclass 
-          CDATA 
+   outputclass 
+      CDATA 
+           #IMPLIED
+   keys 
+      CDATA 
           #IMPLIED
-          keys 
-          CDATA 
-          #IMPLIED
-          %topicref-atts;
-          %univ-atts;"
-          >
-          &lt;!ELEMENT topichead    %topichead.content;>
-          &lt;!ATTLIST topichead    %topichead.attributes;></codeblock></p>
-      <p>Each such set of declarations <keyword>should</keyword> include a descriptive comment as in
-        the example above.</p>
+   %topicref-atts;
+   %univ-atts;"
+>
+&lt;!ELEMENT topichead    %topichead.content;>
+&lt;!ATTLIST topichead    %topichead.attributes;></codeblock></p>
     </section>
     <section
       id="section_EFD64B31C18E4DCD99C6449F2E03AD14">

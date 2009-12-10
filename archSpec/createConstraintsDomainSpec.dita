@@ -22,6 +22,8 @@
     <author>Eliot Kimber</author>
   </prolog>
   <body>
+    <p>Each constraint integrated into a DITA document type <keyword>should</keyword> be declared in
+      the @domains attribute for each structural type integrated into the document type. </p>
     <p>A constraint module <keyword>may</keyword> define any of the following types of
       constraint:</p>
     <dl>
@@ -45,8 +47,14 @@
       <dlentry>
         <dt>Replacement of base elements by domain extensions</dt>
         <dd>Constraint modules <keyword>may</keyword> replace base element types with
-          domain-provided extension elements.<p>For example, a constraint module could replace the
-            &lt;ph> element with the domain-provided elements, making &lt;ph> unavailable.</p></dd>
+          domain-provided extension elements.<p>For example, a constraint module that replaces the
+            &lt;ph> element with the domain-provided elements, making &lt;ph> unavailable.</p><p>In
+            a shell document type, when integrating a domain, the base domain element may be omitted
+            from the domain extension group or parameter entity. While there is no separate content
+            model constraint declaration in this case (because the content model is configured
+            directly in the shell document type) the constraint should be declared in the @domains
+            attribute and therefore there must be a domains module file that provides the
+            constraint's contribution to the @domains attribute.</p></dd>
       </dlentry>
     </dl>
     <p>There <keyword>may</keyword> be at most one constraint module that defines the content model
@@ -108,13 +116,13 @@
         The constrained instances remain valid instances of the unconstrained element type, and the
         element type retains the same semantics and class attribute declaration. Thus, a constraint
         never creates a new case to which content processing may need to react. </p>
-      <p>The only possible exceptions to this is when a constraint disallows (or requires) an
-        element type that is optional in the unconstrained type but that a processor expects to
-        always occur (or never occur) (for example, because local editorial practice requires it [or
-        precludes it] or other validation mechanisms have required it [or disallowed it] in the
-        past). However, because constraints cannot make required elements optional, constraints can
-        never create the case where an expected <i>and required</i> element on which processing
-        depends is no longer present in constrained instances.<draft-comment
+      <p>The only possible exception to this is when a constraint disallows (or requires) an element
+        type that is optional in the unconstrained type but that a processor expects to always occur
+        (or never occur) (for example, because local editorial practice requires it [or precludes
+        it] or other validation mechanisms have required it [or disallowed it] in the past).
+        However, because constraints cannot make required elements optional, constraints can never
+        create the case where an expected <i>and required</i> element on which processing depends is
+        no longer present in constrained instances.<draft-comment
           author="wek">Added this paragraph.</draft-comment></p>
       <p>For instance, a document type constrained to require the &lt;shortdesc> element allows a
         subset of the possible instances of the unconstrained document type with an optional
