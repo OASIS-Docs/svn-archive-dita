@@ -1,88 +1,114 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE concept PUBLIC "-//OASIS//DTD DITA Concept//EN" "http://docs.oasis-open.org/dita/v1.1/OS/dtd/concept.dtd">
-<concept id="conceptId">
+<concept
+  id="conceptId">
   <title>DITA linking</title>
   <shortdesc>Hyperlinks serve to relate information components together for various purposes. DITA
-    depends heavily on links. The  different purposes for which it provides different kinds of links include defining the content and organization of publication structures, topic-to-topic
+    depends heavily on links. The different purposes for which it provides different kinds of links
+    include defining the content and organization of publication structures, topic-to-topic
     navigation links and cross references, and reuse of content by reference. All DITA links use the
-    same addressing facilities, either URI-based addresses or DITA-specific indirect addresses using keys
-    and key references.</shortdesc>
+    same addressing facilities, either URI-based addresses or DITA-specific indirect addresses using
+    keys and key references.</shortdesc>
   <conbody>
-    
-  <section id="section_7D91C41077624D3EA4E7D442E5509BA3"><title><?xm-replace_text Section Title?></title><p>At its most general, a hyperlink establishes a typed relationship among two or more objects. In
-      DITA, relationships are among DITA elements and either other DITA elements or non-DITA
-      resources, such as Web pages. In the abstract, link relationships may be explicit, defined
-      directly by some type of markup in the source data, or implicit, implied by properties of the
-      content that a processor uses to infer relationships. DITA formally defines only explicit
-      links, although processors <keyword>may</keyword> implement implicit links.</p>
-    <p>A link may establish either a navigation relationship or a use-by-reference relationship.
-      Navigation relationships are used primarily to enable navigation from one element to another,
-      although they may also be used for other purposes, such as classification, or association of
-      metadata. Use-by-reference relationships establish the effective structure and content of the
-      information set.</p>
-    <p>An element that establishes one or more such relationships is a "link-defining element". Some
-      element types, such as &lt;link&gt; and &lt;xref&gt;, are always link-defining elements. Other
-      element types become link-defining elements when they use specific link-defining attributes.  </p><p>Almost any element may become a use-by-reference link by using the @conref or @conkeyref
-      attribute to establish a content reference (conref) relationship to another element or set of
-      elements (see <xref href="conref.dita#conref" format="dita">Use by reference</xref>). Elements such as &lt;term&gt; and &lt;keyword&gt; may become navigation links by using the @keyref
-      attribute to establish a relationship to another DITA element or non-DITA resource. </p><p>In
-      general, elements that take both the @href and @keyref attributes always act as
-      navigation-link-defining elements, while elements that take @keyref but not @href act as
-      navigation-link-defining elements only when they specify @keyref.</p>
-    <p>A given link-defining element may establish more than one relationship. For example, an element may establish both a content reference link and a navigation link. A single
-      row in a relationship table may establish a number of distinct relationships among the topics
-      referenced in the different cells of the relationship table. A topic reference within a hierarchy of topic references establishes not only  a use-by-reference relationship
-      from the map to the topic, but also hierarchical relationships from the
-      referenced topic to other topics in the navigation hierarchy (parents, siblings, and
-      children). </p>
-    <p>DITA defines two forms of addresses for use in defining links, direct URI-based addresses and indirect key
-      references. In all cases, the nature of the relationships established is independent of the
-      form of address used. For example, a cross reference that uses a key reference to address the
-      target of the cross reference is functionally equivalent to having addressed the same target
-      by URI reference, in that the final processing result should be the same in both cases.
-      However, the two forms of address have different practical and intermediate processing
-      implications. See <xref href="ditaaddressing.dita#id" format="dita">DITA addressing</xref>.</p>
-    <p>Links from maps to other maps, topics, or non-DITA resources establish explicit dependencies
-      from the map containing the links to the associated resources. Links from maps to maps create
-      a "map tree". The set of dependencies for a root map is the union of the dependencies of all
-      the maps in the map tree.</p>
-    <p>Links from a topic to other topics, maps, or non-DITA resources establish explicit dependencies
-      from the topic containing the links to the associated resources, and implicit dependencies from
-      any maps that use that linking topic to its dependencies. </p>
-    <p>For the purposes of determining the set of dependencies for a given map tree, processors
-        <keyword>may</keyword> ignore any implicit dependencies created by links within topics that are not
-      also established by explicit dependencies in the map tree. In the case where a map includes a
-      topic that includes a topic-to-topic link, where the linked topic is not otherwise included in
-      the map, and the processor considers only explicit map-defined dependencies, the processor may fail to
-      resolve the topic-to-topic link. This case can be avoided by using a resource-only topic
-      reference in the map tree to establish the dependency explicitly. If the resource-only topicref also
-      defines a key, the link within the topic can then be changed to use a key reference (@keyref or
-      @conkeyref) instead of a URI reference (@href, @conref). See <xref href="keyref.dita"></xref></p>
-    <p>Navigation links have an associated "scope" indicating
-      the closeness of the relationship of the linking element to associated resources. See <xref href="../common/thescopeattribute.dita#thescopeattribute" format="dita">The scope attribute</xref>.</p>
-    <p>Most navigation links have an associated "link text", which is the text used to render the
-      link so that it can be used. For all elements that allow or require link text, the link text may be
-      specified as part of the linking element or, if unspecified, should be taken from the
-      referenced resource. The details of how the link text is constructed are specific to each
-      linking element and the referenced element. </p>
-    <p>In the specific case of cross references created using &lt;xref&gt;, the potential set of rules for
-      constructing link text is essentially unbounded. Processors <keyword>may</keyword>, for
-      example, define conventions for the value of @outputclass by which authors can indicate the
-      details of how the link text should be constructed, or they may provide appropriate
-      configuration options for controlling or customizing the construction of link text in cross references.</p></section><section id="section_E061988DDD3E41B3900713615A8052D1"><title>Links within maps</title><p><?xm-replace_text Paragraph?></p><p>DITA maps serve primarily to define a navigation hierarchy of topics and non-DITA
+    <section
+      id="section_7D91C41077624D3EA4E7D442E5509BA3">
+      <title><?xm-replace_text Section Title?></title>
+      <p>At its most general, a hyperlink establishes a typed relationship among two or more
+        objects. In DITA, relationships are among DITA elements and either other DITA elements or
+        non-DITA resources, such as Web pages. In the abstract, link relationships may be explicit,
+        defined directly by some type of markup in the source data, or implicit, implied by
+        properties of the content that a processor uses to infer relationships. DITA formally
+        defines only explicit links, although processors <keyword>may</keyword> implement implicit
+        links.</p>
+      <p>A link may establish either a navigation relationship or a use-by-reference relationship.
+        Navigation relationships are used primarily to enable navigation from one element to
+        another, although they may also be used for other purposes, such as classification, or
+        association of metadata. Use-by-reference relationships establish the effective structure
+        and content of the information set.</p>
+      <p>An element that establishes one or more such relationships is a "link-defining element".
+        Some element types, such as &lt;link&gt; and &lt;xref&gt;, are always link-defining
+        elements. Other element types become link-defining elements when they use specific
+        link-defining attributes. </p>
+      <p>Almost any element may become a use-by-reference link by using the @conref or @conkeyref
+        attribute to establish a content reference (conref) relationship to another element or set
+        of elements (see <xref
+          href="conref.dita#conref"
+          format="dita">Use by reference</xref>). Elements such as &lt;term&gt; and &lt;keyword&gt;
+        may become navigation links by using the @keyref attribute to establish a relationship to
+        another DITA element or non-DITA resource. </p>
+      <p>In general, elements that take both the @href and @keyref attributes always act as
+        navigation-link-defining elements, while elements that take @keyref but not @href act as
+        navigation-link-defining elements only when they specify @keyref.</p>
+      <p>A given link-defining element may establish more than one relationship. For example, an
+        element may establish both a content reference link and a navigation link. A single row in a
+        relationship table may establish a number of distinct relationships among the topics
+        referenced in the different cells of the relationship table. A topic reference within a
+        hierarchy of topic references establishes not only a use-by-reference relationship from the
+        map to the topic, but also hierarchical relationships from the referenced topic to other
+        topics in the navigation hierarchy (parents, siblings, and children). </p>
+      <p>DITA defines two forms of addresses for use in defining links, direct URI-based addresses
+        and indirect key references. In all cases, the nature of the relationships established is
+        independent of the form of address used. For example, a cross reference that uses a key
+        reference to address the target of the cross reference is functionally equivalent to having
+        addressed the same target by URI reference, in that the final processing result should be
+        the same in both cases. However, the two forms of address have different practical and
+        intermediate processing implications. See <xref
+          href="ditaaddressing.dita#id"
+          format="dita">DITA addressing</xref>.</p>
+      <p>Links from maps to other maps, topics, or non-DITA resources establish explicit
+        dependencies from the map containing the links to the associated resources. Links from maps
+        to maps create a "map tree". The set of dependencies for a root map is the union of the
+        dependencies of all the maps in the map tree.</p>
+      <p>Links from a topic to other topics, maps, or non-DITA resources establish explicit
+        dependencies from the topic containing the links to the associated resources, and implicit
+        dependencies from any maps that use that linking topic to its dependencies. </p>
+      <p>For the purposes of determining the set of dependencies for a given map tree, processors
+          <keyword>may</keyword> ignore any implicit dependencies created by links within topics
+        that are not also established by explicit dependencies in the map tree. In the case where a
+        map includes a topic that includes a topic-to-topic link, where the linked topic is not
+        otherwise included in the map, and the processor considers only explicit map-defined
+        dependencies, the processor may fail to resolve the topic-to-topic link. This case can be
+        avoided by using a resource-only topic reference in the map tree to establish the dependency
+        explicitly. If the resource-only topicref also defines a key, the link within the topic can
+        then be changed to use a key reference (@keyref or @conkeyref) instead of a URI reference
+        (@href, @conref). See <xref
+          href="keyref.dita"/></p>
+      <p>Navigation links have an associated "scope" indicating the closeness of the relationship of
+        the linking element to associated resources. See <xref
+          href="../common/thescopeattribute.dita#thescopeattribute"
+          format="dita">The scope attribute</xref>.</p>
+      <p>Most navigation links have an associated "link text", which is the text used to render the
+        link so that it can be used. For all elements that allow or require link text, the link text
+        may be specified as part of the linking element or, if unspecified, should be taken from the
+        referenced resource. The details of how the link text is constructed are specific to each
+        linking element and the referenced element. </p>
+      <p>In the specific case of cross references created using &lt;xref&gt;, the potential set of
+        rules for constructing link text is essentially unbounded. Processors <keyword
+        >may</keyword>, for example, define conventions for the value of @outputclass by which
+        authors can indicate the details of how the link text should be constructed, or they may
+        provide appropriate configuration options for controlling or customizing the construction of
+        link text in cross references.</p>
+    </section>
+    <section
+      id="section_E061988DDD3E41B3900713615A8052D1">
+      <title>Links within maps</title>
+      <p><?xm-replace_text Paragraph?></p>
+      <p>DITA maps serve primarily to define a navigation hierarchy of topics and non-DITA
         resources. Through relationship tables, maps may also define arbitrary topic-to-topic
         relationships such as "related links". Maps may also link to topics or non-DITA resources to
         establish dependency relationships without binding the linked resource into the navigation
         tree.</p>
-      <p>By default, the  topic references within a map but not within a relationship table establish a
-        navigation tree rooted at the root map within a map tree. A topic reference contributes to
+      <p>By default, the topic references within a map but not within a relationship table establish
+        a navigation tree rooted at the root map within a map tree. A topic reference contributes to
         the navigation tree when it specifies a navigation title or references a topic or non-DITA
-        resource. (A &lt;topicref&gt; or &lt;navref&gt; element that references a map does not bind the map
-        to the navigation tree but acts as a form of use-by-reference link to the direct subelements of &lt;topicref&gt;
-        and the relationship tables of the referenced map.)</p>
+        resource. (A &lt;topicref&gt; or &lt;navref&gt; element that references a map does not bind
+        the map to the navigation tree but acts as a form of use-by-reference link to the direct
+        subelements of &lt;map&gt; and the relationship tables of the referenced map.)</p>
       <p>Maps may also contain relationship tables (&lt;reltable&gt;). Relationship tables establish
         navigation links among sets of topics and non-DITA resources. A given relationship table
-        defines one or more links of a specific relationship type. See <xref href="../langref/reltable.dita#reltable" format="dita">reltable</xref>. A map may include any number of relationship tables. Within
+        defines one or more links of a specific relationship type. See <xref
+          href="../langref/reltable.dita#reltable"
+          format="dita">reltable</xref>. A map may include any number of relationship tables. Within
         a map tree, the effective set of relationship tables is the union of all the relationship
         tables in all the maps in the map tree. </p>
       <p>Topic references that specify a @processing-role value of "resource-only" establish
@@ -98,52 +124,92 @@
         of the @collection attributes are created.</p>
       <p>Topic references in the navigation tree can use the @linking attribute to control how links
         created by the effective @collection value apply to the topic reference's associated
-        resource. See <xref href="../common/topicref-atts.dita#topicref-atts" format="dita">topicref-atts, topicref-atts-no-toc, and topicref-atts-without-format
+        resource. See <xref
+          href="../common/topicref-atts.dita#topicref-atts"
+          format="dita">topicref-atts, topicref-atts-no-toc, and topicref-atts-without-format
           attribute groups</xref>.</p>
-      <p>Within maps, subordinate maps may be linked in either of two ways:<ul id="ul_5f87afc1-fdd8-4f10-a5d4-0ff88b2d49a0">
-          <li id="li_E1AC11334C654FA2BF6A8FBC06FA5502">&lt;topicref&gt; with a @format value of "ditamap"</li>
-          <li id="li_E992B1B07B244CD5A1F1AF55E790300B">&lt;navref&gt;</li>
+      <p>Within maps, subordinate maps may be linked in either of two ways:<ul
+          id="ul_5f87afc1-fdd8-4f10-a5d4-0ff88b2d49a0">
+          <li
+            id="li_E1AC11334C654FA2BF6A8FBC06FA5502">&lt;topicref&gt; with a @format value of
+            "ditamap"</li>
+          <li
+            id="li_E992B1B07B244CD5A1F1AF55E790300B">&lt;navref&gt;</li>
         </ul></p>
-      <p>The &lt;navref&gt; element links to a subordinate map and indicates that the integration of
-        the navigation structure into the larger navigation tree is deferred so that it can be
-        performed as a final step in any delivery of the rendered content. Maps referenced by
-        &lt;navref&gt; are otherwise processed normally for the purposes of determining the effective
-        content of any map tree within which the map is included.</p>
-    </section><section id="section_CAECB051D88F44318912213B82140503"><title>Links within topics</title><p><?xm-replace_text Paragraph?></p><p>A topic may contain any of the following types of links:<ul id="ul_b1fdf060-7b37-40ca-9843-ea9342e2bacf">
-          <li id="li_A7E9F1F908F54500A37CDFAF9852EA9A">Content reference links from any element in the topic that allows @conref or
-            @conkeyref.</li>
-          <li id="li_83A378A4BBA848088C6BFAEE267554DF">Related information links, within a &lt;related-link&gt; element following the topic
-            body.</li>
-          <li id="li_8858B36D10F44BEBB788E9625EFE84B5">Image links within the topic title, short description, abstract, or topic body,
-            created using &lt;image&gt;. Image elements may use &lt;longdescref&gt; to link to the long
-            description for the image as an alternative to the &lt;alt&gt; element.</li>
-          <li id="li_B42475D78D4047FBB62AF260AB9EC5CF">Object links within the topic abstract or body, created using &lt;object&gt;. Object
-            elements may use &lt;longdescref&gt; to link to the long description for the object as an
-            alternative to the &lt;alt&gt; element. </li>
-          <li id="li_22BD39826D3D43C2A3AAD27B1F39F646">Navigation links within the topic abstract or body created using &lt;xref&gt;.</li>
-          <li id="li_1D453D5412364E9C8825E04C36BA5D5E">Navigation links within the topic title, short description, abstract, or topic body,
-            created using @keyref on elements that allow @keyref but not @href (e.g., &lt;ph&gt;,
-            &lt;cite&gt;, &lt;keyword&gt;, and &lt;term&gt;).</li>
-          <li id="li_AD22FB4AEC9B4F448C2626B79ECBC327">Metadata associations using &lt;data-about&gt; in contexts where &lt;data&gt; is
-            allowed.</li>
-          <li id="li_AC64002C0FEB40A99A5873BDF9389BD0">Navigation links from long quotes to the source of the quote using
-            &lt;longquoteref&gt;.</li>
+      <p>The &lt;navref&gt; element links to an otherwise independent map and indicates that the
+        integration of that map's navigation structure into the larger navigation tree is deferred
+        so that it can be performed as a final step in any delivery of the rendered content. Maps
+        referenced by &lt;navref&gt; do not contribute to the key space of the map tree from which
+        they are referenced. The map referenced by &lt;navref> need not be available for processing
+        at the time the referencing map is processed.</p>
+    </section>
+    <section
+      id="section_CAECB051D88F44318912213B82140503">
+      <title>Links within topics</title>
+      <p><?xm-replace_text Paragraph?></p>
+      <p>A topic may contain any of the following types of links:<ul
+          id="ul_b1fdf060-7b37-40ca-9843-ea9342e2bacf">
+          <li
+            id="li_A7E9F1F908F54500A37CDFAF9852EA9A">Content reference links from any element in the
+            topic that allows @conref or @conkeyref.</li>
+          <li
+            id="li_83A378A4BBA848088C6BFAEE267554DF">Related information links, within a
+            &lt;related-link&gt; element following the topic body.</li>
+          <li
+            id="li_8858B36D10F44BEBB788E9625EFE84B5">Image links within the topic title, short
+            description, abstract, or topic body, created using &lt;image&gt;. Image elements may
+            use &lt;longdescref&gt; to link to the long description for the image as an alternative
+            to the &lt;alt&gt; element.</li>
+          <li
+            id="li_B42475D78D4047FBB62AF260AB9EC5CF">Object links within the topic abstract or body,
+            created using &lt;object&gt;. Object elements may use &lt;longdescref&gt; to link to the
+            long description for the object as an alternative to the &lt;alt&gt; element. </li>
+          <li
+            id="li_22BD39826D3D43C2A3AAD27B1F39F646">Navigation links within the topic abstract or
+            body created using &lt;xref&gt;.</li>
+          <li
+            id="li_1D453D5412364E9C8825E04C36BA5D5E">Navigation links within the topic title, short
+            description, abstract, or topic body, created using @keyref on elements that allow
+            @keyref but not @href (e.g., &lt;ph&gt;, &lt;cite&gt;, &lt;keyword&gt;, and
+            &lt;term&gt;).</li>
+          <li
+            id="li_AD22FB4AEC9B4F448C2626B79ECBC327">Metadata associations using &lt;data-about&gt;
+            in contexts where &lt;data&gt; is allowed.</li>
+          <li
+            id="li_AC64002C0FEB40A99A5873BDF9389BD0">Navigation links from long quotes to the source
+            of the quote using &lt;longquoteref&gt;.</li>
         </ul></p>
       <p>Links to resources outside a topic's containing XML document that use direct URI-based
         addresses establish unconditional topic-to-resource dependencies. Such dependencies can
-        impede reuse in two ways:<ul id="ul_9029f488-01e3-48d1-8552-0d41a1ebcde0">
-          <li id="li_55E9BDC8853F45DEBBA2A95374D65D0C">The linking topic cannot be used in a given map unless the dependent resource is also
-            used.</li>
-          <li id="li_980ACC5EE4E245CC8812CDE6FF27BA1C">The linked resource cannot be dynamically changed based on the map context in which
-            the linking topic is used.</li>
+        impede reuse in two ways:<ul
+          id="ul_9029f488-01e3-48d1-8552-0d41a1ebcde0">
+          <li
+            id="li_55E9BDC8853F45DEBBA2A95374D65D0C">The linking topic cannot be used in a given map
+            unless the dependent resource is also used.</li>
+          <li
+            id="li_980ACC5EE4E245CC8812CDE6FF27BA1C">The linked resource cannot be dynamically
+            changed based on the map context in which the linking topic is used.</li>
         </ul></p>
       <p>These issues can be avoided by using key-based addressing. Because keys are defined in
         maps, each map that uses the linking topic can bind the key to the most appropriate
-        resource.</p></section><section id="section_514272A97E9D40B8A76E954BAC911FF8"><title>Summary of link-defining elements</title><p><?xm-replace_text Paragraph?></p><table frame="all" id="table_5575b70d-c428-4cc8-81a5-0df7d7fc1198">
+        resource.</p>
+    </section>
+    <section
+      id="section_514272A97E9D40B8A76E954BAC911FF8">
+      <title>Summary of link-defining elements</title>
+      <p><?xm-replace_text Paragraph?></p>
+      <table
+        frame="all"
+        id="table_5575b70d-c428-4cc8-81a5-0df7d7fc1198">
         <title>DITA Link-Defining Elements</title>
-        <tgroup cols="2">
-          <colspec colname="c1" colnum="1"/>
-          <colspec colname="c2" colnum="2"/>
+        <tgroup
+          cols="2">
+          <colspec
+            colname="c1"
+            colnum="1"/>
+          <colspec
+            colname="c2"
+            colnum="2"/>
           <thead>
             <row>
               <entry>Base element type</entry>
@@ -173,16 +239,17 @@
             <row>
               <entry>navref</entry>
               <entry>Establishes a map-to-map relationship where the integration of the referenced
-                map's navigation structure is deferred. Otherwise equivalent to a topicref link to
-                the same map.</entry>
+                map's navigation structure is deferred. The referenced map is processed
+                independently from the referencing map and does not contribute to the referencing
+                maps key space.</entry>
             </row>
             <row>
               <entry>link</entry>
-              <entry>Establishes a link from its containing topic to another resource. Any &lt;link&gt;
-                element within a topic can be functionally replaced by the equivalent link defined
-                in a relationship table. Likewise, topic-to-topic links defined by relationship
-                tables can be replaced by the equivalent set of &lt;link&gt; elements in the topics
-                involved.</entry>
+              <entry>Establishes a link from its containing topic to another resource. Any
+                &lt;link&gt; element within a topic can be functionally replaced by the equivalent
+                link defined in a relationship table. Likewise, topic-to-topic links defined by
+                relationship tables can be replaced by the equivalent set of &lt;link&gt; elements
+                in the topics involved.</entry>
             </row>
             <row>
               <entry>xref</entry>
@@ -199,8 +266,8 @@
             </row>
             <row>
               <entry>longdescref</entry>
-              <entry>Links to the description for an image or object. Used in place of the &lt;alt&gt;
-                element.</entry>
+              <entry>Links to the description for an image or object. Used in place of the
+                &lt;alt&gt; element.</entry>
             </row>
             <row>
               <entry>longquoteref</entry>
@@ -209,8 +276,8 @@
             </row>
             <row>
               <entry>data-about</entry>
-              <entry>Establishes an explicit relationship between one or more &lt;data&gt; elements and
-                the DITA element or non-DITA resource to which the data applies.</entry>
+              <entry>Establishes an explicit relationship between one or more &lt;data&gt; elements
+                and the DITA element or non-DITA resource to which the data applies.</entry>
             </row>
             <row>
               <entry>Elements that take @keyref but not @href</entry>
@@ -219,10 +286,17 @@
                 is bound to a topic, map, or non-DITA resource. If the linking element has empty
                 content and the key definition has a matching subelement in its &lt;topicmeta&gt;,
                 establishes a use-by-reference relationship to the matchin element in the key
-                definition. Includes &lt;ph&gt;, &lt;cite&gt;, &lt;keyword&gt;, and &lt;term&gt;.</entry>
+                definition. Includes &lt;ph&gt;, &lt;cite&gt;, &lt;keyword&gt;, and
+                &lt;term&gt;.</entry>
+            </row>
+            <row>
+              <entry>imagemap (utilities domain)</entry>
+              <entry>Enables linking from defined areas overlaid on a graphic. Modeled on the HTML
+                image map facility.</entry>
             </row>
           </tbody>
         </tgroup>
-      </table></section></conbody>
-  
+      </table>
+    </section>
+  </conbody>
 </concept>
