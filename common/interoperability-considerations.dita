@@ -9,10 +9,100 @@
     these potential differences in behavior when coordinating DITA processing among different
     processors.</shortdesc>
   <conbody>
-    <p>
-      <draft-comment
-        author="WEK">Add discussion of implications of filtering and conref order, filtering and key
-        space construction, and other places where differences are allowed.</draft-comment>
-    </p>
+    <p>DITA does not require processors to perform filtering, content reference resolution, key
+      space construction, and other processing related to base DITA semantics in any particular
+      order. This means that different conforming DITA processors may produce different results for
+      the same initial data set and filtering conditions.</p>
+    <p>Any DITA element may specify one or more select attributes (@props or its specializations)
+      and any element that does so is potentially conditional if the select attribute is used for
+      filtering rather than for flagging. In general, any DITA-aware processor must be prepared to
+      take as input a ditaval document or its functional equivalent in addition to any DITA maps or
+      topics it is processing.</p>
+    <p>For conditional elements, an element is "applicable" if it is filtered in by active filtering
+      specification and "inapplicable" if it is filtered out.</p>
+    <p>In general, in any situation in which two elements interact during processing, applying
+      filtering before or after the processing is done will result in different results when either
+      or both of the elements is conditional.</p>
+    <section>
+      <title>Filtering and content reference resolution</title>
+      <p>When two elements are merged as result of a content reference, the attributes of the two
+        elements are combined. By default, the attributes of the referencing element take precedence
+        over the referenced element. However, any attribute may specify the value
+        "-dita-use-conref-target", which causes the referenced element's attribute to take
+        precedence. This means that the effective value of the select attributes may reflect either
+        the referencing element or the referenced element depending on how each attribute is
+        configured on the referencing element. This in turn means that in certain cases filtering
+        before resolving content references will produce a materially different result than when
+        filtering is applied after resolving content references.</p>
+      <p>In two cases, the order in which filtering is applied results in either an element being in
+        the effective result or an element not being in the effective result. There is a third case
+        in which there will be either an empty element (and unresolvable content reference) or no
+        element. </p>
+      <p>In the case where a referenced element is not applicable and the referencing element is
+        explicitly applicable for the same condition (that is, both elements specify values for the
+        same classification domain and the referencing element is applicable), if content references
+        are resolved <i>before</i> filtering, the content reference is resolved and the effective
+        value of the referencing element reflects the referenced element. If content referencing is
+        resolved <i>after</i> filtering, the referenced element is filtered out and the content
+        reference cannot be resolved, typically resulting in a error report.</p>
+      <p>If the referencing element is not conditional and the referenced element is inapplicable,
+        filtering applied before content reference resolution results in an unresolvable content
+        reference. If filtering is applied after content resolution, the explicit condition on the
+        referenced element becomes the effective value for that condition following content
+        resolution and the result is then filtered out. The difference in these two cases is that in
+        the first case the content reference cannot be resolved, resulting in a processing error and
+        a potentially non-sensical element if the referencing element has required subelements (for
+        example, a content reference from a topic to another topic, where the referencing topic must
+        have a title subelement), but in the second case the element is filtered completely out.</p>
+    </section>
+    <section>
+      <title>Filtering and key space construction</title>
+      <p>Key space construction is the process of determining which key definitions are effective
+        within a given map tree. Given two definitions of the same key with different
+        applicabilities, the effective key space will be different if filtering is applied before
+        key space construction than if it is applied after. In particular, if filtering is applied
+        after key space construction, the key space is invariant, but if filtering is applied before
+        key space construction, the effective key space will differ depending on the active
+        conditions. Processors may apply filtering before or after key space construction. </p>
+      <p>Conceptually, filtering can be applied during key space construction or during key
+        resolution. Processors may construct a key space as the set of unique keys with unique sets
+        of selection attributes, from which the applicable key definitions can be selected given a
+        set of applicable selection values.</p>
+    </section>
+    <section>
+      <title>XRef resolution</title>
+      <p>If an xref is resolved to its target before filtering and the target is subsequently
+        filtered out, the xref would be to a non-existent target but might reflect properties of the
+        target (e.g., the xref link text might reflect the target's title). If the xref is resolved
+        after filtering is applied and the target is filtered out, the xref is to a non-existent
+        target, which will result in a different link text. The rendition effect for the navigation
+        link will be the same: the link cannot be navigated because the target doesn't exist in the
+        rendered result.</p>
+    </section>
+    <section>
+      <title>Map metadata propagation</title>
+      <p>Filtering applied before propagation can result in different effective values than if it is
+        applied after. In particular, elements filtered out will never contribute to propagation.
+      </p>
+    </section>
+    <section>
+      <title>Topicref resolution</title>
+      <p>Resolution of topicrefs before filtering can result in use of topic-provided navigation
+        titles or metadata that would not be used if the target topic was filtered out before
+        resolution. In both cases, the topicref as rendered would be to a missing topic. </p>
+    </section>
+    <section>
+      <title>Chunking</title>
+      <p>A topicref subsequently filtered out that generates chunks would create chunks in the
+        output if chunk processing is done before filtering but since the topicref would then be
+        filtered out, the chunks would not be referenced.</p>
+    </section>
+    <section>
+      <title>Copy-to Processing</title>
+      <p>If copy-to processing is done before filtering, two topicrefs, only one of which is
+        applicable, could specify the same copy-to target, leading to a conflict and a potential
+        ambiguity about which governs. If the topicrefs are filtered before copy-to processing, the
+        conflict cannot occur.</p>
+    </section>
   </conbody>
 </concept>
