@@ -9,19 +9,18 @@
 <abstract><shortdesc><ph rev="1.2.1">DITA maps and DITA topics share
 many common metadata attributes</ph>; however, DITA maps also have
 additional attributes that are designed to control the way that relationships
-are interpreted for different output purposes.</shortdesc></abstract><?Pub
-Caret1?>
+are interpreted for different output purposes.</shortdesc></abstract>
 <conbody>
 <section id="sharedatt"><title>Attributes shared by DITA maps and
-DITA topics</title><p>DITA maps use the common metadata and reuse
-attributes that are used by DITA topics:<ul>
+DITA topics</title><p>The following metadata and reuse attributes
+are used by both DITA maps and DITA topics:<ul>
 <li>product, platform, audience, otherprops, rev, status, importance,
 xml:lang, translate</li>
 <li>id, conref</li>
 <li>props, base</li>
 <li rev="1.2.1">dir, search</li>
-</ul>DITA maps also use many of the same attributes that are used
-with &lt;link> or &lt;xref> elements in DITA topics:<ul>
+</ul>DITA maps also use many of the following attributes that are
+used with &lt;link> or &lt;xref> elements in DITA topics:<ul>
 <li>format</li>
 <li>href</li>
 <li rev="1.2">keyref</li>
@@ -35,7 +34,7 @@ types.</p></section>
 maps might encode structures that are specific to a particular medium
 or output (for example, Web pages or printed books), DITA maps contain
 attributes that are designed to help processors interpret the map
-for each kind of output. These attributes (such as @print and @toc)
+for each kind of output. These attributes, such as @print and @toc,
 are not available in DITA topics; individual topics, once separated
 from the high-level structures and dependencies associated with a
 particular kind of output, should be entirely reusable across multiple
@@ -45,20 +44,29 @@ the content be reworked to be parallel to how discussion of the attributes
 has been reorganized in the lang spec? Does this content say anything
 that is not already covered in the lang spec? If not, should it be
 removed or at least conref'd from the lang spec? How should the &lt;dlentry>
-elements be ordered?</draft-comment>--></p><dl><dlentry>
+elements be ordered?</draft-comment>-->should be entirely reusable
+across diverse output media.</p><p>DITA maps often encode structures
+that are specific to a particular medium or output, for example, Web
+pages or a PDF document. Attributes, such as @print and @toc, are
+designed to help processors interpret the DITA map for each kind of
+output. These attributes are not available in DITA topics; individual
+topics, once separated from the high-level structures and dependencies
+associated with a particular kind of output, should be entirely reusable regardless
+of the intended output format. The @collection-type and @linking attributes
+affect how related links are generated for topics that are referenced
+in the DITA map.</p><dl><dlentry>
 <dt>collection-type</dt>
 <dd>The @collection-type attribute specifies how <ph rev="1.2.1">the
-children of a &lt;topicref> element relate to their parent and each
-other. This attribute, which is set on the parent element, typically
+children of a &lt;topicref> element relate to their parent and to
+each other. This attribute, which is set on the parent element, typically
 is used by processors to determine how to generate navigation links
 in the rendered topics. For example, a @collection-type value of "sequence"
 indicates that children of the specifying &lt;topicref> element represent
 an ordered sequence of topics; processors might add numbers to the
-list of children topics or generate next/previous links for online
-presentation.</ph> Where the @collection-type attribute is available
-on elements that cannot directly contain elements (such as &lt;reltable>
-or &lt;relcolspec>), the behavior of the attribute is reserved for
-future use.</dd>
+list of child topics or generate next/previous links for online presentation.</ph> Where
+the @collection-type attribute is available on elements that cannot
+directly contain elements (such as &lt;reltable> or &lt;relcolspec>),
+the behavior of the attribute is reserved for future use.</dd>
 </dlentry><dlentry>
 <dt>linking</dt>
 <dd><p><!--<draft-comment>Per Jeff Ogden comment 2007/01/22: updated list of
@@ -68,15 +76,16 @@ Would need to be careful with wording - nice to have common linking
 patterns but don't want to limit implementers</draft-comment>--><!--<draft-comment author="Kristen James Eberlein" time="16 June 2009">Michael,
 what did you have in mind here? </draft-comment>-->By default, the
 relationships between the topics that are referenced in a map are
-reciprocal. :<ul>
-<li>Children topics link to parent topics and vice versa</li>
-<li>Next and previous topics in a sequence link to each other</li>
-<li>Topics in a family link to their sibling topics</li>
+reciprocal:<ul>
+<li>Child topics link to parent topics and vice versa.</li>
+<li>Next and previous topics in a sequence link to each other.</li>
+<li>Topics in a family link to their sibling topics.</li>
 <li>Topics referenced in the table cells of the same row in a relationship
-table link to each other</li>
-</ul>This default behavior can be modified by using the @linking attribute,
+table link to each other.</li>
+</ul></p><p>This behavior can be modified by using the @linking attribute,
 which enables an author or information architect to specify how a
-topic should participate in a relationship:<dl><dlentry>
+topic should participate in a relationship. The following values are
+valid:<dl><dlentry>
 <dt>linking="none" </dt>
 <dd>Specifies that the topic does not exist in the map for the purposes
 of calculating links.</dd>
@@ -103,54 +112,58 @@ links are a function of the presentation style that is determined
 by the processor.</p></dd>
 </dlentry><dlentry>
 <dt>toc</dt>
-<dd>Authors can exclude entries from navigation output (such as an
-online table of contents, or a Web site map) by using the @toc attribute.
-By default, &lt;topicref> hierarchies are included in navigation output;
-relationship tables are excluded.</dd>
+<dd>Specifies whether topics are excluded from navigation output,
+such as a Web site map or an online table of contents. By default, &lt;topicref>
+hierarchies are included in navigation output; relationship tables
+are excluded.</dd>
 </dlentry><dlentry>
 <dt>navtitle</dt>
 <dd><ph rev="1.2.1">Authors can use the @navtitle attribute to specify
 a navigation title (that is, a shorter version of the title for use
 in the navigation).</ph> By default, the @navtitle attribute is ignored;
-it serves only to help the author keep track of the title of the topic.<note
-id="deprecated_navtitle_attribute" rev="1.2.1">The @navtitle attribute
-is deprecated in favor of the &lt;navtitle> element. When both a &lt;navtitle>
-element and a navtitle attribute are specified, the &lt;navtitle>
-element should be used.</note></dd>
+it serves only to help the DITA map author keep track of the title
+of the topic.<note id="deprecated_navtitle_attribute" rev="1.2.1">The
+@navtitle attribute is deprecated in favor of the &lt;navtitle> element.
+When both a &lt;navtitle> element and a navtitle attribute are specified,
+the &lt;navtitle> element should be used.</note></dd>
 </dlentry><dlentry>
 <dt>locktitle</dt>
-<dd rev="1.2.1">Authors can set the @locktitle attribute to "yes."
-This specifies that processors should use the content of the &lt;navtitle>
-element or the @navtitle attribute for a navigation title.<note
-conref="#dita_spec_23_common/deprecated_navtitle_attribute"></note></dd>
+<dd rev="1.2.1">Specifies whether processors should use the content
+of the &lt;navtitle> element or the @navtitle attribute for a navigation
+title.<note conref="#dita_spec_23_common/deprecated_navtitle_attribute"></note></dd>
 </dlentry><dlentry>
-<dt>print, search</dt>
-<dd>Authors can set attributes on a &lt;topicref> to indicate whether
-the topic should be included in printed output and search indexes.</dd>
+<dt>print</dt>
+<dd>Specifies whether the topic should be included in printed output</dd>
+</dlentry><dlentry>
+<dt>search</dt>
+<dd> Specifies whether the topic should be included in search indexes.</dd>
 </dlentry><dlentry>
 <dt>chunk</dt>
-<dd><ph rev="1.2.1">Authors can use the @chunk attribute to specify
-that either multi-topic files are transformed into smaller files (for
-example, individual HTML files for each DITA topic) or multiple individual
-topics are combined into a single file. When the @chunk attribute
-is specified on a &lt;topicref> element, the processor generates a
-new set of DITA topics that are chunked; these chunked files then
-are used as the input for the final processing.</ph> Specifying a
-value for the @chunk attribute on a &lt;map> element establishes chunking
-behavior that applies to the entire map, unless overridden by @chunk
-attributes set on more specific elements in the DITA map. For a detailed
-description of the @chunk attribute and its usage, see <xref
-href="chunking.dita"></xref>.</dd>
+<dd rev="1.3.1">Specifies that the processor generates an interim
+set of DITA topics that are used as the input for the final processing.
+This can produce the following output results:<ul>
+<li>Multi-topic files are transformed into smaller files, for example,
+individual HTML files for each DITA topic.</li>
+<li>Individual DITA topics are combined into a single file.</li>
+</ul>Specifying a value for the @chunk attribute on a &lt;map> element
+establishes chunking behavior that applies to the entire map, unless
+overridden by @chunk attributes set on more specific elements in the
+DITA map. For a detailed description of the @chunk attribute and its
+usage, see <xref href="chunking.dita"></xref>.</dd>
 </dlentry><dlentry>
 <dt>copy-to</dt>
-<dd><p>Authors can use the @copy-to attribute to specify that (when
-transformed) a duplicate version of the topic is created. <ph rev="1.2.1">This
-duplicate version can be either literal or virtual.</ph> The value
-of the @copy-to attribute specifies the <ph rev="1.2.1">uniform resource
-identifier (URI) by which the topic can be referenced by a @conref
-attribute, &lt;topicref> element, or &lt;xref> element.</ph> For information
-on how the @copy-to attribute can be used with the @chunk attribute,
-see <xref href="chunking.dita"></xref>.</p><p><draft-comment
+<dd><p>Specifies whether a duplicate version of the topic is created
+when it is transformed.  <ph rev="1.2.1">This duplicate version can
+be either literal or virtual.</ph> The value of the @copy-to attribute
+specifies the <ph rev="1.2.1">uniform resource identifier (URI) by
+which the topic can be referenced by a @conref attribute, &lt;topicref>
+element, or &lt;xref> element.</ph> <ph rev="1.3.1">The duplication
+is a convenience for output processors that use the URI of the topic
+to generate the base address of the output. The @keys and @keyref
+attributes provide an alternative mechanism; they enable references
+to topics in specific-use contexts without making copies.</ph><?Pub
+Caret1?></p><p> For information on how the @copy-to attribute can
+be used with the @chunk attribute, see <xref href="chunking.dita"></xref>.</p><p><draft-comment
 author="Kristen James Eberlein" time="24 August 2009">Review suggestion
 from Elliot Kimber:<p>"In general, copy-to is a convenience for output
 processors that, by default, map topics to result components one-to-one,
@@ -168,10 +181,10 @@ is needed even now that we have keys and @keyref? See discussion at <xref
 href="http://wiki.oasis-open.org/dita/ditaMaps" scope="external"></xref>.</p></draft-comment></p></dd>
 </dlentry><dlentry rev="1.2">
 <dt>processing-role</dt>
-<dd><ph rev="1.2.1">The @processing-role attribute specifies whether
-the topic or map referenced should be processed normally or should
-be treated as a resource that is only included in order to resolve
-key or content references.</ph><dl><dlentry>
+<dd><ph rev="1.2.1">Specifies whether the topic or map referenced
+should be processed normally or treated as a resource that is only
+included in order to resolve key or content references.</ph><dl>
+<dlentry>
 <dt>processing-role="normal"</dt>
 <dd>The topic is a readable part of the information set. It is included
 in navigation and search results. This is the default value for the &lt;topicref>
@@ -190,8 +203,8 @@ attributes work in a relationship table</ph></title><!--<draft-comment author="K
 moved the following content from the &lt;dlentry> about linking. Does
 this content duplicate anything currently in the lang spec? If so,
 the material should be reused.</draft-comment>--><p>The following
-code sample provides an example of how linkages are defined in a DITA
-map:<fig><title>Simple linking example</title>
+example illustrates how linkages are defined in a DITA map:<fig><title>Simple
+linking example</title>
 <codeblock>&lt;topicref href="A.dita" collection-type="sequence">
   &lt;topicref href="A1.dita"/>
   &lt;topicref href="A2.dita"/>
@@ -202,9 +215,8 @@ map:<fig><title>Simple linking example</title>
     &lt;relcell>B.dita&lt;/relcell>
   &lt;/relrow>
 &lt;/reltable></codeblock>
-<p>When the output is generated, the topics contain the following
-linkages:</p>
-<dl><dlentry>
+</fig></p><p>When the output is generated, the topics contain the
+following linkages:<dl><dlentry>
 <dt>A</dt>
 <dd>Links to A1, A2 as children</dd>
 <dd>Links to B as related</dd>
@@ -219,10 +231,9 @@ linkages:</p>
 </dlentry><dlentry>
 <dt>B</dt>
 <dd>Links to A as related</dd>
-</dlentry></dl>
-</fig></p><p>The following code sample provides an example of how
-setting the @linking attribute can change the default behavior:<fig>
-<title>Linking example with the linking attribute</title>
+</dlentry></dl></p><p>The following example illustrates how setting
+the @linking attribute can change the default behavior:<fig><title>Linking
+example with the linking attribute</title>
 <codeblock>&lt;topicref href="A.dita" collection-type="sequence">
   &lt;topicref href="B.dita" linking="none"/>
   &lt;topicref href="A1.dita"/>
@@ -254,4 +265,4 @@ following linkages:<dl><dlentry>
 </dlentry></dl></p></example>
 </conbody>
 </concept>
-<?Pub *0000012853?>
+<?Pub *0000013663?>
