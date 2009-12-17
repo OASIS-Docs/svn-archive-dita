@@ -2,6 +2,7 @@
 <!--Arbortext, Inc., 1988-2008, v.4002-->
 <!DOCTYPE reference PUBLIC "-//OASIS//DTD DITA Reference//EN"
  "reference.dtd">
+<?Pub Sty _display FontColor="red"?>
 <?Pub Inc?>
 <reference id="topicmetainheritance" rev="1.1" xml:lang="en-us">
 <title>Topicmeta elements</title>
@@ -9,7 +10,9 @@
 elements that authors can use to declare metadata. These metadata
 elements have an effect on the parent &lt;topicref> element, any children &lt;topicref>
 elements, and – if a direct child of the &lt;map> element – on the
-map as a whole.</shortdesc><draft-comment author="Kristen James Eberlein"
+map as a whole.</shortdesc></abstract>
+<refbody>
+<section><draft-comment author="Kristen James Eberlein"
 time="17 September 2009">Here is an exchange from the first review
 that has not been addressed:<p> [Paul] Does the &lt;audience> supplement
 or override like-named audience? In other words is it a wholesale
@@ -52,13 +55,13 @@ attribute. If there were several &lt;audience> elements with the same
 about an &lt;audience> element in a map’s metadata overriding or augmenting
 similar &lt;audience>. However, I don’t think any more needs to be
 said other than whether these &lt;audience> elements would appear
-in the topics or not. Hopefully that makes more sense. Thanks.</p></draft-comment></abstract>
-<refbody>
-<section><p> In general, specifying metadata in a &lt;topicmeta> element
-is equivalent to specifying it in the topic; however, specifying the
-metadata at the map level enables the topic to be reused in other
-maps where the metadata does not apply. Many items in the &lt;metadata>
-element also cascade to nested &lt;topicref> elements within the map.</p><p><!--<draft-comment>Jeff OGden 2007/01/22: Are there other elements and
+in the topics or not. Hopefully that makes more sense. Thanks.</p></draft-comment><p>In
+general, specifying metadata in a &lt;topicmeta> element is equivalent
+to specifying it in the &lt;prolog> element of a referenced topic.
+The value of specifying the metadata at the map level is that the
+topic then can be reused in other maps where different metadata might
+apply. Many items in the &lt;metadata> element also cascade to nested &lt;topicref>
+elements within the map. See <xref href="dita_spec_23_mapinher.dita"></xref>.</p><p><!--<draft-comment>Jeff OGden 2007/01/22: Are there other elements and
 attributes that inherit values beyond the map elements/attributes
 described earlier and the metadata elements and attributes described
 here?  xml:lang?  dir?  translate?  format, scope, and type on link,
@@ -69,27 +72,27 @@ the need to reorganize the metadata topics to provide a single cohesive
 chapter on metadata - to look at for 1.2</draft-comment><draft-comment
 author="Kristen James Eberlein" time="16 June 2009">Has this version
 of the arch spec accomplished what Michael P. suggested in the above
-draft comment?</draft-comment>--><?Pub Caret?>For each element that
-can be contained in the &lt;topicmeta> element, the following table
-addresses the following questions:<dl><dlentry>
-<dt>How does it apply to the topic referenced?</dt>
-<dd>This describes how the metadata in a &lt;topicref> element interacts
-with the specified topic. In most cases, the properties are additive, <i>within
-the current context</i>. For example, when an audience is set to "user"
-within a &lt;topicref> element, this means that the audience for the
-specified topic is "user" when viewed within this context. This is
-in addition to any audience values that are specified within the topic;
-it does not apply to the topic when it is viewed in other contexts.</dd>
+draft comment?</draft-comment>-->For each element that can be contained
+in the &lt;topicmeta> element, the following table addresses the following
+questions:<dl><dlentry>
+<dt>How does it apply to the topic?</dt>
+<dd rev="1.2.3">This column describes how the metadata specified within
+the &lt;topicmeta> element interacts with the metadata specified in
+the topic. In most cases, the properties are additive. For example,
+when the &lt;audience> element is set to "user" at the map level,
+the value "user" is added during processing to any audience metadata
+that is specified within the topic.</dd>
 </dlentry><dlentry>
 <dt>Does it cascade to other topics in the map?</dt>
-<dd>This indicates whether the specified meta value cascades to nested &lt;topicref>
-elements. For example, setting the &lt;audience> element to "user"
-implicitly means that other &lt;topicref> elements within that branch
-of the map also have an &lt;audience> element set to "user". Elements
-such as &lt;linktext>, which can apply only to the specified target,
-do not cascade.</dd>
+<dd rev="1.2.3">This column indicates whether the specified metadata
+value cascades to nested &lt;topicref> elements. For example, when
+an &lt;audience> element is set to "user" at the map level, all child
+&lt;topicref> elements implicitly have an &lt;audience> element set
+to "user" also. Elements which can apply only to the specific &lt;topicref>
+element, such as &lt;linktext>, do not cascade.</dd>
 </dlentry><dlentry>
-<dt>What is the purpose when specified at the map level?</dt>
+<dt rev="1.2.3">What is the purpose when specified on the &lt;map>
+element?</dt>
 <dd>The map element allows metadata to be specified for the entire
 map. This column describes what effect, if any, an element has when
 specified at this level.</dd>
@@ -106,7 +109,8 @@ a site map/home page</draft-comment><draft-comment>MP: when there
 is a site map - leaving as-is for now.</draft-comment><draft-comment>MP:
 one more comment of my own - we need to allow draft-comment in more
 places, like between table rows, and directly in a topic body (without
-requiring a &lt;p> container that would force whitespace on output).</draft-comment>--></section>
+requiring a &lt;p> container that would force whitespace on output).</draft-comment>--><?Pub
+Caret?></section>
 <table><title>Topicmeta elements and their properties</title>
 <tgroup cols="4"><colspec colname="col1" colwidth="45*"/><colspec
 colname="col2" colwidth="117*"/><colspec colname="COLSPEC0"
@@ -114,10 +118,9 @@ colwidth="117*"/><colspec colname="COLSPEC1" colwidth="117*"/>
 <thead>
 <row valign="bottom">
 <entry colname="col1">Element</entry>
-<entry colname="col2">How does it apply to the topic referenced?</entry>
-<entry colname="COLSPEC0">Does it cascade to children &lt;topicref>
-elements?</entry>
-<entry colname="COLSPEC1">What is the purpose when set at the &lt;map>
+<entry colname="col2">How does it apply to the topi?</entry>
+<entry colname="COLSPEC0">Does it cascade to child &lt;topicref> elements?</entry>
+<entry colname="COLSPEC1">What is the purpose when set on the &lt;map>
 element?</entry>
 </row>
 </thead>
@@ -264,4 +267,4 @@ specified</entry>
 </table>
 </refbody>
 </reference>
-<?Pub *0000012860?>
+<?Pub *0000012890?>
