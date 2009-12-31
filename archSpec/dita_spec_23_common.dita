@@ -6,30 +6,11 @@
 <?Pub Inc?>
 <concept id="dita_spec_23_common" rev="1.1" xml:lang="en-us">
 <title><ph rev="1.2.1">DITA map attributes</ph></title>
-<abstract><shortdesc><ph rev="1.2.1">DITA maps and DITA topics share
-many common metadata attributes</ph>; however, DITA maps also have
-additional attributes that are designed to control the way that relationships
-are interpreted for different output purposes.</shortdesc></abstract>
+<abstract><shortdesc>DITA maps have unique attributes that are designed
+to control the way that relationships are interpreted for different
+output purposes. In addition, DITA maps share many metadata and linking
+attributes with DITA topics.</shortdesc></abstract>
 <conbody>
-<section id="sharedatt"><title>Attributes shared by DITA maps and
-DITA topics</title><p>The following metadata and reuse attributes
-are used by both DITA maps and DITA topics:<ul>
-<li>product, platform, audience, otherprops, rev, status, importance,
-xml:lang, translate</li>
-<li>id, conref</li>
-<li>props, base</li>
-<li rev="1.2.1">dir, search</li>
-</ul>DITA maps also use many of the following attributes that are
-used with &lt;link> or &lt;xref> elements in DITA topics:<ul>
-<li>format</li>
-<li>href</li>
-<li rev="1.2">keyref</li>
-<li>scope</li>
-<li>type</li>
-<li>query</li>
-</ul></p><p>When new attributes are specialized off of @props or @base
-as a domain, they may be incorporated into both map and topic structural
-types.</p></section>
 <section><title>Attributes unique to DITA maps</title><p>Because DITA
 maps might encode structures that are specific to a particular medium
 or output (for example, Web pages or printed books), DITA maps contain
@@ -81,7 +62,9 @@ reciprocal:<ul>
 <li>Next and previous topics in a sequence link to each other.</li>
 <li>Topics in a family link to their sibling topics.</li>
 <li>Topics referenced in the table cells of the same row in a relationship
-table link to each other.</li>
+table link to each other. <ph rev="1.2.3">A topic referenced within
+a table cell does not (by default) link to other topics referenced
+in the same table cell.</ph></li>
 </ul></p><p>This behavior can be modified by using the @linking attribute,
 which enables an author or information architect to specify how a
 topic should participate in a relationship. The following values are
@@ -119,9 +102,9 @@ are excluded.</dd>
 </dlentry><dlentry>
 <dt>navtitle</dt>
 <dd><ph rev="1.2.1">Specifies a navigation title. This is a shorter
-version of the title that is used in the navigation only.</ph><?Pub
-Caret1?> By default, the @navtitle attribute is ignored; it serves
-only to help the DITA map author keep track of the title of the topic.<note
+version of the title that is used in the navigation only.</ph> By
+default, the @navtitle attribute is ignored; it serves only to help
+the DITA map author keep track of the title of the topic.<note
 id="deprecated_navtitle_attribute" rev="1.2.1">The @navtitle attribute
 is deprecated in favor of the &lt;navtitle> element. When both a &lt;navtitle>
 element and a navtitle attribute are specified, the &lt;navtitle>
@@ -178,7 +161,15 @@ being handled more elegantly by keys and the @keyref attribute? Should
 the @copy-to attribute be deprecated in favor of using keys? Should
 this include more information about how and when the @copy-to attribute
 is needed even now that we have keys and @keyref? See discussion at <xref
-href="http://wiki.oasis-open.org/dita/ditaMaps" scope="external"></xref>.</p></draft-comment></p></dd>
+href="http://wiki.oasis-open.org/dita/ditaMaps" scope="external"></xref>.<draft-comment
+author="Kristen James Eberlein" time="31 December 2009">Review #3
+comment by Michael Priestley on 17 December 2009<p>"For @copy-to -
+in response to Eliot's draft comment asking if we should deprecate
+copy-to in favor of keyref - definitely not. I don't understand the
+comment about usage-specific referencing - i.e. I don't understand
+what scenario for copy-to keyref replaces - but it certainly leaves
+all the normal scenarios for copy-to, which keyref does not affect
+or replace."</p></draft-comment></p></draft-comment></p></dd>
 </dlentry><dlentry rev="1.2">
 <dt>processing-role</dt>
 <dd><ph rev="1.2.1">Specifies whether the topic or map referenced
@@ -198,12 +189,31 @@ element.</dd>
 </dlentry></dl>If the @processing-role attribute is not specified
 locally, the value cascades from the <ph rev="1.2.1">closest ancestor</ph>.</dd>
 </dlentry></dl></section>
+<section id="sharedatt"><title>Attributes shared by DITA maps and
+DITA topics</title><p><ph rev="1.2.3">The following metadata and reuse
+attributes are used by both DITA maps and DITA topics:</ph><ul>
+<li>product, platform, audience, otherprops, rev, status, importance</li>
+<li rev="1.2.3">dir, xml:lang, translate</li>
+<li>id, conref, conrefend, conkeyref,, conaction</li>
+<li>props, base</li>
+<li rev="1.2.1">, search</li>
+</ul>DITA maps also use many of the following attributes that are
+used with &lt;link> or &lt;xref> elements in DITA topics:<ul>
+<li>format</li>
+<li>href</li>
+<li rev="1.2">keyref</li>
+<li>scope</li>
+<li>type</li>
+<li>query</li>
+</ul></p><p>When new attributes are specialized off of @props or @base
+as a domain, they may be incorporated into both map and topic structural
+types.</p></section>
 <example><title><ph rev="1.2">How the collection-type and linking
 attributes work in a relationship table</ph></title><!--<draft-comment author="Kristen James Eberlein" rev="16 June 2009">I
 moved the following content from the &lt;dlentry> about linking. Does
 this content duplicate anything currently in the lang spec? If so,
 the material should be reused.</draft-comment>--><p>The following
-example illustrates how linkages are defined in a DITA map:<fig><title>Simple
+example illustrates how linkage is defined in a DITA map:<fig><title>Simple
 linking example</title>
 <codeblock>&lt;topicref href="A.dita" collection-type="sequence">
   &lt;topicref href="A1.dita"/>
@@ -211,12 +221,12 @@ linking example</title>
 &lt;/topicref>
 &lt;reltable>
   &lt;relrow>
-    &lt;relcell>A.dita&lt;/relcell>
-    &lt;relcell>B.dita&lt;/relcell>
+    <ph rev="1.2.3"><?Pub Caret?>&lt;relcell>&lt;topicref href="A.dita"/>&lt;/relcell>
+    &lt;relcell>&lt;topicref href="B.dita"/>&lt;/relcell></ph>
   &lt;/relrow>
 &lt;/reltable></codeblock>
 </fig></p><p>When the output is generated, the topics contain the
-following linkages:<dl><dlentry>
+following linkage:<dl><dlentry>
 <dt>A</dt>
 <dd>Links to A1, A2 as children</dd>
 <dd>Links to B as related</dd>
@@ -241,12 +251,12 @@ example with the linking attribute</title>
 &lt;/topicref>
 &lt;reltable>
   &lt;relrow>
-    &lt;relcell>A.dita&lt;/relcell>
-    &lt;relcell linking="sourceonly">B.dita&lt;/relcell>
+    <ph rev="1.2.3">&lt;relcell>&lt;topicref href="A.dita"/>&lt;/relcell>
+    &lt;relcell linking="sourceonly">&lt;topicref href="B.dita"/>&lt;/relcell></ph>
   &lt;/relrow>
 &lt;/reltable></codeblock>
 </fig></p><p>When the output is generated, the topics contain the
-following linkages:<dl><dlentry>
+following linkage:<dl><dlentry>
 <dt>A</dt>
 <dd>Links to A1, A2 as children</dd>
 <dd>Does not link to B as a child or related topic</dd>
@@ -265,4 +275,4 @@ following linkages:<dl><dlentry>
 </dlentry></dl></p></example>
 </conbody>
 </concept>
-<?Pub *0000013630?>
+<?Pub *0000014467?>
