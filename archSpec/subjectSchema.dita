@@ -1,11 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!--Arbortext, Inc., 1988-2008, v.4002-->
 <!DOCTYPE concept PUBLIC "-//OASIS//DTD DITA Concept//EN"
  "http://docs.oasis-open.org/dita/v1.1/OS/dtd/concept.dtd">
 <concept id="conceptId" xml:lang="en-us">
- <?Pub Caret1?>
  <title>Subject Scheme maps</title>
- <shortdesc>A subject schema map enables adopters  to create custom controlled values to manage
+ <shortdesc>A subject scheme map enables adopters to create custom controlled values to manage
   metadata attributes for an organization or a project without having to write a DITA
   specialization.</shortdesc>
  <conbody>
@@ -19,43 +17,110 @@
    scheme map, an information architect can define a list of these audience value. Authoring tools
    may use these lists of controlled values to provide value lists from which authors may select
    values when they are entering metadata. </p>
-  <p>If controlled values for a metadata attribute are defined using the subject schema, tools can
-   give an organization a list of readable labels, a hierarchy of values to simplify selection, and
-   a shared definition of the value.</p>
+  <p>If controlled values for a metadata attribute are defined using the subject scheme map, tools
+   can give an organization a list of readable labels, a hierarchy of values to simplify selection,
+   and a shared definition of the value.</p>
   <p>Controlled values may be used to classify content for filtering and flagging at build time.
-   They may also be used for retrieval and traversal of the content a run time if information
+   They may also be used for retrieval and traversal of the content at run time if information
    viewers that provide such functionality are available.</p>
-  <p>Tools may validate controlled values for attributes by reference to the subject schema.</p>
+  <p>Tools may validate controlled values for attributes by reference to the subject scheme map. As
+   with all key definitions and references, the reference must appear in the highest map that makes
+   use of the controlled values.</p>
   <section>
    <title>Defining a list of controlled values</title>
    <p>A specialized DITA map, &lt;subjectScheme> is used to define a collection of controlled
     values. Each controlled value is defined using a specialized topic reference, called
     &lt;subjectdef>. The &lt;subjectdef> is used to define both a category and a list of controlled
     values. The top-level &lt;subjectdef> defines the category and the children define the
-    controlled values. The following example illustrated the use of &lt;subjectdef> to define
+    controlled values. The following example illustrates the use of &lt;subjectdef> to define
     controlled values for a group of
-    users<codeblock>&lt;subjectScheme>
+    users:<codeblock>&lt;subjectScheme>
+&lt;!-- Pull in a scheme that defines audience user values -->
     &lt;subjectdef keys="users">
         &lt;subjectdef keys="therapist">
         &lt;subjectdef keys="oncologist">
         &lt;subjectdef keys="physicist">
         &lt;subjectdef keys="radiologist">
     &lt;/subjectdef>
-...
+
+ &lt;!-- Define an enumeration of the audience attribute, equal to
+       each value in the users subject. This makes the following values
+       valid for the audience attribute: therapist, oncologist, physicist, radiologist -->
+     &lt;enumerationdef>
+         &lt;attributedef name="audience"/>
+         &lt;subjectdef keyref="users"/>
+     &lt;/enumerationdef>...
 &lt;/subjectScheme></codeblock></p>
    <p>An optional default value may be provided by defining a &lt;defaultSubject>. A more readable
     value name may be provided using &lt;navtitle> in association with each key definition and a
     definition included using &lt;shortdesc> element within a &lt;topicmeta> element in the
     &lt;subjectdef> element.</p>
-   <p>Addiitonal subject definitions may be linked to the &lt;subjectdef> element using the
-    &lt;href> element.</p>
+   <p>An enumeration may be defined with hierarchical levels by nesting subject definitions. If
+    filtering or flagging excludes "therapist" and does not explicity identify "novice", processing
+    should apply filtering to all subsets of therapist. If filtering includes "novice" but does not
+    explicity exclude "therapist", processing should include the general therapist content because
+    it applies to "novice". If flagging explicity includes "therapist" but is not set explicity for
+    "novice", processing should apply the "therapist" flag to the "novice" content as a special type
+    of
+    therapist.<codeblock>&lt;subjectScheme>
+    &lt;subjectdef keys="users">
+        &lt;subjectdef keys="therapist">
+            &lt;subjectdef keys="novice"/>
+            &lt;subjectdef keys="expert"/>
+        &lt;/subjectdef>
+        &lt;subjectdef keys="oncologist">
+        &lt;subjectdef keys="physicist">
+        &lt;subjectdef keys="radiologist">
+    &lt;/subjectdef></codeblock></p>
+   <p>Additional subject definitions may be linked to the &lt;subjectdef> element using the
+    &lt;href> element. These definitions may help to clarify the meaning of a value, especially when
+    different parts of an organization may use the same term differently. An editor may support
+    drilling down to the subject definition topic for a detailed explanation of the subject. DITA
+    output formatting may produce a help file, PDF, or other readable catalog for understand the
+    controlled values.</p>
   </section>
   <section>
    <title>Binding controlled values to an attribute</title>
    <p>The &lt;enumerationdef> element binds the set of controlled values to a particular metadata
-    attribute. For example, the group of users defined in the example would be linked to the
+    attribute. For example, the group of users defined in the example is associated with the
     @audience attribute. </p>
+   <p>An enumeration can specify an empty category without children. In this case, no value is valid
+    for the attribute. </p>
+  </section>
+  <section>
+   <title>Binding multiple categories to a single attribute</title>
+   <p>Multiple categories can be bound to single attribute, such as @otherprops to allow for
+    additional sets of controlled values beyond those allowed by the standard conditional processing
+    attributes.<codeblock>&lt;subjectScheme>
+    &lt;subjectdef keys="users">
+        &lt;subjectdef keys="therapist">
+        &lt;subjectdef keys="oncologist">
+        &lt;subjectdef keys="physicist">
+        &lt;subjectdef keys="radiologist">
+    &lt;/subjectdef>
+    &lt;subjectdef keys="machinetypes" navtitle="Types of machinery">
+         &lt;subjectdef keys="large">
+         &lt;subjectdef keys="small">
+    &lt;/subjectdef>
+    &lt;enumerationdef>
+        &lt;attributedef name="audience"/>
+        &lt;subjectdef keyref="users"/>
+    &lt;/enumerationdef>
+    &lt;enumerationdef>
+        &lt;attributedef name="otherprops">
+        &lt;subjectdef keyref="machinetypes">
+    &lt;/enumerationdef>
+    &lt;/subjectScheme></codeblock></p>
+   <p>When an attribute is bound to multiple enumerations, DITA processing determines exclusion for
+    filtering based on the enumeration category rathern than on the attribute. </p>
+  </section>
+  <section>
+   <title>Validating a subject scheme</title>
+   <p>After locating the scheme, text editors may validate an attribute against the bound
+    enumeration, preventing users from entering misspelled or undefined values. A map editor may
+    validate the audience attribute in a map against the scheme. A processor may check that all
+    values listed for an attribute in a DITAval file are bound to the attribute by the scheme before
+    filtering or flagging.</p>
   </section>
  </conbody>
 </concept>
-<?Pub *0000004040?>
