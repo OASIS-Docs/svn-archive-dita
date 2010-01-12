@@ -6,21 +6,20 @@
 <reference id="reltable" xml:lang="en-us">
 <title>reltable</title>
 <shortdesc>The &lt;<keyword>reltable</keyword>&gt; element is a relationship
-table that defines relationships between topics, based on the familiar
+table that specifies relationships between topics, based on the familiar
 table model of rows (&lt;<keyword>relrow</keyword>&gt;), columns (&lt;<keyword>relheader</keyword>&gt;),
-and cells (&lt;<keyword>relcell</keyword>&gt;). The &lt;<keyword>relcell</keyword>&gt;
-elements can contain &lt;<keyword>topicref</keyword>&gt; elements,
-which are then related to other &lt;<keyword>topicref</keyword>&gt;
-elements in the same row (although not necessarily in the same cell).
-By default, the contents of a &lt;<keyword>reltable</keyword>&gt;
-element are not output for navigation or TOC purposes; they are used
-only to define relationships that can be expressed as topic-to-topic
-links.</shortdesc><?Pub Caret 100?>
+and cells (&lt;<keyword>relcell</keyword>&gt;).</shortdesc><?Pub Caret 27?>
 <prolog><metadata>
 <keywords><indexterm>reltable</indexterm><indexterm>Map elements<indexterm>reltable</indexterm></indexterm>
 </keywords>
 </metadata></prolog>
 <refbody>
+<section>By default, the contents of a &lt;<keyword>reltable</keyword>>
+element are not output for navigation or TOC purposes; they are used
+only to define relationships that can be expressed as topic-to-topic
+links. The &lt;<keyword>relcell</keyword>> elements can contain &lt;<keyword>topicref</keyword>>
+elements, which are then related to other &lt;<keyword>topicref</keyword>>
+elements in the same row (although not necessarily in the same cell).</section>
 <section>Relationship tables can be used in conjunction with hierarchies
 and groups to manage all the related links in an information set.</section>
 <section
@@ -62,8 +61,8 @@ The third cell contains two reference topics: batguano.dita and bathistory.dita.
       &lt;/relcell&gt;
     &lt;/relrow&gt;
   &lt;/reltable&gt;
-&lt;/map&gt;</codeblock><p>A table view of the tagging would look
-like this:</p><simpletable>
+&lt;/map&gt;</codeblock><p>A DITA-aware tool may represent the &lt;reltable>
+element graphically:</p><simpletable>
 <sthead>
 <stentry>type="concept"</stentry>
 <stentry>type="task"</stentry>
@@ -71,8 +70,10 @@ like this:</p><simpletable>
 </sthead>
 <strow>
 <stentry>batsonar.dita</stentry>
-<stentry>batcaring.dita, batfeeding.dita</stentry>
-<stentry>batguano.dita, bathistory.dita</stentry>
+<stentry><lines>batcaring.dita
+batfeeding.dita</lines></stentry>
+<stentry><lines>batguano.dita
+bathistory.dita</lines></stentry>
 </strow>
 </simpletable><p>On output, links should be added to topics that are
 in the same row, but not in the same cell. This allows simple maintenance
@@ -99,9 +100,11 @@ links would be as follows:<dl><dlentry>
 </dlentry><dlentry>
 <dt> bathistory.dita</dt>
 <dd>batsonar.dita, batcaring.dita, batfeeding.dita</dd>
-</dlentry></dl>Although the table may initially take some time to
-learn and manipulate, it is inherently an efficient way to manage
-these links. The table also makes it easy to see and manage patterns;
+</dlentry></dl></p><p>Although such tables may initially take some
+time to learn and manipulate, they are inherently an efficient way
+to manage these links. In particular, they increase the prospect for
+reuse among topics, because those topics do not contain context-specific
+links. A relationship table also makes it easy to see and manage patterns;
 for example, the fact that batfeeding.dita and batcaring.dita have
 the same relationships to supporting information is clear from the
 table, but would require some comparison and counting to determine
@@ -154,4 +157,4 @@ conref="../common/commonLRdefs.dita#commonLRdefs/topicref-atts-no-toc">
 </simpletable></section>
 </refbody>
 </reference>
-<?Pub *0000006525?>
+<?Pub *0000006731?>
