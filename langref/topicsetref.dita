@@ -1,4 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
+<!--Arbortext, Inc., 1988-2009, v.4002-->
 <!DOCTYPE reference PUBLIC "-//OASIS//DTD DITA Reference//EN"
  "../../../dtd/reference.dtd">
 <?Pub Sty _display FontColor="red"?>
@@ -11,30 +12,36 @@ current map or in another map.</shortdesc>
 <keywords><indexterm>topicsetref</indexterm></keywords>
 </metadata></prolog>
 <refbody>
-<section><p>When possible, applications should treat the referenced
-&lt;topicset> as an independent unit that always retains its identity.
-For example, an application that renders DITA for a dynamic navigation
-platform may generate a reusable navigation structure for each &lt;topicset>,
+<section><p>When possible, applications should treat the referenced &lt;topicset>
+as an independent unit that always retains its identity. For example,
+an application that renders DITA for a dynamic navigation platform
+may generate a reusable navigation structure for each &lt;topicset>,
 and each &lt;topicsetref> is retained as a reference to that structure.
-<?Pub Caret?>This differs slightly from conref, which makes a literal
-copy of the referenced content.</p><p>For situations that do not support
-reusing a topic set as an independent unit, such as a rendered PDF,
-applications may resolve the &lt;topicsetref> element in a manner
-similar to other &lt;topicref> elements that have the format attribute
-set to "ditamap". This may result in a new instance of the &lt;topicset>
-element.</p></section>
-<section id="contains" conref="../common/commonNavLibraryTable.dita#contentmodel-topicsetref/contains" otherprops="contains"><title>Contains</title><p>The
+This differs slightly from the processing of the conref attribute,
+which results in a literal copy of the referenced content.</p><p>For
+situations that do not support reusing a topic set as an independent
+unit, such as a rendered PDF, applications may resolve the &lt;topicsetref>
+element in a manner similar to other &lt;topicref> elements that have
+the format attribute set to "ditamap". This may result in a new instance
+of the &lt;topicset> element.</p></section>
+<section
+conref="../common/commonNavLibraryTable.dita#contentmodel-topicsetref/contains"
+id="contains" otherprops="contains"><title>Contains</title><p>The
 content model of this element may differ based on where it is used.
 Content model information is located here: <xref
 keyref="topicsetref-contains"></xref></p></section>
-<section id="containedby" conref="../common/commonNavLibraryTable.dita#contentmodel-topicsetref/containedby" otherprops="containedby"><title>Contained
-By</title><p>The parents of this element may differ based on where
-it is used. Content model information is located here: <xref
+<section
+conref="../common/commonNavLibraryTable.dita#contentmodel-topicsetref/containedby"
+id="containedby" otherprops="containedby"><title>Contained By</title><p>The
+parents of this element may differ based on where it is used. Content
+model information is located here: <xref
 keyref="topicsetref-contained-by"></xref></p></section>
 <section id="inheritance" otherprops="inheritance"><title>Inheritance</title><p>+
 map/topicref mapgroup-d/topicsetref </p></section>
 <example id="example"><title>Example</title><fig><title>Reusable chunk
 of information in a ditamap</title>
+<p>The following &lt;topicset> groups several topics that together
+make up an overview of SQL.</p>
 <codeblock>&lt;topicset id="sqlbasics" href="sqlOverview.dita">
   &lt;topicref href="sqlSelection.dita"/>
   &lt;topicref href="sqlJoin.dita"/>
@@ -43,12 +50,16 @@ of information in a ditamap</title>
 &lt;/topicset></codeblock>
 </fig><fig><title>&lt;topicsetref> element that reuses the chunk from
 within the same map</title>
+<p>In this case, another map includes the entire set of SQL Basics
+together with content related to programming with JDBC.</p>
 <codeblock>&lt;topichead navtitle="Mastering JDBC">
   <b>&lt;topicsetref href="#sqlbasics"/></b>
   &lt;topicref href="jdbcPrepare.dita"/>
   &lt;!-- ... -->
 &lt;/topichead></codeblock>
 </fig><fig><title>Result of the reuse</title>
+<p>A reader of the JDBC information will see the content integrated
+as a single unit.</p><?Pub Caret -1?>
 <codeblock>&lt;topichead navtitle="Mastering JDBC">
   &lt;topicset id="sqlbasics" href="sqlOverview.dita">
     &lt;topicref href="sqlSelection.dita"/>
@@ -206,3 +217,4 @@ conref="../common/commonLRdefs.dita#commonLRdefs/format-topicsetref">
 </simpletable></section>
 </refbody>
 </reference>
+<?Pub *0000007279?>
