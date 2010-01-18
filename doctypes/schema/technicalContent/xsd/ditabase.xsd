@@ -24,6 +24,9 @@
 <!--  UPDATES                                           -->
 <!--  2009.03.20 EAS: Added xml:lang and DITAArchVersion attribute to dita element   -->
 <!-- ============================================================= -->
+<!DOCTYPE xs:schema [ 
+    <!ENTITY taskConstraint SYSTEM "urn:oasis:names:tc:dita:xsd:strictTaskbodyConstraintMod.xsd:1.2">
+]>
 <xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema" elementFormDefault="qualified" attributeFormDefault="unqualified" xmlns:ditaarch="http://dita.oasis-open.org/architecture/2005/">
   <!-- Add the domains to the base topic XML Schema -->
   <!--  ================ TOPIC DOMAINS =====================  -->
@@ -138,29 +141,7 @@
 
   <xs:redefine schemaLocation="urn:oasis:names:tc:dita:xsd:taskMod.xsd:1.2" >
     
-    <!-- ===== CONTENTS OF strictTaskbodyConstraint.xsd === START  ===== -->
-     <xs:group name="taskPreStep">
-      <xs:sequence>
-        <xs:choice> 
-        <xs:sequence>
-          <xs:group ref="prereq"  minOccurs="0"/>
-          <xs:group ref="context"  minOccurs="0"/>
-        </xs:sequence>
-      </xs:choice>
-      </xs:sequence>
-    </xs:group>
-
-    <xs:group name="taskPostStep">
-      <xs:sequence>
-        <xs:sequence>
-          <xs:group ref="result"  minOccurs="0"/>
-          <xs:group ref="example"  minOccurs="0"/>
-          <xs:group ref="postreq"  minOccurs="0"/>
-        </xs:sequence>
-        </xs:sequence>
-    </xs:group>
-    
-    <!-- ===== CONTENTS OF strictTaskbodyConstraint.xsd === END  ===== -->
+    &taskConstraint;
     
     <xs:group name="task-info-types">
       <xs:choice>
