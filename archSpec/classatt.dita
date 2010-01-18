@@ -12,7 +12,7 @@
     general and more specialized equivalents. All specialization-aware processing can be defined in
     terms of class attribute values without reference to a given element's tagname.</shortdesc>
   <conbody>
-    <p>Class attribute values <keyword>must</keyword> conform to these syntax requirements:<ul>
+    <p>Class attribute values <term>must</term> conform to these syntax requirements:<ul>
         <li>An initial "-" or "+" character followed by one or more spaces, "-" for element types
           defined in structural vocabulary modules, "+" for element types defined in domain
           modules.</li>
@@ -56,15 +56,15 @@
       mapping to the target topic type, simply use the last value of the class attribute (and assume
       that the specialized topic type is reusing some general element declarations, which only have
       mappings for the level at which they were declared).</p>
-    <p>The class attribute value <keyword>must</keyword> be declared as a default value that can be
+    <p>The class attribute value <term>must</term> be declared as a default value that can be
       overridden and is not fixed. The ability to change the class attribute becomes important for
       mapping persistence through migration: when you migrate content to a more abstract element,
       you can preserve its more specialized history in the class attribute, allowing round-tripping
       of content between more specialized and more general representations, so it can be processed
       by different applications at whichever level they understand or support.</p>
-    <p>The class attribute value <keyword>should</keyword> be declared as a default attribute value
+    <p>The class attribute value <term>should</term> be declared as a default attribute value
       in the vocabulary module that defines it rather than directly in the document instance. The
-      class attribute <keyword>should not</keyword> be modified by authors. </p>
+      class attribute <term>should not</term> be modified by authors. </p>
     <p>
       <fig>
         <title>Example structural type element with class attribute</title>
@@ -75,16 +75,16 @@
         <codeblock>&lt;wintitle class="+ topic/keyword ui-d/wintitle ">A specialized keyword&lt;/wintitle></codeblock>
       </fig>
     </p>
-    <p>When the class attribute is declared in a DTD or XSD, it <keyword>must</keyword> be declared
+    <p>When the class attribute is declared in a DTD or XSD, it <term>must</term> be declared
       with a default value. In order to support generalization round-tripping (generalizing
       specialized content into a generic form and then returning it to the specialized form) the
-      default value <keyword>must not</keyword> be fixed. This allows the generalization process to
+      default value <term>must not</term> be fixed. This allows the generalization process to
       overwrite the default values in a general document type with specialized values taken from the
       document being generalized.</p>
-    <p>When a vocabulary module declares new element types, it <keyword>must</keyword> provide a
-      class attribute for each element type it declares. The class attribute <keyword>must</keyword>
+    <p>When a vocabulary module declares new element types, it <term>must</term> provide a
+      class attribute for each element type it declares. The class attribute <term>must</term>
       include a mapping for every structural type or domain in the specialized type's ancestry, even
-      those in which no element renaming occurred. The mapping <keyword>must</keyword> start with
+      those in which no element renaming occurred. The mapping <term>must</term> start with
       the value for the base type (for example topic or map), and finish with the current element
       type. <fig>
         <title>Example attribute with intermediate value</title>
@@ -103,9 +103,9 @@
     <p>While this example is trivial, more complicated hierarchies (say, five levels deep, with
       renaming occurring at levels two and four only) make explicit intermediate values
       essential.</p>
-    <p>A vocabulary module <keyword>must not</keyword> change the class attribute for elements that
+    <p>A vocabulary module <term>must not</term> change the class attribute for elements that
       it does not specialize, but simply reuses by reference from more generic levels. For example,
-      since task, bctask, and guitask use the p element without specializing it, they <keyword>must
-        not</keyword> declare mappings for it. </p>
+      since task, bctask, and guitask use the p element without specializing it, they <term>must
+        not</term> declare mappings for it. </p>
   </conbody>
 </concept>

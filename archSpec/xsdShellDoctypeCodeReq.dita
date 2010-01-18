@@ -8,13 +8,13 @@
   xml:lang="en-us">
   <title>XSD document type shell coding requirements</title>
   <conbody>
-    <p>An XSD document type shell <keyword>must</keyword> conform to the following coding
+    <p>An XSD document type shell <term>must</term> conform to the following coding
       requirements. For an example, see the <filepath>task.xsd</filepath> schema document for the
       task document type.</p>
     <p>A shell document type integrates one or more topic types or map type modules, zero or more
       domain modules, and zero or more constraint modules. A shell XSD is organized into sections,
-      where each section contains a specific type of declaration. XSD document type shells <keyword
-        >may not</keyword> directly declare element types or attributes (except for the domains
+      where each section contains a specific type of declaration. XSD document type shells <term
+        >may not</term> directly declare element types or attributes (except for the domains
       attribute, which always reflects the details of the domains and structural types integrated by
       the shell).</p>
     <p>DITA XSDs use the XML Schema redefine feature (xs:redefine) to override base group
@@ -24,12 +24,12 @@
       file. Thus, for XSD files that define groups, the file may be included via xs:include if it is
       used without modification or via xs:redefine if any of its groups are redefined.</p>
     <p>Shell XSDs are organized into sections. Each section of the shell XSD is introduced by a
-      comment. Shells <keyword>should</keyword> use these comments to identify each section of the
-      shell. Each section <keyword>should</keyword> be present in the shell XSD, even if the section
-      contains no declarations, and <keyword>should</keyword> occur in the order they are presented
-      here. Shell XSDs <keyword>should</keyword> have an initial set of comments that describe the
+      comment. Shells <term>should</term> use these comments to identify each section of the
+      shell. Each section <term>should</term> be present in the shell XSD, even if the section
+      contains no declarations, and <term>should</term> occur in the order they are presented
+      here. Shell XSDs <term>should</term> have an initial set of comments that describe the
       shell and indicates the URNs or absolute URLs by which the shell should be referenced from
-      document instances or otherwise associated with documents. Shell XSDs <keyword>may</keyword>
+      document instances or otherwise associated with documents. Shell XSDs <term>may</term>
       use the XSD appinfo and documentation elements to contain additional documentation about the
       shell.</p>
     <dl>
@@ -37,7 +37,7 @@
         <dt>Element domain inclusions</dt>
         <dd>
           <p>The element domain inclusion section contains includes of each element domain
-            integrated by the shell. This section <keyword>should</keyword> use the comment:</p>
+            integrated by the shell. This section <term>should</term> use the comment:</p>
           <codeblock>&lt;!--  ================ ELEMENT DOMAINS =====================  --></codeblock>
           <p>For each element domain used by the map or topic type, the shell XSD must have an
             xs:include element that includes the XSD module for that domain. For
@@ -54,7 +54,7 @@
       <dlentry>
         <dt>Attribute domain inclusions</dt>
         <dd>The attribute domain inclusion section contains includes of each attribute domain
-          integrated by the shell. This section <keyword>should</keyword> use the
+          integrated by the shell. This section <term>should</term> use the
             comment:<codeblock>&lt;!--  ================ ATTRIBUTE DOMAINS =====================  --></codeblock><p
             >For each attribute domain used by the map or topic type, the shell XSD must have an
             xs:include element that includes the XSD module for that domain. For
@@ -65,18 +65,18 @@
         <dd>The group inclusion section contains includes or redefinitions of the group definitions
           for the structural types integrated in the shell. Group redefinitions are used to
           integrate domain-provided element and attribute types into base content models. This
-          section <keyword>should</keyword> use the
+          section <term>should</term> use the
             comment:<codeblock>&lt;!--  ================ GROUP DEFINITIONS =====================  --></codeblock><p
-            >For both map and topic shells, this section <keyword>must</keyword> include or redefine
+            >For both map and topic shells, this section <term>must</term> include or redefine
             the common element group, the metadata declaration group, and the table model group.
-            </p><p>For topic shells, this section <keyword>must</keyword> include or redefine the
+            </p><p>For topic shells, this section <term>must</term> include or redefine the
             group XSD for each topic type used by the shell. For example, from a shell for the task
             topic
             type:<codeblock>&lt;xs:include schemaLocation="urn:oasis:names:tc:dita:xsd:taskGrp.xsd:1.2" />
 &lt;xs:include schemaLocation="urn:oasis:names:tc:dita:xsd:metaDeclGrp.xsd:1.2"/>
 &lt;xs:include schemaLocation="urn:oasis:names:tc:dita:xsd:tblDeclGrp.xsd:1.2"/>
 &lt;xs:include schemaLocation="urn:oasis:names:tc:dita:xsd:topicGrp.xsd:1.2"/></codeblock></p><p>For
-            map shells, this section <keyword>must</keyword> include or redefine the group XSD for
+            map shells, this section <term>must</term> include or redefine the group XSD for
             each map type used by the shell (that is, the module for the specialization of map/map
             the shell uses, as well as any ancestor map types from which the shell's map element is
             specialized). For example, from the learningMap
@@ -116,8 +116,8 @@
         &lt;/xs:choice>
       &lt;/xs:group>
     &lt;/xs:redefine></codeblock></p><p>For
-            each element extended by one or more domains, the document type shell <keyword
-              >must</keyword> redefine the model group for the element to a list of alternatives
+            each element extended by one or more domains, the document type shell <term
+              >must</term> redefine the model group for the element to a list of alternatives
             including the literal name of the element and the element extension model group from
             each domain that is providing specializations. To integrate a new domain in the document
             type shell use the schema &lt;redefine&gt; mechanism to manage the number of domains
@@ -142,8 +142,8 @@
     &lt;xs:group ref=&quot;domainName-d-element&quot;/&gt;
   &lt;/xs:choice&gt; 
 &lt;/xs:group&gt;</codeblock></p><p>For
-            each attribute extended by one or more domains, the document type shell <keyword
-              >must</keyword> redefine the attribute extension model group for the attribute to a
+            each attribute extended by one or more domains, the document type shell <term
+              >must</term> redefine the attribute extension model group for the attribute to a
             list of alternatives including the literal name of the attribute and the attribute
             extension model group from each domain that is providing specializations. Attributes can
             only be specialized from props or base in DITA 1.1. To integrate a new attribute domain
@@ -164,11 +164,11 @@
       <dlentry>
         <dt>Module inclusions</dt>
         <dd>The module inclusion section includes the module XSD files for the structural types used
-          in the shell. This section <keyword>should</keyword> use the
+          in the shell. This section <term>should</term> use the
             comment:<codeblock>&lt;!-- =================  MODULE INCLUDE DEFINITION  ==================  --></codeblock><p
-            >For each map or topic type used by the shell, this section <keyword>must</keyword>
+            >For each map or topic type used by the shell, this section <term>must</term>
             include either the module XSD file for that type or a constraint module for that type .
-            It <keyword>must</keyword> also include any other module XSD files required by the topic
+            It <term>must</term> also include any other module XSD files required by the topic
             or map types, normally the common element module, meta declaration module, and table
             declaration module. For
             example:<codeblock>&lt;xs:include schemaLocation="urn:oasis:names:tc:dita:xsd:commonElementMod.xsd:1.2"/>
@@ -178,7 +178,7 @@
 &lt;xs:include schemaLocation="urn:oasis:names:tc:dita:xsd:metaDeclMod.xsd:1.2"/>
 &lt;xs:include schemaLocation="urn:oasis:names:tc:dita:xsd:topicMod.xsd:1.2" />  
 &lt;xs:include schemaLocation="urn:oasis:names:tc:dita:xsd:conceptMod.xsd:1.2" /></codeblock></p><p>The
-            document type shell <keyword>may</keyword> control how topics are allowed to nest within
+            document type shell <term>may</term> control how topics are allowed to nest within
             specific topic types by redefining the topic-type-specific info types group, named
               <codeph><varname>topictype</varname>-info-types</codeph>. The info-types group is
             declared in the module XSD file for a given topic type. For example, in a shell for the
@@ -198,7 +198,7 @@
       <dlentry>
         <dt>Domains attribute declaration</dt>
         <dd>The @domains attribute declaration section contains the declaration of the domains
-          attribute for the shell. This section <keyword>should</keyword> use the
+          attribute for the shell. This section <term>should</term> use the
             comment:<codeblock>&lt;!-- =================  DOMAINS ATTRIBUTE DECLARATION  ==================  --></codeblock><p
             >The shell must declare the @domains attribute such that the @domains attribute value
             reflects each vocabulary module and constraint module integrated by the shell. The
@@ -227,13 +227,13 @@
           subordinate topics for that topic type. Topic shells may redefine this group to change the
           effective set of allowed subordinate topics. </dd>
         <dd>The info types section contains the definition of the effective value of the info types
-          groups for topics used by the shell. This section <keyword>should</keyword> use the
+          groups for topics used by the shell. This section <term>should</term> use the
             comment:<codeblock>&lt;!-- =================  INFO TYPES DEFINITION  ==================  --></codeblock><p
-            >This section <keyword>must not</keyword> be included in map shells.</p><p>The shell
-              <keyword>must</keyword> define a model group with the name <codeph
-            >info-types</codeph>. This model group <keyword>may</keyword> define a list of allowed
+            >This section <term>must not</term> be included in map shells.</p><p>The shell
+              <term>must</term> define a model group with the name <codeph
+            >info-types</codeph>. This model group <term>may</term> define a list of allowed
             subordinate topics. If the topic type should not allow subordinate topics, then the
-            default value for the <codeph>info-types</codeph> model group <keyword>must</keyword> be
+            default value for the <codeph>info-types</codeph> model group <term>must</term> be
             defined as an empty group, as
             follows:<codeblock>&lt;xs:group name="info-types"&gt;
   &lt;xs:sequence/&gt;
