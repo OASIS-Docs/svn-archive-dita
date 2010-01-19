@@ -13,15 +13,9 @@
        You can also use that file to override any other properties set here.
     -->
 
-  <import file="${basedir}/build_dita_spec_base.xml"/>
+  <import file="${basedir}${file.separator}build_dita_spec_base.xml"/>
 
-  <property
-    name="use.ah.pdf.formatter"
-    value="true"/>
-	<!-- Set this property in your build.properties file: -->
-  <property
-    name="axf.path"
-    location="c:/Program Files/Antenna House/XSLFormatterV5"/>
+
 
   <target
     name="specmap2pdf">
@@ -29,15 +23,15 @@
     <property name="rootMapName" value="undefined-rootMapName"/>
   	<property name="args.draft" value="yes"/>
     <property name="clean.temp" value="no"/>
-  	<echo message="map=${mapDir}/${rootMapName}.ditamap"/>
-    <echo message="customization.dir=${spec.fo.plugin.dir}/Customization"/>
+  	<echo message="map=${mapDir}${file.separator}${rootMapName}.ditamap"/>
+    <echo message="customization.dir=${spec.fo.plugin.dir}${file.separator}Customization"/>
     <antcall
       target="dita2pdf2">
       <param
         name="args.input"
-        location="${mapDir}/${rootMapName}.ditamap"/>
+        location="${mapDir}${file.separator}${rootMapName}.ditamap"/>
       <param name="customization.dir"
-    	  location="${spec.fo.plugin.dir}/Customization"/>
+    	  location="${spec.fo.plugin.dir}${file.separator}Customization"/>
     	<param
         name="args.draft"
         value="${draft}"/>
@@ -46,7 +40,7 @@
         value="2"/>
       <param
         name="output.dir"
-        value="${basedir}/out/${rootMapName}"/>
+        value="${basedir}${file.separator}out${file.separator}${rootMapName}"/>
       <param
         name="dita.temp.dir"
         value="${dita.temp.dir}"/>
@@ -58,10 +52,7 @@
         value="no"/>
       <param
         name="pdf.formatter"
-        value="ah"/>
-      <param
-        name="axf.path"
-        location="${axf.path}"/>
+        value="xep"/>
       <param
         name="outer.control"
         value="quiet"/>

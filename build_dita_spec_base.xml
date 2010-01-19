@@ -13,27 +13,27 @@
   -->
 
   <property
-    file="${user.home}/.build.properties"/>
+    file="${user.home}${file.separator}.build.properties"/>
   <property
-    file="${user.home}/build.properties"/>
+    file="${user.home}${file.separator}build.properties"/>
 
   <property
     environment="env"/>
 	
 	<property name="dita-ot-dir"
-	  location="c:\DITA-OT"/>
+	  location="c:\DITA-OT1.5-M25"/>
 	
 	<property name="plugins.dir"
-	  location="${basedir}/toolkit-plugins"/>
+	  location="${basedir}${file.separator}toolkit-plugins"/>
 
-	<property name="plugin-deploy_target" location="${dita-ot-dir}/plugins"/>
+	<property name="plugin-deploy_target" location="${dita-ot-dir}${file.separator}plugins"/>
 
 	 <property name="spec.fo.plugin.name"
 	    value="org.oasis.dita.ditaspec.fo"
    />
 	
 	 <property name="spec.fo.plugin.dir"
-	    location="${plugin-deploy_target}/${spec.fo.plugin.name}"/>
+	    location="${plugin-deploy_target}${file.separator}${spec.fo.plugin.name}"/>
 	
    <property
       name="draft"
@@ -43,7 +43,7 @@
   <import
     file="${dita-ot-dir}${file.separator}build.xml"/>
   
-	<import file="${dita-ot-dir}/integrator.xml"/>
+	<import file="${dita-ot-dir}${file.separator}integrator.xml"/>
 
   <target name="deploy-toolkit-plugins" 
     description="Deploy plugins to local DITA Open Toolkit">
@@ -53,8 +53,8 @@
     <mkdir dir="${plugin-deploy_target}"/>
     <copy todir="${plugin-deploy_target}">
       <fileset dir="${plugins.dir}">
-        <include name="**/*"/>
-        <exclude name="**/CVS"/>
+        <include name="**${file.separator}*"/>
+        <exclude name="**${file.separator}CVS"/>
       </fileset>
     </copy>
     <!-- Itegrate the deployed plugins: -->
