@@ -5,11 +5,11 @@
 
 
   <xsl:param name="hwDocumentTitle">Improved glossary and terminology handling</xsl:param>
-  <xsl:param name="hwSuperTitle">An OASIS DITA Adoption TC White Paper</xsl:param>
-  <xsl:param name="hwAuthor">Tony Self</xsl:param>
-  <xsl:param name="hwBehalfOf">On behalf of the OASIS DITA Adoption Technical Committee</xsl:param>
-  <xsl:param name="hwTitlePrefix">DITA 1.2 Feature Description: </xsl:param>
-  <xsl:param name="hwReleaseDate">11 December 2009</xsl:param>
+  <xsl:param name="hwSuperTitle">An OASIS DITA Technical Committee Publication</xsl:param>
+  <xsl:param name="hwAuthor">Member of the OASIS DITA TC</xsl:param>
+  <xsl:param name="hwBehalfOf">On behalf of the OASIS DITA Technical Committee</xsl:param>
+  <xsl:param name="hwTitlePrefix"></xsl:param>
+  <xsl:param name="hwReleaseDate">19 January 2010</xsl:param>
 
 
   <xsl:include href="custom_oasis_toc.xsl"/>
