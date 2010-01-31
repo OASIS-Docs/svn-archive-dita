@@ -244,7 +244,7 @@ with those set forth herein.
         
     	<!-- must fork or catalog resolution will fail due to sharing of -->
     	<!-- resolver and catalogs with the Open Toolkit -->
-        <java classname="${fo.saxon.classname}" classpathref="project.class.path" fork="true">
+        <java classname="${fo.saxon.classname}" classpathref="project.class.path" fork="true" maxmemory="${max.java.memory}">
             <arg line='-o "${buildDir}/stage2.fo"'/>
             <arg line="${saxon.resolver.command.line}"/>
             <arg line='"${buildDir}/stage1.xml"'/>
@@ -280,7 +280,7 @@ with those set forth herein.
             catalogs="${xml.catalog.files}">
         </i18n-preprocess>
 
-        <java classname="${fo.saxon.classname}" classpathref="project.class.path" fork="true">
+        <java classname="${fo.saxon.classname}" classpathref="project.class.path" fork="true"  maxmemory="${max.java.memory}">
             <arg line='-o "${outputFile}"'/>
             <arg line="${saxon.resolver.command.line}"/>
             <arg line='"${buildDir}/stage3.fo"'/>
@@ -338,6 +338,7 @@ with those set forth herein.
 
 	<!-- run XEP -->
 	<target name="transform.fo2pdf.xep" if="use.xep.pdf.formatter">
+	    <echo message="max.java.memory=${max.java.memory}"/>
         <java classname="com.idiominc.ws.opentopic.fo.xep.Runner" 
             resultproperty="errCode" failonerror="${xep.failOnError}" 
         	fork="true"	maxmemory="${max.java.memory}">
