@@ -23,24 +23,28 @@
       rather than from a static binding created when a topic or map is authored. </p>
   </abstract>
   <conbody>
-    <section
-      id="section_8C26C1E414E34201BC1EE74AE0BB8487">
+    <section>
       <title>Defining keys </title>
-      <p>Keys are defined within maps. A key definition may be bound to DITA topics, DITA maps,
-        branches within DITA maps, non-DITA resources, and subelements of the key-defining topicref
-        itself. Although a key definition cannot be bound to an element within a topic, a key name
-        may be combined with an ID reference in a key-referencing attribute (@keyref, @conkeyref) to
-        address non-topic elements within the topic bound to the key.</p>
-      <p>A root map and its directly-addressed local-scope descendant maps establish a unique "key
-        space" within which each unique key name has exactly one binding to a set of
-          resources.<note>Maps addressed by &lt;navref> do not contribute to the key space of a map
-          tree. Maps referenced by &lt;navref> are equivalent to maps referenced with a scope of
-          "peer" or "external" and therefore need not be present or available at the time the
-          referencing map is processed for purposes of key space construction.</note>
-      </p>
-      <p>A key name is defined using the @keys attribute on a &lt;topicref&gt; element (or a
-        specialization of topicref, such as &lt;keydef&gt;). A key may be bound simultaneously to
-        several resources: </p>
+      <p>Keys are defined within maps. Key names are defined using the @keys attribute on
+        &lt;topicref&gt; elements (or specializations of topicref, such as &lt;keydef&gt;).</p>
+      <p
+        id="keyvalues">The value of the @keys attribute is one or more space separated key names.
+        Key names consist of characters that are legal in a URI. The case of key names is
+        significant. The following characters are prohibited in key names: "{", "}", "[", "]", "/",
+        "#", "?", and whitespace characters.</p>
+      <note
+        othertype="non-normative">The @keys attribute in any &lt;topicref&gt; element may be used to
+        define keys, regardless of any other purpose it may serve in the map. However, common
+        practice is to define most or all keys separately from the topic references used to
+        establish navigation hierarchies and relationships. If a separate submap is created that
+        contains only key definitions, it should have the value "resource-only" on the
+        @processing-role attribute. The standard map group vocabulary module includes the
+        &lt;keydef&gt; element, a specialization of &lt;topicref&gt; in which the value of the
+        @processing-role attribute is pre-set to "resource-only".</note>
+    </section>
+    <section>
+      <title>Key binding</title>
+      <p>A key may be bound simultaneously to several resources: </p>
       <ul
         id="ul_D044E14B3C764B4FBD3D17C993306523">
         <li
@@ -57,17 +61,25 @@
           id="li_30F92D0AC03847FC940F91207235BD0F">It is bound to the subelements of the
           &lt;topicmeta&gt; element within the key-defining element, if any are present.</li>
       </ul>
-      <p
-        id="keyvalues">The value of the @keys attribute is one or more space separated key names.
-        Key names consist of characters that are legal in a URI and must not contain the following
-        characters: "{", "}", "[", "]", "/", "#", "?", and whitespace characters. The case of key
-        names is significant.</p>
       <?Pub Caret 206?>
+    </section>
+    <section>
+      <title>Key spaces</title>
+      <p>A root map and its directly-addressed local-scope descendant maps establish a unique "key
+        space" within which each unique key name has exactly one binding to a set of
+          resources.<note>Maps addressed by &lt;navref> do not contribute to the key space of a map
+          tree. Maps referenced by &lt;navref> are equivalent to maps referenced with a scope of
+          "peer" or "external" and therefore need not be present or available at the time the
+          referencing map is processed for purposes of key space construction.</note>
+      </p>
       <p>For the purposes of determining the effective key definitions for the key space represented
         by a given root map, a map tree is determined by considering only directly-addressed,
         local-scope maps descending from the root map. The order of subordinate maps is determined
         by the document order of the topicrefs that point to them. Indirect references to maps with
         key references are necessarily ignored until after the key space is determined.</p>
+    </section>
+    <section>
+      <title>Effective key definitions</title>
       <p>For a given key there is at most one effective definition within a key space. A key
         definition is the effective definition for a given key if it is the first, in document
         order, within the map document that contains it, and is the first in the map tree in
@@ -91,14 +103,6 @@
         ultimately-addressed resources (if any).</note>
       <note>Because keys are defined in maps, all key-based processing must be done in the context
         of a root map that establishes the effective key space. </note>
-      <note>The @keys attribute in any &lt;topicref&gt; element may be used to define keys,
-        regardless of any other purpose it may serve in the map. However, common practice is to
-        define most or all keys separately from the topic references used to establish navigation
-        hierarchies and relationships. If a separate submap is created that contains only key
-        definitions, it should have the value "resource-only" on the @processing-role attribute. The
-        standard map group vocabulary module includes the &lt;keydef&gt; element, a specialization
-        of &lt;topicref&gt; in which the value of the @processing-role attribute is pre-set to
-        "resource-only".</note>
       <!--<p>Topicrefs that address subordinate maps that use @keyref  without
 a fallback           @href value or that use @conkeyref without
 a fallback           @conref value do not contribute
@@ -116,6 +120,9 @@ in the map tree in a different position than they would if
         fallback @conref value), that reference is ignored for purposes of constructing the key
         space, and the definitions in that submap consequently do not enter into the construction of
         the key space at that point.</p>
+    </section>
+    <section>
+      <title>Keys and conditional processing </title>
       <p>The effective keys for a given map may be affected by conditional processing (filtering).
         Filtering <keyword>should</keyword> be applied before determining effective key definitions.
         However, processors <keyword>may</keyword> determine effective key bindings before
@@ -135,8 +142,7 @@ in the map tree in a different position than they would if
         established for the location of the key definition rather than relative to the various
         locations of references using the key. </p>
     </section>
-    <section
-      id="section_E94FB030A7034D2BA79CA08BBC0B1981">
+    <section>
       <title>Addressing DITA resources and elements with keys</title>
       <p>For topic references, image references, and navigation link relationships (&lt;link&gt;,
         &lt;xref&gt;, and elements that take @keyref but not @href), resources may be addressed by
@@ -175,8 +181,7 @@ in the map tree in a different position than they would if
         addressed by ID. In particular, a topicref with a key reference to another topicref and a
         format value of "ditamap" is a use of the map branch rooted at the referenced topicref. </p>
     </section>
-    <section
-      id="section_0E838C322E0144FBBB882E93C7892615">
+    <section>
       <title>Processing key references</title>
       <p>When a key definition is bound to a resource addressed by @href or @keyref and does not
         specify "none" for the @linking attribute, all references to that key definition become
@@ -272,8 +277,7 @@ this error condition by leaving the key reference element empty. </p>-->
             rules for cascading, which are not affected by the use of key references.</li>
         </ul></p>
     </section>
-    <section
-      id="section_5B5D6841256C4D9FBC5DF92A8A67B42E">
+    <section>
       <title>Examples</title>
       <p>(Non normative)</p>
       <fig
