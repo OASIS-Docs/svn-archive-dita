@@ -7,12 +7,12 @@
   appearing in non-print-oriented media, such as HTML. The generation or non-generation of print and
   other forms of output can also be affected through the use of other navigation-related attributes. </shortdesc>
  <conbody>
-  <p>In DITA you can specify whether individual topics or groups of topics referenced in a DITA map
-   should be included for processing to print-oriented outputs such as the Adobe™ Portable Document
-   Format (PDF). Each topicref, topicgroup, and subordinate map element in a DITA map supports the
-   attributes @toc, @processing-role, and @print. The @print attribute supports the following
-   enumerated values, each controlling the way that print-oriented processors handle the inclusion
-   or exclusion of topics or topic groups.</p>
+  <p>The author can specify whether individual topics or groups of topics referenced in a DITA map
+   should be included for processing to print-oriented outputs such as PDF. Each map (or map
+   specialization) and topicref (or topicref specialization) in a DITA map supports the attributes
+   @toc, @processing-role, and @print. The @print attribute supports the following enumerated
+   values, each controlling the way that print-oriented processors handle the inclusion or exclusion
+   of topics or groups of topics.</p>
   <p>
    <simpletable frame="all">
     <sthead>
@@ -81,29 +81,23 @@
      <stentry>
       <p>Topics referenced by the map element derive a value for @print from the @print value of the
        referenced map element. </p>
-      <p>If the @print value for the topicref with ID <msgph>foo-topic</msgph> were <msgph
-        >no</msgph>, this map entry will not be processed for print-oriented output. </p>
+      <p>See <xref href="../common/ditauseconreftarget.dita"/> for more details on this value.</p>
      </stentry>
      <stentry>
-      <p>Topic(s) or topicgroup derive a value for @print from the @print value of the referenced
-       map element. </p>
-      <p>If the @print value for the topicref with ID <msgph>foo-topic</msgph> were <msgph
-        >no</msgph>, this map entry will not be processed for print-oriented output. </p>
+      <p>Topics referenced by the map element derive a value for @print from the @print value of the
+       referenced map element. </p>
+      <p>See <xref href="../common/ditauseconreftarget.dita"/> for more details on this value.</p>
      </stentry>
     </strow>
    </simpletable>
   </p>
-  <note>If a value for @print is not specified explicitly in a map element, but is specified in an
-   ancestor map element, it will inherit the @print value of the ancestor. If the @print value is
-   not specified on an ancestor, a default of "yes" is assumed.</note>
-  <p>The distinction between <msgph>@print="yes"</msgph> and <msgph>@print="printonly"</msgph> is
-   more semantic than functional.. Use <msgph>@print="printonly"</msgph> to identify transitional
-   topics to be included exclusively in highly contextual or linear print-oriented output.
-   Specialized processing may take advantage of the semantic. Use <msgph>@print="yes"</msgph> in
-   more general contexts. </p>
-  <p>Use the @processing-role attribute to specify whether the target content specified in a
-   subordinate map, topicref, or topicgroup should be displayed in output. Use @processing-role with
-   the value <keyword>"resource-only"</keyword> to exclude from all types of processing topics that
-   should not be processed apart from referenced content that they might contain.</p>
+  <note>If a value for @print is not specified explicitly in a map element, but is specified in a
+   map that references the map element, the @print value cascades to the referenced map. If the
+   @print value is not specified on the referencing map, a default of "yes" is assumed.</note>
+  <p>Use <msgph>@print="printonly"</msgph> to identify transitional topics to be included
+   exclusively in highly contextual or linear print-oriented output.</p>
+  <p>If the referenced topic should be excluded from all output formats, set the @processing-role
+   attribute to "resource-only" instead of using the @print attribute. Content within that topic may
+   still be referenced for display in other locations.</p>
  </conbody>
 </concept>

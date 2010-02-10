@@ -42,13 +42,15 @@
          The chunk attribute allows the map author to request that multi-topic documents be broken
          into multiple documents, and that multiple individual topics be combined into a single
          document.</shortdesc>
-      <conbody><p>Chunking is necessarily output processor specific with chunked output required for
-            some and not supported for other types of output. Chunking is also implementation
-            specific with some implementations supporting some, but not all, chunking methods, or
-            adding new implementation specific chunking methods to the standard methods described in
-            this specification. </p><p rev="1.2">The value of the chunk attribute consists of one or
-            more space delimited tokens. Tokens are defined in three general categories; it is an
-            error to use two tokens from the same category on a single topicref element.<dl>
+      <conbody>
+         <p>Chunking is necessarily output processor specific with chunked output required for some
+            and not supported for other types of output. Chunking is also implementation specific
+            with some implementations supporting some, but not all, chunking methods, or adding new
+            implementation specific chunking methods to the standard methods described in this
+            specification. </p>
+         <p rev="1.2">The value of the chunk attribute consists of one or more space delimited
+            tokens. Tokens are defined in three general categories; it is an error to use two tokens
+            from the same category on a single topicref element.<dl>
                <dlentry>
                   <dt>Selecting topics</dt>
                   <dd>These values describe what portion of a target document is referenced. Such
@@ -95,9 +97,9 @@
                                  topic must be generated in the rendered result, along with topics
                                  selected by children of this topicref. The rendition address of the
                                  generated topic is determined as defined for the copy-to attribute.
-                                 If the copy-to attribute is specified and the topicref has no id
-                                 attribute, the address of the generated topic is not required to be
-                                 predictable or consistent across rendition instances.</li>
+                                 If the copy-to attribute is not specified and the topicref has no
+                                 id attribute, the address of the generated topic is not required to
+                                 be predictable or consistent across rendition instances.</li>
                            </ul><p>For cross references to topicref elements, if the value of the
                               chunk attribute is "to-content" or is unspecified, the cross reference
                               is treated as a reference to the target topic. This provides the same
@@ -115,20 +117,21 @@
                            entry in the table of contents).</li>
                      </ul></dd>
                </dlentry>
-            </dl></p><p>Some tokens or combinations of tokens may not be appropriate for all output
-            types. When unsupported or conflicting tokens are encountered during output processing,
-            warning or error messages should be produced. Recovery from such conflicts or other
-            errors is implementation dependent. </p><p>There is no default value for the chunk
-            attribute and the chunk attribute does not inherit values from container elements,
-            meaning that the chunk value on one topicref is not passed to its children. A default
-            by-xxx policy for an entire map may be established by setting the chunk attribute on the
-            map element, which will apply to any topicref that does not specify its own by-xxx
-            policy.</p><p>When no chunk attribute values are given, chunking behavior is
-            implementation dependent and may vary for different implementations. When variations of
-            this sort are not desired, a default for a specific map may be established by including
-            a chunk attribute value on the map element. </p><p>When creating new documents via chunk
-            processing, the storage object name or identifier (if relevant) is determined as
-               follows:<ol>
+            </dl></p>
+         <p>Some tokens or combinations of tokens may not be appropriate for all output types. When
+            unsupported or conflicting tokens are encountered during output processing, warning or
+            error messages should be produced. Recovery from such conflicts or other errors is
+            implementation dependent. </p>
+         <p>There is no default value for the chunk attribute and the chunk attribute does not
+            cascade from container elements, meaning that the chunk value on one topicref is not
+            passed to its children. A default by-xxx policy for an entire map may be established by
+            setting the chunk attribute on the map element, which will apply to any topicref that
+            does not specify its own by-xxx policy.</p>
+         <p>When no chunk attribute values are given, chunking behavior is implementation dependent.
+            When variations of this sort are not desired, a default for a specific map may be
+            established by including a chunk attribute value on the map element. </p>
+         <p>When creating new documents via chunk processing, the storage object name or identifier
+            (if relevant) is determined as follows:<ol>
                <li rev="1.2">If an entire map is used to generate a single chunk (by placing
                   to-content on the map element), the name is taken from the name of the map.</li>
                <li>From the copy-to attribute, if the copy-to attribute is specified.</li>
@@ -152,25 +155,25 @@
                   <li>nested1.dita, nested2.dita, etc., each containing two topics: parent topics
                      with id N1, N2, etc., and child topics with ids N1a, N2a, etc.</li>
                   <li>ditabase.dita, with the following
-                     contents:<codeblock>&lt;dita>
-&lt;topic id="X" xml:lang="en-us">
+                     contents:<codeblock>&lt;dita xml:lang="en-us">
+&lt;topic id="X">
   &lt;title>Topic X&lt;/title>&lt;body>&lt;p>content&lt;/p>&lt;/body>
 &lt;/topic>
-&lt;topic id="Y" xml:lang="en-us">
+&lt;topic id="Y">
   &lt;title>Topic Y&lt;/title>&lt;body>&lt;p>content&lt;/p>&lt;/body>
-  &lt;topic id="Y1" xml:lang="en-us">
+  &lt;topic id="Y1">
     &lt;title>Topic Y1&lt;/title>&lt;body>&lt;p>content&lt;/p>&lt;/body>
-    &lt;topic id="Y1a" xml:lang="en-us">
+    &lt;topic id="Y1a">
       &lt;title>Topic Y1a&lt;/title>&lt;body>&lt;p>content&lt;/p>&lt;/body>
     &lt;/topic>
   &lt;/topic>
-  &lt;topic id="Y2" xml:lang="en-us">
+  &lt;topic id="Y2">
     &lt;title>Topic Y2&lt;/title>&lt;body>&lt;p>content&lt;/p>&lt;/body>
   &lt;/topic>
 &lt;/topic>
-&lt;topic id="Z" xml:lang="en-us">
+&lt;topic id="Z">
   &lt;title>Topic Z&lt;/title>&lt;body>&lt;p>content&lt;/p>&lt;/body>
-  &lt;topic id="Z1" xml:lang="en-us">
+  &lt;topic id="Z1">
     &lt;title>Topic Z1&lt;/title>&lt;body>&lt;p>content&lt;/p>&lt;/body>
   &lt;/topic>
 &lt;/topic>
@@ -221,10 +224,10 @@
                   containing topic P1 at the root. Topic N1 will be nested within P1, and N1a will
                   be nested within
                   N1.<codeblock>&lt;map chunk="by-document"> 
-   &lt;topicref href="parent1.dita" copy-to="parentchunk.dita"> 
+   &lt;topicref href="parent1.dita" chunk="to-content" copy-to="parentchunk.dita"> 
       &lt;topicref href="nested1.dita" chunk="select-branch"/> 
    &lt;/topicref> 
- &lt;/map> </codeblock></li>
+&lt;/map> </codeblock></li>
                <li>The following map will produce two output chunks. The first chunk named
                   parentchunk.xxxx will contain the topics P1, C1, C3, and GC3. The "to-content"
                   token on the reference to child2.dita causes that branch to begin a new chunk
@@ -282,7 +285,7 @@ HTML pages and as a printable PDF attached to the root HTML page. </p>--></li>
             or with future additions to the standard, implementation specific tokens should consist
             of a prefix that gives the name or an abbreviation for the implementation followed by a
             colon followed by the chunking method name. For example: “acme:level2” could be a token
-            for the Acme DITA Toolkit that requests the “level2” chunking method.
-         </section></conbody>
+            for the Acme DITA Toolkit that requests the “level2” chunking method. </section>
+      </conbody>
    </concept>
 </concept>
