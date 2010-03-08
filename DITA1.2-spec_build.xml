@@ -14,15 +14,17 @@
 <!--    Note: ${file.separator} is an Ant property that maps to a backwards     -->
 <!--          slash (\) on Windows and a forward slash (/) on UNIX and Linux.   -->
 
-  <property name="dita.dir"         value="C:${file.separator}DITA-OT1.5-M25"/>
+  <property name="dita.dir"         value="C:${file.separator}DITA-OT1.5-Test"/>
   <property name="projRoot"         value="C:${file.separator}dita"/>
   <property name="outputDir"        value="C:${file.separator}dita${file.separator}output"/>
   <property name="draftComment"     value="yes"/>
   <property name="footer"           value="${projRoot}${file.separator}resources${file.separator}draft-footer.html"/>
   <property name="pdfFormatter"     value="xep"/>
 
+  <property file="${basedir}/build.properties"/>
 
   <import file="${dita.dir}${file.separator}integrator.xml"/>
+  <import file="build_dita_spec_base.xml"/>
 
 <!--  AGGREGATED TARGETS -->
 
@@ -187,6 +189,8 @@
       <property name="transtype"        value="pdf"/>
       <property name="outer.control"    value="quiet"/>
       <property name="pdf.formatter"    value="${pdfFormatter}"/>
+      <param name="customization.dir"   location="${spec.fo.plugin.dir}/Customization"/>
+      <param name="generate.copy.outer" value="2"/>
     </ant>
   </target>
 
