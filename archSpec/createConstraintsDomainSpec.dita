@@ -2,10 +2,7 @@
 <!--Arbortext, Inc., 1988-2008, v.4002-->
 <!DOCTYPE topic PUBLIC "-//OASIS//DTD DITA Topic//EN"
  "http://docs.oasis-open.org/dita/v1.1/OS/dtd/topic.dtd">
-<topic
-  id="topic-1"
-  xml:lang="en-us"
-  rev="1.2">
+<topic id="topic-1" xml:lang="en-us" rev="1.2">
   <?Pub Caret?>
   <title>Constraints</title>
   <shortdesc>Constraint modules define additional constraints for corresponding vocabulary modules
@@ -22,65 +19,72 @@
     <author>Eliot Kimber</author>
   </prolog>
   <body>
-    <p>Each constraint integrated into a DITA document type <term>should</term> be declared in
-      the @domains attribute for each structural type integrated into the document type. </p>
-    <p>A constraint module <term>may</term> define any of the following types of
-      constraint:</p>
+    <p>Each constraint integrated into a DITA document type <term>should</term> be declared in the
+      @domains attribute for each structural type integrated into the document type. </p>
+    <p>A constraint module <term>may</term> define any of the following types of constraint:</p>
     <dl>
       <dlentry>
         <dt>Restriction of content model or attributes for an element</dt>
-        <dd>Constraint modules <term>may</term> modify base content models by removing
-          optional elements, making optional elements required, or requiring unordered elements to
-          occur is a specific sequence. Constraint modules <term>cannot</term> make required
-          elements optional or change the order of element occurrence for ordered elements.<p>For
-            example, a constraint for &lt;topic> could require &lt;shortdesc>, could remove
-            &lt;abstract> altogether, and could require that the first child of &lt;body> be &lt;p>.
-            It could not allow &lt;shortdesc> to follow &lt;prolog>.</p></dd>
+        <dd>Constraint modules <term>may</term> modify base content models by removing optional
+          elements, making optional elements required, or requiring unordered elements to occur is a
+          specific sequence. Constraint modules <term>cannot</term> make required elements optional
+          or change the order of element occurrence for ordered elements.<p>For example, a
+            constraint for &lt;topic> could require &lt;shortdesc>, could remove &lt;abstract>
+            altogether, and could require that the first child of &lt;body> be &lt;p>. It could not
+            allow &lt;shortdesc> to follow &lt;prolog>.</p></dd>
       </dlentry>
       <dlentry>
         <dt>Restriction of extension elements from a domain</dt>
-        <dd>Constraint modules for element domains <term>may</term> define a subset of the
-          base set of extension elements provided by the element domain.<p>For example, a constraint
-            on the programming domain could reduce the list of included extension elements to
-            &lt;codeph> and &lt;codeblock>.</p></dd>
+        <dd>Constraint modules for element domains <term>may</term> define a subset of the base set
+          of extension elements provided by the element domain.<p>For example, a constraint on the
+            programming domain could reduce the list of included extension elements to &lt;codeph>
+            and &lt;codeblock>.</p></dd>
       </dlentry>
       <dlentry>
         <dt>Replacement of base elements by domain extensions</dt>
-        <dd>Constraint modules <term>may</term> replace base element types with
-          domain-provided extension elements.<p>For example, a constraint module that replaces the
-            &lt;ph> element with the domain-provided elements, making &lt;ph> unavailable.</p><p>In
-            a shell document type, when integrating a domain, the base domain element may be omitted
-            from the domain extension group or parameter entity. While there is no separate content
-            model constraint declaration in this case (because the content model is configured
-            directly in the shell document type) the constraint should be declared in the @domains
-            attribute and therefore there must be a domains module file that provides the
-            constraint's contribution to the @domains attribute.</p></dd>
+        <dd>Constraint modules <term>may</term> replace base element types with domain-provided
+          extension elements.<p>For example, a constraint module that replaces the &lt;ph> element
+            with the domain-provided elements, making &lt;ph> unavailable.</p><p>In a shell document
+            type, when integrating a domain, the base domain element may be omitted from the domain
+            extension group or parameter entity. While there is no separate content model constraint
+            declaration in this case (because the content model is configured directly in the shell
+            document type) the constraint should be declared in the @domains attribute and therefore
+            there must be a domains module file that provides the constraint's contribution to the
+            @domains attribute.</p></dd>
       </dlentry>
     </dl>
-    <p>There <term>may</term> be at most one constraint module that defines the content model
-      for a given element type included in a given concrete document type. This means that
-      constraints for the same element type defined in two different constraint modules cannot be
-      aggregated together. In that case, a new constraint module must be created that reflects the
-      aggregation of the two original constraints.</p>
+    <p>There <term>may</term> be at most one constraint module that defines the content model for a
+      given element type included in a given concrete document type. This means that constraints for
+      the same element type defined in two different constraint modules cannot be aggregated
+      together. In that case, a new constraint module must be created that reflects the aggregation
+      of the two original constraints.</p>
     <section>
       <title>Constraint rules</title>
       <p>Constraint modules <term>must</term> conform to the following requirements:</p>
       <ul>
         <li>
-          <p>In the same way that designers must implement specialized content models that are at
-            least as restrictive as those of their base element types, designers
-              <term>must</term> implement constrained content models for element types that
-            are more restrictive than the unconstrained content models for the same element
-            types.</p>
+          <p><draft-comment author="sethpark" otherprops="eliot" id="comment1d">[Hamilton 4 Jan
+              2010] Constraint rules, first bullet: I would remove the first clause (In the same
+              way...) and just state the rule.</draft-comment>In the same way that designers must
+            implement specialized content models that are at least as restrictive as those of their
+            base element types, designers <term>must</term> implement constrained content models for
+            element types that are more restrictive than the unconstrained content models for the
+            same element types.</p>
         </li>
         <li>
           <p>The content model and attributes of one element type can be constrained only by one
-            constraint module included in a document type shell. Other shells may include different
-            constraint modules that restrict the same element type in different ways.</p>
+            constraint module included in a document type shell. <draft-comment author="sethpark"
+              otherprops="eliot" id="comment2d">[Hamilton 4 Jan 2010] Constraint rules, second and
+              third bullets: I would remove the second sentence in both bullet items. Isn't the
+              statement superfluous?</draft-comment>Other shells may include different constraint
+            modules that restrict the same element type in different ways.</p>
         </li>
         <li>
           <p>The list of extension element types provided by a domain module can be constrained only
-            by one constraint module included in a document type shell. Other shells may include
+            by one constraint module included in a document type shell. <draft-comment author="sethpark"
+              otherprops="eliot" id="comment2d">[Hamilton 4 Jan 2010] Constraint rules, second and
+              third bullets: I would remove the second sentence in both bullet items. Isn't the
+              statement superfluous?</draft-comment>Other shells may include
             different constraint modules that restrict the list of extension element for the same
             domain in a different way.</p>
         </li>
@@ -100,10 +104,11 @@
             constraint modules on the same vocabulary module or a base vocabulary module. This
             option is particularly useful when a designer wants to constrain base and specialized
             element types in a consistent way. The advantage of declaring the consistency is that
-            processors can take advantage of the consistency when converting document instances.<draft-comment
-              author="wek">Need to say more about what "converting document instances" means here:
-              what is the specific operation for which constraints are interesting or useful? Is
-              conversion the only meaningful type of processing?</draft-comment></p>
+            processors can take advantage of the consistency when converting document
+              instances.<draft-comment author="wek">Need to say more about what "converting document
+              instances" means here: what is the specific operation for which constraints are
+              interesting or useful? Is conversion the only meaningful type of
+              processing?</draft-comment></p>
         </li>
       </ul>
     </section>
@@ -123,8 +128,8 @@
         it] or other validation mechanisms have required it [or disallowed it] in the past).
         However, because constraints cannot make required elements optional, constraints can never
         create the case where an expected <i>and required</i> element on which processing depends is
-        no longer present in constrained instances.<draft-comment
-          author="wek">Added this paragraph.</draft-comment></p>
+        no longer present in constrained instances.<draft-comment author="wek">Added this
+          paragraph.</draft-comment></p>
       <p>For instance, a document type constrained to require the &lt;shortdesc> element allows a
         subset of the possible instances of the unconstrained document type with an optional
         &lt;shortdesc> element. Thus, the content processing for topic still works when topic is
@@ -132,12 +137,12 @@
     </section>
     <section>
       <title>Content interoperability</title>
-      <draft-comment
-        author="wek">I'm not sure this is really "content compatibility" but "configured document
-        type" compatibility, since the compatibility is being checked for types, not instances. If
-        compatibility was being checked for instances, unconstrained instances that happened to
-        include &lt;shortdesc> would be considered compatible with the constrained topic type even
-        though their document type as configured does not guarantee compatibility.</draft-comment>
+      <draft-comment author="wek">I'm not sure this is really "content compatibility" but
+        "configured document type" compatibility, since the compatibility is being checked for
+        types, not instances. If compatibility was being checked for instances, unconstrained
+        instances that happened to include &lt;shortdesc> would be considered compatible with the
+        constrained topic type even though their document type as configured does not guarantee
+        compatibility.</draft-comment>
       <p>DITA document instances declare (by means of the domains attribute and the class attribute
         for the topic or map elements) the vocabularies available in its document type. A processor
           <term>may</term> examine these declarations to determine whether or not a document
@@ -145,8 +150,8 @@
         compatible with the other DITA document type.</p>
       <p>A constrained document type allows only a subset of the possible instances of the
         unconstrained document type. Thus, for a processor to determine whether a document instance
-        is compatible with another document type, the document instance <term>must</term>
-        declare any constraints on the document type. </p>
+        is compatible with another document type, the document instance <term>must</term> declare
+        any constraints on the document type. </p>
       <p>For instance, an unconstrained task is compatible with an unconstrained topic because the
         task can be generalized to topic. If, however, the topic is constrained to require the
         &lt;shortdesc> element, a document type with an unconstrained task is not compatible with
