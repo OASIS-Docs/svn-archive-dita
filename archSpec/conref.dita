@@ -13,8 +13,8 @@ mechanisms. These     mechanisms use the @conref, @conaction, @conrefend,
 to establish a relationship between a referencing element and a referenced
 element.</p>
 <section id="section_9FF4AB6373A9484CBB482D861E49693D"><title>Topic
-reference</title><?Pub Caret -2?><p>The &lt;topicref> element is used
-to assemble DITA topics and maps in a map. </p></section>
+reference</title><p>The &lt;topicref> element is used to assemble
+DITA topics and maps in a map. </p></section>
 <section id="section_E4868E275AAB4A2291042BBB12593758"><title>Reference
 to content within a topic or map</title><p>The @conref, @conkeyref,
 and @conrefend attributes on a topic or map element can be used to
@@ -33,8 +33,10 @@ referencing element acts as a placeholder for the referenced element,
 and the content of the referenced element is rendered in place of
 the referencing element.</p><p>The combination of the @conrefend attribute
 with either @conref or @conkeyref specifies a range of sibling elements
-that is rendered in place of the referencing element.</p><p>The @conkeyref
-attribute depends upon indirect addressing with keys.</p></dd>
+that is rendered in place of the referencing element. See <xref
+href="../common/theconrefendattribute.dita"></xref> for examples of
+how to combine @conrefend with either @conref or @conkeyref.</p><p>The
+@conkeyref attribute depends upon indirect addressing with keys.</p></dd>
 </dlentry><dlentry>
 <dt>Pushing content from the referencing element</dt>
 <dd><p>The @conaction attribute reverses the direction of reuse from
@@ -55,19 +57,26 @@ to the current content at the time of replacement, but to the ranges
 of possible content given the constraints of both the referencing
 document type and the referenced document type. DITA compares the
 constraints of each context to ensure the continued validity of the
-replacement content in its new context. A valid conref processor does
-not permit resolution of a reuse relationship that could be rendered
-invalid under the rules of either the reused or reusing content.</p><p>If
-the referenced element is the same type as the referencing element,
-and the list of domains declared on the <keyword>domains</keyword> attribute
-in the referenced topic or map instance is the same as or a subset
-of the list of domains declared in the referencing document, the element
-set allowed in the referenced element is guaranteed to be the same
-as, or a subset of, the element set allowed in the referencing element.
-In the preferred approach, a processor resolving a conref should tolerate
-specializations of valid elements and should generalize elements in
-the content fragment as needed for the referencing context.</p><p>Replacement
-of the referencing element occurs after parsing of the document but
+replacement content in its new context. A conref processor must not
+permit resolution of a reuse relationship that could be rendered invalid
+under the rules of either the reused or reusing content.</p><p>When
+pulling content with conref – if the referenced element is the same
+type as the referencing element, and the list of domains declared
+on the <keyword>domains</keyword> attribute in the referenced topic
+or map instance is the same as or a subset of the list of domains
+declared in the referencing document, the element set allowed in the
+referenced element is guaranteed to be the same as, or a subset of,
+the element set allowed in the referencing element. A processor resolving
+a conref should tolerate specializations of valid elements and should
+generalize elements in the pulled content fragment as needed for the
+referencing context.</p><p>When pushing content with conref, the domain
+checking algorithm is reversed. In that case, the domains attribute
+on the referenced document&apos;s topic or map must be the same as
+or a superset of the domains declared on the referencing document.
+Once again, a processor resolving a conref should tolerate specializations
+of valid elements and should generalize elements in the pushed content
+fragment as needed for the referenced context.</p><p>All replacement
+of content based on @conref occurs after parsing of the document but
 prior to any styling or other transformational or presentational operations
 on the full topic.</p><p>The referenced element may replace the referencing
 element based on build-time or runtime conditions. For example, content
@@ -76,14 +85,15 @@ to another. It is advantageous to separate such content from topic
 content which is reused for more than one product. When the content
 is reused in a different context, different resources are substituted
 as reference elements. See <xref href="#conref/indirect_ref_with_keys"></xref>.</p><p>A
-fragment of DITA content, such as a document containing only a single
-paragraph, does not contain enough information for the conref processor
-to be able to determine the validity of a reference to it. Consequently,
-the value of a conref must specify a referenced element within a DITA
-topic or DITA map (or it may point to the entire topic or map). </p><p>The
-attribute specifications on the resolved element can be drawn from
-both the referencing element and the referenced element, according
-to the following priority:<ol>
+fragment of DITA content, such as an XML document containing only
+a single paragraph without a topic or map ancestor, does not contain
+enough information for the conref processor to be able to determine
+the validity of a reference to it. Consequently, the value of a conref
+must specify a referenced element within a DITA topic or DITA map
+(or it may point to the entire topic or map). </p><p>The attribute
+specifications on the resolved element can be drawn from both the
+referencing element and the referenced element, according to the following
+priority:<ol>
 <li id="li_C67EB3B78B1A49F888CCFC1D6E79545E">All attributes as specified
 on the referencing element, except for attributes which specify the
 value "-dita-use-conref-target". (The term "target" here refers to
@@ -128,14 +138,15 @@ example, if topicA and topicC allow highlighting, and topicB does
 not, then a content reference chain of topicA-&gt;topicB-&gt;topicC
 should preserve any highlighting elements in the referenced content.
 The result, however it is achieved, must be equivalent to the result
-of resolving the conref pairs recursively starting from the referencing
-element.</p><p>The @conrefend attribute is used when referencing a
-range of elements with the conref mechanism. The @conref attribute
-points to the first element in the range, while @conrefend points
-to the last element in the range. Although the start and end referenced
-elements must both be of the same type as the referencing element
-(or specialized from that element type), the intermediary, contiguous
-nodes in the middle of the range do not have to be the same.</p></section>
+of resolving the conref pairs recursively starting from the original
+referencing element in topicA.</p><p>The @conrefend attribute is used
+when referencing a range of elements with the conref mechanism. The
+@conref attribute references the first element in the range, while
+@conrefend points to the last element in the range. Although the start
+and end referenced elements must both be of the same type as the referencing
+element (or specialized from that element type), the intermediary,
+contiguous nodes in the middle of the range do not have to be the
+same.</p></section>
 <section id="indirect_ref_with_keys"><title>Indirect addressing with
 keys</title><p>DITA provides an indirect addressing mechanism in which
 resources are bound to abstract names, called keys. The keys are defined
@@ -175,7 +186,7 @@ for content inclusion.</p></section>
 <link href="keyref.dita"></link>
 <link href="conditional-with-indirect.dita"></link>
 <link href="uri-based-addressing.xml"></link>
-</linklist>
+</linklist><?Pub Caret -1?>
 </related-links>
 </concept>
-<?Pub *0000011892?>
+<?Pub *0000012548?>
