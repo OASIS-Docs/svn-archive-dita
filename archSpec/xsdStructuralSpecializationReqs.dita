@@ -3,50 +3,43 @@
 <!DOCTYPE concept PUBLIC "-//OASIS//DTD DITA Concept//EN"
  "http://docs.oasis-open.org/dita/v1.1/OS/dtd/concept.dtd">
 <?Pub Sty _display FontColor="red"?>
-<concept
-  id="conceptid"
-  xml:lang="en-us">
+<concept id="conceptid" xml:lang="en-us">
   <title>Structural specialization coding requirements</title>
   <?Pub Caret1?>
   <shortdesc>An XSD structural module declares a top-level map or topic type, implemented as a pair
     of XSD documents, one that defines groups used to integrate and override the type and one that
     defines the element types specific to the type.</shortdesc>
   <conbody>
-    <p>A structural type module <term>must</term> conform to the following coding requirements
-      in addition to the general module coding requirements: </p>
+    <p>A structural type module <term>must</term> conform to the following coding requirements in
+      addition to the general module coding requirements: </p>
     <section>
       <title>Module files</title>
       <p>A structural vocabulary module <term>must</term> have two files:</p>
-      <ul
-        id="ul_D7BFFD862DE84CBABE9FC4A34BFD430C">
-        <li
-          id="li_5E6A30823E6646B582EEDAACFDB332C0">A module schema document. The file name is name
-          of the root structural element plus <filepath>Mod</filepath> plus the <filepath
-            >.xsd</filepath> extension. For example, <filepath>conceptMod.xsd</filepath> is the
-          module schema document for the concept topic type.</li>
-        <li
-          id="li_CA93076E32D344DBB656231FD7D63406">A module group definition schema document. The
+      <ul id="ul_D7BFFD862DE84CBABE9FC4A34BFD430C">
+        <li id="li_5E6A30823E6646B582EEDAACFDB332C0">A module schema document. The file name is the
+          name of the root structural element plus <filepath>Mod</filepath> plus the
+            <filepath>.xsd</filepath> extension. For example, <filepath>conceptMod.xsd</filepath> is
+          the module schema document for the concept topic type.</li>
+        <li id="li_CA93076E32D344DBB656231FD7D63406">A module group definition schema document. The
           file name is name of the root structural element plus <filepath>Grp</filepath> plus the
             <filepath>.xsd</filepath> extension. For example, <filepath>conceptGrp.xsd</filepath> is
           the module group definition schema document for the concept topic type.</li>
       </ul>
     </section>
-    <section
-      id="section_48CC341A288448D39DC32181F8D1C3ED">
+    <section id="section_48CC341A288448D39DC32181F8D1C3ED">
       <title>Structural module schema document</title>
-      <p>The root element <term>must</term> reference the <codeph>DITAArchVersion</codeph>
-        attribute and <codeph>domains</codeph> attribute. These attributes give processors a
-        reliable way to check the architecture version and look up the list of domains available in
-        the document type. The <codeph>DITAArchVersion</codeph> attribute is referenced as in the
-        following example:</p>
+      <p>The root element <term>must</term> reference the <codeph>DITAArchVersion</codeph> attribute
+        and <codeph>domains</codeph> attribute. These attributes give processors a reliable way to
+        check the architecture version and look up the list of domains available in the document
+        type. The <codeph>DITAArchVersion</codeph> attribute is referenced as in the following
+        example:</p>
       <codeblock>&lt;xs:attribute name="id" type="xs:ID" use="required"/&gt;
 &lt;xs:attribute ref="ditaarch:DITAArchVersion" /&gt;</codeblock>
-      <p>See <xref
-          format="dita"
-          href="xsdShellDoctypeCodeReq.dita#topicShellPattern"/> for information on how to set the
-        values for the <codeph>domains</codeph> attibute for XSD shells. </p>
+      <p>See <xref format="dita" href="xsdShellDoctypeCodeReq.dita#topicShellPattern"/> for
+        information on how to set the values for the <codeph>domains</codeph> attibute for XSD
+        shells. </p>
       <p>For topic modules, the last position in the content model <term>must</term> be the
-          <codeph><varname>topictype</varname>-info-types</codeph> nested topics group as in the
+            <codeph><varname>topictype</varname>-info-types</codeph> nested topics group as in the
         following example of the root element of the concept topic:</p>
       <codeblock>&lt;xs:complexType name="concept.class"&gt;
   &lt;xs:sequence&gt;

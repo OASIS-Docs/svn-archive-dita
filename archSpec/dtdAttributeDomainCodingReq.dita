@@ -3,38 +3,47 @@
 <!DOCTYPE concept PUBLIC "-//OASIS//DTD DITA Concept//EN"
  "http://docs.oasis-open.org/dita/v1.1/OS/dtd/concept.dtd">
 <concept id="attdomain" rev="1.1" xml:lang="en-us">
-<title>Attribute domain module coding requirements</title><?Pub Caret1?>
-<shortdesc>An attribute domain vocabulary module declares a new attribute
-specialized from either     the props or base attribute. An attribute
-domain module defines exactly one new attribute     type.</shortdesc>
-<conbody>
-<p>There are no domain definition files for attribute domains.</p>
-<p>An attribute domain <term>must</term> consist of one file,
-whose name consists of the       module name plus <filepath>Domain</filepath> plus
-the <filepath>ent</filepath> extension. For       example: <filepath>newAttDomain.ent</filepath> for
-an attribute named "new". The file <term>must</term> have two
-parts:<dl><dlentry>
-<dt>Attribute extension entity</dt>
-<dd>             <p>The attribute declaration is in an entity. This
-entity can then be used in document               type shells to add
-the new attribute. For example: </p>             <codeblock>&lt;!ENTITY % newAtt-d-attribute "new   CDATA #IMPLIED"&gt;</codeblock> 
-                      </dd>
-</dlentry><dlentry>
-<dt>Domain declaration entity</dt>
-<dd>             <p>The name of the attribute domain is in an entity.
-This entity can then be used in               document type shells
-to make the attribute available to DITA-aware processes. </p>    
-        <p>The value of the entity <term>must</term> begin with
-a letter "a", indicating               that it is an attribute domain,
-then list the dependencies of the newly declared               attribute
-in order of dependency from left to right within enclosing parentheses,
-              starting with the props attribute or the base attribute.
-The attribute that is               declared in the attribute extension
-entity is the last item in the list. The following               example
-declares the dependency of the <codeph>new</codeph> attribute on the <codeph>props</codeph> attribute.
-For example:</p>             <codeblock>&lt;!ENTITY newAtt-d-att       "a(props new)"  &gt;</codeblock> 
-         </dd>
-</dlentry></dl></p>
-</conbody>
+ <title>Attribute domain module coding requirements</title>
+ <?Pub Caret1?>
+ <shortdesc>An attribute domain vocabulary module declares a new attribute specialized from either
+  the props or base attribute. An attribute domain module defines exactly one new attribute
+  type.</shortdesc>
+ <conbody>
+  <p><draft-comment author="sethpark" otherprops="eliot" id="commentg1">[Jeff, 3 Jan 2010] If the
+    statement "There are no domain definition files for attribute domains" means that there is no
+    .mod file, we should say that.</draft-comment>There are no domain definition files for attribute
+   domains.</p>
+  <p>An attribute domain <term>must</term> consist of one file, whose name consists of the module
+   name plus <filepath>Domain</filepath> plus the <filepath>ent</filepath> extension. For example:
+    <filepath>newAttDomain.ent</filepath> for an attribute named "new". The file <term>must</term>
+   have two parts:<dl>
+    <dlentry>
+     <dt>Attribute extension entity</dt>
+     <dd>
+      <p>The attribute declaration is in an entity. This entity can then be used in document type
+       shells to add the new attribute. For example: </p>
+      <codeblock>&lt;!ENTITY % newAtt-d-attribute "new   CDATA #IMPLIED"&gt;</codeblock>
+     </dd>
+    </dlentry>
+    <dlentry>
+     <dt>Domain declaration entity</dt>
+     <dd>
+      <p><draft-comment author="sethpark" otherprops="eliot" id="commentg2">[Jeff, 3 Jan 2010] If
+        there are any naming conventions for these entities, they are only given by example and
+        examples are by definition non-normative. And in the examples it isn't clear which parts are
+        fixed and which parts are variable.</draft-comment>The name of the attribute domain is in an
+       entity. This entity can then be used in document type shells to make the attribute available
+       to DITA-aware processes. </p>
+      <p>The value of the entity <term>must</term> begin with a letter "a", indicating that it is an
+       attribute domain, then list the dependencies of the newly declared attribute in order of
+       dependency from left to right within enclosing parentheses, starting with the props attribute
+       or the base attribute. The attribute that is declared in the attribute extension entity is
+       the last item in the list. The following example declares the dependency of the
+        <codeph>new</codeph> attribute on the <codeph>props</codeph> attribute. For example:</p>
+      <codeblock>&lt;!ENTITY newAtt-d-att       "a(props new)"  &gt;</codeblock>
+     </dd>
+    </dlentry>
+   </dl></p>
+ </conbody>
 </concept>
 <?Pub *0000002334?>
