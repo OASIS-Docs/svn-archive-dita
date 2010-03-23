@@ -25,7 +25,7 @@
       </xsl:when>
       <xsl:when test="local-name()='system'">
         <xsl:choose>
-          <xsl:when test="starts-with(@systemId, 'urn:') or contains(@systemId,'.xsd')">
+          <xsl:when test="starts-with(@systemId, 'urn:') or contains(@systemId,'.xsd') or contains(@systemId,'.ent')">
 <xsl:text>URI </xsl:text>
           </xsl:when>
           <xsl:otherwise>
