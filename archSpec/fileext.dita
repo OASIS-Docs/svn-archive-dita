@@ -3,54 +3,32 @@
  "concept.dtd">
 <concept id="fileext" rev="1.1" xml:lang="en-us">
   <title>Implementation file naming conventions</title>
-  <shortdesc>The following naming conventions and file extensions are used by DITA.</shortdesc>
+  <shortdesc>The following naming conventions and file extensions are used for DITA module and document type implementation files.</shortdesc>
   <conbody>
-    <p><draft-comment author="sethpark" otherprops="eliot" id="comment2">[Jeff, 4 Jan 2010] Should
-        .dtd be added to this list?</draft-comment>
-      <draft-comment author="sethpark" otherprops="eliot" id="comment3">
-        <lq>[Jeff, 4 Jan 2010] Is this the right location for all of these file naming conventions?
-          Some of them (.dita, .xml, .ditamap, .css, .xsl, and .ditaval) don't have anything to do
-          with configuration or specialization. Others (.mod, .ent, .xsd, and .dtd) do.</lq>
-        <lq>[Eberlein, 5 January 2010] I think the information about basic, file-naming conventions
-          (.dita, .xml, .ditamap, .css, .xsl, and .ditaval) needs to be moved back into the
-          "Introduction to DITA" section</lq>
-      </draft-comment>
-      <draft-comment author="sethpark" otherprops="eliot" id="comment4"><lq> {Rob Frankland 1 March
-          2010 unaddressed comment] [Jeff, 4 Jan 2010] What is the force of these conventions (must,
-          should, may, ...)? To whom do the conventions apply? To processors? To authors? Are
-          authors allowed to use other file extensions beyond the ones listed? Are processors only
-          required to support the file extensions listed? What does one to when working with a
-          Content Management System (CMS) that does not support file extensions or does not support
-          all of the file extensions called for here?</lq></draft-comment>
-      <draft-comment author="sethpark" otherprops="eliot" id="comment5"><lq>{Rob Frankland 1 March
-          2010 unaddressed comment] [Jeff, 4 Jan 2010] Why are .css and .xsl included on this list?
-          Are these file types used, mentioned, or required elsewhere elsewhere in the DITA
-          specification?</lq></draft-comment>
-      <draft-comment author="sethpark" otherprops="eliot" id="comment6">
-        <lq>[Eric, 5 Jan 2010] The schema constraint file name patter is constraintnameConstraintMod.xsd. There is also is a potential for an intermediate file(s) depending of the type of constraint the user is trying to do with XSDs (see machinery constraint for a sample implementation) ]</lq>
-      </draft-comment>
-    </p>
+    <p>DITA document type implementation files <keyword>must</keyword> use the following naming conventions:</p>
     <dl>
       <dlentry>
-        <dt>DITA topic instance files</dt>
+        <dt>Document type shell files</dt>
         <dd>
-          <ul>
-            <li>*.dita (recommended)</li>
-            <li>*.xml </li>
+          <ul
+            id="ul_3298f6ba-c3a1-419b-88e5-104eb24fe903">
+            <li><varname>typename</varname>.dtd</li>
+            <li><varname>typename</varname>.xsd</li>
           </ul>
+          <p>Where <varname>typename</varname> is the name of the intended root topic or map type defined by the document type shell or, as needed, a name that clearly identifies both the intended root map or topic type and distinguishes the document type shell from other shells for the same root type.<note
+            type="other"
+            othertype="non-normative">For example, the OASIS-provided document type shells for technical content include two different document shells for the task topic type: <filepath>task.dtd</filepath> and <filepath>generalTask.dtd</filepath>, where <filepath>task.dtd</filepath> includes the strict task body constraint module and <filepath>generalTask.dtd</filepath> does not.</note></p>
         </dd>
       </dlentry>
       <dlentry>
-        <dt>DITA map instance files</dt>
-        <dd>*.ditamap</dd>
-      </dlentry>
-      <dlentry>
         <dt>DTD structural module files</dt>
-        <dd><varname>typename</varname>.mod </dd>
-        <dd><draft-comment author="sethpark" otherprops="eliot" id="comment1">This definition was
-            added per wiki comment: <lq>[Jeff, 2 Jan 2010] Under DTD structural module files we need
-              to add: typename.ent (new for DITA 1.2)</lq></draft-comment>
-          <varname>typename</varname>.ent </dd>
+        <dd>
+          <ul
+            id="ul_ceea4d8e-0217-4484-a72a-add72e8b1d48">
+            <li><varname>typename</varname>.mod</li>
+            <li><varname>typename</varname>.ent </li>
+          </ul>
+        </dd>
       </dlentry>
       <dlentry>
         <dt>DTD domain module files</dt>
@@ -80,11 +58,23 @@
       </dlentry>
       <dlentry>
         <dt>Schema constraint module files</dt>
-        <dd><varname>constraintname</varname>Constraint.xsd </dd>
+        <dd>
+          <ul
+            id="ul_49a2afe7-c7d2-4c8f-967e-97c6c8ef207d">
+            <li><varname>constraintname</varname>ConstraintMod.xsd</li>
+            <li><varname>constraintname</varname>ConstraintIntMod.xsd</li>
+          </ul>
+        </dd>
       </dlentry>
       <dlentry>
         <dt>CSS override files (recommended convention for tool providers)</dt>
         <dd>
+          <draft-comment
+            author="sethpark"
+            otherprops="eliot"
+            id="comment5">
+            <lq>{Rob Frankland 1 March 2010 unaddressed comment] [Jeff, 4 Jan 2010] Why are .css and .xsl included on this list? Are these file types used, mentioned, or required elsewhere elsewhere in the DITA specification?</lq>
+          </draft-comment>
           <ul id="ul_e2dad691-6da8-4a19-9fe1-37704cc7deff">
             <li><varname>typename</varname>.css</li>
             <li><varname>customization-purpose</varname>.css</li>
@@ -99,10 +89,6 @@
             <li><varname>customization-purpose</varname>.xsl</li>
           </ul>
         </dd>
-      </dlentry>
-      <dlentry>
-        <dt>Conditional processing profiles</dt>
-        <dd><varname>profilename</varname>.ditaval</dd>
       </dlentry>
     </dl>
   </conbody>
