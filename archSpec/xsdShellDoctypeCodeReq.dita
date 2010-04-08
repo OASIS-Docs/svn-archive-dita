@@ -104,15 +104,7 @@
 &lt;!-- ======= MetaData elements, plus keyword and indexterm ======= -->
 &lt;xs:include schemaLocation="urn:oasis:names:tc:dita:xsd:metaDeclMod.xsd:1.2"/>
 &lt;xs:include schemaLocation="urn:oasis:names:tc:dita:xsd:topicMod.xsd:1.2" />  
-&lt;xs:include schemaLocation="urn:oasis:names:tc:dita:xsd:conceptMod.xsd:1.2" /></codeblock></p><p>The document type shell <keyword>may</keyword> control how topics are allowed to nest within specific topic types by redefining the topic-type-specific info types group, named <codeph><varname>topictype</varname>-info-types</codeph>. The info-types group is declared in the module XSD file for a given topic type. For example, in a shell for the concept topic type, allowing concept or generic topic to nest within concept:<codeblock>&lt;xs:redefine schemaLocation="urn:oasis:names:tc:dita:xsd:conceptMod.xsd:1.2" >
-  &lt;xs:group name="concept-info-types">
-    &lt;xs:choice>
-      &lt;xs:group ref="concept-info-types"/>
-      &lt;xs:group ref="concept"/>
-      &lt;xs:group ref="topic"/>
-    &lt;/xs:choice>
-  &lt;/xs:group>
-&lt;/xs:redefine></codeblock></p><p>Note that XSD rules require that the redefined group include a reference to itself in addition to any other components specified for the redefined group.</p></dd>
+&lt;xs:include schemaLocation="urn:oasis:names:tc:dita:xsd:conceptMod.xsd:1.2" /></codeblock></p></dd>
       </dlentry>
       <dlentry>
         <dt>Domains attribute declaration</dt>
@@ -136,7 +128,15 @@
         <dt>Info types definition</dt>
         <dd>Each topic type defines an info types group that defines the default set of allowed subordinate topics for that topic type. Topic shells may redefine this group to change the effective set of allowed subordinate topics. <p>The info types section contains the definition of the effective value of the info types groups for topics used by the shell. This section <keyword>should</keyword> use the comment:<codeblock>&lt;!-- =================  INFO TYPES DEFINITION  ==================  --></codeblock></p><p>This section <keyword>must not</keyword> be included in map shells.</p><p>The shell <keyword>must</keyword> define a model group with the name <codeph>info-types</codeph>. This model group <keyword>may</keyword> define a list of allowed subordinate topics. If the topic type should not allow subordinate topics, then the default value for the <codeph>info-types</codeph> model group <keyword>must</keyword> be defined as an empty group, as follows:<codeblock>&lt;xs:group name="info-types"&gt;
   &lt;xs:sequence/&gt;
-&lt;/xs:group&gt;</codeblock></p></dd>
+&lt;/xs:group&gt;</codeblock></p><p>The document type shell <keyword>may</keyword> control how topics are allowed to nest within specific topic types by redefining the topic-type-specific info types group, named <codeph><varname>topictype</varname>-info-types</codeph>. The info-types group is declared in the module XSD file for a given topic type. For example, in a shell for the concept topic type, allowing concept or generic topic to nest within concept:<codeblock>&lt;xs:redefine schemaLocation="urn:oasis:names:tc:dita:xsd:conceptMod.xsd:1.2" >
+  &lt;xs:group name="concept-info-types">
+    &lt;xs:choice>
+      &lt;xs:group ref="concept-info-types"/>
+      &lt;xs:group ref="concept"/>
+      &lt;xs:group ref="topic"/>
+    &lt;/xs:choice>
+  &lt;/xs:group>
+&lt;/xs:redefine></codeblock></p><p>Note that XSD rules require that the redefined group include a reference to itself in addition to any other components specified for the redefined group.</p></dd>
       </dlentry>
     </dl>
   </conbody>
