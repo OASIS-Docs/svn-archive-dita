@@ -100,6 +100,7 @@
 
       </fo:flow>
     </fo:page-sequence>
+    <xsl:call-template name="createNotices"/>
   </xsl:template>
 
   <xsl:template name="evenFooter">
