@@ -27,10 +27,17 @@
         format="dita"/> for details.</p>
       <p>The DITA constraint mechanism, new with DITA 1.2, makes it possible to configure the content models of individual elements from document type shells. This means you can optimize content models as needed to meet authoring requirements without directly modifying the base vocabulary modules as long as you only need to add constraints or eliminate optional elements, which is usually the case. Again, no specialization is required.</p>
       <p>Most authoring optimization requirements can be met with a combination of document type shells and, where necessary, constraint modules when markup requirements are otherwise satisfied by available vocabulary modules.</p>
-      <p>When markup requirements are not satisfied by existing vocabulary modules, you must create new, specialized, vocabulary modules and integrate them into your document types as needed.</p>
-      <p>The only case where neither constraint modules nor specialization are applicable for authoring optimization is where authoring requires content models to be less constrained than the DITA-defined rules allow. In that case you have no choice but to define non-conforming document types. That options falls into the category of "custom" document types. Where interchange and interoperation with other DITA systems and information sets are required, you must first transform non-conforming documents into conforming documents, as described below under <xref
-        href="#speclimits/section_C974E62D1D4D4191BA03E1B9823EDFC7"
-        format="dita"/>.</p>
+      <p>When markup requirements are not satisfied by existing vocabulary modules, you must create
+        new, specialized, vocabulary modules and integrate them into your document-type shells as
+        needed.</p>
+      <p>The only case where neither constraint modules nor specialization are applicable for
+        authoring optimization is where authoring requires content models to be less constrained
+        than the DITA-defined rules allow. In that case you have no choice but to define
+        non-conforming document types. This option falls into the category of "custom" document
+        types. Where interchange and interoperation with other DITA systems and information sets are
+        required, you must first transform non-conforming documents into conforming documents, as
+        described below under <xref href="#speclimits/section_C974E62D1D4D4191BA03E1B9823EDFC7"
+          format="dita"/>.</p>
     </section>
     <section>
       <title>Specialization design considerations</title>
@@ -57,7 +64,13 @@
       <title>Specialize from generic elements or attributes</title>
       <p>Most DITA element types have necessarily relaxed content models specifically to allow a wide set of options when specializing from them. However, some DITA element types do impose constraints that may not be acceptable or appropriate for a specific markup application.</p>
       <p>In that case, the first option to consider is choosing as your specialization base more generic base elements or attributes. Generic elements are available in DITA at every level of detail, from whole generic topics down to individual generic keywords, and the generic attribute base is available for attribute domain specialization.</p>
-      <p>For example, if you want to create a new kind of list but cannot usefully do so specializing from &lt;ul&gt;, &lt;ol&gt;, &lt;sl&gt;, or &lt;dl&gt;, you can create a new set of list elements by specializing nested &lt;ph&gt; elements. This new list structure will require specialized processing to receive appropriate output styling, because it is not semantically tied to the other lists by ancestry. Nevertheless, it will remain a valid DITA specialization, with the standard support for generalization, content referencing, conditional processing, and so forth.</p>
+      <p>For example, if you want to create a new kind of list but cannot usefully do so
+        specializing from &lt;ul&gt;, &lt;ol&gt;, &lt;sl&gt;, or &lt;dl&gt;, you can create a new
+        set of list elements by specializing nested &lt;ph&gt; elements. This new list structure
+        will require specialized processing to generate appropriate output styling, because it is
+        not semantically tied to the other lists by ancestry. Nevertheless, it will remain a valid
+        DITA specialization, with the standard support for generalization, content referencing,
+        conditional processing, and so forth.</p>
       <p>The following base elements in &lt;topic&gt; are generic enough to support almost any structurally valid DITA specialization:<dl>
         <dlentry>
           <dt>topic</dt>
