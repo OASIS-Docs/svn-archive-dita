@@ -6,16 +6,16 @@
  <title>Migrating from DITA 1.1 to 1.2</title>
  <shortdesc>(Non-normative) DITA 1.2 is compatible with prior versions of the DITA specification in
   that all valid DITA 1.0 and 1.1 documents are valid DITA 1.2 documents. However, some changes to
-  existing document type shells and specializations may be needed in order to maintain the same
+  existing document type shells and specializations might be needed in order to maintain the same
   behavior under DITA 1.2 or to take full advantage of new DITA 1.2 features.</shortdesc>
  <conbody>
   <section>
    <title>Migration of task specializations</title>
    <p>DITA 1.2 relaxes the content model for the &lt;taskbody> element in the base &lt;task> topic
     type. Specializations of &lt;task> that use the &lt;taskbody> element unchanged or use the
-    content model parameter entities for task body will reflect the more general DITA 1.2 task model
+    content-model parameter entities for task body will use the more general DITA 1.2 task model
     when used with the DITA 1.2 task module.</p>
-   <p>If a document should use the strict task model instead of the new loose model:<ul>
+   <p>If a document should use the strict task model instead of the new general task model:<ul>
      <li>Documents that use the task type in the OASIS distribution <b>will not</b> need to migrate.
       This includes documents that use task inside of the ditabase document type distributed by
       OASIS.</li>
@@ -32,20 +32,21 @@
     the appropriate constraints.</p>
    <p>To integrate the strict Taskbody Constraint module in a DTD, add the following content
     immediately before the section that imports the "topic.mod" file. The
-    strictTaskbodyConstraint.mod file must be defined in any catalog used to locate DTD modules. See
-    the "task.dtd" file in the OASIS DITA 1.2 DTD package for a
+     <filepath>strictTaskbodyConstraint.mod</filepath> file must be defined in any catalog used to
+    locate DTD modules. See the <filepath>task.dtd</filepath> file in the OASIS DITA 1.2 DTD package
+    for a
     sample:<codeblock>&lt;!ENTITY % strictTaskbody-c-def  
   PUBLIC "-//OASIS//ELEMENTS DITA 1.2 Strict Taskbody Constraint//EN" 
   "strictTaskbodyConstraint.mod">
 %strictTaskbody-c-def;</codeblock></p>
-   <p>To do the same thing for a schema, the strictTaskbodyConstraintMod.xsd file must be defined in
-    the catalog used to resolve the schema using the following URN. The &lt;xs:include> element
-    should be placed immediately before the &lt;xs:include> for
-    topicMod.xsd:<codeblock>&lt;xs:include schemaLocation="urn:oasis:names:tc:dita:xsd:strictTaskbodyConstraintMod.xsd:1.2" /></codeblock></p>
-   <p>Documents which use the task document type from OASIS and wish to make use of the loose
+   <p>To do the same thing for a schema, the <filepath>strictTaskbodyConstraintMod.xsd</filepath>
+    file must be defined in the catalog used to resolve the schema using the following URN. The
+    &lt;xs:include> element should be placed immediately before the &lt;xs:include> for
+     <filepath>topicMod.xsd</filepath>:<codeblock>&lt;xs:include schemaLocation="urn:oasis:names:tc:dita:xsd:strictTaskbodyConstraintMod.xsd:1.2" /></codeblock></p>
+   <p>Documents which use the task document type from OASIS and wish to make use of the general
     &lt;taskbody> model must also be migrated. In this case, the documents must be updated to
-    reference the General Task document type instead of the traditional Task document type. For DTD
-    based documents, this means that the document type declaration much change as follows within
+    reference the General Task document type instead of the traditional Task document type. For
+    DTD-based documents, this means that the document type declaration must change as follows within
     each task
     document:<codeblock>DITA 1.1:
 &lt;!DOCTYPE task PUBLIC "-//OASIS//DTD DITA Task//EN"
@@ -68,17 +69,21 @@ DITA 1.2:
   <section>
    <title>Use of glossary document type shell and module files</title>
    <p>The files named <filepath>glossary.dtd</filepath>, <filepath>glossary.mod</filepath>, and
-     <filepath>glossary.ent</filepath> in DITA 1.1 have been renamed to <filepath
-     >glossentry.dtd</filepath>, <filepath>glossentry.mod</filepath>, and <filepath
-     >glossentry.ent</filepath> in order to follow the file naming requirements for vocabulary
-    modules. The XML Schema files glossary.xsd, glossaryGrp.xsd, and glossaryMod.xsd have been
-    renamed to glossentry.xsd, glossentryGrp.xsd, and glossentryMod.xsd.The DITA 1.2 entity
-    resolution catalogs map the public identifiers for the glossary.* files to the corresponding
-    glossentry.* files and URNs for the glossary*.xsd files to the corresponding glossentry*.xsd
-    files, meaning that existing documents and shell document types that refer to the glossary*
-    files will continue to work with DITA 1.2.</p>
-   <p>However, shell document types that refer to the glossary* files should be updated to refer to
-    the corresponding glossentry.* files as it is convenient to do so.</p>
+     <filepath>glossary.ent</filepath> in DITA 1.1 have been renamed to
+     <filepath>glossentry.dtd</filepath>, <filepath>glossentry.mod</filepath>, and
+     <filepath>glossentry.ent</filepath> in order to follow the file naming requirements for
+    vocabulary modules. The XML Schema files<filepath> glossary.xsd</filepath>,
+     <filepath>glossaryGrp.xsd</filepath>, and <filepath>glossaryMod.xsd</filepath> have been
+    renamed to <filepath>glossentry.xsd</filepath>, <filepath>glossentryGrp.xsd</filepath>, and
+     <filepath>glossentryMod.xsd</filepath>.The DITA 1.2 entity resolution catalogs map the public
+    identifiers for the <filepath>glossary.*</filepath> files to the corresponding
+     <filepath>glossentry.*</filepath> files and URNs for the <filepath>glossary*.xsd</filepath>
+    files to the corresponding <filepath>glossentry*.xsd</filepath> files, meaning that existing
+    documents and shell document types that refer to the <filepath>glossary.*</filepath> files will
+    continue to work with DITA 1.2.</p>
+   <p>However, shell document types that refer to the <filepath>glossary.*</filepath> files should
+    be updated to refer to the corresponding <filepath>glossentry.*</filepath> files as it is
+    convenient to do so.</p>
   </section>
   <section>
    <title>Migration of specializations to reflect new implementation patterns</title>
@@ -91,15 +96,19 @@ DITA 1.2:
   </section>
   <section>
    <title>Update of domains attributes for specializations</title>
-   <p>In DITA 1.1 the domains attribute only listed the domains on which a given map or topic type
-    depended. In DITA 1.2 the domains attribute should also list structural modules and constraint
-    modules, providing a complete list of the vocabulary modules a given map or topic type depends
-    on in the context of a given DITA document type.</p>
+   <p>In DITA 1.1 the @domains attribute only listed the domains on which a given map or topic type
+    depended. In DITA 1.2 the @domains attribute should also list structural modules and constraint
+    modules, providing a complete list of the vocabulary modules that a given map or topic type
+    depends on in the context of a given DITA document type.</p>
    <p>Existing structural specializations should be updated to include the structural module names
     in their domains attribute configuration entities. Having a complete declaration of all
-    structural and domains modules in the domains attribute allows processors to determine the set
-    of required modules for a given topic or map document without also examining all the class
+    structural and domains modules in the @domains attribute allows processors to determine the set
+    of required modules for a given topic or map document without also examining all the @class
     attributes of all the elements in the document.</p>
+   
+  </section>
+  <section>
+   <title>XML Schema declaration of domains attribute</title>
    <p>For XML schema shell document types, the way the domains attribute is declared has changed. In
     DITA 1.1 the domains attribute was defined using an &lt;xs:redefine> element. For DITA 1.2 the
     attribute is defined in head schemas and referenced from modules, like
