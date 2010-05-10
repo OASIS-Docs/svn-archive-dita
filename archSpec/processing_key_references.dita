@@ -8,9 +8,14 @@
             navigation links to the bound resource. When a key definition is not bound to a resource
             or specifies "none" for the @linking attribute, references to that key do not become
             navigation links.</p>
-        <p>When a key definition has a &lt;topicmeta&gt; subelement, elements that refer to that key
+        <p>When a key definition has a &lt;topicmeta> subelement, elements that refer to that key
             and that are empty may get their effective content from the first matching subelement of
-            the &lt;topicmeta&gt; subelement of the key-defining topicref.</p>
+            the &lt;topicmeta> subelement of the key-defining topicref. If no matching element is
+            found, the contents of the &lt;linktext> tag, if present, should be used. Elements
+            within &lt;linktext> that do not match the content model of the key reference directly
+            or after generalization should be skipped. For &lt;link> tags with a keyref attribute,
+            the contents of the &lt;shortdesc> tag in the key-defining element should provide the
+            &lt;desc> contents.</p>
         <p rev="1.2.3">When a key definition has no @href value, references to that key will not
             result in a link, even if they do contain an @href attribute of their own. If the key
             definition also does not contain a &lt;topicmeta> subelement, empty elements that refer
@@ -18,22 +23,22 @@
                 keyref="a" href="fallback.dita"/></codeph>) are removed.</p>
         <p>Matching element content for key references contained in @keyref or @conkeyref attributes
             falls into one of two categories:<ol>
-                <li>For elements on which no @href attribute is available (cite, dt, keyword, term,
-                    ph, indexterm, index-base, and indextermref, and their specializations),
-                    matching content is taken from the &lt;keyword&gt; or &lt;term&gt; elements
-                    within &lt;keywords&gt; within &lt;topicmeta&gt;. If more than one
-                    &lt;keyword&gt; or &lt;term&gt; is present, the matching content is taken from
-                    the first of them.</li>
+                <li>For elements on which no @href attribute is available (such as cite, dt,
+                    keyword, term, ph, indexterm, index-base, and indextermref, and their
+                    specializations), matching content is taken from the &lt;keyword> or &lt;term>
+                    elements within &lt;keywords> within &lt;topicmeta>. If more than one
+                    &lt;keyword> or &lt;term> is present, the matching content is taken from the
+                    first of them.</li>
                 <li>For elements that in addition to @keyref or @conkeyref do specify an @href
-                    attribute (author, data, data-about, image, link, lq, navref, publisher, source,
-                    topicref, xref, and their specializations), matching content includes all
-                    elements from within the key definition element that are in valid context within
-                    the key reference. Elements that are invalid within the key reference element
-                    directly or after generalization are not included or are filtered out.</li>
+                    attribute (such as author, data, data-about, image, link, lq, navref, publisher,
+                    source, topicref, xref, and their specializations), matching content includes
+                    all elements from within the key definition element that are in valid context
+                    within the key reference. Elements that are invalid within the key reference
+                    element directly or after generalization are not included or are filtered
+                    out.</li>
             </ol></p>
         <p>For key reference elements that become navigation links, if there is no matching element
-            in the key definition, normal link text determination rules apply as for
-            &lt;xref&gt;.</p>
+            in the key definition, normal link text determination rules apply as for &lt;xref>.</p>
         <p>If a referencing element contains a key reference with an undefined key, it is processed
             as if there were no key reference, and the value of the @href attribute is used as the
             reference. If the @href attribute is not specified either, the element is not treated as
@@ -50,10 +55,10 @@ to be empty, and an         implementation <keyword>may</keyword> give
 an error message, and <keyword>may</keyword>         recover from
 this error condition by leaving the key reference element empty. </p>-->
         <p>For topic references that use the @keyref attribute, the effective value of the
-            &lt;topicref&gt; element is determined as follows:<ul
+            &lt;topicref> element is determined as follows:<ul
                 id="ul_CF2B3DB7B65B42CB825E4A77367C7759">
                 <li id="li_8C2182B15AAA403FA6BE0200EFB2EB9E">
-                    <p>The effective resource bound to the &lt;topicref&gt; element is determined by
+                    <p>The effective resource bound to the &lt;topicref> element is determined by
                         resolving all intermediate key references. Each key reference is resolved
                         either to a resource addressed directly by URI reference in an @href
                         attribute, or to no resource. Processors <keyword>may</keyword> impose
