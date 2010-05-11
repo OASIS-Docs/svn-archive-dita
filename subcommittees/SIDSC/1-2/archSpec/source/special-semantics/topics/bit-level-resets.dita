@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE topic PUBLIC "-//OASIS//DTD DITA Topic//EN" "../../../../../../../../../catalog/OASIS--DTD-DITA-Topic--EN.dtd">
+<topic id="l5yerus" xmlns:ditaarch="http://dita.oasis-open.org/architecture/2005/">
+  <title>Allowing bit field-level reset values</title>
+  <body>
+    <p>Bit field-level reset values take priority over register-level information, but register-level information must still be supplied for use in environments/deliverables that are unable to interpret the information at the bit field level. To implement bit field-level reset handling, new logic must be created to:</p>
+    <ul>
+      <li>Convert the &lt;registerReset&gt; value to a string of bits.</li>
+      <li>Pair fields (which span bits) to bits, taking into account &lt;bitOrder&gt; and &lt;byteOrder&gt;.</li>
+      <li>Build and store the over-written bit string</li>
+    </ul>
+    <p>If only a &lt;bitFieldResetValue&gt; is provided, this is a simple bit field-level  reset type or a hybrid
+reset type; write the bits to the table using the new value. All values should be passed literally, except
+those recognized as “reserved values.”</p>
+    <p>The binary digit string ordering is determined as follows:<ul>
+        <li>If &lt;byteOrder&gt; is "big endian" and &lt;bitOrder&gt; is "decrement," then the reset value in binary is a straight read from left to right.</li>
+        <li>If &lt;byteOrder&gt; is "big endian" and &lt;bitOrder&gt; is "increment," then the reset value in binary is a straight read from right to left.</li>
+        <li>If &lt;byteOrder&gt; is "little endian" and &lt;bitOrder&gt; is "decrement," </li>
+        <li>If &lt;byteOrder&gt; is "little endian" and &lt;bitOrder&gt; is "increment," </li>
+      </ul></p>
+    <p>For example, suppose you are given the following binary value to interpret:</p>
+    <codeblock>0xF8069 = 1111_0000_0110_1001
+          abcd_efgh_ijkl_mnop
+          W      X    Y    Z
+              1          2</codeblock>
+    <p>The correct interpretations are shown in the following table.</p>
+    <table frame="all">
+      <tgroup cols="3">
+        <colspec colname="c1" colnum="1" colwidth="1in"/>
+        <colspec colname="c2" colnum="2" colwidth="1in"/>
+        <colspec colname="c3" colnum="3"/>
+        <thead>
+          <row>
+            <entry>byteOrder</entry>
+            <entry>bitOrder</entry>
+            <entry>Binary Value/Pattern</entry>
+          </row>
+        </thead>
+        <tbody>
+          <row>
+            <entry>big</entry>
+            <entry>decrement</entry>
+            <entry>1111_0000_0110_1001 | abcd_efgh_ijkl_mnop</entry>
+          </row>
+          <row>
+            <entry>big</entry>
+            <entry>increment</entry>
+            <entry>1001_0110_0000_1111 | ponm_lkji_hgfe_dcba</entry>
+          </row>
+          <row>
+            <entry>little</entry>
+            <entry>decrement</entry>
+            <entry>0110_1001_1111_0000 | ijkl_mnop_abcd_efgh</entry>
+          </row>
+          <row>
+            <entry>little</entry>
+            <entry>increment</entry>
+            <entry/>
+          </row>
+        </tbody>
+      </tgroup>
+    </table>
+    <p>Following is an example of register output in which there is a simple bit field-level override of register values. Notice that the reset values for bit 4 and bit 3 are replaced by 1s. The bit field consisting of bits 4 and 3 contains a &lt;bitFieldResetValue&gt; of 0b11. The reset  values for all other fields are determined from the &lt;registerResetValue&gt; element because they contain no bit field-level overrides.</p>
+    <fig>
+      <image href="../images/simple-bit-override.png"/>
+    </fig>
+    <p>When this example is processed into a PDF output file, the results are as shown in the following figure:</p>
+    <image href="../images/reset-process-images/option-1-pdf.png"/>
+    <p>In the following example, a new reset row is added to the register table. The field corresponding to bits 4 and 3 contains a &lt;bitFieldResetValue&gt;  of 0b11 and a &lt;bitFieldResetTrig&gt;. Therefore, the register reset value is valid for a "system" reset and the additional reset trigger is added as a row, where the row heading is POR (the value of &lt;bigFieldResetTrig). Note that any time a &lt;resetValueTrigger&gt; appears, a new row is added to the register table.<fig>
+        <image href="../images/reset-trigger-and-value.png"/>
+      </fig></p>
+    <p>When this example is processed into a PDF output file, the results are as shown in the following figure:</p>
+    <fig>
+      <image href="../images/reset-process-images/option-2a-pdf-1.png"/>
+    </fig>
+    <fig>
+      <image href="../images/reset-process-images/option-2a-pdf-2.png"/>
+    </fig>
+  </body>
+</topic>

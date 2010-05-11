@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE topic PUBLIC "-//OASIS//DTD DITA Topic//EN" "../../../../../../../../../catalog/OASIS--DTD-DITA-Topic--EN.dtd">
+<topic id="new-topic" xmlns:ditaarch="http://dita.oasis-open.org/architecture/2005/">
+  <title>Customizing processing support</title>
+  <body>
+    <p>Fallback processing with DITA-OT stylesheets was   essentially meaningless, primarily
+            because of the absence of content labels. Content within elements specialized from
+            "data" were excluded by default. In cases where an element was specialized from
+            &lt;simpletable&gt;, the element definition included a <i>specentry</i> attribute, which can be
+            used as the column heading. But in most cases, default processing strung content
+            together in a way that was unusable.</p>
+    <p>Creating a very basic stylesheet extension was simple. The first pass was  to label
+            content. For example, the following override creates an HTML heading that labels the
+            register description: </p>
+    <codeblock>&lt;xsl:template match="*[contains(@class,' sidsc-register/registerDescription ')]"&gt;
+   &lt;h3&gt;Full Description&lt;/h3&gt;
+   &lt;xsl:apply-templates/&gt;
+&lt;/xsl:template&gt;</codeblock>
+  </body>
+</topic>

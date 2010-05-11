@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE topic PUBLIC "-//OASIS//DTD DITA Topic//EN" "../../../../../../../../../catalog/OASIS--DTD-DITA-Topic--EN.dtd">
+<topic id="l5yerus" xmlns:ditaarch="http://dita.oasis-open.org/architecture/2005/">
+  <title>Handling reset values for different use cases</title>
+  <body>
+    <p>Special semantics are needed for handling reset values because the base SIDSC register data model supports only one source of reset, which must be supplied in  a specific numeric format (hexadecimal) at only the register level.</p>
+    <p>The special semantics enhance current processing as follows:</p>
+    <ul>
+      <li>Allowing bit field-level reset values, which take priority over register-level information, to be passed as binary numerals. &lt;bitFieldResetValue&gt; must be supplied as a binary value in big-endian, decrement order (as you would read from left to right).</li>
+      <li>Handling multiple sources of reset. Only one reset value can be provided at the register level, but bit fields can take multiple reset values.</li>
+      <li>Handling non-numeric reset data for communicating unknown or indeterminate reset values. The asterisk, which is used to represent unknown values, should be a variable-controlled character so that the note indicator can be swapped easily and globally.</li>
+      <li>Allowing values at both the register level and the bit field level to be footnoted.</li>
+      <li>Allowing a link to be part of the footnote so that linked register/field names are built dynamically at runtime.</li>
+    </ul>
+  </body>
+</topic>

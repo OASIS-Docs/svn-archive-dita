@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE topic PUBLIC "-//OASIS//DTD DITA Topic//EN" "../../../../../../../../../catalog/OASIS--DTD-DITA-Topic--EN.dtd">
+<topic id="new-topic" xmlns:ditaarch="http://dita.oasis-open.org/architecture/2005/">
+  <title>Elements in sidscDomain</title>
+  <body>
+    <p>The sidscDomain  provides  a single place for defining elements that are 
+            usable across SIDSC topic types and potentially in other DITA topic types. The following table explains the purpose of the files that define sidscDomain.</p>
+    <simpletable>
+      <sthead>
+        <stentry>File name</stentry>
+        <stentry>Description</stentry>
+      </sthead>
+      <strow>
+        <stentry>sidscDomain.mod</stentry>
+        <stentry>Declares element name entities. Declares element rules and attributes rules for the element. Declares class attribute definitions, which indicates the specialization ancestry.</stentry>
+      </strow>
+      <strow>
+        <stentry>sidscDomain.ent</stentry>
+        <stentry>Declares element extension entities for topic types that use domain elements as vocabulary extensions.</stentry>
+      </strow>
+    </simpletable>
+    <p>The sidscDomain
+            defines elements   for use as either  vocabulary
+            extensions or  reusable structures.</p>
+    <p>The &lt;active-low&gt; element, which is a vocabulary extension, must  be available in all affected topic types in very
+                flexible contexts. For this reason, the specialization base is "topic/ph", and the
+                element extension entity is defined in sidsc.ent as:
+                <codeblock>&lt;!ENTITY % sidscDomain-d-ph  "active-low" &gt;</codeblock></p>
+    <p>On the other hand, both &lt;sidsc-component&gt;  and &lt;sidsc-register&gt;    contain substructures that require elements
+                 common to both of  them. These common elements are declared in
+                sidscDomain.mod, but  they are not declared as vocabulary extensions. This means
+                the elements, as reusable structures,  can be called by more than one topic type in a very specific,
+                structural context. The following code block shows how common elements, &lt;unitQualifier&gt; and &lt;namePattern&gt;,  are used within different structures in
+                different topic types:</p>
+    <codeblock><b>sidsc-component.mod: </b>
+&lt;!ELEMENT instanceParameters       
+  ((%instancesNumber;),
+   (%instanceOffsets;),
+   (%unitQualifier;)?,
+   (%namePattern;)?
+  )
+&gt;
+
+<b>sidsc-register.mod:</b>
+
+&lt;!ELEMENT dimension       
+  ((%dimensionValue;),
+   (%dimensionIncrement;),
+   (%unitQualifier;)?,
+   (%namePattern;)?
+  )     
+&gt;</codeblock>
+  </body>
+</topic>
