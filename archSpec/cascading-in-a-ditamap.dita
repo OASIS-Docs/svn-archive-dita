@@ -64,40 +64,33 @@ following attributes and metadata elements <ph rev="1.2">cascade</ph>:<dl>
       </ul></li>
     </ul><!--<draft-comment author="Kristen James Eberlein" time="14 July 2009">Would
 a graphic better communicate what we are trying to do with an &lt;ul>?</draft-comment>--></p></section>
-<section><title>Rules for cascading in the map</title><p>For attributes
-within a map, the following processing order is assumed:<ol>
-<li id="common-start">@conref and @keyref attributes are evaluated before cascading.</li>
-<li>Within a map, explicit values in the document instance take priority.
-For example, a &lt;topicref> with toc="no" will use that value (@toc
-values do not cascade from an ancestor)</li>
-<li>Default or fixed attribute values expressed within DTDs or Schemas
-are evaluated after explicit values. For example, a &lt;mapref> element
-uses the default value of format="ditamap" (@format values do not
-cascade from an ancestor).</li>
-<li id="common-end">Default values supplied by a Controlled Values
-File apply only after DTD and Schema defaults.</li>
-<li>If no value is found at this point, the attributes listed above
-cascade within the map.</li>
-<li>If no value cascades, processing supplied defaults are applied
-within the map.</li>
-<li>After the attributes are resolved within the map, they cascade
-to nested maps. <note>Processing supplied defaults do not cascade
-to other maps. For example, most processors will supply a default
-of toc="yes" when no @toc attribute is specified. However, a processor
-supplied default of toc="yes" must not override a value of toc="no"
-on a nested map. If the toc="yes" value is explicitly specified, is
-given as a default through a DTD, Schema, or Controlled Values File,
-or cascades from an ancestor in the map, it will override a toc="no"
-setting on the nested map. See <xref
-href="map-to-map-cascading-of-metadata.dita"></xref> for more details.</note></li>
-<li>Repeat steps <xref href="#cascading-in-a-ditamap/common-start"
-type="li"></xref> to <xref href="#cascading-in-a-ditamap/common-end"
-type="li"></xref> for each nested map.</li>
-<li>Attributes cascade within each nested map.</li>
-<li>Processing defaults are applied within each nested map.</li>
-<li>Repeat the nested map process for maps nested within the nested
-maps.</li>
-</ol><?Pub Caret -1?></p> 
+<section><title>Rules for cascading in the map</title><p>For attributes within a map, the following processing order <term>should</term> occur:<ol>
+     <li id="common-start">The @conref and @keyref attributes are evaluated before cascading.</li>
+     <li>The explicit values specified in the document instance are evaluated. For example, a
+      &lt;topicref> element with the @toc attribute set to "no" will use that value; in this case,
+      the value of the @toc attribute does not cascade from the containing element.</li>
+     <li>The default or fixed attribute values that are expressed within DTDs or XSDs are evaluated.
+      For example, a &lt;mapref> element by uses the default value of format="ditamap" (@format
+      values do not cascade from an ancestor).</li>
+     <li id="common-end">The default values that are supplied by a controlled values file apply only
+      after the default or fixed attribute values that are expressed within DTDs or XSDs.</li>
+     <li>If no value is found at this point, the attributes listed above cascade within the
+      map.</li>
+     <li>If no value cascades, processing supplied defaults are applied within the map.</li>
+     <li>After the attributes are resolved within the map, they cascade to referenced maps.
+       <note>Processing supplied defaults do not cascade to other maps. For example, most processors
+       will supply a default of toc="yes" when no @toc attribute is specified. However, a processor
+       supplied default of toc="yes" must not override a value of toc="no" on a nested map. If the
+       toc="yes" value is explicitly specified, is given as a default through a DTD, Schema, or
+       Controlled Values File, or cascades from an ancestor in the map, it will override a toc="no"
+       setting on the nested map. See <xref href="map-to-map-cascading-of-metadata.dita"/> for more
+       details.</note></li>
+     <li>Repeat steps <xref href="#cascading-in-a-ditamap/common-start" type="li"/> to <xref
+       href="#cascading-in-a-ditamap/common-end" type="li"/> for each referenced map.</li>
+     <li>Attributes cascade within each referenced map.</li>
+     <li>Processing defaults are applied within each referenced map.</li>
+     <li>Repeat the process for maps referenced within the referenced maps.</li>
+    </ol><?Pub Caret -1?></p> 
  </section>
 <example rev="1.2.1">    <title>Example of metadata elements cascading
 in a DITA map</title>    <p>The following code sample illustrates
