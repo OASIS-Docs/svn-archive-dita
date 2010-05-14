@@ -64,31 +64,29 @@ following attributes and metadata elements <ph rev="1.2">cascade</ph>:<dl>
       </ul></li>
     </ul><!--<draft-comment author="Kristen James Eberlein" time="14 July 2009">Would
 a graphic better communicate what we are trying to do with an &lt;ul>?</draft-comment>--></p></section>
-<section><title>Rules for cascading in the map</title><p>For attributes within a map, the following processing order <term>should</term> occur:<ol>
-     <li id="common-start">The @conref and @keyref attributes are evaluated before cascading.</li>
+<section><title>Rules for cascading in the map</title><p>For attributes within a map, the following processing order <term>must</term> occur:<ol>
+     <li id="common-start">The @conref and @keyref attributes are evaluated.</li>
      <li>The explicit values specified in the document instance are evaluated. For example, a
-      &lt;topicref> element with the @toc attribute set to "no" will use that value; in this case,
-      the value of the @toc attribute does not cascade from the containing element.</li>
+      &lt;topicref> element with the @toc attribute set to "no" will use that value.</li>
      <li>The default or fixed attribute values that are expressed within DTDs or XSDs are evaluated.
-      For example, a &lt;mapref> element by uses the default value of format="ditamap" (@format
-      values do not cascade from an ancestor).</li>
-     <li id="common-end">The default values that are supplied by a controlled values file apply only
-      after the default or fixed attribute values that are expressed within DTDs or XSDs.</li>
-     <li>If no value is found at this point, the attributes listed above cascade within the
-      map.</li>
-     <li>If no value cascades, processing supplied defaults are applied within the map.</li>
+      For example, in the DTDs and XSDs, the @toc attribute on the &lt;reltable> element has a
+      default value of "no".</li>
+     <li id="common-end">The default values that are supplied by a controlled values file are
+      evaluated.</li>
+     <li>The attributes cascade.</li>
+     <li>The processing-supplied default values are applied.</li>
      <li>After the attributes are resolved within the map, they cascade to referenced maps.
-       <note>Processing supplied defaults do not cascade to other maps. For example, most processors
-       will supply a default of toc="yes" when no @toc attribute is specified. However, a processor
-       supplied default of toc="yes" must not override a value of toc="no" on a nested map. If the
-       toc="yes" value is explicitly specified, is given as a default through a DTD, Schema, or
-       Controlled Values File, or cascades from an ancestor in the map, it will override a toc="no"
-       setting on the nested map. See <xref href="map-to-map-cascading-of-metadata.dita"/> for more
-       details.</note></li>
+       <note>The processing-supplied default values do not cascade to other maps. For example, most
+       processors will supply a default value of @toc="yes" when no @toc attribute is specified.
+       However, a processor-supplied default of toc="yes" must not override a value of toc="no" that
+       is set on a referenced map. If the toc="yes" value is explicitly specified, is given as a
+       default through a DTD, XSD, or controlled values file, or cascades from a containing element
+       in the map, it will override a toc="no" setting on the referenced map. See <xref
+        href="map-to-map-cascading-of-metadata.dita"/> for more details.</note></li>
      <li>Repeat steps <xref href="#cascading-in-a-ditamap/common-start" type="li"/> to <xref
        href="#cascading-in-a-ditamap/common-end" type="li"/> for each referenced map.</li>
-     <li>Attributes cascade within each referenced map.</li>
-     <li>Processing defaults are applied within each referenced map.</li>
+     <li>The attributes cascade within each referenced map.</li>
+     <li>The processing-supplied default values are applied within each referenced map.</li>
      <li>Repeat the process for maps referenced within the referenced maps.</li>
     </ol><?Pub Caret -1?></p> 
  </section>
