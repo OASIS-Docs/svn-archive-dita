@@ -8,6 +8,11 @@
   <xsl:param name="hwTitlePrefix"/>
   <xsl:param name="hwReleaseDate">09 April 2010</xsl:param>
   <xsl:include href="custom_oasis_toc.xsl"/>
+  <!-- s.park added this variable to turn off/on debug attributes. SET TO "yes" for DEBUG ONLY -->
+  <xsl:variable name="showHeadingLevel">
+    <xsl:text>no</xsl:text>
+  </xsl:variable>
+  <!-- end added variable -->
   <xsl:template match="*[contains(@class, ' bookmap/bookmeta ')]">
     <fo:block-container xsl:use-attribute-sets="__frontmatter__owner__container">
       <fo:block>
@@ -174,6 +179,9 @@
   <!-- The following block modifies commons.xsl, to ensure that TOC page number references to section titles are rendered -->
   <xsl:template match="*[contains(@class,' topic/section ')]/*[contains(@class,' topic/title ')]">
     <fo:block xsl:use-attribute-sets="section.title" id="{@id}">
+      <xsl:if test="$showHeadingLevel='yes'">
+        <xsl:comment>s.park: using attset: section.title  </xsl:comment>
+      </xsl:if>
       <fo:inline id="{concat('_OPENTOPIC_TOC_PROCESSING_', generate-id(..))}"/>
       <xsl:call-template name="getTitle"/>
     </fo:block>
@@ -187,6 +195,9 @@
     </xsl:variable>
     <xsl:variable name="attrSet2" select="concat($attrSet1, '__content')"/>
     <fo:block id="{@id}">
+      <xsl:if test="$showHeadingLevel='yes'">
+        <xsl:comment>s.park: using attset: <xsl:value-of select="$attrSet1"/></xsl:comment>
+      </xsl:if>
       <xsl:call-template name="processAttrSetReflection">
         <xsl:with-param name="attrSet" select="$attrSet1"/>
         <xsl:with-param name="path" select="'../../cfg/fo/attrs/commons-attr.xsl'"/>

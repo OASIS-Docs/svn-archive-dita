@@ -23,6 +23,29 @@
         <xsl:attribute name="font-size">10pt</xsl:attribute>
     </xsl:attribute-set>
     <!-- end added -->
+    <!-- s.park: adding to control title formatting -->
+    <xsl:attribute-set name="topic.topic.topic.topic.title">
+        <xsl:attribute name="font-family">Sans</xsl:attribute>
+        <xsl:attribute name="font-size">12pt</xsl:attribute>
+        <!--<xsl:attribute name="font-style">italic</xsl:attribute>-->
+        <xsl:attribute name="margin-top">10pt</xsl:attribute>
+        <xsl:attribute name="margin-left">0pt</xsl:attribute>
+        <xsl:attribute name="font-weight">bold</xsl:attribute>
+        <xsl:attribute name="keep-with-next.within-column">always</xsl:attribute>
+    </xsl:attribute-set>
+    <xsl:attribute-set name="topic.topic.topic.title">
+        <xsl:attribute name="font-family">Sans</xsl:attribute>
+        <xsl:attribute name="margin-top">1pc</xsl:attribute>
+        <xsl:attribute name="margin-bottom">2pt</xsl:attribute>
+        <xsl:attribute name="font-size">13pt</xsl:attribute>
+        <!--<xsl:attribute name="font-style">italic</xsl:attribute>-->
+        <xsl:attribute name="font-weight">bold</xsl:attribute>
+        <xsl:attribute name="keep-with-next.within-column">always</xsl:attribute>
+    </xsl:attribute-set>
+    <!--<xsl:attribute-set name="section.title">
+        
+    </xsl:attribute-set>-->
+    <!-- end added -->
     <xsl:attribute-set name="body">
         <!-- s.park: removed margin-left defintion, as it overrides element-defined margins -->
         <!--<xsl:attribute name="margin-left">5pt</xsl:attribute>-->
@@ -100,14 +123,15 @@
         <xsl:attribute name="font-weight">normal</xsl:attribute>
     </xsl:attribute-set>
     <xsl:attribute-set name="section.title">
-        <xsl:attribute name="font-family">Arial Narrow</xsl:attribute>
-        <xsl:attribute name="font-weight">bold</xsl:attribute>
-        <!--<xsl:attribute name="color">red</xsl:attribute>-->
-        <xsl:attribute name="color">rgb(59,0,111)</xsl:attribute>
-        <xsl:attribute name="font-style">normal</xsl:attribute>
+        <xsl:attribute name="font-family">Sans</xsl:attribute>
         <xsl:attribute name="font-size">12pt</xsl:attribute>
-        <xsl:attribute name="space-before.optimum">18pt</xsl:attribute>
+        <xsl:attribute name="font-style">normal</xsl:attribute>
+        <xsl:attribute name="margin-top">10pt</xsl:attribute>
+        <xsl:attribute name="margin-left">-25pt</xsl:attribute>
         <xsl:attribute name="keep-with-next.within-column">always</xsl:attribute>
+        <xsl:attribute name="font-weight">bold</xsl:attribute>
+        <!--<xsl:attribute name="color">rgb(59,0,111)</xsl:attribute>-->
+        <xsl:attribute name="space-before.optimum">18pt</xsl:attribute>
     </xsl:attribute-set>
     <xsl:attribute-set name="topic.title">
         <xsl:attribute name="font-family">Arial Narrow</xsl:attribute>
@@ -120,7 +144,7 @@
         <xsl:attribute name="font-weight">normal</xsl:attribute>
         <xsl:attribute name="padding-top">1.4pc</xsl:attribute>
         <xsl:attribute name="keep-with-next.within-column">always</xsl:attribute>
-        <xsl:attribute name="color">rgb(59,0,111)</xsl:attribute>
+        <!--<xsl:attribute name="color">rgb(59,0,111)</xsl:attribute>-->
     </xsl:attribute-set>
     <!-- Suite Solutions: adding index title format-->
     <xsl:attribute-set name="__index__label" use-attribute-sets="topic.title">
