@@ -1,16 +1,14 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE concept PUBLIC "-//OASIS//DTD DITA Concept//EN" "http://docs.oasis-open.org/dita/v1.1/OS/dtd/concept.dtd">
 <concept id="shell-dtd-coding-reqs" rev="1.2" xml:lang="en-us">
-  <title>DTD document type shell coding requirements</title>
-  <shortdesc>Coding requirements for DTD document type shells.</shortdesc>
+  <title>DTD document-type shell: Coding requirements</title>
+  <shortdesc>A document type shell integrates one or more topic type or map type modules, zero or
+    more domain modules, and zero or more constraint modules. A DTD document type shell is organized
+    into sections, where each section contains a specific type of declaration.</shortdesc>
   <conbody>
-    <p>A DTD document type shell <keyword>must</keyword> conform to the following coding
-      requirements. To see an example, see the <filepath>task.dtd</filepath> module for the task
-      document type.</p>
-    <p>A document type shell integrates one or more topic type or map type modules, zero or more
-      domain modules, and zero or more constraint modules. A DTD document type shell is organized
-      into sections, where each section contains a specific type of declaration. DTD document type
-      shells <keyword>may not</keyword> directly declare element types or attributes.</p>
+    <p> DTD document type shells <keyword>may not</keyword> directly declare element types or
+      attributes. A DTD document type shell <keyword>must</keyword> conform to the following coding
+      requirements.</p>
     <p>Each section of the shell is introduced by a comment. Shells <keyword>should</keyword> use
       these comments to identify each section of the shell. Each section <keyword>should</keyword>
       be present in the shell DTD, even if the section contains no declarations, and
@@ -111,11 +109,11 @@
           <note>Omitting base types from domain extensions constitutes a form of constraint. The
             constraint <keyword>must</keyword> be represented by a constraint module that declares
             the @domains attribute declaration for the constraint. For the omission of &lt;pre> in
-            the preceding example the constraint might be called noBasePre-c" and would be declared
-            in a file named "noBasePreConstraint.mod", containing only this
-            declaration:<codeblock>&lt;!ENTITY noBasePre-c-ph 
-  "(topic noBasePre-c)"
-></codeblock></note>
+            the preceding example the constraint might be called "noBasePre-c" and would be declared
+            in a file named "noBasePreConstraint.mod", containing the following declarations:
+            <codeblock>&lt;!ENTITY noBasePre-c-pre  "%pr-d-pre; | %sw-d-pre; | %ui-d-pre;">
+&lt;!ENTITY noBasePre-c-att  "(topic noBasePre-c)" >
+&lt;!ENTITY % pre          “%noBasePre-c-pre ;“></codeblock></note>
         </dd>
       </dlentry>
       <dlentry>
@@ -184,7 +182,7 @@
      &pr-d-att; 
      &sw-d-att; 
      &newAtt-d-att;
-     &noBasePhrase-c-ph;
+     &noBasePre-c-ph;
    "
 >]]></codeblock>
           <p>For a domain or structural module, the domains attribute value entity is declared in
