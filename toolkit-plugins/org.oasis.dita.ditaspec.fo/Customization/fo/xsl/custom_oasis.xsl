@@ -3,10 +3,10 @@
   xmlns:fo="http://www.w3.org/1999/XSL/Format" version="1.1">
   <xsl:param name="hwDocumentTitle">DITA 1.2 Specification</xsl:param>
   <xsl:param name="hwSuperTitle">An OASIS DITA Technical Committee Publication</xsl:param>
-  <xsl:param name="hwAuthor">Draft #4</xsl:param>
-  <xsl:param name="hwBehalfOf">Internal OASIS review: 12-30 April 2010</xsl:param>
+  <xsl:param name="hwAuthor">Draft #5</xsl:param>
+  <xsl:param name="hwBehalfOf">Internal TC review: 18-25 May 2010</xsl:param>
   <xsl:param name="hwTitlePrefix"/>
-  <xsl:param name="hwReleaseDate">09 April 2010</xsl:param>
+  <xsl:param name="hwReleaseDate">18 May 2010</xsl:param>
   <xsl:include href="custom_oasis_toc.xsl"/>
   <!-- s.park added this variable to turn off/on debug attributes. SET TO "yes" for DEBUG ONLY -->
   <xsl:variable name="showHeadingLevel">
