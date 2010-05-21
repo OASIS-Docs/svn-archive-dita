@@ -4,47 +4,55 @@
  "concept.dtd">
 <?Pub Sty _display FontColor="red"?>
 <concept id="cascading-in-a-ditamap" rev="1.2.1" xml:lang="en-us">
-<title><ph rev="1.2.1">Cascading of attributes and metadata in a DITA
-map</ph></title>
-<abstract>
+ <title><ph rev="1.2.1">Cascading of attributes and metadata in a DITA map</ph></title>
+ <abstract>
   <shortdesc>Certain map-level attributes and metadata elements cascade throughout a map, which
    facilitates attribute and metadata management. When attributes or metadata elements
     <term>cascade</term>, they apply to the elements that are <ph rev="1.2.3">children</ph> of the
    element where the attributes or metadata were specified. Cascading applies to a containment
    hierarchy, as opposed to a element-type hierarchy.</shortdesc>
  </abstract>
-<prolog><metadata>
-<keywords><indexterm>cascading, definition</indexterm></keywords>
-</metadata></prolog>
-<conbody>
-<p rev="1.2.3">The following attributes and metadata elements cascade
-throughout    the entire map:<ul>
-<li>Attributes set on the &lt;map> element</li>
-<li>Metadata elements that are contained in the &lt;topicmeta> element
-that is a child of the      &lt;map> element</li>
-</ul>Attribute values and metadata elements in relationship tables
-can be applied to entire    columns or rows as well as individual
-cells, a practice that is particularly useful for attribute    and
-metadata management.</p>
-<section><title>Attributes and metadata that cascade</title><p>The
-following attributes and metadata elements <ph rev="1.2">cascade</ph>:<dl>
-<dlentry>
-<dt>Attributes</dt>
-<dd>        <ul id="attrlist">
-<li>@audience, @platform, @product, @otherprops, @rev</li>
-<li>@props and any attribute specialized from @props</li>
-<li>@linking, @toc, @print, @search</li>
-<li>@format, @scope, @type</li>
-<li>@xml:lang, @dir, @translate</li>
-<li rev="1.2">@processing-role</li>
-</ul>       </dd>
-</dlentry><dlentry id="elems">
-<dt>Metadata elements</dt>
-<dd>        <ul>
-<li>author, source, publisher, copyright, critdates, permissions</li>
-<li>audience, category, prodinfo, othermeta</li>
-</ul>       </dd>
-</dlentry></dl></p>
+ <prolog>
+  <metadata>
+   <keywords>
+    <indexterm>cascading, definition</indexterm>
+   </keywords>
+  </metadata>
+ </prolog>
+ <conbody>
+  <p rev="1.2.3">The following attributes and metadata elements cascade throughout the entire map:<ul>
+    <li>Attributes set on the &lt;map> element</li>
+    <li>Metadata elements that are contained in the &lt;topicmeta> element that is a child of the
+     &lt;map> element</li>
+   </ul>Attribute values and metadata elements in relationship tables can be applied to entire
+   columns or rows as well as individual cells, a practice that is particularly useful for attribute
+   and metadata management.</p>
+  <section>
+   <title>Attributes and metadata that cascade</title>
+   <p>The following attributes and metadata elements <ph rev="1.2">cascade</ph>:<dl>
+     <dlentry>
+      <dt>Attributes</dt>
+      <dd>
+       <ul id="attrlist">
+        <li>@audience, @platform, @product, @otherprops, @rev</li>
+        <li>@props and any attribute specialized from @props</li>
+        <li>@linking, @toc, @print, @search</li>
+        <li>@format, @scope, @type</li>
+        <li>@xml:lang, @dir, @translate</li>
+        <li rev="1.2">@processing-role</li>
+       </ul>
+      </dd>
+     </dlentry>
+     <dlentry id="elems">
+      <dt>Metadata elements</dt>
+      <dd>
+       <ul>
+        <li>author, source, publisher, copyright, critdates, permissions</li>
+        <li>audience, category, prodinfo, othermeta</li>
+       </ul>
+      </dd>
+     </dlentry>
+    </dl></p>
    <p>Cascading is additive for attributes and metadata elements that accept multiple values. For
     attributes that take a single value, <ph rev="1.2.3">the closest value defined on a containing
      element</ph> takes effect. In a relationship table, row-level metadata is considered more
@@ -63,17 +71,35 @@ following attributes and metadata elements <ph rev="1.2">cascade</ph>:<dl>
         </ul></li>
       </ul></li>
     </ul><!--<draft-comment author="Kristen James Eberlein" time="14 July 2009">Would
-a graphic better communicate what we are trying to do with an &lt;ul>?</draft-comment>--></p></section>
-<section><title>Rules for cascading in the map</title><p>For attributes within a map, the following processing order <term>must</term> occur:<ol>
+a graphic better communicate what we are trying to do with an &lt;ul>?</draft-comment>--></p>
+  </section>
+  <section>
+   <title>Rules for cascading in the map</title>
+   <p>When determining the value of an attribute, processors <term>must</term> evaluate each
+    attribute on each individual element in a specific order; this order is specified in the
+    following list. Applications should continue through the list until a value is established or
+    until the end of the list is reached (at which point no value is established for the attribute).
+    In essence, the list provides instructions on how processors can construct a map where all
+    attribute values are set and all cascading is complete.</p>
+   <p>For example, in the case of <codeph>&lt;topicref toc="yes></codeph>, applications must stop at
+     <xref href="#cascading-in-a-ditamap/explicit-values" format="dita"/> in the list; a value is
+    specified for @toc in the document instance, so @toc values from containing elements will not
+    cascade to that specific &lt;topicref> element. The @toc="yes" setting on that &lt;topicref>
+    element may cascade to contained elements, provided those elements reach <xref
+     href="#cascading-in-a-ditamap/attributes-cascade" format="dita"/> below when evaluating the
+    @toc attribute.</p>
+   <p>For attributes within a map, the following processing order <term>must</term> occur:<ol
+     id="ol_6eb4fb9c-b56f-4471-bb2d-b183fef5980c">
      <li id="common-start">The @conref and @keyref attributes are evaluated.</li>
-     <li>The explicit values specified in the document instance are evaluated. For example, a
-      &lt;topicref> element with the @toc attribute set to "no" will use that value.</li>
+     <li id="explicit-values">The explicit values specified in the document instance are evaluated.
+      For example, a &lt;topicref> element with the @toc attribute set to "no" will use that
+      value.</li>
      <li>The default or fixed attribute values that are expressed within DTDs or XSDs are evaluated.
       For example, in the DTDs and XSDs, the @toc attribute on the &lt;reltable> element has a
       default value of "no".</li>
      <li id="common-end">The default values that are supplied by a controlled values file are
       evaluated.</li>
-     <li>The attributes cascade.</li>
+     <li id="attributes-cascade">The attributes cascade.</li>
      <li>The processing-supplied default values are applied.</li>
      <li>After the attributes are resolved within the map, they cascade to referenced maps.
        <note>The processing-supplied default values do not cascade to other maps. For example, most
@@ -88,12 +114,13 @@ a graphic better communicate what we are trying to do with an &lt;ul>?</draft-co
      <li>The attributes cascade within each referenced map.</li>
      <li>The processing-supplied default values are applied within each referenced map.</li>
      <li>Repeat the process for maps referenced within the referenced maps.</li>
-    </ol><?Pub Caret -1?></p> 
- </section>
-<example rev="1.2.1">    <title>Example of metadata elements cascading
-in a DITA map</title>    <p>The following code sample illustrates
-how an information architect can apply certain metadata     to all
-the DITA topics in a     map:<codeblock>&lt;map title="DITA maps" xml:lang="en-us">
+    </ol><?Pub Caret -1?></p>
+  </section>
+  <example rev="1.2.1">
+   <title>Example of metadata elements cascading in a DITA map</title>
+   <p>The following code sample illustrates how an information architect can apply certain metadata
+    to all the DITA topics in a
+    map:<codeblock>&lt;map title="DITA maps" xml:lang="en-us">
 	&lt;topicmeta>
 		&lt;author>Kristen James Eberlein&lt;/author>
 		&lt;copyright>
@@ -105,10 +132,11 @@ the DITA topics in a     map:<codeblock>&lt;map title="DITA maps" xml:lang="en-u
 		&lt;topicref href="definition_ditamaps.dita" navtitle="Definition of DITA maps">&lt;/topicref>
 		&lt;topicref href="purpose_ditamaps.dita" navtitle="Purpose of DITA maps">&lt;/topicref>
 		...
-&lt;/map></codeblock></p><p>The author and copyright information cascades
-to each of the DITA topics referenced in the     DITA map. When the
-DITA map is processed to XHTML, for example, each XHTML files contains
-the     metadata information.</p>   </example>
-</conbody>
+&lt;/map></codeblock></p>
+   <p>The author and copyright information cascades to each of the DITA topics referenced in the
+    DITA map. When the DITA map is processed to XHTML, for example, each XHTML files contains the
+    metadata information.</p>
+  </example>
+ </conbody>
 </concept>
 <?Pub *0000006825?>
