@@ -8,7 +8,39 @@
   
   -->
   <!-- Overrides and extensions go here -->
-  <!-- s.park had to override createBookmarks in order to exclude the publication variables topic -->
+  <!-- s.park had to override createBookmarks in order to exclude the publication variables topic --><xsl:template match="*[contains(@class, ' topic/topic ') and not(contains(@class, ' bkinfo/bkinfo ')) and not(contains(@otherprops, 'oasis-cover'))]" mode="bookmark">
+    <xsl:variable name="id" select="@id"/>
+    <xsl:variable name="gid" select="generate-id()"/>
+    <xsl:variable name="topicNumber" select="count(exsl:node-set($topicNumbers)/topic[@id = $id][following-sibling::topic[@guid = $gid]]) + 1"/>
+    <xsl:variable name="topicTitle">
+      <xsl:call-template name="getNavTitle">
+        <xsl:with-param name="topicNumber" select="$topicNumber"/>
+      </xsl:call-template>
+    </xsl:variable>
+    <xsl:variable name="mapTopic">
+      <xsl:copy-of select="$map//*[@id = $id]"/>
+    </xsl:variable>
+    
+    <!-- added by William on 2009-05-11 for toc bug start -->
+    <xsl:choose>
+      <xsl:when test="($mapTopic/*[position() = $topicNumber][@toc = 'yes' or not(@toc)]) or (not($mapTopic/*))">
+        <fo:bookmark internal-destination="{concat('_OPENTOPIC_TOC_PROCESSING_', generate-id())}">
+          <xsl:if test="$bookmarkStyle!='EXPANDED'">
+            <xsl:attribute name="starting-state">hide</xsl:attribute>
+          </xsl:if>
+          <fo:bookmark-title>
+            <xsl:value-of select="$topicTitle"/>
+          </fo:bookmark-title>
+          <xsl:apply-templates mode="bookmark"/>
+        </fo:bookmark>
+      </xsl:when>
+      <xsl:otherwise>
+        <xsl:apply-templates mode="bookmark"/>
+      </xsl:otherwise>
+    </xsl:choose>
+    <!-- added by William on 2009-05-11 for toc bug end -->
+    
+  </xsl:template>
   <xsl:template name="createBookmarks">
     <xsl:variable name="bookmarks">
       <xsl:apply-templates select="/" mode="bookmark"/>

@@ -9,7 +9,7 @@
   </xsl:attribute-set>
   <xsl:attribute-set name="cover_category_body">
     <xsl:attribute name="text-align">left</xsl:attribute>
-<!--    <xsl:attribute name="font-size">20pt</xsl:attribute>
+    <!--    <xsl:attribute name="font-size">20pt</xsl:attribute>
     <xsl:attribute name="font-weight">bold</xsl:attribute>-->
     <xsl:attribute name="margin-left">.5in</xsl:attribute>
   </xsl:attribute-set>
@@ -67,7 +67,9 @@
           </fo:table-body>
         </fo:table>
         <!--<xsl:apply-templates select="//topic[contains(@otherprops, 'oasis-cover')]//body/*"/>-->
-        <fo:block text-align="center" font-size="22pt" font-weight="bold" margin-bottom=".25in"><xsl:value-of select="$hwDocumentTitle"/></fo:block>
+        <fo:block text-align="center" font-size="22pt" font-weight="bold" margin-bottom=".25in">
+          <xsl:value-of select="$hwDocumentTitle"/>
+        </fo:block>
         <xsl:for-each select="//topic[contains(@otherprops, 'oasis-cover')]//dlentry">
           <fo:block xsl:use-attribute-sets="cover_category_label">
             <xsl:apply-templates select="descendant-or-self::dt"/>

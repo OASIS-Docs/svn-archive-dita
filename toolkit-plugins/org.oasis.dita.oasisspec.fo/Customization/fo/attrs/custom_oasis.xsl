@@ -2,6 +2,7 @@
 <xsl:stylesheet xmlns:xsl="http://www.w3.org/1999/XSL/Transform"
     xmlns:fo="http://www.w3.org/1999/XSL/Format" version="1.0">
     <xsl:variable name="default-font-size">10pt</xsl:variable>
+    <!-- s.park: see http://color.shawnolson.net/ for help with deciphering colors -->
     <!-- modified May 2010 by seth park per issues reported on http://wiki.oasis-open.org/dita/PDFFormattingIssues. all added/removed/modified content is clearly indicated with comments-->
     <!-- s.park: added per issue #7; used "p" definitions -->
     <xsl:attribute-set name="shortdesc">
@@ -186,7 +187,8 @@
         <xsl:attribute name="margin-bottom">46pt</xsl:attribute>
         <xsl:attribute name="margin-left">60pt</xsl:attribute>
         <xsl:attribute name="padding-top">7pt</xsl:attribute>
-        <xsl:attribute name="border-top">solid thin rgb(222,169,0)</xsl:attribute>
+        <!--<xsl:attribute name="border-top">solid thin rgb(222,169,0)</xsl:attribute>-->
+        <xsl:attribute name="border-top">solid thin rgb(0,0,0)</xsl:attribute>
         <xsl:attribute name="font-size">8pt</xsl:attribute>
         <xsl:attribute name="color">rgb(59,0,111)</xsl:attribute>
     </xsl:attribute-set>
@@ -195,33 +197,42 @@
         <xsl:attribute name="margin-bottom">46pt</xsl:attribute>
         <xsl:attribute name="margin-right">60pt</xsl:attribute>
         <xsl:attribute name="padding-top">7pt</xsl:attribute>
-        <xsl:attribute name="border-top">solid thin rgb(222,169,0)</xsl:attribute>
+        <!--<xsl:attribute name="border-top">solid thin rgb(222,169,0)</xsl:attribute>-->
+        <xsl:attribute name="border-top">solid thin rgb(0,0,0)</xsl:attribute>
         <xsl:attribute name="font-size">8pt</xsl:attribute>
         <xsl:attribute name="color">rgb(59,0,111)</xsl:attribute>
     </xsl:attribute-set>
     <xsl:attribute-set name="__body__even__footer__pagenum">
-        <xsl:attribute name="background-color">rgb(222,169,0)</xsl:attribute>
+        <!--<xsl:attribute name="background-color">rgb(222,169,0)</xsl:attribute>-->
+        <xsl:attribute name="background-color">white</xsl:attribute>
         <xsl:attribute name="padding">4pt</xsl:attribute>
         <xsl:attribute name="padding-top">5pt</xsl:attribute>
-        <xsl:attribute name="color">white</xsl:attribute>
+        <!--<xsl:attribute name="color">white</xsl:attribute>-->
+        <xsl:attribute name="color">black</xsl:attribute>
     </xsl:attribute-set>
     <xsl:attribute-set name="__body__odd__footer__pagenum">
-        <xsl:attribute name="background-color">rgb(222,169,0)</xsl:attribute>
+        <!--<xsl:attribute name="background-color">rgb(222,169,0)</xsl:attribute>-->
+        <xsl:attribute name="background-color">white</xsl:attribute>
         <xsl:attribute name="padding">4pt</xsl:attribute>
         <xsl:attribute name="padding-top">5pt</xsl:attribute>
-        <xsl:attribute name="color">white</xsl:attribute>
+        <!--<xsl:attribute name="color">white</xsl:attribute>-->
+        <xsl:attribute name="color">black</xsl:attribute>
     </xsl:attribute-set>
     <xsl:attribute-set name="__toc__even__footer__pagenum">
-        <xsl:attribute name="background-color">rgb(222,169,0)</xsl:attribute>
+        <!--<xsl:attribute name="background-color">rgb(222,169,0)</xsl:attribute>-->
+        <xsl:attribute name="background-color">white</xsl:attribute>
         <xsl:attribute name="padding">4pt</xsl:attribute>
         <xsl:attribute name="padding-top">5pt</xsl:attribute>
-        <xsl:attribute name="color">white</xsl:attribute>
+        <!--<xsl:attribute name="color">white</xsl:attribute>-->
+        <xsl:attribute name="color">black</xsl:attribute>
     </xsl:attribute-set>
     <xsl:attribute-set name="__toc__odd__footer__pagenum">
-        <xsl:attribute name="background-color">rgb(222,169,0)</xsl:attribute>
+        <!--<xsl:attribute name="background-color">rgb(222,169,0)</xsl:attribute>-->
+        <xsl:attribute name="background-color">white</xsl:attribute>
         <xsl:attribute name="padding">4pt</xsl:attribute>
         <xsl:attribute name="padding-top">5pt</xsl:attribute>
-        <xsl:attribute name="color">white</xsl:attribute>
+        <!--<xsl:attribute name="color">white</xsl:attribute>-->
+        <xsl:attribute name="color">black</xsl:attribute>
     </xsl:attribute-set>
     <xsl:attribute-set name="__toc__odd__header">
         <xsl:attribute name="text-align">right</xsl:attribute>
@@ -244,7 +255,8 @@
         <xsl:attribute name="margin-bottom">46pt</xsl:attribute>
         <xsl:attribute name="margin-left">60pt</xsl:attribute>
         <xsl:attribute name="padding-top">7pt</xsl:attribute>
-        <xsl:attribute name="border-top">solid thin rgb(222,169,0)</xsl:attribute>
+        <!--<xsl:attribute name="border-top">solid thin rgb(222,169,0)</xsl:attribute>-->
+        <xsl:attribute name="border-top">solid thin rgb(0,0,0)</xsl:attribute>
         <xsl:attribute name="font-size">8pt</xsl:attribute>
         <xsl:attribute name="color">rgb(59,0,111)</xsl:attribute>
     </xsl:attribute-set>
