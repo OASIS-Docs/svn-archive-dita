@@ -27,5 +27,9 @@
       <xsl:value-of select="$topic-id-anchor"/>
     </xsl:attribute>
   </xsl:template>
+  
+<!--  <xsl:template match="*[contains(@class, ' topic/link ')]/*[contains(@class,
+    ' topic/desc ')]" name="topic.link_desc"/>-->
+  
 
 </xsl:stylesheet>
