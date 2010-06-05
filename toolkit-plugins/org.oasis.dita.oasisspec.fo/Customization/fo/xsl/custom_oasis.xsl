@@ -1,11 +1,13 @@
 <?xml version='1.0'?>
 <xsl:stylesheet xmlns:xsl="http://www.w3.org/1999/XSL/Transform"
-  xmlns:fo="http://www.w3.org/1999/XSL/Format" version="1.1">
+  xmlns:fo="http://www.w3.org/1999/XSL/Format" xmlns:rx="http://www.renderx.com/XSL/Extensions"
+  version="1.1">
   <!-- cover-only attribute sets -->
   <xsl:attribute-set name="oasis-head">
     <xsl:attribute name="color">#66116D</xsl:attribute>
     <xsl:attribute name="font-family">Arial, Helvetica, sans-serif</xsl:attribute>
     <xsl:attribute name="font-weight">bold</xsl:attribute>
+    <xsl:attribute name="keep-with-next">always</xsl:attribute>
   </xsl:attribute-set>
   <xsl:attribute-set name="oasis-h2">
     <xsl:attribute name="font-size">18pt</xsl:attribute>
@@ -32,10 +34,13 @@
     <xsl:value-of select="/*/@title"/>
   </xsl:variable>
   <xsl:variable name="copyright-year">
-    <xsl:value-of select="//*[contains(@otherprops, 'oasis-cover')]//data[contains(@type, 'copyright-year')]"/>
+    <xsl:value-of
+      select="//*[contains(@otherprops, 'oasis-cover')]//data[contains(@type, 'copyright-year')]"/>
   </xsl:variable>
   <xsl:variable name="oasis-date">
-    <xsl:value-of select="//*[contains(@otherprops, 'oasis-cover')]//dlentry[contains(@outputclass, 'oasis-date')]/dt"/>
+    <xsl:value-of
+      select="//*[contains(@otherprops, 'oasis-cover')]//dlentry[contains(@outputclass, 'oasis-date')]/dt"
+    />
   </xsl:variable>
   <!-- end added variable -->
   <xsl:template
@@ -116,12 +121,18 @@
   <xsl:template name="evenFooter">
     <fo:block xsl:use-attribute-sets="__body__even__footer">
       <!-- s.park: format = spec ID (DITA v1.2 CD01), copyright -->
-<xsl:value-of select="$hwDocumentTitle"/><xsl:text> Copyright © OASIS®  </xsl:text><xsl:value-of select="$copyright-year"/><xsl:text> All Rights Reserved. </xsl:text>
+      <fo:inline><xsl:value-of select="$hwDocumentTitle"/></fo:inline> &#8195;&#8195;&#8195; <fo:inline><xsl:text> Copyright © OASIS®  </xsl:text>
+        <xsl:value-of select="$copyright-year"/>
+        <xsl:text>.  All Rights Reserved. </xsl:text></fo:inline>
     </fo:block>
   </xsl:template>
   <xsl:template name="oddFooter">
+    <fo:block text-align="left"/>
     <fo:block xsl:use-attribute-sets="__body__odd__footer">
-      <xsl:text>Approval date: </xsl:text><xsl:value-of select="$oasis-date"/>
+      <fo:inline text-align="left">
+        <xsl:text>Approval date: </xsl:text>
+        <xsl:value-of select="$oasis-date"/>
+      </fo:inline>
       <xsl:call-template name="insertVariable">
         <xsl:with-param name="theVariableID" select="'Body odd footer'"/>
         <xsl:with-param name="theParameters">
@@ -131,9 +142,12 @@
             </fo:inline>
           </heading>-->
           <pagenum>
-            <fo:inline xsl:use-attribute-sets="__body__odd__footer__pagenum">
-              <fo:page-number /> of <fo:page-number-citation ref-id="last-page"/>
-              
+            <fo:inline xsl:use-attribute-sets="__body__odd__footer__pagenum" text-align="right">
+              <xsl:text>Page </xsl:text>
+              <fo:page-number/>
+              <xsl:text> of </xsl:text>
+              <rx:page-number-citation-last ref-id="fo-root-do-not-change"/>
+              <!--<fo:page-number-citation ref-id="last-page"/>-->
             </fo:inline>
           </pagenum>
         </xsl:with-param>
@@ -248,23 +262,20 @@
   <!-- s.park 13 May 2010: added for numbering 
   
   original: http://tech.groups.yahoo.com/group/dita-users/message/6084
-  modified to catch section titles, too.
   -->
   <!--
     Maximum level to which Topic titles are numbered.
     See "getTitleNumber" template below
   -->
   <xsl:variable name="topicTitle.numLevel">1</xsl:variable>
+  
   <!-- getTitle template override. See demo\fo\xsl\fo\commons.xsl -->
-  <xsl:template name="getTitle">
-    <!-- get fully-processed title content
+  <xsl:template name="getTitle"><!-- get fully-processed title content
     by whatever mechanism -->
     <xsl:variable name="titleNumber">
-      <!-- Add title numbers to topic titles and section titles
-      update: 2010-06-02: removing section titles per r.anderson-->
-      <!--<xsl:if test="parent::*[contains(@class,'topic/topic') or contains(@class,'topic/section')]">-->
-      <xsl:if test="parent::*[contains(@class,'topic/topic') and not(contains(@otherprops, 'oasis-cover'))]">
-        <xsl:call-template name="getTitleNumber"/>
+      <!-- Add title numbers to topic titles ONLY-->
+      <xsl:if test="parent::*[contains(@class,'topic/topic')]">
+        <xsl:call-template name="getTitleNumber" />
       </xsl:if>
     </xsl:variable>
     <xsl:choose>
@@ -273,32 +284,33 @@
         <xsl:value-of select="@spectitle"/>
       </xsl:when>
       <xsl:otherwise>
-        <xsl:value-of select="$titleNumber"/>
+        <xsl:value-of select="$titleNumber" />
         <xsl:apply-templates/>
       </xsl:otherwise>
     </xsl:choose>
   </xsl:template>
+  
   <!-- Number topics down to level = $topicTitle.numLevel -->
   <xsl:template name="getTitleNumber">
-    <xsl:variable name="level"
-      select="ancestor::*[contains(@class,' topic/topic ') or contains(@class,'       topic/section ')]"/>
+    <xsl:variable name="level" select="ancestor::*[contains(@class,'
+      topic/topic ')]"/>
     <xsl:choose>
       <xsl:when test="count($level)=1">
         <xsl:for-each select="$level">
           <xsl:value-of
-            select="count(preceding-sibling::*[contains(@class,' topic/topic ')and not(contains(@otherprops, 'oasis-cover'))]) + 1"/>
+            select="count(preceding-sibling::*[contains(@class,' topic/topic ')])
+            + 1" />
           <xsl:text> </xsl:text>
         </xsl:for-each>
       </xsl:when>
       <xsl:when test="not(count($level) &gt; $topicTitle.numLevel)">
-        <xsl:number
-          count="*[contains(@class,' topic/topic ') or contains(@class,' topic/section ')]"
+        <xsl:number count="*[contains(@class,' topic/topic ') and not(contains(@otherprops, 'oasis-cover'))]"
           level="multiple" format="1.1"/>
         <xsl:text> </xsl:text>
       </xsl:when>
-      <xsl:otherwise/>
-      <!-- no title numbering at nth level where n >
+      <xsl:otherwise/><!-- no title numbering at nth level where n >
         $topicTitle.numLevel -->
     </xsl:choose>
   </xsl:template>
+  
 </xsl:stylesheet>

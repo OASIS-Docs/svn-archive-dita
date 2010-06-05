@@ -61,6 +61,7 @@
     <xsl:attribute-set name="__fo__root">
         <xsl:attribute name="font-family">Sans</xsl:attribute>
         <xsl:attribute name="font-size">10pt</xsl:attribute>
+        <xsl:attribute name="id">fo-root-do-not-change</xsl:attribute>
     </xsl:attribute-set>
     <xsl:attribute-set name="topic">
         <xsl:attribute name="font-size">8pt</xsl:attribute>
@@ -186,7 +187,7 @@
         <xsl:attribute name="color">rgb(59,0,111)</xsl:attribute>
     </xsl:attribute-set>
     <xsl:attribute-set name="__body__odd__footer">
-        <xsl:attribute name="text-align">right</xsl:attribute>
+        <!--<xsl:attribute name="text-align">right</xsl:attribute>-->
         <xsl:attribute name="margin-right">60pt</xsl:attribute>
         <xsl:attribute name="margin-bottom">46pt</xsl:attribute>
         <xsl:attribute name="margin-left">60pt</xsl:attribute>

@@ -28,10 +28,20 @@
     <xsl:choose>
       <xsl:when
         test="($mapTopic/*[position() = $topicNumber][@toc = 'yes' or not(@toc)]) or (not($mapTopic/*))">
+        <!--<fo:bookmark
+          internal-destination="{concat('_OPENTOPIC_TOC_PROCESSING_', generate-id())}">
+          <xsl:if test="$bookmarkStyle!='EXPANDED'">
+            <xsl:attribute name="starting-state">hide</xsl:attribute>
+          </xsl:if>
+          <fo:bookmark-title>
+            <xsl:value-of select="$topicTitle"/>
+          </fo:bookmark-title>
+          <xsl:apply-templates mode="bookmark"/>
+        </fo:bookmark>-->
         <xsl:choose>
           <xsl:when test="ancestor-or-self::*[contains(@otherprops, 'oasis-cover')]">
             <xsl:comment>s.park: dont catch @outputclass="oasis-cover"</xsl:comment>
-          </xsl:when>
+            </xsl:when>
           <xsl:otherwise>
             <fo:bookmark
               internal-destination="{concat('_OPENTOPIC_TOC_PROCESSING_', generate-id())}">
