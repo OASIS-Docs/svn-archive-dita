@@ -40,9 +40,9 @@
                     margin-bottom="{$page-margin-bottom}"
                     margin-left="{$page-margin-left}"
                     margin-right="{$page-margin-right}"/>
-                <fo:region-before extent="{$page-margin-top}"
+                <!--<fo:region-before extent="{$page-margin-top}"
                     display-align="before"
-                    region-name="last-frontmatter-header"/>
+                    region-name="last-frontmatter-header"/>-->
                 <fo:region-after extent="{$page-margin-bottom}"
                     display-align="after"
                     region-name="last-frontmatter-footer"/>
@@ -55,9 +55,9 @@
                     margin-bottom="{$page-margin-bottom}"
                     margin-left="{$page-margin-left}"
                     margin-right="{$page-margin-right}"/>
-                <fo:region-before extent="{$page-margin-top}"
+                <!--<fo:region-before extent="{$page-margin-top}"
                     display-align="before"
-                    region-name="even-frontmatter-header"/>
+                    region-name="even-frontmatter-header"/>-->
                 <fo:region-after extent="{$page-margin-bottom}"
                     display-align="after"
                     region-name="even-frontmatter-footer"/>
@@ -70,9 +70,9 @@
                     margin-bottom="{$page-margin-bottom}"
                     margin-left="{$page-margin-left}"
                     margin-right="{$page-margin-right}"/>
-                <fo:region-before extent="{$page-margin-top}"
+                <!--<fo:region-before extent="{$page-margin-top}"
                     display-align="before"
-                    region-name="odd-frontmatter-header"/>
+                    region-name="odd-frontmatter-header"/>-->
                 <fo:region-after extent="{$page-margin-bottom}"
                     display-align="after"
                     region-name="odd-frontmatter-footer"/>
@@ -88,9 +88,9 @@
                     margin-bottom="{$page-margin-bottom}"
                     margin-left="{$page-margin-left}"
                     margin-right="{$page-margin-right}"/>
-                <fo:region-before extent="{$page-margin-top}"
+                <!--<fo:region-before extent="{$page-margin-top}"
                     display-align="before"
-                    region-name="even-toc-header"/>
+                    region-name="even-toc-header"/>-->
                 <fo:region-after extent="{$page-margin-bottom}"
                     display-align="after"
                     region-name="even-toc-footer"/>
@@ -105,9 +105,9 @@
                     margin-bottom="{$page-margin-bottom}"
                     margin-left="{$page-margin-left}"
                     margin-right="{$page-margin-right}"/>
-                <fo:region-before extent="{$page-margin-top}"
+                <!--<fo:region-before extent="{$page-margin-top}"
                     display-align="before"
-                    region-name="odd-toc-header"/>
+                    region-name="odd-toc-header"/>-->
                 <fo:region-after extent="{$page-margin-bottom}"
                     display-align="after"
                     region-name="odd-toc-footer"/>
@@ -122,9 +122,9 @@
                     margin-bottom="{$page-margin-bottom}"
                     margin-left="{$page-margin-left}"
                     margin-right="{$page-margin-right}"/>
-                <fo:region-before extent="{$page-margin-top}"
+                <!--<fo:region-before extent="{$page-margin-top}"
                     display-align="before"
-                    region-name="even-toc-header"/>
+                    region-name="even-toc-header"/>-->
                 <fo:region-after extent="{$page-margin-bottom}"
                     display-align="after"
                     region-name="even-toc-footer"/>
@@ -139,9 +139,9 @@
                     margin-bottom="{$page-margin-bottom}"
                     margin-left="{$page-margin-left}"
                     margin-right="{$page-margin-right}"/>
-                <fo:region-before extent="{$page-margin-top}"
+                <!--<fo:region-before extent="{$page-margin-top}"
                     display-align="before"
-                    region-name="odd-toc-header"/>
+                    region-name="odd-toc-header"/>-->
                 <fo:region-after extent="{$page-margin-bottom}"
                     display-align="after"
                     region-name="odd-toc-footer"/>
@@ -158,9 +158,9 @@
                     margin-bottom="{$page-margin-bottom}"
                     margin-left="{$page-margin-left}"
                     margin-right="{$page-margin-right}"/>
-                <fo:region-before extent="{$page-margin-top}"
+                <!--<fo:region-before extent="{$page-margin-top}"
                     display-align="before"
-                    region-name="first-body-header"/>
+                    region-name="first-body-header"/>-->
                 <fo:region-after extent="{$page-margin-bottom}"
                     display-align="after"
                     region-name="first-body-footer"/>
@@ -175,9 +175,9 @@
                     margin-bottom="{$page-margin-bottom}"
                     margin-left="{$page-margin-left}"
                     margin-right="{$page-margin-right}"/>
-                <fo:region-before extent="{$page-margin-top}"
+                <!--<fo:region-before extent="{$page-margin-top}"
                     display-align="before"
-                    region-name="even-body-header"/>
+                    region-name="even-body-header"/>-->
                 <fo:region-after extent="{$page-margin-bottom}"
                     display-align="after"
                     region-name="even-body-footer"/>
@@ -192,9 +192,9 @@
                     margin-bottom="{$page-margin-bottom}"
                     margin-left="{$page-margin-left}"
                     margin-right="{$page-margin-right}"/>
-                <fo:region-before extent="{$page-margin-top}"
+                <!--<fo:region-before extent="{$page-margin-top}"
                     display-align="before"
-                    region-name="odd-body-header"/>
+                    region-name="odd-body-header"/>-->
                 <fo:region-after extent="{$page-margin-bottom}"
                     display-align="after"
                     region-name="odd-body-footer"/>
@@ -210,9 +210,9 @@
                     margin-left="{$page-margin-left}"
                     margin-right="{$page-margin-right}">
                 </fo:region-body>
-                <fo:region-before extent="{$page-margin-top}"
+                <!--<fo:region-before extent="{$page-margin-top}"
                     display-align="before"
-                    region-name="last-body-header"/>
+                    region-name="last-body-header"/>-->
                 <fo:region-after extent="{$page-margin-bottom}"
                     display-align="after"
                     region-name="last-body-footer">
@@ -234,9 +234,9 @@
                         <xsl:attribute name="column-count">2</xsl:attribute>
                       </xsl:if>
                 </fo:region-body>
-                <fo:region-before extent="{$page-margin-top}"
+                <!--<fo:region-before extent="{$page-margin-top}"
                     display-align="before"
-                    region-name="odd-index-header"/>
+                    region-name="odd-index-header"/>-->
                 <fo:region-after extent="{$page-margin-bottom}"
                     display-align="after"
                     region-name="odd-index-footer"/>
@@ -255,9 +255,9 @@
                         <xsl:attribute name="column-count">2</xsl:attribute>
                       </xsl:if>
                 </fo:region-body>
-                <fo:region-before extent="{$page-margin-top}"
+                <!--<fo:region-before extent="{$page-margin-top}"
                     display-align="before"
-                    region-name="even-index-header"/>
+                    region-name="even-index-header"/>-->
                 <fo:region-after extent="{$page-margin-bottom}"
                     display-align="after"
                     region-name="even-index-footer"/>
@@ -276,9 +276,9 @@
                         <xsl:attribute name="column-count">2</xsl:attribute>
                       </xsl:if>
                 </fo:region-body>
-                <fo:region-before extent="{$page-margin-top}"
+                <!--<fo:region-before extent="{$page-margin-top}"
                     display-align="before"
-                    region-name="odd-index-header"/>
+                    region-name="odd-index-header"/>-->
                 <fo:region-after extent="{$page-margin-bottom}"
                     display-align="after"
                     region-name="odd-index-footer"/>

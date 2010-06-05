@@ -40,9 +40,9 @@ See the accompanying license.txt file for applicable licenses.
     version='1.1'>
 
 
-    <xsl:template match="*[(contains(@class, ' topic/topic ') or  contains(@class, ' topic/section' )) and not(contains(@class, ' bkinfo/bkinfo '))]" mode="toc">
+    <xsl:template match="*[(contains(@class, ' topic/topic ')) and not(contains(@class, ' bkinfo/bkinfo '))]" mode="toc">
         <xsl:param name="include"/>
-        <xsl:variable name="topicLevel" select="count(ancestor-or-self::*[(contains(@class, ' topic/topic ') or  contains(@class, ' topic/section' ))])"/>
+        <xsl:variable name="topicLevel" select="count(ancestor-or-self::*[(contains(@class, ' topic/topic '))])"/>
         <xsl:if test="$topicLevel &lt; $tocMaximumLevel">
             <xsl:variable name="topicTitle">
                 <xsl:call-template name="getNavTitle" />
