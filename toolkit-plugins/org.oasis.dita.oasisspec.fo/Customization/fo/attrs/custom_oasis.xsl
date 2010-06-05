@@ -2,6 +2,7 @@
 <xsl:stylesheet xmlns:xsl="http://www.w3.org/1999/XSL/Transform"
     xmlns:fo="http://www.w3.org/1999/XSL/Format" version="1.0">
     <xsl:variable name="default-font-size">10pt</xsl:variable>
+    
     <!-- s.park: see http://color.shawnolson.net/ for help with deciphering colors -->
     <!-- modified May 2010 by seth park per issues reported on http://wiki.oasis-open.org/dita/PDFFormattingIssues. all added/removed/modified content is clearly indicated with comments-->
     <!-- s.park: added per issue #7; used "p" definitions -->
@@ -10,8 +11,9 @@
         <xsl:attribute name="space-before">0.6em</xsl:attribute>
         <xsl:attribute name="space-after">0.6em</xsl:attribute>
         <xsl:attribute name="space-after.optimum">3pt</xsl:attribute>
-        <!-- s.park: had to manually define margin-left and font-size because there is no containing block, as there is for "p" -->
-        <xsl:attribute name="margin-left">25pt</xsl:attribute>
+        <!-- s.park: had to manually define margin-left and font-size because there is no containing block, as there is for "p" 
+        update: 2010-06-02: per Mary McRae feedback, removing all margins-->
+        <!--<xsl:attribute name="margin-left">25pt</xsl:attribute>-->
         <xsl:attribute name="font-size">10pt</xsl:attribute>
     </xsl:attribute-set>
     <!-- end added -->
@@ -128,7 +130,8 @@
         <xsl:attribute name="font-size">12pt</xsl:attribute>
         <xsl:attribute name="font-style">normal</xsl:attribute>
         <xsl:attribute name="margin-top">10pt</xsl:attribute>
-        <xsl:attribute name="margin-left">-25pt</xsl:attribute>
+        <!-- s.park: treating section titles as non-titles; numbering and negative indent removed -->
+        <!--<xsl:attribute name="margin-left">-25pt</xsl:attribute>-->
         <xsl:attribute name="keep-with-next.within-column">always</xsl:attribute>
         <xsl:attribute name="font-weight">bold</xsl:attribute>
         <!--<xsl:attribute name="color">rgb(59,0,111)</xsl:attribute>-->
@@ -145,7 +148,8 @@
         <xsl:attribute name="font-weight">normal</xsl:attribute>
         <xsl:attribute name="padding-top">1.4pc</xsl:attribute>
         <xsl:attribute name="keep-with-next.within-column">always</xsl:attribute>
-        <!--<xsl:attribute name="color">rgb(59,0,111)</xsl:attribute>-->
+        <!-- s.park: adding color per Mary McRae feedback -->
+        <xsl:attribute name="color">#66616D</xsl:attribute>
     </xsl:attribute-set>
     <!-- Suite Solutions: adding index title format-->
     <xsl:attribute-set name="__index__label" use-attribute-sets="topic.title">
@@ -188,7 +192,7 @@
         <xsl:attribute name="margin-left">60pt</xsl:attribute>
         <xsl:attribute name="padding-top">7pt</xsl:attribute>
         <!--<xsl:attribute name="border-top">solid thin rgb(222,169,0)</xsl:attribute>-->
-        <xsl:attribute name="border-top">solid thin rgb(0,0,0)</xsl:attribute>
+        <!--<xsl:attribute name="border-top">solid thin rgb(0,0,0)</xsl:attribute>-->
         <xsl:attribute name="font-size">8pt</xsl:attribute>
         <xsl:attribute name="color">rgb(59,0,111)</xsl:attribute>
     </xsl:attribute-set>
@@ -198,7 +202,7 @@
         <xsl:attribute name="margin-right">60pt</xsl:attribute>
         <xsl:attribute name="padding-top">7pt</xsl:attribute>
         <!--<xsl:attribute name="border-top">solid thin rgb(222,169,0)</xsl:attribute>-->
-        <xsl:attribute name="border-top">solid thin rgb(0,0,0)</xsl:attribute>
+        <!--<xsl:attribute name="border-top">solid thin rgb(0,0,0)</xsl:attribute>-->
         <xsl:attribute name="font-size">8pt</xsl:attribute>
         <xsl:attribute name="color">rgb(59,0,111)</xsl:attribute>
     </xsl:attribute-set>
@@ -256,7 +260,7 @@
         <xsl:attribute name="margin-left">60pt</xsl:attribute>
         <xsl:attribute name="padding-top">7pt</xsl:attribute>
         <!--<xsl:attribute name="border-top">solid thin rgb(222,169,0)</xsl:attribute>-->
-        <xsl:attribute name="border-top">solid thin rgb(0,0,0)</xsl:attribute>
+        <!--<xsl:attribute name="border-top">solid thin rgb(0,0,0)</xsl:attribute>-->
         <xsl:attribute name="font-size">8pt</xsl:attribute>
         <xsl:attribute name="color">rgb(59,0,111)</xsl:attribute>
     </xsl:attribute-set>
@@ -265,7 +269,8 @@
         <xsl:attribute name="margin-bottom">46pt</xsl:attribute>
         <xsl:attribute name="margin-right">60pt</xsl:attribute>
         <xsl:attribute name="padding-top">7pt</xsl:attribute>
-        <xsl:attribute name="border-top">solid thin rgb(222,169,0)</xsl:attribute>
+        <!--<xsl:attribute name="border-top">solid thin rgb(222,169,0)</xsl:attribute>-->
+        <!--<xsl:attribute name="border-top">solid thin rgb(0,0,0)</xsl:attribute>-->
         <xsl:attribute name="font-size">8pt</xsl:attribute>
         <xsl:attribute name="color">rgb(59,0,111)</xsl:attribute>
     </xsl:attribute-set>

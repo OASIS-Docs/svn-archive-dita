@@ -2,16 +2,26 @@
 <xsl:stylesheet xmlns:xsl="http://www.w3.org/1999/XSL/Transform"
   xmlns:fo="http://www.w3.org/1999/XSL/Format" version="1.1">
   <!-- cover-only attribute sets -->
-  <xsl:attribute-set name="cover_category_label">
-    <xsl:attribute name="text-align">left</xsl:attribute>
-    <xsl:attribute name="font-size">16pt</xsl:attribute>
+  <xsl:attribute-set name="oasis-head">
+    <xsl:attribute name="color">#66116D</xsl:attribute>
+    <xsl:attribute name="font-family">Arial, Helvetica, sans-serif</xsl:attribute>
     <xsl:attribute name="font-weight">bold</xsl:attribute>
   </xsl:attribute-set>
+  <xsl:attribute-set name="oasis-h2">
+    <xsl:attribute name="font-size">18pt</xsl:attribute>
+    <xsl:attribute name="color">#66116D</xsl:attribute>
+  </xsl:attribute-set>
+  <xsl:attribute-set name="cover_category_label">
+    <xsl:attribute name="text-align">left</xsl:attribute>
+    <xsl:attribute name="font-size">12pt</xsl:attribute>
+  </xsl:attribute-set>
   <xsl:attribute-set name="cover_category_body">
+    <xsl:attribute name="font-family">Arial, Helvetica, sans-serif</xsl:attribute>
     <xsl:attribute name="text-align">left</xsl:attribute>
     <!--    <xsl:attribute name="font-size">20pt</xsl:attribute>
     <xsl:attribute name="font-weight">bold</xsl:attribute>-->
     <xsl:attribute name="margin-left">.5in</xsl:attribute>
+    <xsl:attribute name="font-style">normal</xsl:attribute>
   </xsl:attribute-set>
   <xsl:include href="custom_oasis_toc.xsl"/>
   <!-- s.park added this variable to turn off/on debug attributes. SET TO "yes" for DEBUG ONLY -->
@@ -20,6 +30,12 @@
   </xsl:variable>
   <xsl:variable name="hwDocumentTitle">
     <xsl:value-of select="/*/@title"/>
+  </xsl:variable>
+  <xsl:variable name="copyright-year">
+    <xsl:value-of select="//*[contains(@otherprops, 'oasis-cover')]//data[contains(@type, 'copyright-year')]"/>
+  </xsl:variable>
+  <xsl:variable name="oasis-date">
+    <xsl:value-of select="//*[contains(@otherprops, 'oasis-cover')]//dlentry[contains(@outputclass, 'oasis-date')]/dt"/>
   </xsl:variable>
   <!-- end added variable -->
   <xsl:template
@@ -67,152 +83,57 @@
           </fo:table-body>
         </fo:table>
         <!--<xsl:apply-templates select="//topic[contains(@otherprops, 'oasis-cover')]//body/*"/>-->
-        <fo:block text-align="center" font-size="22pt" font-weight="bold" margin-bottom=".25in">
+        <fo:block xsl:use-attribute-sets="oasis-head" text-align="left" font-size="24pt"
+          margin-bottom=".25in">
           <xsl:value-of select="$hwDocumentTitle"/>
         </fo:block>
         <xsl:for-each select="//topic[contains(@otherprops, 'oasis-cover')]//dlentry">
-          <fo:block xsl:use-attribute-sets="cover_category_label">
-            <xsl:apply-templates select="descendant-or-self::dt"/>
-          </fo:block>
-          <fo:block xsl:use-attribute-sets="cover_category_body">
-            <xsl:apply-templates select="descendant-or-self::dd"/>
-          </fo:block>
+          <xsl:choose>
+            <xsl:when test="contains(@outputclass, 'oasis-h2')">
+              <fo:block xsl:use-attribute-sets="cover_category_label oasis-head oasis-h2">
+                <xsl:apply-templates select="descendant-or-self::dt"/>
+              </fo:block>
+              <fo:block xsl:use-attribute-sets="cover_category_body">
+                <xsl:apply-templates select="descendant-or-self::dd"/>
+              </fo:block>
+            </xsl:when>
+            <xsl:otherwise>
+              <fo:block xsl:use-attribute-sets="cover_category_label oasis-head">
+                <xsl:if test="contains(@outputclass, 'oasis-notices')">
+                  <xsl:attribute name="break-before">page</xsl:attribute>
+                </xsl:if>
+                <xsl:apply-templates select="descendant-or-self::dt"/>
+              </fo:block>
+              <fo:block xsl:use-attribute-sets="cover_category_body">
+                <xsl:apply-templates select="descendant-or-self::dd"/>
+              </fo:block>
+            </xsl:otherwise>
+          </xsl:choose>
         </xsl:for-each>
-        <!--<fo:block>
-          
-         
-          <!-\- s.park: title -\->
-          <fo:block font-size="28pt" font-weight="bold" text-align="center">
-            <xsl:choose>
-              <xsl:when test="//*[contains(@class,' bkinfo/bkinfo ')][1]">
-                <xsl:apply-templates
-                  select="//*[contains(@class,' bkinfo/bkinfo ')][1]/*[contains(@class,' topic/title ')]/node()"
-                />
-              </xsl:when>
-              <xsl:when test="//*[contains(@class, ' map/map ')]/@title">
-                <xsl:value-of select="//*[contains(@class, ' map/map ')]/@title"/>
-              </xsl:when>
-              <xsl:otherwise>
-                <xsl:value-of select="$hwDocumentTitle"/>
-                <xsl:value-of
-                  select="/descendant::*[contains(@class, ' topic/topic ')][1]/*[contains(@class, ' topic/title ')]"
-                />
-              </xsl:otherwise>
-            </xsl:choose>
-          </fo:block>
-          <fo:block>
-            <fo:inline xsl:use-attribute-sets="cover_category_label">Revision</fo:inline>
-            <fo:block xsl:use-attribute-sets="cover_category_body">
-              <xsl:value-of select="$hwReleaseDate"/>
-            </fo:block>
-          </fo:block>
-          <fo:block>
-            <fo:inline xsl:use-attribute-sets="cover_category_label">Document
-              identifier:</fo:inline>
-            <fo:block>
-              <fo:block xsl:use-attribute-sets="cover_category_body">
-                <xsl:value-of select="$document-id"/>
-              </fo:block>
-            </fo:block>
-          </fo:block>
-          <fo:block>
-            <fo:inline xsl:use-attribute-sets="cover_category_label">OASIS identifier: </fo:inline>
-            <fo:block>
-              <fo:block xsl:use-attribute-sets="cover_category_body">
-                <xsl:value-of select="$oasis-id"/>
-              </fo:block>
-            </fo:block>
-          </fo:block>
-          <fo:block>
-            <fo:inline xsl:use-attribute-sets="cover_category_label">
-              <fo:inline xsl:use-attribute-sets="cover_category_label">Locations:</fo:inline>
-            </fo:inline>
-            <fo:block xsl:use-attribute-sets="cover_category_body">
-              <xsl:value-of select="$link-list"/>
-            </fo:block>
-          </fo:block>
-          <fo:block>
-            <fo:inline>Technical committee:</fo:inline>
-            <fo:block>
-              <xsl:value-of select="$tc-name"/>
-            </fo:block>
-          </fo:block>
-          <fo:block>
-            <fo:inline xsl:use-attribute-sets="cover_category_label">Chair:</fo:inline>
-            <fo:block>
-              <xsl:value-of select="$tc-chair"/>
-            </fo:block>
-          </fo:block>
-          <fo:block>
-            <xsl:text>Editors:</xsl:text>
-            <fo:block>
-              <xsl:value-of select="$tc-editor"/>
-            </fo:block>
-          </fo:block>
-          <fo:block>
-            <xsl:text>Author:</xsl:text>
-            <fo:block>
-              <xsl:value-of select="$tc-author"/>
-            </fo:block>
-          </fo:block>
-          <fo:block>
-            <xsl:text>Abstract:</xsl:text>
-            <fo:block>
-              <xsl:value-of select="$abstract"/>
-            </fo:block>
-          </fo:block>
-          <fo:block>
-            <xsl:text>Related work</xsl:text>
-            <fo:block>This specification replaces or supersedes: <fo:block><xsl:value-of
-                  select="$related-work-replaces"/></fo:block></fo:block>
-            <fo:block/>
-            <fo:block>This specification is related to: <fo:block><xsl:value-of
-                  select="$related-work-similar"/></fo:block></fo:block>
-          </fo:block>
-          <fo:block>
-            <xsl:text>Status:</xsl:text>
-            <fo:block>
-              <xsl:value-of select="$doc-status"/>
-            </fo:block>
-          </fo:block>
-        </fo:block>-->
       </fo:flow>
     </fo:page-sequence>
   </xsl:template>
   <xsl:template name="evenFooter">
     <fo:block xsl:use-attribute-sets="__body__even__footer">
-      <xsl:call-template name="insertVariable">
-        <xsl:with-param name="theVariableID" select="'Body even footer'"/>
-        <xsl:with-param name="theParameters">
-          <heading>
-            <fo:inline xsl:use-attribute-sets="__body__even__footer__heading">
-              <fo:retrieve-marker retrieve-class-name="current-header"/>
-            </fo:inline>
-          </heading>
-          <pagenum>
-            <fo:inline xsl:use-attribute-sets="__body__even__footer__pagenum">
-              <fo:page-number/>
-            </fo:inline>
-          </pagenum>
-        </xsl:with-param>
-      </xsl:call-template>
-      <!--<xsl:text>Last revision </xsl:text>
-      <xsl:value-of select="$hwReleaseDate"/>-->
+      <!-- s.park: format = spec ID (DITA v1.2 CD01), copyright -->
+<xsl:value-of select="$hwDocumentTitle"/><xsl:text> Copyright © OASIS®  </xsl:text><xsl:value-of select="$copyright-year"/><xsl:text> All Rights Reserved. </xsl:text>
     </fo:block>
   </xsl:template>
   <xsl:template name="oddFooter">
     <fo:block xsl:use-attribute-sets="__body__odd__footer">
+      <xsl:text>Approval date: </xsl:text><xsl:value-of select="$oasis-date"/>
       <xsl:call-template name="insertVariable">
         <xsl:with-param name="theVariableID" select="'Body odd footer'"/>
         <xsl:with-param name="theParameters">
-          <heading>
+          <!--<heading>
             <fo:inline xsl:use-attribute-sets="__body__odd__footer__heading">
               <fo:retrieve-marker retrieve-class-name="current-header"/>
             </fo:inline>
-          </heading>
+          </heading>-->
           <pagenum>
             <fo:inline xsl:use-attribute-sets="__body__odd__footer__pagenum">
-              <fo:page-number/>
+              <fo:page-number /> of <fo:page-number-citation ref-id="last-page"/>
+              
             </fo:inline>
           </pagenum>
         </xsl:with-param>
@@ -339,8 +260,10 @@
     <!-- get fully-processed title content
     by whatever mechanism -->
     <xsl:variable name="titleNumber">
-      <!-- Add title numbers to topic titles and section titles-->
-      <xsl:if test="parent::*[contains(@class,'topic/topic') or contains(@class,'topic/section')]">
+      <!-- Add title numbers to topic titles and section titles
+      update: 2010-06-02: removing section titles per r.anderson-->
+      <!--<xsl:if test="parent::*[contains(@class,'topic/topic') or contains(@class,'topic/section')]">-->
+      <xsl:if test="parent::*[contains(@class,'topic/topic') and not(contains(@otherprops, 'oasis-cover'))]">
         <xsl:call-template name="getTitleNumber"/>
       </xsl:if>
     </xsl:variable>
@@ -358,12 +281,12 @@
   <!-- Number topics down to level = $topicTitle.numLevel -->
   <xsl:template name="getTitleNumber">
     <xsl:variable name="level"
-      select="ancestor::*[contains(@class,'       topic/topic ') or contains(@class,'       topic/section ')]"/>
+      select="ancestor::*[contains(@class,' topic/topic ') or contains(@class,'       topic/section ')]"/>
     <xsl:choose>
       <xsl:when test="count($level)=1">
         <xsl:for-each select="$level">
           <xsl:value-of
-            select="count(preceding-sibling::*[contains(@class,' topic/topic ')])             + 1"/>
+            select="count(preceding-sibling::*[contains(@class,' topic/topic ')and not(contains(@otherprops, 'oasis-cover'))]) + 1"/>
           <xsl:text> </xsl:text>
         </xsl:for-each>
       </xsl:when>
