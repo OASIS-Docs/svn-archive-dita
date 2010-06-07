@@ -33,15 +33,13 @@
             </dlentry>
          </dl>
       </example>
-   </conbody>
-   <concept id="usageofthechunkattribute" xml:lang="en-us">
-      <title>Using the chunk attribute</title>
-      <shortdesc>When a set of topics is processed for output using a map, the map author may use
-         the chunk attribute to override whatever default chunking behavior is set by the processor.
-         The chunk attribute allows the map author to request that multi-topic documents be be
-         broken into multiple documents, and that multiple individual topics be combined into a
-         single document.</shortdesc>
-      <conbody>
+      <section>
+         <title>Using the chunk attribute</title>
+         <p>When a set of topics is processed for output using a map, the map author may use the
+            chunk attribute to override whatever default chunking behavior is set by the processor.
+            The chunk attribute allows the map author to request that multi-topic documents be be
+            broken into multiple documents, and that multiple individual topics be combined into a
+            single document.</p>
          <p>Chunking is necessarily output processor specific with chunked output required for some
             and not supported for other types of output. Chunking is also implementation specific
             with some implementations supporting some, but not all, chunking methods, or adding new
@@ -56,7 +54,8 @@
                   <dd>These values describe what portion of a target document is referenced. Such
                      tokens are only useful when addressing a document that is made up of multiple
                      topics. These values are ignored when the element on which they are specified
-                     does not reference a topic. Recognized values include:<ul>
+                     does not reference a topic. Recognized values include:<ul
+                        id="ul_a54387c0-37ce-4321-9214-89228cacbf2e">
                         <li><b><codeph>select-topic</codeph></b>: The "select-topic" token is used
                            to select an individual topic without any ancestors, descendents, or
                            peers from within the same document.</li>
@@ -71,7 +70,8 @@
                   <dt>Policies for splitting or combining documents</dt>
                   <dd>Two tokens are defined for setting chunking policies. Each token applies only
                      to the current topicref or topicref specialization, except when used on the map
-                     element, in which case the value establishes a policy for the entire map.<ul>
+                     element, in which case the value establishes a policy for the entire map.<ul
+                        id="ul_32c4e9a4-a3ed-4338-9ffb-d3a2d52fa563">
                         <li><b><codeph>by-topic</codeph></b>: The "by-topic" token establishes a
                            policy for the current topicref (or topicref specialization) where a
                            separate output chunk is produced for each of the selected topics. </li>
@@ -83,9 +83,10 @@
                <dlentry>
                   <dt>Rendering the selection</dt>
                   <dd>The following tokens affect how the chunk values impact rendering of the map
-                     or topics.<ul>
+                     or topics.<ul id="ul_5fc069d4-ac12-4ab1-9d55-bedca81b8daf">
                         <li><b><codeph>to-content</codeph></b>: The "to-content" token indicates
-                           that the selection should be rendered as a new chunk of content. <ul>
+                           that the selection should be rendered as a new chunk of content. <ul
+                              id="ul_9308eb24-c3e3-4add-9f54-5f0aefd08b6e">
                               <li>When specified on a topicref or topicref specialization, this
                                  means that the topics selected by this topicref and its children
                                  will be rendered as a single chunk of content.</li>
@@ -131,7 +132,7 @@
             When variations of this sort are not desired, a default for a specific map may be
             established by including a chunk attribute value on the map element. </p>
          <p>When creating new documents via chunk processing, the storage object name or identifier
-            (if relevant) is determined as follows:<ol>
+            (if relevant) is determined as follows:<ol id="ol_8eabafe8-d24f-4782-9d4d-4ae7085e3c3e">
                <li rev="1.2">If an entire map is used to generate a single chunk (by placing
                   to-content on the map element), the name is taken from the name of the map.</li>
                <li>If the @copy-to attribute is specified, the name is taken from the @copy-to
@@ -141,22 +142,24 @@
                <li>If @copy-to is not specified and the by-document policy is in effect, the name is
                   taken from the name of the referenced document.</li>
             </ol></p>
-         <example>
-            <title>Examples </title>
-            <p rev="1.2">In the examples below, an extension of ".xxxx" is used in place of the
-               actual extensions that will vary by output format. For example, when the output
-               format is HTML, the extension may actually be ".html", but this is not required.</p>
-            <p>The examples below assume the existence of the following files:<ul>
-                  <li>parent1.dita, parent2.dita, etc., each containing a single topic with id P1,
-                     P2, etc.</li>
-                  <li>child1.dita, child2.dita, etc., each containing a single topic with id C1, C2,
-                     etc.</li>
-                  <li>grandchild1.dita, grandchild2.dita, etc., each containing a single topic with
-                     id GC1, GC2, etc.</li>
-                  <li>nested1.dita, nested2.dita, etc., each containing two topics: parent topics
-                     with id N1, N2, etc., and child topics with ids N1a, N2a, etc.</li>
-                  <li>ditabase.dita, with the following
-                     contents:<codeblock>&lt;dita xml:lang="en-us">
+      </section>
+      <example>
+         <title>Examples </title>
+         <p rev="1.2">In the examples below, an extension of ".xxxx" is used in place of the actual
+            extensions that will vary by output format. For example, when the output format is HTML,
+            the extension may actually be ".html", but this is not required.</p>
+         <p>The examples below assume the existence of the following files:<ul
+               id="ul_51f70fb1-03f5-460c-8990-6614b124ecc2">
+               <li>parent1.dita, parent2.dita, etc., each containing a single topic with id P1, P2,
+                  etc.</li>
+               <li>child1.dita, child2.dita, etc., each containing a single topic with id C1, C2,
+                  etc.</li>
+               <li>grandchild1.dita, grandchild2.dita, etc., each containing a single topic with id
+                  GC1, GC2, etc.</li>
+               <li>nested1.dita, nested2.dita, etc., each containing two topics: parent topics with
+                  id N1, N2, etc., and child topics with ids N1a, N2a, etc.</li>
+               <li>ditabase.dita, with the following
+                  contents:<codeblock>&lt;dita xml:lang="en-us">
   &lt;topic id="X">
     &lt;title>Topic X&lt;/title>&lt;body>&lt;p>content&lt;/p>&lt;/body>
   &lt;/topic>
@@ -179,26 +182,26 @@
     &lt;/topic>
   &lt;/topic>
 &lt;/dita></codeblock></li>
-               </ul></p>
-            <ol>
-               <li rev="1.2">The following map causes the entire map to generate a single output
-                  chunk.<codeblock>&lt;map chunk="to-content"> 
+            </ul></p>
+         <ol id="ol_ecc1e554-0573-4210-be1d-610940157305">
+            <li rev="1.2">The following map causes the entire map to generate a single output
+               chunk.<codeblock>&lt;map chunk="to-content"> 
    &lt;topicref href="parent1.dita"> 
       &lt;topicref href="child1.dita"/> 
       &lt;topicref href="child2.dita"/> 
    &lt;/topicref> 
 &lt;/map> </codeblock></li>
-               <li rev="1.2">The following map will generate a separate chunk for every topic in
-                  every document referenced by the map. In this case, it will result in the topics
-                  P1.xxxx, N1.xxxx, and
-                  N1a.xxxx.<codeblock>&lt;map chunk="by-topic"> 
+            <li rev="1.2">The following map will generate a separate chunk for every topic in every
+               document referenced by the map. In this case, it will result in the topics P1.xxxx,
+               N1.xxxx, and
+               N1a.xxxx.<codeblock>&lt;map chunk="by-topic"> 
    &lt;topicref href="parent1.dita"> 
       &lt;topicref href="nested1.dita"/> 
    &lt;/topicref> 
 &lt;/map> </codeblock></li>
-               <li>The following map will generate two chunks: parent1.xxxx will contain only topic
-                  P1, while child1.xxxx will contain topic C1, with topics GC1 and GC2 nested within
-                  C1.<codeblock>&lt;map> 
+            <li>The following map will generate two chunks: parent1.xxxx will contain only topic P1,
+               while child1.xxxx will contain topic C1, with topics GC1 and GC2 nested within
+               C1.<codeblock>&lt;map> 
    &lt;topicref href="parent1.dita"> 
       &lt;topicref href="child1.dita" chunk="to-content"> 
         &lt;topicref href="grandchild1.dita"/>
@@ -206,12 +209,12 @@
       &lt;/topicref>
    &lt;/topicref> 
 &lt;/map> </codeblock></li>
-               <li>The following map breaks down portions of ditabase.dita into three chunks. The
-                  first chunk Y.xxxx will contain only the single topic Y. The second chunk Y1.xxxx
-                  will contain the topic Y1 along with its child Y1a. The final chunk Y2.xxxx will
-                  contain only the topic Y2. For navigation purposes, the chunks for Y1 and Y2 are
-                  still nested within the chunk for
-                  Y.<codeblock>&lt;map>
+            <li>The following map breaks down portions of ditabase.dita into three chunks. The first
+               chunk Y.xxxx will contain only the single topic Y. The second chunk Y1.xxxx will
+               contain the topic Y1 along with its child Y1a. The final chunk Y2.xxxx will contain
+               only the topic Y2. For navigation purposes, the chunks for Y1 and Y2 are still nested
+               within the chunk for
+               Y.<codeblock>&lt;map>
   &lt;topicref href="ditabase.dita#Y" copy-to="Y.dita"
             chunk="to-content select-topic">
     &lt;topicref href="ditabase.dita#Y1" copy-to="Y1.dita"
@@ -220,44 +223,44 @@
               chunk="to-content select-topic"/>
   &lt;/topicref>
 &lt;/map></codeblock></li>
-               <li>The following map will produce a single output chunk named parent1.xxxx,
-                  containing topic P1, with topic Y1 nested within P1, but without topic
-                  Y1a.<codeblock>&lt;map chunk="by-document"> 
+            <li>The following map will produce a single output chunk named parent1.xxxx, containing
+               topic P1, with topic Y1 nested within P1, but without topic
+               Y1a.<codeblock>&lt;map chunk="by-document"> 
    &lt;topicref href="parent1.dita" chunk="to-content"> 
       &lt;topicref href="ditabase.dita#Y1" 
          chunk="select-topic"/> 
    &lt;/topicref> 
 &lt;/map> </codeblock></li>
-               <li>The following map will produce a single output chunk, parent1.xxxx, containing
-                  topic P1, topic Y1 nested within P1, and topic Y1a nested within
-                  Y1.<codeblock>&lt;map chunk="by-document"> 
+            <li>The following map will produce a single output chunk, parent1.xxxx, containing topic
+               P1, topic Y1 nested within P1, and topic Y1a nested within
+               Y1.<codeblock>&lt;map chunk="by-document"> 
    &lt;topicref href="parent1.dita" chunk="to-content"> 
       &lt;topicref href="ditabase.dita#Y1" 
          chunk="select-branch"/> 
    &lt;/topicref> 
 &lt;/map> </codeblock></li>
-               <li>The following map will produce a single output chunk, P1.xxxx. The topic P1 will
-                  be the root topic, and topics X, Y, and Z (together with their descendents) will
-                  be nested within topic
-                  P1.<codeblock>&lt;map chunk="by-topic"> 
+            <li>The following map will produce a single output chunk, P1.xxxx. The topic P1 will be
+               the root topic, and topics X, Y, and Z (together with their descendents) will be
+               nested within topic
+               P1.<codeblock>&lt;map chunk="by-topic"> 
    &lt;topicref href="parent1.dita" chunk="to-content"> 
       &lt;topicref href="ditabase.dita#Y1" 
          chunk="select-document"/> 
    &lt;/topicref> 
 &lt;/map> </codeblock></li>
-               <li>The following map will produce a single output chunk named parentchunk.xxxx
-                  containing topic P1 at the root. Topic N1 will be nested within P1, and N1a will
-                  be nested within
-                  N1.<codeblock>&lt;map chunk="by-document"> 
+            <li>The following map will produce a single output chunk named parentchunk.xxxx
+               containing topic P1 at the root. Topic N1 will be nested within P1, and N1a will be
+               nested within
+               N1.<codeblock>&lt;map chunk="by-document"> 
    &lt;topicref href="parent1.dita" chunk="to-content" copy-to="parentchunk.dita"> 
       &lt;topicref href="nested1.dita" chunk="select-branch"/> 
    &lt;/topicref> 
 &lt;/map> </codeblock></li>
-               <li>The following map will produce two output chunks. The first chunk named
-                  parentchunk.xxxx will contain the topics P1, C1, C3, and GC3. The "to-content"
-                  token on the reference to child2.dita causes that branch to begin a new chunk
-                  named child2chunk.xxxx, which will contain topics C2 and
-                  GC2.<codeblock>&lt;map chunk="by-document"> 
+            <li>The following map will produce two output chunks. The first chunk named
+               parentchunk.xxxx will contain the topics P1, C1, C3, and GC3. The "to-content" token
+               on the reference to child2.dita causes that branch to begin a new chunk named
+               child2chunk.xxxx, which will contain topics C2 and
+               GC2.<codeblock>&lt;map chunk="by-document"> 
    &lt;topicref href="parent1.dita" 
       chunk="to-content" copy-to="parentchunk.dita"> 
       &lt;topicref href="child1.dita" chunk="select-branch"/> 
@@ -272,17 +275,17 @@
       &lt;/topicref> 
    &lt;/topicref> 
  &lt;/map> </codeblock></li>
-               <li>The following map produces a single chunk named nestedchunk.xxxx, which contains
-                  topic N1 with no topics nested
-                  within.<codeblock>&lt;map> 
+            <li>The following map produces a single chunk named nestedchunk.xxxx, which contains
+               topic N1 with no topics nested
+               within.<codeblock>&lt;map> 
    &lt;topicref href="nested1.dita#N1" 
              copy-to="nestedchunk.dita" 
              chunk="to-content select-topic"/> 
 &lt;/map> </codeblock></li>
-               <li>The following map will produce two navigation chunks, one for P1, C1, and the
-                  other topic references nested under parent1.dita, and a second for P2, C2, and the
-                  other topic references nested under
-                  parent2.dita.<codeblock rev="1.2">&lt;map> 
+            <li>The following map will produce two navigation chunks, one for P1, C1, and the other
+               topic references nested under parent1.dita, and a second for P2, C2, and the other
+               topic references nested under
+               parent2.dita.<codeblock rev="1.2">&lt;map> 
     &lt;topicref href="parent1.dita" 
           navtitle="How to set up a web server"
           chunk="to-navigation"> 
@@ -299,23 +302,19 @@
     &lt;/topicref> 
     &lt;!-- ... -->
 &lt;/map> 
-  </codeblock><!--<p>The above example identifies a “how to” for setting up a product
-as a single unit. The “how to” might be provided both as navigable
-HTML pages and as a printable PDF attached to the root HTML page. </p>--></li>
-            </ol>
-         </example>
-         <section>
-            <title>Implementation-specific tokens and future considerations </title>
-            <?Pub Caret -2?>
-            <p>Additional chunk tokens may be added to the DITA Standard in the future. In addition,
-               implementers may define their own custom, implementation-specific tokens. To avoid
-               name conflicts between implementations or with future additions to the standard,
-               implementation-specific tokens should consist of a prefix that gives the name or an
-               abbreviation for the implementation followed by a colon followed by the chunking
-               method name. For example: “acme:level2” could be a token for the Acme DITA Toolkit
-               that requests the “level2” chunking method.</p>
-         </section>
-      </conbody>
-   </concept>
+  </codeblock></li>
+         </ol>
+      </example>
+      <section>
+         <title>Implementation-specific tokens and future considerations </title>
+         <p>Additional chunk tokens may be added to the DITA Standard in the future. In addition,
+            implementers may define their own custom, implementation-specific tokens. To avoid name
+            conflicts between implementations or with future additions to the standard,
+            implementation-specific tokens should consist of a prefix that gives the name or an
+            abbreviation for the implementation followed by a colon followed by the chunking method
+            name. For example: “acme:level2” could be a token for the Acme DITA Toolkit that
+            requests the “level2” chunking method.</p>
+      </section>
+   </conbody>
 </concept>
 <?Pub *0000016444?>
