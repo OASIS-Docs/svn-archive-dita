@@ -199,7 +199,7 @@
       </fo:block>
     </fo:static-content>
   </xsl:template>
-  <!-- The following block modifies commons.xsl, to ensure that TOC page number references to section titles are rendered -->
+  <!-- The following block modifies commons.xsl, to ensure that TOC page number references to section titles are rendered  -->
   <xsl:template match="*[contains(@class,' topic/section ')]/*[contains(@class,' topic/title ')]">
     <fo:block xsl:use-attribute-sets="section.title" id="{@id}">
       <xsl:if test="$showHeadingLevel='yes'">
@@ -274,7 +274,7 @@
     by whatever mechanism -->
     <xsl:variable name="titleNumber">
       <!-- Add title numbers to topic titles ONLY-->
-      <xsl:if test="parent::*[contains(@class,'topic/topic')]">
+      <xsl:if test="parent::*[contains(@class,'topic/topic') or contains(@class, ' map/topicref ')]">
         <xsl:call-template name="getTitleNumber" />
       </xsl:if>
     </xsl:variable>
@@ -293,18 +293,18 @@
   <!-- Number topics down to level = $topicTitle.numLevel -->
   <xsl:template name="getTitleNumber">
     <xsl:variable name="level" select="ancestor::*[contains(@class,'
-      topic/topic ')]"/>
+      topic/topic ') or contains(@class, ' map/topicref ')]"/>
     <xsl:choose>
       <xsl:when test="count($level)=1">
         <xsl:for-each select="$level">
           <xsl:value-of
-            select="count(preceding-sibling::*[contains(@class,' topic/topic ')])
+            select="count(preceding-sibling::*[contains(@class,' topic/topic ') or contains(@class, ' map/topicref ')])
             + 1" />
           <xsl:text> </xsl:text>
         </xsl:for-each>
       </xsl:when>
       <xsl:when test="not(count($level) &gt; $topicTitle.numLevel)">
-        <xsl:number count="*[contains(@class,' topic/topic ') and not(contains(@otherprops, 'oasis-cover'))]"
+        <xsl:number count="*[contains(@class,' topic/topic ') or contains(@class, ' map/topicref ') and not(contains(@otherprops, 'oasis-cover'))]"
           level="multiple" format="1.1"/>
         <xsl:text> </xsl:text>
       </xsl:when>

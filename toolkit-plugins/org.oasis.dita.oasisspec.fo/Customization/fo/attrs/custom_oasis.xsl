@@ -95,7 +95,7 @@
     <!-- h2 -->
     <xsl:attribute-set name="topic.topic.title">
         <xsl:attribute name="font-family">Sans</xsl:attribute>
-        <xsl:attribute name="border-bottom">1pt solid black</xsl:attribute>
+        <!--<xsl:attribute name="border-bottom">1pt solid black</xsl:attribute>-->
         <xsl:attribute name="space-before.optimum">15pt</xsl:attribute>
         <xsl:attribute name="margin-top">1pc</xsl:attribute>
         <xsl:attribute name="margin-bottom">5pt</xsl:attribute>
@@ -253,7 +253,7 @@
         <xsl:attribute name="margin-bottom">46pt</xsl:attribute>
         <xsl:attribute name="margin-left">60pt</xsl:attribute>
         <xsl:attribute name="padding-top">7pt</xsl:attribute>
-        <xsl:attribute name="border-top">solid thin rgb(222,169,0)</xsl:attribute>
+        <!--<xsl:attribute name="border-top">solid thin rgb(222,169,0)</xsl:attribute>-->
         <!--<xsl:attribute name="border-top">solid thin rgb(0,0,0)</xsl:attribute>-->
         <xsl:attribute name="font-size">8pt</xsl:attribute>
         <xsl:attribute name="color">rgb(59,0,111)</xsl:attribute>
@@ -478,5 +478,33 @@
         <xsl:attribute name="font-size">
             <xsl:value-of select="$default-font-size"/>
         </xsl:attribute>
+    </xsl:attribute-set>
+    <!-- tables -->
+    <xsl:attribute-set name="thead.row.entry">
+        <!--head cell-->
+        <xsl:attribute name="background-color">white</xsl:attribute>
+    </xsl:attribute-set>
+    <xsl:attribute-set name="sthead.stentry__keycol-content">
+        <xsl:attribute name="margin">3pt 3pt 3pt 3pt</xsl:attribute>
+        <xsl:attribute name="font-weight">bold</xsl:attribute>
+        <xsl:attribute name="background-color">white</xsl:attribute>
+    </xsl:attribute-set>
+    <xsl:attribute-set name="strow.stentry__keycol-content">
+        <xsl:attribute name="margin">3pt 3pt 3pt 3pt</xsl:attribute>
+        <xsl:attribute name="font-weight">bold</xsl:attribute>
+        <xsl:attribute name="background-color">white</xsl:attribute>
+    </xsl:attribute-set>
+    <xsl:attribute-set name="property.entry__keycol-content">
+        <xsl:attribute name="margin">3pt 3pt 3pt 3pt</xsl:attribute>
+        <xsl:attribute name="font-weight">bold</xsl:attribute>
+        <xsl:attribute name="background-color">white</xsl:attribute>
+    </xsl:attribute-set>
+    <xsl:attribute-set name="prophead.entry__keycol-content">
+        <xsl:attribute name="margin">3pt 3pt 3pt 3pt</xsl:attribute>
+        <xsl:attribute name="font-weight">bold</xsl:attribute>
+        <xsl:attribute name="background-color">white</xsl:attribute>
+    </xsl:attribute-set>
+    <xsl:attribute-set name="strow.stentry">
+        
     </xsl:attribute-set>
 </xsl:stylesheet>

@@ -73,9 +73,9 @@
                 <!--<fo:region-before extent="{$page-margin-top}"
                     display-align="before"
                     region-name="odd-frontmatter-header"/>-->
-                <fo:region-after extent="{$page-margin-bottom}"
+                <!--<fo:region-after extent="{$page-margin-bottom}"
                     display-align="after"
-                    region-name="odd-frontmatter-footer"/>
+                    region-name="odd-frontmatter-footer"/>-->
             </fo:simple-page-master>
 
             <!--TOC simple masters-->
