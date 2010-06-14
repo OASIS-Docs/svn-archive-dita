@@ -209,7 +209,9 @@
       <xsl:call-template name="getTitle"/>
     </fo:block>
   </xsl:template>
-  <xsl:template match="*[not(contains(@otherprops, 'oasis-cover'))]" mode="processTopicTitle">
+  <xsl:template
+    match="*[not(contains(@otherprops, 'oasis-cover')) and not(contains(@outputclass, 'appendix'))]"
+    mode="processTopicTitle">
     <xsl:variable name="level" select="count(ancestor::*[contains(@class,' topic/topic ')])"/>
     <xsl:variable name="attrSet1">
       <xsl:call-template name="createTopicAttrsName">
@@ -259,6 +261,19 @@
       </fo:block>
     </xsl:if>
   </xsl:template>
+  <!-- s.park 14 June 2010: handle the root appendix topic as a main title (not numbered) and let each child be X.N; first step, catch the appendix root. -->
+  <!--<xsl:template match="*" mode="processReference">
+    <fo:block xsl:use-attribute-sets="reference">
+      <xsl:if test="contains(@outputclass, 'appendix')">
+        <xsl:comment>s.park here is your appendix root!!!</xsl:comment>
+      </xsl:if>
+      <!-\-<xsl:apply-templates select="." mode="commonTopicProcessing"/>-\->
+      <fo:block xsl:use-attribute-sets="topic.title">
+        <xsl:apply-templates select="./title"/>
+        <xsl:apply-templates select="descendant-or-self::*[contains(@class, ' topic/body ')]"/>
+      </fo:block>
+    </fo:block>
+  </xsl:template>-->
   <!-- s.park 13 May 2010: added for numbering 
   
   original: http://tech.groups.yahoo.com/group/dita-users/message/6084
@@ -267,15 +282,28 @@
     Maximum level to which Topic titles are numbered.
     See "getTitleNumber" template below
   -->
-  <xsl:variable name="topicTitle.numLevel">1</xsl:variable>
-  
+  <xsl:variable name="topicTitle.numLevel">8</xsl:variable>
   <!-- getTitle template override. See demo\fo\xsl\fo\commons.xsl -->
-  <xsl:template name="getTitle"><!-- get fully-processed title content
+  <xsl:template name="getTitle">
+    <!-- get fully-processed title content
     by whatever mechanism -->
     <xsl:variable name="titleNumber">
       <!-- Add title numbers to topic titles ONLY-->
-      <xsl:if test="parent::*[contains(@class,'topic/topic') or contains(@class, ' map/topicref ')]">
-        <xsl:call-template name="getTitleNumber" />
+      <xsl:if
+        test="parent::*[         
+        contains(@class,'topic/topic')  and 
+        not(contains(@otherprops, 'oasis-cover'))]">
+        <xsl:choose>
+          <xsl:when
+            test="ancestor::*[             
+            contains(@class,'topic/topic') and             
+            contains(@outputclass, 'appendix')]">
+            <xsl:call-template name="getAppendixNumber"/>
+          </xsl:when>
+          <xsl:otherwise>
+            <xsl:call-template name="getTitleNumber"/>
+          </xsl:otherwise>
+        </xsl:choose>
       </xsl:if>
     </xsl:variable>
     <xsl:choose>
@@ -284,33 +312,72 @@
         <xsl:value-of select="@spectitle"/>
       </xsl:when>
       <xsl:otherwise>
-        <xsl:value-of select="$titleNumber" />
+        <xsl:value-of select="$titleNumber"/>
         <xsl:apply-templates/>
       </xsl:otherwise>
     </xsl:choose>
   </xsl:template>
-  
   <!-- Number topics down to level = $topicTitle.numLevel -->
-  <xsl:template name="getTitleNumber">
-    <xsl:variable name="level" select="ancestor::*[contains(@class,'
-      topic/topic ') or contains(@class, ' map/topicref ')]"/>
+  <!-- s.park try to apply different rules for appendix -->
+  <xsl:template name="getAppendixNumber">
+    <xsl:variable name="level"
+      select="ancestor::*[
+      contains(@class,' topic/topic ') or 
+      contains(@class, ' map/topicref ') and 
+      contains(@outputclass, 'appendix')]/
+      ancestor::*[
+      contains(@class,' topic/topic ') or 
+      contains(@class, ' map/topicref ') and
+      not(contains(@otherprops, 'oasis-cover'))]"/>
     <xsl:choose>
-      <xsl:when test="count($level)=1">
+      <xsl:when test="count($level)=0">
         <xsl:for-each select="$level">
           <xsl:value-of
-            select="count(preceding-sibling::*[contains(@class,' topic/topic ') or contains(@class, ' map/topicref ')])
-            + 1" />
+            select="count(preceding-sibling::*[contains(@class,' topic/topic ') or contains(@class, ' map/topicref ')])             + 1"/>
           <xsl:text> </xsl:text>
         </xsl:for-each>
       </xsl:when>
       <xsl:when test="not(count($level) &gt; $topicTitle.numLevel)">
-        <xsl:number count="*[contains(@class,' topic/topic ') or contains(@class, ' map/topicref ') and not(contains(@otherprops, 'oasis-cover'))]"
-          level="multiple" format="1.1"/>
+        <xsl:text>Appendix </xsl:text>
+        <xsl:number
+          count="*[
+          contains(@class,' topic/topic ') or 
+          contains(@class, ' map/topicref ') and 
+          contains(@outputclass, 'appendix')]//*[
+          contains(@class,' topic/topic ') or 
+          contains(@class, ' map/topicref ') and
+          not(contains(@otherprops, 'oasis-cover'))]"
+          level="multiple" format="A.1 "/>
         <xsl:text> </xsl:text>
+        <xsl:comment>s.park here is your appendix root!!!</xsl:comment>
       </xsl:when>
-      <xsl:otherwise/><!-- no title numbering at nth level where n >
+      <xsl:otherwise/>
+      <!-- no title numbering at nth level where n >
         $topicTitle.numLevel -->
     </xsl:choose>
   </xsl:template>
-  
+  <!-- s.park: original form below -->
+  <xsl:template name="getTitleNumber">
+    <xsl:variable name="level"
+      select="ancestor::*[contains(@class,' topic/topic ') or contains(@class, ' map/topicref ') and not(contains(@otherprops, 'oasis-cover'))]"/>
+    <xsl:choose>
+      <xsl:when test="count($level)=1">
+        <xsl:for-each select="$level">
+          <xsl:value-of
+            select="count(preceding-sibling::*[contains(@class,' topic/topic ') or contains(@class, ' map/topicref ') and not(contains(@otherprops, 'oasis-cover'))] ) + 1"/>
+          <xsl:text> </xsl:text>
+        </xsl:for-each>
+      </xsl:when>
+      <xsl:when test="not(count($level) &gt; $topicTitle.numLevel)">
+        <xsl:number
+          count="*[contains(@class,' topic/topic ') or contains(@class, ' map/topicref ') and not(contains(@otherprops, 'oasis-cover'))]"
+          level="multiple" format="1.1"/>
+        <xsl:text> </xsl:text>
+        <xsl:comment>s.park here is your section root!!!</xsl:comment>
+      </xsl:when>
+      <xsl:otherwise/>
+      <!-- no title numbering at nth level where n >
+        $topicTitle.numLevel -->
+    </xsl:choose>
+  </xsl:template>
 </xsl:stylesheet>

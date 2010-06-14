@@ -99,6 +99,7 @@
         <xsl:attribute name="space-before.optimum">15pt</xsl:attribute>
         <xsl:attribute name="margin-top">1pc</xsl:attribute>
         <xsl:attribute name="margin-bottom">5pt</xsl:attribute>
+        <xsl:attribute name="border-bottom">none</xsl:attribute>
         <xsl:attribute name="font-size">14pt</xsl:attribute>
         <xsl:attribute name="font-weight">bold</xsl:attribute>
         <xsl:attribute name="padding-top">1pc</xsl:attribute>
