@@ -32,7 +32,7 @@
         <xsl:attribute name="margin-left">0pt</xsl:attribute>
         <xsl:attribute name="font-style">italic</xsl:attribute>
         <xsl:attribute name="keep-with-next.within-column">always</xsl:attribute>
-        <xsl:attribute name="color">#66616D</xsl:attribute>
+        <xsl:attribute name="color">#66116D</xsl:attribute>
     </xsl:attribute-set>
     <!-- h8 -->
     <xsl:attribute-set name="topic.topic.topic.topic.topic.topic.topic.topic.title">
@@ -41,7 +41,7 @@
         <xsl:attribute name="margin-left">0pt</xsl:attribute>
         <xsl:attribute name="font-style">italic</xsl:attribute>
         <xsl:attribute name="keep-with-next.within-column">always</xsl:attribute>
-        <xsl:attribute name="color">#66616D</xsl:attribute>
+        <xsl:attribute name="color">#66116D</xsl:attribute>
     </xsl:attribute-set>
     <!-- h7 -->
     <xsl:attribute-set name="topic.topic.topic.topic.topic.topic.topic.title">
@@ -50,7 +50,7 @@
         <xsl:attribute name="margin-left">0pt</xsl:attribute>
         <xsl:attribute name="font-style">italic</xsl:attribute>
         <xsl:attribute name="keep-with-next.within-column">always</xsl:attribute>
-        <xsl:attribute name="color">#66616D</xsl:attribute>
+        <xsl:attribute name="color">#66116D</xsl:attribute>
     </xsl:attribute-set>
     <!-- h6 -->
     <xsl:attribute-set name="topic.topic.topic.topic.topic.topic.title">
@@ -59,7 +59,7 @@
         <xsl:attribute name="margin-left">0pt</xsl:attribute>
         <xsl:attribute name="font-style">italic</xsl:attribute>
         <xsl:attribute name="keep-with-next.within-column">always</xsl:attribute>
-        <xsl:attribute name="color">#66616D</xsl:attribute>
+        <xsl:attribute name="color">#66116D</xsl:attribute>
     </xsl:attribute-set>
     <!-- h5 -->
     <xsl:attribute-set name="topic.topic.topic.topic.topic.title">
@@ -68,7 +68,7 @@
         <xsl:attribute name="margin-left">0pt</xsl:attribute>
         <xsl:attribute name="font-weight">bold</xsl:attribute>
         <xsl:attribute name="keep-with-next.within-column">always</xsl:attribute>
-        <xsl:attribute name="color">#66616D</xsl:attribute>
+        <xsl:attribute name="color">#66116D</xsl:attribute>
     </xsl:attribute-set>
     <!-- h4 -->
     <xsl:attribute-set name="topic.topic.topic.topic.title">
@@ -79,7 +79,7 @@
         <xsl:attribute name="margin-left">0pt</xsl:attribute>
         <xsl:attribute name="font-weight">bold</xsl:attribute>
         <xsl:attribute name="keep-with-next.within-column">always</xsl:attribute>
-        <xsl:attribute name="color">#66616D</xsl:attribute>
+        <xsl:attribute name="color">#66116D</xsl:attribute>
     </xsl:attribute-set>
     <!-- h3 -->
     <xsl:attribute-set name="topic.topic.topic.title">
@@ -90,7 +90,7 @@
         <!--<xsl:attribute name="font-style">italic</xsl:attribute>-->
         <xsl:attribute name="font-weight">bold</xsl:attribute>
         <xsl:attribute name="keep-with-next.within-column">always</xsl:attribute>
-        <xsl:attribute name="color">#66616D</xsl:attribute>
+        <xsl:attribute name="color">#66116D</xsl:attribute>
     </xsl:attribute-set>
     <!-- h2 -->
     <xsl:attribute-set name="topic.topic.title">
@@ -104,7 +104,7 @@
         <xsl:attribute name="font-weight">bold</xsl:attribute>
         <xsl:attribute name="padding-top">1pc</xsl:attribute>
         <xsl:attribute name="keep-with-next.within-column">always</xsl:attribute>
-        <xsl:attribute name="color">#66616D</xsl:attribute>
+        <xsl:attribute name="color">#66116D</xsl:attribute>
     </xsl:attribute-set>
     <!-- h1 -->
     <xsl:attribute-set name="topic.title">
@@ -112,14 +112,15 @@
         <!--<xsl:attribute name="border-bottom">3pt solid black</xsl:attribute>-->
         <!--<xsl:attribute name="color">blue</xsl:attribute>-->
         <xsl:attribute name="border-bottom">none</xsl:attribute>
-        <xsl:attribute name="border-top">solid medium rgb(222,169,0)</xsl:attribute>
+        <!--<xsl:attribute name="border-top">solid medium rgb(222,169,0)</xsl:attribute>-->
+        <xsl:attribute name="border-top">solid medium #66616D</xsl:attribute>
         <xsl:attribute name="margin-top">0pc</xsl:attribute>
         <xsl:attribute name="margin-bottom">1.4pc</xsl:attribute>
         <xsl:attribute name="font-size">18pt</xsl:attribute>
         <xsl:attribute name="font-weight">bold</xsl:attribute>
         <xsl:attribute name="padding-top">1.4pc</xsl:attribute>
         <xsl:attribute name="keep-with-next.within-column">always</xsl:attribute>
-        <xsl:attribute name="color">#66616D</xsl:attribute>
+        <xsl:attribute name="color">#66116D</xsl:attribute>
     </xsl:attribute-set>
     <!--<xsl:attribute-set name="section.title">
         
@@ -250,20 +251,20 @@
     </xsl:attribute-set>
     <xsl:attribute-set name="__body__odd__footer">
         <!--<xsl:attribute name="text-align">right</xsl:attribute>-->
-        <xsl:attribute name="margin-right">60pt</xsl:attribute>
-        <xsl:attribute name="margin-bottom">46pt</xsl:attribute>
-        <xsl:attribute name="margin-left">60pt</xsl:attribute>
-        <xsl:attribute name="padding-top">7pt</xsl:attribute>
+        <xsl:attribute name="margin-right">0pt</xsl:attribute>
+        <xsl:attribute name="margin-bottom">0pt</xsl:attribute>
+        <xsl:attribute name="margin-left">0pt</xsl:attribute>
+        <xsl:attribute name="padding-top">0pt</xsl:attribute>
         <!--<xsl:attribute name="border-top">solid thin rgb(222,169,0)</xsl:attribute>-->
         <!--<xsl:attribute name="border-top">solid thin rgb(0,0,0)</xsl:attribute>-->
         <xsl:attribute name="font-size">8pt</xsl:attribute>
         <xsl:attribute name="color">rgb(59,0,111)</xsl:attribute>
     </xsl:attribute-set>
     <xsl:attribute-set name="__body__even__footer">
-        <xsl:attribute name="margin-left">60pt</xsl:attribute>
-        <xsl:attribute name="margin-bottom">46pt</xsl:attribute>
-        <xsl:attribute name="margin-right">60pt</xsl:attribute>
-        <xsl:attribute name="padding-top">7pt</xsl:attribute>
+        <xsl:attribute name="margin-left">0pt</xsl:attribute>
+        <xsl:attribute name="margin-bottom">0pt</xsl:attribute>
+        <xsl:attribute name="margin-right">0pt</xsl:attribute>
+        <xsl:attribute name="padding-top">0pt</xsl:attribute>
         <!--<xsl:attribute name="border-top">solid thin rgb(222,169,0)</xsl:attribute>-->
         <!--<xsl:attribute name="border-top">solid thin rgb(0,0,0)</xsl:attribute>-->
         <xsl:attribute name="font-size">8pt</xsl:attribute>

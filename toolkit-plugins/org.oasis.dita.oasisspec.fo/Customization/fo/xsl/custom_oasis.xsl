@@ -33,6 +33,10 @@
   <xsl:variable name="hwDocumentTitle">
     <xsl:value-of select="/*/@title"/>
   </xsl:variable>
+  <xsl:variable name="short-name">
+    <xsl:value-of
+      select="//*[contains(@otherprops, 'oasis-cover')]//data[contains(@type, 'short-name')]"/>
+  </xsl:variable>
   <xsl:variable name="copyright-year">
     <xsl:value-of
       select="//*[contains(@otherprops, 'oasis-cover')]//data[contains(@type, 'copyright-year')]"/>
@@ -118,15 +122,83 @@
       </fo:flow>
     </fo:page-sequence>
   </xsl:template>
-  <xsl:template name="evenFooter">
+  <!--<xsl:template name="evenFooter">
+    <fo:block margin-left=".5in" margin-right=".5in" margin-bottom="0in"><fo:table width="100%">
+      <fo:table-column/>
+      <fo:table-column/>
+      <fo:table-body>
+        <fo:table-row height=".2in">
+          <fo:table-cell>
+            <fo:block xsl:use-attribute-sets="__body__even__footer"><xsl:value-of select="$short-name"/></fo:block>
+          </fo:table-cell>
+          
+          <fo:table-cell>
+            <fo:block xsl:use-attribute-sets="__body__even__footer" text-align="right"><xsl:value-of select="$oasis-date"/><!-\- approval date -\-></fo:block>
+          </fo:table-cell>
+        </fo:table-row>
+        <fo:table-row height=".2in">
+          <fo:table-cell>
+            <fo:block xsl:use-attribute-sets="__body__even__footer">Copyright © OASIS Open <xsl:value-of select="$copyright-year"/>. All Rights Reserved.</fo:block>
+          </fo:table-cell>
+          
+          <fo:table-cell>
+            <fo:block xsl:use-attribute-sets="__body__even__footer" text-align="right"><!-\- pagenum -\->
+                <fo:inline xsl:use-attribute-sets="__body__odd__footer__pagenum">
+                  <xsl:text>Page </xsl:text>
+                  <fo:page-number/>
+                  <xsl:text> of </xsl:text>
+                  <rx:page-number-citation-last ref-id="fo-root-do-not-change"/>
+                  <!-\-<fo:page-number-citation ref-id="last-page"/>-\->
+                </fo:inline>
+            </fo:block>
+          </fo:table-cell>
+        </fo:table-row>
+      </fo:table-body>
+    </fo:table></fo:block>
+  </xsl:template>-->
+  <xsl:template name="defaultFooter">
+    <fo:block margin-left=".5in" margin-right=".5in" margin-bottom="0in"><fo:table width="100%">
+      <fo:table-column/>
+      <fo:table-column/>
+      <fo:table-body>
+        <fo:table-row height=".2in">
+          <fo:table-cell>
+            <fo:block xsl:use-attribute-sets="__body__even__footer"><xsl:value-of select="$short-name"/></fo:block>
+          </fo:table-cell>
+          
+          <fo:table-cell>
+            <fo:block xsl:use-attribute-sets="__body__even__footer" text-align="right"><xsl:value-of select="$oasis-date"/><!-- approval date --></fo:block>
+          </fo:table-cell>
+        </fo:table-row>
+        <fo:table-row height=".2in">
+          <fo:table-cell>
+            <fo:block xsl:use-attribute-sets="__body__even__footer">Copyright © OASIS Open <xsl:value-of select="$copyright-year"/>. All Rights Reserved.</fo:block>
+          </fo:table-cell>
+          
+          <fo:table-cell>
+            <fo:block xsl:use-attribute-sets="__body__even__footer" text-align="right"><!-- pagenum -->
+              <fo:inline xsl:use-attribute-sets="__body__odd__footer__pagenum">
+                <xsl:text>Page </xsl:text>
+                <fo:page-number/>
+                <xsl:text> of </xsl:text>
+                <rx:page-number-citation-last ref-id="fo-root-do-not-change"/>
+                <!--<fo:page-number-citation ref-id="last-page"/>-->
+              </fo:inline>
+            </fo:block>
+          </fo:table-cell>
+        </fo:table-row>
+      </fo:table-body>
+    </fo:table></fo:block>
+  </xsl:template>
+  <!--<xsl:template name="evenFooter">
     <fo:block xsl:use-attribute-sets="__body__even__footer">
-      <!-- s.park: format = spec ID (DITA v1.2 CD01), copyright -->
+      <!-\- s.park: format = spec ID (DITA v1.2 CD01), copyright -\->
       <fo:inline><xsl:value-of select="$hwDocumentTitle"/></fo:inline> &#8195;&#8195;&#8195; <fo:inline><xsl:text> Copyright © OASIS®  </xsl:text>
         <xsl:value-of select="$copyright-year"/>
         <xsl:text>.  All Rights Reserved. </xsl:text></fo:inline>
     </fo:block>
-  </xsl:template>
-  <xsl:template name="oddFooter">
+  </xsl:template>-->
+  <!--<xsl:template name="oddFooter">
     <fo:block text-align="left"/>
     <fo:block xsl:use-attribute-sets="__body__odd__footer">
       <fo:inline text-align="left">
@@ -136,47 +208,52 @@
       <xsl:call-template name="insertVariable">
         <xsl:with-param name="theVariableID" select="'Body odd footer'"/>
         <xsl:with-param name="theParameters">
-          <!--<heading>
+          <!-\-<heading>
             <fo:inline xsl:use-attribute-sets="__body__odd__footer__heading">
               <fo:retrieve-marker retrieve-class-name="current-header"/>
             </fo:inline>
-          </heading>-->
+          </heading>-\->
           <pagenum>
             <fo:inline xsl:use-attribute-sets="__body__odd__footer__pagenum" text-align="right">
               <xsl:text>Page </xsl:text>
               <fo:page-number/>
               <xsl:text> of </xsl:text>
               <rx:page-number-citation-last ref-id="fo-root-do-not-change"/>
-              <!--<fo:page-number-citation ref-id="last-page"/>-->
+              <!-\-<fo:page-number-citation ref-id="last-page"/>-\->
             </fo:inline>
           </pagenum>
         </xsl:with-param>
       </xsl:call-template>
     </fo:block>
-  </xsl:template>
+  </xsl:template>-->
   <xsl:template name="insertBodyEvenFooter">
     <fo:static-content flow-name="even-body-footer">
-      <xsl:call-template name="evenFooter"/>
+      <!--<xsl:call-template name="evenFooter"/>-->
+      <xsl:call-template name="defaultFooter"/>
     </fo:static-content>
   </xsl:template>
   <xsl:template name="insertIndexEvenFooter">
     <fo:static-content flow-name="even-index-footer">
-      <xsl:call-template name="evenFooter"/>
+<!--      <xsl:call-template name="evenFooter"/>-->
+      <xsl:call-template name="defaultFooter"/>
     </fo:static-content>
   </xsl:template>
   <xsl:template name="insertBodyOddFooter">
     <fo:static-content flow-name="odd-body-footer">
-      <xsl:call-template name="oddFooter"/>
+<!--      <xsl:call-template name="oddFooter"/>-->
+      <xsl:call-template name="defaultFooter"/>
     </fo:static-content>
   </xsl:template>
   <xsl:template name="insertIndexOddFooter">
     <fo:static-content flow-name="odd-index-footer">
-      <xsl:call-template name="oddFooter"/>
+<!--      <xsl:call-template name="oddFooter"/>-->
+      <xsl:call-template name="defaultFooter"/>
     </fo:static-content>
   </xsl:template>
   <xsl:template name="insertIndexFirstFooter">
     <fo:static-content flow-name="first-index-footer">
-      <xsl:call-template name="oddFooter"/>
+<!--      <xsl:call-template name="oddFooter"/>-->
+      <xsl:call-template name="defaultFooter"/>
     </fo:static-content>
   </xsl:template>
   <xsl:template name="insertTocOddHeader">
@@ -199,7 +276,66 @@
       </fo:block>
     </fo:static-content>
   </xsl:template>
-  <!-- The following block modifies commons.xsl, to ensure that TOC page number references to section titles are rendered  -->
+  <xsl:template name="insertTocOddFooter">
+    <fo:static-content flow-name="odd-toc-footer">
+      <xsl:call-template name="defaultFooter"/>
+    </fo:static-content>
+    
+  </xsl:template>
+  
+  <xsl:template name="insertTocEvenFooter">
+    <fo:static-content flow-name="even-toc-footer">
+      <xsl:call-template name="defaultFooter"/>
+    </fo:static-content>
+  </xsl:template>
+  
+  <xsl:template name="insertPrefaceOddFooter">
+    
+    <fo:static-content flow-name="odd-body-footer">
+      <xsl:call-template name="defaultFooter"/>
+    </fo:static-content>
+    
+  </xsl:template>
+  
+  <xsl:template name="insertPrefaceEvenFooter">
+    
+    <fo:static-content flow-name="even-body-footer">
+      <xsl:call-template name="defaultFooter"/>
+    </fo:static-content>
+  </xsl:template>
+  
+  
+  
+  <xsl:template name="insertFrontMatterLastFooter">
+    <fo:static-content flow-name="last-frontmatter-footer">
+      <xsl:call-template name="defaultFooter"/>
+    </fo:static-content>
+  </xsl:template>
+  
+  
+  
+  <xsl:template name="insertFrontMatterOddFooter">
+    
+    <fo:static-content flow-name="odd-frontmatter-footer">
+      <xsl:call-template name="defaultFooter"/>
+    </fo:static-content>
+    
+  </xsl:template>
+  
+  <xsl:template name="insertFrontMatterEvenFooter">
+    
+    <fo:static-content flow-name="even-frontmatter-footer">
+      <xsl:call-template name="defaultFooter"/>
+    </fo:static-content>
+    
+  </xsl:template>
+  
+  
+  
+  
+  
+  
+  <!-- The following block modifies commons.xsl, to ensure that TOC page number references to section titles are rendered ... removed this later... -->
   <xsl:template match="*[contains(@class,' topic/section ')]/*[contains(@class,' topic/title ')]">
     <fo:block xsl:use-attribute-sets="section.title" id="{@id}">
       <xsl:if test="$showHeadingLevel='yes'">
