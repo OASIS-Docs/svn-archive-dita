@@ -359,12 +359,14 @@
   <!-- s.park: original form below -->
   <xsl:template name="getTitleNumber">
     <xsl:variable name="level"
-      select="ancestor::*[contains(@class,' topic/topic ') or contains(@class, ' map/topicref ') and not(contains(@otherprops, 'oasis-cover'))]"/>
+      select="ancestor::*[
+      contains(@class,' topic/topic ') or contains(@class, ' map/topicref ') and 
+      not(contains(@otherprops, 'oasis-cover'))]"/>
     <xsl:choose>
       <xsl:when test="count($level)=1">
         <xsl:for-each select="$level">
           <xsl:value-of
-            select="count(preceding-sibling::*[contains(@class,' topic/topic ') or contains(@class, ' map/topicref ') and not(contains(@otherprops, 'oasis-cover'))] ) + 1"/>
+            select="count(preceding-sibling::*[contains(@class,' topic/topic ') and not(contains(@otherprops, 'oasis-cover'))]) + 1"/>
           <xsl:text> </xsl:text>
         </xsl:for-each>
       </xsl:when>
@@ -373,7 +375,6 @@
           count="*[contains(@class,' topic/topic ') or contains(@class, ' map/topicref ') and not(contains(@otherprops, 'oasis-cover'))]"
           level="multiple" format="1.1"/>
         <xsl:text> </xsl:text>
-        <xsl:comment>s.park here is your section root!!!</xsl:comment>
       </xsl:when>
       <xsl:otherwise/>
       <!-- no title numbering at nth level where n >
