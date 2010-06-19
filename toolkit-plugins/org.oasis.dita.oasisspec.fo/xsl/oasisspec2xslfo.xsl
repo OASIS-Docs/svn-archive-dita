@@ -12,7 +12,17 @@
     <xsl:apply-templates/>
     </xsl:template>
   
-  
+  <!-- s.park: override to not get navtitle -->
+  <xsl:template name="getNavTitle">
+    <!-- topicNumber = the # of times this topic has appeared. When topicNumber=3,
+      this copy of the topic is based on its third appearance in the map. -->
+    <xsl:param name="topicNumber"/>
+    <xsl:variable name="id" select="@id"/>
+    <xsl:variable name="topicref" select="$map//*[@id = $id]"/>
+        <xsl:for-each select="child::*[contains(@class,' topic/title ')]">
+          <xsl:call-template name="getTitle"/>
+        </xsl:for-each>
+  </xsl:template>
   <!-- s.park had to override createBookmarks in order to exclude the publication variables topic -->
   <xsl:template
     match="*[contains(@class, ' topic/topic ') and not(contains(@class, ' bkinfo/bkinfo ')) and not(contains(@otherprops, 'oasis-cover'))]"

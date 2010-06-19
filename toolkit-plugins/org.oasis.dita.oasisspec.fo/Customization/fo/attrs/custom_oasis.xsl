@@ -240,14 +240,25 @@
         <xsl:attribute name="line-height">200%</xsl:attribute>
     </xsl:attribute-set>
     <xsl:attribute-set name="__toc__header">
+        <!-- s.park: now same as h1 -->
         <xsl:attribute name="font-family">Arial Narrow</xsl:attribute>
-        <!--<xsl:attribute name="color">magenta</xsl:attribute>-->
+        <xsl:attribute name="border-bottom">none</xsl:attribute>
+        <xsl:attribute name="border-top">solid medium #66616D</xsl:attribute>
+        <xsl:attribute name="margin-top">0pc</xsl:attribute>
+        <xsl:attribute name="margin-bottom">1.4pc</xsl:attribute>
+        <xsl:attribute name="font-size">18pt</xsl:attribute>
+        <xsl:attribute name="font-weight">bold</xsl:attribute>
+        <xsl:attribute name="padding-top">1.4pc</xsl:attribute>
+        <xsl:attribute name="keep-with-next.within-column">always</xsl:attribute>
+        <xsl:attribute name="color">#66116D</xsl:attribute>
+<!--        <xsl:attribute name="font-family">Arial Narrow</xsl:attribute>
+        <!-\-<xsl:attribute name="color">magenta</xsl:attribute>-\->
         <xsl:attribute name="margin-top">24pt</xsl:attribute>
         <xsl:attribute name="margin-bottom">24pt</xsl:attribute>
         <xsl:attribute name="font-size">18pt</xsl:attribute>
         <xsl:attribute name="font-weight">normal</xsl:attribute>
         <xsl:attribute name="padding-top">0pt</xsl:attribute>
-        <xsl:attribute name="border-top-style">none</xsl:attribute>
+        <xsl:attribute name="border-top-style">none</xsl:attribute>-->
     </xsl:attribute-set>
     <xsl:attribute-set name="__body__odd__header">
         <xsl:attribute name="text-align">right</xsl:attribute>

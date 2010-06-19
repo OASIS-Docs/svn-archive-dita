@@ -542,8 +542,36 @@
         $topicTitle.numLevel -->
     </xsl:choose>
   </xsl:template>
-  <!-- s.park: original form below -->
+  <!-- s.park: getAppendixNumber works better now, so replacing getTitle number -->
   <xsl:template name="getTitleNumber">
+    <xsl:variable name="level"
+      select="ancestor::*[
+      contains(@class,' topic/topic ') and
+      not(contains(@otherprops, 'oasis-cover'))]"/>
+    <xsl:choose>
+      <xsl:when test="count($level)=0">
+        <xsl:for-each select="$level">
+          <xsl:value-of
+            select="count(preceding-sibling::*[contains(@class,' topic/topic ')]) + 1 "/>
+          <xsl:text> </xsl:text>
+        </xsl:for-each>
+      </xsl:when>
+      <xsl:when test="not(count($level) &gt; $topicTitle.numLevel)">
+        <xsl:number
+          count="*[
+          contains(@class,' topic/topic ') and
+          not(contains(@otherprops, 'oasis-cover'))]"
+          level="multiple" format="1.1 "/>
+        <xsl:text> </xsl:text>
+      </xsl:when>
+      <xsl:otherwise/>
+      <!-- no title numbering at nth level where n >
+        $topicTitle.numLevel -->
+    </xsl:choose>
+  </xsl:template>
+  
+  <!-- s.park: original form below -->
+  <!--<xsl:template name="getTitleNumber">
     <xsl:variable name="level"
       select="ancestor::*[
       contains(@class,' topic/topic ') or contains(@class, ' map/topicref ') and 
@@ -563,8 +591,8 @@
         <xsl:text> </xsl:text>
       </xsl:when>
       <xsl:otherwise/>
-      <!-- no title numbering at nth level where n >
-        $topicTitle.numLevel -->
+      <!-\- no title numbering at nth level where n >
+        $topicTitle.numLevel -\->
     </xsl:choose>
-  </xsl:template>
+  </xsl:template>-->
 </xsl:stylesheet>
