@@ -5,6 +5,7 @@
     <!-- s.park: see http://color.shawnolson.net/ for help with deciphering colors -->
     <!-- modified May 2010 by seth park per issues reported on http://wiki.oasis-open.org/dita/PDFFormattingIssues. all added/removed/modified content is clearly indicated with comments-->
     <!-- s.park: added per issue #7; used "p" definitions -->
+    
     <xsl:attribute-set name="shortdesc">
         <xsl:attribute name="text-indent">0em</xsl:attribute>
         <xsl:attribute name="space-before">0.6em</xsl:attribute>
@@ -27,6 +28,8 @@
     <!-- s.park: adding to control title formatting -->
     <!-- h9 -->
     <xsl:attribute-set name="topic.topic.topic.topic.topic.topic.topic.topic.topic.title">
+        <xsl:attribute name="margin-top">10pt</xsl:attribute>
+        <xsl:attribute name="margin-bottom">10pt</xsl:attribute>
         <xsl:attribute name="font-family">Sans</xsl:attribute>
         <xsl:attribute name="font-size">11pt</xsl:attribute>
         <xsl:attribute name="margin-left">0pt</xsl:attribute>
@@ -36,6 +39,8 @@
     </xsl:attribute-set>
     <!-- h8 -->
     <xsl:attribute-set name="topic.topic.topic.topic.topic.topic.topic.topic.title">
+        <xsl:attribute name="margin-top">10pt</xsl:attribute>
+        <xsl:attribute name="margin-bottom">10pt</xsl:attribute>
         <xsl:attribute name="font-family">Sans</xsl:attribute>
         <xsl:attribute name="font-size">11pt</xsl:attribute>
         <xsl:attribute name="margin-left">0pt</xsl:attribute>
@@ -45,6 +50,8 @@
     </xsl:attribute-set>
     <!-- h7 -->
     <xsl:attribute-set name="topic.topic.topic.topic.topic.topic.topic.title">
+        <xsl:attribute name="margin-top">10pt</xsl:attribute>
+        <xsl:attribute name="margin-bottom">10pt</xsl:attribute>
         <xsl:attribute name="font-family">Sans</xsl:attribute>
         <xsl:attribute name="font-size">11pt</xsl:attribute>
         <xsl:attribute name="margin-left">0pt</xsl:attribute>
@@ -54,6 +61,8 @@
     </xsl:attribute-set>
     <!-- h6 -->
     <xsl:attribute-set name="topic.topic.topic.topic.topic.topic.title">
+        <xsl:attribute name="margin-top">10pt</xsl:attribute>
+        <xsl:attribute name="margin-bottom">10pt</xsl:attribute>
         <xsl:attribute name="font-family">Sans</xsl:attribute>
         <xsl:attribute name="font-size">11pt</xsl:attribute>
         <xsl:attribute name="margin-left">0pt</xsl:attribute>
@@ -62,7 +71,10 @@
         <xsl:attribute name="color">#66116D</xsl:attribute>
     </xsl:attribute-set>
     <!-- h5 -->
+    
     <xsl:attribute-set name="topic.topic.topic.topic.topic.title">
+        <xsl:attribute name="margin-top">10pt</xsl:attribute>
+        <xsl:attribute name="margin-bottom">10pt</xsl:attribute>
         <xsl:attribute name="font-family">Sans</xsl:attribute>
         <xsl:attribute name="font-size">12pt</xsl:attribute>
         <xsl:attribute name="margin-left">0pt</xsl:attribute>
@@ -76,6 +88,7 @@
         <xsl:attribute name="font-size">12pt</xsl:attribute>
         <!--<xsl:attribute name="font-style">italic</xsl:attribute>-->
         <xsl:attribute name="margin-top">10pt</xsl:attribute>
+        <xsl:attribute name="margin-bottom">10pt</xsl:attribute>
         <xsl:attribute name="margin-left">0pt</xsl:attribute>
         <xsl:attribute name="font-weight">bold</xsl:attribute>
         <xsl:attribute name="keep-with-next.within-column">always</xsl:attribute>
@@ -85,7 +98,7 @@
     <xsl:attribute-set name="topic.topic.topic.title">
         <xsl:attribute name="font-family">Sans</xsl:attribute>
         <xsl:attribute name="margin-top">1pc</xsl:attribute>
-        <xsl:attribute name="margin-bottom">2pt</xsl:attribute>
+        <xsl:attribute name="margin-bottom">10pt</xsl:attribute>
         <xsl:attribute name="font-size">13pt</xsl:attribute>
         <!--<xsl:attribute name="font-style">italic</xsl:attribute>-->
         <xsl:attribute name="font-weight">bold</xsl:attribute>
@@ -98,13 +111,15 @@
         <!--<xsl:attribute name="border-bottom">1pt solid black</xsl:attribute>-->
         <xsl:attribute name="space-before.optimum">15pt</xsl:attribute>
         <xsl:attribute name="margin-top">1pc</xsl:attribute>
-        <xsl:attribute name="margin-bottom">5pt</xsl:attribute>
+        <xsl:attribute name="margin-bottom">10pt</xsl:attribute>
         <xsl:attribute name="border-bottom">none</xsl:attribute>
         <xsl:attribute name="font-size">14pt</xsl:attribute>
         <xsl:attribute name="font-weight">bold</xsl:attribute>
         <xsl:attribute name="padding-top">1pc</xsl:attribute>
+        
         <xsl:attribute name="keep-with-next.within-column">always</xsl:attribute>
         <xsl:attribute name="color">#66116D</xsl:attribute>
+        
     </xsl:attribute-set>
     <!-- h1 -->
     <xsl:attribute-set name="topic.title">
@@ -364,12 +379,12 @@
     </xsl:attribute-set>
     <xsl:attribute-set name="topic__shortdesc" use-attribute-sets="body">
         <xsl:attribute name="font-family">Sans</xsl:attribute>
-        <xsl:attribute name="border-left">4pt solid gray</xsl:attribute>
-        <xsl:attribute name="font-style">italic</xsl:attribute>
-        <xsl:attribute name="padding-left">10pt</xsl:attribute>
-        <xsl:attribute name="padding-right">12pt</xsl:attribute>
-        <xsl:attribute name="space-before">1.6em</xsl:attribute>
-        <xsl:attribute name="space-after">2em</xsl:attribute>
+        <xsl:attribute name="border-left">none</xsl:attribute>
+        <xsl:attribute name="font-style">normal</xsl:attribute>
+        <xsl:attribute name="padding-left">0pt</xsl:attribute>
+        <xsl:attribute name="padding-right">0pt</xsl:attribute>
+        <xsl:attribute name="space-before">0em</xsl:attribute>
+        <xsl:attribute name="space-after">0em</xsl:attribute>
     </xsl:attribute-set>
     <xsl:attribute-set name="desc">
         <xsl:attribute name="border-left-width">0pt</xsl:attribute>
@@ -435,9 +450,10 @@
         <xsl:attribute name="font-style">normal</xsl:attribute>
     </xsl:attribute-set>
     <xsl:attribute-set name="example.title">
-        <xsl:attribute name="background-color">rgb(59,0,111)</xsl:attribute>
+        <!--<xsl:attribute name="background-color">rgb(59,0,111)</xsl:attribute>-->
         <xsl:attribute name="font-size">10pt</xsl:attribute>
-        <xsl:attribute name="color">white</xsl:attribute>
+        <!--<xsl:attribute name="color">white</xsl:attribute>-->
+        <xsl:attribute name="color">black</xsl:attribute>
         <xsl:attribute name="font-family">Sans</xsl:attribute>
         <xsl:attribute name="font-weight">bold</xsl:attribute>
         <xsl:attribute name="keep-with-next.within-column">always</xsl:attribute>
@@ -452,7 +468,8 @@
         <xsl:attribute name="line-height">12pt</xsl:attribute>
         <xsl:attribute name="space-before">0.6em</xsl:attribute>
         <xsl:attribute name="font-size">9pt</xsl:attribute>
-        <xsl:attribute name="color">rgb(59,0,111)</xsl:attribute>
+        <!--<xsl:attribute name="color">rgb(59,0,111)</xsl:attribute>-->
+        <xsl:attribute name="color">black</xsl:attribute>
         <!--<xsl:attribute name="font-style">italic</xsl:attribute>-->
         <xsl:attribute name="border">none</xsl:attribute>
         <xsl:attribute name="border-bottom">thin solid black</xsl:attribute>

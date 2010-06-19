@@ -28,7 +28,7 @@
   <xsl:include href="custom_oasis_toc.xsl"/>
   <!-- s.park added this variable to turn off/on debug attributes. SET TO "yes" for DEBUG ONLY -->
   <xsl:variable name="showHeadingLevel">
-    <xsl:text>no</xsl:text>
+    <xsl:text>yes</xsl:text>
   </xsl:variable>
   <xsl:variable name="hwDocumentTitle">
     <xsl:value-of select="/*/@title"/>
@@ -177,7 +177,8 @@
           
           <fo:table-cell>
             <fo:block xsl:use-attribute-sets="__body__even__footer" text-align="right"><!-- pagenum -->
-              <fo:inline xsl:use-attribute-sets="__body__odd__footer__pagenum">
+<!--              <fo:inline xsl:use-attribute-sets="__body__odd__footer__pagenum">-->
+                <fo:inline>
                 <xsl:text>Page </xsl:text>
                 <fo:page-number/>
                 <xsl:text> of </xsl:text>
@@ -345,6 +346,7 @@
       <xsl:call-template name="getTitle"/>
     </fo:block>
   </xsl:template>
+  
   <xsl:template
     match="*[not(contains(@otherprops, 'oasis-cover')) and not(contains(@outputclass, 'appendix'))]"
     mode="processTopicTitle">

@@ -8,6 +8,11 @@
   
   -->
   <!-- Overrides and extensions go here -->
+  <xsl:template match="*" mode="processTopicTitle">
+    <xsl:apply-templates/>
+    </xsl:template>
+  
+  
   <!-- s.park had to override createBookmarks in order to exclude the publication variables topic -->
   <xsl:template
     match="*[contains(@class, ' topic/topic ') and not(contains(@class, ' bkinfo/bkinfo ')) and not(contains(@otherprops, 'oasis-cover'))]"
