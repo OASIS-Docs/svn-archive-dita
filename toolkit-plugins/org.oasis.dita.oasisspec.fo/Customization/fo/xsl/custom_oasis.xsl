@@ -28,7 +28,7 @@
   <xsl:include href="custom_oasis_toc.xsl"/>
   <!-- s.park added this variable to turn off/on debug attributes. SET TO "yes" for DEBUG ONLY -->
   <xsl:variable name="showHeadingLevel">
-    <xsl:text>yes</xsl:text>
+    <xsl:text>no</xsl:text>
   </xsl:variable>
   <xsl:variable name="hwDocumentTitle">
     <xsl:value-of select="/*/@title"/>
@@ -350,7 +350,17 @@
   <xsl:template
     match="*[not(contains(@otherprops, 'oasis-cover')) and not(contains(@outputclass, 'appendix'))]"
     mode="processTopicTitle">
-    <xsl:variable name="level" select="count(ancestor::*[contains(@class,' topic/topic ')])"/>
+    <xsl:variable name="level">
+      <xsl:choose>
+        <xsl:when test="ancestor::*[contains(@outputclass, 'appendix')]">
+          <xsl:value-of select="count(ancestor::*[contains(@class,' topic/topic ')]) - 1"/>
+        </xsl:when>
+        <xsl:otherwise>
+          <xsl:value-of select="count(ancestor::*[contains(@class,' topic/topic ')])"/>
+        </xsl:otherwise>
+      </xsl:choose>
+      
+    </xsl:variable>
     <xsl:variable name="attrSet1">
       <xsl:call-template name="createTopicAttrsName">
         <xsl:with-param name="theCounter" select="$level"/>
@@ -358,6 +368,9 @@
     </xsl:variable>
     <xsl:variable name="attrSet2" select="concat($attrSet1, '__content')"/>
     <fo:block id="{@id}">
+      <xsl:if test="../parent::*[contains(@outputclass, 'appendix')]">
+        <xsl:attribute name="break-before">page</xsl:attribute>
+      </xsl:if>
       <xsl:if test="$showHeadingLevel='yes'">
         <xsl:comment>s.park: using attset: <xsl:value-of select="$attrSet1"/></xsl:comment>
       </xsl:if>
@@ -383,20 +396,55 @@
         <xsl:call-template name="getTitle"/>
       </fo:block>
     </fo:block>
+    <xsl:if test="$level = 0">
+      <!-- s.park: relevant only if using @outputclass='appendix' -->
+      
+          <fo:block break-after="page" font-size="18pt" color="#66116D">
+            <fo:marker marker-class-name="current-header">
+              <xsl:call-template name="getTitle"/>
+            </fo:marker>
+            <xsl:comment>s.park; this is the appendix container</xsl:comment>
+          </fo:block>
+    </xsl:if>
     <xsl:if test="$level = 1">
-      <fo:block>
+      <!-- s.park: add choose to intercept appendix -->
+      <xsl:choose>
+        <xsl:when test="ancestor-or-self::*[contains(@outputclass, 'appendix')]">
+        <fo:block>
         <fo:marker marker-class-name="current-header">
           <xsl:call-template name="getTitle"/>
         </fo:marker>
-      </fo:block>
+          <xsl:comment>s.park; this is level1 appendix</xsl:comment>
+        </fo:block>
+        </xsl:when>
+      <xsl:otherwise>
+        <fo:block>
+          <fo:marker marker-class-name="current-header">
+            <xsl:call-template name="getTitle"/>
+          </fo:marker>
+        </fo:block>
+      </xsl:otherwise></xsl:choose>
     </xsl:if>
     <xsl:if test="$level = 2">
       <!-- Jan06-2010 Suite: adding keep-with-next to avoid widowed headings.-->
-      <fo:block keep-with-next="always">
-        <fo:marker marker-class-name="current-h2">
+      <xsl:choose>
+        <xsl:when test="ancestor-or-self::*[contains(@outputclass, 'appendix')]">
+          <fo:block keep-with-next="always">
+          <fo:marker marker-class-name="current-h2">
           <xsl:call-template name="getTitle"/>
-        </fo:marker>
+          </fo:marker>
+            <fo:block>
+              <xsl:comment>s.park; this is level2 appendix</xsl:comment>
+            </fo:block>
       </fo:block>
+      </xsl:when>
+      <xsl:otherwise>
+        <fo:block keep-with-next="always">
+          <fo:marker marker-class-name="current-h2">
+            <xsl:call-template name="getTitle"/>
+          </fo:marker>
+        </fo:block>
+      </xsl:otherwise></xsl:choose>
     </xsl:if>
   </xsl:template>
   <!-- s.park 14 June 2010: handle the root appendix topic as a main title (not numbered) and let each child be X.N; first step, catch the appendix root. -->
