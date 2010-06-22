@@ -5,7 +5,6 @@
     <!-- s.park: see http://color.shawnolson.net/ for help with deciphering colors -->
     <!-- modified May 2010 by seth park per issues reported on http://wiki.oasis-open.org/dita/PDFFormattingIssues. all added/removed/modified content is clearly indicated with comments-->
     <!-- s.park: added per issue #7; used "p" definitions -->
-    
     <xsl:attribute-set name="shortdesc">
         <xsl:attribute name="text-indent">0em</xsl:attribute>
         <xsl:attribute name="space-before">0.6em</xsl:attribute>
@@ -71,7 +70,7 @@
         <xsl:attribute name="color">#66116D</xsl:attribute>
     </xsl:attribute-set>
     <!-- h5 -->
-    
+
     <xsl:attribute-set name="topic.topic.topic.topic.topic.title">
         <xsl:attribute name="margin-top">10pt</xsl:attribute>
         <xsl:attribute name="margin-bottom">10pt</xsl:attribute>
@@ -116,10 +115,9 @@
         <xsl:attribute name="font-size">14pt</xsl:attribute>
         <xsl:attribute name="font-weight">bold</xsl:attribute>
         <xsl:attribute name="padding-top">1pc</xsl:attribute>
-        
+
         <xsl:attribute name="keep-with-next.within-column">always</xsl:attribute>
         <xsl:attribute name="color">#66116D</xsl:attribute>
-        
     </xsl:attribute-set>
     <!-- h1 -->
     <xsl:attribute-set name="topic.title">
@@ -128,7 +126,7 @@
         <!--<xsl:attribute name="color">blue</xsl:attribute>-->
         <xsl:attribute name="border-bottom">none</xsl:attribute>
         <!--<xsl:attribute name="border-top">solid medium rgb(222,169,0)</xsl:attribute>-->
-        <xsl:attribute name="border-top">solid medium #66616D</xsl:attribute>
+        <xsl:attribute name="border-top">solid medium #66116D</xsl:attribute>
         <xsl:attribute name="margin-top">0pc</xsl:attribute>
         <xsl:attribute name="margin-bottom">1.4pc</xsl:attribute>
         <xsl:attribute name="font-size">18pt</xsl:attribute>
@@ -137,10 +135,22 @@
         <xsl:attribute name="keep-with-next.within-column">always</xsl:attribute>
         <xsl:attribute name="color">#66116D</xsl:attribute>
     </xsl:attribute-set>
-    <!--<xsl:attribute-set name="section.title">
-        
-    </xsl:attribute-set>-->
-    <!-- end added -->
+    <!-- this attribute-set will make the index label appear to disappear -->
+    <xsl:attribute-set name="index.null">
+        <xsl:attribute name="font-family">Arial Narrow</xsl:attribute>
+        <xsl:attribute name="border-bottom">none</xsl:attribute>
+        <xsl:attribute name="color">white</xsl:attribute>
+        <xsl:attribute name="border-bottom">none</xsl:attribute>
+        <xsl:attribute name="border-top">none</xsl:attribute>
+        <xsl:attribute name="border-top">none</xsl:attribute>
+        <xsl:attribute name="margin-top">0pc</xsl:attribute>
+        <xsl:attribute name="margin-bottom">0pc</xsl:attribute>
+        <xsl:attribute name="font-size">0pt</xsl:attribute>
+        <xsl:attribute name="font-weight">normal</xsl:attribute>
+        <xsl:attribute name="padding-top">0pc</xsl:attribute>
+        <xsl:attribute name="keep-with-next.within-column">auto</xsl:attribute>
+    </xsl:attribute-set>
+    
     <xsl:attribute-set name="body">
         <!-- s.park: removed margin-left defintion, as it overrides element-defined margins -->
         <!--<xsl:attribute name="margin-left">5pt</xsl:attribute>-->
@@ -231,8 +241,8 @@
         <xsl:attribute name="space-before.optimum">18pt</xsl:attribute>
     </xsl:attribute-set>
     <!-- Suite Solutions: adding index title format-->
-    <xsl:attribute-set name="__index__label" use-attribute-sets="topic.title">
-        <xsl:attribute name="color">black</xsl:attribute>
+    <xsl:attribute-set name="__index__label" use-attribute-sets="index.null">
+        <xsl:attribute name="color">white</xsl:attribute>
     </xsl:attribute-set>
     <xsl:attribute-set name="__toc__title">
         <xsl:attribute name="font-family">Sans</xsl:attribute>
@@ -251,7 +261,7 @@
         <xsl:attribute name="padding-top">1.4pc</xsl:attribute>
         <xsl:attribute name="keep-with-next.within-column">always</xsl:attribute>
         <xsl:attribute name="color">#66116D</xsl:attribute>
-<!--        <xsl:attribute name="font-family">Arial Narrow</xsl:attribute>
+        <!--        <xsl:attribute name="font-family">Arial Narrow</xsl:attribute>
         <!-\-<xsl:attribute name="color">magenta</xsl:attribute>-\->
         <xsl:attribute name="margin-top">24pt</xsl:attribute>
         <xsl:attribute name="margin-bottom">24pt</xsl:attribute>
@@ -483,7 +493,7 @@
         <xsl:attribute name="color">black</xsl:attribute>
         <!--<xsl:attribute name="font-style">italic</xsl:attribute>-->
         <xsl:attribute name="border">none</xsl:attribute>
-        <xsl:attribute name="border-bottom">thin solid black</xsl:attribute>
+        <xsl:attribute name="border-bottom">none</xsl:attribute>
         <xsl:attribute name="padding">5pt</xsl:attribute>
         <xsl:attribute name="margin-left">0pt</xsl:attribute>
         <xsl:attribute name="margin-right">0pt</xsl:attribute>
@@ -534,7 +544,5 @@
         <xsl:attribute name="font-weight">bold</xsl:attribute>
         <xsl:attribute name="background-color">white</xsl:attribute>
     </xsl:attribute-set>
-    <xsl:attribute-set name="strow.stentry">
-        
-    </xsl:attribute-set>
+    <xsl:attribute-set name="strow.stentry"> </xsl:attribute-set>
 </xsl:stylesheet>

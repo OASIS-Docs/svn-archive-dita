@@ -1,13 +1,10 @@
 <?xml version="1.0"?>
-
-<!--s.park: modified from idiom default
--->
-
+<!-- all "region-before" commented out, which removes all headers.-->
 <xsl:stylesheet xmlns:xsl="http://www.w3.org/1999/XSL/Transform"
     xmlns:fo="http://www.w3.org/1999/XSL/Format"
     version="1.0">
-    
     <xsl:template name="createLayoutMasters">
+        <xsl:comment>Using layout-masters_oasis.xsl</xsl:comment>
         <!--<xsl:choose>
             <!-\- Check whether the old style layout-masters.xml is in use, and if so, use it. -\->
             <xsl:when test="document($layout-masters)/fo:layout-master-set
@@ -20,10 +17,8 @@
             </xsl:choose>-->
         <xsl:call-template name="createDefaultLayoutMasters"/>
     </xsl:template>
-
     <xsl:template name="createDefaultLayoutMasters">
         <fo:layout-master-set>
-
             <fo:simple-page-master master-name="front-matter-first"
                 page-width="{$page-width}"
                 page-height="{$page-height}">
@@ -73,11 +68,10 @@
                 <!--<fo:region-before extent="{$page-margin-top}"
                     display-align="before"
                     region-name="odd-frontmatter-header"/>-->
-                <!--<fo:region-after extent="{$page-margin-bottom}"
+                <fo:region-after extent="{$page-margin-bottom}"
                     display-align="after"
-                    region-name="odd-frontmatter-footer"/>-->
+                    region-name="odd-frontmatter-footer"/>
             </fo:simple-page-master>
-
             <!--TOC simple masters-->
             <fo:simple-page-master
                 master-name="toc-even"
@@ -95,7 +89,6 @@
                     display-align="after"
                     region-name="even-toc-footer"/>
             </fo:simple-page-master>
-
             <fo:simple-page-master
                 master-name="toc-odd"
                 page-width="{$page-width}"
@@ -112,7 +105,6 @@
                     display-align="after"
                     region-name="odd-toc-footer"/>
             </fo:simple-page-master>
-
             <fo:simple-page-master
                 master-name="toc-last"
                 page-width="{$page-width}"
@@ -129,7 +121,6 @@
                     display-align="after"
                     region-name="even-toc-footer"/>
             </fo:simple-page-master>
-
             <fo:simple-page-master
                 master-name="toc-first"
                 page-width="{$page-width}"
@@ -146,8 +137,6 @@
                     display-align="after"
                     region-name="odd-toc-footer"/>
             </fo:simple-page-master>
-
-
             <!--BODY simple masters-->
             <fo:simple-page-master
                 master-name="body-first"
@@ -165,7 +154,6 @@
                     display-align="after"
                     region-name="first-body-footer"/>
             </fo:simple-page-master>
-
             <fo:simple-page-master
                 master-name="body-even"
                 page-width="{$page-width}"
@@ -182,7 +170,6 @@
                     display-align="after"
                     region-name="even-body-footer"/>
             </fo:simple-page-master>
-
             <fo:simple-page-master
                 master-name="body-odd"
                 page-width="{$page-width}"
@@ -199,7 +186,6 @@
                     display-align="after"
                     region-name="odd-body-footer"/>
             </fo:simple-page-master>
-
             <fo:simple-page-master
                 master-name="body-last"
                 page-width="{$page-width}"
@@ -218,9 +204,7 @@
                     region-name="last-body-footer">
                 </fo:region-after>
             </fo:simple-page-master>
-
             <!--INDEX simple masters-->
-
             <fo:simple-page-master
                 master-name="index-first"
                 page-width="{$page-width}"
