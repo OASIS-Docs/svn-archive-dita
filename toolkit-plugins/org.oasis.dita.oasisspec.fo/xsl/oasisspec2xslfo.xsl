@@ -25,7 +25,7 @@
   </xsl:template>-->
   <!-- s.park had to override createBookmarks in order to exclude the publication variables topic -->
   <xsl:template
-    match="*[contains(@class, ' topic/topic ') and not(contains(@class, ' bkinfo/bkinfo ')) and not(contains(@otherprops, 'oasis-cover'))]"
+    match="*[contains(@class, ' topic/topic ') and not(contains(@class, ' bkinfo/bkinfo '))]"
     mode="bookmark">
     <xsl:variable name="id" select="@id"/>
     <xsl:variable name="gid" select="generate-id()"/>
@@ -43,20 +43,15 @@
     <xsl:choose>
       <xsl:when
         test="($mapTopic/*[position() = $topicNumber][@toc = 'yes' or not(@toc)]) or (not($mapTopic/*))">
-        <!--<fo:bookmark
-          internal-destination="{concat('_OPENTOPIC_TOC_PROCESSING_', generate-id())}">
-          <xsl:if test="$bookmarkStyle!='EXPANDED'">
-            <xsl:attribute name="starting-state">hide</xsl:attribute>
-          </xsl:if>
-          <fo:bookmark-title>
-            <xsl:value-of select="$topicTitle"/>
-          </fo:bookmark-title>
-          <xsl:apply-templates mode="bookmark"/>
-        </fo:bookmark>-->
         <xsl:choose>
-          <xsl:when test="ancestor-or-self::*[contains(@otherprops, 'oasis-cover')]">
-            <xsl:comment>s.park: dont catch @outputclass="oasis-cover"</xsl:comment>
-            </xsl:when>
+          <xsl:when test="ancestor-or-self::*[
+            contains(@otherprops, 'oasis-cover')
+            ]">
+            <xsl:comment>s.park: dont catch @otherprops="oasis-cover"</xsl:comment>
+          </xsl:when>
+          <!--<xsl:when test="parent::*[contains(@outputclass, 'appendix')]/parent::*[contains(@class, ' map/map ')]">
+            <xsl:comment>s.park: dont catch @outputclass="appendix"</xsl:comment>
+          </xsl:when>-->
           <xsl:otherwise>
             <fo:bookmark
               internal-destination="{concat('_OPENTOPIC_TOC_PROCESSING_', generate-id())}">
@@ -99,6 +94,9 @@
           <xsl:when test="contains(@otherprops, 'oasis-cover')">
             <xsl:comment>no bookmark produced; this is the oasis cover topic</xsl:comment>
           </xsl:when>
+          <!--<xsl:when test="contains(@outputclass, 'appendix')">
+            <xsl:comment>no bookmark produced; this is the appendix container</xsl:comment>
+          </xsl:when>-->
           <xsl:otherwise>
             <xsl:if
               test="(//opentopic-index:index.groups//opentopic-index:index.entry) and (count($index-entries//opentopic-index:index.entry) &gt; 0)">

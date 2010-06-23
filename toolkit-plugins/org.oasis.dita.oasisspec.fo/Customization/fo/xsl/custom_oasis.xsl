@@ -263,15 +263,14 @@
     </fo:block>
     </xsl:template>-->
   <!-- the following overrides commons.xsl to ignore oasis cover and topics with @outputclass="appendix" (appendix topics will be handled separately) -->
-  <xsl:template
-    match="*[not(contains(@otherprops, 'oasis-cover')) and not(contains(@outputclass, 'appendix'))]"
-    mode="processTopicTitle">
+  <xsl:template match="*[not(contains(@otherprops, 'oasis-cover')) ]" mode="processTopicTitle">
     <xsl:variable name="level">
       <!-- Though the context node is not an appendix, it may be the descendant of one -->
       <xsl:choose>
-        <!-- If I'm a descendant of an appendix, subtract one from the count to account for the fact that all level 1 appendices are nested in a container (in "topicgroup" style). From now on, anything that looks for $level will see the adjusted appendix level and the uneffected topic heading level. -->
+        <!-- This is changining::If I'm a descendant of an appendix, subtract one from the count to account for the fact that all level 1 appendices are nested in a container (in "topicgroup" style). From now on, anything that looks for $level will see the adjusted appendix level and the uneffected topic heading level. -->
         <xsl:when test="ancestor::*[contains(@outputclass, 'appendix')]">
-          <xsl:value-of select="count(ancestor::*[contains(@class,' topic/topic ')]) - 1"/>
+          <xsl:value-of select="count(ancestor::*[contains(@class,' topic/topic ')])"/>
+          <!--<xsl:value-of select="count(ancestor::*[contains(@class,' topic/topic ')])"/>-->
         </xsl:when>
         <!-- If there is no appendix in my blood line, count all of my ancestor topics -->
         <xsl:otherwise>
@@ -287,9 +286,9 @@
     <xsl:variable name="attrSet2" select="concat($attrSet1, '__content')"/>
     <fo:block id="{@id}">
       <!-- If the topic which contains my topic contains "appendix" outputclass, then I should be treated as a hevel 1 appendix, even though my nesting order makes me a level 2. oasis rules require that each appendix start on a new page -->
-      <xsl:if test="../parent::*[contains(@outputclass, 'appendix')]">
+      <!--<xsl:if test="../parent::*[contains(@outputclass, 'appendix')]">
         <xsl:attribute name="break-before">page</xsl:attribute>
-      </xsl:if>
+      </xsl:if>-->
       <xsl:call-template name="processAttrSetReflection">
         <xsl:with-param name="attrSet" select="$attrSet1"/>
         <xsl:with-param name="path" select="'../../cfg/fo/attrs/commons-attr.xsl'"/>
@@ -300,16 +299,16 @@
           <xsl:value-of select="parent::node()/@id"/>
         </xsl:attribute>
         <!-- If I'm the title of the appendix topic container, make me disappear. -->
-        <xsl:if test="parent::*[contains(@outputclass, 'appendix')]">
-          <!--<xsl:attribute name="color">#66116D</xsl:attribute>
+        <!--<xsl:if test="parent::*[contains(@outputclass, 'appendix')]">
+          <!-\-<xsl:attribute name="color">#66116D</xsl:attribute>
           <xsl:attribute name="font-family">Arial, Helvetica, sans-serif</xsl:attribute>
           <xsl:attribute name="font-weight">bold</xsl:attribute>
-          <xsl:attribute name="font-size">20pt</xsl:attribute>-->
+          <xsl:attribute name="font-size">20pt</xsl:attribute>-\->
           <xsl:attribute name="keep-with-next">auto</xsl:attribute>
           <xsl:attribute name="color">white</xsl:attribute>
           <xsl:attribute name="font-family">Arial, Helvetica, sans-serif</xsl:attribute>
           <xsl:attribute name="font-size">0pt</xsl:attribute>
-        </xsl:if>
+        </xsl:if>-->
         <xsl:call-template name="processAttrSetReflection">
           <xsl:with-param name="attrSet" select="$attrSet2"/>
           <xsl:with-param name="path" select="'../../cfg/fo/attrs/commons-attr.xsl'"/>
@@ -323,24 +322,29 @@
         <xsl:call-template name="getTitle"/>
       </fo:block>
     </fo:block>
-    <xsl:if test="$level = 0">
-      <!-- s.park: relevant only if using @outputclass='appendix' -->
+    <!--<xsl:if test="$level = 0">
+      <!-\- s.park: relevant only if using @outputclass='appendix' -\->
       <fo:block font-size="18pt" color="#66116D">
         <fo:marker marker-class-name="current-header">
           <xsl:call-template name="getTitle"/>
         </fo:marker>
         <xsl:comment>s.park; this is the appendix container</xsl:comment>
       </fo:block>
-    </xsl:if>
+    </xsl:if>-->
     <xsl:if test="$level = 1">
       <!-- s.park: add choose to intercept appendix -->
       <xsl:choose>
         <xsl:when test="ancestor-or-self::*[contains(@outputclass, 'appendix')]">
-          <fo:block>
+          <!--<fo:block>
             <fo:marker marker-class-name="current-header">
               <xsl:call-template name="getTitle"/>
             </fo:marker>
             <xsl:comment>s.park; this is level1 appendix</xsl:comment>
+            </fo:block>-->
+          <fo:block>
+            <fo:marker marker-class-name="current-header">
+              <xsl:call-template name="getTitle"/>
+            </fo:marker>
           </fo:block>
         </xsl:when>
         <xsl:otherwise>
@@ -356,13 +360,18 @@
       <!-- Jan06-2010 Suite: adding keep-with-next to avoid widowed headings.-->
       <xsl:choose>
         <xsl:when test="ancestor-or-self::*[contains(@outputclass, 'appendix')]">
-          <fo:block keep-with-next="always">
+          <!--<fo:block keep-with-next="always">
             <fo:marker marker-class-name="current-h2">
               <xsl:call-template name="getTitle"/>
             </fo:marker>
             <fo:block>
               <xsl:comment>s.park; this is level2 appendix</xsl:comment>
             </fo:block>
+            </fo:block>-->
+          <fo:block keep-with-next="always">
+            <fo:marker marker-class-name="current-h2">
+              <xsl:call-template name="getTitle"/>
+            </fo:marker>
           </fo:block>
         </xsl:when>
         <xsl:otherwise>
@@ -400,6 +409,7 @@
             test="ancestor::*[             
             contains(@class,'topic/topic') and             
             contains(@outputclass, 'appendix')]">
+            <!--<xsl:call-template name="getTitleNumber"/>-->
             <xsl:call-template name="getAppendixNumber"/>
           </xsl:when>
           <!-- When you are void of appendix blood, call "getTitleNumber"  -->
@@ -424,6 +434,47 @@
   <xsl:template name="getAppendixNumber">
     <xsl:variable name="level"
       select="ancestor::*[
+      contains(@class,' topic/topic ') and
+      not(contains(@otherprops, 'oasis-cover'))
+      and contains(@outputclass, 'appendix')]"/>
+    <xsl:choose>
+      <xsl:when test="count($level)=0">
+        
+        <xsl:for-each select="$level">
+          <xsl:value-of select="count(preceding-sibling::*[contains(@class,' topic/topic ')]) + 1"/>
+          <xsl:text> </xsl:text>
+        </xsl:for-each>
+      </xsl:when>
+      <xsl:when test="not(count($level) &gt; $topicTitle.numLevel)">
+        <xsl:text>Appendix </xsl:text> (level="<xsl:value-of select="count($level)"/>")
+        <xsl:choose>
+          <xsl:when test="count($level)=1">
+            <xsl:number
+              count="
+          *[contains(@class,' topic/topic ') 
+          and contains(@outputclass, 'appendix')]
+          "
+              level="multiple" format="A.1 "/>
+          </xsl:when>
+          <xsl:otherwise>
+            <xsl:number
+              count="
+              *[contains(@class,' topic/topic ') ]
+            "
+              level="multiple" format="A.1 "/>
+          </xsl:otherwise>
+        </xsl:choose>
+        <xsl:text> </xsl:text>
+      </xsl:when>
+      <!-- the choose is an artifact of a previous failed strategy; should simplify if no other purpose for choose is discovered -->
+      <xsl:otherwise/>
+      <!-- no title numbering at nth level where n >
+        $topicTitle.numLevel -->
+    </xsl:choose>
+  </xsl:template>
+  <!--<xsl:template name="getAppendixNumber">
+    <xsl:variable name="level"
+      select="ancestor::*[
       contains(@class,' topic/topic ') or 
       contains(@class, ' map/topicref ') and 
       contains(@outputclass, 'appendix')]/
@@ -432,7 +483,7 @@
       contains(@class, ' map/topicref ') and
       not(contains(@otherprops, 'oasis-cover'))]"/>
     <xsl:choose>
-      <xsl:when test="count($level)=0">
+      <xsl:when test="count($level)=1">
         <xsl:for-each select="$level">
           <xsl:value-of
             select="count(preceding-sibling::*[contains(@class,' topic/topic ') or contains(@class, ' map/topicref ')])             + 1"/>
@@ -452,13 +503,59 @@
           level="multiple" format="A.1 "/>
         <xsl:text> </xsl:text>
       </xsl:when>
-      <!-- the choose is an artifact of a previous failed strategy; should simplify if no other purpose for choose is discovered -->
+      <!-\- the choose is an artifact of a previous failed strategy; should simplify if no other purpose for choose is discovered -\->
       <xsl:otherwise/>
-      <!-- no title numbering at nth level where n >
-        $topicTitle.numLevel -->
+      <!-\- no title numbering at nth level where n >
+        $topicTitle.numLevel -\->
     </xsl:choose>
-  </xsl:template>
+  </xsl:template>-->
   <!-- This template is called when no appendix is within the blood line. -->
+  <!--<xsl:template name="getTitleNumber">
+    <xsl:variable name="level"
+      select="ancestor::*[
+      contains(@class,' topic/topic ') and
+      not(contains(@otherprops, 'oasis-cover'))]"/>
+    <xsl:choose>
+      <xsl:when test="count($level)=0">
+        <xsl:for-each select="$level">
+          <xsl:value-of select="count(preceding-sibling::*[contains(@class,' topic/topic ')]) + 1 "/>
+          <xsl:text> </xsl:text>
+        </xsl:for-each>
+      </xsl:when>
+      <xsl:when test="not(count($level) &gt; $topicTitle.numLevel)">
+        <xsl:if test="ancestor::*[contains(@outputclass, 'appendix')]">
+          <xsl:text>Appendix </xsl:text>
+          <xsl:number
+            count="*[
+            contains(@class,' topic/topic ') and
+            contains(@outputclass, 'appendix')]"
+              level="single" format="A"/>
+        </xsl:if>
+        <xsl:choose>
+          <xsl:when test="ancestor::*[contains(@outputclass, 'appendix')]">
+            <xsl:number
+              count="*[
+              contains(@class,' topic/topic ') and
+              contains(@outputclass, 'appendix')]"
+              level="multiple" format="1.1 "/>
+          </xsl:when>
+          <xsl:otherwise>
+            <xsl:number
+              count="*[
+            contains(@class,' topic/topic ') and
+            not(contains(@otherprops, 'oasis-cover'))]"
+              level="multiple" format="1.1 "/>
+          </xsl:otherwise>
+        </xsl:choose>
+        <xsl:text> </xsl:text>
+      </xsl:when>
+      <!-\- the choose is an artifact of a previous failed strategy; should simplify if no other purpose for choose is discovered -\->
+      <xsl:otherwise/>
+      <!-\- no title numbering at nth level where n >
+        $topicTitle.numLevel -\->
+    </xsl:choose>
+  </xsl:template>-->
+  <!-- original, good:: -->
   <xsl:template name="getTitleNumber">
     <xsl:variable name="level"
       select="ancestor::*[
