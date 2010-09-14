@@ -17,34 +17,31 @@ topic, map, or domain       vocabulary module.</p>
         othertype="non-normative"
         rev="pubic-review-1">When adding an xs:redefine element to an existing document type shell you must remove any xs:include elements that refer to the XSD module to which the redefine is applied. For example, to redefine groups defined in commonElementsMod.xsd you must remove any xs:include of commonElementsMod.xsd.</note>
       <fig
-        frame="all">
+        frame="all"
+        rev="pubic-review-1">
         <title>Example of a structural constraint module</title>
-        <desc>The following code sample shows how the &lt;topic> element may be constrained to create a stricter form of the element. This xs:redefine element would be placed in a file named strictTopicConstraint.xsd.</desc>
-        <codeblock><![CDATA[...
-<xs:redefine schemaLocation="topicMod.xsd">
-  <!-- constrain content of <topic> element -->
-  <xs:complexType name="topic.class">
-    <xs:complexContent>
-      <xs:restriction base="topic.content">
-        <xs:sequence>
-          <xs:group ref="title"/>
-          <xs:group ref="titlealts" minOccurs="0"/>
-          <!-- make required -->
-          <xs:choice>
-            <xs:group ref="shortdesc" />
-            <xs:group ref="abstract" />
-          </xs:choice>
-          <xs:group ref="prolog" minOccurs="0"/>
-          <xs:group ref="body" minOccurs="0"/>
-          <!-- remove <related-links> -->
-          <xs:group ref="topic-info-types" minOccurs="0" maxOccurs="unbounded"/>
-        </xs:sequence>
-      </xs:restriction>
-    </xs:complexContent>
-  </xs:complexType>
-  ...
-</xs:redefine>
-...]]></codeblock>
+        <desc>The following code sample shows how the &lt;topic> element may be constrained to create a stricter form of the element, in this case, disallowing the &lt;body> element. This xs:redefine element would be placed in a file named noBodyTopicConstraint.xsd.</desc>
+        <codeblock>...
+&lt;xs:redefine schemaLocation="urn:oasis:names:tc:dita:xsd:topicMod.xsd:1.2">
+  &lt;xs:group name="topic.content">
+    &lt;xs:sequence>
+      &lt;xs:sequence>
+        &lt;xs:group ref="title"/>
+        &lt;xs:group ref="titlealts" minOccurs="0"/>
+        &lt;xs:choice minOccurs="1" >
+          &lt;xs:group ref="shortdesc" />
+          &lt;xs:group ref="abstract" />
+        &lt;/xs:choice>
+        &lt;xs:group ref="prolog" minOccurs="0"/>
+        <b>&lt;!--&lt;xs:group ref="body" minOccurs="0"/>--></b>
+        &lt;xs:group ref="related-links" minOccurs="0"/>
+        &lt;xs:group ref="topic-info-types" minOccurs="0"
+          maxOccurs="unbounded"/>
+      &lt;/xs:sequence>
+    &lt;/xs:sequence>
+  &lt;/xs:group>
+&lt;/xs:redefine>
+...</codeblock>
       </fig>
       <p>For selective restriction there <keyword>must</keyword> be a group with a subset list of extension elements for a domain in a reusable constraints module. The group name <keyword>should</keyword> be named "<varname>qualifier</varname><varname>domain</varname>-c-<varname>tagname</varname>" where <varname>qualifier</varname> is a description for the constraint vocabulary constraint module file, <varname>domain</varname> is the name of the domain, map, or topic being constrained, and <varname>tagname</varname> is the name of the extension element being restricted.</p>
       <?Pub Caret 278?>
