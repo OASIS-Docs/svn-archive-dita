@@ -2,7 +2,7 @@
 <xsl:stylesheet version="1.0" xmlns:xsl="http://www.w3.org/1999/XSL/Transform">
 
   <xsl:param name="INPUTMAP"/>
-<xsl:variable name="topic-id-anchor" select="/*/@id|/dita/*[1]/@id"/>
+  <xsl:variable name="topic-id-anchor" select="/*/@id|/dita/*[1]/@id"/>
 
 <xsl:template match="*[contains(@class,' topic/topic ')]/*[contains(@class,' topic/title ')]">
   <xsl:param name="headinglevel">

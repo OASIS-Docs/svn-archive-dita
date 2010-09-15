@@ -1,9 +1,12 @@
 <?xml version="1.0"?>
 <xsl:stylesheet version="1.0" xmlns:xsl="http://www.w3.org/1999/XSL/Transform">
 
+  <xsl:param name="OASIS-COVERPAGE"/>
+
   <!-- Override processing for next/previous links. Ignore @collection-type; create next/previous
        from the first topic to the last. -->
   <xsl:template match="*[contains(@class, ' map/topicref ')]
+    [ancestor::*[contains(@class,' map/map ')][@outputclass='specification']]
     [not(ancestor::*[contains(concat(' ', @chunk, ' '), ' to-content ')])]
     [not(ancestor::*[contains(@class,' map/reltable ')])]" mode="link-to-next-prev">
     <xsl:param name="pathBackToMapDirectory"/>
@@ -29,6 +32,20 @@
               <xsl:with-param name="pathBackToMapDirectory" 
                 select="$pathBackToMapDirectory"/>
             </xsl:apply-templates>
+          </xsl:when>
+          <xsl:when test="contains(@class,' bookmap/chapter ')">
+            <!-- This is a chapter, with no previous chapters or topics; link to coverpage -->
+            <link class="- topic/link " format="html" role="previous">
+              <xsl:attribute name="href">
+                <xsl:value-of select="$pathBackToMapDirectory"/>
+                <xsl:value-of select="$OASIS-COVERPAGE"/>
+              </xsl:attribute>
+              <linktext class="- topic/linktext ">
+                <xsl:apply-templates select="/*/*[@outputclass='specificationTitles']/*[@outputclass='specificationShorttitle']/*|
+                                             /*/*[@outputclass='specificationTitles']/*[@outputclass='specificationShorttitle']/text()"/>
+                <xsl:text> cover page</xsl:text>
+              </linktext>
+            </link>
           </xsl:when>
           <xsl:otherwise>
             <xsl:apply-templates mode="link" 
@@ -109,7 +126,9 @@
 
   <!-- Override processing that adds the link, in order to insert the section # into linktext -->
   <xsl:template mode="link" 
-              match="*[@href][not(@href='')][not(@linking='none')][not(@linking='sourceonly')][not(@processing-role='resource-only')]">
+              match="*[@href][not(@href='')]
+              [ancestor::*[contains(@class,' map/map ')][@outputclass='specification']]
+              [not(@linking='none')][not(@linking='sourceonly')][not(@processing-role='resource-only')]">
       <!--edited by William on 2009-06-10 for bug:2799543 link bug  end  -->
     <xsl:param name="role">#none#</xsl:param>
     <xsl:param name="otherrole">#none#</xsl:param>

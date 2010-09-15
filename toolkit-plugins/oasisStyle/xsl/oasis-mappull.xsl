@@ -52,38 +52,41 @@
       select="*[contains(@class, ' map/topicmeta ')]/*[not(contains(@class, ' map/linktext '))][not(contains(@class, ' map/shortdesc '))][not(contains(@class, ' topic/navtitle '))]|
       *[contains(@class, ' map/topicmeta ')]/processing-instruction()"
     />
+
+    <!-- BEGIN OASIS SPECIFIC PROCESSING -->
     <!-- If this is a local topic and in the TOC, figure out the section # -->
     <xsl:if test="$file!='' and $scope!='peer' and $scope!='external'">
       <xsl:variable name="localtoc">
         <xsl:call-template name="inherit"><xsl:with-param name="attrib">toc</xsl:with-param></xsl:call-template>
       </xsl:variable>
       <xsl:variable name="localprocrole">
-        <xsl:call-template name="inherit"><xsl:with-param name="attrib">toc</xsl:with-param></xsl:call-template>
+        <xsl:call-template name="inherit"><xsl:with-param name="attrib">processing-role</xsl:with-param></xsl:call-template>
       </xsl:variable>
       <xsl:if test="not($localprocrole='resource-only') and 
                     not(ancestor::*[contains(@class,' map/reltable ')]) and 
                     not($localtoc='no')">
         <xsl:variable name="section-number">
+          <xsl:variable name="isAppendix">
+            <xsl:choose>
+              <xsl:when test="contains(@class,' bookmap/appendix ')">yes</xsl:when>
+              <!--<xsl:when test="ancestor::[@href or @navtitle or *[contains(@class, ' map/topicmeta ')]/*[contains(@class, ' topic/navtitle ')]]">no</xsl:when>
+              <xsl:when test="ancestor::*[contains(@class,' bookmap/appendix ')]">yes</xsl:when>-->
+              <xsl:otherwise>no</xsl:otherwise>
+            </xsl:choose>
+          </xsl:variable>
           <xsl:choose>
-            <!--<xsl:when test="parent::*[contains(@href,'/appendices.xml') or contains(@href,'/appendices.dita')]">
-              <xsl:variable name="appcount">
-                <xsl:value-of select="count(preceding-sibling::*[contains(@class,' map/topicref ')]
-                                                                [not(@processing-role='resource-only' or @toc='no')])+1"/>
-              </xsl:variable>
+            <xsl:when test="$isAppendix='yes'">
+              <xsl:variable name="appcount" select="count(preceding-sibling::*[contains(@class,' bookmap/appendix ')]
+                                                                    [not(@processing-role='resource-only' or @toc='no')]
+                                                                    [@href or @navtitle or */*[contains(@class,' map/topicmeta ')]])+1"/>
               <xsl:text>Appendix </xsl:text>
               <xsl:number value="number($appcount)" format="A"/>
-              <xsl:text>. </xsl:text>
-            </xsl:when>-->
-            <xsl:when test="contains(@href,'r-acknowledgments.xml') or contains(@href,'r-acknowledgments.dita')">
-              <xsl:text>Appendix A.</xsl:text>
-            </xsl:when>
-            <xsl:when test="contains(@href,'non-normative-information.xml') or contains(@href,'non-normative-information.dita')">
-              <xsl:text>Appendix B.</xsl:text>
             </xsl:when>
             <xsl:otherwise>
               <xsl:apply-templates select="parent::*" mode="count-section-number"/>
               <xsl:value-of select="count(preceding-sibling::*[contains(@class,' map/topicref ')]
-                                                              [not(@processing-role='resource-only' or @toc='no')])+1"/>
+                                                              [not(@processing-role='resource-only' or @toc='no')]
+                                                              [@href or @navtitle or */*[contains(@class,' map/topicmeta ')]])+1"/>
               <xsl:if test="parent::*[contains(@class,' map/map ')]">.0</xsl:if>
             </xsl:otherwise>
           </xsl:choose>
@@ -105,24 +108,26 @@
 
   <xsl:template match="*[contains(@class,' map/map ')]" mode="count-section-number"/>
   <xsl:template match="*[contains(@class,' map/topicref ')]" mode="count-section-number">
+    <xsl:variable name="isAppendix">
+      <xsl:choose>
+        <xsl:when test="contains(@class,' bookmap/appendix ')">yes</xsl:when>
+        <!--<xsl:when test="ancestor::[@href or @navtitle or *[contains(@class, ' map/topicmeta ')]/*[contains(@class, ' topic/navtitle ')]]">no</xsl:when>
+        <xsl:when test="ancestor::*[contains(@class,' bookmap/appendix ')]">yes</xsl:when>-->
+        <xsl:otherwise>no</xsl:otherwise>
+      </xsl:choose>
+    </xsl:variable>
     <xsl:choose>
-      <!--<xsl:when test="parent::*[contains(@href,'/appendices.xml') or contains(@href,'/appendices.dita')]">
-        <xsl:variable name="appcount">
-          <xsl:value-of select="count(preceding-sibling::*[contains(@class,' map/topicref ')]
-                                                          [not(@processing-role='resource-only' or @toc='no')])+1"/>
-        </xsl:variable>
+      <xsl:when test="$isAppendix='yes'">
+        <xsl:variable name="appcount" select="count(preceding-sibling::*[contains(@class,' bookmap/appendix ')]
+                                                              [not(@processing-role='resource-only' or @toc='no')]
+                                                              [@href or @navtitle or */*[contains(@class,' map/topicmeta ')]])+1"/>
         <xsl:number value="number($appcount)" format="A"/>
-      </xsl:when>-->
-      <xsl:when test="contains(@href,'r-acknowledgments.xml') or contains(@href,'r-acknowledgments.dita')">
-        <xsl:text>A</xsl:text>
-      </xsl:when>
-      <xsl:when test="contains(@href,'non-normative-information.xml') or contains(@href,'non-normative-information.dita')">
-        <xsl:text>B</xsl:text>
       </xsl:when>
       <xsl:otherwise>
         <xsl:apply-templates select="parent::*" mode="count-section-number"/>
         <xsl:value-of select="count(preceding-sibling::*[contains(@class,' map/topicref ')]
-                                                        [not(@processing-role='resource-only' or @toc='no')])+1"/>
+                                                        [not(@processing-role='resource-only' or @toc='no')]
+                                                        [@href or @navtitle or */*[contains(@class,' map/topicmeta ')]])+1"/>
       </xsl:otherwise>
     </xsl:choose>
     <xsl:text>.</xsl:text>
