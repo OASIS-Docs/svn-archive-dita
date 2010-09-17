@@ -121,7 +121,8 @@
     </xsl:attribute-set>
     <!-- h1 -->
     <xsl:attribute-set name="topic.title">
-        <xsl:attribute name="font-family">Arial Narrow</xsl:attribute>
+      <!-- RDA: Changed Arial Narrow to Arial, which looks closer to the public review -->
+        <xsl:attribute name="font-family">Arial</xsl:attribute>
         <!--<xsl:attribute name="border-bottom">3pt solid black</xsl:attribute>-->
         <!--<xsl:attribute name="color">blue</xsl:attribute>-->
         <xsl:attribute name="border-bottom">none</xsl:attribute>
@@ -137,7 +138,8 @@
     </xsl:attribute-set>
     <!-- this attribute-set will make the index label appear to disappear -->
     <xsl:attribute-set name="index.null">
-        <xsl:attribute name="font-family">Arial Narrow</xsl:attribute>
+      <!-- RDA: Changed Arial Narrow to Arial, which looks closer to the public review -->
+        <xsl:attribute name="font-family">Arial</xsl:attribute>
         <xsl:attribute name="border-bottom">none</xsl:attribute>
         <xsl:attribute name="color">white</xsl:attribute>
         <xsl:attribute name="border-bottom">none</xsl:attribute>
@@ -170,7 +172,8 @@
     </xsl:attribute-set>
     <xsl:attribute-set name="__frontmatter__title">
         <xsl:attribute name="margin-top">35mm</xsl:attribute>
-        <xsl:attribute name="font-family">Arial Narrow</xsl:attribute>
+        <!-- RDA: Changed Arial Narrow to Arial, which looks closer to the public review -->
+          <xsl:attribute name="font-family">Arial</xsl:attribute>
         <xsl:attribute name="font-size">20pt</xsl:attribute>
         <xsl:attribute name="color">rgb(59,0,111)</xsl:attribute>
         <xsl:attribute name="font-weight">normal</xsl:attribute>
@@ -251,7 +254,8 @@
     </xsl:attribute-set>
     <xsl:attribute-set name="__toc__header">
         <!-- s.park: now same as h1 -->
-        <xsl:attribute name="font-family">Arial Narrow</xsl:attribute>
+      <!-- RDA: Changed Arial Narrow to Arial, which looks closer to the public review -->
+        <xsl:attribute name="font-family">Arial</xsl:attribute>
         <xsl:attribute name="border-bottom">none</xsl:attribute>
         <xsl:attribute name="border-top">solid medium #66616D</xsl:attribute>
         <xsl:attribute name="margin-top">0pc</xsl:attribute>

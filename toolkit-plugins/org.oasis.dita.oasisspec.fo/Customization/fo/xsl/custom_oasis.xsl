@@ -6,6 +6,13 @@
   xmlns:opentopic-func="http://www.idiominc.com/opentopic/exsl/function"
   extension-element-prefixes="exsl" exclude-result-prefixes="opentopic-func exslf exsl dita2xslfo"
   version="1.1">
+
+  <!-- BASIC avoids pushing the chapter and appendix topics to the right
+       half of the page and creating a mini-toc. -->
+  <xsl:param name="chapterLayout">BASIC</xsl:param>
+  <!-- Include reltable based links and hard-coded links, but not family links. -->
+  <xsl:param name="includeRelatedLinks">nofamily</xsl:param>
+
   <!-- The following attribute sets define they presentation of content on the footer. The attribute set name corresponds to the outputclass value in the oasis cover topic. The OASIS cover topic is any topic referenced from the map with @otherprops="oasis-cover". -->
   <xsl:attribute-set name="oasis-head">
     <xsl:attribute name="color">#66116D</xsl:attribute>
@@ -56,6 +63,19 @@
       select="//*[contains(@otherprops, 'oasis-cover')]//dlentry[contains(@outputclass, 'oasis-date')]/dt"
     />
   </xsl:variable>
+
+  <xsl:template name="insertChapterFirstpageStaticContent">
+    <!-- Avoid the default large "Chapter [newline] #" style heading at the 
+         top of chapters and appendices. Only save the portion that creates
+         anchors for link targets. -->
+    <xsl:param name="type"/>
+    <fo:block>
+        <xsl:attribute name="id">
+            <xsl:value-of select="concat('_OPENTOPIC_TOC_PROCESSING_', generate-id())"/>
+        </xsl:attribute>
+    </fo:block>
+  </xsl:template>
+
   <!-- have to deal with xrefs in data elements ??-->
   <!-- The following template escapes default handling of the oasis cover topic, which removes it from the output document  -->
   <xsl:template
@@ -669,35 +689,51 @@
       </xsl:choose>
     </xsl:if>
   </xsl:template>
+
   <!-- s.park 13 May 2010: added for numbering 
   original: http://tech.groups.yahoo.com/group/dita-users/message/6084-->
   <!--
     Maximum level to which Topic titles are numbered.
     See "getTitleNumber" template below
   -->
+  <xsl:key name="topicref-ids" match="*[contains(@class,' map/topicref ')][@id]" use="@id"/>
   <xsl:variable name="topicTitle.numLevel">8</xsl:variable>
   <!-- getTitle template override. See demo\fo\xsl\fo\commons.xsl -->
   <xsl:template name="getTitle">
     <!-- get fully-processed title content
     by whatever mechanism -->
+    <xsl:variable name="uniqueid" select="parent::*/@id"/>
     <xsl:variable name="titleNumber">
       <!-- Add title numbers to topic titles ONLY (section titles are ignored) -->
       <!-- Dont look at titles if thier parent topic is the oasis cover -->
-      <xsl:if
-        test="parent::*[contains(@class,'topic/topic')  and  not(contains(@otherprops, 'oasis-cover'))]">
-        <!-- Then, conditionally call a template depending on whether you have appendix in your blood -->
-        <xsl:choose>
-          <!-- When you are of appendix blood, call "getAppendixNumber"  -->
-          <xsl:when test="ancestor::*[contains(@outputclass, 'appendix')]">
-            <!--<xsl:call-template name="getTitleNumber"/>-->
-            <xsl:call-template name="getAppendixNumber"/>
-          </xsl:when>
-          <!-- When you are void of appendix blood, call "getTitleNumber"  -->
-          <xsl:otherwise>
-            <xsl:call-template name="getTitleNumber"/>
-          </xsl:otherwise>
-        </xsl:choose>
-      </xsl:if>
+      <!-- UPDATED BY RDA: Grab the number that was generated during pre-processing;
+           ensures a match with XHTML, and avoids repeating the logic. -->
+      <xsl:choose>
+        <xsl:when test="not(parent::*[contains(@class,'topic/topic')])">
+          <!-- Not working on a topic title, no number -->
+        </xsl:when>
+        <xsl:when test="key('topicref-ids',$uniqueid)[1]
+             /*[contains(@class,' map/topicmeta ')]
+             /*[contains(@class,' topic/data ')][@name='topicid']
+             /*[contains(@class,' topic/data ')][@name='number']">
+          <!-- Found the pre-generated number -->
+          <xsl:value-of select="key('topicref-ids',$uniqueid)[1]
+             /*[contains(@class,' map/topicmeta ')]
+             /*[contains(@class,' topic/data ')][@name='topicid']
+             /*[contains(@class,' topic/data ')][@name='number']
+             /@value"/>
+          <xsl:text> </xsl:text>
+        </xsl:when>
+        <!-- If number could not be found, fall back to original processing -->
+        <!-- When you are of appendix blood, call "getAppendixNumber"  -->
+        <xsl:when test="ancestor::*[contains(@outputclass, 'appendix')]">
+          <xsl:call-template name="getAppendixNumber"/>
+        </xsl:when>
+        <!-- When you are void of appendix blood, call "getTitleNumber"  -->
+        <xsl:otherwise>
+          <xsl:call-template name="getTitleNumber"/>
+        </xsl:otherwise>
+      </xsl:choose>
     </xsl:variable>
     <xsl:choose>
       <!-- add keycol here once implemented-->
@@ -710,6 +746,55 @@
       </xsl:otherwise>
     </xsl:choose>
   </xsl:template>
+
+  <!-- Gets navigation title of current topic, used for bookmarks/TOC -->    
+  <xsl:template name="getNavTitle">
+      <!-- topicNumber = the # of times this topic has appeared. When topicNumber=3,
+           this copy of the topic is based on its third appearance in the map. -->
+      <xsl:param name="topicNumber"/>
+      <xsl:variable name="id" select="@id"/>
+      <xsl:variable name="topicref" select="$map//*[@id = $id]"/>
+
+      <xsl:choose>
+          <xsl:when test="$topicNumber!='' and 
+                          $topicref and 
+                          $topicref[position()=$topicNumber]/@locktitle='yes' and 
+                          $topicref[position()=$topicNumber]/@navtitle">
+              <xsl:if test="key('topicref-ids',$id)[number($topicNumber)]/*[contains(@class,' map/topicmeta ')]
+                   /*[contains(@class,' topic/data ')][@name='topicid']
+                   /*[contains(@class,' topic/data ')][@name='number']">
+                <!-- Found the pre-generated number -->
+                <xsl:value-of select="key('topicref-ids',$id)[number($topicNumber)]/*[contains(@class,' map/topicmeta ')]
+                   /*[contains(@class,' topic/data ')][@name='topicid']
+                   /*[contains(@class,' topic/data ')][@name='number']
+                   /@value"/>
+                <xsl:text> </xsl:text>
+              </xsl:if>
+              <xsl:value-of select="$topicref[position()=$topicNumber]/@navtitle"/>
+          </xsl:when>
+          <xsl:when test="$topicNumber='' and $topicref and $topicref/@locktitle='yes' and $topicref/@navtitle">
+              <xsl:if test="key('topicref-ids',$id)[number($topicNumber)]/*[contains(@class,' map/topicmeta ')]
+                   /*[contains(@class,' topic/data ')][@name='topicid']
+                   /*[contains(@class,' topic/data ')][@name='number']">
+                <!-- Found the pre-generated number -->
+                <xsl:value-of select="key('topicref-ids',$id)[number($topicNumber)]/*[contains(@class,' map/topicmeta ')]
+                   /*[contains(@class,' topic/data ')][@name='topicid']
+                   /*[contains(@class,' topic/data ')][@name='number']
+                   /@value"/>
+                <xsl:text> </xsl:text>
+              </xsl:if>
+              <xsl:value-of select="$topicref/@navtitle"/>
+          </xsl:when>
+          <xsl:otherwise>
+              <xsl:for-each select="child::*[contains(@class,' topic/title ')]">
+                  <xsl:call-template name="getTitle"/>
+               </xsl:for-each>
+          </xsl:otherwise>
+      </xsl:choose>
+  </xsl:template>
+
+
+
   <!-- When you are of appendix blood, your ancestor count should be one less than the sum of your topic ancestors. Your number should be prefixed by the word "Appendix", and the format numbering for descendants must be alpha.num.num.num..... -->
   <xsl:template name="getAppendixNumber">
     <xsl:variable name="level" select="ancestor::*[contains(@class,' topic/topic ')]"/>
