@@ -46,26 +46,43 @@
   <xsl:include href="custom_oasis_toc.xsl"/>
   <!-- The following variables store content captured in the oasis cover topic in data elements. the variable names correspond to the type attributes of the data elements in the oasis cover topic. -->
   <xsl:variable name="hwDocumentTitle">
-    <xsl:value-of select="/bookmap/*/booktitle/mainbooktitle"/>
+    <xsl:value-of select="/*[contains(@class,' bookmap/bookmap ')]/*
+                          /*[contains(@class,' bookmap/booktitle ')]/*[contains(@class,' bookmap/mainbooktitle ')]"/>
   </xsl:variable>
   <xsl:variable name="short-name">
     <xsl:value-of
-      select="/bookmap/*/booktitle/booktitlealt[contains(@outputclass, 'specificationShorttitle')]"
-    />
+      select="/*[contains(@class,' bookmap/bookmap ')]/*
+              /*[contains(@class,' bookmap/booktitle ')]
+              /*[contains(@class,' bookmap/booktitlealt ')][@outputclass='specificationShorttitle']"/>
   </xsl:variable>
   <xsl:variable name="copyright-year">
-    <xsl:value-of select="/bookmap/*/bookmeta/bookrights/copyrfirst/year"/>
-    <xsl:text> 	&#8195; </xsl:text>
-    <xsl:value-of select="/bookmap/*/bookmeta/bookrights/copyrlast/year"/>
+    <xsl:value-of select="/*[contains(@class,' bookmap/bookmap ')]/*
+                          /*[contains(@class,' bookmap/bookmeta ')]
+                          /*[contains(@class,' bookmap/bookrights ')]
+                          /*[contains(@class,' bookmap/copyrfirst ')]
+                          /*[contains(@class,' bookmap/year ')]"/>
+    <xsl:if test="/*[contains(@class,' bookmap/bookmap ')]/*/*[contains(@class,' bookmap/bookmeta ')]
+                          /*[contains(@class,' bookmap/bookrights ')]/*[contains(@class,' bookmap/copyrfirst ')]/*[contains(@class,' bookmap/year ')]
+                  and
+                  /*[contains(@class,' bookmap/bookmap ')]/*/*[contains(@class,' bookmap/bookmeta ')]
+                          /*[contains(@class,' bookmap/bookrights ')]/*[contains(@class,' bookmap/copyrlast ')]/*[contains(@class,' bookmap/year ')]">
+      <xsl:text>, </xsl:text>
+    </xsl:if>
+    <xsl:value-of select="/*[contains(@class,' bookmap/bookmap ')]/*
+                          /*[contains(@class,' bookmap/bookmeta ')]
+                          /*[contains(@class,' bookmap/bookrights ')]
+                          /*[contains(@class,' bookmap/copyrlast ')]
+                          /*[contains(@class,' bookmap/year ')]"/>
   </xsl:variable>
   <xsl:variable name="oasis-date">
     <xsl:value-of
-      select="//*[contains(@otherprops, 'oasis-cover')]//dlentry[contains(@outputclass, 'oasis-date')]/dt"
-    />
+      select="/*[contains(@class,' bookmap/bookmap ')]/*
+              /*[contains(@class,' bookmap/booktitle ')]
+              /*[contains(@class,' bookmap/booktitlealt ')][@outputclass='specificationApproved']"/>
   </xsl:variable>
 
   <xsl:template name="insertChapterFirstpageStaticContent">
-    <!-- Avoid the default large "Chapter [newline] #" style heading at the 
+    <!-- Avoid the default large "Chapter [newline] #" style heading at the
          top of chapters and appendices. Only save the portion that creates
          anchors for link targets. -->
     <xsl:param name="type"/>
@@ -94,14 +111,48 @@
       <xsl:apply-templates/>
     </fo:block>
   </xsl:template>
-  <xsl:template match="*[contains(@class, 'topic/author')]">
+  <xsl:template match="*[contains(@class, ' topic/author ')]">
     <fo:block xsl:use-attribute-sets="author">
       <xsl:apply-templates/>
     </fo:block>
   </xsl:template>
-  <xsl:template match="*[contains(@class, 'bookmap/copyrlast ')]">
+  <xsl:template match="*[contains(@class, ' bookmap/copyrlast ')]">
     <fo:block xsl:use-attribute-sets="copyright"> </fo:block>
   </xsl:template>
+
+  <xsl:template match="*" mode="output-cover-version-links">
+    <xsl:param name="whichVersion"/>
+    <xsl:choose>
+      <xsl:when test="*[contains(@class,' topic/data ')][@outputclass=$whichVersion]/*">
+        <fo:block xsl:use-attribute-sets="cover_category_body">
+          <xsl:if test="*[contains(@class,' topic/data ')][@outputclass=$whichVersion]/
+                        *[contains(@class,' topic/data ')][@outputclass='authoritativeVersion']/@href">
+            <fo:block>
+              <fo:basic-link color="blue" text-decoration="underline"
+                  external-destination="url({*[contains(@class,' topic/data ')][@outputclass=$whichVersion]/*[contains(@class,' topic/data ')][@outputclass='authoritativeVersion']/@href})">
+                <xsl:value-of
+                  select="*[contains(@class,' topic/data ')][@outputclass=$whichVersion]/*[contains(@class,' topic/data ')][@outputclass='authoritativeVersion']/@href"/>
+              </fo:basic-link>
+              <fo:inline> (Authoritative version)</fo:inline>
+            </fo:block>
+          </xsl:if>
+          <xsl:for-each select="*[contains(@class,' topic/data ')][@outputclass=$whichVersion]/*[contains(@class,' topic/data ')][@outputclass='versionLink']">
+            <fo:block text-decoration="underline">
+              <fo:basic-link external-destination="url({./@href})" color="blue">
+                <xsl:value-of select="./@href"/>
+              </fo:basic-link>
+            </fo:block>
+          </xsl:for-each>
+        </fo:block>
+      </xsl:when>
+      <xsl:otherwise>
+        <fo:block xsl:use-attribute-sets="cover_category_body">
+          <xsl:text>Not applicable</xsl:text>
+        </fo:block>
+      </xsl:otherwise>
+    </xsl:choose>
+  </xsl:template>
+
   <!-- The following template overrides the entire front matter (cover) handling. Whatever is within this template will appear first in the document using the front-matter page sequence. You must have an internet connection to grab the OASIS logo. -->
   <xsl:template name="createFrontMatter">
     <fo:page-sequence master-reference="front-matter" format="1"
@@ -126,134 +177,63 @@
           margin-bottom=".25in">
           <xsl:value-of select="$hwDocumentTitle"/>
         </fo:block>
-        <!-- Grab each dlentry (in document order) in the oasis topic and create the titled sections; process all subnodes using default templates -->
-        <xsl:for-each select="//topic[contains(@otherprops, 'oasis-cover')]//dlentry">
-          <!-- Determine whether the desired output is a h2 section (oasis version and date), a general entry, or the notices section-->
-          <xsl:choose>
-            <!-- when it is an h2 section (version or date)... -->
-            <xsl:when test="contains(@outputclass, 'oasis-h2')">
-              <fo:block xsl:use-attribute-sets="cover_category_label oasis-head oasis-h2">
-                <xsl:apply-templates select="descendant-or-self::dt"/>
-              </fo:block>
-              <fo:block xsl:use-attribute-sets="cover_category_body">
-                <xsl:apply-templates select="descendant-or-self::dd"/>
-              </fo:block>
-            </xsl:when>
-            <!-- General entry and the notices section are handled similarly ... -->
-            <xsl:otherwise>
-              <fo:block xsl:use-attribute-sets="cover_category_label oasis-head">
-                <!-- ... but notices must start on a new page. -->
-                <xsl:if test="contains(@outputclass, 'oasis-notices')">
-                  <xsl:attribute name="break-before">page</xsl:attribute>
-                </xsl:if>
-                <xsl:apply-templates select="descendant-or-self::dt"/>
-              </fo:block>
-              <fo:block xsl:use-attribute-sets="cover_category_body">
-                <xsl:apply-templates select="descendant-or-self::dd"/>
-              </fo:block>
-            </xsl:otherwise>
-          </xsl:choose>
-        </xsl:for-each>
         <!-- committe draft (h2)-->
         <fo:block xsl:use-attribute-sets="cover_category_label oasis-head oasis-h2">
           <xsl:value-of
-            select="/bookmap/*/booktitle/booktitlealt[contains(@outputclass, 'specificationLevel')]"
-          />
+            select="/*[contains(@class,' bookmap/bookmap ')]/*
+                    /*[contains(@class,' bookmap/booktitle ')]
+                    /*[contains(@class,' bookmap/booktitlealt ')][@outputclass='specificationLevel']"/>
         </fo:block>
         <!-- date (h2)-->
         <fo:block xsl:use-attribute-sets="cover_category_label oasis-head oasis-h2">
           <xsl:value-of
-            select="/bookmap/*/booktitle/booktitlealt[contains(@outputclass, 'specificationApproved')]"
+            select="/*[contains(@class,' bookmap/bookmap ')]/*
+                    /*[contains(@class,' bookmap/booktitle ')]
+                    /*[contains(@class,' bookmap/booktitlealt ')][@outputclass='specificationApproved']"
           />
         </fo:block>
         <!-- uris -->
         <fo:block xsl:use-attribute-sets="cover_category_label oasis-head">
           <xsl:text>Specification URIs:</xsl:text>
+          <xsl:for-each select="/*[contains(@class,' bookmap/bookmap ')]/*
+                                /*[contains(@class,' bookmap/bookmeta ')]
+                                /*[contains(@class,' topic/data ')][@outputclass='specificationURIs']
+                                /*">
+            <fo:block><xsl:value-of select="."/></fo:block>
+          </xsl:for-each>
         </fo:block>
         <!-- this version (each format) -->
         <fo:block>
           <fo:inline xsl:use-attribute-sets="cover_category_label oasis-head">
             <xsl:text>This Version:</xsl:text>
           </fo:inline>
-          <fo:block xsl:use-attribute-sets="cover_category_body" color="blue"
-            text-decoration="underline">
-            <fo:block>
-              <fo:basic-link
-                external-destination="url({/bookmap/*/bookmeta/data[contains(@outputclass, 'thisVersion')]/data[contains(@outputclass, 'authoritativeVersion')]/@href})">
-                <xsl:value-of
-                  select="/bookmap/*/bookmeta/data[contains(@outputclass, 'thisVersion')]/data[contains(@outputclass, 'authoritativeVersion')]/@href"
-                />
-              </fo:basic-link>
-            </fo:block>
-            <xsl:for-each
-              select="/bookmap/*/bookmeta/data[contains(@outputclass, 'thisVersion')]/data[contains(@outputclass, 'versionLink')]">
-              <fo:block>
-                <fo:basic-link external-destination="url({./@href})">
-                  <xsl:value-of select="./@href"/>
-                </fo:basic-link>
-              </fo:block>
-            </xsl:for-each>
-          </fo:block>
+          <xsl:apply-templates select="/*[contains(@class,' bookmap/bookmap ')]/*
+                                       /*[contains(@class,' bookmap/bookmeta ')]"
+                               mode="output-cover-version-links">
+            <xsl:with-param name="whichVersion" select="'thisVersion'"/>
+          </xsl:apply-templates>
         </fo:block>
         <!-- previous verison -->
         <fo:block>
           <fo:inline xsl:use-attribute-sets="cover_category_label oasis-head">
             <xsl:text>Previous Version:</xsl:text>
           </fo:inline>
-          <xsl:choose>
-            <xsl:when
-              test="/bookmap/*/bookmeta/data[contains(@outputclass, 'previousVersion')]/data">
-              <fo:block xsl:use-attribute-sets="cover_category_body" color="blue"
-                text-decoration="underline">
-                <fo:block>
-                  <fo:basic-link
-                    external-destination="url({/bookmap/*/bookmeta/data[contains(@outputclass, 'previousVersion')]/data[contains(@outputclass, 'authoritativeVersion')]/@href})">
-                    <xsl:value-of
-                      select="/bookmap/*/bookmeta/data[contains(@outputclass, 'previousVersion')]/data[contains(@outputclass, 'authoritativeVersion')]/@href"
-                    />
-                  </fo:basic-link>
-                </fo:block>
-                <xsl:for-each
-                  select="/bookmap/*/bookmeta/data[contains(@outputclass, 'previousVersion')]/data[contains(@outputclass, 'versionLink')]">
-                  <fo:block>
-                    <fo:basic-link external-destination="url({./@href})">
-                      <xsl:value-of select="./@href"/>
-                    </fo:basic-link>
-                  </fo:block>
-                </xsl:for-each>
-              </fo:block>
-            </xsl:when>
-            <xsl:otherwise>
-              <fo:block xsl:use-attribute-sets="cover_category_body">
-                <xsl:text>Not applicable</xsl:text>
-              </fo:block>
-            </xsl:otherwise>
-          </xsl:choose>
+          <xsl:apply-templates select="/*[contains(@class,' bookmap/bookmap ')]/*
+                                       /*[contains(@class,' bookmap/bookmeta ')]"
+                               mode="output-cover-version-links">
+            <xsl:with-param name="whichVersion" select="'previousVersion'"/>
+          </xsl:apply-templates>
         </fo:block>
         <!-- latest verison  (each format) -->
         <fo:block>
           <fo:inline xsl:use-attribute-sets="cover_category_label oasis-head">
             <xsl:text>Latest Version:</xsl:text>
           </fo:inline>
-          <fo:block xsl:use-attribute-sets="cover_category_body" color="blue"
-            text-decoration="underline">
-            <fo:block>
-              <fo:basic-link
-                external-destination="url({/bookmap/*/bookmeta/data[contains(@outputclass, 'latestVersion')]/data[contains(@outputclass, 'authoritativeVersion')]/@href})">
-                <xsl:value-of
-                  select="/bookmap/*/bookmeta/data[contains(@outputclass, 'latestVersion')]/data[contains(@outputclass, 'authoritativeVersion')]/@href"
-                />
-              </fo:basic-link>
-            </fo:block>
-            <xsl:for-each
-              select="/bookmap/*/bookmeta/data[contains(@outputclass, 'latestVersion')]/data[contains(@outputclass, 'versionLink')]">
-              <fo:block>
-                <fo:basic-link external-destination="url({./@href})">
-                  <xsl:value-of select="./@href"/>
-                </fo:basic-link>
-              </fo:block>
-            </xsl:for-each>
-          </fo:block>
+          <xsl:apply-templates select="/*[contains(@class,' bookmap/bookmap ')]/*
+                                       /*[contains(@class,' bookmap/bookmeta ')]"
+                               mode="output-cover-version-links">
+            <xsl:with-param name="whichVersion" select="'latestVersion'"/>
+          </xsl:apply-templates>
         </fo:block>
         <!-- tc -->
         <fo:block>
@@ -262,7 +242,9 @@
           </fo:inline>
           <fo:block xsl:use-attribute-sets="cover_category_body">
             <xsl:value-of
-              select="/bookmap/*/bookmeta/data[contains(@outputclass, 'technicalCommittee')]"/>
+              select="/*[contains(@class,' bookmap/bookmap ')]/*
+                      /*[contains(@class,' bookmap/bookmeta ')]
+                      /*[contains(@class,' topic/data ')][@outputclass='technicalCommittee']"/>
           </fo:block>
         </fo:block>
         <!-- chair -->
@@ -271,7 +253,9 @@
             <xsl:text>Chair:</xsl:text>
           </fo:inline>
           <fo:block xsl:use-attribute-sets="cover_category_body">
-            <xsl:value-of select="/bookmap/*/bookmeta/data[contains(@outputclass, 'tcChair')]"/>
+            <xsl:value-of select="/*[contains(@class,' bookmap/bookmap ')]/*
+                                  /*[contains(@class,' bookmap/bookmeta ')]
+                                  /*[contains(@class,' topic/data ')][@outputclass='tcChair']"/>
           </fo:block>
         </fo:block>
         <!-- editors -->
@@ -279,7 +263,9 @@
           <fo:inline xsl:use-attribute-sets="cover_category_label oasis-head">
             <xsl:text>Editors:</xsl:text>
           </fo:inline>
-          <xsl:for-each select="/bookmap/*/bookmeta/data[contains(@outputclass, 'specEditor')]">
+          <xsl:for-each select="/*[contains(@class,' bookmap/bookmap ')]/*
+                                /*[contains(@class,' bookmap/bookmeta ')]
+                                /*[contains(@class,' topic/data ')][@outputclass='specEditor']">
             <fo:block xsl:use-attribute-sets="cover_category_body">
               <xsl:value-of select="."/>
             </fo:block>
@@ -297,14 +283,19 @@
               </fo:inline>
             </fo:block>
             <xsl:for-each
-              select="/bookmap/*/bookmeta/data[contains(@outputclass, 'relatedWork')]/data[contains(@outputclass, 'supercedesWork')]">
+              select="/*[contains(@class,' bookmap/bookmap ')]/*
+                      /*[contains(@class,' bookmap/bookmeta ')]
+                      /*[contains(@class,' topic/data ')][@outputclass='relatedWork']
+                      /*[contains(@class,' topic/data ')][@outputclass='supercedesWork']">
               <fo:block xsl:use-attribute-sets="cover_category_body_indent">
                 <xsl:value-of select="."/>
-                <fo:basic-link external-destination="url({./@href})">
-                  <xsl:text> (</xsl:text>
-                  <xsl:value-of select="./@href"/>
-                  <xsl:text>) </xsl:text>
-                </fo:basic-link>
+                <xsl:if test="@href">
+                  <fo:basic-link external-destination="url({./@href})" color="blue" text-decoration="underline">
+                    <xsl:text> (</xsl:text>
+                    <xsl:value-of select="./@href"/>
+                    <xsl:text>) </xsl:text>
+                  </fo:basic-link>
+                </xsl:if>
               </fo:block>
             </xsl:for-each>
           </fo:block-container>
@@ -315,14 +306,19 @@
               </fo:inline>
             </fo:block>
             <xsl:for-each
-              select="/bookmap/*/bookmeta/data[contains(@outputclass, 'relatedWork')]/data[contains(@outputclass, 'relatedToWork')]">
+              select="/*[contains(@class,' bookmap/bookmap ')]/*
+                      /*[contains(@class,' bookmap/bookmeta ')]
+                      /*[contains(@class,' topic/data ')][@outputclass='relatedWork']
+                      /*[contains(@class,' topic/data ')][@outputclass='relatedToWork']">
               <fo:block xsl:use-attribute-sets="cover_category_body_indent">
                 <xsl:value-of select="."/>
-                <fo:basic-link external-destination="url({./@href})">
-                  <xsl:text> (</xsl:text>
-                  <xsl:value-of select="./@href"/>
-                  <xsl:text>) </xsl:text>
-                </fo:basic-link>
+                <xsl:if test="@href">
+                  <fo:basic-link external-destination="url({./@href})" color="blue" text-decoration="underline">
+                    <xsl:text> (</xsl:text>
+                    <xsl:value-of select="./@href"/>
+                    <xsl:text>) </xsl:text>
+                  </fo:basic-link>
+                </xsl:if>
               </fo:block>
             </xsl:for-each>
           </fo:block-container>
@@ -334,43 +330,64 @@
           </fo:inline>
           <fo:block xsl:use-attribute-sets="cover_category_body">
             <xsl:value-of
-              select="/bookmap/*/bookmeta/data[contains(@outputclass, 'declaredNamespace')]"/>
+              select="/*[contains(@class,' bookmap/bookmap ')]/*
+                      /*[contains(@class,' bookmap/bookmeta ')]
+                      /*[contains(@class,' topic/data ')][@outputclass='declaredNamespace']"/>
           </fo:block>
         </fo:block>
         <!-- abastract -->
-        <fo:block xsl:use-attribute-sets="cover_category_body">
-          <xsl:apply-templates select="/bookmap/*/bookmeta/shortdesc"/>
+        <fo:block>
+          <fo:inline xsl:use-attribute-sets="cover_category_label oasis-head">
+            <xsl:text>Abstract:</xsl:text>
+          </fo:inline>
+          <fo:block xsl:use-attribute-sets="cover_category_body">
+            <xsl:apply-templates select="/*[contains(@class,' bookmap/bookmap ')]/*
+                                         /*[contains(@class,' bookmap/bookmeta ')]
+                                         /*[contains(@class,' map/shortdesc ')][@outputclass='specificationAbstract']"/>
+          </fo:block>
         </fo:block>
         <!-- status -->
         <fo:block>
           <fo:inline xsl:use-attribute-sets="cover_category_label oasis-head">
             <xsl:text>Status:</xsl:text>
           </fo:inline>
-        </fo:block>
-        <fo:block xsl:use-attribute-sets="cover_category_body">
-          <fo:block xsl:use-attribute-sets="cover_paras">This document was last revised or
-            approved by the OASIS Darwin Information Typing Architecture (DITA) TC on the above
-            date. The level of approval is also listed above. Check the "Latest Version" or "Latest
-            Approved Version" location noted above for possible later revisions of this document. </fo:block>
-          <fo:block xsl:use-attribute-sets="cover_paras">Technical Committee members should send
-            comments on this specification to the Technical Committee’s email list. Others should
-            send comments to the Technical Committee by using the “Send A Comment” button on the
-            Technical Committee’s web page at <fo:basic-link
-              external-destination="url(http://www.oasis-open.org/committees/tc_home.php?wg_abbrev=dita)"
-              color="blue" text-decoration="underline"
-              >http://www.oasis-open.org/committees/tc_home.php?wg_abbrev=dita</fo:basic-link>. </fo:block>
-          <fo:block xsl:use-attribute-sets="cover_paras">For information on whether any patents
-            have been disclosed that may be essential to implementing this specification, and any
-            offers of patent licensing terms, please refer to the Intellectual Property Rights
-            section of the Technical Committee web page <fo:basic-link
-              external-destination="url(http://www.oasis-open.org/committees/tc_home.php?wg_abbrev=dita)"
-              color="blue" text-decoration="underline"
-              >(http://www.oasis-open.org/committees/dita/ipr.php)</fo:basic-link>. </fo:block>
-          <fo:block xsl:use-attribute-sets="cover_paras">The non-normative errata page for this
-            specification is located at <fo:basic-link
-              external-destination="url(http://www.oasis-open.org/committees/tc_home.php?wg_abbrev=dita)"
-              color="blue" text-decoration="underline"
-              >http://www.oasis-open.org/committees/tc_home.php?wg_abbrev=dita</fo:basic-link>.</fo:block>
+          <fo:block xsl:use-attribute-sets="cover_category_body">
+            <xsl:variable name="tcPage" select="/*[contains(@class,' bookmap/bookmap ')]/*
+                                                /*[contains(@class,' bookmap/bookmeta ')]
+                                                /*[contains(@class,' topic/data ')][@outputclass='technicalCommittee']
+                                                /@href"/>
+            <xsl:variable name="iprPage" select="/*[contains(@class,' bookmap/bookmap ')]/*
+                                                 /*[contains(@class,' bookmap/bookmeta ')]
+                                                 /*[contains(@class,' topic/data ')][@outputclass='iprPolicy']
+                                                 /@href"/>
+            <xsl:variable name="errata" select="/*[contains(@class,' bookmap/bookmap ')]/*
+                                                /*[contains(@class,' bookmap/bookmeta ')]
+                                                /*[contains(@class,' topic/data ')][@outputclass='errata']
+                                                /@href"/>
+            <fo:block xsl:use-attribute-sets="cover_paras">This document was last revised or
+              approved by the OASIS Darwin Information Typing Architecture (DITA) TC on the above
+              date. The level of approval is also listed above. Check the "Latest Version" or "Latest
+              Approved Version" location noted above for possible later revisions of this document. </fo:block>
+            <fo:block xsl:use-attribute-sets="cover_paras">Technical Committee members should send
+              comments on this specification to the Technical Committee’s email list. Others should
+              send comments to the Technical Committee by using the “Send A Comment” button on the
+              Technical Committee’s web page at <fo:basic-link
+                external-destination="url({$tcPage})"
+                color="blue" text-decoration="underline"
+                ><xsl:value-of select="$tcPage"/></fo:basic-link>. </fo:block>
+            <fo:block xsl:use-attribute-sets="cover_paras">For information on whether any patents
+              have been disclosed that may be essential to implementing this specification, and any
+              offers of patent licensing terms, please refer to the Intellectual Property Rights
+              section of the Technical Committee web page (<fo:basic-link
+                external-destination="url({$iprPage})"
+                color="blue" text-decoration="underline"
+                ><xsl:value-of select="$iprPage"/></fo:basic-link>). </fo:block>
+            <fo:block xsl:use-attribute-sets="cover_paras">The non-normative errata page for this
+              specification is located at <fo:basic-link
+                external-destination="url({$errata})"
+                color="blue" text-decoration="underline"
+                ><xsl:value-of select="$errata"/></fo:basic-link>.</fo:block>
+          </fo:block>
         </fo:block>
         <!--  notices -->
         <fo:block xsl:use-attribute-sets="cover_category_label oasis-head oasis-h2"
@@ -425,11 +442,46 @@
             that any claims in such list are, in fact, Essential Claims. </fo:block>
           <fo:block xsl:use-attribute-sets="cover_paras">
             <xsl:apply-templates
-              select="/bookmap/*/bookmeta/data[contains(@outputclass, 'specTrademarks')]"/>
+              select="/*[contains(@class,' bookmap/bookmap ')]/*
+                      /*[contains(@class,' bookmap/bookmeta ')]
+                      /*[contains(@class,' topic/data ')][@outputclass='specTrademarks']"/>
           </fo:block>
         </fo:block>
       </fo:flow>
     </fo:page-sequence>
+  </xsl:template>
+  <!-- All pages use a (currently) blank header template called "defaultHeader" -->
+  <xsl:template name="defaultHeader">
+  </xsl:template>
+  <xsl:template name="insertTocOddHeader">
+      <xsl:call-template name="defaultHeader"/>
+  </xsl:template>
+  <xsl:template name="insertTocEvenHeader">
+      <xsl:call-template name="defaultHeader"/>
+  </xsl:template>
+  <xsl:template name="insertFrontMatterOddHeader">
+      <xsl:call-template name="defaultHeader"/>
+  </xsl:template>
+  <xsl:template name="insertFrontMatterEvenHeader">
+      <xsl:call-template name="defaultHeader"/>
+  </xsl:template>
+  <xsl:template name="insertBodyOddHeader">
+      <xsl:call-template name="defaultHeader"/>
+  </xsl:template>
+  <xsl:template name="insertBodyEvenHeader">
+      <xsl:call-template name="defaultHeader"/>
+  </xsl:template>
+  <xsl:template name="insertPrefaceOddHeader">
+      <xsl:call-template name="defaultHeader"/>
+  </xsl:template>
+  <xsl:template name="insertPrefaceEvenHeader">
+      <xsl:call-template name="defaultHeader"/>
+  </xsl:template>
+  <xsl:template name="insertIndexOddHeader">
+      <xsl:call-template name="defaultHeader"/>
+  </xsl:template>
+  <xsl:template name="insertIndexEvenHeader">
+      <xsl:call-template name="defaultHeader"/>
   </xsl:template>
   <!-- All pages use a new footer template called "defaultFooter" -->
   <xsl:template name="defaultFooter">
@@ -505,26 +557,6 @@
       <xsl:call-template name="defaultFooter"/>
     </fo:static-content>
   </xsl:template>
-  <xsl:template name="insertTocOddHeader">
-    <fo:static-content flow-name="odd-toc-header">
-      <fo:block xsl:use-attribute-sets="__toc__odd__header">
-        <xsl:call-template name="insertVariable">
-          <xsl:with-param name="theVariableID" select="'Toc odd header'"/>
-          <xsl:with-param name="theParameters">
-            <prodname>
-              <xsl:value-of select="$productName"/>
-            </prodname>
-            <pagenum>
-              <fo:inline xsl:use-attribute-sets="__toc__odd__header__pagenum">
-                <fo:page-number/>
-              </fo:inline>
-            </pagenum>
-          </xsl:with-param>
-        </xsl:call-template>
-        <xsl:value-of select="$hwDocumentTitle"/>
-      </fo:block>
-    </fo:static-content>
-  </xsl:template>
   <xsl:template name="insertTocOddFooter">
     <fo:static-content flow-name="odd-toc-footer">
       <xsl:call-template name="defaultFooter"/>
@@ -572,7 +604,7 @@
     <xsl:variable name="level">
       <!-- Though the context node is not an appendix, it may be the descendant of one -->
       <xsl:choose>
-        <!-- This is changining::If I'm a descendant of an appendix, subtract one from the count to account for the fact that all level 1 appendices are nested in a container (in "topicgroup" style). From now on, anything that looks for $level will see the adjusted appendix level and the uneffected topic heading level. -->
+        <!-- This is changing::If I'm a descendant of an appendix, subtract one from the count to account for the fact that all level 1 appendices are nested in a container (in "topicgroup" style). From now on, anything that looks for $level will see the adjusted appendix level and the uneffected topic heading level. -->
         <xsl:when test="ancestor::*[contains(@outputclass, 'appendix')]">
           <xsl:value-of select="count(ancestor::*[contains(@class,' topic/topic ')])"/>
           <!--<xsl:value-of select="count(ancestor::*[contains(@class,' topic/topic ')])"/>-->
@@ -690,7 +722,7 @@
     </xsl:if>
   </xsl:template>
 
-  <!-- s.park 13 May 2010: added for numbering 
+  <!-- s.park 13 May 2010: added for numbering
   original: http://tech.groups.yahoo.com/group/dita-users/message/6084-->
   <!--
     Maximum level to which Topic titles are numbered.
@@ -747,7 +779,7 @@
     </xsl:choose>
   </xsl:template>
 
-  <!-- Gets navigation title of current topic, used for bookmarks/TOC -->    
+  <!-- Gets navigation title of current topic, used for bookmarks/TOC -->
   <xsl:template name="getNavTitle">
       <!-- topicNumber = the # of times this topic has appeared. When topicNumber=3,
            this copy of the topic is based on its third appearance in the map. -->
@@ -756,9 +788,9 @@
       <xsl:variable name="topicref" select="$map//*[@id = $id]"/>
 
       <xsl:choose>
-          <xsl:when test="$topicNumber!='' and 
-                          $topicref and 
-                          $topicref[position()=$topicNumber]/@locktitle='yes' and 
+          <xsl:when test="$topicNumber!='' and
+                          $topicref and
+                          $topicref[position()=$topicNumber]/@locktitle='yes' and
                           $topicref[position()=$topicNumber]/@navtitle">
               <xsl:if test="key('topicref-ids',$id)[number($topicNumber)]/*[contains(@class,' map/topicmeta ')]
                    /*[contains(@class,' topic/data ')][@name='topicid']
@@ -773,11 +805,11 @@
               <xsl:value-of select="$topicref[position()=$topicNumber]/@navtitle"/>
           </xsl:when>
           <xsl:when test="$topicNumber='' and $topicref and $topicref/@locktitle='yes' and $topicref/@navtitle">
-              <xsl:if test="key('topicref-ids',$id)[number($topicNumber)]/*[contains(@class,' map/topicmeta ')]
+              <xsl:if test="key('topicref-ids',$id)/*[contains(@class,' map/topicmeta ')]
                    /*[contains(@class,' topic/data ')][@name='topicid']
                    /*[contains(@class,' topic/data ')][@name='number']">
                 <!-- Found the pre-generated number -->
-                <xsl:value-of select="key('topicref-ids',$id)[number($topicNumber)]/*[contains(@class,' map/topicmeta ')]
+                <xsl:value-of select="key('topicref-ids',$id)/*[contains(@class,' map/topicmeta ')]
                    /*[contains(@class,' topic/data ')][@name='topicid']
                    /*[contains(@class,' topic/data ')][@name='number']
                    /@value"/>
@@ -823,11 +855,11 @@
   <!--<xsl:template name="getAppendixNumber">
     <xsl:variable name="level"
       select="ancestor::*[
-      contains(@class,' topic/topic ') or 
-      contains(@class, ' map/topicref ') and 
+      contains(@class,' topic/topic ') or
+      contains(@class, ' map/topicref ') and
       contains(@outputclass, 'appendix')]/
       ancestor::*[
-      contains(@class,' topic/topic ') or 
+      contains(@class,' topic/topic ') or
       contains(@class, ' map/topicref ') and
       not(contains(@otherprops, 'oasis-cover'))]"/>
     <xsl:choose>
@@ -842,10 +874,10 @@
         <xsl:text>Appendix </xsl:text>
         <xsl:number
           count="*[
-          contains(@class,' topic/topic ') or 
-          contains(@class, ' map/topicref ') and 
+          contains(@class,' topic/topic ') or
+          contains(@class, ' map/topicref ') and
           contains(@outputclass, 'appendix')]//*[
-          contains(@class,' topic/topic ') or 
+          contains(@class,' topic/topic ') or
           contains(@class, ' map/topicref ') and
           not(contains(@otherprops, 'oasis-cover'))]"
           level="multiple" format="A.1 "/>

@@ -58,7 +58,7 @@ See the accompanying license.txt file for applicable licenses.
             </xsl:variable>
 
             <xsl:variable name="parentTopicHead">
-                <xsl:copy-of select="$map//*[@id = $id]/parent::*[contains(@class, ' mapgroup/topichead ')]"/>
+                <xsl:copy-of select="$map//*[@id = $id]/parent::*[contains(@class, ' mapgroup-d/topichead ')]"/>
             </xsl:variable>
 
             <!--        <xsl:if test="(($mapTopic/*[position() = $topicNumber][@toc = 'yes' or not(@toc)]) or (not($mapTopic/*) and $include = 'true')) and not($parentTopicHead/*[position() = $topicNumber]/@toc = 'no')">-->
@@ -66,66 +66,7 @@ See the accompanying license.txt file for applicable licenses.
                 <fo:basic-link internal-destination="{concat('_OPENTOPIC_TOC_PROCESSING_', generate-id())}" xsl:use-attribute-sets="__toc__link">
                     <fo:block xsl:use-attribute-sets="__toc__indent">
                         <xsl:variable name="tocItemContent">
-                            <xsl:choose>
-                                <xsl:when test="$topicType = 'topicChapter'">
-                                    <xsl:variable name="topicChapters">
-                                        <xsl:copy-of select="$map//*[contains(@class, ' bookmap/chapter ')]"/>
-                                    </xsl:variable>
-                                    <xsl:variable name="chapterNumber">
-                                        <xsl:number format="1" value="count($topicChapters/*[@id = $id]/preceding-sibling::*) + 1"/>
-                                    </xsl:variable>
-                                    <xsl:call-template name="insertVariable">
-                                        <xsl:with-param name="theVariableID" select="'Table of Contents Chapter'"/>
-                                        <xsl:with-param name="theParameters">
-                                            <number>
-                                                <xsl:value-of select="$chapterNumber"/>
-                                            </number>
-                                        </xsl:with-param>
-                                    </xsl:call-template>
-                                </xsl:when>
-                                <xsl:when test="$topicType = 'topicAppendix'">
-                                    <xsl:variable name="topicAppendixes">
-                                        <xsl:copy-of select="$map//*[contains(@class, ' bookmap/appendix ')]"/>
-                                    </xsl:variable>
-                                    <xsl:variable name="appendixNumber">
-                                        <xsl:number format="A" value="count($topicAppendixes/*[@id = $id]/preceding-sibling::*) + 1"/>
-                                    </xsl:variable>
-                                    <xsl:call-template name="insertVariable">
-                                        <xsl:with-param name="theVariableID" select="'Table of Contents Appendix'"/>
-                                        <xsl:with-param name="theParameters">
-                                            <number>
-                                                <xsl:value-of select="$appendixNumber"/>
-                                            </number>
-                                        </xsl:with-param>
-                                    </xsl:call-template>
-                                </xsl:when>
-                                <xsl:when test="$topicType = 'topicPart'">
-                                    <xsl:variable name="topicParts">
-                                        <xsl:copy-of select="$map//*[contains(@class, ' bookmap/part ')]"/>
-                                    </xsl:variable>
-                                    <xsl:variable name="partNumber">
-                                        <xsl:number format="I" value="count($topicParts/*[@id = $id]/preceding-sibling::*) + 1"/>
-                                    </xsl:variable>
-                                    <xsl:call-template name="insertVariable">
-                                        <xsl:with-param name="theVariableID" select="'Table of Contents Part'"/>
-                                        <xsl:with-param name="theParameters">
-                                            <number>
-                                                <xsl:value-of select="$partNumber"/>
-                                            </number>
-                                        </xsl:with-param>
-                                    </xsl:call-template>
-                                </xsl:when>
-                                <xsl:when test="$topicType = 'topicPreface'">
-                                    <xsl:call-template name="insertVariable">
-                                        <xsl:with-param name="theVariableID" select="'Table of Contents Preface'"/>
-                                    </xsl:call-template>
-                                </xsl:when>
-                                <xsl:when test="$topicType = 'topicNotices'">
-                                    <xsl:call-template name="insertVariable">
-                                        <xsl:with-param name="theVariableID" select="'Table of Contents Notices'"/>
-                                    </xsl:call-template>
-                                </xsl:when>
-                            </xsl:choose>
+                            <!-- Skip the addition of the "Chapter" and "Appendix" headings -->
                             <fo:inline xsl:use-attribute-sets="__toc__title" margin-right=".2in"
                                        keep-together.within-line="always">
                                 <xsl:value-of select="$topicTitle"/>

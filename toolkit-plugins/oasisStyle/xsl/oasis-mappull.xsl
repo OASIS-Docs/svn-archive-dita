@@ -87,7 +87,7 @@
               <xsl:value-of select="count(preceding-sibling::*[contains(@class,' map/topicref ')]
                                                               [not(@processing-role='resource-only' or @toc='no')]
                                                               [@href or @navtitle or */*[contains(@class,' map/topicmeta ')]])+1"/>
-              <xsl:if test="parent::*[contains(@class,' map/map ')]">.0</xsl:if>
+              <xsl:if test="parent::*[contains(@class,' map/map ')]"></xsl:if>
             </xsl:otherwise>
           </xsl:choose>
         </xsl:variable>
