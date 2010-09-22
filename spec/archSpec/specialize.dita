@@ -91,6 +91,22 @@
         type, as appropriate for the domain. In addition, specific structural types <term>may</term>
         require the use of specific domains.</p>
     </section>
+    <section
+      rev="public-review-1">
+      <title>Specialization of attributes</title>
+      <p>With structural specializations you can limit the allowed values of attributes defined on the base types of specialized types. You can also define new attributes through domain specializations based off of the @props attribute (for conditional processing) or the @base attribute (for other simple token attributes).</p>
+      <note
+        type="other"
+        othertype="non-normative">As a general practice, structural specializations should not limit the values of the built-in selection attributes. Use constraint modules to define specific value lists for built-in selection attributes.</note>
+      <p>Attribute specialization allows you to define new conditional processing attributes that can be used for filtering and flagging (specializations of @props) or new attributes with no existing equivalent that can be managed and generalized in the same way as conditional processing attributes (specializations of @base). </p>
+      <p>New attributes need to be specialized from either @props or @base:<ul
+        id="ul_30446824-c5c6-4d26-813d-0ce71667c3e8">
+        <li>Attributes specialized from @props are recognized as conditional processing attributes</li>
+        <li>Attributes specialized from @base have no existing behavior associated with them</li>
+        <li>Values in specialized attributes should be preserved during generalization and respecialization as for @props</li>
+        <li>While generalized, the attribute values should still be understandable by both general and specialized behaviors, and be treated as equivalent to their specialized form. <?Pub Caret?>For example, conditional filtering should work the same way on specialized attributes and on generalized attributes.</li>
+        </ul></p>
+    </section>
   </body>
 </topic>
 <?Pub *0000002353?>
