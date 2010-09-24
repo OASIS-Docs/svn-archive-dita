@@ -10,7 +10,7 @@
         <xsl:attribute name="space-before">0.6em</xsl:attribute>
         <xsl:attribute name="space-after">0.6em</xsl:attribute>
         <xsl:attribute name="space-after.optimum">3pt</xsl:attribute>
-        <!-- s.park: had to manually define margin-left and font-size because there is no containing block, as there is for "p" 
+        <!-- s.park: had to manually define margin-left and font-size because there is no containing block, as there is for "p"
         update: 2010-06-02: per Mary McRae feedback, removing all margins-->
         <!--<xsl:attribute name="margin-left">25pt</xsl:attribute>-->
         <xsl:attribute name="font-size">10pt</xsl:attribute>
@@ -27,57 +27,67 @@
     <!-- s.park: adding to control title formatting -->
     <!-- h9 -->
     <xsl:attribute-set name="topic.topic.topic.topic.topic.topic.topic.topic.topic.title">
-        <xsl:attribute name="margin-top">10pt</xsl:attribute>
+<!--    <xsl:attribute name="margin-top">10pt</xsl:attribute> -->
+        <xsl:attribute name="margin-top">0pt</xsl:attribute>
         <xsl:attribute name="margin-bottom">10pt</xsl:attribute>
         <xsl:attribute name="font-family">Sans</xsl:attribute>
         <xsl:attribute name="font-size">11pt</xsl:attribute>
         <xsl:attribute name="margin-left">0pt</xsl:attribute>
         <xsl:attribute name="font-style">italic</xsl:attribute>
+        <xsl:attribute name="padding-top">0pt</xsl:attribute>
         <xsl:attribute name="keep-with-next.within-column">always</xsl:attribute>
         <xsl:attribute name="color">#66116D</xsl:attribute>
     </xsl:attribute-set>
     <!-- h8 -->
     <xsl:attribute-set name="topic.topic.topic.topic.topic.topic.topic.topic.title">
-        <xsl:attribute name="margin-top">10pt</xsl:attribute>
+<!--    <xsl:attribute name="margin-top">10pt</xsl:attribute> -->
+        <xsl:attribute name="margin-top">0pt</xsl:attribute>
         <xsl:attribute name="margin-bottom">10pt</xsl:attribute>
         <xsl:attribute name="font-family">Sans</xsl:attribute>
         <xsl:attribute name="font-size">11pt</xsl:attribute>
         <xsl:attribute name="margin-left">0pt</xsl:attribute>
         <xsl:attribute name="font-style">italic</xsl:attribute>
+        <xsl:attribute name="padding-top">0pt</xsl:attribute>
         <xsl:attribute name="keep-with-next.within-column">always</xsl:attribute>
         <xsl:attribute name="color">#66116D</xsl:attribute>
     </xsl:attribute-set>
     <!-- h7 -->
     <xsl:attribute-set name="topic.topic.topic.topic.topic.topic.topic.title">
-        <xsl:attribute name="margin-top">10pt</xsl:attribute>
+<!--    <xsl:attribute name="margin-top">10pt</xsl:attribute> -->
+        <xsl:attribute name="margin-top">0pt</xsl:attribute>
         <xsl:attribute name="margin-bottom">10pt</xsl:attribute>
         <xsl:attribute name="font-family">Sans</xsl:attribute>
         <xsl:attribute name="font-size">11pt</xsl:attribute>
         <xsl:attribute name="margin-left">0pt</xsl:attribute>
         <xsl:attribute name="font-style">italic</xsl:attribute>
+        <xsl:attribute name="padding-top">0pt</xsl:attribute>
         <xsl:attribute name="keep-with-next.within-column">always</xsl:attribute>
         <xsl:attribute name="color">#66116D</xsl:attribute>
     </xsl:attribute-set>
     <!-- h6 -->
     <xsl:attribute-set name="topic.topic.topic.topic.topic.topic.title">
-        <xsl:attribute name="margin-top">10pt</xsl:attribute>
+<!--    <xsl:attribute name="margin-top">10pt</xsl:attribute> -->
+        <xsl:attribute name="margin-top">0pt</xsl:attribute>
         <xsl:attribute name="margin-bottom">10pt</xsl:attribute>
         <xsl:attribute name="font-family">Sans</xsl:attribute>
         <xsl:attribute name="font-size">11pt</xsl:attribute>
         <xsl:attribute name="margin-left">0pt</xsl:attribute>
         <xsl:attribute name="font-style">italic</xsl:attribute>
+        <xsl:attribute name="padding-top">0pt</xsl:attribute>
         <xsl:attribute name="keep-with-next.within-column">always</xsl:attribute>
         <xsl:attribute name="color">#66116D</xsl:attribute>
     </xsl:attribute-set>
     <!-- h5 -->
 
     <xsl:attribute-set name="topic.topic.topic.topic.topic.title">
-        <xsl:attribute name="margin-top">10pt</xsl:attribute>
+<!--    <xsl:attribute name="margin-top">10pt</xsl:attribute> -->
+        <xsl:attribute name="margin-top">0pt</xsl:attribute>
         <xsl:attribute name="margin-bottom">10pt</xsl:attribute>
         <xsl:attribute name="font-family">Sans</xsl:attribute>
         <xsl:attribute name="font-size">12pt</xsl:attribute>
         <xsl:attribute name="margin-left">0pt</xsl:attribute>
         <xsl:attribute name="font-weight">bold</xsl:attribute>
+        <xsl:attribute name="padding-top">0pt</xsl:attribute>
         <xsl:attribute name="keep-with-next.within-column">always</xsl:attribute>
         <xsl:attribute name="color">#66116D</xsl:attribute>
     </xsl:attribute-set>
@@ -86,36 +96,45 @@
         <xsl:attribute name="font-family">Sans</xsl:attribute>
         <xsl:attribute name="font-size">12pt</xsl:attribute>
         <!--<xsl:attribute name="font-style">italic</xsl:attribute>-->
+        <xsl:attribute name="space-before.conditionality">discard</xsl:attribute>
+<!--    <xsl:attribute name="margin-top">0pt</xsl:attribute> -->
         <xsl:attribute name="margin-top">10pt</xsl:attribute>
         <xsl:attribute name="margin-bottom">10pt</xsl:attribute>
         <xsl:attribute name="margin-left">0pt</xsl:attribute>
         <xsl:attribute name="font-weight">bold</xsl:attribute>
+        <xsl:attribute name="padding-top">0pt</xsl:attribute>
         <xsl:attribute name="keep-with-next.within-column">always</xsl:attribute>
         <xsl:attribute name="color">#66116D</xsl:attribute>
     </xsl:attribute-set>
     <!-- h3 -->
     <xsl:attribute-set name="topic.topic.topic.title">
         <xsl:attribute name="font-family">Sans</xsl:attribute>
-        <xsl:attribute name="margin-top">1pc</xsl:attribute>
+        <xsl:attribute name="space-before.conditionality">discard</xsl:attribute>
+<!--    <xsl:attribute name="margin-top">1pc</xsl:attribute> -->
+        <xsl:attribute name="margin-top">0pt</xsl:attribute>
         <xsl:attribute name="margin-bottom">10pt</xsl:attribute>
         <xsl:attribute name="font-size">13pt</xsl:attribute>
         <!--<xsl:attribute name="font-style">italic</xsl:attribute>-->
         <xsl:attribute name="font-weight">bold</xsl:attribute>
+        <xsl:attribute name="padding-top">0pt</xsl:attribute>
         <xsl:attribute name="keep-with-next.within-column">always</xsl:attribute>
         <xsl:attribute name="color">#66116D</xsl:attribute>
     </xsl:attribute-set>
     <!-- h2 -->
+
     <xsl:attribute-set name="topic.topic.title">
         <xsl:attribute name="font-family">Sans</xsl:attribute>
         <!--<xsl:attribute name="border-bottom">1pt solid black</xsl:attribute>-->
         <xsl:attribute name="space-before.optimum">15pt</xsl:attribute>
-        <xsl:attribute name="margin-top">1pc</xsl:attribute>
+        <xsl:attribute name="space-before.conditionality">discard</xsl:attribute>
+<!--    <xsl:attribute name="margin-top">1pc</xsl:attribute> -->
+        <xsl:attribute name="margin-top">0pt</xsl:attribute>
         <xsl:attribute name="margin-bottom">10pt</xsl:attribute>
         <xsl:attribute name="border-bottom">none</xsl:attribute>
         <xsl:attribute name="font-size">14pt</xsl:attribute>
         <xsl:attribute name="font-weight">bold</xsl:attribute>
-        <xsl:attribute name="padding-top">1pc</xsl:attribute>
-
+<!--    <xsl:attribute name="padding-top">1pc</xsl:attribute> -->
+        <xsl:attribute name="padding-top">0pt</xsl:attribute>
         <xsl:attribute name="keep-with-next.within-column">always</xsl:attribute>
         <xsl:attribute name="color">#66116D</xsl:attribute>
     </xsl:attribute-set>
@@ -152,7 +171,7 @@
         <xsl:attribute name="padding-top">0pc</xsl:attribute>
         <xsl:attribute name="keep-with-next.within-column">auto</xsl:attribute>
     </xsl:attribute-set>
-    
+
     <xsl:attribute-set name="body">
         <!-- s.park: removed margin-left defintion, as it overrides element-defined margins -->
         <!--<xsl:attribute name="margin-left">5pt</xsl:attribute>-->
@@ -418,7 +437,7 @@
         <xsl:attribute name="font-size">8pt</xsl:attribute>
         <xsl:attribute name="font-style">italic</xsl:attribute>
     </xsl:attribute-set>
-    <!-- 
+    <!--
         This block would stop page blanks being inserted when a section/chapter ends on a right hand page
 	(and therefore preventing a new section/chapter starting on a left hand page.
 
@@ -549,4 +568,8 @@
         <xsl:attribute name="background-color">white</xsl:attribute>
     </xsl:attribute-set>
     <xsl:attribute-set name="strow.stentry"> </xsl:attribute-set>
+    <!-- Changed to start chapter on next page without a blank -->
+    <xsl:attribute-set name="__force__page__count">
+        <xsl:attribute name="force-page-count">auto</xsl:attribute>
+    </xsl:attribute-set>
 </xsl:stylesheet>

@@ -1,6 +1,7 @@
 <?xml version='1.0'?>
 <xsl:stylesheet xmlns:xsl="http://www.w3.org/1999/XSL/Transform"
   xmlns:fo="http://www.w3.org/1999/XSL/Format" xmlns:rx="http://www.renderx.com/XSL/Extensions"
+  xmlns:axf="http://www.antennahouse.com/names/XSL/Extensions"
   xmlns:dita2xslfo="http://dita-ot.sourceforge.net/ns/200910/dita2xslfo"
   xmlns:exsl="http://exslt.org/common" xmlns:exslf="http://exslt.org/functions"
   xmlns:opentopic-func="http://www.idiominc.com/opentopic/exsl/function"
@@ -26,18 +27,21 @@
   </xsl:attribute-set>
   <xsl:attribute-set name="cover_category_label">
     <xsl:attribute name="text-align">left</xsl:attribute>
-    <xsl:attribute name="font-size">12pt</xsl:attribute>
+    <xsl:attribute name="font-size">10pt</xsl:attribute>
+  </xsl:attribute-set>
+  <xsl:attribute-set name="cover_category_label_spacing">
+    <xsl:attribute name="margin-top">10pt</xsl:attribute>
   </xsl:attribute-set>
   <xsl:attribute-set name="cover_category_body">
     <xsl:attribute name="font-family">Arial, Helvetica, sans-serif</xsl:attribute>
     <xsl:attribute name="text-align">left</xsl:attribute>
-    <xsl:attribute name="margin-left">.5in</xsl:attribute>
+    <xsl:attribute name="margin-left">0in</xsl:attribute>
     <xsl:attribute name="font-style">normal</xsl:attribute>
   </xsl:attribute-set>
   <xsl:attribute-set name="cover_category_body_indent">
     <xsl:attribute name="font-family">Arial, Helvetica, sans-serif</xsl:attribute>
     <xsl:attribute name="text-align">left</xsl:attribute>
-    <xsl:attribute name="margin-left">.75in</xsl:attribute>
+    <xsl:attribute name="margin-left">.25in</xsl:attribute>
     <xsl:attribute name="font-style">normal</xsl:attribute>
   </xsl:attribute-set>
   <xsl:attribute-set name="cover_paras">
@@ -173,7 +177,7 @@
           </fo:table-body>
         </fo:table>
         <!-- Main document title -->
-        <fo:block xsl:use-attribute-sets="oasis-head" text-align="left" font-size="24pt"
+        <fo:block xsl:use-attribute-sets="oasis-head" text-align="left" font-size="22pt"
           margin-bottom=".25in">
           <xsl:value-of select="$hwDocumentTitle"/>
         </fo:block>
@@ -193,7 +197,7 @@
           />
         </fo:block>
         <!-- uris -->
-        <fo:block xsl:use-attribute-sets="cover_category_label oasis-head">
+        <fo:block xsl:use-attribute-sets="cover_category_label cover_category_label_spacing oasis-head">
           <xsl:text>Specification URIs:</xsl:text>
           <xsl:for-each select="/*[contains(@class,' bookmap/bookmap ')]/*
                                 /*[contains(@class,' bookmap/bookmeta ')]
@@ -203,7 +207,7 @@
           </xsl:for-each>
         </fo:block>
         <!-- this version (each format) -->
-        <fo:block>
+        <fo:block xsl:use-attribute-sets="cover_category_label_spacing">
           <fo:inline xsl:use-attribute-sets="cover_category_label oasis-head">
             <xsl:text>This Version:</xsl:text>
           </fo:inline>
@@ -214,7 +218,7 @@
           </xsl:apply-templates>
         </fo:block>
         <!-- previous verison -->
-        <fo:block>
+        <fo:block xsl:use-attribute-sets="cover_category_label_spacing">
           <fo:inline xsl:use-attribute-sets="cover_category_label oasis-head">
             <xsl:text>Previous Version:</xsl:text>
           </fo:inline>
@@ -225,7 +229,7 @@
           </xsl:apply-templates>
         </fo:block>
         <!-- latest verison  (each format) -->
-        <fo:block>
+        <fo:block xsl:use-attribute-sets="cover_category_label_spacing">
           <fo:inline xsl:use-attribute-sets="cover_category_label oasis-head">
             <xsl:text>Latest Version:</xsl:text>
           </fo:inline>
@@ -236,7 +240,7 @@
           </xsl:apply-templates>
         </fo:block>
         <!-- tc -->
-        <fo:block>
+        <fo:block xsl:use-attribute-sets="cover_category_label_spacing">
           <fo:inline xsl:use-attribute-sets="cover_category_label oasis-head">
             <xsl:text>Technical Committee:</xsl:text>
           </fo:inline>
@@ -248,7 +252,7 @@
           </fo:block>
         </fo:block>
         <!-- chair -->
-        <fo:block>
+        <fo:block xsl:use-attribute-sets="cover_category_label_spacing">
           <fo:inline xsl:use-attribute-sets="cover_category_label oasis-head">
             <xsl:text>Chair:</xsl:text>
           </fo:inline>
@@ -259,7 +263,7 @@
           </fo:block>
         </fo:block>
         <!-- editors -->
-        <fo:block>
+        <fo:block xsl:use-attribute-sets="cover_category_label_spacing">
           <fo:inline xsl:use-attribute-sets="cover_category_label oasis-head">
             <xsl:text>Editors:</xsl:text>
           </fo:inline>
@@ -272,7 +276,7 @@
           </xsl:for-each>
         </fo:block>
         <!-- related work -->
-        <fo:block>
+        <fo:block xsl:use-attribute-sets="cover_category_label_spacing">
           <fo:inline xsl:use-attribute-sets="cover_category_label oasis-head">
             <xsl:text>Related work:</xsl:text>
           </fo:inline>
@@ -324,7 +328,7 @@
           </fo:block-container>
         </fo:block>
         <!-- namespace -->
-        <fo:block>
+        <fo:block xsl:use-attribute-sets="cover_category_label_spacing">
           <fo:inline xsl:use-attribute-sets="cover_category_label oasis-head">
             <xsl:text>Declared XML Namespace:</xsl:text>
           </fo:inline>
@@ -336,7 +340,7 @@
           </fo:block>
         </fo:block>
         <!-- abastract -->
-        <fo:block>
+        <fo:block xsl:use-attribute-sets="cover_category_label_spacing">
           <fo:inline xsl:use-attribute-sets="cover_category_label oasis-head">
             <xsl:text>Abstract:</xsl:text>
           </fo:inline>
@@ -347,7 +351,7 @@
           </fo:block>
         </fo:block>
         <!-- status -->
-        <fo:block>
+        <fo:block xsl:use-attribute-sets="cover_category_label_spacing">
           <fo:inline xsl:use-attribute-sets="cover_category_label oasis-head">
             <xsl:text>Status:</xsl:text>
           </fo:inline>
@@ -517,7 +521,8 @@
                   <xsl:text>Page </xsl:text>
                   <fo:page-number/>
                   <xsl:text> of </xsl:text>
-                  <rx:page-number-citation-last ref-id="fo-root-do-not-change"/>
+                  <fo:page-number-citation-last ref-id="fo-root-do-not-change"/>
+                  <!-- <fo:page-number-citation-last ref-id="fo-root-do-not-change"/> -->
                 </fo:inline>
               </fo:block>
             </fo:table-cell>
