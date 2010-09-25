@@ -24,8 +24,14 @@
 <!-- ============================================================= -->
 
 <xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema" elementFormDefault="qualified" xmlns:ditaarch="http://dita.oasis-open.org/architecture/2005/">
-  <xs:include schemaLocation="../../base/xsd/mapGroupMod.xsd" />
+   <!--  Map domains  -->
+<xs:include schemaLocation="../../base/xsd/mapGroupMod.xsd" />
   <xs:include schemaLocation="../../base/xsd/tblDeclGrp.xsd"/>
+ 
+ <!-- base domains -->
+  <xs:include schemaLocation="../../base/xsd/highlightDomain.xsd"/>
+  <xs:include schemaLocation="../../base/xsd/utilitiesDomain.xsd"/>
+  <xs:include schemaLocation="../../base/xsd/hazardstatementDomain.xsd"/>
  
  <!-- =================  MODULE INLCUDE DEFINITION  ==================  -->
   <xs:include schemaLocation="../../base/xsd/commonElementMod.xsd"/>
@@ -34,8 +40,33 @@
  <!-- ======= MetaData elements, plus keyword and indexterm ======= -->
   <xs:include schemaLocation="../../base/xsd/metaDeclMod.xsd"/>
   
-  <xs:include schemaLocation="../../base/xsd/commonElementGrp.xsd"/>
   <xs:include schemaLocation="../../base/xsd/metaDeclGrp.xsd"/>
+    
+  <xs:redefine schemaLocation="../../base/xsd/commonElementGrp.xsd">
+     
+   <xs:group name="ph">
+      <xs:choice>
+        <xs:group ref="ph"/>
+        <xs:group ref="hi-d-ph" />
+      </xs:choice>
+    </xs:group>
+
+    
+    <xs:group name="fig">
+      <xs:choice>
+        <xs:group ref="fig"/>
+        <xs:group ref="ut-d-fig" />
+      </xs:choice>
+    </xs:group >
+    
+    <xs:group name="note">
+      <xs:choice>
+        <xs:group ref="note"/>
+        <xs:group ref="hazard-d-note"/>
+      </xs:choice>
+    </xs:group >
+   
+ </xs:redefine>
     
   <xs:redefine schemaLocation="../../base/xsd/mapGrp.xsd">
   <xs:group name="topicref">
@@ -51,7 +82,12 @@
   <xs:include schemaLocation="subjectSchemeGrp.xsd" />
   
   <xs:attributeGroup name="domains-att">
-    <xs:attribute name="domains" type="xs:string" default="(map mapgroup-d) (map subjectScheme)"/>
+    <xs:attribute name="domains" type="xs:string" 
+                           default="(map mapgroup-d) 
+                                            (map subjectScheme)
+                                            (topic hazard-d)
+                                            (topic hi-d)  
+                                            (topic ut-d)"/>
   </xs:attributeGroup>
   
 </xs:schema>

@@ -213,7 +213,7 @@
       </xs:documentation>
     </xs:annotation>
     <xs:complexType>
-      <xs:complexContent>
+      <xs:complexContent mixed="true">
         <xs:extension base="stepsection.class">
           <xs:attribute ref="class" default="- topic/li     task/stepsection "/>
         </xs:extension>
@@ -745,9 +745,10 @@
 
   <xs:group name="steps-unordered.content">
     <xs:sequence>
-      <xs:choice minOccurs="1" maxOccurs="unbounded">
-        <xs:group ref="step"/>
-      </xs:choice>
+      <xs:sequence maxOccurs="unbounded">
+         <xs:group ref="stepsection" minOccurs="0"/>
+         <xs:group ref="step" />
+       </xs:sequence>
     </xs:sequence>
   </xs:group>
 

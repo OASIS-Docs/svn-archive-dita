@@ -28,7 +28,6 @@
   <xs:include schemaLocation="../../base/xsd/highlightDomain.xsd"/>
   <xs:include schemaLocation="../../base/xsd/utilitiesDomain.xsd"/>
   <xs:include schemaLocation="../../base/xsd/indexingDomain.xsd"/>
-  <xs:include schemaLocation="learningInteractionBaseDomain.xsd"/>
   <xs:include schemaLocation="learningDomain.xsd"/>
    <xs:include schemaLocation="learningMetadataDomain.xsd"/>
     
@@ -54,15 +53,9 @@
       <xs:choice>
         <xs:group ref="fig"/>
         <xs:group ref="ut-d-fig"/>
-        <xs:group ref="learning-d-fig"/>
       </xs:choice>
     </xs:group>
-    <xs:group name="lcInteractionBase">
-      <xs:choice>
-        <xs:group ref="lcInteractionBase"/>
-        <xs:group ref="learning-d-fig"/>
-      </xs:choice>
-    </xs:group>
+    
     <xs:group name="index-base">
       <xs:choice>
         <xs:group ref="index-base"/>
@@ -84,6 +77,15 @@
       </xs:choice>
     </xs:group>
   </xs:redefine>
+  
+<xs:redefine schemaLocation="learningInteractionBaseDomain.xsd">
+     <xs:group name="lcInteractionBase">
+      <xs:choice>
+        <xs:group ref="lcInteractionBase"/>
+        <xs:group ref="learning-d-lcInteractionBase"/>
+      </xs:choice>
+    </xs:group>
+  </xs:redefine>
   <!--  ================ INFO TYPES =====================  -->
   <xs:include schemaLocation="learningAssessmentGrp.xsd"/>
   <xs:include schemaLocation="learningBaseGrp.xsd"/>
@@ -97,6 +99,13 @@
   </xs:group>
     
   <xs:attributeGroup name="domains-att">
-    <xs:attribute name="domains" type="xs:string" default="(topic hi-d) (topic ut-d) (topic indexing-d) (topic learningmeta-d) (topic learningInteractionBase-d learning-d) (topic learningBase+learningInteractionBase-d learningAssessment)  (topic learningBase+learningInteractionBase-d)" />
+    <xs:attribute name="domains" type="xs:string" 
+                           default="(topic hi-d) 
+                                           (topic indexing-d)
+                                           (topic ut-d) 
+                                           (topic learningmeta-d) 
+                                           (topic learningInteractionBase-d learning-d)   
+                                           (topic learningBase+learningInteractionBase-d)
+                                           (topic learningBase+learningInteractionBase-d learningAssessment)" />
   </xs:attributeGroup>
 </xs:schema>

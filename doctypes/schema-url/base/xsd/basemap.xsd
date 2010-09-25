@@ -12,19 +12,14 @@
 <!-- ============================================================= -->
 <!-- SYSTEM:     Darwin Information Typing Architecture (DITA)     -->
 <!--                                                               -->
-<!-- PURPOSE:    W3C XML Schema to describe DITA maps              -->
+<!-- PURPOSE:    W3C XML Schema to describe DITA maps with base functionality             -->
 <!--                                                               -->
 <!-- ORIGINAL CREATION DATE:                                       -->
-<!--             March 2001                                        -->
+<!--             April 2010                                       -->
 <!--                                                               -->
-<!--             (C) Copyright OASIS-Open.org 2005, 2009                -->
-<!--             (C) Copyright IBM Corporation 2001, 2004.         -->
+<!--             (C) Copyright OASIS-Open.org 2010               -->
 <!--             All Rights Reserved.                              -->
 <!--                                                               -->
-<!--  UPDATES:                                                     -->
-<!--    2005.11.15 EAS: Moved domains attribute definition here    -->
-<!--                    from mapMod.xsd:1.2                            -->
-<!--   TBD EAS:Added deleay resolution domain. -->
 <!-- ============================================================= -->
 
 <xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema" elementFormDefault="qualified" attributeFormDefault="unqualified" xmlns:ditaarch="http://dita.oasis-open.org/architecture/2005/">
@@ -32,16 +27,18 @@
  <xs:include schemaLocation="../../base/xsd/mapGroupMod.xsd" />
  <xs:include schemaLocation="../../base/xsd/indexingDomain.xsd" />
   <xs:include schemaLocation="../../base/xsd/delayResolutionDomain.xsd" />
+  <!-- base domains -->
+  <xs:include schemaLocation="../../base/xsd/highlightDomain.xsd"/>
+  <xs:include schemaLocation="../../base/xsd/utilitiesDomain.xsd"/>
+  <xs:include schemaLocation="../../base/xsd/hazardstatementDomain.xsd"/>
 
  <!--  ================ GROUP DEFINITIONS =====================  -->
  <xs:redefine schemaLocation="../../base/xsd/metaDeclGrp.xsd">
    <xs:group name="keywords">
-      <xs:sequence>
          <xs:choice>
             <xs:group ref="keywords"/>
             <xs:group ref="delay-d-keywords" />
          </xs:choice>
-      </xs:sequence>
    </xs:group>
  </xs:redefine>
   
@@ -71,13 +68,38 @@
     <xs:group ref="indexing-d-index-base"/>
    </xs:choice>
   </xs:group>
- </xs:redefine>
+    <xs:group name="ph">
+      <xs:choice>
+        <xs:group ref="ph"/>
+        <xs:group ref="hi-d-ph" />
+      </xs:choice>
+    </xs:group>
 
- <xs:include schemaLocation="../../base/xsd/mapMod.xsd" />
+
+    <xs:group name="fig">
+      <xs:choice>
+        <xs:group ref="fig"/>
+        <xs:group ref="ut-d-fig" />
+      </xs:choice>
+    </xs:group >
+    <xs:group name="note">
+      <xs:choice>
+        <xs:group ref="note"/>
+        <xs:group ref="hazard-d-note"/>
+      </xs:choice>
+    </xs:group >
+  </xs:redefine>
   
+ <xs:include schemaLocation="../../base/xsd/mapMod.xsd" />
 
   <xs:attributeGroup name="domains-att">
-    <xs:attribute name="domains" type="xs:string" default="(map mapgroup-d) (topic indexing-d) (topic delay-d)"/>
+    <xs:attribute name="domains" type="xs:string" 
+                           default="(map mapgroup-d) 
+                                            (topic delay-d)
+                                            (topic hazard-d)
+                                            (topic hi-d) 
+                                            (topic indexing-d) 
+                                            (topic ut-d)"/>
   </xs:attributeGroup>
   
   

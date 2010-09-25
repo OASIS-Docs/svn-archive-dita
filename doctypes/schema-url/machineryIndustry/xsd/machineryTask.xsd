@@ -19,20 +19,20 @@
 <!---->
 <!-- ============================================================= -->
 <xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema" elementFormDefault="qualified" xmlns:ditaarch="http://dita.oasis-open.org/architecture/2005/">
-
+  
   <xs:include schemaLocation="../../base/xsd/highlightDomain.xsd"/>
   <xs:include schemaLocation="../../technicalContent/xsd/uiDomain.xsd"/>
   <xs:include schemaLocation="../../base/xsd/utilitiesDomain.xsd"/>
   <xs:include schemaLocation="../../base/xsd/indexingDomain.xsd"/>
   <xs:include schemaLocation="../../base/xsd/hazardstatementDomain.xsd"/>
   <xs:include schemaLocation="../../technicalContent/xsd/taskreqDomain.xsd"/>
-    
+  
   <!--  ================ GROUP DEFINITIONS =====================  -->
-  <xs:include schemaLocation="../../base/xsd/metaDeclGrp.xsd"/>
+   <xs:include schemaLocation="../../base/xsd/metaDeclGrp.xsd"/>
   <xs:include schemaLocation="../../base/xsd/tblDeclGrp.xsd"/>
   <xs:include schemaLocation="../../base/xsd/topicGrp.xsd"/>
-  
-  <!-- =================  MODULE INLCUDE DEFINITION  ==================  -->
+    
+   <!-- =================  MODULE INLCUDE DEFINITION  ==================  -->
   <xs:include schemaLocation="../../base/xsd/commonElementMod.xsd"/>
   <!-- ======== Table elements ======== -->
   <xs:include schemaLocation="../../base/xsd/tblDeclMod.xsd"/>    
@@ -96,7 +96,7 @@
     </xs:group>
   </xs:redefine>
 
-  <xs:include schemaLocation="machineryTaskbodyConstraintIntMod.xsd" />
+  <xs:include schemaLocation="machineryTaskbodyConstraintMod.xsd"/>
   
   <!-- ============================================================= -->
   <!-- DOMAIN ATTRIBUTE EXTENSIONS -->
@@ -108,15 +108,23 @@
     Redefine the infotype entity to exclude 
     other topic types and disallow nesting
   -->
-    
+  
   <!-- ============================================================= -->
   <!-- DOMAINS ATTRIBUTE OVERRIDE -->
   <!-- ============================================================= -->
   <xs:attributeGroup name="domains-att">
-     <xs:attribute name="domains" type="xs:string" default="(topic ui-d) (topic hi-d) (topic ut-d) (topic indexing-d) (topic hazard-d) (topic task) (topic task taskreq-d) (topic task+taskreq-d machineryTaskbody-c)"/>
+    <xs:attribute name="domains" type="xs:string" 
+                          default="(topic hazard-d)
+                                          (topic hi-d)
+                                          (topic indexing-d)                                           
+                                          (topic ui-d) 
+                                          (topic ut-d)
+                                          (topic task) 
+                                          (topic task taskreq-d) 
+                                          (topic task+taskreq-d machineryTaskbody-c)"/>
   </xs:attributeGroup>
   
-   <xs:group name="info-types">
+  <xs:group name="info-types">
     <xs:sequence/>    
   </xs:group>
   
