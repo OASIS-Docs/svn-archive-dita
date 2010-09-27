@@ -149,8 +149,8 @@
     <p class="titlepageinfodescription">
       <a href="{@href}">
         <xsl:value-of select="@href"/>
-        <xsl:text> (Authoritative version)</xsl:text>
       </a>
+      <xsl:text> (Authoritative version)</xsl:text>
     </p><xsl:value-of select="$newline"/>
   </xsl:template>
 
@@ -180,10 +180,10 @@
     <xsl:if test="/*/*[contains(@class,' bookmap/bookmeta ')]/*[@outputclass='specEditor']">
       <xsl:choose>
         <xsl:when test="/*/*[contains(@class,' bookmap/bookmeta ')]/*[@outputclass='specEditor'][2]">
-          <p class="titlepageinfo">Editor:</p><xsl:value-of select="$newline"/>
+          <p class="titlepageinfo">Editors:</p><xsl:value-of select="$newline"/>
         </xsl:when>
         <xsl:otherwise>
-          <p class="titlepageinfo">Editors:</p><xsl:value-of select="$newline"/>
+          <p class="titlepageinfo">Editor:</p><xsl:value-of select="$newline"/>
         </xsl:otherwise>
       </xsl:choose>
       <xsl:apply-templates select="/*/*[contains(@class,' bookmap/bookmeta ')]/*[@outputclass='specEditor']"/>
@@ -195,7 +195,7 @@
   </xsl:template>
 
   <xsl:template match="*[@outputclass='relatedWork']">
-    <p class="titlepageinfo">Editor:</p><xsl:value-of select="$newline"/>
+    <p class="titlepageinfo">Related Work:</p><xsl:value-of select="$newline"/>
     <xsl:if test="*[@outputclass='supercedesWork']">
       <p class="titlepageinfodescription">This specification replaces or supercedes:</p><xsl:value-of select="$newline"/>
       <xsl:apply-templates select="*[@outputclass='supercedesWork']"/>
@@ -271,10 +271,23 @@
     </xsl:choose>
   </xsl:template>
   <xsl:template match="*[contains(@class,' bookmap/chapter ')]" mode="getNum">
-    <xsl:value-of select="substring-before(*[contains(@class,' map/topicmeta ')]
+    <xsl:choose>
+      <xsl:when test="contains(*[contains(@class,' map/topicmeta ')]
                                               /*[contains(@class,' topic/data ')][@name='topicid']
                                               /*[contains(@class,' topic/data ')][@name='number']
-                                              /@value,'.0')"/>
+                                              /@value, '.0')">
+        <xsl:value-of select="substring-before(*[contains(@class,' map/topicmeta ')]
+                                                  /*[contains(@class,' topic/data ')][@name='topicid']
+                                                  /*[contains(@class,' topic/data ')][@name='number']
+                                                  /@value,'.0')"/>
+      </xsl:when>
+      <xsl:otherwise>
+        <xsl:value-of select="*[contains(@class,' map/topicmeta ')]
+                                 /*[contains(@class,' topic/data ')][@name='topicid']
+                                 /*[contains(@class,' topic/data ')][@name='number']
+                                 /@value"/>
+      </xsl:otherwise>
+    </xsl:choose>
   </xsl:template>
   <!--<xsl:template match="*[contains(@class,' bookmap/appendix ')]" mode="getNum">
     <xsl:value-of select="substring-before(*[contains(@class,' map/topicmeta ')]

@@ -1051,4 +1051,28 @@
     </fo:block>
   </xsl:template>
   <!-- end definition list handling override -->
+
+  <!-- Use the shortdesc generated in the map, rather than re-doing it -->
+  <xsl:template name="insertLinkShortDesc">
+		<xsl:param name="destination"/>
+		<xsl:param name="element"/>
+		<xsl:param name="linkScope"/>
+        <xsl:choose>
+            <xsl:when test="*[contains(@class,' topic/desc ')]">
+                <fo:block xsl:use-attribute-sets="link__shortdesc">
+                    <xsl:apply-templates select="*[contains(@class, ' topic/desc ')]"/>
+                </fo:block>
+            </xsl:when>
+            <!-- External: do not attempt to retrieve. -->
+            <xsl:when test="$linkScope='external'">
+            </xsl:when>
+            <!-- When the target has a short description and no local override, use the target -->
+            <xsl:when test="$element/*[contains(@class, ' topic/shortdesc ')]">
+                <fo:block xsl:use-attribute-sets="link__shortdesc">
+                    <xsl:apply-templates select="$element/*[contains(@class, ' topic/shortdesc ')]"/>
+                </fo:block>
+            </xsl:when>
+        </xsl:choose>
+    </xsl:template>
+
 </xsl:stylesheet>

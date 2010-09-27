@@ -247,4 +247,34 @@
     </xsl:if>
   </xsl:template>
 
+  <!-- Drop IDs from elements pulled in to shortdesc -->
+  <xsl:template match="*[contains(@class, ' map/topicmeta ')]/*[contains(@class, ' map/shortdesc ')]" name="node">
+       <!--xsl:copy-of select="*[contains(@class, ' map/topicmeta ')]/*[contains(@class, ' map/shortdesc ')]"/-->
+    <xsl:choose>
+      <xsl:when test="../processing-instruction()[name()='ditaot'][.='genshortdesc']">
+        <xsl:copy-of select="../processing-instruction()[name()='ditaot'][.='usershortdesc' or .='genshortdesc']"/>
+        <desc class="- topic/desc ">
+          <xsl:apply-templates select="node()" mode="oasis-drop-ids"/>
+        </desc>	
+      </xsl:when>
+      <xsl:otherwise>
+        <!--xsl:copy-of select="*[contains(@class, ' map/topicmeta ')]/*[contains(@class, ' map/shortdesc ')]"/-->
+        <xsl:copy-of select="../processing-instruction()[name()='ditaot'][.='usershortdesc' or .='genshortdesc']"/>
+        <desc class="- topic/desc ">
+         <!-- get child node and text -->
+         <xsl:copy-of select="node()"/>
+        </desc>	
+      </xsl:otherwise>
+    </xsl:choose>
+  </xsl:template>
+
+  <!-- Drop @id from elements that were pulled in with shortdesc from another topic -->
+  <xsl:template match="@id" mode="oasis-drop-ids"/>
+  <xsl:template match="*|@*|comment()|processing-instruction()|text()" mode="oasis-drop-ids">
+    <xsl:copy>
+      <xsl:apply-templates select="@*" mode="oasis-drop-ids"/>
+      <xsl:apply-templates select="*|comment()|processing-instruction()|text()" mode="oasis-drop-ids"/>
+    </xsl:copy>
+  </xsl:template>
+
 </xsl:stylesheet>
