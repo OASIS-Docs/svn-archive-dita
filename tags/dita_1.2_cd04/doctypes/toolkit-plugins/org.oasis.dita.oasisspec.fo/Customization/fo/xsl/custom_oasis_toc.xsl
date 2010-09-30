@@ -1,0 +1,121 @@
+<?xml version='1.0'?>
+
+<!-- 
+Copyright © 2004-2006 by Idiom Technologies, Inc. All rights reserved. 
+IDIOM is a registered trademark of Idiom Technologies, Inc. and WORLDSERVER
+and WORLDSTART are trademarks of Idiom Technologies, Inc. All other 
+trademarks are the property of their respective owners. 
+
+IDIOM TECHNOLOGIES, INC. IS DELIVERING THE SOFTWARE "AS IS," WITH 
+ABSOLUTELY NO WARRANTIES WHATSOEVER, WHETHER EXPRESS OR IMPLIED,  AND IDIOM
+TECHNOLOGIES, INC. DISCLAIMS ALL WARRANTIES, EXPRESS OR IMPLIED, INCLUDING
+BUT NOT LIMITED TO WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR 
+PURPOSE AND WARRANTY OF NON-INFRINGEMENT. IDIOM TECHNOLOGIES, INC. SHALL NOT
+BE LIABLE FOR INDIRECT, INCIDENTAL, SPECIAL, COVER, PUNITIVE, EXEMPLARY,
+RELIANCE, OR CONSEQUENTIAL DAMAGES (INCLUDING BUT NOT LIMITED TO LOSS OF 
+ANTICIPATED PROFIT), ARISING FROM ANY CAUSE UNDER OR RELATED TO  OR ARISING 
+OUT OF THE USE OF OR INABILITY TO USE THE SOFTWARE, EVEN IF IDIOM
+TECHNOLOGIES, INC. HAS BEEN ADVISED OF THE POSSIBILITY OF SUCH DAMAGES. 
+
+Idiom Technologies, Inc. and its licensors shall not be liable for any
+damages suffered by any person as a result of using and/or modifying the
+Software or its derivatives. In no event shall Idiom Technologies, Inc.'s
+liability for any damages hereunder exceed the amounts received by Idiom
+Technologies, Inc. as a result of this transaction.
+
+These terms and conditions supersede the terms and conditions in any
+licensing agreement to the extent that such terms and conditions conflict
+with those set forth herein.
+
+This file is part of the DITA Open Toolkit project hosted on Sourceforge.net. 
+See the accompanying license.txt file for applicable licenses.
+-->
+
+<xsl:stylesheet xmlns:xsl="http://www.w3.org/1999/XSL/Transform"
+    xmlns:fo="http://www.w3.org/1999/XSL/Format"
+    xmlns:exsl="http://exslt.org/common"
+    xmlns:opentopic="http://www.idiominc.com/opentopic"
+    extension-element-prefixes="exsl"
+    exclude-result-prefixes="opentopic"
+    version='1.1'>
+
+
+    <xsl:template match="*[(contains(@class, ' topic/topic ')) and not(contains(@class, ' bkinfo/bkinfo '))]" mode="toc">
+        <xsl:param name="include"/>
+        <xsl:variable name="topicLevel" select="count(ancestor-or-self::*[(contains(@class, ' topic/topic '))])"/>
+        <xsl:if test="$topicLevel &lt; $tocMaximumLevel">
+            <xsl:variable name="topicTitle">
+                <xsl:call-template name="getNavTitle" />
+            </xsl:variable>
+            <xsl:variable name="id" select="@id"/>
+            <xsl:variable name="gid" select="generate-id()"/>
+            <xsl:variable name="topicNumber" select="count(exsl:node-set($topicNumbers)/topic[@id = $id][following-sibling::topic[@guid = $gid]]) + 1"/>
+            <xsl:variable name="mapTopic">
+                <xsl:copy-of select="$map//*[@id = $id]"/>
+            </xsl:variable>
+            <xsl:variable name="topicType">
+                <xsl:call-template name="determineTopicType"/>
+            </xsl:variable>
+
+            <xsl:variable name="parentTopicHead">
+                <xsl:copy-of select="$map//*[@id = $id]/parent::*[contains(@class, ' mapgroup-d/topichead ')]"/>
+            </xsl:variable>
+
+            <!--        <xsl:if test="(($mapTopic/*[position() = $topicNumber][@toc = 'yes' or not(@toc)]) or (not($mapTopic/*) and $include = 'true')) and not($parentTopicHead/*[position() = $topicNumber]/@toc = 'no')">-->
+            <xsl:if test="($mapTopic/*[position() = $topicNumber][@toc = 'yes' or not(@toc)]) or (not($mapTopic/*) and $include = 'true')">
+                <fo:basic-link internal-destination="{concat('_OPENTOPIC_TOC_PROCESSING_', generate-id())}" xsl:use-attribute-sets="__toc__link">
+                    <fo:block xsl:use-attribute-sets="__toc__indent">
+                        <xsl:variable name="tocItemContent">
+                            <!-- Skip the addition of the "Chapter" and "Appendix" headings -->
+                            <fo:inline xsl:use-attribute-sets="__toc__title" margin-right=".2in"
+                                       keep-together.within-line="always">
+                                <xsl:value-of select="$topicTitle"/>
+                            </fo:inline>
+                            <fo:inline margin-left="-.2in" keep-together.within-line="always">
+                                <fo:leader xsl:use-attribute-sets="__toc__leader"/>
+                                <fo:page-number-citation
+                                        ref-id="{concat('_OPENTOPIC_TOC_PROCESSING_', generate-id())}"/>
+                            </fo:inline>
+                        </xsl:variable>
+                        <xsl:choose>
+                            <xsl:when test="$topicType = 'topicChapter'">
+                                <fo:block xsl:use-attribute-sets="__toc__chapter__content">
+                                    <xsl:copy-of select="$tocItemContent"/>
+                                </fo:block>
+                            </xsl:when>
+                            <xsl:when test="$topicType = 'topicAppendix'">
+                                <fo:block xsl:use-attribute-sets="__toc__appendix__content">
+                                    <xsl:copy-of select="$tocItemContent"/>
+                                </fo:block>
+                            </xsl:when>
+                            <xsl:when test="$topicType = 'topicPart'">
+                                <fo:block xsl:use-attribute-sets="__toc__part__content">
+                                    <xsl:copy-of select="$tocItemContent"/>
+                                </fo:block>
+                            </xsl:when>
+                            <xsl:when test="$topicType = 'topicPreface'">
+                                <fo:block xsl:use-attribute-sets="__toc__preface__content">
+                                    <xsl:copy-of select="$tocItemContent"/>
+                                </fo:block>
+                            </xsl:when>
+                            <xsl:when test="$topicType = 'topicNotices'">
+                                <fo:block xsl:use-attribute-sets="__toc__notices__content">
+                                    <xsl:copy-of select="$tocItemContent"/>
+                                </fo:block>
+                            </xsl:when>
+                            <xsl:otherwise>
+                                <fo:block xsl:use-attribute-sets="__toc__topic__content">
+                                    <xsl:copy-of select="$tocItemContent"/>
+                                </fo:block>
+                            </xsl:otherwise>
+                        </xsl:choose>
+                    </fo:block>
+                </fo:basic-link>
+                <xsl:apply-templates mode="toc">
+                    <xsl:with-param name="include" select="'true'"/>
+                </xsl:apply-templates>
+            </xsl:if>
+        </xsl:if>
+    </xsl:template>
+
+</xsl:stylesheet>

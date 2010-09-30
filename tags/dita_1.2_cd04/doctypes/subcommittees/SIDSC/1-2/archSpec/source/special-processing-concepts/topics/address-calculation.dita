@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE topic PUBLIC "-//OASIS//DTD DITA Topic//EN" "topic.dtd">
+<topic id="new-topic" xmlns:ditaarch="http://dita.oasis-open.org/architecture/2005/">
+  <title>Calculating addresses and locations</title>
+  <body>
+    <section>
+      <p>Register addresses can be expressed as absolute, relative, or both, depending on the
+                outputclass value of the calling element. The calculations shown here are relative to the resolved components (as determined by the optional use of &lt;instanceParameters&gt;) and the resolved registers (as determined by the optional use of &lt;dimension&gt;).</p>
+      <title>Register addresses</title>
+      <p>The following nodes contain numeric values used to calculate register addresses.</p>
+      <simpletable>
+        <sthead>
+          <stentry>Element name (pseudo Xpath)</stentry>
+          <stentry>Radix support</stentry>
+          <stentry>Notes</stentry>
+        </sthead>
+        <strow>
+          <stentry>/sidsc-component//unitAddress</stentry>
+          <stentry>must be hexadecimal</stentry>
+          <stentry>The absolute memory address of the component start, not necessarily the address of the first register</stentry>
+        </strow>
+        <strow>
+          <stentry>/*/*/addressBlock//baseAddress</stentry>
+          <stentry>must be hexadecimal</stentry>
+          <stentry>The start of address block is resolved by adding the value of the &lt;baseAddress&gt; to the component &lt;unitAddress&gt;. The resolved value of &lt;unitAddress&gt; is not necessarily the address of the first register.</stentry>
+        </strow>
+        <strow>
+          <stentry>/*/*/*/register//adressOffset</stentry>
+          <stentry>must be hexadecimal</stentry>
+          <stentry>The start of a register is resolved by adding the value of the &lt;addressOffset&gt; to the address block &lt;baseAddress&gt;.</stentry>
+        </strow>
+      </simpletable>
+    </section>
+    <section>
+      <title>Bit field location</title>
+      <p>The following nodes contain numeric values used to calculate bit field locations.</p>
+      <simpletable>
+        <sthead>
+          <stentry>Element name (pseudo Xpath)</stentry>
+          <stentry>Radix support</stentry>
+          <stentry>Notes</stentry>
+        </sthead>
+        <strow>
+          <stentry>//register/bitField//bitOffset</stentry>
+          <stentry>must be decimal</stentry>
+          <stentry>The number of the rightmost bit in the bit field. Regardless of the size of the register, and regardless of whether the numbering scheme is ascending or descending bit order, the bit field offset is is always calculated from the right, the least significant bit. For example, in a 32-bit register, if there is a single bit at bit position 31, then the bit width is 1 and the offset is 31. If the next bit field is seven bits wide with the rightmost bit being at position 24, then the offset is 24.</stentry>
+        </strow>
+        <strow>
+          <stentry>//register/bitField//bitWidth</stentry>
+          <stentry>must be decimal</stentry>
+          <stentry>Number of bits in the field. For example, if a bit field spans an entire 8-bit register, the bitWidth is 8.</stentry>
+        </strow>
+      </simpletable>
+    </section>
+  </body>
+</topic>
