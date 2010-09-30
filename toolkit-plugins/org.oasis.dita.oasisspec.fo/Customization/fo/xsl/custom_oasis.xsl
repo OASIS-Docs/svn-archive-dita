@@ -245,10 +245,13 @@
             <xsl:text>Technical Committee:</xsl:text>
           </fo:inline>
           <fo:block xsl:use-attribute-sets="cover_category_body">
-            <xsl:value-of
-              select="/*[contains(@class,' bookmap/bookmap ')]/*
-                      /*[contains(@class,' bookmap/bookmeta ')]
-                      /*[contains(@class,' topic/data ')][@outputclass='technicalCommittee']"/>
+            <xsl:for-each select="/*[contains(@class,' bookmap/bookmap ')]/*
+                                  /*[contains(@class,' bookmap/bookmeta ')]
+                                  /*[contains(@class,' topic/data ')][@outputclass='technicalCommittee']">
+              <fo:basic-link color="blue" text-decoration="underline" external-destination="url({./@href})">
+                <xsl:value-of select="."/>
+              </fo:basic-link>
+            </xsl:for-each>
           </fo:block>
         </fo:block>
         <!-- chair -->
@@ -431,7 +434,7 @@
             a license to such patent claims in a manner consistent with the IPR Mode of the OASIS
             Technical Committee that produced this specification. OASIS may include such claims on
             its website, but disclaims any obligation to do so. </fo:block>
-          <fo:block xsl:use-attribute-sets="cover_paras"> OASIS takes no position regarding the validity or scope of any intellectual
+          <fo:block xsl:use-attribute-sets="cover_paras">OASIS takes no position regarding the validity or scope of any intellectual
             property or other rights that might be claimed to pertain to the implementation or use
             of the technology described in this document or the extent to which any license under
             such rights might or might not be available; neither does it represent that it has made
@@ -454,6 +457,17 @@
       </fo:flow>
     </fo:page-sequence>
   </xsl:template>
+
+  <xsl:template match="*[contains(@class,' topic/data ')][@outputclass='specTrademarks']">
+    <xsl:apply-templates/>
+  </xsl:template>
+
+  <xsl:template match="*[contains(@class,' topic/data ')][@outputclass='specTrademarks']//*[contains(@class,' topic/xref ')]" priority="2">
+    <fo:basic-link color="blue" text-decoration="underline" external-destination="url({./@href})">
+      <xsl:apply-templates/>
+    </fo:basic-link>
+  </xsl:template>
+
   <!-- All pages use a (currently) blank header template called "defaultHeader" -->
   <xsl:template name="defaultHeader">
   </xsl:template>
