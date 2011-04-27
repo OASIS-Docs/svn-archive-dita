@@ -1,0 +1,99 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--Arbortext, Inc., 1988-2006, v.4002-->
+<!DOCTYPE reference PUBLIC "-//OASIS//DTD DITA Reference//EN"
+ "reference.dtd">
+<reference id="ph" xml:lang="en-us">
+<title>dimensionIncrement</title>
+ <shortdesc>The &lt;<keyword>dimensionIncrement</keyword>&gt;  element  specifies array dimension incrementation. It is defined in least addressable units (LAU). If present, this element defines the incrementation in LAUs for each successive dimension in an array of registers, using commas to delineate each dimension. For example, if a linear array of 16-bit registers is byte addressable and the array is regularly spaced every third 16-bit register, then dimensionIncrement is 6 (2-bytes per register x 3 spacing). If a linear array of 32-bit registers is 32-bit addressable and the array is spaced out every four 32-bit words, then &lt;<keyword>dimensionIncrement</keyword>&gt; is 4 (1 32-bit word per register x 4 spacing).  If &lt;<keyword>dimensionIncrement</keyword>&gt; is not present,  the incrementation defaults  to the width field of Addressblock* 
+  (memoryMap/addressBlock*/width), which results in a contiguous array of registers without holes.
+</shortdesc>
+<prolog><metadata>
+<keywords><indexterm>ph (phrase)</indexterm><indexterm>phrase (ph)</indexterm>
+<indexterm>Body elements<indexterm>ph</indexterm></indexterm></keywords>
+</metadata></prolog>
+<refbody>
+<example><title>Example</title>
+ <p>For the following array,   The dimensionIncrement for REG is 1,4 indicating that the first dimension increments by one 32-bit register and the second dimension increments by four-32-bit registers:</p>
+<codeblock>
+ &lt;registerPropset>
+     . . . 
+    &lt;dimension>
+         &lt;dimensionValue>
+         &lt;/dimensionValue>
+         &lt;dimensionIncrement>1,4
+         &lt;/dimensionIncrement>
+    &lt;/dimension>
+ &lt;/registerPropset>
+</codeblock>
+ <pre>
+ REG_0_1
+ REG_0_2
+ REG_0_3
+ MYREG0
+ REG_1_1
+ REG_1_2
+ REG_1_3
+ MYREG1
+</pre>
+ <p>
+ The fastest incrementing dimension is denoted by the first dimension.
+ </p>
+</example>
+<section>
+ <title>Contains</title>
+ <simpletable relcolwidth="6* 19*" keycol="1">
+  <sthead>
+   <stentry>Doctype</stentry>
+   <stentry>Content model</stentry>
+  </sthead>
+  <strow>
+   <stentry>sidsc-component</stentry>
+   <stentry>text data</stentry>
+  </strow>
+ </simpletable>
+</section>
+<section>
+ <title>Contained by</title>
+ <simpletable relcolwidth="6* 19*" keycol="1">
+  <sthead>
+   <stentry>Doctype</stentry>
+   <stentry>Parents</stentry>
+  </sthead>
+  <strow>
+   <stentry>sidsc-component</stentry>
+   <stentry>
+    <xref href="dimension.dita">dimension</xref>
+   </stentry>
+  </strow>
+ </simpletable>
+</section>
+ <section>
+  <title>Inheritance:</title>
+  <p>- topic/ph dataTableDomain/dataPhrase sidsc-register/dimensionIncrement </p>
+ </section>
+<section id="attrs"><title>Attributes</title> <simpletable id="dimensionIncrement_attr" relcolwidth="2* 3* 1* 1* 1*">
+<sthead>
+<stentry>Name</stentry>
+<stentry>Description</stentry>
+<stentry>Data Type</stentry>
+<stentry>Default Value</stentry>
+<stentry>Required?</stentry>
+</sthead>
+<strow conref="../common/commonLRdefs.dita#commonLRdefs/id-atts">
+<stentry></stentry>
+<stentry></stentry>
+<stentry></stentry>
+<stentry></stentry>
+<stentry></stentry>
+</strow>
+<strow conref="../common/commonLRdefs.dita#commonLRdefs/localization-atts">
+<stentry></stentry>
+<stentry></stentry>
+<stentry></stentry>
+<stentry></stentry>
+<stentry></stentry>
+</strow>
+<strow conref="../common/commonLRdefs.dita#commonLRdefs/classoutkey"><stentry/><stentry/><stentry/><stentry/><stentry/></strow>
+</simpletable> </section>
+</refbody>
+</reference>
