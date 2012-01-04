@@ -1,0 +1,370 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--Arbortext, Inc., 1988-2006, v.4002-->
+<!DOCTYPE reference PUBLIC "-//OASIS//DTD DITA Reference//EN"
+ "reference.dtd">
+<reference id="Register" xml:lang="en-us">
+<title>Register</title>
+<shortdesc>The &lt;<keyword>register</keyword>&gt; element is an addressable register within the parent addressBlock.</shortdesc>
+<prolog><metadata>
+<keywords><indexterm>register</indexterm><indexterm>Register elements<indexterm>register</indexterm></indexterm>
+</keywords>
+</metadata></prolog>
+<refbody>
+<example><title>Example</title>       
+ <codeblock>
+  &lt;register id="irqsc" 
+        xmlns:ditaarch="http://dita.oasis-open.org/architecture/2005/">
+  &lt;registerName>IRQSC&lt;/registerName>
+  &lt;registerNameMore>
+  &lt;nameFull>Interrupt Pin Request Status and Control Register&lt;/nameFull>
+  &lt;registerBriefDescription/>
+  &lt;/registerNameMore>
+  &lt;registerBody>
+  &lt;registerDescription>This direct page register includes 
+   status and control bits, which are used to conﬁgure the 
+   IRQ function, report status, and acknowledge IRQ events.
+     &lt;/registerDescription>
+     &lt;registerProperties>
+     &lt;registerPropset>
+     &lt;registerbitsInLau/>
+     &lt;addressOffset>0x000F&lt;/addressOffset>
+  &lt;size>8&lt;/size>
+  &lt;bitOrder>decrement&lt;/bitOrder>
+  &lt;/registerPropset>
+  &lt;/registerProperties>
+  &lt;/registerBody>
+  &lt;bitField id="bf7" xmlns:ditaarch=
+        "http://dita.oasis-open.org/architecture/2005/">
+  &lt;bitFieldName>Unimp&lt;/bitFieldName>
+  &lt;bitFieldBriefDescription/>
+  &lt;bitFieldBody>
+  &lt;bitFieldDescription>This bit is unimplemented and has 
+   no effect.
+   &lt;/bitFieldDescription>
+  &lt;bitFieldProperties>
+  &lt;bitFieldPropset>
+  &lt;bitWidth>1&lt;/bitWidth>
+  &lt;bitOffset>7&lt;/bitOffset>
+  &lt;bitFieldAccess>URZ&lt;/bitFieldAccess>
+  &lt;bitFieldRadix>binary&lt;/bitFieldRadix>
+       &lt;bitFieldReset>
+        &lt;bitFieldResetValue>0&lt;/bitFieldResetValue>
+        &lt;bitFieldResetTrig>System Reset&lt;/bitFieldResetTrig>
+       &lt;/bitFieldReset>
+      &lt;/bitFieldPropset>
+     &lt;/bitFieldProperties>
+     &lt;bitFieldValues>
+      &lt;bitFieldValueGroup>
+       &lt;bitFieldValue>0&lt;/bitFieldValue>
+       &lt;bitFieldValueDescription/>
+      &lt;/bitFieldValueGroup>
+       &lt;/bitFieldValues>
+    &lt;/bitFieldBody>
+   &lt;/bitField>
+     &lt;bitFieldName>IRQPDD&lt;/bitFieldName>
+     &lt;bitFieldBriefDescription>Interrupt Request (IRQ) Pull Device 
+           Disable&lt;/bitFieldBriefDescription>
+    &lt;bitFieldBody>
+     &lt;bitFieldDescription>This read/write control bit is used to 
+      disable the internal pullup device when the 
+      &lt;active-low>IRQ&lt;/active-low>  pin is enabled (IRQPE = 1) 
+      allowing for an external device to be used.
+      &lt;/bitFieldDescription>
+     &lt;bitFieldProperties>
+      &lt;bitFieldPropset>
+       
+       &lt;bitWidth>1&lt;/bitWidth>
+       &lt;bitOffset>1&lt;/bitOffset>
+       &lt;bitFieldAccess>RW&lt;/bitFieldAccess>
+       &lt;bitFieldRadix/>
+       &lt;bitFieldReset>
+        &lt;bitFieldResetValue>0&lt;/bitFieldResetValue>
+        &lt;bitFieldResetTrig>System Reset&lt;/bitFieldResetTrig>
+       &lt;/bitFieldReset>
+      &lt;/bitFieldPropset>
+     &lt;/bitFieldProperties>
+     &lt;bitFieldValues>
+      &lt;bitFieldValueGroup>
+       &lt;bitFieldValue>o&lt;/bitFieldValue>
+       &lt;bitFieldValueDescription>IRQ pull device enabled if IRQPE = 1.
+       &lt;/bitFieldValueDescription>
+      &lt;/bitFieldValueGroup>
+      &lt;bitFieldValueGroup>
+       &lt;bitFieldValue>1&lt;/bitFieldValue>
+       &lt;bitFieldValueDescription>IRQ pull device disabled if IRQPE = 1.
+       &lt;/bitFieldValueDescription>
+      &lt;/bitFieldValueGroup>
+      
+     &lt;/bitFieldValues>
+    &lt;/bitFieldBody>
+   &lt;/bitField>
+   &lt;bitField id="bf5" xmlns:ditaarch="http://dita.oasis-open.org/architecture/2005/">
+    &lt;bitFieldName>Reserved&lt;/bitFieldName>
+    &lt;bitFieldBriefDescription/>
+    &lt;bitFieldBody>
+     &lt;bitFieldDescription>This bit is reserved and must be written to 0.
+     &lt;/bitFieldDescription>
+     &lt;bitFieldProperties>
+      &lt;bitFieldPropset>
+       
+       &lt;bitWidth>1&lt;/bitWidth>
+       &lt;bitOffset>2&lt;/bitOffset>
+       &lt;bitFieldAccess>RW&lt;/bitFieldAccess>
+       &lt;bitFieldRadix/>
+       &lt;bitFieldReset>
+        &lt;bitFieldResetValue>0&lt;/bitFieldResetValue>
+       &lt;/bitFieldReset>
+      &lt;/bitFieldPropset>
+     &lt;/bitFieldProperties>
+     &lt;bitFieldValues/>
+    &lt;/bitFieldBody>
+   &lt;/bitField>
+   
+   &lt;bitField id="bf4">
+    &lt;bitFieldName>IRQPE&lt;/bitFieldName>
+    &lt;bitFieldBriefDescription>IRQ Pin Enable&lt;/bitFieldBriefDescription>
+    &lt;bitFieldBody>
+     &lt;bitFieldDescription>This read/write control bit enables the 
+      IRQ pin function. When this bit is set the IRQ pin can be used as 
+      an interrupt request.&lt;/bitFieldDescription>
+     &lt;bitFieldProperties>
+      &lt;bitFieldPropset>
+       
+       &lt;bitWidth>1&lt;/bitWidth>
+       &lt;bitOffset>3&lt;/bitOffset>
+       &lt;bitFieldAccess>RW&lt;/bitFieldAccess>
+       &lt;bitFieldRadix/>
+       &lt;bitFieldReset>
+        &lt;bitFieldResetValue>0&lt;/bitFieldResetValue>
+       &lt;/bitFieldReset>
+      &lt;/bitFieldPropset>
+     &lt;/bitFieldProperties>
+     &lt;bitFieldValues>
+      &lt;bitFieldValueGroup>
+       &lt;bitFieldValue>0&lt;/bitFieldValue>
+       &lt;bitFieldValueDescription>IRQ pin function is disabled.
+       &lt;/bitFieldValueDescription>
+      &lt;/bitFieldValueGroup>
+      &lt;bitFieldValueGroup>
+       &lt;bitFieldValue>1&lt;/bitFieldValue>
+       &lt;bitFieldValueDescription>IRQ pin function is enabled.
+       &lt;/bitFieldValueDescription>
+      &lt;/bitFieldValueGroup> &lt;/bitFieldValues>
+    &lt;/bitFieldBody>
+   &lt;/bitField>
+   
+   &lt;bitField id="bf3">
+    &lt;bitFieldName>IRQF&lt;/bitFieldName>
+    &lt;bitFieldBriefDescription>IRQ Flag&lt;/bitFieldBriefDescription>
+    &lt;bitFieldBody>
+     &lt;bitFieldDescription>This read-only status bit indicates when 
+     an interrupt request event has occurred.
+     &lt;/bitFieldDescription>
+     &lt;bitFieldProperties>
+      &lt;bitFieldPropset>
+       
+       &lt;bitWidth>1&lt;/bitWidth>
+       &lt;bitOffset>4&lt;/bitOffset>
+       &lt;bitFieldAccess>RO&lt;/bitFieldAccess>
+       &lt;bitFieldRadix/>
+       &lt;bitFieldReset>
+        &lt;bitFieldResetValue>0&lt;/bitFieldResetValue>
+       &lt;/bitFieldReset>
+      &lt;/bitFieldPropset>
+     &lt;/bitFieldProperties>
+     &lt;bitFieldValues>
+      &lt;bitFieldValueGroup>
+       &lt;bitFieldValue>0&lt;/bitFieldValue>
+       &lt;bitFieldValueDescription>No IRQ request.
+       &lt;/bitFieldValueDescription>
+      &lt;/bitFieldValueGroup>
+      &lt;bitFieldValueGroup>
+       &lt;bitFieldValue>1&lt;/bitFieldValue>
+       &lt;bitFieldValueDescription>IRQ event detected.
+       &lt;/bitFieldValueDescription>
+      &lt;/bitFieldValueGroup>&lt;/bitFieldValues>
+    &lt;/bitFieldBody>
+   &lt;/bitField>
+   
+   &lt;bitField id="bf2">
+    &lt;bitFieldName>IRQACK&lt;/bitFieldName>
+    &lt;bitFieldBriefDescription>IRQ Acknowledge
+    &lt;/bitFieldBriefDescription>
+    &lt;bitFieldBody>
+     &lt;bitFieldDescription>This write-only bit is used to 
+      acknowledge interrupt request events (write 1 to clear IRQF).
+      Writing 0 has no meaning or effect. Reads always return 0. 
+      If edge-and-level detection is selected (IRQMOD = 1), IRQF
+      cannot be cleared while the IRQ pin remains at its 
+      asserted level.&lt;/bitFieldDescription>
+     &lt;bitFieldProperties>
+      &lt;bitFieldPropset>
+       
+       &lt;bitWidth>1&lt;/bitWidth>
+       &lt;bitOffset>5&lt;/bitOffset>
+       &lt;bitFieldAccess>WO0&lt;/bitFieldAccess>
+       &lt;bitFieldRadix/>
+       &lt;bitFieldReset>
+        &lt;bitFieldResetValue>0&lt;/bitFieldResetValue>
+       &lt;/bitFieldReset>
+      &lt;/bitFieldPropset>
+     &lt;/bitFieldProperties>
+     &lt;bitFieldValues/>
+    &lt;/bitFieldBody>
+   &lt;/bitField>
+   
+   &lt;bitField id="bf1">
+    &lt;bitFieldName>IRQIE&lt;/bitFieldName>
+    &lt;bitFieldBriefDescription>IRQ Interrupt Enable
+    &lt;/bitFieldBriefDescription>
+    &lt;bitFieldBody>
+     &lt;bitFieldDescription>This read/write control bit determines 
+           whether IRQ events generate an interrupt request.
+      &lt;/bitFieldDescription>
+     &lt;bitFieldProperties>
+      &lt;bitFieldPropset>
+       
+       &lt;bitWidth>1&lt;/bitWidth>
+       &lt;bitOffset>6&lt;/bitOffset>
+       &lt;bitFieldAccess>RW&lt;/bitFieldAccess>
+       &lt;bitFieldRadix/>
+       &lt;bitFieldReset>
+        &lt;bitFieldResetValue>0&lt;/bitFieldResetValue>
+       &lt;/bitFieldReset>
+      &lt;/bitFieldPropset>
+     &lt;/bitFieldProperties>
+     &lt;bitFieldValues>
+      &lt;bitFieldValueGroup>
+       &lt;bitFieldValue>0&lt;/bitFieldValue>
+       &lt;bitFieldValueDescription>Interrupt request when IRQF 
+       set is disabled (use polling).
+       &lt;/bitFieldValueDescription>
+      &lt;/bitFieldValueGroup>
+      &lt;bitFieldValueGroup>
+       &lt;bitFieldValue>1&lt;/bitFieldValue>
+       &lt;bitFieldValueDescription>Interrupt requested 
+             whenever IRQF = 1.
+        &lt;/bitFieldValueDescription>
+      &lt;/bitFieldValueGroup>
+     &lt;/bitFieldValues>
+    &lt;/bitFieldBody>
+   &lt;/bitField>
+   
+   &lt;bitField id="bf0">
+    &lt;bitFieldName>IRQMOD&lt;/bitFieldName>
+    &lt;bitFieldBriefDescription>IRQ Detection Mode
+    &lt;/bitFieldBriefDescription>
+    &lt;bitFieldBody>
+     &lt;bitFieldDescription>This read/write control bit selects either 
+     edge-only detection or edge-and-level detection. 
+     &lt;/bitFieldDescription>
+     &lt;bitFieldProperties>
+      &lt;bitFieldPropset>
+       
+       &lt;bitWidth>1&lt;/bitWidth>
+       &lt;bitOffset>7&lt;/bitOffset>
+       &lt;bitFieldAccess>RW&lt;/bitFieldAccess>
+       &lt;bitFieldRadix/>
+       &lt;bitFieldReset>
+        &lt;bitFieldResetValue>0&lt;/bitFieldResetValue>
+       &lt;/bitFieldReset>
+      &lt;/bitFieldPropset>
+     &lt;/bitFieldProperties>
+     &lt;bitFieldValues>
+      &lt;bitFieldValueGroup>
+       &lt;bitFieldValue>0&lt;/bitFieldValue>
+       &lt;bitFieldValueDescription>IRQ event on falling 
+             edges only.
+       &lt;/bitFieldValueDescription>
+      &lt;/bitFieldValueGroup>
+      &lt;bitFieldValueGroup>
+       &lt;bitFieldValue>1&lt;/bitFieldValue>
+       &lt;bitFieldValueDescription>IRQ event on falling 
+             edges and low levels.
+       &lt;/bitFieldValueDescription>
+      &lt;/bitFieldValueGroup>
+     &lt;/bitFieldValues>
+    &lt;/bitFieldBody>
+   &lt;/bitField>
+  &lt;/register>
+ </codeblock>    </example>
+ <section id="register-contains">
+ <title>Contains</title>
+  <simpletable relcolwidth="3* 22*" keycol="1">
+   <sthead>
+    <stentry>Doctype<apiname></apiname></stentry>
+    <stentry>Content model</stentry>
+   </sthead>
+   <strow>
+    <stentry>register</stentry>
+    <stentry> <xref href="registerName.dita">registerName</xref>, then <xref href="registerNameMore.dita">registerNameMore</xref>, then <xref href="registerBody.dita">registerBody</xref>, then (<xref href="bitField.dita">bitField</xref> 0 or more))
+    </stentry>
+   </strow>
+  </simpletable>
+ </section>
+<section>
+ <title>Inheritance</title>
+ <p>- topic/topic reference/reference sidsc-register/register </p>
+</section> 
+<section id="attrs">       <title>Attributes</title>       <simpletable id="register_attr"
+relcolwidth="2* 2* 1* 2* 1*">
+<sthead>
+<stentry>Name</stentry>
+<stentry>Description</stentry>
+<stentry>Data Type</stentry>
+<stentry>Default Value</stentry>
+<stentry>Required?</stentry>
+</sthead>
+<strow conref="../common/commonLRdefs.dita#commonLRdefs/id">
+<stentry></stentry>
+<stentry></stentry>
+<stentry></stentry>
+<stentry></stentry>
+<stentry></stentry>
+</strow>
+<strow conref="../common/commonLRdefs.dita#commonLRdefs/conref-topic">
+<stentry></stentry>
+<stentry></stentry>
+<stentry></stentry>
+<stentry></stentry>
+<stentry></stentry>
+</strow>
+<strow conref="../common/commonLRdefs.dita#commonLRdefs/xmlnsditaarch">
+<stentry></stentry>
+<stentry></stentry>
+<stentry></stentry>
+<stentry></stentry>
+<stentry></stentry>
+</strow>
+ <strow conref="../common/commonLRdefs.dita#commonLRdefs/select-atts">
+  <stentry></stentry>
+  <stentry></stentry>
+  <stentry></stentry>
+  <stentry></stentry>
+  <stentry></stentry>
+ </strow>
+ <strow conref="../common/commonLRdefs.dita#commonLRdefs/localization-atts">
+  <stentry></stentry>
+  <stentry></stentry>
+  <stentry></stentry>
+  <stentry></stentry>
+  <stentry></stentry>
+ </strow>
+ <strow conref="../common/commonLRdefs.dita#commonLRdefs/DITAArchVersion">
+<stentry></stentry>
+<stentry></stentry>
+<stentry></stentry>
+<stentry></stentry>
+<stentry></stentry>
+</strow>
+<strow conref="../common/commonLRdefs.dita#commonLRdefs/classandout"><stentry/><stentry/><stentry/><stentry/><stentry/></strow>
+ <strow conref="../common/commonLRdefs.dita#commonLRdefs/domains">
+  <stentry></stentry>
+  <stentry></stentry>
+  <stentry></stentry>
+  <stentry></stentry>
+  <stentry></stentry>
+ </strow>
+</simpletable>     </section>
+</refbody>
+</reference>
