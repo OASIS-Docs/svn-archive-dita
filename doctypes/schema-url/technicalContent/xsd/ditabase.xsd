@@ -35,6 +35,7 @@
 	<xs:include schemaLocation="../../base/xsd/utilitiesDomain.xsd"/>
 	<xs:include schemaLocation="../../base/xsd/indexingDomain.xsd"/>
 	<xs:include schemaLocation="../../base/xsd/hazardstatementDomain.xsd"/>
+  	<xs:include schemaLocation="abbreviateDomain.xsd" />
 	<!--  ================ GROUP DEFINITIONS =====================  -->
 	<xs:include schemaLocation="referenceGrp.xsd"/>
 	<xs:include schemaLocation="taskGrp.xsd"/>
@@ -102,6 +103,12 @@
 				<xs:group ref="hazard-d-note"/>
 			</xs:choice>
 		</xs:group>
+    <xs:group name="term">
+      <xs:choice>
+        <xs:group ref="term"/>
+        <xs:group ref="abbrev-d-term"/>
+      </xs:choice>
+    </xs:group>
 	</xs:redefine>
 	<!--  ================ INFO TYPES =====================  -->
 	<xs:redefine schemaLocation="../../base/xsd/topicMod.xsd">
@@ -166,6 +173,7 @@
 	<xs:attributeGroup name="domains-att">
     <xs:attribute name="domains" type="xs:string" 
       default="(topic hazard-d) 
+		      (topic abbrev-d)
                       (topic hi-d) 
                       (topic indexing-d)
                       (topic sw-d) 
