@@ -126,11 +126,11 @@ action.</li><?Pub Caret 243?>
 - as with pushreplace, is the source element kept? What about the
 empty element with conaction="mark"?</draft-comment><draft-comment>Delete
 the empty one</draft-comment>--></section>
-<example><title>Example: pushing an element before the target</title><p>The
-following example pushes a step before "b" in the example.dita file
-shown above. <codeblock>  &lt;step conaction="pushbefore">&lt;cmd>Do this before B&lt;/cmd>&lt;/step>
-  &lt;step conaction="mark"
-        conref="example.dita#example/b"/></codeblock></p><p>The result
+<example><title>Example: pushing an element before the target</title><p>The following example pushes a step before "b" in the example.dita file shown above.
+        <codeblock>&lt;step conaction="pushbefore">&lt;cmd>Do this before B&lt;/cmd>&lt;/step>
+<ph rev="DITA1.2-errata">&lt;step conaction="mark" conref="example.dita#example/b">
+  &lt;cmd/>
+&lt;/step></ph></codeblock></p><p>The result
 contains the pushed step element before "b".<codeblock>&lt;task id="example" xml:lang="en">
   &lt;title>Example topic&lt;/title>
   &lt;taskbody>
@@ -142,11 +142,12 @@ contains the pushed step element before "b".<codeblock>&lt;task id="example" xml
     &lt;/steps>
   &lt;/taskbody>
 &lt;/task></codeblock></p></example>
-<example><title>Example: pushing an element after the target</title><p>Pushing
-an element after a target is exactly the same as pushing before, except
-that the order of the "mark" element and the pushed element are reversed.<codeblock>  &lt;step conaction="mark"
-        conref="example.dita#example/b"/>
-  &lt;step conaction="pushafter">&lt;cmd>Do this AFTER B&lt;/cmd>&lt;/step>
+<example><title>Example: pushing an element after the target</title><p>Pushing an element after a target is exactly the same as pushing before, except that the order of
+        the "mark" element and the pushed element are
+        reversed.<codeblock><ph rev="DITA1.2-errata">&lt;step conaction="mark" conref="example.dita#example/b">
+  &lt;cmd/>
+&lt;/step></ph>
+&lt;step conaction="pushafter">&lt;cmd>Do this AFTER B&lt;/cmd>&lt;/step>
 </codeblock></p><p>In this case the resulting document has the pushed
 content after step b:<codeblock>&lt;task id="example" xml:lang="en">
   &lt;title>Example topic&lt;/title>
