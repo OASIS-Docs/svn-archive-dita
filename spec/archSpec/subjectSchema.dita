@@ -29,18 +29,18 @@
   <section>
    <title>Defining a list of controlled values</title>
    <p>A specialized DITA map, &lt;subjectScheme> is used to define a collection of controlled
-    values. Each controlled value is defined using a specialized topic reference, called
-    &lt;subjectdef>. The &lt;subjectdef> is used to define both a category and a list of controlled
-    values. The top-level &lt;subjectdef> defines the category and the children define the
-    controlled values. The following example illustrates the use of &lt;subjectdef> to define
-    controlled values for a group of
-    users:<codeblock>&lt;subjectScheme>
+                values. Each controlled value is defined using a specialized topic reference, called
+                &lt;subjectdef>. The &lt;subjectdef> is used to define both a category and a list of
+                controlled values. The top-level &lt;subjectdef> defines the category and the
+                children define the controlled values. The following example illustrates the use of
+                &lt;subjectdef> to define controlled values for a group of
+                users:<codeblock>&lt;subjectScheme>
 &lt;!-- Pull in a scheme that defines audience user values -->
     &lt;subjectdef keys="users">
-        &lt;subjectdef keys="therapist">
-        &lt;subjectdef keys="oncologist">
-        &lt;subjectdef keys="radiationphysicist">
-        &lt;subjectdef keys="radiologist">
+        &lt;subjectdef keys="therapist"/>
+        &lt;subjectdef keys="oncologist"/>
+        &lt;subjectdef keys="radiationphysicist"/>
+        &lt;subjectdef keys="radiologist"/>
     &lt;/subjectdef>
 
  &lt;!-- Define an enumeration of the audience attribute, equal to
@@ -49,29 +49,30 @@
      &lt;enumerationdef>
          &lt;attributedef name="audience"/>
          &lt;subjectdef keyref="users"/>
-     &lt;/enumerationdef>...
+     &lt;/enumerationdef>
 &lt;/subjectScheme></codeblock></p>
    <p>Within the &lt;subjectdef> element<ul>
      <li>&lt;navtitle> can provide a more readable value name</li>
      <li>&lt;shortdesc> within &lt;topicmeta> can provide a definition</li>
     </ul></p>
    <p>An enumeration may be defined with hierarchical levels by nesting subject definitions. If
-    filtering or flagging excludes "therapist" and does not explicity identify "novice", processing
-    should apply filtering to all subsets of therapist. If filtering includes "novice" but does not
-    explicity exclude "therapist", processing should include the general therapist content because
-    it applies to "novice". If flagging explicity includes "therapist" but is not set explicity for
-    "novice", processing should apply the "therapist" flag to the "novice" content as a special type
-    of
-    therapist.<codeblock>&lt;subjectScheme>
+                filtering or flagging excludes "therapist" and does not explicity identify "novice",
+                processing should apply filtering to all subsets of therapist. If filtering includes
+                "novice" but does not explicity exclude "therapist", processing should include the
+                general therapist content because it applies to "novice". If flagging explicity
+                includes "therapist" but is not set explicity for "novice", processing should apply
+                the "therapist" flag to the "novice" content as a special type of
+                therapist.<codeblock>&lt;subjectScheme>
     &lt;subjectdef keys="users">
         &lt;subjectdef keys="therapist">
             &lt;subjectdef keys="novice"/>
             &lt;subjectdef keys="expert"/>
         &lt;/subjectdef>
-        &lt;subjectdef keys="oncologist">
-        &lt;subjectdef keys="physicist">
-        &lt;subjectdef keys="radiologist">
-    &lt;/subjectdef></codeblock></p>
+        &lt;subjectdef keys="oncologist"/>
+        &lt;subjectdef keys="physicist"/>
+        &lt;subjectdef keys="radiologist"/>
+    &lt;/subjectdef>
+&lt;/subjectScheme></codeblock></p>
    <p>The &lt;subjectdef> element can use an @href attribute to refer to a more detailed definition
     of the subject. For example, the value of "oncologist" could refer to an encyclopedia entry that
     describes the oncologist role in
@@ -162,32 +163,33 @@
     advantage of some optional elements in the scheme. Most of these optional elements make it
     possible to specify more precise relationships among subjects.</p>
    <p>The &lt;hasNarrower>, &lt;hasPart>, &lt;hasKind>, &lt;hasInstance>, and &lt;hasRelated>
-    elements specify the kind of relationship in a hierarchy between a container subject and its
-    contained subjects. The following example defines San Francisco as an instance of a city but a
-    geographic part of
-    California.<codeblock>&lt;subjectScheme>
-  &lt;hasInstance>
-    &lt;subjectdef keys="city" navtitle="City">
-       &lt;subjectdef keys="la" navtitle="Los Angeles"/>
-       &lt;subjectdef keys="nyc" navtitle=New York City"/>
-       &lt;subjectdef keys="sf" navtitle="San Francisco">
-    &lt;/subjectdef>
-    &lt;subjectdef keys="state" navtitle="State">
-       &lt;subjectdef keys="ca" navtitle="California"/>
-       &lt;subjectdef keys="ny" navtitle=New York"/>
-    &lt;/subjectdef>
-   &lt;/hasInstance>
-   &lt;hasPart>
-      &lt;subjectdef keys="place" navtitle="Place">
-        &lt;subjectdef keys="ca">
-          &lt;subjectdef keys="la">
-          &lt;subjectdef keys="sf">
-      &lt;/subjectdef>
-      &lt;subjectdef keys="ny">
-         &lt;subjectdef keys="nyc">
-      &lt;/subjectdef>
+                elements specify the kind of relationship in a hierarchy between a container subject
+                and its contained subjects. The following example defines San Francisco as an
+                instance of a city but a geographic part of
+                California.<codeblock>&lt;subjectScheme>
+    &lt;hasInstance>
+        &lt;subjectdef keys="city" navtitle="City">
+            &lt;subjectdef keys="la" navtitle="Los Angeles"/>
+            &lt;subjectdef keys="nyc" navtitle="New York City"/>
+                &lt;subjectdef keys="sf" navtitle="San Francisco"/>
+            &lt;/subjectdef>
+            &lt;subjectdef keys="state" navtitle="State">
+                &lt;subjectdef keys="ca" navtitle="California"/>
+                &lt;subjectdef keys="ny" navtitle="New York"/>
+                &lt;/subjectdef>
+    &lt;/hasInstance>
+    &lt;hasPart>
+        &lt;subjectdef keys="place" navtitle="Place">
+            &lt;subjectdef keys="ca">
+                &lt;subjectdef keys="la"/>
+                &lt;subjectdef keys="sf"/>
+            &lt;/subjectdef>
+            &lt;subjectdef keys="ny">
+                &lt;subjectdef keys="nyc"/>
+            &lt;/subjectdef>
+         &lt;/subjectdef>
     &lt;/hasPart>
- &lt;/subjectScheme></codeblock></p>
+&lt;/subjectScheme></codeblock></p>
    <p>Sophisticated tools can use this scheme to associate content about San Francisco with related
     content about other California places or with related content about other cities (depending on
     the interests of the current user).</p>
