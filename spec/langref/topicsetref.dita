@@ -1,5 +1,4 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!--Arbortext, Inc., 1988-2009, v.4002-->
 <!DOCTYPE reference PUBLIC "-//OASIS//DTD DITA Reference//EN"
  "reference.dtd">
 <?Pub Sty _display FontColor="red"?>
@@ -38,28 +37,30 @@ model information is located here: <xref
 keyref="topicsetref-contained-by"></xref></p></section>
 <section id="inheritance" otherprops="inheritance"><title>Inheritance</title><p>+
 map/topicref mapgroup-d/topicsetref </p></section>
-<example id="example"><title>Example</title><fig><title>Reusable chunk
-of information in a ditamap</title>
-<p>The following &lt;topicset> groups several topics that together
-make up an overview of SQL.</p>
-<codeblock>&lt;topicset id="sqlbasics" href="sqlOverview.dita">
+<example id="example"><title>Example</title>
+<p rev="DITA1.2-errata">The <filepath>sql-tutorial.ditamap</filepath> file contains a &lt;topicset>
+element that groups together several topics that collectively comprise an overview of SQL.<fig>
+<title>DITA map that contains a &lt;topicset> element</title>
+<codeblock>&lt;!-- Excerpt from sql-tutorial.ditamap -->
+&lt;topicset id="sqlbasics" href="sqlOverview.dita">
   &lt;topicref href="sqlSelection.dita"/>
   &lt;topicref href="sqlJoin.dita"/>
   &lt;topicref href="sqlFilter.dita"/>
   &lt;!-- ... -->
 &lt;/topicset></codeblock>
-</fig><fig><title>&lt;topicsetref> element that reuses the chunk from
-within the same map</title>
-<p>In this case, another map includes the entire set of SQL Basics
-together with content related to programming with JDBC.</p>
+</fig></p>
+<p rev="DITA1.2-errata">Another map can include that topic set, in addition to content related to
+programming with JDBC.<fig>
+<title>DITA map that  contains a &lt;topicsetref> element</title>
 <codeblock>&lt;topichead navtitle="Mastering JDBC">
-  <b>&lt;topicsetref href="#sqlbasics"/></b>
+  <b>&lt;topicsetref href="sql-tutorial.ditamap#sqlbasics"/></b>
   &lt;topicref href="jdbcPrepare.dita"/>
   &lt;!-- ... -->
 &lt;/topichead></codeblock>
-</fig><fig><title>Result of the reuse</title>
-<p>A reader of the JDBC information will see the content integrated
-as a single unit.</p><?Pub Caret -1?>
+</fig></p>
+<p>A reader of the JDBC information will see the content integrated as a single unit.<fig>
+<title>Result of the reuse</title>
+<?Pub Caret -1?>
 <codeblock>&lt;topichead navtitle="Mastering JDBC">
   &lt;topicset id="sqlbasics" href="sqlOverview.dita">
     &lt;topicref href="sqlSelection.dita"/>
@@ -70,7 +71,7 @@ as a single unit.</p><?Pub Caret -1?>
   &lt;topicref href="jdbcPrepare.dita"/>
   &lt;!-- ... -->
 &lt;/topichead></codeblock>
-</fig></example>
+</fig></p></example>
 <section id="attributes"><title>Attributes</title><simpletable
 id="attribute_table" relcolwidth="2* 3* 1* 1* 1*">
 <sthead>
