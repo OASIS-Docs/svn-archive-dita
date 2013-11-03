@@ -90,20 +90,20 @@ example, consider the following code snippets:</p><fig><title><filepath>test-2.d
     &lt;topicref href="b-2.dita"/>
 &lt;/map>
 </codeblock>
-</fig><p>When <filepath>test-2.ditamap</filepath> is processed, the
-following behaviour occurs:<ul>
-<li>Because the &lt;shortdesc> element does not cascade, it does not
-apply to the DITA topics that are referenced in <filepath>a.ditamap</filepath>.</li>
-<li>Because the &lt;audience> element cascades, the &lt;audience>
-element in the reference to <filepath>b.ditamap</filepath> combines
-with the &lt;audience> attribute that is already specified at the
-top level of that map. The result is that the <filepath>b-1.dita</filepath> topic
-and <filepath>b-2.dita</filepath> topic are processed as if they each
-contained the following child &lt;topicmeta> element:<codeblock>&lt;topicmeta>
+</fig><p>When <filepath>test-2.ditamap</filepath> is processed, the following behavior occurs:<ul>
+                    <li>Because the &lt;shortdesc> element does not cascade, it does not apply to
+                        the DITA topics that are referenced in <filepath>a.ditamap</filepath>.</li>
+                    <li>Because the &lt;audience> element cascades, the &lt;audience> element in the
+                        reference to <filepath>b.ditamap</filepath> combines with the &lt;audience>
+                        attribute that is already specified at the top level of that map. The result
+                        is that the <filepath>b-1.dita</filepath> topic and
+                            <filepath>b-2.dita</filepath> topic are processed as if they each
+                        contained the following child &lt;topicmeta>
+                        element:<codeblock>&lt;topicmeta>
     &lt;audience type="programmer"/>
     &lt;audience type="writer"/>
 &lt;/topicmeta></codeblock></li>
-</ul></p><note>It is possible that a specialization might define metadata
+                </ul></p><note>It is possible that a specialization might define metadata
 that should replace rather than add to metadata in the referenced
 map, but DITA (by default) does not currently support this behavior.</note></section>
 <section id="roles"><title>Cascading of roles in specialized maps</title><p>When
@@ -125,20 +125,20 @@ When the &lt;chapter> element references a branch in another map,
 it supplies a role of "chapter" for that branch. In effect, the @class
 attribute for &lt;chapter> ("- map/topicref bookmap/chapter ") cascades
 to the top-level topicref in the nested map, although it does not
-cascade any further.</p><p>Alternatively, the &lt;mapref> element
-in the "mapgroup" domain  is a convenience element; the top-level &lt;topicref>
-elements in the map referenced by a &lt;mapref> element <keyword>must
-not</keyword> be processed as if they are &lt;mapref> elements. The
-@class attribute from the &lt;mapref> element ("+ map/topicref mapgroup-d/mapref
-") does not cascade to the referenced map.</p><p>In some cases, preserving
-the role of the referencing element might result in out-of-context
-content. For example, a &lt;chapter> element that references a bookmap
-might pull in &lt;part> elements that contain nested &lt;chapter>
-elements. Treating the &lt;part> element as a &lt;chapter> will result
-in a chapter that nests other chapters, which is not valid in bookmap
-and may not be understandable by processors. The result is implementation
-specific; processors may or may not choose to treat this as an error,
-issue a warning, or simply assign new roles to the problematic elements.</p></section>
+cascade any further.</p><p>Alternatively, the &lt;mapref> element in the "mapgroup" domain is a convenience element; the
+                top-level &lt;topicref> elements in the map referenced by a &lt;mapref> element
+                    <term outputclass="OASIS-legal" rev="legal-terminology">must not</term> be
+                processed as if they are &lt;mapref> elements. The @class attribute from the
+                &lt;mapref> element ("+ map/topicref mapgroup-d/mapref ") does not cascade to the
+                referenced map.</p><p>In some cases, preserving the role of the referencing element might result in out-of-context
+                content. For example, a &lt;chapter> element that references a bookmap might pull in
+                &lt;part> elements that contain nested &lt;chapter> elements. Treating the &lt;part>
+                element as a &lt;chapter> will result in a chapter that nests other chapters, which
+                is not valid in bookmap and might not be understandable by processors. The result is
+                implementation specific; processors <term outputclass="OASIS-legal"
+                    rev="legal-terminology">may</term> or <term outputclass="OASIS-legal"
+                    rev="legal-terminology">may not</term> choose to treat this as an error, issue a
+                warning, or simply assign new roles to the problematic elements.</p></section>
 <example><title>Example of cascading roles between maps</title><p>Consider
 the scenario of a &lt;chapter> element that references a DITA map.
 This scenario could take several forms:<dl><dlentry>
@@ -157,9 +157,10 @@ element.</dd>
 </dlentry><dlentry>
 <dt>Referenced map contains a single &lt;part> element, with nested
 &lt;chapter> elements.</dt>
-<dd>The &lt;part> element is processed as it were a chapter element.
-Nested &lt;chapter> elements may not be understandable by processors;
-applications may recover as described above.</dd>
+<dd>The &lt;part> element is processed as it were a chapter element. Nested &lt;chapter> elements
+                            may not be understandable by processors; applications <term
+                                outputclass="OASIS-legal" rev="legal-terminology">may</term> recover
+                            as described above.</dd>
 </dlentry><dlentry>
 <dt>&lt;chapter> element references a single &lt;topicref> element
 rather than a map</dt>
