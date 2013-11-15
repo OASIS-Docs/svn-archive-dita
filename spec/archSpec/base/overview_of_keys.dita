@@ -2,9 +2,9 @@
 <!DOCTYPE concept PUBLIC "-//OASIS//DTD DITA Concept//EN" "concept.dtd">
 <concept id="overview_of_keys">
     <title>Overview of keys</title>
-    <shortdesc>To use key references, one must understand how keys are defined and bound to
-        resources, how a map hierarchy establishes a key space, and the interaction of keys with
-        conditional processing.</shortdesc>
+    <shortdesc>To use key references, <ph rev="terminology">it is important to</ph> understand how
+        keys are defined and bound to resources, how a map hierarchy establishes a key space, and
+        how keys interact with conditional processing.</shortdesc>
     <conbody>
         <section>
             <title>Key definition</title>
@@ -55,21 +55,23 @@
         <section>
             <title>Keys and conditional processing </title>
             <p>The effective keys for a map might be affected by conditional processing (filtering).
-                Processors <term>should</term> perform conditional processing before determining
-                effective key definitions. However, processors <term>may</term> determine effective
-                key bindings before filtering. Consequently, different processors might produce
-                different effective bindings for the same map when there are key definitions that
-                might be filtered out based on their select attributes.</p>
-            <p>If filtering is not done first, the same root map may result in different effective
-                key spaces for different sets of conditions. For processors that provide sets of
-                available keys within an information set, such as authoring support systems, keys
-                may need to be associated with the conditions specified on their key definitions.
-                For example, given a map that defines the key "os-name" twice with different
-                conditions, an author may need to know both that the key has two possible bindings
-                within the key space and what the conditions are under which those bindings are
-                effective. It also means that processors might need both a root map and a set of
-                active conditions (for example, a DITAVAL document) in order to correctly determine
-                the effective key space.</p>
+                Processors <term outputclass="OASIS-terminology">should</term> perform conditional
+                processing before determining effective key definitions. However, processors <term
+                    outputclass="OASIS-terminology">may</term> determine effective key bindings before
+                filtering. Consequently, different processors might produce different effective
+                bindings for the same map when there are key definitions that might be filtered out
+                based on their select attributes.</p>
+            <p>If filtering is not done first, the same root map <ph rev="terminology">might</ph>
+                result in different effective key spaces for different sets of conditions. For
+                processors that provide sets of available keys within an information set, such as
+                authoring support systems, keys <ph rev="terminology">might</ph> need to be
+                associated with the conditions specified on their key definitions. For example,
+                given a map that defines the key "os-name" twice with different conditions, an
+                author <ph rev="terminology">might</ph> need to know both that the key has two
+                possible bindings within the key space and what the conditions are under which those
+                bindings are effective. It also means that processors might need both a root map and
+                a set of active conditions (for example, a DITAVAL document) in order to correctly
+                determine the effective key space.</p>
             <p>A relative URI reference in a key definition is resolved relative to the base URI
                 established for the location of the key definition rather than relative to the
                 various locations of references using the key.</p>
@@ -80,12 +82,12 @@
                 definition is the effective definition for a given key if it is the first, in
                 document order, within the map document that contains it, and is the first in the
                 map tree in breadth-first order. It is not an error for the same key name to be
-                defined more than once within a map or map tree, and duplicate key definitions
-                    <keyword>should</keyword> be ignored without warning. </p>
-            <note>A given &lt;topicref> element that defines more than one key may be the effective
-                definition for some of its keys but not for others. It is the duplicate binding of a
-                key name to its definition that is ignored, not the key-defining topic reference as
-                a whole.</note>
+                defined more than once within a map or map tree, and duplicate key definitions <term
+                    outputclass="OASIS-terminology">should</term> be ignored without warning. </p>
+            <note>A given &lt;topicref> element that defines more than one key <ph rev="terminology"
+                    >might</ph> be the effective definition for some of its keys but not for others.
+                It is the duplicate binding of a key name to its definition that is ignored, not the
+                key-defining topic reference as a whole.</note>
             <p>Key definitions are not scoped by the map document within which they occur or by the
                 element hierarchy of their containing map document. Keys do not have to be declared
                 before they are referenced. The key space is effective for the entire document, so

@@ -19,45 +19,41 @@
     * Edited "The @dir attribute" section-->
 <reference id="diratt" xml:lang="en-US">
  <title>The dir attribute</title>
- <!--<shortdesc>While most languages are written in text where characters
-        flow from left to right, some languages, including Hebrew and Arabic,
-        are read from right to left. However, numbers and other content in
-        these languages may be written left to right. Also, a multilingual
-        document containing, for example, English and Hebrew, contains some
-        text that flows left to right and other text that flows right to left. </shortdesc>-->
- <shortdesc>The dir attribute provides direction about how processors should render bidirectional
-  text. Languages such as Arabic, Hebrew, Farsi, Urdu, and Yiddish have text written from right to
-  left. Numerics and embedded sections of Western language text, however, are written from left to
-  right. Some multilingual documents also contain a mixture of text segments in two directions. This
-  attribute specifies how such text should be rendered to a reader.</shortdesc>
+ <shortdesc>The dir attribute provides direction about how processors render bidirectional text.
+    Languages such as Arabic, Hebrew, Farsi, Urdu, and Yiddish have text written from right to left.
+    Numerics and embedded sections of Western language text, however, are written from left to
+    right. Some multilingual documents also contain a mixture of text segments in two directions.
+    This attribute specifies how such text is rendered to a reader.</shortdesc>
  <refbody>
   <section>
-   <!--What editorial conventions should we use for attribute values? -->
-   <!--Recommend no @ sign -->
    <p>Bidirectional text processing is controlled by several factors:<ul>
-     <li>The xml:lang attribute may be used to identify text that requires bidirectional
-      rendering. The Unicode Bidirectional algorithm provides the means to properly identify western
-      content in mixed text.
-      <!-- The dir attribute is either set on the root element "or determined by the
+     <li>The xml:lang attribute <term rev="terminology">can</term> be used to identify text that
+            requires bidirectional rendering. The Unicode Bidirectional algorithm provides the means
+            to properly identify western content in mixed text.
+            <!-- The dir attribute is either set on the root element "or determined by the
  Unicode directionality properties of the content" (Elliot's phrasing, which
  needs polishing; replaced "or, when not set, assumed by the processing
  application." ) --></li>
-     <li>The dir attribute may be set on the root element,<ph> in combination with the
-       xml:lang attribute</ph>. <ph>For example, to correctly set in a web browser a text
-       in Arabic with embedded English content, the root element should be set with xml:lang="ar"
-       and dir="rtl". All text, including punctuation marks, will be set correctly. </ph></li>
-     <li>The dir attribute may be set to either "ltr" or "rtl" on an element in the
-       document.<draft-comment>JTH: 21 Sept 2009; changed dir values to all uppercase to conform
-       with the reference below.</draft-comment><draft-comment>RDA 29 Jan 2010: changed back to
-       lower case to conform with the DTD (upper case values are invalid in DITA content). Also
-       added quotes to further clarify that these are attribute
-      values.</draft-comment><!-- [JTH: 21 September 2009] "The specified direction overrides the Unicode bidirectional algorithm 
+     <li>The dir attribute <term rev="terminology">can</term> be set on the root element, in
+            combination with the xml:lang attribute. <ph>For example, to correctly set in a web
+              browser a text in Arabic with embedded English content, the root element <term
+                rev="terminology" outputclass="OASIS-terminology">should</term> be set with
+              xml:lang="ar" and dir="rtl". All text, including punctuation marks, will be set
+              correctly. </ph></li>
+     <li>The dir attribute <term rev="terminology">can</term> be set to either "ltr" or "rtl" on an
+            element in the document.<draft-comment>JTH: 21 Sept 2009; changed dir values to all
+              uppercase to conform with the reference below.</draft-comment><draft-comment>RDA 29
+              Jan 2010: changed back to lower case to conform with the DTD (upper case values are
+              invalid in DITA content). Also added quotes to further clarify that these are
+              attribute
+            values.</draft-comment><!-- [JTH: 21 September 2009] "The specified direction overrides the Unicode bidirectional algorithm 
  only on neutral Unicode characters (spaces, punctuation, and digits, 
  for example) in the content of the element. 
  When the @dir attribute is set to either "ltr" or "rtl", strongly typed 
  Unicode characters are not overridden." --></li>
-     <li>The dir attribute may be set to either "lro" or "rlo" on an element in the document.
-      <!-- [JTH:21 September 2009] see above. "The specified direction overrides the Unicode bidirectional
+     <li>The dir attribute <term rev="terminology">can</term> be set to either "lro" or "rlo" on an
+            element in the document.
+            <!-- [JTH:21 September 2009] see above. "The specified direction overrides the Unicode bidirectional
  algorithm on all Unicode characters in the content of the element." --></li>
     </ul></p>
    <p>The Unicode bidirectional algorithm positions the punctuation correctly for a given language.
@@ -76,9 +72,11 @@
     inferred from the example that uses the &lt;bdo> element, a now-deprecated W3C mechanism for
     overriding the entire Unicode bidirectional algorithm.</p>
    <p>Note that properly written mixed text does not need any special markers. The Unicode
-    bidirectional algorithm is sufficient. However, some rendering systems may need directions for
-    displaying bidirectional text, such as Arabic, properly. For example, the Apache FOP tool may
-    not render Arabic properly unless the left-to-right and right-to-left indicators are used.</p>
+        bidirectional algorithm is sufficient. However, some rendering systems <keyword
+          rev="terminology">might</keyword> need directions for displaying bidirectional text, such
+        as Arabic, properly. For example, the Apache FOP tool <keyword rev="terminology"
+          >might</keyword> not render Arabic properly unless the left-to-right and right-to-left
+        indicators are used.</p>
   </section>
   <section>
    <title>Recommended usage</title>
@@ -87,35 +85,41 @@
    <p>In general text, the Unicode Bidirectional algorithm, as specified by the xml:lang attribute
     together with the dir attribute, provides for various levels of bidirectionality, as follows:<ul
      id="ul_2e2dcdcf-9265-4f9e-b49b-a67af4e4a94c">
-     <li rev="">Directionality is either explicitly specified <ph>via the xml:lang
-       attribute in combination with the dir attribute</ph> on the highest level element (topic or
-      derived peer for topics, map for ditamaps) or assumed by the processing application. If used,
-      it is recommended to specify the dir attribute on the highest level element in the topic or
-      document element of the map. </li>
+     <li rev="">Directionality is either explicitly specified via the xml:lang attribute in
+            combination with the dir attribute on the highest level element (topic or derived peer
+            for topics, map for ditamaps) or assumed by the processing application. If used,
+            <!--it is recommended to specify--> the dir attribute <term
+              outputclass="OASIS-terminology" rev="terminology">should</term> be specified on the
+            highest level element in the topic or document element of the map. </li>
      <li>When embedding a right-to-left text run inside a left-to-right text run (or vice-versa),
-      the default direction <ph>may</ph> provide incorrect results based on the rendering
-      mechanism, especially if the embedded text run includes punctuation that is located at one end
-      of the embedded text run. Unicode defines spaces and punctuation as having neutral
-      directionality and defines directionality for these neutral characters when they appear
-      between characters having a strong directionality (most characters that are not spaces or
-      punctuation). While the default direction is often sufficient to determine the correct
-      directionality of the language, sometimes it renders the characters incorrectly (for example,
-      a question mark at the end of a Hebrew question may appear at the beginning of the question
-      instead of at the end or a parenthesis may render incorrectly). To control this behavior, the
-      dir attribute is set to "ltr" or "rtl" as needed, to ensure that the desired direction is
-      applied to the characters that have neutral bidirectionality. The "ltr" and "rtl" values
-      override only the neutral characters (e.g. spaces and punctuation), not all Unicode
-      characters. <note>Problems with Unicode rendering may be caused by the rendering mechanism.
-       The problems are not due to the XML markup itself. </note></li>
-     <li>Sometimes you may want to override the default directionality for strongly bidirectional
-      characters. Overrides are done using the "lro" and "rlo" values, which overrides the Unicode
-      Bidirectional algorithm. This override forces a direction on the contents of the element.
-      These override attributes give the author a brute force way of setting the directionality
-      independent of the Unicode Bidirectional algorithm. The gentler "ltr" and "rtl" values have a
-      less radical effect, only affecting punctuation and other so-called neutral characters. </li>
+            the default direction <ph rev="terminology">might</ph> provide incorrect results based
+            on the rendering mechanism, especially if the embedded text run includes punctuation
+            that is located at one end of the embedded text run. Unicode defines spaces and
+            punctuation as having neutral directionality and defines directionality for these
+            neutral characters when they appear between characters having a strong directionality
+            (most characters that are not spaces or punctuation). While the default direction is
+            often sufficient to determine the correct directionality of the language, sometimes it
+            renders the characters incorrectly (for example, a question mark at the end of a Hebrew
+            question <ph rev="terminology">might</ph> appear at the beginning of the question
+            instead of at the end or a parenthesis <ph rev="terminology">might</ph> render
+            incorrectly). To control this behavior, the dir attribute is set to "ltr" or "rtl" as
+            needed, to ensure that the desired direction is applied to the characters that have
+            neutral bidirectionality. The "ltr" and "rtl" values override only the neutral
+            characters (for example, spaces and punctuation), not all Unicode characters.
+              <note>Problems with Unicode rendering <ph rev="terminology">can</ph> be caused by the
+              rendering mechanism. The problems are not due to the XML markup itself. </note></li>
+     <li>Sometimes you <ph rev="terminology">might</ph> want to override the default directionality
+            for strongly bidirectional characters. Overrides are done using the "lro" and "rlo"
+            values, which overrides the Unicode Bidirectional algorithm. This override forces a
+            direction on the contents of the element. These override attributes give the author a
+            brute force way of setting the directionality independent of the Unicode Bidirectional
+            algorithm. The gentler "ltr" and "rtl" values have a less radical effect, only affecting
+            punctuation and other so-called neutral characters. </li>
     </ul></p>
-   <p>For most authoring needs, the "ltr" and "rtl" values are sufficient. Only when the desired
-    effect cannot be achieved using these values, should the override values be used. </p>
+   <p>For most authoring needs, the "ltr" and "rtl" values are sufficient.
+          <!--Only when the desired effect cannot be achieved using these values, should the override values be used. --><ph
+          rev="terminology">Use the override values only when you cannot achieve the desired effect
+          using the the "ltr" and "rtl" values.</ph></p>
    <!-- [JTH: 21 Sept 2009] This comment appears to be seriously out of date.
                 <p>While the Unicode standard includes hidden markers for directionality without the
                 need for markup, these markers should not be used. It is strongly recommended to
@@ -162,15 +166,12 @@
             Explorer as well. This isnâ•˙t a certainty, however. Each case should
             be tested and confirmed by qualified individuals. </p>-->
    <p>Applications that process DITA documents, whether at the authoring, translation, publishing,
-    or any other stage, should fully support the Unicode bidirectional algorithm to correctly
-    implement the script and directionality for each language used in the document.
-    <!-- [JTH: 21 Sept 2009 This sentence is out of date and no longer applies. "The recommended practice is to write all directionality
- markers via XML markup and not to use the Unicode Bidirectional markers. When
- reading XML markup that embeds the Unicode Bidirectional markers, the author
- should be asked if these markers should be replaced with markup when the
- document is saved. --></p>
-   <p>Applications should ensure every highest level topic element and the root map element
-    explicitly assign the dir attribute, as well as the xml:lang attribute. </p>
+        or any other stage, <term rev="terminology" outputclass="OASIS-terminology">should</term>
+        fully support the Unicode bidirectional algorithm to correctly implement the script and
+        directionality for each language used in the document.</p>
+   <p>Applications <term rev="terminology" outputclass="OASIS-terminology">should</term> ensure
+        every highest level topic element and the root map element explicitly assign the dir
+        attribute, as well as the xml:lang attribute. </p>
   </section>
  </refbody>
 </reference>
