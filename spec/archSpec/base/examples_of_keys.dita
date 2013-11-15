@@ -338,5 +338,111 @@ submap-02.ditamap:
                         is no target and no link text.</p></li>
             </ol>
         </section>
+        <section rev="DITA1.3 proposal-13004">
+            <title>Topic reuse with varying key behavior</title>
+            <p>In this example, the “oil change” procedures for Tractor X and Tractor Y are similar
+                enough to reuse the same topic for both, but the name of the product is included in
+                the title via <codeph>keyref</codeph>. In the map below, the topic
+                    <filepath>common/oilchange.dita</filepath> is referenced twice. Each reference
+                is wrapped within a <codeph>topicgroup</codeph> that defines a key scope, and each
+                scope has its own definition of the <codeph>ProductName</codeph> key.</p>
+            <codeblock>&lt;map xml:lang="en">
+  &lt;title>Equipment Oil Change Procedures&lt;/title>
+
+  &lt;topicgroup keyscope="Tractor-X">
+    &lt;keydef keys="ProductName">
+      &lt;topicmeta>
+        &lt;linktext>Tractor X&lt;/linktext>
+      &lt;/topicmeta>
+    &lt;/keydef>
+    &lt;topicref href="common/oilchange.dita"/>
+  &lt;/topicgroup>
+
+  &lt;topicgroup keyscope="Tractor-Y">
+    &lt;keydef keys="ProductName">
+      &lt;topicmeta>
+        &lt;linktext>Tractor Y&lt;/linktext>
+      &lt;/topicmeta>
+    &lt;/keydef>
+    &lt;topicref href="common/oilchange.dita"/>
+  &lt;/topicgroup>
+
+&lt;/map></codeblock>
+            <codeblock>&lt;task id="oilchange" xml:lang="en">
+  &lt;title>Changing the Oil on the &lt;ph keyref="ProductName"/>&lt;/title>
+  &lt;!-- etc. -->
+&lt;/task></codeblock>
+        </section>
+        <section rev="DITA1.3 proposal-13004">
+            <title>Combination of standalone maps with their own key spaces</title>
+            <codeblock>&lt;map xml:lang="en">
+  &lt;title>Training Courses&lt;/title>
+  &lt;mapref href="course-1.ditamap" keyscope="course-1"/>
+  &lt;mapref href="course-2.ditamap" keyscope="course-2"/>
+  &lt;mapref href="course-3.ditamap" keyscope="course-3"/>
+  &lt;topicref keys="summary" href="omnibus-summary.dita"/>
+&lt;/map></codeblock>
+            <p>This map combines three standalone maps, each with its own set of keys. Each of the
+                    <codeph>mapref</codeph> elements is marked with a <codeph>keyscope</codeph>
+                attribute, meaning that the key definitions within the referenced maps will be
+                confined to those sub-structures.</p>
+            <p>Since the <codeph>summary</codeph> key is defined in this map as part of the implicit
+                root scope, and keys defined in parent scopes override those in child scopes, its
+                definition overrides any conflicting definition of <codeph>summary</codeph> in any
+                of the referenced maps.</p>
+        </section>
+        <section rev="DITA1.3 proposal-13004">
+            <title>Examples of scope-qualified key references</title>
+            <codeblock>&lt;map xml:lang="en">
+  &lt;title>Scoped Key Example&lt;/title>
+  &lt;topicgroup <b>keyscope="scope-1"</b>>
+    <b>&lt;keydef keys="key-1" href="topic-1.dita" /></b>
+
+    &lt;!-- This topicref will refer to topic-1.dita.
+         This key is defined in this scope. -->
+    &lt;topicref keyref="key-1" />
+
+    &lt;!-- This topicref will also refer to topic-1.dita.
+         This key is inherited from the root scope. -->
+    &lt;topicref keyref="scope-1.key-1" />
+
+    &lt;!-- This topicref will refer to topic-2.dita.
+         This key is inherited from the root scope. -->
+    &lt;topicref keyref="scope-2.key-1" />
+  &lt;/topicgroup>
+
+  &lt;topicgroup <b>keyscope="scope-2"</b>>
+    <b>&lt;keydef keys="key-1" href="topic-2.dita" /></b>
+
+    &lt;!-- This topicref will refer to topic-2.dita.
+         This key is defined in this scope. -->
+    &lt;topicref keyref="key-1" />
+
+    &lt;!-- This topicref will refer to topic-1.dita.
+         This key is inherited from the root scope. -->
+    &lt;topicref keyref="scope-1.key-1" />
+
+    &lt;!-- This topicref will refer to topic-2.dita.
+         This key is inherited from the root scope. -->
+    &lt;topicref keyref="scope-2.key-1" />
+  &lt;/topicgroup>
+
+  &lt;!-- This topicref will result in an error, because
+       no key definition 'key-1' exists at this scope. -->
+  &lt;topicref keyref="key-1" />
+
+  &lt;!-- This topicref will refer to topic-1.dita.
+       Keys defined in a scope become a part of the
+       parent scope, prefixed with the scope name and
+       a period. -->
+  &lt;topicref keyref="scope-1.key-1" />
+
+  &lt;!-- This topicref will refer to topic-2.dita. -->
+  &lt;topicref keyref="scope-2.key-1" />
+
+&lt;/map></codeblock>
+            <p>This example illustrates the way keys defined within a key scope can be addressed
+                from key references outside that scope.</p>
+        </section>
     </conbody>
 </concept>
