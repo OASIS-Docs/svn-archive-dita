@@ -1,0 +1,121 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE reference PUBLIC "-//OASIS//DTD DITA Reference//EN" "reference.dtd">
+<reference id="mathmlref">
+  <title>mathmlref</title>
+  <shortdesc>Refers to a non-DITA XML document containing MathML markup in order to use the markup
+    by reference. </shortdesc>
+  <refbody>
+    <section>
+      <p>The reference <keyword>must</keyword> be to a MathML &lt;math> element. The reference
+          <keyword>may</keyword> be a URI that addresses an XML document whose root element is a
+        MathML &lt;math> element or a URI that addresses an XML document and a fragment identifier
+        that is the XML ID of a &lt;math> element within the document. </p>
+      <note>To reuse MathML markup stored within a DITA topic, use a normal content reference from
+        the &lt;mathml> element.</note>
+      <p>The MathML should be processed and rendered as though the &lt;m:math> element had occurred
+        directly in the content of the containing &lt;mathml> element.</p>
+      <p>The reference may be direct, via the @href attribute, or indirect, via the @keyref
+        attribute. </p>
+      <p>For key references, only the key name should be specified. Any fragment identifier for
+        specifying the ID of the &lt;mathml> element to use must be specified as part of the key
+        definition's @href value.</p>
+      <!--              <note
+                othertype="Example"
+                type="other">
+-->
+      <note>Example: <p>To refer to the &lt;math> element with the @id value "equation-02" within a
+          larger document using a key reference, you would define the key like
+          so:<codeblock>&lt;keydef 
+  keys="mathml-equation-02" 
+  href="math/mathml-equations.xml#equation-02"
+  format="mathml"
+/></codeblock>You
+          would refer to this key using just the key
+          name:<codeblock>&lt;mathml>
+  &lt;mathmlref keyref="mathml-equation-02"/>
+&lt;/mathml></codeblock></p>
+      </note>
+    </section>
+    <section>
+      <title>Inheritance</title>
+      <p>+ topic/xref mathml-d/mathmlref </p>
+    </section>
+    <section>
+      <title>Example</title>
+      <p>A reference to a &lt;mathml> element that is the root element of its containing
+        document:</p>
+      <codeblock>&lt;equation-block>
+   &lt;mathml>
+     <b>&lt;mathmlref</b>
+       <b>href="../mathml-source/mathml-root-mathml.mml"</b>
+     <b>/></b>
+   &lt;/mathml>
+&lt;/equation-block></codeblock>
+      <p><filepath>mathml-root-mathml.mml</filepath> (note that the &lt;mathml> element sets the
+        MathML namespace as the default namespace, so there are no namespace prefixes on the MathML
+        markup):<codeblock>&lt;?xml version="1.0" encoding="UTF-8"?>
+<b>&lt;math</b> xmlns="http://www.w3.org/1998/Math/MathML" 
+        xmlns:xlink="http://www.w3.org/1999/xlink">
+    &lt;mstyle displaystyle="false" scriptlevel="0">
+        &lt;mrow>
+            &lt;mfrac>
+                &lt;mrow>
+                    &lt;mi mathcolor="gray">sin&lt;/mi>
+                    &lt;mo rspace="verythinmathspace">⁡&lt;/mo>                    
+                    &lt;mi>θ&lt;/mi>
+                &lt;/mrow>
+                &lt;mi>π&lt;/mi>
+            &lt;/mfrac>
+        &lt;/mrow>
+    &lt;/mstyle>
+<b>&lt;/math></b></codeblock></p>
+      <p>A reference to a &lt;mathml> element by ID:</p>
+      <codeblock>&lt;equation-block>
+  &lt;mathml>
+    <b>&lt;mathmlref</b>
+       <b>href="../mathml-source/mathml-equation-library.xml#mathfrag-02"</b>
+    <b>/></b>
+  &lt;/mathml>
+&lt;/equation-block></codeblock>
+      <p><filepath>mathml-equation-library.xml</filepath>:<codeblock>&lt;?xml version="1.0" encoding="UTF-8"?>
+&lt;root>
+  &lt;part>
+    &lt;math
+      id="timeinday"
+      xmlns="http://www.w3.org/1998/Math/MathML">
+      &lt;mi>x&lt;/mi>
+    &lt;/math>
+    <b>&lt;math</b>
+      <b>id="mathfrag-02"</b>
+      xmlns="http://www.w3.org/1998/Math/MathML">
+      &lt;math>
+        &lt;mrow>
+          &lt;mi>y&lt;/mi>
+          &lt;mo>=&lt;/mo>
+          &lt;mn>5&lt;/mn>
+          &lt;mi>x&lt;/mi>
+          &lt;mo>+&lt;/mo>
+          &lt;mn>2&lt;/mn>
+        &lt;/mrow>
+      &lt;/math>
+    &lt;/math>
+  &lt;/part>
+  &lt;part>
+    &lt;math
+      id="mathfrag-03"
+      display="inline"
+      overflow="scroll">
+      &lt;m:mi>y&lt;/m:mi>
+      &lt;m:mo>=&lt;/m:mo>
+      &lt;m:mi>m&lt;/m:mi>
+      &lt;m:mi>x&lt;/m:mi>
+      &lt;m:mo>+&lt;/m:mo>
+      &lt;m:mi>b&lt;/m:mi>
+    &lt;/math>
+  &lt;/part>
+&lt;/root></codeblock></p>
+      <title>Attributes</title>
+      <p>Generated attribute table goes here.</p>
+    </section>
+  </refbody>
+</reference>
