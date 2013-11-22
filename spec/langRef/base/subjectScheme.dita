@@ -12,7 +12,8 @@ a collection of controlled values rather than a collection of topics.</shortdesc
         <indexterm>subjectScheme elements<indexterm>subjectScheme</indexterm></indexterm></keywords>
 </metadata></prolog>
 <refbody>
-<section><!--<draft-comment>If defaultSubject defines a default for @platform,
+    <section>
+      <!--<draft-comment>If defaultSubject defines a default for @platform,
 may @platform still inherit a value from an ancestor, or does the
 default value override the inherited value in all contexts? That is
 - if a default of platform="linux" is declared, but I set platform="zos"
@@ -20,32 +21,37 @@ on a map or topicref, what value applies to children of that map or
 topicref?</draft-comment><draft-comment>Included the following response
 from Erik Hennum. I feel that this list of precedence rules could
 be located in a better spot - suggestions?</draft-comment><draft-comment>Moved
-here from defaultSubject topic</draft-comment>--><p>Default values
-in the scheme (specified by &lt;defaultSubject>) apply only if the
-XML DTD / schema or instance doesn't specify a value in some other
-way.  The precedence of the different methods of setting a value is:<ol>
-<li>An explicit value in the element instance</li>
-<li>A default value in the DTD or XML Schema</li>
-<li>Cascaded values within the document</li>
-<li>Cascades from a higher level document to this document</li>
-<li>A default controlled value for a scheme</li>
-<li>Values in processing rules</li>
-</ol></p></section>
-<section
-conref="../../common/commonNavLibraryTable.dita#contentmodel-subjectScheme/contains"
-id="contains" otherprops="contains"><title>Contains</title><p>The
-content model of this element may differ based on where it is used.
-Content model information is located here: <xref
-keyref="subjectScheme-contains"></xref></p></section>
-<section
-conref="../../common/commonNavLibraryTable.dita#contentmodel-subjectScheme/containedby"
-id="containedby" otherprops="containedby"><title>Contained By</title><p>The
-parents of this element may differ based on where it is used. Content
-model information is located here: <xref
-keyref="subjectScheme-contained-by"></xref></p></section>
-<section id="inheritance" otherprops="inheritance"><title>Inheritance</title><p>-
-map/map subjectScheme/subjectScheme </p></section>
-<example id="example"><title>Example</title><codeblock id="codesample">&lt;subjectScheme>
+here from defaultSubject topic</draft-comment>-->
+      <p>Default values in the scheme (specified by &lt;defaultSubject>) apply only if the XML DTD /
+        schema or instance doesn't specify a value in some other way. The precedence of the
+        different methods of setting a value is:<ol>
+          <li>An explicit value in the element instance</li>
+          <li>A default value in the DTD or XML Schema</li>
+          <li>Cascaded values within the document</li>
+          <li>Cascades from a higher level document to this document</li>
+          <li>A default controlled value for a scheme</li>
+          <li>Values in processing rules</li>
+        </ol></p>
+    </section>
+    <section conref="../../common/commonNavLibraryTable.dita#contentmodel-subjectScheme/contains"
+      id="contains" otherprops="contains">
+      <title>Contains</title>
+      <p>The content model of this element may differ based on where it is used. Content model
+        information is located here: <xref keyref="subjectScheme-contains"/></p>
+    </section>
+    <section conref="../../common/commonNavLibraryTable.dita#contentmodel-subjectScheme/containedby"
+      id="containedby" otherprops="containedby">
+      <title>Contained By</title>
+      <p>The parents of this element may differ based on where it is used. Content model information
+        is located here: <xref keyref="subjectScheme-contained-by"/></p>
+    </section>
+    <section id="inheritance" otherprops="inheritance">
+      <title>Inheritance</title>
+      <p>- map/map subjectScheme/subjectScheme </p>
+    </section>
+    <example id="example">
+      <title>Example</title>
+      <codeblock id="codesample">&lt;subjectScheme>
   &lt;!-- Pull in a scheme that defines unix OS values -->
   &lt;schemeref href="unixOS.ditamap"/>
   &lt;!-- Define new OS values that are merged with those in the unixOS scheme -->
@@ -75,10 +81,13 @@ map/map subjectScheme/subjectScheme </p></section>
     &lt;attributedef name="otherprops"/>
     &lt;subjectdef keyref="app"/>
   &lt;/enumerationdef>
-&lt;/subjectScheme></codeblock></example>
-<example id="example-filtering"><title>Example: how hierarchies affect
-filtering</title><?Pub Caret -2?><p>In the following sample, there
-are subcategories within the general "os" category.</p><codeblock>&lt;subjectScheme>
+&lt;/subjectScheme></codeblock>
+    </example>
+    <example id="example-filtering">
+      <title>Example: how hierarchies affect filtering</title>
+      <?Pub Caret -2?>
+      <p>In the following sample, there are subcategories within the general "os" category.</p>
+      <codeblock>&lt;subjectScheme>
   &lt;subjectdef keys="os" navtitle="Operating system">
     &lt;subjectdef keys="linux" navtitle="Linux">
       &lt;subjectdef keys="redhat" navtitle="RedHat Linux"/>
@@ -91,123 +100,128 @@ are subcategories within the general "os" category.</p><codeblock>&lt;subjectSch
     &lt;attributedef name="platform"/>
     &lt;subjectdef keyref="os"/>
   &lt;/enumerationdef>
-&lt;/subjectScheme></codeblock><p>The following values are valid on
-the platform attribute: linux, redhat, suse, mswin, zos. If any other
-values are encountered, processors validating against the scheme should
-give a warning. As a result, the values could be used in this way: <codeblock>&lt;p platform="linux">You must set up a cron job to ...&lt;/p>
-&lt;p platform="redhat">To set up the cron job, ...&lt;/p></codeblock></p><p>Processors should be aware of hierarchies of attributes
-defined in subject scheme maps, and process them differently than
-they might if the attributes were not defined in a hierarchy. Using
-the values "linux" and "redhat" from the scheme above, where the subject
-"linux" is a container for the subject "redhat", filtering and flagging
-operate as follows:<table><title>How to evaluate subjects in a hierarchy</title>
-<tgroup cols="4"><colspec colname="col1"/><colspec colname="col2"/>
-<colspec colname="col3"/><colspec colname="COLSPEC0" colwidth="1*"/>
-<thead>
-<row valign="bottom">
-<entry colname="col1">Behavior of "linux"</entry>
-<entry colname="col2">Behavior of "redhat"</entry>
-<entry colname="col3">How to evaluate platform="redhat"</entry>
-<entry colname="COLSPEC0">How to evaluate platform="linux"</entry>
-</row>
-</thead>
-<tbody>
-<row>
-<entry colname="col1" morerows="2">set to "exclude"</entry>
-<entry colname="col2">set to "exclude"</entry>
-<entry colname="col3">Excluded</entry>
-<entry colname="COLSPEC0">Excluded</entry>
-</row>
-<row>
-<entry colname="col2">set to "include" or "flag"</entry>
-<entry colname="col3">Excluded. This is an error condition, because
-if all linux content is excluded, redhat is also excluded. Applications
-may recover by generating an error message.</entry>
-<entry colname="COLSPEC0">Excluded</entry>
-</row>
-<row>
-<entry colname="col2">unspecified</entry>
-<entry char="." colname="col3">Excluded, because "redhat" is a special
-kind of "linux", and linux is excluded.</entry>
-<entry char="." colname="COLSPEC0">Excluded</entry>
-</row>
-<row>
-<entry colname="col1" morerows="3">set to "include"</entry>
-<entry colname="col2">set to "exclude"</entry>
-<entry colname="col3">Excluded, because all redhat content is excluded</entry>
-<entry colname="COLSPEC0">Included</entry>
-</row>
-<row>
-<entry colname="col2">set to "include"</entry>
-<entry colname="col3">Included</entry>
-<entry colname="COLSPEC0">Included</entry>
-</row>
-<row>
-<entry colname="col2">set to "flag"</entry>
-<entry colname="col3">Included and flagged with the "redhat" flag</entry>
-<entry colname="COLSPEC0">Included</entry>
-</row>
-<row>
-<entry colname="col2">unspecified</entry>
-<entry colname="col3">Included, because all Linux content is included</entry>
-<entry colname="COLSPEC0">Included</entry>
-</row>
-<row>
-<entry colname="col1" morerows="3">set to "flag"</entry>
-<entry colname="col2">set to "exclude"</entry>
-<entry colname="col3">Excluded, because all redhat content is excluded</entry>
-<entry colname="COLSPEC0">Included and flagged with the "linux" flag</entry>
-</row>
-<row>
-<entry colname="col2">set to "include"</entry>
-<entry colname="col3">Included and flagged with the "linux" flag,
-because linux is flagged and redhat is a type of linux</entry>
-<entry colname="COLSPEC0">Included and flagged with the "linux" flag</entry>
-</row>
-<row>
-<entry colname="col2">set to "flag"</entry>
-<entry colname="col3">Included and flagged with the "redhat" flag,
-because a flag is available that is specifically for redhat</entry>
-<entry colname="COLSPEC0">Included and flagged with the "linux" flag</entry>
-</row>
-<row>
-<entry colname="col2">unspecified</entry>
-<entry colname="col3">Included and flagged with the "linux" flag,
-because linux is flagged and redhat is a type of linux</entry>
-<entry colname="COLSPEC0">Included and flagged with the "linux" flag</entry>
-</row>
-<row>
-<entry colname="col1" morerows="3">unspecified</entry>
-<entry colname="col2">set to "exclude"</entry>
-<entry colname="col3">Excluded, because all redhat content is excluded</entry>
-<entry colname="COLSPEC0">If the default for platform values is "include",
-this is included. If the default for platform values is "exclude",
-this is excluded.</entry>
-</row>
-<row>
-<entry colname="col2">set to "include"</entry>
-<entry colname="col3">Included</entry>
-<entry colname="COLSPEC0">Included, because all "redhat" content is
-included, and general Linux content also applies to RedHat</entry>
-</row>
-<row>
-<entry colname="col2">set to "flag"</entry>
-<entry colname="col3">Included and flagged with the "redhat" flag</entry>
-<entry colname="COLSPEC0">Included, because all "redhat" content is
-included, and general Linux content also applies to RedHat</entry>
-</row>
-<row>
-<entry colname="col2">unspecified</entry>
-<entry colname="col3">If the default for platform values is "include",
-this is included. If the default for platform values is "exclude",
-this is excluded.</entry>
-<entry colname="COLSPEC0">If the default for platform values is "include",
-this is included. If the default for platform values is "exclude",
-this is excluded.</entry>
-</row>
-</tbody>
-</tgroup>
-</table></p><!--<p>This hierarchical enumeration affects filtering and flagging as
+&lt;/subjectScheme></codeblock>
+      <p>The following values are valid on the platform attribute: linux, redhat, suse, mswin, zos.
+        If any other values are encountered, processors validating against the scheme should give a
+        warning. As a result, the values could be used in this way:
+        <codeblock>&lt;p platform="linux">You must set up a cron job to ...&lt;/p>
+&lt;p platform="redhat">To set up the cron job, ...&lt;/p></codeblock></p>
+      <p>Processors should be aware of hierarchies of attributes defined in subject scheme maps, and
+        process them differently than they might if the attributes were not defined in a hierarchy.
+        Using the values "linux" and "redhat" from the scheme above, where the subject "linux" is a
+        container for the subject "redhat", filtering and flagging operate as follows:<table>
+          <title>How to evaluate subjects in a hierarchy</title>
+          <tgroup cols="4">
+            <colspec colname="col1"/>
+            <colspec colname="col2"/>
+            <colspec colname="col3"/>
+            <colspec colname="COLSPEC0" colwidth="1*"/>
+            <thead>
+              <row valign="bottom">
+                <entry colname="col1">Behavior of "linux"</entry>
+                <entry colname="col2">Behavior of "redhat"</entry>
+                <entry colname="col3">How to evaluate platform="redhat"</entry>
+                <entry colname="COLSPEC0">How to evaluate platform="linux"</entry>
+              </row>
+            </thead>
+            <tbody>
+              <row>
+                <entry colname="col1" morerows="2">set to "exclude"</entry>
+                <entry colname="col2">set to "exclude"</entry>
+                <entry colname="col3">Excluded</entry>
+                <entry colname="COLSPEC0">Excluded</entry>
+              </row>
+              <row>
+                <entry colname="col2">set to "include" or "flag"</entry>
+                <entry colname="col3">Excluded. This is an error condition, because if all linux
+                  content is excluded, redhat is also excluded. Applications may recover by
+                  generating an error message.</entry>
+                <entry colname="COLSPEC0">Excluded</entry>
+              </row>
+              <row>
+                <entry colname="col2">unspecified</entry>
+                <entry char="." colname="col3">Excluded, because "redhat" is a special kind of
+                  "linux", and linux is excluded.</entry>
+                <entry char="." colname="COLSPEC0">Excluded</entry>
+              </row>
+              <row>
+                <entry colname="col1" morerows="3">set to "include"</entry>
+                <entry colname="col2">set to "exclude"</entry>
+                <entry colname="col3">Excluded, because all redhat content is excluded</entry>
+                <entry colname="COLSPEC0">Included</entry>
+              </row>
+              <row>
+                <entry colname="col2">set to "include"</entry>
+                <entry colname="col3">Included</entry>
+                <entry colname="COLSPEC0">Included</entry>
+              </row>
+              <row>
+                <entry colname="col2">set to "flag"</entry>
+                <entry colname="col3">Included and flagged with the "redhat" flag</entry>
+                <entry colname="COLSPEC0">Included</entry>
+              </row>
+              <row>
+                <entry colname="col2">unspecified</entry>
+                <entry colname="col3">Included, because all Linux content is included</entry>
+                <entry colname="COLSPEC0">Included</entry>
+              </row>
+              <row>
+                <entry colname="col1" morerows="3">set to "flag"</entry>
+                <entry colname="col2">set to "exclude"</entry>
+                <entry colname="col3">Excluded, because all redhat content is excluded</entry>
+                <entry colname="COLSPEC0">Included and flagged with the "linux" flag</entry>
+              </row>
+              <row>
+                <entry colname="col2">set to "include"</entry>
+                <entry colname="col3">Included and flagged with the "linux" flag, because linux is
+                  flagged and redhat is a type of linux</entry>
+                <entry colname="COLSPEC0">Included and flagged with the "linux" flag</entry>
+              </row>
+              <row>
+                <entry colname="col2">set to "flag"</entry>
+                <entry colname="col3">Included and flagged with the "redhat" flag, because a flag is
+                  available that is specifically for redhat</entry>
+                <entry colname="COLSPEC0">Included and flagged with the "linux" flag</entry>
+              </row>
+              <row>
+                <entry colname="col2">unspecified</entry>
+                <entry colname="col3">Included and flagged with the "linux" flag, because linux is
+                  flagged and redhat is a type of linux</entry>
+                <entry colname="COLSPEC0">Included and flagged with the "linux" flag</entry>
+              </row>
+              <row>
+                <entry colname="col1" morerows="3">unspecified</entry>
+                <entry colname="col2">set to "exclude"</entry>
+                <entry colname="col3">Excluded, because all redhat content is excluded</entry>
+                <entry colname="COLSPEC0">If the default for platform values is "include", this is
+                  included. If the default for platform values is "exclude", this is
+                  excluded.</entry>
+              </row>
+              <row>
+                <entry colname="col2">set to "include"</entry>
+                <entry colname="col3">Included</entry>
+                <entry colname="COLSPEC0">Included, because all "redhat" content is included, and
+                  general Linux content also applies to RedHat</entry>
+              </row>
+              <row>
+                <entry colname="col2">set to "flag"</entry>
+                <entry colname="col3">Included and flagged with the "redhat" flag</entry>
+                <entry colname="COLSPEC0">Included, because all "redhat" content is included, and
+                  general Linux content also applies to RedHat</entry>
+              </row>
+              <row>
+                <entry colname="col2">unspecified</entry>
+                <entry colname="col3">If the default for platform values is "include", this is
+                  included. If the default for platform values is "exclude", this is
+                  excluded.</entry>
+                <entry colname="COLSPEC0">If the default for platform values is "include", this is
+                  included. If the default for platform values is "exclude", this is
+                  excluded.</entry>
+              </row>
+            </tbody>
+          </tgroup>
+        </table></p>
+      <!--<p>This hierarchical enumeration affects filtering and flagging as
 follows:<ul>
 <li>    When filtering includes or excludes Linux explicitly and doesn't
 identify RedHat explicitly, processes should also apply the filtering
@@ -223,187 +237,369 @@ of Linux.</li>
 <li>When flagging is set explicitly for Linux but isn't set explicitly
 for RedHat, processes should also apply the Linux flag to the RedHat
 content because RedHat is a special kind of Linux.</li>
-</ul></p>--></example>
-<section id="attributes"><title>Attributes</title><simpletable
-id="map_attr" relcolwidth="2* 3* 1* 1* 1*">
-<sthead>
-<stentry>Name</stentry>
-<stentry>Description</stentry>
-<stentry>Data Type</stentry>
-<stentry>Default Value</stentry>
-<stentry>Required?</stentry>
-</sthead>
-<strow conref="../../common/commonLRdefs.dita#commonLRdefs/id-map">
-<stentry></stentry>
-<stentry></stentry>
-<stentry></stentry>
-<stentry></stentry>
-<stentry></stentry>
-</strow>
-<strow conref="../../common/commonLRdefs.dita#commonLRdefs/conref-map">
-<stentry></stentry>
-<stentry></stentry>
-<stentry></stentry>
-<stentry></stentry>
-<stentry></stentry>
-</strow>
-<strow conref="../../common/commonLRdefs.dita#commonLRdefs/conrefend">
-<stentry></stentry>
-<stentry></stentry>
-<stentry></stentry>
-<stentry></stentry>
-<stentry></stentry>
-</strow>
-<strow conref="../../common/commonLRdefs.dita#commonLRdefs/conaction">
-<stentry></stentry>
-<stentry></stentry>
-<stentry></stentry>
-<stentry></stentry>
-<stentry></stentry>
-</strow>
-<strow conref="../../common/commonLRdefs.dita#commonLRdefs/conkeyref">
-<stentry></stentry>
-<stentry></stentry>
-<stentry></stentry>
-<stentry></stentry>
-<stentry></stentry>
-</strow>
-<strow conref="../../common/commonLRdefs.dita#commonLRdefs/anchorref">
-<stentry></stentry>
-<stentry></stentry>
-<stentry></stentry>
-<stentry></stentry>
-<stentry></stentry>
-</strow>
-<strow conref="../../common/commonLRdefs.dita#commonLRdefs/xmlnsditaarch">
-<stentry></stentry>
-<stentry></stentry>
-<stentry></stentry>
-<stentry></stentry>
-<stentry></stentry>
-</strow>
-<strow conref="../../common/commonLRdefs.dita#commonLRdefs/DITAArchVersion">
-<stentry></stentry>
-<stentry></stentry>
-<stentry></stentry>
-<stentry></stentry>
-<stentry></stentry>
-</strow>
-<strow conref="../../common/commonLRdefs.dita#commonLRdefs/domains">
-<stentry></stentry>
-<stentry></stentry>
-<stentry></stentry>
-<stentry></stentry>
-<stentry></stentry>
-</strow>
-<strow conref="../../common/commonLRdefs.dita#commonLRdefs/collection-type">
-<stentry></stentry>
-<stentry></stentry>
-<stentry></stentry>
-<stentry></stentry>
-<stentry></stentry>
-</strow>
-<strow
-conref="../../common/commonLRdefs.dita#commonLRdefs/processing-role-default-resource-only">
-<stentry></stentry>
-<stentry></stentry>
-<stentry></stentry>
-<stentry></stentry>
-<stentry></stentry>
-</strow>
-<strow conref="../../common/commonLRdefs.dita#commonLRdefs/type">
-<stentry></stentry>
-<stentry></stentry>
-<stentry></stentry>
-<stentry></stentry>
-<stentry></stentry>
-</strow>
-<strow conref="../../common/commonLRdefs.dita#commonLRdefs/scope">
-<stentry></stentry>
-<stentry></stentry>
-<stentry></stentry>
-<stentry></stentry>
-<stentry></stentry>
-</strow>
-<strow conref="../../common/commonLRdefs.dita#commonLRdefs/locktitle">
-<stentry></stentry>
-<stentry></stentry>
-<stentry></stentry>
-<stentry></stentry>
-<stentry></stentry>
-</strow>
-<strow conref="../../common/commonLRdefs.dita#commonLRdefs/format">
-<stentry></stentry>
-<stentry></stentry>
-<stentry></stentry>
-<stentry></stentry>
-<stentry></stentry>
-</strow>
-<strow conref="../../common/commonLRdefs.dita#commonLRdefs/linking">
-<stentry></stentry>
-<stentry></stentry>
-<stentry></stentry>
-<stentry></stentry>
-<stentry></stentry>
-</strow>
-<strow conref="../../common/commonLRdefs.dita#commonLRdefs/toc-default-no">
-<stentry></stentry>
-<stentry></stentry>
-<stentry></stentry>
-<stentry></stentry>
-<stentry></stentry>
-</strow>
-<strow conref="../../common/commonLRdefs.dita#commonLRdefs/print">
-<stentry></stentry>
-<stentry></stentry>
-<stentry></stentry>
-<stentry></stentry>
-<stentry></stentry>
-</strow>
-<strow conref="../../common/commonLRdefs.dita#commonLRdefs/search">
-<stentry></stentry>
-<stentry></stentry>
-<stentry></stentry>
-<stentry></stentry>
-<stentry></stentry>
-</strow>
-<strow conref="../../common/commonLRdefs.dita#commonLRdefs/chunk">
-<stentry></stentry>
-<stentry></stentry>
-<stentry></stentry>
-<stentry></stentry>
-<stentry></stentry>
-</strow>
-<strow conref="../../common/commonLRdefs.dita#commonLRdefs/select-atts">
-<stentry></stentry>
-<stentry></stentry>
-<stentry></stentry>
-<stentry></stentry>
-<stentry></stentry>
-</strow>
-<strow
-conref="../../common/commonLRdefs.dita#commonLRdefs/localization-atts">
-<stentry></stentry>
-<stentry></stentry>
-<stentry></stentry>
-<stentry></stentry>
-<stentry></stentry>
-</strow>
-<strow conref="../../common/commonLRdefs.dita#commonLRdefs/global-atts">
-<stentry></stentry>
-<stentry></stentry>
-<stentry></stentry>
-<stentry></stentry>
-<stentry></stentry>
-</strow>
-<strow conref="../../common/commonLRdefs.dita#commonLRdefs/classandout">
-<stentry></stentry>
-<stentry></stentry>
-<stentry></stentry>
-<stentry></stentry>
-<stentry></stentry>
-</strow>
-</simpletable></section>
-</refbody>
+</ul></p>-->
+    </example>
+    <example rev=" DITA1.3 proposal-13103">
+      <title>Sample subject scheme for the @deliveryTarget attribute</title>
+      <p>The ability to have a hierarchy of types used for filtering and flagging is especially
+        useful for the @deliveryTarget attribute. A department producing EPUBs might need to
+        distinguish between many variants -- EPUB,  EPUB2, EPUB3, Amazon's Kindle format, EPUBs
+        optimized for specific readers, and more -- while a sister department producing more
+        traditional, print-focused output might need to exclude content with an EPUB focus.</p>
+      <p>The following subject scheme map provides a possible set of values for the @deliveryTarget
+        attribute.</p>
+      <codeblock>&lt;?xml version="1.0" encoding="UTF-8"?>
+&lt;!DOCTYPE subjectScheme PUBLIC "-//OASIS//DTD DITA Subject Scheme Map//EN" "subjectScheme.dtd"> 
+&lt;subjectScheme>
+  &lt;subjectHead>
+    &lt;subjectHeadMeta>
+      &lt;navtitle>Example of values for the @deliveryTarget attribute&lt;/navtitle>
+      &lt;shortdesc>Provides a set of values for use with the
+        @deliveryTarget conditional-processing attribute. This set of values is
+        illustrative only; it is not normative. You can use any values with the
+        @deliveryTarget attribute.&lt;/shortdesc>      
+    &lt;/subjectHeadMeta>
+  &lt;/subjectHead>
+  &lt;subjectdef
+    keys="deliveryTargetValues">
+    &lt;topicmeta>
+      &lt;navtitle>Values for @deliveryTarget attributes&lt;/navtitle>
+    &lt;/topicmeta>
+    &lt;!-- A tree of related values -->
+    &lt;subjectdef
+      keys="print">
+      &lt;topicmeta>
+        &lt;navtitle>Print-primary deliverables&lt;/navtitle>
+      &lt;/topicmeta>
+      &lt;subjectdef
+        keys="pdf">
+        &lt;topicmeta>
+          &lt;navtitle>PDF&lt;/navtitle>
+        &lt;/topicmeta>
+      &lt;/subjectdef>
+      &lt;subjectdef
+        keys="css-print">
+        &lt;topicmeta>
+          &lt;navtitle>CSS for print&lt;/navtitle>
+        &lt;/topicmeta>
+      &lt;/subjectdef>
+      &lt;subjectdef
+        keys="xsl-fo">
+        &lt;topicmeta>
+          &lt;navtitle>XSL-FO&lt;/navtitle>
+        &lt;/topicmeta>
+      &lt;/subjectdef>
+      &lt;subjectdef
+        keys="afp">
+        &lt;topicmeta>
+          &lt;navtitle>Advanced Function Printing&lt;/navtitle>
+        &lt;/topicmeta>
+      &lt;/subjectdef>
+      &lt;subjectdef
+        keys="ms-word">
+        &lt;topicmeta>
+          &lt;navtitle>Microsoft Word&lt;/navtitle>
+        &lt;/topicmeta>
+      &lt;/subjectdef>
+      &lt;subjectdef
+        keys="indesign">
+        &lt;topicmeta>
+          &lt;navtitle>Adobe InDesign&lt;/navtitle>
+        &lt;/topicmeta>
+      &lt;/subjectdef>
+      &lt;subjectdef
+        keys="open-office">
+        &lt;topicmeta>
+          &lt;navtitle>Open Office&lt;/navtitle>
+        &lt;/topicmeta>
+      &lt;/subjectdef>
+    &lt;/subjectdef>
+    &lt;subjectdef
+      keys="online">
+      &lt;topicmeta>
+        &lt;navtitle>Online deliverables&lt;/navtitle>
+      &lt;/topicmeta>
+      &lt;subjectdef
+        keys="html-based">
+        &lt;topicmeta>
+          &lt;navtitle>HTML-based deliverables&lt;/navtitle>
+        &lt;/topicmeta>
+        &lt;subjectdef
+          keys="html">
+          &lt;topicmeta>
+            &lt;navtitle>HTML&lt;/navtitle>
+          &lt;/topicmeta>
+          &lt;subjectdef
+            keys="html5">
+            &lt;topicmeta>
+              &lt;navtitle>HTML5&lt;/navtitle>
+            &lt;/topicmeta>
+          &lt;/subjectdef>
+        &lt;/subjectdef>
+        &lt;subjectdef
+          keys="help">
+          &lt;topicmeta>
+            &lt;navtitle>Contextual help&lt;/navtitle>
+          &lt;/topicmeta>
+          &lt;subjectdef
+            keys="htmlhelp">
+            &lt;topicmeta>
+              &lt;navtitle>HTML Help&lt;/navtitle>
+            &lt;/topicmeta>
+          &lt;/subjectdef>
+          &lt;subjectdef
+            keys="webhelp">
+            &lt;topicmeta>
+              &lt;navtitle>Web help&lt;/navtitle>
+            &lt;/topicmeta>
+          &lt;/subjectdef>
+          &lt;subjectdef
+            keys="javahelp">
+            &lt;topicmeta>
+              &lt;navtitle>Java Help&lt;/navtitle>
+            &lt;/topicmeta>
+          &lt;/subjectdef>
+          &lt;subjectdef
+            keys="eclipseinfocenter">
+            &lt;topicmeta>
+              &lt;navtitle>Eclipse InfoCenter&lt;/navtitle>
+            &lt;/topicmeta>
+          &lt;/subjectdef>
+        &lt;/subjectdef>
+        &lt;subjectdef
+          keys="epub">
+          &lt;topicmeta>
+            &lt;navtitle>EPUB&lt;/navtitle>
+          &lt;/topicmeta>
+          &lt;subjectdef
+            keys="epub2">
+            &lt;topicmeta>
+              &lt;navtitle>EPUB2&lt;/navtitle>
+            &lt;/topicmeta>
+          &lt;/subjectdef>
+          &lt;subjectdef
+            keys="epub3">
+            &lt;topicmeta>
+              &lt;navtitle>EPUB3&lt;/navtitle>
+            &lt;/topicmeta>
+          &lt;/subjectdef>
+          &lt;subjectdef
+            keys="ibooks">
+            &lt;topicmeta>
+              &lt;navtitle>iBooks&lt;/navtitle>
+            &lt;/topicmeta>
+          &lt;/subjectdef>
+          &lt;subjectdef
+            keys="nook">
+            &lt;topicmeta>
+              &lt;navtitle>nook&lt;/navtitle>
+            &lt;/topicmeta>
+          &lt;/subjectdef>
+        &lt;/subjectdef>
+        &lt;subjectdef
+          keys="kindle">
+          &lt;topicmeta>
+            &lt;navtitle>Amazon Kindle&lt;/navtitle>
+          &lt;/topicmeta>
+          &lt;subjectdef
+            keys="kindle8">
+            &lt;topicmeta>
+              &lt;navtitle>Kindle Version 8&lt;/navtitle>
+            &lt;/topicmeta>
+          &lt;/subjectdef>
+        &lt;/subjectdef>
+      &lt;/subjectdef>
+    &lt;/subjectdef>
+  &lt;/subjectdef>
+  &lt;enumerationdef>
+    &lt;attributedef
+      name="deliveryTarget"/>
+    &lt;subjectdef
+      keyref="deliveryTargetValues"/>
+  &lt;/enumerationdef>
+&lt;/subjectScheme></codeblock>
+    </example>
+    <section id="attributes">
+      <title>Attributes</title>
+      <simpletable id="map_attr" relcolwidth="2* 3* 1* 1* 1*">
+        <sthead>
+          <stentry>Name</stentry>
+          <stentry>Description</stentry>
+          <stentry>Data Type</stentry>
+          <stentry>Default Value</stentry>
+          <stentry>Required?</stentry>
+        </sthead>
+        <strow conref="../../common/commonLRdefs.dita#commonLRdefs/id-map">
+          <stentry/>
+          <stentry/>
+          <stentry/>
+          <stentry/>
+          <stentry/>
+        </strow>
+        <strow conref="../../common/commonLRdefs.dita#commonLRdefs/conref-map">
+          <stentry/>
+          <stentry/>
+          <stentry/>
+          <stentry/>
+          <stentry/>
+        </strow>
+        <strow conref="../../common/commonLRdefs.dita#commonLRdefs/conrefend">
+          <stentry/>
+          <stentry/>
+          <stentry/>
+          <stentry/>
+          <stentry/>
+        </strow>
+        <strow conref="../../common/commonLRdefs.dita#commonLRdefs/conaction">
+          <stentry/>
+          <stentry/>
+          <stentry/>
+          <stentry/>
+          <stentry/>
+        </strow>
+        <strow conref="../../common/commonLRdefs.dita#commonLRdefs/conkeyref">
+          <stentry/>
+          <stentry/>
+          <stentry/>
+          <stentry/>
+          <stentry/>
+        </strow>
+        <strow conref="../../common/commonLRdefs.dita#commonLRdefs/anchorref">
+          <stentry/>
+          <stentry/>
+          <stentry/>
+          <stentry/>
+          <stentry/>
+        </strow>
+        <strow conref="../../common/commonLRdefs.dita#commonLRdefs/xmlnsditaarch">
+          <stentry/>
+          <stentry/>
+          <stentry/>
+          <stentry/>
+          <stentry/>
+        </strow>
+        <strow conref="../../common/commonLRdefs.dita#commonLRdefs/DITAArchVersion">
+          <stentry/>
+          <stentry/>
+          <stentry/>
+          <stentry/>
+          <stentry/>
+        </strow>
+        <strow conref="../../common/commonLRdefs.dita#commonLRdefs/domains">
+          <stentry/>
+          <stentry/>
+          <stentry/>
+          <stentry/>
+          <stentry/>
+        </strow>
+        <strow conref="../../common/commonLRdefs.dita#commonLRdefs/collection-type">
+          <stentry/>
+          <stentry/>
+          <stentry/>
+          <stentry/>
+          <stentry/>
+        </strow>
+        <strow
+          conref="../../common/commonLRdefs.dita#commonLRdefs/processing-role-default-resource-only">
+          <stentry/>
+          <stentry/>
+          <stentry/>
+          <stentry/>
+          <stentry/>
+        </strow>
+        <strow conref="../../common/commonLRdefs.dita#commonLRdefs/type">
+          <stentry/>
+          <stentry/>
+          <stentry/>
+          <stentry/>
+          <stentry/>
+        </strow>
+        <strow conref="../../common/commonLRdefs.dita#commonLRdefs/scope">
+          <stentry/>
+          <stentry/>
+          <stentry/>
+          <stentry/>
+          <stentry/>
+        </strow>
+        <strow conref="../../common/commonLRdefs.dita#commonLRdefs/locktitle">
+          <stentry/>
+          <stentry/>
+          <stentry/>
+          <stentry/>
+          <stentry/>
+        </strow>
+        <strow conref="../../common/commonLRdefs.dita#commonLRdefs/format">
+          <stentry/>
+          <stentry/>
+          <stentry/>
+          <stentry/>
+          <stentry/>
+        </strow>
+        <strow conref="../../common/commonLRdefs.dita#commonLRdefs/linking">
+          <stentry/>
+          <stentry/>
+          <stentry/>
+          <stentry/>
+          <stentry/>
+        </strow>
+        <strow conref="../../common/commonLRdefs.dita#commonLRdefs/toc-default-no">
+          <stentry/>
+          <stentry/>
+          <stentry/>
+          <stentry/>
+          <stentry/>
+        </strow>
+        <strow conref="../../common/commonLRdefs.dita#commonLRdefs/print">
+          <stentry/>
+          <stentry/>
+          <stentry/>
+          <stentry/>
+          <stentry/>
+        </strow>
+        <strow conref="../../common/commonLRdefs.dita#commonLRdefs/search">
+          <stentry/>
+          <stentry/>
+          <stentry/>
+          <stentry/>
+          <stentry/>
+        </strow>
+        <strow conref="../../common/commonLRdefs.dita#commonLRdefs/chunk">
+          <stentry/>
+          <stentry/>
+          <stentry/>
+          <stentry/>
+          <stentry/>
+        </strow>
+        <strow conref="../../common/commonLRdefs.dita#commonLRdefs/select-atts">
+          <stentry/>
+          <stentry/>
+          <stentry/>
+          <stentry/>
+          <stentry/>
+        </strow>
+        <strow conref="../../common/commonLRdefs.dita#commonLRdefs/localization-atts">
+          <stentry/>
+          <stentry/>
+          <stentry/>
+          <stentry/>
+          <stentry/>
+        </strow>
+        <strow conref="../../common/commonLRdefs.dita#commonLRdefs/global-atts">
+          <stentry/>
+          <stentry/>
+          <stentry/>
+          <stentry/>
+          <stentry/>
+        </strow>
+        <strow conref="../../common/commonLRdefs.dita#commonLRdefs/classandout">
+          <stentry/>
+          <stentry/>
+          <stentry/>
+          <stentry/>
+          <stentry/>
+        </strow>
+      </simpletable>
+    </section>
+  </refbody>
 </reference>
 <?Pub *0000015252?>
