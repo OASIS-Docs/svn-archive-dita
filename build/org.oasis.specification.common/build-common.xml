@@ -1,0 +1,32 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<project name="oasis_specification_formatting">
+
+  <target name="oasis_init" depends="check-arg">
+    <property 
+      name="oasis.common.plugin.location" 
+      value="${dita.dir}${file.separator}plugins${file.separator}org.oasis.specification.common${file.separator}"/>
+    <property 
+      name="oasis-template" 
+      value="${oasis.common.plugin.location}samples${file.separator}template.ditamap"/>
+    <property 
+      name="oasis-sample-map" 
+      value="${oasis.common.plugin.location}samples${file.separator}sample-specification.ditamap"/>
+  </target>
+
+  <!-- Tagsmiths: removed obsolete target start-preprocess -02oct13-->
+  <target name="preprocess_oasis" depends="gen-list,debug-filter,copy-files,conrefpush,conref,move-meta-entries,keyref,coderef,mapref,mappull,chunk,maplink_oasis,move-links,topicpull" description="Preprocessing ended"></target>
+
+  <target name="maplink_oasis" depends="chunk,maplink-check" unless="preprocess.maplink.skip" description="Find and generate related link information">
+    <dirname property="maplink.workdir" file="${dita.temp.dir}/${user.input.file}"></dirname>
+    <condition property="dita.preprocess.reloadstylesheet.maplink" value="${dita.preprocess.reloadstylesheet}">
+      <not><isset property="dita.preprocess.reloadstylesheet.maplink"></isset></not>
+    </condition>
+    <!-- Tagmiths: Pointed to new location of maplink.xsl -02oct13 -->
+    <xslt processor="trax" in="${dita.temp.dir}${file.separator}${user.input.file}" out="${maplink.workdir}${file.separator}maplinks.unordered" classpathref="dost.class.path" reloadstylesheet="${dita.preprocess.reloadstylesheet.maplink}" style="${dita.dir}${file.separator}xsl${file.separator}preprocess${file.separator}maplink.xsl">
+      <param name="DITAEXT" expression="${dita.ext}" if="dita.ext"></param>
+      <param name="INPUTMAP" expression="${user.input.file}"></param>
+      <param name="OASIS-COVERPAGE" expression="${args.oasis.coverpage.filename}" />
+    </xslt>
+  </target>
+
+</project>
