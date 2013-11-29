@@ -33,11 +33,11 @@ to the first (or only) topic (or topic specialization) in the document. <!--If t
 specialization, all topics (and topic specializations) in the document
 are referenced. If the reference is not from a topicref element or
 a topicref element specialization, the reference resolves to the first
-(or only) topic (or topic specialization) in the document.--></p><p>An
-href value consisting of a URI with a fragment identifier must have
-a valid DITA local identifier as the portion after the hash. A DITA
-local identifier consists of topicID/elementID for a subelement of
-a topic and of elementID for topics, maps, and map subelements.</p><p>Note
+(or only) topic (or topic specialization) in the document.--></p><p>An href value consisting of a URI with a fragment identifier must have a valid DITA local
+    identifier as the portion after the hash. A DITA local identifier consists of topicID/elementID
+    for a subelement of a topic and of elementID for topics, maps, and map subelements. <ph
+     rev="DITA1.3 proposal-13001">If the topic being referenced by a DITA local identifier is for
+     the same topic then the topicID may be replaced by a ‘.’.</ph></p><p>Note
 that certain characters (including, but not limited to, #, ?, \, and
 space) are not permitted unescaped within URIs. Such characters must
 be percent-encoding (per RFC 3986) if there is a need to represent
@@ -55,6 +55,8 @@ common scenarios, and are not all inclusive.<ul>
 Caret -2?>
 <li>Target a specific topic in a DITA document: <codeph>href="file.dita#topicid"</codeph></li>
 <li>Target a non-topic element inside a DITA topic: <codeph>href="#topicid/elementid"</codeph></li>
+     <li rev="DITA1.3 proposal-13001">Target a non-topic element inside the same DITA topic as the
+      reference: <codeph>href="#./elementid"</codeph></li>
 <li>Target an element in a DITA map: <codeph>href="myMap.ditamap#map-branch"</codeph></li>
 <li>Target an image: <codeph>href="exampleImage.jpg"</codeph></li>
 <li>Target an external resource: <codeph>href="http://www.example.org"</codeph></li>
