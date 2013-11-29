@@ -4,10 +4,13 @@
   <title>Specializing foreign or unknown content</title>
   <shortdesc>Specializing the &lt;foreign&gt; or &lt;unknown&gt; element is an open extension to
     DITA for the purpose of incorporating standard vocabularies for non-textual content, such as
-    MathML and SVG, as in-line objects. <ph>These elements <keyword>should not</keyword>
-      be used to include textual content or metadata in DITA documents except where such content
-      acts as an example or display, rather than as the primary content of a topic.</ph></shortdesc>
+    MathML and SVG, <ph rev="DITA1.3 proposal-13119">as markup within DITA documents.</ph>These elements <keyword>should
+      not</keyword> be used to include textual content or metadata in DITA documents except where
+    such content acts as an example or display, rather than as the primary content of a
+    topic.</shortdesc>
   <conbody>
+    <note rev="DITA1.3 proposal-13119">Both MathML and SVG are built-in domains starting with DITA 1.3 and serve as
+      working examples of &lt;foreign> specializations.</note>
     <section id="section_C45458033A7347F8BF2D99D251A611C4">
       <title>Incorporating foreign or unknown content</title>
       <p>There are three methods of incorporating foreign content into DITA. </p>
@@ -29,39 +32,155 @@
         are addressed by specialization in DITA, they must be addressed by means that are
         appropriate to the foreign content. </p>
     </section>
-    <example id="example_0566553963A34B66AFC511C71D16B023">
+    <example id="example_0566553963A34B66AFC511C71D16B023" rev="DITA1.3 proposal-13119">
       <title>Example of specializing foreign or unknown content using DTDs</title>
-      <p>The sample below describes how to create a domain declaration of the svg element, but does
-        not show how to integrate that declaration in a DITA document-type shell. For more specific
-        information on creating document-type shells, see <xref href="dtdmod.dita#mod_dtd"
-          format="dita"/>.</p>
-      <codeblock>&lt;!-- declaration for the specialized wrapper --&gt;
-&lt;!ENTITY % svg "svg"&gt;
+      <p>The sample below shows how to create a domain declaration for SVG markup and integrate it
+        into a document type shell.</p>
+      <p>From the <filepath>svgDomain.ent</filepath>
+        file:<codeblock>&lt;!-- ============================================================= -->
+&lt;!--                   SVG DOMAIN ENTITIES                         -->
+&lt;!-- ============================================================= -->
 
-&lt;!-- included SVG document type --&gt;
-&lt;!ENTITY % SVG.prefix "svg" &gt;
-&lt;!ENTITY % svg-qname.mod
-    PUBLIC "-//W3C//ENTITIES SVG 1.1 Qualified Name//EN"
-           "svg-qname.mod" 
-&gt;%svg-qname.mod;
+&lt;!-- SVG elements must be prefixed, otherwise they conflict with
+     existing DITA elements (e.g., &lt;desc> and &lt;title>.
+  -->
+&lt;!ENTITY % NS.prefixed "INCLUDE" >
+&lt;!ENTITY % SVG.prefix "svg" >
 
-&lt;!-- definition for the specialized wrapper  --&gt;
-&lt;!ENTITY % svg.content "
-     (%SVG.svg.qname;)
-">
-&lt;!ATTLIST % svg.attributes "
-">
-&lt;!ELEMENT svg %svg.content; &gt;
-&lt;!ATTLIST svg %svg.attributes; >
+&lt;!ENTITY % svg-d-foreign
+   "svg_container
+   "
+>
 
-&lt;!ATTLIST svg %global-atts; class CDATA "+ topic/foreign svg-d/svg "&gt; </codeblock>
-      <note>The example assumes that parameter entity <codeph>SVG.svg.qname</codeph> is declared in
-        the SVG DTD or schema.</note>
+&lt;!ENTITY   svg-d-att     
+  "(topic svg-d)"
+></codeblock></p>
+      <p>Note that the SVG-specific <keyword>%SVG.prefix</keyword> parameter entity is declared.
+        This establishes the namespace prefix to be used for the SVG content. It could be overridden
+        in a document type shell by declaring the parameter entity before the reference to the
+          <filepath>svgDomain.ent</filepath> file.</p>
+      <p>From the <filepath>svgDomain.mod</filepath> file:</p>
+      <pre>&lt;!-- =============================================================
+     DITA SVG Domain
+     ============================================================= -->
+
+ &lt;!ENTITY % svg_container        "svg_container" >
+ &lt;!ENTITY % svgref               "svgref" >
+
+&lt;!ENTITY % svg11.dtd 
+  SYSTEM "svg11/svg11.dtd"
+>%svg11.dtd;
+
+&lt;!-- ============================================================= -->
+&lt;!--                   ELEMENT NAME ENTITIES                       -->
+&lt;!-- ============================================================= -->
+
+
+&lt;!-- ============================================================= -->
+&lt;!--                    ELEMENT DECLARATIONS                       -->
+&lt;!-- ============================================================= -->
+
+&lt;!ENTITY % svg_container.content
+"
+  (%data; |
+   %data-about; |
+   %SVG.pfx;svg)*
+"
+>
+&lt;!ENTITY % svg_container.attributes
+ "
+   %id-atts;
+  %localization-atts;
+  base       
+    CDATA                            
+    #IMPLIED
+  %base-attribute-extensions;
+  outputclass 
+    CDATA                            
+    #IMPLIED    
+
+ "
+> 
+&lt;!ELEMENT svg_container %svg_container.content; >
+&lt;!ATTLIST svg_container %svg_container.attributes; >
+
+&lt;!-- LONG NAME: SVG Reference -->
+&lt;!ENTITY % svgref.content 
+"EMPTY" 
+>
+&lt;!ENTITY % svgref.attributes
+             "href 
+                        CDATA 
+                                  #IMPLIED
+              keyref 
+                        CDATA 
+                                  #IMPLIED
+              type 
+                        CDATA 
+                                  #IMPLIED
+              format 
+                        CDATA 
+                                  #IMPLIED
+              scope 
+                        (external | 
+                         local | 
+                         peer | 
+                         -dita-use-conref-target) 
+                                  #IMPLIED
+              %univ-atts;
+              outputclass 
+                        CDATA 
+                                  #IMPLIED"
+>
+&lt;!ELEMENT svgref    %svgref.content;>
+&lt;!ATTLIST svgref    %svgref.attributes;>
+
+&lt;!-- ============================================================= -->
+&lt;!--                    SPECIALIZATION ATTRIBUTE DECLARATIONS      -->
+&lt;!-- ============================================================= -->
+
+&lt;!ATTLIST svg_container           %global-atts;  class CDATA "+ topic/foreign svg-d/svg_container ">
+&lt;!ATTLIST svgref                  %global-atts;  class CDATA "+ topic/xref    svg-d/svgref ">
+
+&lt;!-- ================== End SVG Domain ==================== --> </pre>
+      <p>From a document type shell that integrates the SVG
+        domain:<codeblock> ...
+
+&lt;!ENTITY % svg-d-dec     
+  PUBLIC "-//OASIS//ENTITIES DITA 1.3 SVG Domain//EN" 
+         "svgDomain.ent"
+>%svg-d-dec;
+  
+ ...
+
+&lt;!ENTITY % foreign      "foreign | 
+                         %svg-d-foreign;
+                        ">
+
+  ...
+
+&lt;!ENTITY included-domains 
+                          "&amp;hi-d-att; 
+                           &amp;ut-d-att; 
+                           &amp;indexing-d-att;
+                           &amp;hazard-d-att;
+                           &amp;svg-d-att;
+  "
+>
+
+  ...
+
+&lt;!ENTITY % svg-d-def     
+  PUBLIC "-//OASIS//ELEMENTS DITA 1.3 SVG Domain//EN" 
+         "svgDomain.mod"
+>%svg-d-def;
+
+  ...</codeblock></p>
     </example>
-    <example id="example_8C8549BD3D814F978CAC1C6667B82BE4">
+    <example id="example_8C8549BD3D814F978CAC1C6667B82BE4" rev="DITA1.3 proposal-13119">
       <title>Example of SVG within a &lt;p&gt; element </title>
-      <codeblock>&lt;p&gt;This is an ellipse:
-  &lt;svg&gt;
+      <pre>&lt;p&gt;This is an ellipse:
+  &lt;svg_container&gt;
     &lt;svg:svg width="100%" height="100%" version="1.1"
 xmlns="http://www.w3.org/2000/svg"&gt;
 
@@ -70,50 +189,78 @@ style="fill:rgb(200,100,50);
 stroke:rgb(0,0,100);stroke-width:2"/&gt;
 
     &lt;/svg:svg&gt;    
-  &lt;/svg&gt;.
-&lt;/p&gt; </codeblock>
+  &lt;/svg_container&gt;.
+&lt;/p&gt; </pre>
     </example>
-    <example id="example_B14351B0016E4065A4D5CFE991D30BC0">
+    <example id="example_B14351B0016E4065A4D5CFE991D30BC0" rev="DITA1.3 proposal-13119">
       <title>Example of specializing foreign content using XML Schemas</title>
       <p>The sample below describes how to create a domain declaration of the mathML element, but
         does not show how to integrate that declaration in a DITA document-type shell. For more
         specific information on creating document-type shells, see <xref
           href="schemamod.dita#modSchema" format="dita"/></p>
-      <codeblock>&lt;!-- importing MathML document type --&gt; 
-&lt;xs:import namespace="http://www.w3.org/1998/Math/MathML" schemaLocation="mathml2.xsd"&gt;
- 
-&lt;!-- definition for the specialized wrapper  --&gt;
-&lt;xs:element name="mathML" type="mathML.class" /&gt;
-&lt;xs:complexType name="mathML.class"&gt;
-  &lt;xs:choice&gt;
-      &lt;xs:element ref="mml:math" /&gt;
-  &lt;/xs:choice&gt;
-  &lt;xs:attribute name="outputclass" type="xs:string"/&gt;
-    &lt;xs:attributeGroup ref="univ-atts"/&gt;
-    &lt;xs:attributeGroup ref="global-atts"/&gt;
-    &lt;xs:attribute ref="class" default="+ topic/foreign mathML/mathML"/&gt;
-&lt;/xs:complexType&gt;
-
-&lt;!-- definition for each element extended by the domain  --&gt;    
-&lt;xs:group name="ma-d-foreign"&gt;
-  &lt;xs:choice&gt;
-     &lt;xs:element ref="mathML" /&gt;
-  &lt;/xs:choice&gt;
-&lt;/xs:group&gt;
+      <pre>&lt;?xml version="1.0" encoding="UTF-8"?>
+&lt;xs:schema
+  xmlns:xs="http://www.w3.org/2001/XMLSchema"
+  xmlns:m="http://www.w3.org/1998/Math/MathML"  
+  elementFormDefault="qualified">
   
-&lt;!-- definition for the named model groups  --&gt;
-&lt;xs:group name="foreign"&gt;
-   &lt;xs:choice&gt;
-     &lt;xs:group ref="foreign"/&gt;
-     &lt;xs:group ref="ma-d-foreign"/&gt;
-   &lt;/xs:choice&gt;
-&lt;/xs:group&gt;  </codeblock>
+  &lt;xs:import schemaLocation="mathml3/mathml3.xsd"
+    namespace="http://www.w3.org/1998/Math/MathML"
+  />
+  
+  &lt;xs:group name="mathml-d-foreign">
+    &lt;xs:sequence>
+      &lt;xs:choice>
+        &lt;xs:element ref="mathml_container"/>
+      &lt;/xs:choice>
+    &lt;/xs:sequence>
+  &lt;/xs:group>
+  
+  &lt;xs:group name="mathml_container.content">
+    &lt;xs:choice  minOccurs="0" maxOccurs="unbounded">
+      &lt;xs:element ref="m:math"/>
+      &lt;xs:group ref="data.elements.incl" minOccurs="0"/>
+    &lt;/xs:choice>
+  &lt;/xs:group>
+  
+  &lt;xs:attributeGroup name="mathml_container.attributes">
+    &lt;xs:attribute name="outputclass" type="xs:string"/>
+    &lt;xs:attributeGroup ref="global-atts"/>
+    &lt;xs:attributeGroup ref="univ-atts"/>
+  &lt;/xs:attributeGroup>
+  
+  &lt;xs:complexType name="mathml_container.class" mixed="false">
+    &lt;xs:sequence>  
+      &lt;xs:group ref="mathml_container.content"/>
+    &lt;/xs:sequence>        
+    &lt;xs:attributeGroup ref="mathml_container.attributes"/>
+  &lt;/xs:complexType>
+  
+  &lt;xs:element name="mathml_container">
+    &lt;xs:annotation>
+      &lt;xs:documentation>
+        The mathml_container (&amp;lt;&lt;keyword>mathml_container&lt;/keyword>&amp;gt;) element 
+        contains zero or more MathML equations, along with optional &amp;lt;&lt;keyword>data&lt;/keyword>&amp;gt;
+        or &amp;lt;&lt;keyword>data-about&lt;/keyword>&amp;gt; elements, which act as metadata for the
+        equations.
+      &lt;/xs:documentation>
+    &lt;/xs:annotation>
+    &lt;xs:complexType mixed="false">
+      &lt;xs:complexContent>
+        &lt;xs:extension base="mathml_container.class">
+          &lt;xs:attribute ref="class" default="+ topic/foreign mathml-d/mathml_container "/>
+        &lt;/xs:extension>
+      &lt;/xs:complexContent>
+    &lt;/xs:complexType>
+  &lt;/xs:element>
+  
+&lt;/xs:schema>  </pre>
     </example>
-    <example id="example_34AAE3513574457F8FE30CC970D35211">
-      <title>Example of MathML within an &lt;object&gt; element </title>
-      <codeblock>&lt;p&gt;... as in the formula 
-&lt;object&gt;
-  &lt;desc&gt;4 + x&lt;/desc&gt;
+    <example id="example_34AAE3513574457F8FE30CC970D35211" rev="DITA1.3 proposal-13119">
+      <title>Example of MathML within an &lt;equation-block&gt; element </title>
+      <pre>&lt;p&gt;... as in the formula 
+&lt;equation-block&gt;
+  &lt;!-- sum 4 + x --&gt;
   &lt;mathML&gt;
     &lt;mml:math display="block"&gt;
       &lt;mml:mrow&gt;
@@ -124,8 +271,8 @@ stroke:rgb(0,0,100);stroke-width:2"/&gt;
       &lt;/mml:mrow&gt;
     &lt;/mml:math&gt;    
   &lt;/mathML&gt;
- &lt;object&gt;.
-&lt;/p&gt; </codeblock>
+ &lt;equation-block&gt;.
+&lt;/p&gt; </pre>
     </example>
   </conbody>
 </concept>
