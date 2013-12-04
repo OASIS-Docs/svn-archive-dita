@@ -54,23 +54,39 @@ element does not specify @href, the element is not
 to be empty, and an         implementation <keyword>may</keyword> give
 an error message, and <keyword>may</keyword>         recover from
 this error condition by leaving the key reference element empty. </p>-->
+        <p rev="DITA1.3 proposal-13041">For references to keys in peer root maps, if the peer map is
+            unavailable for processing or the key reference cannot otherwise be resolved, the key
+            reference is  processed as though there was no key reference. If the peer map is
+            available, the key reference is processed normally.</p>
         <p>For topic references that use the @keyref attribute, the effective value of the
-            &lt;topicref> element is determined as follows:<ul
+            &lt;topicref> element is determined in the following way:<ul
                 id="ul_CF2B3DB7B65B42CB825E4A77367C7759">
-                <li
-        id="li_8C2182B15AAA403FA6BE0200EFB2EB9E">
-        <p>The effective resource bound to the &lt;topicref> element is determined by resolving all intermediate key references. Each key reference is resolved either to a resource addressed directly by URI reference in an @href attribute, or to no resource. Processors <keyword>may</keyword> impose reasonable limits on the number of intermediate key references they will resolve. Processors <keyword>should</keyword> support at least three levels of key references.</p>
-        <!-- 
+                <li id="li_8C2182B15AAA403FA6BE0200EFB2EB9E">
+                    <p>The effective resource bound to the &lt;topicref> element is determined by
+                        resolving all intermediate key references. Each key reference is resolved
+                        either to a resource addressed directly by URI reference in an @href
+                        attribute, or to no resource. Processors <keyword>may</keyword> impose
+                        reasonable limits on the number of intermediate key references they will
+                        resolve. Processors <keyword>should</keyword> support at least three levels
+                        of key references.</p>
+                    <!-- 
               WEK: I added these last two may and should statements as DITA provides no
               explicit way to indicate any sort of maximum "hop count". We want to make it clear
               processors don't have to support infinite recursion but can't arbitrarily disallow all
               indirection either.-->
-        <note>This rule applies to all topic references, including those that define keys. Thus, the effective bound resource for a key definition that uses the @keyref attribute cannot be determined until the key space has been constructed.</note>
-        <p>The attributes that are common to a key definition element and a key reference element using that key, other than the @keys,<ph
-          > @processing-role,</ph> and @id attributes, are combined as for content references, including the special processing for the @xml:lang, @dir, and @translate attributes. There is no special processing associated with either the @locktitle or the @lockmeta attributes when attributes are combined.</p>
-        <draft-comment
-          author="WEK">Removed paragraph and list per public review 1 comment C024.</draft-comment>
-      </li>
+                    <note>This rule applies to all topic references, including those that define
+                        keys. Thus, the effective bound resource for a key definition that uses the
+                        @keyref attribute cannot be determined until the key space has been
+                        constructed.</note>
+                    <p>The attributes that are common to a key definition element and a key
+                        reference element using that key, other than the @keys,<ph>
+                            @processing-role,</ph> and @id attributes, are combined as for content
+                        references, including the special processing for the @xml:lang, @dir, and
+                        @translate attributes. There is no special processing associated with either
+                        the @locktitle or the @lockmeta attributes when attributes are combined.</p>
+                    <draft-comment author="WEK">Removed paragraph and list per public review 1
+                        comment C024.</draft-comment>
+                </li>
                 <li id="li_DFBE0534F51646B0B05BB73B9E9B9636">Content from a key reference element
                     and a key-defining element is combined following the rules for combining
                     metadata between maps and other maps and between maps and topics. The @lockmeta
