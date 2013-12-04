@@ -15,18 +15,8 @@ from the type attribute on many other DITA elements.</shortdesc>
 </keywords>
 </metadata></prolog>
 <refbody>
-<section><p>The &lt;<keyword>object</keyword>&gt; element allows authors
-to include animated images, applets, plug-ins, ActiveX controls, video
-clips, and other multimedia objects in a topic.<!--DITA 1.2 review 3 - removed clause "for rendering after transformation to HTML."--></p><!--<draft-comment>Per the following review comments from
-Paul Grosso: "That is way too prescriptive and implementation-dependent
-to be in the DITA spec and should be deleted." The following paragraph
-was removed from the spec:<p>To support Flash animations and movies,
-the value <filepath>swflash.cab</filepath> is checked in the codebase
-attribute. That enables the OBJECT tag in the HTML to display Flash
-objects in Intenet Explorer. The enable these to display in browsers
-such as NetScape and FireFox, an EMBED tag is also added to the HTML.
-Note that while the Embed tag is required to display these objects,
-the Embed tag is not in the XHTML 1.0 Transitional tag set.</p></draft-comment>--></section><?Pub
+<section><p>The &lt;<keyword>object</keyword>&gt; element enables authors to include animated images,
+    applets, plug-ins, ActiveX controls, video clips, and other multimedia objects in a topic.</p></section><?Pub
 Caret -1?>
 <section
 conref="../../common/commonNavLibraryTable.dita#contentmodel-object/contains"
@@ -42,7 +32,7 @@ model information is located here: <xref keyref="object-contained-by"></xref></p
 topic/object </p></section>
 <example id="example"><title>Example</title>Output processors may need to modify data to enable
    compatible function across various browsers, so these examples are only
-   representative:<codeblock>&lt;p&gt;Cutting the keys from the system unit:&lt;/p&gt;
+    representative:<codeblock>&lt;p&gt;Cutting the keys from the system unit:&lt;/p&gt;
 &lt;object classid="clsid:D27CDB6E-AE6D-11cf-96B8-444553540000"
  codebase="http://download.macromedia.com/pub/shockwave/cabs/
 flash/swflash.cab#version=6,0,0,0"
@@ -70,8 +60,115 @@ flash/swflash.cab#version=6,0,0,0"
  &lt;param name="bgcolor" value="#FFFFFF"/&gt;
  &lt;param name="pluginspace"
  value="http://www.macromedia.com/go/getflashplayer"/&gt;
-&lt;/object&gt;</codeblock></example>
-<section id="attributes"><title>Attributes</title><simpletable
+&lt;/object&gt;</codeblock><fig
+    id="fig_o2l_bfb_4k" rev="DITA1.3 proposal-13104">
+    <title>Object with reference to video via key reference on &lt;param> elements</title>
+    <codeblock>&lt;object
+  id="E5123_026.mp4"
+  width="300"
+  height="300">
+  &lt;param name="poster:
+     <b>keyref="E5123_026_poster"</b>
+  />
+  &lt;param name="source"
+     <b>keyref="E5123_026_video"</b>
+  />
+&lt;/object></codeblock>
+    <p>Where the keys could
+     be:<codeblock>&lt;map>
+  ...
+  &lt;keydef keys="E5123_026_poster"
+      href="../images/E5123_026_poster.png"
+      type="video/mp4"
+  />
+  &lt;keydef keys="E5123_026_video"
+      href="../media/E5123_026_poster.mp4"
+      type="video/mp4"
+  />
+  ...
+&lt;/map></codeblock></p>
+   </fig><fig rev="DITA1.3 proposal-13104">
+    <title>Object with indirect reference to a flash file and fallback @data value</title>
+    <codeblock>&lt;object 
+ <b>classidkeyref="video_classid"</b>
+ <b>codebasekeyref="video_codebase"</b>
+ <b>datakeyref="cutkey370"</b>
+ height="280"
+ width="370"
+ id="cutkey370">
+ &lt;desc>A description of the task&lt;/desc>
+ &lt;param name="movie" <b>keyref="cutkey370"</b>/>
+ &lt;param name="quality" value="high"/>
+ &lt;param name="bgcolor" value="#FFFFFF"/>
+&lt;/object></codeblock>
+    <p>Where the key could
+     be:<codeblock>&lt;map>
+  ...
+  &lt;!-- NOTE: Using @scope="external" because
+       the class ID is a URI that is not intended to
+       be directly resolved.
+    -->
+  &lt;keydef keys="video_classid"
+    href="clsid:D27CDB6E-AE6D-11cf-96B8-444553540000"
+    scope="external"
+  />
+  &lt;!-- NOTE: Using @scope="external" to avoid systems trying to
+             download this file when they don't need to.
+    -->
+  &lt;keydef keys="video_codebase"
+    href="http://download.macromedia.com/pub/shockwave/cabs/
+flash/swflash.cab#version=6,0,0,0"
+    format="shockwave"
+    scope="external"
+  />
+  &lt;!-- Using @scope="external" here because the referenced URL
+       is not intended to be resolved in isolation but relative
+       to the codebase URI.
+    -->
+  &lt;keydef keys="cutkey370"
+      href="cutkey370.swf"
+      type="application/x-shockwave-flash"
+      scope="external"
+  />
+  ...
+&lt;/map></codeblock></p>
+   </fig></example>
+<section id="attributes"><title>Attributes</title>
+   <dl>
+    <dlentry rev="DITA1.3 proposal-13104">
+     <dt>archivekeyrefs</dt>
+     <dd>Key references to one or more archives, as for @archive. The value is a space-separated
+      list of key names. Each resolvable key reference is treated as a URI as though it had been
+      specified on the @archive attribute. If @archivekeyrefs is specified and at least one key
+      listed in the @archivekeyrefs value is resolved to a URI, then @archive is ignored if
+      specified. If none of the keys specified in @archivekeyrefs can be resolved to a URI then the
+      value of @archive is used if present. <ph
+       conref="../../common/conref_file.dita#reuse_file/define-CDATA"/></dd>
+    </dlentry>
+    <dlentry rev="DITA1.3 proposal-13104">
+     <dt>classidkeyref</dt>
+     <dd>Key reference to the URI for the object's class, as for @classid. When specified, and the
+      key is resolvable, the key-provided class ID URI is used. If @classid is specified, it is used
+      as a fallback if the key cannot be resolved to a URI. <ph
+       conref="../../common/conref_file.dita#reuse_file/define-CDATA"/></dd>
+    </dlentry>
+    <dlentry rev="DITA1.3 proposal-13104">
+     <dt>codebasekeyref</dt>
+     <dd>Key reference to the code base URI, as for @codebase. When specified, and the key is
+      resolvable, the key-provided code base URI is used. If @codebase is specified, it is used as a
+      fallback if the key cannot be resolved to a URI. If no URI results from processing
+      @codebasekeyref and @codebase is not specified, the default is the base URL of the current
+      document. <ph conref="../../common/conref_file.dita#reuse_file/define-CDATA"/></dd>
+    </dlentry>
+    <dlentry rev="DITA1.3 proposal-13104">
+     <dt>datakeyref</dt>
+     <dd>Key reference to the data for the object, as for @data. When specified and the key is
+      resolvable, the key-provided URI is used. If @data is specified, it is used as a fallback if
+      the key cannot be resolved to a resource. A key that has no associated resource, only link
+      text, is considered to be unresolved for the purpose of the @datakeyref element. <ph
+       conref="../../common/conref_file.dita#reuse_file/define-CDATA"/></dd>
+    </dlentry>
+   </dl><simpletable
 id="object_attr" relcolwidth="2* 3* 1* 1* 1*">
 <sthead>
 <stentry>Name</stentry>
