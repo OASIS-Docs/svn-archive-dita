@@ -13,8 +13,8 @@
   <conbody>
     <section>
       <title>Specialization hierarchy declaration requirements</title>
-      <p>Values for the @class attribute <term outputclass="OASIS-terminology" rev="terminology"
-          >must</term> conform to the following syntax requirements:<ul>
+      <p>Values for the @class attribute <term outputclass="RFC-2119" rev="terminology">MUST</term>
+        conform to the following syntax requirements:<ul>
           <li>An initial "-" or "+" character followed by one or more spaces, "-" for element types
             defined in structural vocabulary modules, "+" for element types defined in domain
             modules.</li>
@@ -27,28 +27,27 @@
             matches on module/name pairs can always include a leading and trailing space in order to
             reliably match full tokens. </li>
         </ul></p>
-      <p>When the @class attribute is declared in a DTD or XSD, it <term
-          outputclass="OASIS-terminology" rev="terminology">must</term> be declared with a default
-        value. In order to support generalization round-tripping (generalizing specialized content
-        into a generic form and then returning it to the specialized form) the default value <term
-          outputclass="OASIS-terminology" rev="terminology">must not</term> be fixed. This allows a
-        generalization process to overwrite the default values defined by a general document type
-        with specialized values taken from the document being generalized.</p>
-      <p>When a vocabulary module declares new element types, it <term
-          outputclass="OASIS-terminology" rev="terminology">must</term> provide a @class attribute
-        for each element type that it declares. The @class attribute <term
-          outputclass="OASIS-terminology" rev="terminology">must</term> include a mapping for every
-        structural type or domain in the specialized type's ancestry, even those in which no element
-        renaming occurred. The mapping <term outputclass="OASIS-terminology" rev="terminology"
-          >must</term> start with the value for the base type (for example topic or map), and finish
-        with the current element type. </p>
-      <p>A vocabulary module <term outputclass="OASIS-terminology" rev="terminology">must not</term>
-        change the @class attribute for elements that it does not specialize, but simply reuses by
+      <p>When the @class attribute is declared in a DTD or XSD, it <term outputclass="RFC-2119"
+          rev="terminology">MUST</term> be declared with a default value. In order to support
+        generalization round-tripping (generalizing specialized content into a generic form and then
+        returning it to the specialized form) the default value <term outputclass="RFC-2119"
+          rev="terminology">MUST NOT</term> be fixed. This allows a generalization process to
+        overwrite the default values defined by a general document type with specialized values
+        taken from the document being generalized.</p>
+      <p>When a vocabulary module declares new element types, it <term outputclass="RFC-2119"
+          rev="terminology">MUST</term> provide a @class attribute for each element type that it
+        declares. The @class attribute <term outputclass="RFC-2119" rev="terminology">MUST</term>
+        include a mapping for every structural type or domain in the specialized type's ancestry,
+        even those in which no element renaming occurred. The mapping <term outputclass="RFC-2119"
+          rev="terminology">MUST</term> start with the value for the base type (for example topic or
+        map), and finish with the current element type. </p>
+      <p>A vocabulary module <term outputclass="RFC-2119" rev="terminology">MUST NOT</term> change
+        the @class attribute for elements that it does not specialize, but simply reuses by
         reference from more generic levels. For example, since task, bctask, and guitask use the
-        &lt;p> element without specializing it, they <term outputclass="OASIS-terminology"
-          rev="terminology">must not</term> declare mappings for it. </p>
-      <p>Authors <term outputclass="OASIS-terminology" rev="terminology">should not</term> modify
-        the @class attribute  be modified by authors.</p>
+        &lt;p> element without specializing it, they <term outputclass="RFC-2119" rev="terminology"
+          >MUST NOT</term> declare mappings for it. </p>
+      <p>Authors <term outputclass="RFC-2119" rev="terminology">SHOULD NOT</term> modify the @class
+        attribute.</p>
     </section>
     <section>
       <title>Examples (non-normative)</title>
@@ -68,9 +67,7 @@
         their last @class value (preserving content and attribute values), and provide a full round
         trip for all content between the two document types, using nothing but two generic
         transformations and the information in the @class attribute.</p>
-      <p><!-- MP: removed discussion of architectural forms, per TCmeeting
-        2007/01/02-->The
-        @class attribute tells a processor what general classes of elements the current element
+      <p>The @class attribute tells a processor what general classes of elements the current element
         belongs to. DITA scopes elements by module type (for example topic type, domain type, or map
         type) instead of document type, which lets document type developers combine multiple topic
         types in a single document without complicating transformation logic.</p>
