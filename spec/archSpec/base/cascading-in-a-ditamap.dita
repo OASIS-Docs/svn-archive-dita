@@ -100,41 +100,39 @@ a graphic better communicate what we are trying to do with an &lt;ul>?</draft-co
       <p>For map A, the values for the attribute are merged, and the effective value of the
         @audience attribute for topic.dita is "a b c". For map B, the values for the attribute are
         not additive, and the effective value of the @audience attribute for topic.dita is "c".</p>
-      <p>Processors <term outputclass="OASIS-terminology">MAY</term> define implementation-specific
+      <p>Processors <term outputclass="RFC-2119">MAY</term> define implementation-specific
         values for the @cascade attribute. For example, a processor might define the token "APPTOKEN
         audience" in order to specify cascading and merging behaviors for <b>only</b> the @audience
         attribute. The following rules apply:<ul>
-          <li>The predefined values for the @cascade attribute <term outputclass="OASIS-terminology"
+          <li>The predefined values for the @cascade attribute <term outputclass="RFC-2119"
               >MUST</term> precede any implementation-specific values, for example,
               <codeph>cascade="merge APPTOKEN audience"</codeph>.</li>
-          <li>Uppercase <term outputclass="OASIS-terminology">SHOULD</term> be used for the
-            implementation-specific tokens, although this <term outputclass="OASIS-terminology"
+          <li>Uppercase <term outputclass="RFC-2119">SHOULD</term> be used for the
+            implementation-specific tokens, although this <term outputclass="RFC-2119"
               >MAY</term> be followed by lower-case values, such as a list of attributes covered by
             the token.</li>
         </ul></p>
     </section>
   <section>
    <title>Rules for cascading in the map</title>
-   <p>When determining the value of an attribute, processors <term outputclass="OASIS-terminology"
-          rev="terminology">must</term> evaluate each attribute on each individual element in a
-        specific order; this order is specified in the following list. Applications <term
-          outputclass="OASIS-terminology" rev="terminology">must</term> continue through the list
-        until a value is established or until the end of the list is reached (at which point no
-        value is established for the attribute). In essence, the list provides instructions on how
-        processors can construct a map where all attribute values are set and all cascading is
-        complete.</p>
+   <p>When determining the value of an attribute, processors <term outputclass="RFC-2119"
+          >MUST</term> evaluate each attribute on each individual element in a specific order; this
+        order is specified in the following list. Applications <term outputclass="RFC-2119"
+          >MUST</term> continue through the list until a value is established or until the end of
+        the list is reached (at which point no value is established for the attribute). In essence,
+        the list provides instructions on how processors can construct a map where all attribute
+        values are set and all cascading is complete.</p>
    <p>For example, in the case of <codeph rev="DITA1.2-errata">&lt;topicref toc="yes"></codeph>,
-        applications <term outputclass="OASIS-terminology" rev="terminology">must</term> stop at
-          <xref href="#cascading-in-a-ditamap/explicit-values" format="dita"/> in the list; a value
-        is specified for @toc in the document instance, so @toc values from containing elements will
+        applications <term outputclass="RFC-2119">MUST</term> stop at <xref
+          href="#cascading-in-a-ditamap/explicit-values" format="dita"/> in the list; a value is
+        specified for @toc in the document instance, so @toc values from containing elements will
         not cascade to that specific &lt;topicref> element. The @toc="yes" setting on that
         &lt;topicref> element <keyword rev="terminology">will</keyword> cascade to contained
         elements, provided those elements reach <xref
           href="#cascading-in-a-ditamap/attributes-cascade" format="dita"/> below when evaluating
         the @toc attribute.</p>
-   <p>For attributes within a map, the following processing order <term
-          outputclass="OASIS-terminology" rev="terminology">must</term> occur:<ol
-          id="ol_6eb4fb9c-b56f-4471-bb2d-b183fef5980c">
+   <p>For attributes within a map, the following processing order <term outputclass="RFC-2119"
+          >MUST</term> occur:<ol id="ol_6eb4fb9c-b56f-4471-bb2d-b183fef5980c">
           <li id="common-start">The @conref and @keyref attributes are evaluated.</li>
           <li id="explicit-values">The explicit values specified in the document instance are
             evaluated. For example, a &lt;topicref> element with the @toc attribute set to "no" will
@@ -150,13 +148,12 @@ a graphic better communicate what we are trying to do with an &lt;ul>?</draft-co
               <note>The processing-supplied default values do not cascade to other maps. For
               example, most processors will supply a default value of @toc="yes" when no @toc
               attribute is specified. However, a processor-supplied default of toc="yes" <term
-                outputclass="OASIS-terminology" rev="terminology">must</term> not override a value
-              of toc="no" that is set on a referenced map. If the toc="yes" value is explicitly
-              specified, is given as a default through a DTD, XSD, or controlled values file, or
-              cascades from a containing element in the map, it <term
-                outputclass="OASIS-terminology" rev="terminology">must</term> override a toc="no"
-              setting on the referenced map. See <xref href="map-to-map-cascading-of-metadata.dita"
-              /> for more details.</note></li>
+                outputclass="RFC-2119">MUST</term> not override a value of toc="no" that is set on a
+              referenced map. If the toc="yes" value is explicitly specified, is given as a default
+              through a DTD, XSD, or controlled values file, or cascades from a containing element
+              in the map, it <term outputclass="RFC-2119">MUST</term> override a toc="no" setting on
+              the referenced map. See <xref href="map-to-map-cascading-of-metadata.dita"/> for more
+              details.</note></li>
           <li>Repeat steps <xref href="#cascading-in-a-ditamap/common-start" type="li"/> to <xref
               href="#cascading-in-a-ditamap/common-end" type="li"/> for each referenced map.</li>
           <li>The attributes cascade within each referenced map.</li>
