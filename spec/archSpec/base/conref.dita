@@ -135,6 +135,95 @@ Can reconsider for future draft.</draft-comment>--></p>
     referencing element (or specialized from that element type), the intermediary, contiguous nodes
     in the middle of the range do not have to be the same.</p>
   </section>
+  <section rev="DITA1.3 proposal-13001">
+   <title>Handling xrefs and conrefs within a conref</title>
+   <draft-comment author="Kristen Eberlein" time="11 December 2013">This content was not reviewed as
+    part of proposal 13001. It needs a review and copy-editing.</draft-comment>
+   <p>When the referenced content contains a content reference or cross reference, the effective
+    target of the reference depends on the form of address used in the referenced content.</p>
+   <p>When the address used is a direct URI reference of any form other than a "same topic" fragment
+    identifier, the reference <term outputclass="RFC-2119">MUST</term> be resolved relative to the
+    referenced content in its source location.</p>
+   <p>When the address is a "same topic" fragment identifier or a key reference, the reference <term
+     outputclass="RFC-2119">MUST</term> be resolved relative to the location of the content
+    reference. This means that the same content reference or cross reference can resolve to
+    different targets in different use contexts because "same topic" references resolve to the topic
+    containing the reference and key references are resolved in the context of the key scope in
+    effect for each use of the topic containing the reference. In the case of "same topic" fragment
+    identifiers, it is the responsibility of the author of the content reference to ensure that any
+    element IDs specified in "same topic" fragment identifiers in the referenced content are either
+    in the referenced content or provided by elements in the referencing topic.</p>
+   <p>For example, consider this set of paragraphs intended to be used by reference from other
+    topics, within the topic document
+    <filepath>paras-01.dita</filepath>:<codeblock>&lt;topic id="paras-01">&lt;title>Paras for Reuse&lt;/title>
+&lt;body>
+&lt;p id="p1">See &lt;xref href="#paras-01/p5">P5&lt;/xref>&lt;/p>
+&lt;p id="p2">See &lt;xref href="topic-02.dita#topic02/fig-01">Figure 01&lt;/xref>&lt;/p>
+&lt;p id="p3">See &lt;xref href="#./p5">P5&lt;/p>
+&lt;p id="p4">See &lt;xref keyref="task-remove-cover">Remove the cover&lt;/xref>&lt;/p>
+&lt;p id="p5">Paragraph 5 in paras-01&lt;/p>
+&lt;/body>
+&lt;/topic></codeblock></p>
+   <p>Where these paragraphs are used by content reference from other topics, e.g., topic
+    "using-topic-01.dita":<codeblock>&lt;topic id="using-topic-01">&lt;title>Using Topic One&lt;/title>
+&lt;body>
+&lt;p id="A" conref="paras-01.dita#paras-01/p1"/>
+&lt;p id="B" conref="paras-01.dita#paras-01/p2"/>
+&lt;p id="C" conref="paras-01.dita#paras-01/p3"/>
+&lt;p id="D" conref="paras-01.dita#paras-01/p4"/>
+&lt;p id="p5">Paragraph 5 in using-topic-01&lt;/p>
+&lt;/body>
+&lt;/topic></codeblock></p>
+   <p>Following resolution of the content references and processing of the &lt;xref> elements in the
+    referenced paragraphs, the resulting rendered cross references will be as follows:<ul
+     id="ul_mv2_nz1_km">
+     <li>For paragraph "A" (conref to paragraph "p1"), the reference is to the paragraph "p5" in
+      topic "paras-01.dita", that is, the paragraph with the content "Paragraph 5 in paras-01". The
+      reference in paragraph p1 is a direct URI reference that is not a "same topic" fragment
+      identifier, therefore it can only be resolved to element "p5" in topic "paras-01.dita".</li>
+     <li>For paragraph "B" (conref to paragraph "p2"), the reference is to the element "fig-01" in
+      topic "topic-02.dita". Because this is a direct URI reference, every use of paragraph "p2"
+      will resolve to the same target relative to topic "paras-01.dita" (the location of the cross
+      reference as authored). </li>
+     <li>For paragraph "C" (conref to paragraph "p3'), the reference is to element "p5" in topic
+      "using-topic-01", the paragraph with the text "Paragraph 5 in using-topic-01". Because the URI
+      reference is just a "same topic" fragment identifier, the reference is resolved in the context
+      of the topic making the content reference (topic using-topic-01). If the topic
+      "using-topic-01" had not contained an element with the ID "p5", then that use of paragraph
+      "p3" would result in a link resolution failure because the "same topic" fragment identifier
+      would not be resolvable in that use context.</li>
+     <li>For paragraph "D" (conref to paragraph "p4"), the reference is to whatever topic is bound
+      to the key name "task-remove-cover" in each map context within which topic "using-topic-01" is
+       used.<p>Consider this
+       map:<codeblock>&lt;map>
+  &lt;topicgroup keyscope="prod-1">
+    &lt;topicref 
+        keys="task-remove-cover"
+        href="prod-1-task-remove-cover.dita"
+    />
+    &lt;topicref 
+        href="using-topic-01.dita"
+    />
+  &lt;/topicgroup>
+  &lt;topicgroup keyscope="prod-2">
+    &lt;topicref 
+        keys="task-remove-cover"
+        href="prod-2-task-remove-cover.dita"
+    />
+    &lt;topicref 
+        href="using-topic-01.dita"
+    />
+  &lt;/topicgroup>
+&lt;/map></codeblock></p><p>The
+       map establishes two key scopes "prod-1" and "prod-2". Within each of these branches of the
+       map the key name "task-remove-cover" is bound to a different topic. The topic
+       "using-topic-01.dita" is used from both branches. In each of those uses, the target of the
+       key reference from conreffed paragraph "p4" will be different.</p><p>In the first branch, key
+       scope "prod-1", the cross reference from paragraph "p4" will be to topic
+       "prod-1-task-remove-cover.dita". In the second branch, key scope "prod-2", the cross
+       reference will be to topic "prod-2-task-remove-cover.dita".</p></li>
+    </ul></p>
+  </section>
   <!--<section id="indirect_ref_with_keys"><title>Indirect addressing with
 keys</title><p>DITA provides an indirect addressing mechanism in which
 resources are bound to abstract names, called keys. The keys are defined
