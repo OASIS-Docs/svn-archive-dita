@@ -29,6 +29,10 @@
                 For example, the prolog elements can fully define the audiences for a topic, and
                 then metadata attributes can be used within the content to identify parts that apply
                 to only some of those audiences.</p>
+            <draft-comment author="robander" rev="proposal-13056">Deb's review pointed out that the
+                attribute descriptions below are very inconsistent in their style / wording. This
+                wording goes back to DITA 1.2 or earlier, but should be cleaned up when integrating
+                the new material..</draft-comment>
             <dl>
                 <dlentry>
                     <dt>audience</dt>
@@ -37,7 +41,11 @@
                         the audience in the audience element when referring to the same audience in
                         an audience attribute.<p>The audience attribute takes a space-delimited list
                             of values, which may or may not match the name value of any audience
-                            elements.</p>
+                            elements. <ph rev="DITA1.3 proposal-13056" id="groupdefn">The attribute
+                                also can include groups of values specified using the same syntax as
+                                generalized attributes within @props; see <xref
+                                    href="attributegeneralize.dita#attributegeneralize"/> for
+                                details on grouping syntax.</ph></p>
                     </dd>
                 </dlentry>
                 <dlentry>
@@ -47,7 +55,8 @@
                         metadata.</dd>
                     <dd>
                         <p>The platform attribute takes a space-delimited list of values, which may
-                            or may not match the content of a platform element in the prolog.</p>
+                            or may not match the content of a platform element in the prolog. <ph
+                                conref="#condproc/groupdefn"/></p>
                     </dd>
                 </dlentry>
                 <dlentry>
@@ -57,7 +66,8 @@
                         metadata.</dd>
                     <dd>
                         <p>The product attribute takes a space-delimited list of values, which may
-                            or may not match the value of the prodname element in the prolog.</p>
+                            or may not match the value of the prodname element in the prolog. <ph
+                                conref="#condproc/groupdefn"/></p>
                     </dd>
                 </dlentry>
                 <dlentry conref="../../common/conref_file.dita#reuse_file/deliveryTarget">
@@ -75,18 +85,26 @@
                     <dd>A catch-all for metadata qualification values about the content. This
                         attribute is equivalent to the othermeta element for the topic metadata.
                             <p>The attribute takes a space-delimited list of values, which may or
-                            may not match the values of othermeta elements in the prolog.</p><p>For
-                            example, a simple otherprops value list: <codeph>&lt;codeblock
-                                otherprops="java cpp"></codeph></p><p><draft-comment>MP: deprecated
-                                grouped value syntax per TC meeting 2007/01/02</draft-comment>The
-                            attribute <term>may</term> take labeled groups of values as for @props.
-                            Processors <term>may</term> treat such values as equivalent to @props or
-                            they <term>may</term> treat such values as simple strings. The use of
-                            labeled groups in @otherprops is deprecated in favor of using
-                            specializations of @props. Processors <term>should</term> clearly
-                            document how they treat grouped @otherprops values. See <xref
-                                href="attributegeneralize.dita" format="dita"/>
-                            for details on generalized @props attribute values.</p>
+                            may not match the values of othermeta elements in the prolog. <ph
+                                conref="#condproc/groupdefn"/>
+                            <ph rev="DITA1.3 proposal-13056">The grouping syntax matches the
+                                original @otherprops grouping syntax defined in DITA 1.0 and 1.1.
+                                That usage was reserved exclusively for @otherprops, and was
+                                deprecated in DITA 1.2.</ph></p><draft-comment author="robander"
+                            rev="proposal-13056">Removed these paragraphs from 1.2: <p>For example,
+                                a simple otherprops value list: <codeph>&lt;codeblock
+                                    otherprops="java cpp"></codeph></p><p><draft-comment>MP:
+                                    deprecated grouped value syntax per TC meeting
+                                    2007/01/02</draft-comment>The attribute <term>may</term> take
+                                labeled groups of values as for @props. Processors <term>may</term>
+                                treat such values as equivalent to @props or they <term>may</term>
+                                treat such values as simple strings. The use of labeled groups in
+                                @otherprops is deprecated in favor of using specializations of
+                                @props. Processors <term>should</term> clearly document how they
+                                treat grouped @otherprops values. See <xref
+                                    href="attributegeneralize.dita#attributegeneralize"
+                                    format="dita"/> for details on generalized @props attribute
+                                values.</p></draft-comment>
                     </dd>
                 </dlentry>
                 <dlentry>
@@ -100,9 +118,9 @@
         </section>
         <section id="usingcondatts">
             <title>Using conditional processing attributes</title>
-            <p>Each attribute takes zero or more space-delimited string values. For example, you can
-                use the product attribute to identify that an element applies to two particular
-                products. </p>
+            <p>Each attribute takes zero or more space-delimited string values <ph
+                    rev="DITA1.3 proposal-13056">or grouped values</ph>. For example, you can use the
+                product attribute to identify that an element applies to two particular products. </p>
             <fig>
                 <title>Example source</title>
                 <codeblock>
@@ -116,6 +134,32 @@
 &lt;/p>
             </codeblock>
             </fig>
+            <p rev="DITA1.3 proposal-13056">Groups can be defined using the generalized attribute
+                syntax found in <xref href="attributegeneralize.dita#attributegeneralize"
+                    format="dita"/>. This is intended to provide subcategories of the attribute; for
+                example, the following could be used to indicate that a step applies to one
+                application server and two databases. Each group consists of one or more
+                space-delimited string values; groups cannot be nested.</p>
+            <fig id="groupsample" rev="proposal-13056">
+                <title>Grouped values in @product</title>
+                <codeblock id="groupcodesample">&lt;steps>
+  &lt;step>&lt;cmd>Common step&lt;/cmd>&lt;/step>
+  &lt;step product="appserver(mySERVER) database(ABC dbOtherName)">
+    &lt;cmd>Do something special for databases ABC or OtherName when installing on mySERVER&lt;/cmd>
+  &lt;/step>
+  &lt;!-- additional steps -->
+&lt;/steps></codeblock>
+            </fig>
+            <p rev="DITA1.3 proposal-13056">If both grouped values and ungrouped values are found in a
+                single attribute, the ungrouped values must be treated as a single group. The
+                following product attributes are equivalent:
+                <codeblock>product="a database(dbA dbB) b appserver(mySERVER) c"
+product="product(a b c) database(dbA dbB) appserver(mySERVER)"</codeblock></p>
+            <p rev="DITA1.3 proposal-13056">If two groups with the same name are found in a single
+                attribute, they should be treated as if all values are specified in the same group.
+                The following product attributes are
+                equivalent:<codeblock>product="database(a b) database(c) appserver(APPNAME)"
+product="database(a b c) appserver(APPNAME)"</codeblock></p>
         </section>
         <section id="proccondatts">
             <title>Evaluating conditional processing attributes</title>
@@ -142,6 +186,29 @@
                             <li>Do a special thing for Linux</li>
                         </ul></p>
                 </fig></p>
+            <p rev="DITA1.3 proposal-13056">If a conditional processing attribute is set to an empty value
+                    (<codeph>product=""</codeph>), this is equivalent to an unspecified attribute.
+                An empty group within an attribute is equivalent to an unspecified group. For
+                example, <codeph>product="database()"</codeph> is equivalent to
+                    <codeph>product=""</codeph>, and <codeph>product="database() A"</codeph> is
+                equivalent to <codeph>product="A"</codeph>.</p>
+            <p rev="DITA1.3 proposal-13056">If two groups of the same name exist on different attributes,
+                each group will evaluate the same way. Subject schemes may be used to define the
+                same group name differently for two different attributes, but for the purposes of
+                DITAVAL filtering or flagging, there is no way to distinguish. If there is a need to
+                distinguish between a similarly named group on different attributes, the best
+                practice is to use more specific group names such as platformGroupname and
+                productGroupname. Alternatively, DITAVAL rules can be specified based on the
+                attribute name rather than the group name.</p>
+            <p rev="DITA1.3 proposal-13056">Note that in the case where the same group name is used in
+                different attributes, a complex scenario could be created where different defaults
+                are specified for different attributes, with no rule set for a group or individual
+                value. In this case a value may end up evaluating differently in the different
+                attributes. For example, a DITAVAL may set a default of "exclude" for @platform and
+                a default of "include" for @product. If no rules are specified for group oddgroup(),
+                or for the value <codeph>oddgroup="edgecase"</codeph>, the attribute
+                    <codeph>platform="oddgroup(edgecase)"</codeph> will evaluate to "exclude" while
+                    <codeph>product="oddgroup(edgecase)"</codeph> will resolve to "include".</p>
         </section>
         <section id="filterlogic">
             <title>Filtering logic</title>
@@ -160,6 +227,9 @@
                 evaluate each attribute, and then evaluate the set of attributes. <ul>
                     <li>If <b>all</b> the values in a single attribute evaluate to "exclude", the
                         attribute evaluates to "exclude".</li>
+                    <li rev="DITA1.3 proposal-13056">If <b>all</b> thje values in <b>any single group</b>
+                        within an attribute evaluate to "exclude", the attribute evaluates to
+                        "exclude".</li>
                     <li>If <b>any single attribute</b> evaluates to exclude, the element is
                         excluded.</li>
                 </ul></p>
@@ -168,6 +238,36 @@
                 if the paragraph applies to an audience or platform that is not excluded. But if the
                 paragraph applies to an additional product that has not been excluded, then its
                 content is still relevant for the intended output and should be preserved.</p>
+            <p rev="DITA1.3 proposal-13056">Similarly, with groups, a step may apply to one application
+                server and two databases, as in the sample above:
+                <codeblock conref="#condproc/groupcodesample"/></p>
+            <p rev="DITA1.3 proposal-13056">If a publisher decides to exclude the application server
+                mySERVER, then the appserver() group evaluates to exclude. This may be done by
+                setting product="mySERVER" to exclude <i>or</i> by setting appserver="mySERVER" to
+                exclude. This means the step should be excluded, regardless of how the values "ABC"
+                or "dbOtherName" evaluate. If a rule is specified for both product="mySERVER" and
+                appserver="mySERVER", the rule for the more specific group name "appserver" takes
+                precedence.</p>
+            <p rev="DITA1.3 proposal-13056">Similarly, if both "ABC" and "dbOtherName" evaluate to exclude,
+                then the database() group evaluates to exclude and the element should be excluded
+                regardless of how the "mySERVER" value is set.</p>
+            <p rev="DITA1.3 proposal-13056">In more advanced usage, a DITAVAL may be used to specify a rule
+                for a group name. For example, an author could create a DITAVAL rule that sets
+                    <codeph>product="database"</codeph> to "exclude". This is equivalent to setting
+                a default of "exclude" for any value in a database group (it would also exclude the
+                more common usage of "database" as a single token within the product attribute).
+                Thus when the token "myDB" appears in a database() group within the product
+                attribute, the full precedence for determining whether to include or exclude the
+                value is as follows: <ol>
+                    <li>Check for a DITAVAL rule for database="myDB"</li>
+                    <li>Check for a DITAVAL rule for product="myDB"</li>
+                    <li>Check for a DITAVAL rule for product="database" (default for the database
+                        group)</li>
+                    <li>Check for a DITAVAL rule for "product" (default for the product
+                        attribute)</li>
+                    <li>Check for a default rule for all conditions</li>
+                    <li>Otherwise, evaluate to "include"</li>
+                </ol></p>
         </section>
         <section id="flaglogic">
             <title>Flagging logic</title>
