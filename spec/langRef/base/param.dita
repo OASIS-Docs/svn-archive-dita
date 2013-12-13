@@ -29,7 +29,56 @@ keyref="param-contained-by"></xref></p></section>
 topic/param </p></section>
 <example id="example"><title>Example</title> See <xref href="object.dita"></xref>.</example>
 <section id="attributes"><title>Attributes</title>
+   <p>The following attributes are available on this element: <xref
+     href="../attributes/universalAttributes.dita"/> and the attributes defined below.</p>
    <dl>
+    <dlentry>
+     <dt>name <ph conref="../../common/conref_file.dita#reuse_file/required-attr"/></dt>
+     <dd>The name of the parameter. <ph
+       conref="../../common/conref_file.dita#reuse_file/define-CDATA"/></dd>
+    </dlentry>
+    <dlentry>
+     <dt>value</dt>
+     <dd>Specifies the value of a run-time parameter specified by the name attribute. <ph
+       conref="../../common/conref_file.dita#reuse_file/define-CDATA"/></dd>
+    </dlentry>
+    <dlentry>
+     <dt>valuetype</dt>
+     <dd>Specifies the type of the value attribute. Allowed values are: <dl>
+       <dlentry>
+        <dt>data </dt>
+        <dd>A value of data means that the value will be evaluated and passed to the object&apos;s
+         implementation as a string. </dd>
+       </dlentry>
+       <dlentry>
+        <dt>ref </dt>
+        <dd>A value of ref indicates that the value of the <i>value</i> attribute is a URL that
+         designates a resource where run-time values are stored. This allows support tools to
+         identify URLs that are given as parameters. </dd>
+       </dlentry>
+       <dlentry>
+        <dt>object </dt>
+        <dd>A value of object indicates that the value of valuetype is an identifier that refers to
+         an object declaration in the document. The identifier must be the value of the ID attribute
+         set for the declared object element. </dd>
+       </dlentry>
+       <dlentry conref="../../common/conref_file.dita#reuse_file/ditauseconref">
+        <dt/>
+        <dd/>
+       </dlentry>
+      </dl></dd>
+    </dlentry>
+    <dlentry>
+     <dt>type</dt>
+     <dd>This attribute specifies the content type of the resource designated by the value attribute
+      only in the case where <varname>valuetype</varname> is set to <q>ref</q>. This attribute
+      specifies for the user agent the type of values that will be found at the URI designated by
+      value. <ph conref="../../common/conref_file.dita#reuse_file/nonstandard-type"/>
+      <ph rev="DITA1.3 proposal-13104">If type is not specified and keyref is specified and is
+       resolvable, the effective type value specified for the key named by the keyref attribute is
+       used as the parameter's type value.</ph>
+      <ph conref="../../common/conref_file.dita#reuse_file/define-CDATA"/></dd>
+    </dlentry>
     <dlentry rev="DITA1.3 proposal-13104">
      <dt>keyref</dt>
      <dd>Key reference to the thing the parameter references, when the parameter has a literal or
@@ -41,64 +90,7 @@ topic/param </p></section>
       considered to be unresolved for the purpose of the @keyref element. <ph
        conref="../../common/conref_file.dita#reuse_file/define-CDATA"/></dd>
     </dlentry>
-   </dl><simpletable
-id="param_attr" relcolwidth="2* 3* 1* 1* 1*">
-<sthead>
-<stentry>Name</stentry>
-<stentry>Description</stentry>
-<stentry>Data Type</stentry>
-<stentry>Default Value</stentry>
-<stentry>Required?</stentry>
-</sthead>
-<strow conref="../../common/commonLRdefs.dita#commonLRdefs/name-param">
-<stentry></stentry>
-<stentry></stentry>
-<stentry></stentry>
-<stentry></stentry>
-<stentry></stentry>
-</strow>
-<strow conref="../../common/commonLRdefs.dita#commonLRdefs/value-param">
-<stentry></stentry>
-<stentry></stentry>
-<stentry></stentry>
-<stentry></stentry>
-<stentry></stentry>
-</strow>
-<strow conref="../../common/commonLRdefs.dita#commonLRdefs/valuetype">
-<stentry></stentry>
-<stentry></stentry>
-<stentry></stentry>
-<stentry></stentry>
-<stentry></stentry>
-</strow>
-<strow conref="../../common/commonLRdefs.dita#commonLRdefs/type-param">
-<stentry></stentry>
-<stentry></stentry>
-<stentry></stentry>
-<stentry></stentry>
-<stentry></stentry>
-</strow>
-<strow conref="../../common/commonLRdefs.dita#commonLRdefs/univ-atts">
-<stentry></stentry>
-<stentry></stentry>
-<stentry></stentry>
-<stentry></stentry>
-<stentry></stentry>
-</strow>
-<strow conref="../../common/commonLRdefs.dita#commonLRdefs/global-atts">
-<stentry></stentry>
-<stentry></stentry>
-<stentry></stentry>
-<stentry></stentry>
-<stentry></stentry>
-</strow>
-<strow conref="../../common/commonLRdefs.dita#commonLRdefs/classonly">
-<stentry></stentry>
-<stentry></stentry>
-<stentry></stentry>
-<stentry></stentry>
-<stentry></stentry>
-</strow>
-</simpletable></section>
+   </dl>
+   <!--<simpletable id="param_attr" relcolwidth="2* 3* 1* 1* 1*"><sthead><stentry>Name</stentry><stentry>Description</stentry><stentry>Data Type</stentry><stentry>Default Value</stentry><stentry>Required?</stentry></sthead><strow conref="../../common/commonLRdefs.dita#commonLRdefs/name-param"><stentry/><stentry/><stentry/><stentry/><stentry/></strow><strow conref="../../common/commonLRdefs.dita#commonLRdefs/value-param"><stentry/><stentry/><stentry/><stentry/><stentry/></strow><strow conref="../../common/commonLRdefs.dita#commonLRdefs/valuetype"><stentry/><stentry/><stentry/><stentry/><stentry/></strow><strow conref="../../common/commonLRdefs.dita#commonLRdefs/type-param"><stentry/><stentry/><stentry/><stentry/><stentry/></strow><strow conref="../../common/commonLRdefs.dita#commonLRdefs/univ-atts"><stentry/><stentry/><stentry/><stentry/><stentry/></strow><strow conref="../../common/commonLRdefs.dita#commonLRdefs/global-atts"><stentry/><stentry/><stentry/><stentry/><stentry/></strow><strow conref="../../common/commonLRdefs.dita#commonLRdefs/classonly"><stentry/><stentry/><stentry/><stentry/><stentry/></strow></simpletable>--></section>
 </refbody>
 </reference>
