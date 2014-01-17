@@ -35,17 +35,28 @@
             entity the <filepath>.ent</filepath> file for the topic or map module where the entity
             is named <codeph>%<i>typename</i>-dec</codeph>. For
             example:<codeblock>&lt;!ENTITY % concept-dec     
-  PUBLIC "-//OASIS//ENTITIES DITA 1.2 Concept//EN" 
+  PUBLIC "-//OASIS//ENTITIES DITA 1.3 Concept//EN" 
          "concept.ent"
 >%concept-dec;</codeblock></p>
+          <p rev="DITA1.3 proposal-13121">This section <keyword>must</keyword> declare and reference
+            as an external parameter entity the <filepath>.ent</filepath> file for any additional
+            structural specialization modules on which the primary specialization depends; the
+            entity is named <codeph>%<i>typename</i>-dec</codeph>. For example, if a troubleshooting
+            specialization is specialized from topic but includes elements from task, it will need
+            to include the <filepath>.ent</filepath> file for task:</p>
+          <codeblock rev="DITA1.3 proposal-13121">&lt;!ENTITY % task-dec     
+  PUBLIC "-//OASIS//ENTITIES DITA 1.3 Task//EN" 
+         "task.ent"
+>%task-dec;</codeblock>
         </dd>
       </dlentry>
       <dlentry>
         <dt>Domain entity inclusions</dt>
         <dd>
           <p>The domain entity inclusions section includes the entity declaration files for each
-            element domain integrated by the document type. This section <keyword>should</keyword>
-            use the
+            element domain integrated by the document type<ph rev="DITA1.3 proposal-13121">, as well
+              as for structural modules whose ancestry needs to be declared in the domains
+              attribute</ph>. This section <keyword>should</keyword> use the
             comment:<codeblock>&lt;!-- ============================================================= -->
 &lt;!--                    DOMAIN ENTITY DECLARATIONS                 -->
 &lt;!-- ============================================================= --></codeblock></p>
@@ -171,12 +182,18 @@
             comment:<codeblock>&lt;!-- ============================================================= -->
 &lt;!--                    DOMAINS ATTRIBUTE OVERRIDE                 -->
 &lt;!-- ============================================================= --></codeblock></p>
-          <p>The document type shell <keyword>must</keyword> redefine the
-              <codeph>included-domains</codeph> entity to list the domains for specializations that
-            are included in the document type, as well as any constraint modules, as in the
-            following example:</p>
-          <codeblock><![CDATA[<!ENTITY included-domains
-    "&hi-d-att; 
+          <p rev="DITA1.3 proposal-13121">The document type shell <keyword>must</keyword> redefine
+            the <codeph>included-domains</codeph> entity to list the values for element and
+            attribute domains, constraints, and structural specializations that are either included
+            in the document type or have elements that are reused in the document type. In the
+            following example, entities are included for both the troubleshooting specialization and
+            for the task specialization on which troubleshooting depends; for the element domains
+            hi-d, ut-d, ui-d, pr-d, and sw-d; for the attribute domain newAtt-d; for the constraint
+            noBasePre-c; and; :</p>
+          <codeblock rev="DITA1.3 proposal-13121"><![CDATA[<!ENTITY included-domains
+    "&troubleshooting-att;
+     &task-att;
+     &hi-d-att; 
      &ut-d-att; 
      &ui-d-att; 
      &pr-d-att; 
@@ -186,9 +203,8 @@
    "
 >]]></codeblock>
           <p>For a domain or structural module, the domains attribute value entity is declared in
-            the domain's .ent file. For constraint modules, the domains attribute value entity is
-            declared in the module's .mod file constraint modules do not use separate .ent
-            files).</p>
+            the .ent file. For constraint modules, the domains attribute value entity is declared in
+            the module's .mod file since constraint modules do not use separate .ent files.</p>
         </dd>
       </dlentry>
       <dlentry>
@@ -232,6 +248,20 @@
     "-//OASIS//ELEMENTS DITA Topic//EN" 
     "topic.mod"
 >%topic-type;]]></codeblock>
+          <p rev="DITA1.3 proposal-13121">Modules should be included in ancestry order, starting
+            with topic or map. Where modules need to be included for non-ancestor dependencies, they
+            should be declared immediately before the structural type module that references
+            them.</p>
+          <p rev="DITA1.3 proposal-13121">For example, a specialization called cppAPIRef that
+            specialized from reference would include the modules for topic, reference, and cppAPIRef
+            in that order. </p>
+          <p rev="DITA1.3 proposal-13121">When a structural module includes a dependency on elements
+            from another module that is not part of its ancestry, then the module it depends on
+            should be included immediately before the module that depends on it, along with any
+            ancestor modules not already included. For example, If a specialization called
+            cppProgrammingTask specialized from task and needed to include some elements from
+            cppAPIRef, then it would include the modules for topic, task, referemce cppAPIRef, and
+            cppProgrammingTask in that order.</p>
         </dd>
       </dlentry>
       <dlentry>
