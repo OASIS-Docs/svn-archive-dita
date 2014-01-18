@@ -1,0 +1,215 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!DOCTYPE reference PUBLIC "-//OASIS//DTD DITA Reference//EN" "reference.dtd">
+<?Pub Sty _display FontColor="red"?>
+<reference id="ditavalref" xml:lang="en-us" rev="DITA1.3 proposal-13059a">
+  <title>ditavalref</title>
+  <shortdesc>The <xmlelement>ditavalref</xmlelement> element references a DITAVAL document in order
+    to specify filter conditions that can be used to process only a subset of the content in a map.
+    Additionally, DITAVAL-reference domain elements can be used to imply multiple copies of the map
+    branch that contains them and so apply a different set of conditions to each copy.</shortdesc>
+  <prolog>
+    <metadata>
+      <keywords>
+        <indexterm>ditavalref</indexterm>
+        <indexterm>conditional processing<indexterm>subset of a map</indexterm></indexterm>
+      </keywords>
+    </metadata>
+  </prolog>
+  <refbody>
+    <section>
+      <p>When a <xmlelement>ditavalref</xmlelement> element is included in a map, the conditions in
+        the referenced DITAVAL document are used to filter the other elements in that branch (the
+        parent element that included the <xmlelement>ditavalref</xmlelement>>) and the resources
+        referenced within that branch. In the simple case, a map can use
+          <xmlelement>ditavalref</xmlelement> as
+        follows:<codeblock>&lt;map>
+  &lt;title>Simple usage of ditavalref&lt;/title>
+  &lt;topicref href="sampleBranch.dita" audience="admin">
+    &lt;topicmeta>&lt;navtitle>Sample branch&lt;/navtitle>&lt;/topicmeta>
+    &lt;ditavalref href="conditions.ditaval"/>
+    &lt;topicref href="insideBranch.dita" platform="win linux mac"/>
+    &lt;!-- ... other topicrefs ... -->
+  &lt;/topicref>
+  &lt;!-- other branches not affected by conditions.ditaval -->
+&lt;/map></codeblock></p>
+      <p>The filter conditions from <filepath>conditions.ditaval</filepath> apply to the following:<ul>
+          <li>The <xmlelement>topicref</xmlelement> that references
+              <filepath>sampleBranch.dita</filepath>, and all elements within that branch</li>
+          <li>The topic <filepath>sampleBranch.dita</filepath></li>
+          <li>The topic <filepath>insideBranch.dita</filepath></li>
+          <li>All other topics referenced within this branch</li>
+        </ul></p>
+      <p>When more than one <xmlelement>ditavalref</xmlelement> is specified in the same branch at
+        the same level, the effective result is one copy of the branch for each
+          <xmlelement>ditavalref</xmlelement>. If the sample above contains a reference to
+          <filepath>otherConditions.ditaval</filepath> as a peer to the existing
+          <xmlelement>ditavalref</xmlelement>, the rendered version of this map would reflect two
+        copies of "Sample branch", each reflecting the conditions specified in the corresponding
+        DITAVAL document. One copy is created using the conditions in
+          <filepath>conditions.ditaval</filepath>, while the other copy uses conditions from
+          <filepath>otherConditions.ditaval</filepath>.</p>
+      <p>If DITAVAL conditions are specified at multiple levels within a single branch, conditions
+        at a higher level take precedence. In the following branch, assume alternate rules are
+        specified for the condition audience="novice". In that case, the condition specified in
+          <filepath>highLevel.ditaval</filepath> applies to the entire
+        branch.<codeblock>&lt;topicref href="ancestor.dita">
+  &lt;ditavalref href="highLevel.ditaval"/>
+  &lt;topicref href="descendent.dita">
+    &lt;ditavalref href="lowLevel.ditaval"/>
+    &lt;!-- Other topicrefs -->
+  &lt;/topicref>
+&lt;/topicref></codeblock></p>
+    </section>
+    <section>
+      <title>Limitations</title>
+      <p>The following limitations apply when using the <xmlelement>ditavalref</xmlelement> element,
+        which cannot be enforced through the DTD or Schema.</p>
+      <p>When the use of <xmlelement>ditavalref</xmlelement> results in multiple copies of a branch,
+        resource names within that branch can be controlled with sub-elements of the effective
+          <xmlelement>ditavalref</xmlelement>. For situations where resource names are relevant, it
+        is an error condition for multiple <xmlelement>ditavalref</xmlelement> elements to result in
+        conflicting resource names for different content. Processors <term outputclass="RFC-2119"
+          >MAY</term> recover by using an alternate naming scheme for the conflicting copies. For
+        example, the following map fragment  would result in two distinct copies of
+          <filepath>c.dita</filepath> using the same file
+        name:<codeblock>&lt;topicref href="c.dita">
+  &lt;ditavalref href="one.ditaval"/>
+  &lt;ditavalref href="two.ditaval"/>
+&lt;/topicref>
+</codeblock>
+      </p>
+    </section>
+    <?Pub Caret 214?>
+    <section id="contains" otherprops="contains">
+      <title>Contains</title>
+      <p>Contains optional &lt;ditavalmeta></p>
+    </section>
+    <section id="containedby" otherprops="containedby">
+      <title>Contained By</title>
+      <p>(to be generated)</p>
+    </section>
+    <section id="inheritance" otherprops="inheritance">
+      <title>Inheritance</title>
+      <p>
+        <pre>+ map/topicref ditavalref-d/ditavalref </pre>
+      </p>
+    </section>
+    <example conref="../../common/conref-examples.dita#conref-examples/ditaval-specific-to-branch"/>
+    <example
+      conref="../../common/conref-examples.dita#conref-examples/mutltiple-ditavalref-create-multiple-branches"/>
+    <section id="attributes">
+      <title>Attributes</title>
+      <simpletable id="topichead_attr" relcolwidth="2* 3* 1* 1* 1*">
+        <sthead>
+          <stentry>Name</stentry>
+          <stentry>Description</stentry>
+          <stentry>Data Type</stentry>
+          <stentry>Default Value</stentry>
+          <stentry>Required?</stentry>
+        </sthead>
+        <strow>
+          <stentry>href</stentry>
+          <stentry>Provides a reference to a DITAVAL document. See <xref
+              href="../langref/attributes/thehrefattribute.dita"/> for general information on the
+            format and processing implications of the href attribute.</stentry>
+          <stentry>CDATA</stentry>
+          <stentry>#IMPLIED</stentry>
+          <stentry>No</stentry>
+        </strow>
+        <strow>
+          <stentry>format</stentry>
+          <stentry>Format of the target document, which should be a DITAVAL document.</stentry>
+          <stentry>CDATA</stentry>
+          <stentry>ditaval</stentry>
+          <stentry>No</stentry>
+        </strow>
+        <!--<strow>
+          <stentry>toc</stentry>
+          <stentry>Specifies whether the DITAVAL document appears in the TOC; fixed to
+            "no".</stentry>
+          <stentry>(no)</stentry>
+          <stentry>no</stentry>
+          <stentry>No</stentry>
+        </strow>
+        <strow>
+          <stentry>print</stentry>
+          <stentry>Specifies whether the DITAVAL document appears in a print-oriented version of the
+            content; fixed to "no".</stentry>
+          <stentry>(no)</stentry>
+          <stentry>no</stentry>
+          <stentry>No</stentry>
+        </strow>
+        <strow>
+          <stentry>linking</stentry>
+          <stentry>Defines linking characteristics for the DITAVAL document. By default, the DITAVAL
+            will not be the target of any links.</stentry>
+          <stentry>(none)</stentry>
+          <stentry>none</stentry>
+          <stentry>No</stentry>
+        </strow>-->
+        <strow>
+          <stentry>processing-role</stentry>
+          <stentry>The processing role defaults to "resource-only" for DITAVAL documents, which are
+            only used for processing, and do not contain content.</stentry>
+          <stentry>(resource-only)</stentry>
+          <stentry>resource-only</stentry>
+          <stentry>No</stentry>
+        </strow>
+        <!--<strow id="scope">
+          <stentry>scope</stentry>
+          <stentry>The scope attribute identifies the closeness of the relationship between the
+            current document and the target resource. See <xref
+              href="../langref/attributes/thescopeattribute.dita"/> for more information on values.
+            Defaults to "local" for &lt;ditavalref&gt;.</stentry>
+          <stentry>(local | peer | external | -dita-use-​conref-​target)</stentry>
+          <stentry>local</stentry>
+          <stentry>No</stentry>
+        </strow>-->
+        <strow conref="../../common/commonLRdefs.dita#commonLRdefs/keys">
+          <stentry/>
+          <stentry/>
+          <stentry/>
+          <stentry/>
+          <stentry/>
+        </strow>
+        <strow conref="../../common/commonLRdefs.dita#commonLRdefs/keyref">
+          <stentry/>
+          <stentry/>
+          <stentry/>
+          <stentry/>
+          <stentry/>
+        </strow>
+        <strow conref="../../common/commonLRdefs.dita#commonLRdefs/query">
+          <stentry/>
+          <stentry/>
+          <stentry/>
+          <stentry/>
+          <stentry/>
+        </strow>
+        <strow conref="../../common/commonLRdefs.dita#commonLRdefs/univ-atts">
+          <stentry/>
+          <stentry/>
+          <stentry/>
+          <stentry/>
+          <stentry/>
+        </strow>
+        <strow conref="../../common/commonLRdefs.dita#commonLRdefs/global-atts">
+          <stentry/>
+          <stentry/>
+          <stentry/>
+          <stentry/>
+          <stentry/>
+        </strow>
+        <strow conref="../../common/commonLRdefs.dita#commonLRdefs/class">
+          <stentry/>
+          <stentry/>
+          <stentry/>
+          <stentry/>
+          <stentry/>
+        </strow>
+      </simpletable>
+    </section>
+  </refbody>
+</reference>
+<?Pub *0000004151?>
