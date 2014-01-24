@@ -1,0 +1,134 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE concept PUBLIC "-//OASIS//DTD DITA Concept//EN" "concept.dtd">
+<concept id="dita_release_management_domain_topic" xml:lang="en-us" rev="DITA1.3 proposal-13102">
+  <title>Release Management Domain</title>
+  <shortdesc>The release management domain provides markup that enables content workers to log
+    comments and metadata at the topic level when changes are made.</shortdesc>
+  <conbody>
+    <section>
+      <title>Release notes</title>
+      <p>To help organizations or users locate significant changes in revisions of large documents,
+        the release management domain provides markup to allow the addition of release notes at the
+        topic level, eliminating the need for separate release note topics or external files such as
+        spreadsheets or databases. These release notes may be gathered from the topics of a
+        publication by an external process and assembled into an appendix or separate document; no
+        processing support is currently provided.</p>
+      <p>Regulated industries may use the release management domain to provide the records required
+        by regulatory agencies.</p>
+    </section>
+    <section>
+      <title>Structure of the release management domain elements</title>
+      <p>This section gives an overview of the release management elements and a brief description
+        of each.</p>
+      <p>This figure shows the structure of the release management elements.</p>
+      <fig>
+        <title>Release Management Elements</title>
+        <image scale="90" href="../../images/ReleaseManagementElements.png"/>
+      </fig>
+      <p>Here is a brief description of each element:</p>
+      <dl>
+        <dlentry>
+          <dt>change-historylist</dt>
+          <dd>contains a number of release notes (&lt;change-item> elements) applicable to the
+            topic</dd>
+        </dlentry>
+        <dlentry>
+          <dt>change-item</dt>
+          <dd>contains a single release note. It contains information about when and by whom the
+            topic was edited during its history.</dd>
+        </dlentry>
+        <dlentry>
+          <dt>change-person</dt>
+          <dd>contains the name of a person who made the change described by the release note
+            (&lt;change-item>)</dd>
+        </dlentry>
+        <dlentry>
+          <dt>change-organization</dt>
+          <dd>contains the name of the organization that requested the change described by the
+            release note (&lt;change-item>)</dd>
+        </dlentry>
+        <dlentry>
+          <dt>change-revisionid</dt>
+          <dd>contains an identifier associated with the change described by the release note
+            (&lt;change-item>)</dd>
+        </dlentry>
+        <dlentry>
+          <dt>change-request-reference</dt>
+          <dd>provides traceablity to an external change request or other ticketing system</dd>
+        </dlentry>
+        <dlentry>
+          <dt>change-request-system</dt>
+          <dd>contains the name of the external system being referenced</dd>
+        </dlentry>
+        <dlentry>
+          <dt>change-request-id</dt>
+          <dd>contains an identifier associated with the change request, such as an issue ID or
+            ticket number</dd>
+        </dlentry>
+        <dlentry>
+          <dt>change-started</dt>
+          <dd>contains a string date, with optional time and time zone, that represents the
+            date/time work started on the change described by the release note
+            (&lt;change-item>)</dd>
+        </dlentry>
+        <dlentry>
+          <dt>change-completed</dt>
+          <dd>contains a string date, with optional time and time zone, that represents the
+            date/time work on the change described by the release note (&lt;change-item>) was
+            finished</dd>
+        </dlentry>
+        <dlentry>
+          <dt>change-summary</dt>
+          <dd>contains a summary description of the change described by the release note
+            (&lt;change-item>)</dd>
+        </dlentry>
+        <dlentry>
+          <dt>data</dt>
+          <dd>data elements used for specialization</dd>
+        </dlentry>
+      </dl>
+    </section>
+    <section>
+      <title>Example</title>
+      <p>This figure shows three simple change-items added to a single topic. This topic is used in
+        documentation for two products, A and B.</p>
+      <fig>
+        <title>Excerpt from topic prolog</title>
+        <pre><![CDATA[
+<prolog>
+...
+  <changehistory-list>
+    <change-item product="productA productB">
+      <change-person>Joan Smith</change-person>
+      <change-completed>2013-03-23</change-completed>
+      <change-summary>Made change 1 to both products</change-summary>
+      <data>Details of change 1</data>
+    </change-item>
+    <change-item product="productA">
+      <change-person>Bill Carter</change-person>
+      <change-completed>2013-06-07</change-completed>
+      <change-summary>Made change 2 to product A</change-summary>
+      <data>Details of change 2</data>
+    </change-item>
+    <change-item product="productA productB">
+      <change-person>Richard Smith</change-person>
+      <change-completed>2013-07-20</change-completed>
+      <change-summary>Made change 3 to both products</change-summary>
+      <data>Details of change 3</data>
+    </change-item>
+  </changehistory-list>
+...
+</prolog>
+]]></pre>
+      </fig>
+    </section>
+    <section>
+      <title>Modules</title>
+      <p>The following DITA modules are provided for the release management domain:</p>
+      <sl>
+        <sli>releaseManagementDomain.mod. releaseManagementDomain.ent</sli>
+        <sli>releaseManagementDomainMod.xsd, releaseManagementDomainGrp.xsd</sli>
+      </sl>
+    </section>
+  </conbody>
+</concept>

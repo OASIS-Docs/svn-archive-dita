@@ -1,0 +1,190 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE concept PUBLIC "-//OASIS//DTD DITA Concept//EN"
+ "concept.dtd">
+<concept id="dita-troubleshooting-topic" xml:lang="en-us" rev="DITA1.3 proposal-13097">
+  <title>Troubleshooting topic</title>
+  <shortdesc>The troubleshooting document type provides markup for corrective action information
+    such as troubleshooting and alarm clearing.</shortdesc>
+  <conbody>
+    <section>
+      <title>The troubleshooting information type</title>
+      <p>In its simplest form, troubleshooting information follows this pattern:</p>
+      <ol>
+        <li>A condition or symptom. Usually the condition or symptom is an undesirable state in a
+          system, a product, or a service that a reader wants to correct.</li>
+        <li>A cause for the condition or symptom.</li>
+        <li>A remedy for the condition or symptom.</li>
+      </ol>
+      <p>The troubleshooting topic provides sections for describing the condition, causes, and
+        remedies needed to restore a system, a product, or a service to normal.</p>
+      <p>For some conditions there could be more than one cause-remedy pair. The troubleshooting
+        topic accommodates this. Typically, a cause is immediately followed by its remedy. Multiple
+        cause-remedy pairs can provide a series of successive fall-backs for resolving a
+        condition.</p>
+      <p>Cause and remedy might occur in combinations other than pairs. It is possible to have:</p>
+      <ul>
+        <li>Multiple causes with the same remedy</li>
+        <li>A single cause with the more than one remedy</li>
+        <li>A remedy with no known cause</li>
+        <li>A cause with no known remedy</li>
+      </ul>
+      <p>The troubleshooting information type also can be used to document alarm clearing
+        strategies.</p>
+    </section>
+    <section>
+      <title>The structure of the troubleshooting topic</title>
+      <p>The top-level element for troubleshooting topics is
+          <xmlelement>troubleshooting</xmlelement>. The <xmlelement>troubleshooting</xmlelement>
+        element contains a title with optional alternative titles (titlealts), a short description
+        or abstract, a prolog, a troublebody, and related-links.</p>
+      <p><xmlelement>troublebody</xmlelement> is the main body element in a troubleshooting topic.
+        The <xmlelement>troublebody</xmlelement> element contains the following elements:</p>
+      <dl>
+        <dlentry>
+          <dt><xmlelement>condition</xmlelement></dt>
+          <dd>
+            <p>This element is the first child of <xmlelement>troublebody</xmlelement>, and it
+              describes the condition or symptom associated with the some undesirable state in a
+              system, a product, or a service. Typically, this element is used, even though it is
+              optional. In cases where the topic title already connotes the condition, this element
+              should not be used.</p>
+          </dd>
+        </dlentry>
+        <dlentry>
+          <dt><xmlelement>troubleSolution</xmlelement></dt>
+          <dd>
+            <p>One or more <xmlelement>troubleSolution</xmlelement> elements must appear after the
+                <xmlelement>condition</xmlelement> element in <xmlelement>troublebody</xmlelement>
+              element. <xmlelement>troubleSolution</xmlelement> is a wrapper element for
+                <xmlelement>cause</xmlelement> and <xmlelement>remedy</xmlelement>, each of which
+              are a cause-remedy pair.</p>
+          </dd>
+        </dlentry>
+      </dl>
+      <p>The <xmlelement>troubleSolution</xmlelement> element contains the following elements:</p>
+      <dl>
+        <dlentry>
+          <dt><xmlelement>cause</xmlelement></dt>
+          <dd>
+            <p>This optional, repeatable, first-child of <xmlelement>troubleSolution</xmlelement>
+              describes a possible cause for the condition.</p>
+          </dd>
+        </dlentry>
+        <dlentry>
+          <dt><xmlelement>remedy</xmlelement></dt>
+          <dd>
+            <p>This optional, repeatable, last-child of <xmlelement>troubleSolution</xmlelement>
+              describes a possible remedy for the condition.</p>
+            <p>The <xmlelement>remedy</xmlelement> element begins with an optional
+                <xmlelement>title</xmlelement> element followed by an optional
+                <xmlelement>responsibleParty</xmlelement> element followed by either a
+                <xmlelement>steps</xmlelement> element, a <xmlelement>steps-unordered</xmlelement>
+              element, or a <xmlelement>steps-informal</xmlelement> element. The content models for
+                <xmlelement>steps</xmlelement>, <xmlelement>steps-unordered</xmlelement>, and
+                <xmlelement>steps-informal</xmlelement> are borrowed from &lt;task>. This allows
+              remedy to reuse steps from tasks.</p>
+          </dd>
+        </dlentry>
+        <dlentry>
+          <dt>&lt;responsibleParty></dt>
+          <dd>
+            <p>This optional first child of <xmlelement>remedy</xmlelement> indicates who is
+              expected to perform the steps in the outlined in the
+              <xmlelement>remedy</xmlelement>.</p>
+          </dd>
+        </dlentry>
+      </dl>
+    </section>
+    <example>Here is an example of a troubleshooting topic:<codeblock>
+<![CDATA[<troubleshooting id="nologon">
+  <title>Cannot log on</title>
+  <shortdesc>Login attempts have failed</shortdesc>
+  <troublebody>
+    <condition>
+      <p>The system will not accept your log in credentials.</p>
+    </condition>
+    <troubleSolution>
+      <title>Caps lock key</title>
+      <cause>
+        <p>Caps Lock key might be on.</p>
+      </cause>
+      <remedy><steps-unordered>
+        <step>
+          <cmd>Verify that the Caps Lock key is off.</cmd>
+        </step>
+      </steps-unordered>
+      </remedy>
+    </troubleSolution>
+    <troubleSolution>
+      <cause>
+        <title>Wrong password</title>
+        <p>The password you are using might not match the one
+          stored in the system.</p>
+      </cause>
+      <remedy id="gotoaccountmanagement">
+        <steps>
+          <step>
+            <cmd>Open a Web browser window</cmd>
+          </step>
+          <step>
+            <cmd>Go to
+              <xref href="http://your.itdept.com/reset.html"
+              format="html" scope="external">
+              Account management</xref>, and follow the
+              instructions</cmd>
+          </step>
+        </steps>
+      </remedy>
+    </troubleSolution>
+    <troubleSolution>
+      <cause>
+        <title>Unknown account name</title>
+        <p>The account name you are using might not match the one
+          stored in the system.</p>
+      </cause>
+      <remedy conref="#nologon/gotoaccountmanagement"/>
+    </troubleSolution>
+    <troubleSolution>
+      <remedy>
+        <title>Still cannot log on</title>
+        <steps-informal>
+          <p>If none of the previous solutions work,
+          consider asking for help. Contact your system
+          administrator if your organization has one; otherwise,
+          contact our support team.</p>
+        </steps-informal>
+      </remedy>
+    </troubleSolution>
+  </troublebody>
+</troubleshooting>]]>
+</codeblock></example>
+    <section>
+      <title>Modules</title>
+      <p>The following DITA modules are provided for the troubleshooting topic.</p>
+      <dl>
+        <dlentry>
+          <dt>DTD</dt>
+          <dd>
+            <sl>
+              <sli><filepath>troubleshooting.mod</filepath></sli>
+              <sli><filepath>troubleshooting.ent</filepath></sli>
+            </sl>
+          </dd>
+        </dlentry>
+        <dlentry>
+          <dt>RelaxNG</dt>
+          <dd>Content needed here</dd>
+        </dlentry>
+        <dlentry>
+          <dt>XSD</dt>
+          <dd>
+            <sl>
+              <sli><filepath>troubleshootingMod.xsd</filepath></sli>
+              <sli><filepath>troubleshootingGrp.xsd</filepath></sli>
+            </sl>
+          </dd>
+        </dlentry>
+      </dl>
+    </section>
+  </conbody>
+</concept>
