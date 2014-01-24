@@ -1,0 +1,161 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE concept PUBLIC "-//OASIS//DTD DITA Concept//EN" "concept.dtd">
+<concept id="conref-examples">
+ <title>Conref: Examples</title>
+ <shortdesc>Contains <xmlelement>example</xmlelement> elements that are reused throughout the DITA
+  specification.</shortdesc>
+ <conbody>
+  <example id="ditaval-specific-to-branch">
+   <title>Example: one &lt;ditavalref> specific to a branch</title>
+   <codeblock>input.ditamap:
+&lt;map>
+  &lt;topicref href="intro.dita"/>
+  &lt;topicref href="install.dita">
+    &lt;ditavalref href="novice.ditaval"/>
+
+    &lt;topicref href="do-stuff.dita"/>
+    &lt;topicref href="advanced-stuff.dita" audience="admin"/>
+    &lt;!-- more topics -->
+  &lt;/topicref>
+  &lt;!-- Several chapters worth of other material -->
+&lt;/map>
+
+novice.ditaval:
+&lt;val>
+  &lt;prop att="audience" val="novice" action="include"/>
+  &lt;prop att="audience" val="admin" action="exclude"/>
+&lt;/val>
+</codeblock>
+   <p>If this sample is published, the following processing will take place:<ul>
+     <li>The first topic (<filepath>intro.dita</filepath>) does not use any of the conditions that
+      are specified in <filepath>novice.ditaval</filepath>. It is published normally, potentially
+      using other ditaval conditions that were specified externally.</li>
+     <li>The second topic (<filepath>install.dita</filepath>) is filtered first using any external
+      conditions, and is then filtered using the conditions in
+      <filepath>novice.ditaval</filepath>.</li>
+     <li>The third topic (<filepath>do-stuff.dita</filepath>) is filtered first using any external
+      conditions, and is then filtered using the conditions in
+      <filepath>novice.ditaval</filepath>.</li>
+     <li>The fourth topicref (to <filepath>advanced-stuff.dita</filepath>) is removed from the map
+      entirely, because it is filtered out with the conditions specified for this branch.</li>
+    </ul></p>
+   <p>None of the resources filtered by <filepath>novice.ditaval</filepath> will be renamed due to
+    the filtering. This ensures that external links to those topics are stable, regardless of
+    whether the DITAVAL is used.</p>
+  </example>
+  <example id="mutltiple-ditavalref-create-multiple-branches">
+   <title>Example: multiple &lt;ditavalref> elements to create multiple branches</title>
+   <codeblock>input.ditamap:
+&lt;map>
+  &lt;topicref href="intro.dita"/>
+  &lt;topicref href="install.dita">
+    &lt;ditavalref href="win.ditaval"/>
+    &lt;ditavalref href="mac.ditaval">
+      &lt;ditavalmeta>&lt;dvr-resourceSuffix>apple&lt;/dvr-resourceSuffix>&lt;/ditavalmeta>
+    &lt;/ditavalref>
+    &lt;ditavalref href="linux.ditaval">
+      &lt;ditavalmeta>&lt;dvr-resourceSuffix>linux&lt;/dvr-resourceSuffix>&lt;/ditavalmeta>
+    &lt;/ditavalref>
+    &lt;topicref href="do-stuff.dita">
+      &lt;topicref href="mac-specific-stuff.dita" platform="mac"/>
+      &lt;!-- more topics and nested branches -->
+    &lt;/topicref>
+    &lt;topicref href="cleanup.dita"/>
+  &lt;/topicref>
+  &lt;!-- Several chapters worth of other material -->
+&lt;/map>
+
+win.ditaval:
+&lt;val>
+  &lt;prop att="platform" val="win" action="include"/>
+  &lt;prop att="platform" val="mac" action="exclude"/>
+  &lt;prop att="platform" val="linux" action="exclude"/>
+&lt;/val>
+
+mac.ditaval:
+&lt;val>
+  &lt;prop att="platform" val="win" action="exclude"/>
+  &lt;prop att="platform" val="mac" action="include"/>
+  &lt;prop att="platform" val="linux" action="exclude"/>
+&lt;/val>
+
+linux.ditaval:
+&lt;val>
+  &lt;prop att="platform" val="win" action="exclude"/>
+  &lt;prop att="platform" val="mac" action="exclude"/>
+  &lt;prop att="platform" val="linux" action="include"/>
+&lt;/val></codeblock>
+   <p>When a processor evaluates this markup, it results in three copies of the install branch. The
+    following processing will take place:<ul>
+     <li>The first topic (<filepath>intro.dita</filepath>) is published normally, potentially using
+      other ditaval conditions that were specified externally.</li>
+     <li>The install branch appears three times, once for each ditaval. The branches are created as follows:<ul>
+       <li>The first branch uses the first ditaval file (<filepath>win.ditaval</filepath>).
+        Resources use their original names as specified in the map; this is typically best for the
+        most common or default branch. The file "<filepath>mac-specific-stuff.dita</filepath>" is
+        removed from this hierarchy based on <filepath>win.ditaval</filepath>. The resulting branch,
+        with indenting to show hierarchy, matches the original without the mac topic:
+        <codeblock>install.dita
+   do-stuff.dita
+     ...more topics and nested branches...
+   cleanup.dita
+</codeblock></li>
+       <li>The second branch uses the second ditaval file (<filepath>mac.ditaval</filepath>).
+        Resources are renamed based on the &lt;dvr-resourceSuffix> element. The file
+         "<filepath>mac-specific-stuff.dita</filepath>" is included in this hierarchy based on
+         <filepath>mac.ditaval</filepath>. The resulting branch, with indenting to show hierarchy,
+        is:
+        <codeblock>install-apple.dita
+   do-stuff-apple.dita
+      mac-specific-stuff-apple.dita
+      ...more topics and nested branches...
+   cleanup-apple.dita
+</codeblock></li>
+       <li>The third branch uses the last ditaval file (<filepath>linux.ditaval</filepath>).
+        Resources are renamed based on the &lt;dvr-resourceSuffix> element. The file
+         "<filepath>mac-specific-stuff.dita</filepath>" is removed from this hierarchy based on
+         <filepath>linux.ditaval</filepath>. The resulting branch, with indenting to show hierarchy,
+        is:
+        <codeblock>install-linux.dita
+   do-stuff-linux.dita
+     ...more topics and nested branches...
+   cleanup-linux.dita
+</codeblock></li>
+      </ul></li>
+    </ul></p>
+   <p>This example used three ditaval files to avoid triple maintenance of the install branch in a
+    map; the following map is functionally equivalent, but requires maintaining each branch in
+    parallel:<codeblock>input.ditamap:
+&lt;map>
+  &lt;topicref href="intro.dita"/>
+  &lt;topicref href="install.dita">
+    &lt;ditavalref href="win.ditaval">
+      &lt;ditavalmeta>&lt;noFileRenaming/>&lt;/ditavalmeta>
+    &lt;/ditavalref>
+    &lt;topicref href="do-stuff.dita">
+      &lt;!-- more topics and nested branches -->
+    &lt;/topicref>
+    &lt;topicref href="cleanup.dita"/>
+  &lt;/topicref>
+  &lt;topicref href="install.dita">
+    &lt;ditavalref href="mac.ditaval">
+      &lt;ditavalmeta>&lt;dvr-resourceSuffix>apple&lt;/dvr-resourceSuffix>&lt;/ditavalmeta>
+    &lt;/ditavalref>
+    &lt;topicref href="do-stuff.dita">
+      &lt;topicref href="mac-specific-stuff.dita" platform="mac"/>
+      &lt;!-- more topics and nested branches -->
+    &lt;/topicref>
+    &lt;topicref href="cleanup.dita"/>
+  &lt;/topicref>
+  &lt;topicref href="install.dita">
+    &lt;ditavalref href="linux.ditaval"/>
+    &lt;topicref href="do-stuff.dita">
+      &lt;!-- more topics and nested branches -->
+    &lt;/topicref>
+    &lt;topicref href="cleanup.dita"/>
+  &lt;/topicref>
+  &lt;!-- Several chapters worth of other material -->
+&lt;/map></codeblock></p>
+  </example>
+ </conbody>
+</concept>
