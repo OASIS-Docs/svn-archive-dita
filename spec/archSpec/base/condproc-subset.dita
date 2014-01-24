@@ -1,0 +1,291 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?Pub Sty _display FontColor="red"?>
+<!DOCTYPE concept PUBLIC "-//OASIS//DTD DITA Concept//EN"
+ "concept.dtd">
+<concept id="condproc-subset" xml:lang="en-us" rev="DITA1.3 proposal-13059a">
+    <title>Conditional processing (profiling) on a subset of content</title>
+    <shortdesc><draft-comment author="robander">Considering a conref of the ditavalref short
+            description here?</draft-comment>The DITAVAL format provides a way to specify a set of
+        conditions that are used to conditionally process DITA content. While these conditions are
+        often stored outside of the content and applied globally by a processor, the
+            <xmlelement>ditavalref</xmlelement> element can be used to reference a DITAVAL document
+        in order to filter only a subset of content within a map. This also provides the ability to
+        process a single branch of content multiple times, while applying unique conditions to each
+        instance of the branch. If a separate set of DITAVAL conditions is applied globally to the
+        content, those take precedence over any conditions specified within a DITAVAL referenced by
+            <xmlelement>ditavalref</xmlelement>.</shortdesc>
+    <conbody>
+        <p>There are two primary situations where <xmlelement>ditavalref</xmlelement> is intended to
+            help manage conditional processing:<ol>
+                <li>Typically, a set of DITAVAL conditions is applied globally within a content set.
+                    In some cases, there is a need to apply specific conditions to one subset of
+                    information, which do not apply elsewhere. This may be especially useful when
+                    mixing content from different sources, where the author may not have control
+                    over the conditions specified in part of the content. In this case, the
+                        <xmlelement>ditavalref</xmlelement> element may be used to selectively
+                    filter a subset of the overall content, without affecting the rest of the
+                    content.</li>
+                <li>In some cases, a set of content may contain a large amount of information common
+                    to all users, along with a subset that varies based on conditions such as
+                    audience or platform. In this case, there is often a need to repeat that subset
+                    once for each audience. For example, a set of software documentation may contain
+                    information that is almost always common to every user, along with installation
+                    instructions that vary by operating system. With
+                        <xmlelement>ditavalref</xmlelement>, it is possible to define the sequence
+                    of installation instructions once while publishing unique copies specific to
+                    each operating system (among the common information, which is not
+                    repeated).</li>
+            </ol></p>
+        <p>In the second case, a fully resolved view of the map contains multiple instances of a
+            single branch of content. This may result in duplicate keys, duplicate key scopes, and
+            URIs that specify the same resource with conflicting conditions. Metadata inside of the
+            &lt;ditavalref> is available to provide control over these values, so that keys, key
+            scopes, and URIs may be individually referenced within a branch. This means that
+            processors <term outputclass="RFC-2119">MUST</term> understand the result of this branch
+            filtering process before they can establish the complete key space for a
+                map.<draft-comment author="robander">Not sure about the terminology here, needs
+                extra review when editing. Processors MUST understand? interpret? be aware of? I
+                don't think "implement branch filtering" is right ... maybe "... MUST resolve the
+                branch filtering process..."</draft-comment></p>
+        <p>One or more <xmlelement>ditavalref</xmlelement> elements may appear as a child of the
+                <xmlelement>map</xmlelement>, which results in the filters being applied to the
+            entire map. Using the <xmlelement>ditavalref</xmlelement> as a child of a reference to a
+            map (such as within <xmlelement>mapref</xmlelement>) is similar, and results in the
+            conditions being applied to the referenced map; see samples of both usages below.</p>
+        <p>It is an error if following these rules results in conflicting copies of a result
+            document with the same name; see sample error conditions below.</p>
+        <example
+            conref="../../common/conref-examples.dita#conref-examples/ditaval-specific-to-branch"/>
+        <example
+            conref="../../common/conref-examples.dita#conref-examples/mutltiple-ditavalref-create-multiple-branches"/>
+        <example>
+            <title>Example: using &lt;ditavalref> as a child of &lt;map>, or in a reference to a
+                map</title>
+            <p>The following map is equivalent to processing all contents of the map with the
+                conditions in <filepath>novice.ditaval</filepath>. If additional conditions are
+                provided external to the map (such as a parameter to the publication process), those
+                global conditions take precedence.</p>
+            <codeblock>&lt;map>
+  &lt;title>Sample map&lt;/title>
+  &lt;ditavalref href="novice.ditaval"/>
+  &lt;!-- lots of content -->
+&lt;/map></codeblock>
+            <p>Similarly, in the following sample, <filepath>other.ditamap</filepath> is pulled into
+                another map. The &lt;ditavalref> indicates that all of the content in
+                    <filepath>other.ditamap</filepath> should be filtered using the conditions in
+                    <filepath>some.ditaval</filepath>.</p>
+            <codeblock>&lt;topicref href="parent.dita">
+  &lt;topicref href="other.ditamap" format="ditamap">
+    &lt;ditavalref href="some.ditaval"/>
+  &lt;/topicref>
+&lt;/topicref>
+
+other.ditamap:
+&lt;map>
+  &lt;topicref href="nestedTopic1.dita">
+    &lt;topicref href="nestedTopic2.dita"/>
+  &lt;/topicref>
+  &lt;topicref href="nestedTopic3.dita"/>
+&lt;/map></codeblock>
+            <p>That usage is functionally equivalent to applying the conditions in
+                    <filepath>some.ditaval</filepath> to the topics referenced in the nested map.
+                For the purposes of filtering, it could be rewritten as:
+                <codeblock>&lt;topicref href="parent.dita">
+  &lt;topicref>
+    &lt;ditavalref href="some.ditaval"/>
+    &lt;topicref href="nestedTopic1.dita">
+      &lt;topicref href="nestedTopic2.dita"/>
+    &lt;/topicref>
+    &lt;topicref href="nestedTopic3.dita"/>
+  &lt;/topicref>
+&lt;/topicref>
+</codeblock></p>
+            <p>For the purposes of filtering, this map could also be rewritten
+                as:<codeblock>&lt;topicref href="parent.dita">
+  &lt;topicref href="nestedTopic1.dita">
+    &lt;ditavalref href="some.ditaval"/>
+    &lt;topicref href="nestedTopic2.dita"/>
+  &lt;/topicref>
+  &lt;topicref href="nestedTopic3.dita">
+    &lt;ditavalref href="some.ditaval"/>
+  &lt;/topicref>
+&lt;/topicref>
+</codeblock></p>
+        </example>
+        <example>
+            <title>Example: using &lt;ditavalref> within a branch that already uses
+                &lt;ditavalref></title>
+            <p>In the following sample, a set of operating system conditions applies to installation
+                instructions. Within that common branch, a subset of content applies to different
+                audiences.<codeblock>&lt;topiref href="install.dita">
+  &lt;ditavalref href="linux.ditaval"/>
+  &lt;ditavalref href="mac.ditaval">
+    &lt;ditavalmeta>&lt;dvr-resourceSuffix>mac&lt;/dvr-resourceSuffix>&lt;/ditavalmeta>
+  &lt;/ditavalref>
+  &lt;ditavalref href="win.ditaval">
+    &lt;ditavalmeta>&lt;dvr-resourceSuffix>win&lt;/dvr-resourceSuffix>&lt;/ditavalmeta>
+  &lt;/ditavalref>
+  &lt;topicref href="perform-install.dita">&lt;!-- other topics-->&lt;/topicref>
+  &lt;topicref href="configure.dita">
+    &lt;ditavalref href="novice.ditaval">
+      &lt;ditavalmeta>&lt;dvr-resourceSuffix>novice&lt;/dvr-resourceSuffix>&lt;/ditavalmeta>
+    &lt;/ditavalref>
+    &lt;ditavalref href="advanced.ditaval">
+      &lt;ditavalmeta>&lt;dvr-resourceSuffix>admin&lt;/dvr-resourceSuffix>&lt;/ditavalmeta>
+    &lt;/ditavalref>
+    &lt;!-- Other config topics -->
+  &lt;/topicref>
+&lt;/topicref></codeblock></p>
+            <p>In this case, the effective map contains three instances of the branch as a whole, as
+                in previous samples. The branches are filtered by operating system.</p>
+            <p><draft-comment author="robander">Need to verify that the order here is correct --
+                    configure-mac-novice.dita vs configure-novice-mac.dita. Basic assumption is that
+                    the spec should give one order, but that should also be
+                    verified.</draft-comment>Within each OS instance, the Configuration sub-branch
+                is repeated - filtered once for novice users, and again for advanced users. As a
+                result, there are actually six instances of the Configuration sub-branch:<ol>
+                    <li>The first instance is filtered using the conditions in
+                            <filepath>linux.ditaval</filepath> and
+                            <filepath>novice.ditaval</filepath>. For this instance, the resource
+                            <filepath>configure.dita</filepath> is treated as the resource
+                            <filepath>configure-novice.dita</filepath> (there is no renaming based
+                        on <filepath>linux.ditaval</filepath>, and
+                            <filepath>novice.ditaval</filepath> adds the suffix "novice". </li>
+                    <li>The second instance is filtered using the conditions in
+                            <filepath>linux.ditaval</filepath> and
+                            <filepath>advanced.ditaval</filepath>. For this instance, the resource
+                            <filepath>configure.dita</filepath> is treated as the resource
+                            <filepath>configure-admin.dita</filepath>. </li>
+                    <li>The third instance is filtered using the conditions in
+                            <filepath>mac.ditaval</filepath> and
+                        <filepath>novice.ditaval</filepath>. For this instance, the resource
+                            <filepath>configure.dita</filepath> is treated as the resource
+                            <filepath>configure-mac-novice.dita</filepath> (first
+                            <filepath>mac.ditaval</filepath> adds the suffix "mac", resulting in
+                            <filepath>configure-mac.dita</filepath>, and then
+                            <filepath>novice.ditaval</filepath> adds the additional suffix "novice". </li>
+                    <li>The fourth instance is filtered using the conditions in
+                            <filepath>mac.ditaval</filepath> and
+                            <filepath>advanced.ditaval</filepath>. For this instance, the resource
+                            <filepath>configure.dita</filepath> is treated as the resource
+                            <filepath>configure-mac-admin.dita</filepath>.</li>
+                    <li>The fifth instance is filtered using the conditions in
+                            <filepath>win.ditaval</filepath> and
+                        <filepath>novice.ditaval</filepath>. For this instance, the resource
+                            <filepath>configure.dita</filepath> is treated as the resource
+                            <filepath>configure-win-novice.dita</filepath>.</li>
+                    <li>The sixth instance is filtered using the conditions in
+                            <filepath>win.ditaval</filepath> and
+                            <filepath>advanced.ditaval</filepath>. For this instance, the resource
+                            <filepath>configure.dita</filepath> is treated as the resource
+                            <filepath>configure-win-admin.dita</filepath>.</li>
+                </ol>
+                <?Pub Caret -2?>
+            </p>
+        </example>
+        <example>
+            <title>Error condition: multiple non-equivalent copies of the same file copied to the
+                same name</title>
+            <p>The following sample contains several error conditions that result in name
+                clashes.</p>
+            <codeblock>&lt;topicref href="a.dita" keys="a">
+  &lt;ditavalref href="one.ditaval"/>
+  &lt;ditavalref href="two.ditaval"/>
+  &lt;topicref href="b.dita" keys="b"/>
+&lt;/topicref>
+&lt;topicref href="a.dita"/>
+&lt;topicref href="c.dita" keys="c">
+  &lt;ditavalref href="one.ditaval">
+    &lt;ditavalmeta>
+      &lt;dvr-resourceSuffix>token&lt;/dvr-resourceSuffix>
+      &lt;dvr-keynameSuffix>token&lt;/dvr-keynameSuffix>
+    &lt;/ditavalmeta>
+  &lt;/ditavalref>
+  &lt;ditavalref href="two.ditaval">
+    &lt;ditavalmeta>
+      &lt;dvr-resourceSuffix>token&lt;/dvr-resourceSuffix>
+      &lt;dvr-keynameSuffix>token&lt;/dvr-keynameSuffix>
+    &lt;/ditavalmeta>
+  &lt;/ditavalref>
+&lt;/topicref>
+</codeblock>
+            <?Pub Caret -2?>
+            <p>In this sample, the effective map that results from evaluating the branch filter
+                conditions will have several clashes. In some cases the same file must be processed
+                with conflicting conditions, using the same URI. In addition, keys are duplicated
+                without renaming, meaning that only the first instance can be referenced. Evaluating
+                the filtered branches in this sample will result in the following equivalent
+                map:<codeblock>&lt;topicref href="a.dita" keys="a"> &lt;!-- a.dita to be filtered by one.ditaval -->
+  &lt;topicref href="b.dita" keys="b"/>  &lt;!-- b.dita to be filtered by one.ditaval -->
+&lt;/topicref>
+&lt;topicref href="a.dita" keys="a"> &lt;!-- a.dita to be filtered by two.ditaval; key "a" ignored -->
+  &lt;topicref href="b.dita" keys="b"/>  &lt;!-- b.dita to be filtered by two.ditaval; key "b" ignored -->
+&lt;/topicref>
+&lt;topicref href="a.dita"/>
+&lt;topicref href="c-token.dita" keys="c-token"> 
+  &lt;!-- c-token.ditaval to be filtered by one.ditaval -->
+&lt;/topicref>
+&lt;topicref href="c-token.dita" keys="c-token"> 
+  &lt;!-- c-token.ditaval to be filtered by two.ditaval, key "c-token" ignored -->
+&lt;/topicref></codeblock>
+            </p>
+            <p>As an additional example, in a situation where resource filenames map directly to
+                generated XHTML filenames, this map results in the following conflicts:<ol>
+                    <li><filepath>a.dita</filepath> generates <filepath>a.html</filepath> using 3
+                        alternate set of conditions -- from <filepath>one.ditaval</filepath>,
+                            <filepath>two.ditaval</filepath>, and no ditaval.</li>
+                    <li><filepath>b.dita</filepath> generates <filepath>b.html</filepath> using 2
+                        alternate set of conditions -- from <filepath>one.ditaval</filepath> and
+                            <filepath>two.ditaval</filepath>.</li>
+                    <li><filepath>c.dita</filepath> generates <filepath>c-token.html</filepath>
+                        using both extra sets of conditions.</li>
+                </ol></p>
+            <p>In this situation, processors <term outputclass="RFC-2119">MAY</term> recover by
+                using an alternate naming scheme for the conflicting copies.</p>
+        </example>
+        <section>
+            <title>Implications of processing order</title>
+            <p>Because the branch filtering process may result in new or renamed keys, key scopes,
+                or URIs, the full results of the branch filtering process <term
+                    outputclass="RFC-2119">MUST</term> be understood by processors before they can
+                construct the effective map and key space in use for a build.</p>
+            <p>In general the DITA specification shies away from mandating processing orders for
+                different functions, and publication results may vary slightly by tweaking the order
+                in which processes are carried out. In this case, any DITAVAL conditions specified
+                external to the map, such as with a parameter to a publication process, take
+                precedence over conditions referenced with &lt;ditavalref>. For example, if the
+                value <codeph>audience="admin"</codeph> is globally excluded by the publication
+                process, that content will be excluded even from a branch where a &lt;ditavalref>
+                reference attempts to set <codeph>audience="admin"</codeph> to "include".</p>
+            <p>There is explicitly <i>no requirement</i> that global filters and filters specified
+                with &lt;ditavalref> be applied at the same time in a publication process. </p>
+            <!--<p>It is <i>recommended</i> that processors create each independent copy of a branch
+                prior to determining map-based links.</p>-->
+            <p>Processors should consider the following when determining a processing order for
+                other operations:<ul>
+                    <li>If links are generated based on the map hierarchy, those links should be
+                        created using the renamed keys and URIs that result from the evaluating
+                        &lt;ditavalref>, to ensure links are consistent within the modified
+                        branches.</li>
+                    <li>If conref is resolved in topics before &lt;ditavalref> filter conditoins are
+                        evaluated, content applying to multiple audiences may be brought in that can
+                        then be selectively filtered by branch. For example, if a set of install
+                        steps is pulled in with conref (from outside the branch), it may contain
+                        information that is later filtered by platform during the &lt;ditavalref>
+                        evaluation - resulting in a copy of the steps specific to each OS. If conref
+                        is processed after the &lt;ditavalref>, content may be pulled in that has
+                        not been appropriately filtered for the new context.</li>
+                    <li>The same scenario applies to conref values that push content into the
+                        branch; pushing content prior to resolving the &lt;ditavalref> conditions
+                        allows content for multiple conditions to be pushed into the branch, and
+                        then filtered by branch based on the &lt;ditavalref> conditions. If the
+                        branch using &lt;ditavalref> pushes content elsewhere, resolving
+                        &lt;ditavalref> first could result in multiple copies of the content to be
+                        pushed (one for each branch), resulting in multiple potentially conflicting
+                        copies pushed to the new destination.</li>
+                </ul></p>
+        </section>
+        <?Pub Caret 186?>
+    </conbody>
+</concept>
+<?Pub *0000010338?>
