@@ -2,13 +2,13 @@
 <!DOCTYPE reference PUBLIC "-//OASIS//DTD DITA Reference//EN" "reference.dtd">
 <reference id="div" rev="DITA1.3 proposal-13023">
   <title>div</title>
-  <shortdesc>The &lt;<keyword>div</keyword>> element is used to contain informal blocks of
-    information within a topic. The div element is specifically designed to be a grouping element,
-    without any explicit semantics other than to organize subsets of content into logical groups
-    that are not intended or should not be contained as a topic. As such, it does not contain an
-    explicit title to avoid enabling the creation of deeply nested content that would otherwise be
-    written as separate topics. Content that requires a title should use a section element or a
-    nested topic, or possibly a figure.</shortdesc>
+  <shortdesc>The <xmlelement>div</xmlelement> element is used organize subsets of content into
+    logical groups that are not intended or should not be contained as a topic. The
+      <xmlelement>div</xmlelement> element is designed to be a grouping element; it does not imply
+    any explicit semantics or contain an explicit title. This avoids enabling the creation of
+    deeply-nested content that would otherwise be written as separate topics. Content that requires
+    a title should use a <xmlelement>section</xmlelement> element, a nested
+      <xmlelement>topic</xmlelement>, or possibly a <xmlelement>figure</xmlelement>.</shortdesc>
   <prolog>
     <metadata>
       <keywords>
@@ -24,18 +24,20 @@
     </section>
     <example>
       <title>Example</title>
-      <p>A division used to organize several elements together that could not be used as a unit
-        using content reference range (because the last element in the sequence is not the same type
-        as the first element in the
-        sequence):<codeblock>...
+      <p>In the following example, a <xmlelement>div</xmlelement> element is used to organize
+        several elements together so that they can be referenced by <xmlatt>conref</xmlatt> or
+          <xmlatt>conkeyref</xmlatt>:<codeblock>...
 &lt;div id="div-01">
  &lt;p>The first paragraph&lt;/p>
  &lt;p>The second paragraph&lt;/p>
  &lt;note>This is a note&lt;/note>
 &lt;/div>
-...</codeblock></p>
-      <p>An element, &lt;pullquote>, specialized from
-        &lt;div>:<codeblock>&lt;!ENTITY % pullquote.content
+...</codeblock>Without
+        using a <xmlelement>div</xmlelement> element, the content could not be grouped for content
+        referencing since the start and end elements are of different types.</p>
+      <p>In the following example, <xmlelement>div</xmlelement> is used as the basis for
+        specializing a new element,
+        <xmlelement>pullquote</xmlelement>:<codeblock>&lt;!ENTITY % pullquote.content
   "(%div.cnt;)*"
 >
 &lt;!ENTITY % pullquote.attributes
@@ -53,7 +55,8 @@
 &lt;!ATTLIST pullquote    %pullquote.attributes;>
 
 &lt;!ATTLIST pullquote      %global-atts;  class CDATA "+ topic/div d4p-pubcontent-d/pullquote "></codeblock></p>
-      <p>Instances of &lt;pullquote> could then be used in both &lt;body> and &lt;section>
+      <p>Instances of <xmlelement>pullquote</xmlelement> could then be used in both
+          <xmlelement>body</xmlelement> and <xmlelement>section</xmlelement>
         contexts:<codeblock>&lt;article id="article-01">
   &lt;title>My Article&lt;/title>
   &lt;body>
