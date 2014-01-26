@@ -2,31 +2,50 @@
 <!DOCTYPE reference PUBLIC "-//OASIS//DTD DITA Reference//EN" "reference.dtd">
 <reference id="equation-figure" rev="DITA1.3 proposal-13111">
   <title>equation-figure</title>
-  <shortdesc>Represents an equation that functions as form of figure ("display"). Display equations
-    are intended to be numbered when numbering is desired. As specializations of &lt;fig>, display
-    equations may have titles, descriptions, figure groups, and all other figure components. The
-    direct children of &lt;equation-figure> may be the equation content itself (e.g., &lt;mathml> or
-    an image reference) or it may be one or more &lt;equation-block> elements, along with other
-    elements allowed within &lt;fig>, such as paragraphs. When an &lt;equation-figure> element has
-    multiple direct child &lt;mathml>, &lt;image>, or &lt;pre> elements, each such child is taken to
-    be an alternative form of the equation. In that case processors are free to choose which form or
-    forms they use in deliverables. For example, if there is both an image and MathML markup, an
-    HTML-generating processor could output both the image reference and the MathML with appropriate
-    HTML @class or @id values to enable dynamic showing or hiding of one form or the other based on
-    browser capability. All other direct-child elements of &lt;equation-figure> are treated
-    normally. When the intent is to have equations combined with other commentary within an
-    &lt;equation-figure>, best practice is to use child &lt;equation-block> elements to contain the
-    equations and clearly distinguish them from any commentary.</shortdesc>
+  <shortdesc>Use the <xmlelement>equation-figure</xmlelement> element to represents an equation that
+    functions as form of figure or display. Display equations are intended to be numbered when
+    numbering is desired.</shortdesc>
+  <prolog>
+    <metadata>
+      <keywords>
+        <indexterm>equation-figure</indexterm>
+        <indexterm>equation domain<indexterm>equation-figure</indexterm></indexterm>
+      </keywords>
+    </metadata>
+  </prolog>
   <refbody>
+    <section>
+      <p>Since the <xmlelement>equation-figure</xmlelement> element is specialized from
+          <xmlelement>fig</xmlelement>, display equations can have titles, descriptions, figure
+        groups, and all other figure components. The direct children of
+          <xmlelement>equation-figure</xmlelement> can be the equation content itself (for example,
+          <xmlelement>mathml</xmlelement> or an image reference), or it can be one or more
+          <xmlelement>equation-block</xmlelement> elements, along with other elements allowed within
+          <xmlelement>fig</xmlelement>, such as paragraphs. </p>
+      <p>When an <xmlelement>equation-figure</xmlelement> element has multiple direct child
+          <xmlelement>mathml</xmlelement>, <xmlelement>image</xmlelement>, or
+          <xmlelement>pre</xmlelement> elements, each child represents an alternative form of the
+        equation. Processors are free to choose the form or forms that they use in deliverables. For
+        example, if there is both an image and MathML markup, an HTML-generating processor could
+        output both the image reference and the MathML with appropriate HTML <xmlatt>class</xmlatt>
+        or <xmlatt> id</xmlatt> values to enable dynamic showing or hiding of one form or the other
+        based on browser capability. All other direct-child elements of
+          <xmlelement>equation-figure</xmlelement> are treated normally.</p>
+      <p>When the intent is to have equations combined with other commentary within an
+          <xmlelement>equation-figure</xmlelement>, the recommended best practice is to use child
+          <xmlelement>equation-block</xmlelement> elements to contain the equations and clearly
+        distinguish them from the commentary.</p>
+    </section>
     <section>
       <title>Inheritance</title>
       <p>+ topic/fig equation-d/equation-figure </p>
     </section>
     <section>
       <title>Example</title>
-      <p>Equation within an &lt;equation-figure> element with no other content (direct use of
-        &lt;mathml>):<codeblock>&lt;equation-figure>
-  &lt;title>Display equation With MathML Container&lt;/title>
+      <p>In the following example, the <xmlelement>equation-figure</xmlelement> element contains a
+        title and
+        MathML:<codeblock>&lt;equation-figure>
+  &lt;title>Display equation with a MathML container&lt;/title>
   &lt;mathml>
     &lt;m:math display='block'>
       &lt;m:semantics>
@@ -48,10 +67,10 @@
     &lt;/m:math>
   &lt;/mathml>
 &lt;/equation-figure></codeblock></p>
-      <p>Equation within an &lt;equation-figure> element with other content (use of
-        &lt;equation-block> within
-        &lt;equation-figure>):<codeblock>&lt;equation-figure>
-  &lt;title>Display equation With MathML Container&lt;/title>
+      <p>In the following example,  the <xmlelement>equation-figure</xmlelement> element contains a
+        title and an <xmlelement>equation-block</xmlelement> element that contains MathMAL and
+        commentary:<codeblock>&lt;equation-figure>
+  &lt;title>Display equation with a MathML container&lt;/title>
   &lt;equation-block>
     &lt;mathml>
       &lt;m:math display='block'>
