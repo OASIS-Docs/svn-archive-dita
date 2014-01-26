@@ -2,36 +2,48 @@
 <!DOCTYPE reference PUBLIC "-//OASIS//DTD DITA Reference//EN" "reference.dtd">
 <reference id="svgref" rev="DITA1.3 proposal-13119">
   <title>svgref</title>
-  <shortdesc>Refers to a non-DITA XML document containing SVG markup in order to use the markup by
-    reference. </shortdesc>
+  <shortdesc>Use the svgref element to reference a non-DITA XML document that contains scalable
+    vector graphic (SVG) markup. This element enables you to use the markup by
+    reference.</shortdesc>
+  <prolog>
+    <metadata>
+      <keywords>
+        <indexterm>svgref</indexterm>
+        <indexterm>SVG domain<indexterm>svgref</indexterm></indexterm>
+      </keywords>
+    </metadata>
+  </prolog>
   <refbody>
     <section>
-      <p>The reference <keyword>must</keyword> be to an SVG &lt;svg> element. The reference
-          <keyword>may</keyword> be a URI that addresses an XML document whose root element is an
-        SVG &lt;svg> element or a URI that addresses an XML document and a fragment identifier that
-        is the XML ID of an &lt;svg> element within the document. </p>
-      <note>To reuse SVG markup stored within a DITA topic, use a normal content reference from the
-        &lt;svg_container> element.</note>
-      <p>The SVG should be processed and rendered as though the &lt;svg> element had occurred
-        directly in the content of the containing &lt;svg_container> element.</p>
-      <p>The reference may be direct, via the @href attribute, or indirect, via the @keyref
-        attribute. </p>
-      <p>For key references, only the key name should be specified. Any fragment identifier for
-        specifying the ID of the &lt;svg> element to use must be specified as part of the key
-        definition's @href value.</p>
-      <note othertype="Example" type="other">
-        <p>To refer to the &lt;svg> element with the @id value "svg-fragment-02" within a larger
-          document using a key reference, you would define the key like
-          so:<codeblock>&lt;keydef 
+      <p>The reference must be to a SVG <xmlelement>svg</xmlelement> element. The reference can be
+        one of the following:<ul>
+          <li>A URI that addresses an XML document; the XML document has a SVG
+              <xmlelement>svg</xmlelement> element as the root element</li>
+          <li>A URI that addresses an XML document and contains a fragment identifier that is the
+            XML ID of a <xmlelement>svg</xmlelement> element within the document </li>
+        </ul></p>
+      <p>Processors should render the SVG as though the <xmlelement>svg</xmlelement> element had
+        occurred directly in the content of the containing <xmlelement>svg_container</xmlelement>
+        element.</p>
+      <draft-comment author="Kristen Eberlein" time="26 January 2014">In the above paragraph, should
+        this be a normative SHOULD? A normative MUST?</draft-comment>
+      <!--<note>To reuse SVG markup stored within a DITA topic, use a normal content reference from the &lt;svg_container> element.</note>-->
+      <p>The reference can be direct, using the <xmlatt>href</xmlatt> attribute, or indirect, using
+        the <xmlatt>keyref</xmlatt> attribute. For indirect referencing, only the key name should be
+        specified. The ID of the <xmlelement>svg</xmlelement> element must be specified as part of
+        the value for the <xmlatt>href</xmlatt> attribute on the key definition.</p>
+      <p>For example, to refer to the <xmlelement>svg</xmlelement> element with the
+          <xmlatt>id</xmlatt> of "svg-fragment-02" within a larger document using a key reference,
+        you would define the key in the following
+        way:<codeblock>&lt;keydef 
   keys="svg-fragment-0002" 
   href="svg/svg-library.xml#svg-fragment-02"
   format="svg"
 /></codeblock>You
-          would refer to this key using just the key
-          name:<codeblock>&lt;svg_container>
+        would refer to this key using just the key
+        name:<codeblock>&lt;svg_container>
   &lt;svgref keyref="svg-fragment-0002"/>
 &lt;/svg_container></codeblock></p>
-      </note>
     </section>
     <section>
       <title>Inheritance</title>
@@ -39,7 +51,8 @@
     </section>
     <section>
       <title>Example</title>
-      <p>A reference to an &lt;svg> element that is the root element of its containing document:</p>
+      <p>Here is a reference to an <xmlelement>svg</xmlelement> element that is the root element of
+        its containing document:</p>
       <codeblock>&lt;fig>
   &lt;title>Figure With SVG Container&lt;/title>
   &lt;svg_container>
@@ -49,9 +62,10 @@
     />
   &lt;/svg_container>
 &lt;/fig></codeblock>
-      <p><filepath>svg-graphic-01.xml</filepath> (note that the &lt;svg> element sets the SVG
-        namespace as the default namespace, so there are no namespace prefixes on the SVG
-        markup):<codeblock>&lt;?xml version="1.0" encoding="UTF-8"?>
+      <p>The <filepath>svg-graphic-01.xml</filepath> file contains the following content. Note that
+        the <xmlelement>svg</xmlelement> element sets the SVG namespace as the default namespace, so
+        there are no namespace prefixes on the SVG
+        markup:<codeblock>&lt;?xml version="1.0" encoding="UTF-8"?>
 &lt;svg xmlns="http://www.w3.org/2000/svg"
   width="100"
   height="100">
@@ -73,16 +87,18 @@
     fill="yellow"
     filter="url(#f1)"/>
 &lt;/svg></codeblock></p>
-      <p>A reference to an &lt;svg> element by ID:</p>
+      <p>Here is a reference to a specific <xmlelement>svg</xmlelement> element in a containing XML
+        file:</p>
       <codeblock>&lt;fig>
-  &lt;title>Figure With SVG Container&lt;/title>
+  &lt;title>Figure with SVG Container&lt;/title>
   &lt;svg_container>
     &lt;svgref 
       href="media/svg/svg-library.xml#frag-0001" 
     />
   &lt;/svg_container>
 &lt;/fig></codeblock>
-      <p><filepath>svg-library.xml</filepath>:<codeblock>&lt;?xml version="1.0" encoding="UTF-8"?>
+      <p>The <filepath>svg-library.xml</filepath> file contains the following
+        content:<codeblock>&lt;?xml version="1.0" encoding="UTF-8"?>
 &lt;root>
   &lt;part>
    &lt;svg id="frag-0001"
