@@ -2,14 +2,15 @@
 <!DOCTYPE reference PUBLIC "-//OASIS//DTD DITA Reference//EN" "reference.dtd">
 <reference id="ux-window" rev="DITA1.3 proposal-13061">
   <title>ux-window</title>
-  <shortdesc>The <xmlelement>ux-window</xmlelement> element represents a specification for a window
-    or viewport in which an output user assistance topic or Web page may be displayed if referenced
-    in the topic's or topicref's <xmlelement>resourceid</xmlelement> element. </shortdesc>
+  <shortdesc>Use the <xmlelement>ux-window</xmlelement> element to provide specifications for a
+    window or viewport in which a user assistance topic or Web page can be displayed. The window or
+    viewport can be referenced by the <xmlelement>resourceid</xmlelement> element associated with a
+    topic or <xmlelement>topicref</xmlelement> element.</shortdesc>
   <prolog>
     <metadata>
       <keywords>
         <indexterm>ux-window</indexterm>
-        <indexterm>context-senstive Help</indexterm>
+        <indexterm>context-sensitive help</indexterm>
         <indexterm>user assistance</indexterm>
         <indexterm>windowing</indexterm>
         <indexterm>viewport</indexterm>
@@ -19,14 +20,12 @@
   </prolog>
   <refbody>
     <section>
-      <p>When contained in a <xmlelement>topicmeta</xmlelement> element, the
-          <xmlelement>ux-window</xmlelement> element can be used anywhere within a map (including a
-        bookmap). The <xmlelement>ux-window</xmlelement> element defines a window specification that
-        can be referenced by any <xmlelement>resourceid</xmlelement> element (through the
-          <xmlatt>ux-windowref</xmlatt> attribute), regardless of the position of the
-          <xmlelement>ux-window</xmlelement> element in the hierarchy of the map. If more than one
-          <xmlelement>ux-window</xmlelement> element has the same <xmlatt>name</xmlatt> attribute,
-        the window specification in the first instance of the element will be used.</p>
+      <p>The <xmlelement>ux-window</xmlelement> element can be used anywhere within a map. If more
+        than one <xmlelement>ux-window</xmlelement> element in a map has the same
+          <xmlatt>name</xmlatt> attribute, the window specification in the first instance of the
+        element is used.</p>
+      <draft-comment author="Kristen Eberlein" time="27 January 2014">Should this read the "the
+        first instance of the element <b>in document order</b>"? Emphasis added.</draft-comment>
     </section>
     <section>
       <title>Inheritance</title>
@@ -34,10 +33,12 @@
     </section>
     <section>
       <title>Example</title>
-      <p>In this example, a window with a name of <userinput>csh</userinput> is defined in the map,
-        and that window name is later referenced in the <xmlelement>resourceid</xmlelement>
-        element's <xmlatt>ux-window</xmlatt> attribute. </p>
-      <codeblock>&lt;map title="Widget Help"&gt;
+      <p>In this example, a window with a name of "csh" is defined in the map. The window name is
+        later referenced by the <xmlatt>ux-window</xmlatt> attribute on the
+          <xmlelement>resourceid</xmlelement> element.</p>
+      <draft-comment author="Kristen Eberlein" time="27 January 2014">Note to Robert Anderson: We
+        don't want to use &lt;userinput> for attribute values.</draft-comment>
+      <codeblock>&lt;map title="Widget Help">
  &lt;topicmeta>
   <b>&lt;ux-window id="fg23" name="csh" top="10" left="20" height="400" width="500" 
      features="status=yes,toolbar=no,menubar=no,location=no" relative="true",
@@ -55,7 +56,7 @@
 &lt;/topicref>
 &lt;/map&gt;</codeblock>
       <p>In this example, different window specifications are defined for tablet and desktop
-        presentation.</p>
+        presentation:</p>
       <codeblock>&lt;map title="Puggles Help"&gt;
  &lt;topicmeta>
  <b>&lt;ux-window id="p76" name="ux-tablet" top="5%" left="5%" height="90%" width="90%" 
@@ -92,8 +93,8 @@
           <stentry>The top position of the window. The value of this attribute is a real number
             optionally followed by a unit of measure from the set of pc, pt, px, in, cm, mm, em
             (picas, points, pixels, inches, centimeters, millimeters, and ems respectively). The
-            default unit is px (pixels). Possible values include: <userinput>5</userinput>,
-              <userinput>5in</userinput>, and <userinput>10.5cm</userinput>. </stentry>
+            default unit is px (pixels).
+            <!--Possible values include: <userinput>5</userinput>, <userinput>5in</userinput>, and <userinput>10.5cm</userinput>. --></stentry>
           <stentry>CDATA</stentry>
           <stentry>#IMPLIED</stentry>
           <stentry>No</stentry>
@@ -103,8 +104,8 @@
           <stentry>The left position of the window. The value of this attribute is a real number
             optionally followed by a unit of measure from the set of pc, pt, px, in, cm, mm, em
             (picas, points, pixels, inches, centimeters, millimeters, and ems respectively). The
-            default unit is px (pixels). Possible values include: <userinput>5</userinput>,
-              <userinput>5in</userinput>, and <userinput>10.5cm</userinput>. </stentry>
+            default unit is px (pixels).
+            <!--Possible values include: <userinput>5</userinput>, <userinput>5in</userinput>, and <userinput>10.5cm</userinput>. --></stentry>
           <stentry>CDATA</stentry>
           <stentry>#IMPLIED</stentry>
           <stentry>No</stentry>
@@ -114,8 +115,8 @@
           <stentry>The height of the window. The value of this attribute is a real number optionally
             followed by a unit of measure from the set of pc, pt, px, in, cm, mm, em (picas, points,
             pixels, inches, centimeters, millimeters, and ems respectively). The default unit is px
-            (pixels). Possible values include: <userinput>5</userinput>, <userinput>5in</userinput>,
-            and <userinput>10.5cm</userinput>. </stentry>
+            (pixels).
+            <!--Possible values include: <userinput>5</userinput>, <userinput>5in</userinput>, and <userinput>10.5cm</userinput>. --></stentry>
           <stentry>CDATA</stentry>
           <stentry>#IMPLIED</stentry>
           <stentry>No</stentry>
@@ -125,16 +126,16 @@
           <stentry>The width of the window. The value of this attribute is a real number optionally
             followed by a unit of measure from the set of pc, pt, px, in, cm, mm, em (picas, points,
             pixels, inches, centimeters, millimeters, and ems respectively). The default unit is px
-            (pixels). Possible values include: <userinput>5</userinput>, <userinput>5in</userinput>,
-            and <userinput>10.5cm</userinput>. </stentry>
+            (pixels).
+            <!--Possible values include: <userinput>5</userinput>, <userinput>5in</userinput>, and <userinput>10.5cm</userinput>. --></stentry>
           <stentry>CDATA</stentry>
           <stentry>#IMPLIED</stentry>
           <stentry>No</stentry>
         </strow>
         <strow>
           <stentry>on-top</stentry>
-          <stentry>Indicates whether the window that stays on top of all windows on the desktop
-            rather than staying on top of only the calling window.</stentry>
+          <stentry>Indicates whether the window stays on top of all windows on the desktop, rather
+            than staying on top of only the calling window.</stentry>
           <stentry>(yes | no)</stentry>
           <stentry>no</stentry>
           <stentry>No</stentry>

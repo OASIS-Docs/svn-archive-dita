@@ -1,7 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!DOCTYPE dita PUBLIC "-//OASIS//DTD DITA Composite//EN"
- "ditabase.dtd">
-<dita>
+<!DOCTYPE concept PUBLIC "-//OASIS//DTD DITA Concept//EN"
+ "concept.dtd">
 <concept id="reuse_file" xml:lang="en-us">
 <title>Reuse file</title>
 <shortdesc>This file contains elements used by multiple files in the DITA specification.</shortdesc>
@@ -25,9 +24,9 @@
 <section>
         <title>Short descriptions for langRef topics</title>
         <lines><!--Short description for <anchor>: Used in anchor.dita and dita_spec_23_mapstruct.dita-->
-<ph id="anchor_shortdesc">The &lt;anchor> element provides an integration point that another map can reference in order to insert its navigation into the current navigation tree. For those familiar with Eclipse help systems, this serves the same purpose as the &lt;anchor> element in that system. It <term>may not</term><?Pub Caret?> be supported for all output formats.</ph>
+<ph id="anchor_shortdesc">The <xmlelement>anchor</xmlelement> element provides an integration point that another map can reference in order to insert its navigation into the current navigation tree. For those familiar with Eclipse help systems, this serves the same purpose as the <xmlelement>navref</xmlelement> element in that system. It <term>may not</term><?Pub Caret?> be supported for all output formats.</ph>
 <!--Short description for <navref>: Used in navref.dita and dita_spec_23_mapstruct.dita-->
-<ph id="navtitle_shortdesc">The &lt;navref> element represents a pointer to another map which should be preserved as a transcluding link rather than resolved. Output formats that support such linking will integrate the referenced resource when displaying the referencing map to an end user. </ph></lines>
+<ph id="navtitle_shortdesc">The <xmlelement>navref</xmlelement> element represents a pointer to another map which should be preserved as a transcluding link rather than resolved. Output formats that support such linking will integrate the referenced resource when displaying the referencing map to an end user. </ph></lines>
 </section>
                         <section>
                                 <title>Code blocks</title>
@@ -147,10 +146,11 @@ to alert more birds to the presence of your bird feeder.&lt;/shortdesc&gt;
 <section>
         <title>Examples</title>
         <!--Content used in <example> element in anchor.dita and dita_23_mapstruct.dita-->
-        <p id="anchor" rev="DITA1.2-errata">In this example, the map1.ditamap contains an &lt;anchor>
-                element that has an ID of "a1". <fig>
-                        <title>DITA map that contains an anchor</title>
-                        <codeblock>&lt;map>
+        <p id="anchor" rev="DITA1.2-errata">In this example, the map1.ditamap contains an
+                                        <xmlelement>anchor</xmlelement> element with an
+                                        <xmlatt>id</xmlatt> attribute set to "a1". <fig>
+                                        <title>DITA map that contains an anchor</title>
+                                        <codeblock>&lt;map>
   &lt;title&gt;MyComponent tasks&lt;/title&gt;
   &lt;topicref navtitle="Start here" href="start.dita" toc="yes">
     &lt;navref mapref="othermap2.ditamap"/>
@@ -158,16 +158,18 @@ to alert more birds to the presence of your bird feeder.&lt;/shortdesc&gt;
     &lt;anchor id="a1"/>
   &lt;/topicref>
 &lt;/map></codeblock>
-                </fig></p>
-        <p id="anchoref" rev="DITA1.2-errata">The ID on an &lt;anchor&gt; element can be referenced by the
-                @anchorref attribute on another map's &lt;map&gt; element. For example, the map to be
-                integrated at that spot could be defined as follows.<fig>
-                        <title>DITA map that references an anchor</title>
-                        <codeblock>&lt;map anchorref="map1.ditamap#a1"&gt;
+                                </fig></p>
+        <p id="anchoref" rev="DITA1.2-errata">The <xmlatt>id</xmlatt> on an
+                                        <xmlelement>anchor</xmlelement> element can be referenced by
+                                the <xmlatt>anchorref</xmlatt> attribute on another map's
+                                        <xmlelement>map</xmlelement> element. For example, the map
+                                to be integrated at that spot could be defined as follows.<fig>
+                                        <title>DITA map that references an anchor</title>
+                                        <codeblock>&lt;map anchorref="map1.ditamap#a1"&gt;
   &lt;title&gt;This map is pulled into the MyComponent task map&lt;/title&gt;
   ...
 &lt;/map&gt;</codeblock>
-                </fig></p>
+                                </fig></p>
 </section>
                         <section id="dita-modules">
                                 <title>Description of DITA modules</title>
@@ -779,4 +781,4 @@ Hazard Statement domain                </lines>
                         </section>
 </conbody>
 </concept>
-</dita>
+
