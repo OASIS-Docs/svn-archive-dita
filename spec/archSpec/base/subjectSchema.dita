@@ -11,12 +11,13 @@
    a collection of topics. The highest level of map that uses the set of controlled values must
    reference the subject scheme map in which those controlled values are defined.</p>
   <p>A controlled value is a short, readable, and meaningful keyword that can abe used as a value in
-   a metadata attribute. For example, the @audience metadata attribute may take a value that
-   identifies the user group associated with a particular content unit. Typical user values for a
-   medical-equipment product line might include therapist, oncologist, physicist, radiologist, and
-   so on. In a subject scheme map, an information architect can define a list of these audience
-   values. Authoring tools may use these lists of controlled values to provide value lists from
-   which authors may select values when they are entering metadata. </p>
+            a metadata attribute. For example, the <xmlatt>audience</xmlatt> metadata attribute may
+            take a value that identifies the user group associated with a particular content unit.
+            Typical user values for a medical-equipment product line might include therapist,
+            oncologist, physicist, radiologist, and so on. In a subject scheme map, an information
+            architect can define a list of these audience values. Authoring tools may use these
+            lists of controlled values to provide value lists from which authors may select values
+            when they are entering metadata. </p>
   <p>If controlled values for a metadata attribute are defined using the subject scheme map, tools
    may give an organization a list of readable labels, a hierarchy of values to simplify selection,
    and a shared definition of the value.</p>
@@ -28,12 +29,14 @@
    use of the controlled values.</p>
   <section>
    <title>Defining a list of controlled values</title>
-   <p>A specialized DITA map, &lt;subjectScheme> is used to define a collection of controlled
-                values. Each controlled value is defined using a specialized topic reference, called
-                &lt;subjectdef>. The &lt;subjectdef> is used to define both a category and a list of
-                controlled values. The top-level &lt;subjectdef> defines the category and the
-                children define the controlled values. The following example illustrates the use of
-                &lt;subjectdef> to define controlled values for a group of
+   <p>A specialized DITA map, <xmlelement>subjectScheme</xmlelement> is used to define a collection
+                of controlled values. Each controlled value is defined using a specialized topic
+                reference, called <xmlelement>subjectdef</xmlelement>. The
+                    <xmlelement>subjectdef</xmlelement> is used to define both a category and a list
+                of controlled values. The top-level <xmlelement>subjectdef</xmlelement>> defines the
+                category and the children define the controlled values. The following example
+                illustrates the use of <xmlelement>subjectdef</xmlelement> to define controlled
+                values for a group of
                 users:<codeblock>&lt;subjectScheme>
 &lt;!-- Pull in a scheme that defines audience user values -->
     &lt;subjectdef keys="users">
@@ -51,10 +54,12 @@
          &lt;subjectdef keyref="users"/>
      &lt;/enumerationdef>
 &lt;/subjectScheme></codeblock></p>
-   <p>Within the &lt;subjectdef> element<ul>
-     <li>&lt;navtitle> can provide a more readable value name</li>
-     <li>&lt;shortdesc> within &lt;topicmeta> can provide a definition</li>
-    </ul></p>
+   <p>Within the <xmlelement>subjectdef</xmlelement> element<ul>
+                    <li><xmlelement>navtitle</xmlelement> can provide a more readable value
+                        name</li>
+                    <li><xmlelement>subjectdef</xmlelement> within
+                            <xmlelement>topicmeta</xmlelement> can provide a definition</li>
+                </ul></p>
    <p>An enumeration may be defined with hierarchical levels by nesting subject definitions. If
                 filtering or flagging excludes "therapist" and does not explicity identify "novice",
                 processing should apply filtering to all subsets of therapist. If filtering includes
@@ -73,15 +78,17 @@
         &lt;subjectdef keys="radiologist"/>
     &lt;/subjectdef>
 &lt;/subjectScheme></codeblock></p>
-   <p>The &lt;subjectdef> element can use an @href attribute to refer to a more detailed definition
-    of the subject. For example, the value of "oncologist" could refer to an encyclopedia entry that
-    describes the oncologist role in
-    medicine.<codeblock>&lt;subjectdef keys="oncologist" href="encyclopedia/oncologist.dita"/></codeblock>These
-    definitions may help to clarify the meaning of a value, especially when different parts of an
-    organization may use the same term differently. An editor may support drilling down to the
-    subject definition topic for a detailed explanation of the subject. DITA output formatting may
-    produce a help file, PDF, or other readable catalog for understanding the controlled
-    values.<!-- Su-Laine: I've added _therapist to the values because if you also have
+   <p>The <xmlelement>subjectdef</xmlelement> element can use an <xmlatt>href</xmlatt> attribute to
+                refer to a more detailed definition of the subject. For example, the value of
+                "oncologist" could refer to an encyclopedia entry that describes the oncologist role
+                in
+                medicine.<codeblock>&lt;subjectdef keys="oncologist" href="encyclopedia/oncologist.dita"/></codeblock>These
+                definitions may help to clarify the meaning of a value, especially when different
+                parts of an organization may use the same term differently. An editor may support
+                drilling down to the subject definition topic for a detailed explanation of the
+                subject. DITA output formatting may produce a help file, PDF, or other readable
+                catalog for understanding the controlled
+                values.<!-- Su-Laine: I've added _therapist to the values because if you also have
      novice and expert subcategories for oncologists, physicists, and radiologists you will need to
      provide unique values for each of them. Using a subject scheme map does not eliminate the need
      to have a unique attribute value for each audience type. --><!-- Su-Laine: If the OT supports subject scheme maps, then it will do conditional processing
@@ -143,10 +150,10 @@
   <section>
    <title>Validating metadata attributes against a subject scheme</title>
    <p>After locating the scheme, editors may validate an attribute against the bound enumeration,
-    preventing users from entering misspelled or undefined values. A map editor may validate the
-    audience attribute in a map against the scheme. A processor may check that all values listed for
-    an attribute in a DITAVAL file are bound to the attribute by the scheme before filtering or
-    flagging.</p>
+                preventing users from entering misspelled or undefined values. A map editor may
+                validate the <xmlatt>audience</xmlatt> attribute in a map against the scheme. A
+                processor may check that all values listed for an attribute in a DITAVAL file are
+                bound to the attribute by the scheme before filtering or flagging.</p>
   </section>
   <section>
    <title>Scaling a subject scheme to define a taxonomy</title>
@@ -155,17 +162,20 @@
     the simplest form of taxonomy. Regardless of whether the goal is a simple list of controlled
     values or a taxonomy:</p>
    <ul>
-    <li>The same core elements are used (subjectScheme, subjectdef, and schemeref).</li>
+    <li>The same core elements are used (<xmlelement>subjectScheme</xmlelement>,
+                        <xmlelement>subjectdef</xmlelement>, and
+                    <xmlelement>subjectdef</xmlelement>).</li>
     <li>A category and its subjects can have a binding that enumerates the values of a metadata
      attribute.</li>
    </ul>
    <p>Beyond the core elements and the attribute binding elements, sophisticated taxonomies can take
     advantage of some optional elements in the scheme. Most of these optional elements make it
     possible to specify more precise relationships among subjects.</p>
-   <p>The &lt;hasNarrower>, &lt;hasPart>, &lt;hasKind>, &lt;hasInstance>, and &lt;hasRelated>
-                elements specify the kind of relationship in a hierarchy between a container subject
-                and its contained subjects. The following example defines San Francisco as an
-                instance of a city but a geographic part of
+   <p>The <xmlelement>hasNarrower</xmlelement>, <xmlelement>hasPart</xmlelement>,
+                    <xmlelement>hasKind</xmlelement>, <xmlelement>hasInstance</xmlelement>, and
+                    <xmlelement>hasRelated</xmlelement> elements specify the kind of relationship in
+                a hierarchy between a container subject and its contained subjects. The following
+                example defines San Francisco as an instance of a city but a geographic part of
                 California.<codeblock>&lt;subjectScheme>
     &lt;hasInstance>
         &lt;subjectdef keys="city" navtitle="City">
@@ -194,9 +204,10 @@
     content about other California places or with related content about other cities (depending on
     the interests of the current user).</p>
    <p>The scheme can also define relationships between subjects that are not hierarchical. For
-    instance, cities sometimes have "sister city" relationships. The example scheme could add a
-    subjectRelTable element to define these associative relationships, with a row for each
-    sister-city pair and the two cities in different columns in the row.</p>
+                instance, cities sometimes have "sister city" relationships. The example scheme
+                could add a <xmlelement>subjectRelTable</xmlelement> element to define these
+                associative relationships, with a row for each sister-city pair and the two cities
+                in different columns in the row.</p>
    <p>While users who have access to sophisticated processing tools benefit from defining taxonomies
     with this level of precision, other users can safely ignore this advanced markup and define
     taxonomies with hierarchies of subjectdef elements that aren't precise about the kind of
