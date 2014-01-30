@@ -5,11 +5,30 @@
  <shortdesc>Processors can be configured to sort elements. Common sort processing includes glossary
   entries that are sorted to produce automatically-generated or automatically-sorted glossary lists,
   lists of parameters or reference entries in custom navigation structures, tables sorted based on
-  the contents of cells in a specific column or row, and more. The <xmlelement>sort-as</xmlelement>
-  element can be used to specify a sort key when the content of the element to be sorted is not
-  appropriate as the sort key. For index terms, the <xmlelement>index-sort-as</xmlelement> element
-  can be used to specify a sort key.</shortdesc>
+  the contents of cells in a specific column or row, and more.</shortdesc>
  <conbody>
+  <p>Each element to be sorted must have some inherent text on which it will be sorted. This text is
+   the <term>base sort phrase</term> for the element. For elements that have titles, the base sort
+   phrase usually is the content of the <xmlelement>title</xmlelement> element. For elements that do
+   not have titles, the base sort phrase might be literal content in the DITA source, or it might be
+   generated or constructed based on the semantics of the element involved; for example, it could be
+   constructed from various attribute or metadata values.  Processors that perform sorting <term
+    outputclass="RFC-2119">SHOULD</term> explicitly document how the base sort phrase is determined
+   for a given element.</p>
+  <p>The <xmlelement>sort-as</xmlelement> element can be used to specify a sort key when the base
+   sort phrase is not appropriate as the sort key. For index terms, the
+    <xmlelement>index-sort-as</xmlelement> element can be used to specify a sort key.<draft-comment
+    author="Kristen Eberlein" time="30 January 2014">What do we mean by sort key? Is this term
+    necessary?</draft-comment></p>
+  <p>When a <xmlelement>sort-as</xmlelement> element is specified, processors that sort the
+   containing element <term outputclass="RFC-2119">MUST</term> construct the effective sort phrase
+   by prepending the content of the <xmlelement>sort-as</xmlelement> element to the base sort
+   phrase. This ensures that two items with the same <xmlelement>sort-as</xmlelement> element but
+   different base sort phrases will sort in the appropriate order.</p>
+  <p>For example, if a processor uses the content of the <xmlelement>title</xmlelement> element as
+   the base sort phrase, and the title of a topic is "24 Hour Support Hotline" and the value of the
+    <xmlelement>sort-as</xmlelement> element is "twenty-four hour", then the effective sort phrase
+   would be "twenty-four hour24 Hour Support Hotline".</p>
   <p>The details of sorting and grouping are implementation specific. Processors might provide
    different mechanism for defining or configuring collation and grouping details. Even where the
     <xmlelement>sort-as</xmlelement> element is specified, two processors might produce different
@@ -17,25 +36,5 @@
    example, one processor might be configured to sort English terms before non-English terms,
    another might be configured to sort them after. The grouping and sorting of content is subject to
    local editorial rules. </p>
-  <p>When sorting elements, each element to be sorted must have some inherent text on which it will
-   be sorted in the absence of a <xmlelement>sort-as</xmlelement> element. This text might be
-   literal content in the DITA XML source or might be generated or constructed based on the
-   semantics of the element involved; for example, it could be constructed from various attribute or
-   metadata values. This text is the <term>base sort phrase</term> for the element. Processors that
-   do sorting <term outputclass="RFC-2119">SHOULD</term> clearly document how the base sort phrase
-   is determined for a given element type. For other elements, or in case of exceptions to use of
-   the title, the method for determining the base sort phrase should be expressly
-    documented.<draft-comment author="Kristen Eberlein" time="24 January 2014">Is the last sentence
-    necessary?</draft-comment></p>
-  <p>When a <xmlelement>sort-as</xmlelement> element is specified, processors that sort the
-   containing element <term outputclass="RFC-2119">MUST</term> construct the effective sort phrase
-   by prepending the content of the <xmlelement>sort-as</xmlelement> element to the base sort
-   phrase. This ensures that two items with the same sort-as phrase but different base sort phrases
-   will sort in the appropriate order.</p>
-  <p>For example, if the title of a topic is "24 Hour Support Hotline" and the value of the
-   &lt;sort-as> element is "twenty-four hour", then the effective sort phrase would be "twenty-four
-   hour24 Hour Support Hotline".</p>
-  <draft-comment author="Kristen Eberlein" time="24 January 2014">Is the normative language used
-   correctly in this topic?</draft-comment>
  </conbody>
 </concept>

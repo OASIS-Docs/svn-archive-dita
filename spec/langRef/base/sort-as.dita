@@ -5,8 +5,8 @@
   <shortdesc>The <xmlelement>sort-as</xmlelement> element defines the <term>sort phrase</term>,
     which is a string by which the containing element should be sorted or grouped (or the nearest
     ancestor to which sorting or grouping will be applied). The sort phrase can be specified in the
-      <xmlatt>value</xmlatt> attribute or in the content of
-    <xmlelement>sort-as</xmlelement>.</shortdesc>
+    content of <xmlelement>sort-as</xmlelement> element or in the  <xmlatt>value</xmlatt> attribute
+    on the <xmlelement>sort-as</xmlelement> element.</shortdesc>
   <prolog>
     <metadata>
       <keywords>
@@ -17,16 +17,33 @@
   </prolog>
   <refbody>
     <section>
-      <draft-comment author="Kristen Eberlein" time="25 January 2014">The short description is
-        problematic; the parenthetical statement does not make sense. It implies that short phrase
-        is "the nearest ancestor to which sorting or grouping will be applied."</draft-comment>
+      <draft-comment author="Kristen Eberlein" time="25 January 2014">The first sentence of the
+        short description is problematic; the parenthetical statement does not make sense. It
+        implies that sort phrase is "the nearest ancestor to which sorting or grouping will be
+        applied." Is the following sentence what was intended? " The
+          <xmlelement>sort-as</xmlelement> defines the <term>sort phrase</term>, which is a string
+        by which the containing element -- or the nearest ancestor element to which sorting or
+        grouping applies -- is sorted or grouped.</draft-comment>
+      <draft-comment author="Kristen Eberlein" time="30 January 2014">Given the content of the
+        "Sorting" topic, we might need to revise the short description. The "Sorting topic defines
+        the term "base sort phrase"; it also explicates how the effective sort phrase is constructed
+        by prepending the contents of the <xmlelement>sort-as</xmlelement> element to the base sort
+        phrase. If this is the case, the <xmlelement>sort-as</xmlelement> element does not
+          <i>define</i> the <term>sort phrase</term>; it specifies a value that is prepended to the
+        base sort phrase to construct the effective sort phrase. Should the short description be
+        rewritten as follows, with X and Y replaced with short descriptions of use cases?<p>The
+            <xmlelement>sort-as</xmlelement> element provides text that is combined with the base
+          sort phrase to construct the effective sort phrase. The text can be specified in the the
+          content of <xmlelement>sort-as</xmlelement> element or in the  <xmlatt>value</xmlatt>
+          attribute on the <xmlelement>sort-as</xmlelement> element. This is useful for X and
+        Y.</p></draft-comment>
       <p>The <xmlelement>sort-as</xmlelement> can contain <xmlelement>text</xmlelement> and
-          <xmlelement>keyword</xmlelement> elements in order to enable content referencing for
-        specifying the sort phrase. If <xmlelement>keyword</xmlelement> is used within
-          <xmlelement>sort-as</xmlelement>, the <xmlelement>keyref</xmlelement> attribute can be
-        used to set the sort phrase. If a <xmlelement>keyword</xmlelement> uses
-          <xmlelement>keyref</xmlelement> and would otherwise also act as a navigation link, the
-        link aspect of the <xmlelement>keyref</xmlelement> element is ignored.</p>
+          <xmlelement>keyword</xmlelement> elements in order to enable content referencing. If  a
+          <xmlelement>keyword</xmlelement> element is used within <xmlelement>sort-as</xmlelement>,
+        the <xmlelement>keyref</xmlelement> attribute can be used to set the sort phrase. If a
+          <xmlelement>keyword</xmlelement> uses <xmlelement>keyref</xmlelement> and would otherwise
+        also act as a navigation link, the link aspect of the <xmlelement>keyref</xmlelement>
+        element is ignored.</p>
       <p>As a specialization of <xmlelement>data</xmlelement>, the <xmlelement>sort-as</xmlelement>
         element is nominally allowed in any context where <xmlelement>data</xmlelement> is allowed.
         However, the presence of <xmlelement>sort-as</xmlelement> within an element does not, by
@@ -39,7 +56,7 @@
       <p>Some elements in the base DITA vocabulary are natural candidates for sorting, including
         topics, definition list entries, and rows in tables and simple tables. For those elements,
         processors <term outputclass="RFC-2119">SHOULD</term> apply <xmlelement>sort-as</xmlelement>
-        in the  following way:<ul id="ul_ush_jnn_zj">
+        in the following way:<ul id="ul_ush_jnn_zj">
           <li>For topics, the <xmlelement>sort-as</xmlelement> element can be included directly in
               <xmlelement>title</xmlelement>, <xmlelement>searchtitle</xmlelement>, or
               <xmlelement>navtitle</xmlelement> when the different forms of title need different
@@ -61,7 +78,9 @@
           problematic. We start by stating that processors SHOULD apply sort-as in particular way,
           but then most of the unordered list simply covers where authors should place the
           &lt;sort-as> elements. I think we need to separate best practices for authoring from what
-          we expect processors to do.</draft-comment></p>
+          we expect processors to do.</draft-comment><draft-comment author="Kristen Eberlein"
+          time="30 January 2014">In the first list item, I think the use of the term "sort phrase"
+          is problematic. Do we mean base sort phrase? Effective sort phrase?</draft-comment></p>
       <p>Except as stated above, processors should only apply <xmlelement>sort-as</xmlelement>
         elements that are either a direct child of the element to be sorted or a direct child of the
         title- or label-defining element of the element to be sorted.<draft-comment
@@ -131,7 +150,7 @@
             content and the <xmlatt>value</xmlatt> attribute is specified, the
               <xmlatt>value</xmlatt> attribute takes precedence. If the <xmlatt>value</xmlatt>
             attribute is not specified and the <xmlelement>sort-as</xmlelement> element does not
-            contain content,  then the <xmlelement>sort-as</xmlelement> element has no effect. <ph
+            contain content, then the <xmlelement>sort-as</xmlelement> element has no effect. <ph
               conref="../../common/conref-attribute.dita#conref-attribute/define-CDATA"/></dd>
         </dlentry>
       </dl>
