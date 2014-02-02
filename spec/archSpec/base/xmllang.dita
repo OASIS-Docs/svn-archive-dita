@@ -3,82 +3,91 @@
 <!DOCTYPE reference PUBLIC "-//OASIS//DTD DITA Reference//EN" "reference.dtd">
 <reference id="xmllang" xml:lang="en-US"> 
   <title>The <xmlatt>xml:lang</xmlatt> attribute</title> 
-  <shortdesc> The <xmlatt>xml:lang</xmlatt> attribute specifies the language (and optionally the
-		locale) of the element content. The <xmlatt>xml:lang</xmlatt> attribute applies to all
-		attributes and content of the element where it is specified, unless it is overridden with
-			<xmlatt>xml:lang</xmlatt> on another element within that content. If the
-			<xmlatt>xml:lang</xmlatt> attribute on the root element of a map or a top-level topic
-		has no value, the processor <term outputclass="RFC-2119" rev="terminology">SHOULD</term>
-		assume a default value. The default value of the processor can be either fixed,
-		configurable, or derived from the content itself, such as the <xmlatt>xml:lang</xmlatt>
-		attribute on the root map. As the default value of a processor might be fixed, the
-			<xmlatt>xml:lang</xmlatt> attribute <term outputclass="RFC-2119" rev="terminology"
-			>SHOULD</term> be set on each map and top-level topic.</shortdesc> 
+  <shortdesc> The <xmlatt>xml:lang</xmlatt> attribute specifies the language and (optional) locale
+		of the element content. The <xmlatt>xml:lang</xmlatt> attribute applies to all attributes
+		and content of the element where it is specified, unless it is overridden with
+			<xmlatt>xml:lang</xmlatt> on another element within that content.</shortdesc> 
   <refbody> 
 	 <section>
-			<p>The <xmlatt>xml:lang</xmlatt> attribute is described in the XML Recommendation at <xref
+			<p>The <xmlatt>xml:lang</xmlatt> attribute <term outputclass="RFC-2119"
+					rev="terminology">SHOULD</term> be explicitly set on the root element of each
+				map and topic.</p>
+			<p>Setting the <xmlatt>xml:lang</xmlatt> attribute in the DITA source ensures that
+				processors handle content in a language- and locale-appropriate way. If the
+					<xmlatt>xml:lang</xmlatt> attribute is not set, processors assume a default
+				value which might not be appropriate for the DITA content. When the
+					<xmlatt>xml:lang</xmlatt> attribute is specified for a document, DITA processors
+					<term outputclass="RFC-2119" rev="terminology">MUST</term> use the specified
+				value to determine the language of the document. </p>
+			<p>Setting the <xmlatt>xml:lang</xmlatt> attribute in the source language document
+				facilitates the translation process; it enables translation tools (or translators)
+				to simply change the value of the existing <xmlatt>xml:lang</xmlatt> attribute to
+				the value of the target language. Some translation tools support changing the value
+				of an existing <xmlatt>xml:lang</xmlatt> attribute, but they do not support adding
+				new markup to the document that is being translated. Therefore, if source language
+				content does not set the <xmlatt>xml:lang</xmlatt> attribute, it might be difficult
+				or impossible for the translator to add the <xmlatt>xml:lang</xmlatt> attribute to
+				the translated document.</p>
+			<p> If the <xmlatt>xml:lang</xmlatt> attribute on the root element of a map or a
+				top-level topic has no value, the processor <term outputclass="RFC-2119"
+					rev="terminology">SHOULD</term> assume a default value. The default value of the
+				processor can be either fixed, configurable, or derived from the content itself,
+				such as the <xmlatt>xml:lang</xmlatt> attribute on the root map.</p>
+			<draft-comment author="Kristen Eberlein" time="2 February 2014">OK, are we talking about
+					<codeph>@xml:lang=""</codeph> or the absence of an <xmlatt>xml:lang</xmlatt>
+				attribute? Two different things, and the current wording suggests
+					<codeph>@xml:lang=""</codeph>. Also consider a sentence below in this topic, in
+				the "map" section: "When no <xmlatt>xml:lang</xmlatt> value is supplied locally or
+				on an ancestor, a processor-determined default value is assumed."</draft-comment>
+			<p>The <xmlatt>xml:lang</xmlatt> attribute is described in the <xref
 					href="http://www.w3.org/TR/REC-xml/#sec-lang-tag" scope="external" format="html"
-				/>. Note that the recommended style for the <xmlatt>xml:lang</xmlatt> attribute is
-				lowercase language and uppercase locale (if used), separated by a hyphen, for
-				example, "en-US" or "sp-SP". </p>
+					>XML Recommendation</xref>. Note that the recommended style for the
+					<xmlatt>xml:lang</xmlatt> attribute is lowercase language and (optional)
+				uppercase, separated by a hyphen, for example, "en-US" or "sp-SP" or "fr". </p>
 		</section> 
 	 <section>
 			<title>Recommended use in topics</title>
-			<p>For a DITA document that contains a single language, the <xmlatt>xml:lang</xmlatt> attribute
-					<term outputclass="RFC-2119" rev="terminology">SHOULD</term> be set on the
-				highest-level element that contains content. The <xmlatt>xml:lang</xmlatt> attribute
-					<term outputclass="RFC-2119" rev="terminology">SHOULD</term> specify the
-				language (and optionally the locale) that applies to the document. </p>
-			<p>When a DITA document contains more than one language, the <xmlatt>xml:lang</xmlatt> attribute
-				on the highest-level element <term outputclass="RFC-2119" rev="terminology"
-					>SHOULD</term> specify the primary language (and optionally the locale) that
-				applies to the document. If part of a document is written in a different language,
-				authors <term outputclass="RFC-2119" rev="terminology">should</term> ensure that the
-				part is enclosed in an element with the <xmlatt>xml:lang</xmlatt> attribute set
-				appropriately. Processors <term outputclass="RFC-2119" rev="terminology"
-					>SHOULD</term> style each element in a way that is appropriate for its language
-				as identified by the <xmlatt>xml:lang</xmlatt> attribute. This method of overriding
-				the default document language applies to both block and inline elements that use the
-				alternate language. </p>
-			<p>The <xmlatt>xml:lang</xmlatt> attribute <term outputclass="RFC-2119" rev="terminology"
-					>SHOULD</term> be explicitly set on the root element of each map and topic. When
-				the <xmlatt>xml:lang</xmlatt> attribute is specified for a document, DITA processors
-					<term outputclass="RFC-2119" rev="terminology">MUST</term> use the specified
-				value to determine the language of the document. For content that will be
-				translated, the <xmlatt>xml:lang</xmlatt> attribute <term outputclass="RFC-2119"
-					rev="terminology">SHOULD</term> be set in the source language document, in order
-				to facilitate the translation process, where translation tools (or translators)
-				simply change the existing @xml:lang attribute value to the value of the target
-				language. </p>
-			<note> Some translation tools support changing the value of an existing <xmlatt>xml:lang</xmlatt>
-				attribute, but do not support adding new markup to the document that is being
-				translated. Therefore, if the author of the source language content does not set the
-					<xmlatt>xml:lang</xmlatt> attribute, it might be difficult or impossible for the
-				translator to add the <xmlatt>xml:lang</xmlatt> attribute to the translated
-				document.</note>
+			<p>For a DITA topic that contains a single language, set the <xmlatt>xml:lang</xmlatt>
+				attribute on the highest-level element that contains content.</p>
+			<p>When a DITA topic contains more than one language, set the <xmlatt>xml:lang</xmlatt>
+				attribute on the highest-level element to specify the <term>primary language and
+					locale</term> that applies to the topic. If part of a topic is written in a
+				different language, authors should ensure that the part is enclosed in an element
+				with the <xmlatt>xml:lang</xmlatt> attribute set appropriately. This method of
+				overriding the default document language applies to both block and inline elements
+				that use the alternate language. Processors <term outputclass="RFC-2119"
+					rev="terminology">SHOULD</term> style each element in a way that is appropriate
+				for its language as identified by the <xmlatt>xml:lang</xmlatt> attribute.</p>
 		</section> 
 	 <section>
 			<title>Recommended use in maps</title>
 			<p>The <xmlatt>xml:lang</xmlatt> attribute can be specified on the <xmlatt>map</xmlatt> element.
-				The <xmlatt>xml:lang</xmlatt> attribute cascades within the map the same way that it
-				cascades within a topic. The <xmlatt>xml:lang</xmlatt> value does not cascade from
-				one map to another or from a map to a topic, and an <xmlatt>xml:lang</xmlatt> value
-				that is specified in a map does not override <xmlatt>xml:lang</xmlatt> values that
-				are specified in other maps or in topics.</p>
+				The <xmlatt>xml:lang</xmlatt> attribute cascades within the map in the same way that
+				it cascades within a topic. The <xmlatt>xml:lang</xmlatt> value does not cascade
+				from one map to another [or from a map to a topic], and the value of the
+					<xmlatt>xml:lang</xmlatt> attribute that is specified in a map does not override
+					<xmlatt>xml:lang</xmlatt> values that are specified in other maps or in
+				topics.</p>
 			<p>The primary language for the map <term outputclass="RFC-2119" rev="terminology">SHOULD</term>
 				be set on the <xmlatt>map</xmlatt> element. The specified language remains in effect
 				for all child <xmlelement>topicref</xmlelement> elements, unless a child specifies a
 				different value for the <xmlatt>xml:lang</xmlatt> attribute. </p>
-			<p>When no <xmlatt>xml:lang</xmlatt> value is supplied locally or on an ancestor, a processor
-				determined default value is assumed.</p>
+			<draft-comment author="Kristen Eberlein" time="2 February 2014">These two paragraphs seem
+				to contradict each other. The <xmlatt>xml:lang</xmlatt> attribute cascades from
+					<xmlatt>map</xmlatt> to <xmlelement>topicref</xmlelement>, but not from the map
+				to the topic referenced by the <xmlelement>topicref</xmlelement> element? My brain
+				can parse the verbiage logically if I remove the content that I placed brackets
+				around above.</draft-comment>
+			<p>When no <xmlatt>xml:lang</xmlatt> value is supplied locally or on an ancestor, a
+				processor-determined default value is assumed.</p>
 		</section> 
 	 <section>
 			<title>Recommended use with the <xmlatt>conref</xmlatt> or <xmlatt>conkeyref</xmlatt>
 				attribute</title>
-			<p>When a <xmlatt>conref</xmlatt> or <xmlatt>conkeyref</xmlatt> attribute is used to include
-				content from one element into another, the processor <term outputclass="RFC-2119"
-					rev="terminology">MUST</term> use the effective value of the
-					<xmlatt>xml:lang</xmlatt> attribute from the referenced element, that is, the
+			<p>When a <xmlatt>conref</xmlatt> or <xmlatt>conkeyref</xmlatt> attribute is used to
+				include content from one element into another, the processor <term
+					outputclass="RFC-2119" rev="terminology">MUST</term> use the effective value of
+				the <xmlatt>xml:lang</xmlatt> attribute from the referenced element, that is, the
 				element that contains the content. If the referenced element does not have an
 				explicit value for the <xmlatt>xml:lang</xmlatt> attribute, the processor <term
 					outputclass="RFC-2119" rev="terminology">SHOULD</term> default to using the same
@@ -86,49 +95,49 @@
 				attribute. </p>
 			<p>This behavior is shown in the following example, where the value of the
 					<xmlatt>xml:lang</xmlatt> attribute of the included note is obtained from its
-				parent <xmlelement>section</xmlelement> element (id="qqwwee") that sets the
-					<xmlatt>xml:lang</xmlatt> attribute. In this example, the
-					<xmlatt>xml:lang</xmlatt> value of "fr" is applied to the
-					<xmlelement>note</xmlelement> with the <xmlatt>id</xmlatt> attribute set to
-				"mynote". </p>
-			<codeblock>&lt;-- ****************installingAcme.dita********************* --&gt;
-                
-&lt;?xml version="1.0"?&gt;
-&lt;!DOCTYPE topic PUBLIC "-//OASIS//DTD DITA Topic//EN" "topic.dtd"&gt;
-&lt;topic <b>xml:lang="en"</b> id="install_acme"&gt;
- &lt;title&gt;Installing Acme&lt;/title&gt;
- &lt;shortdesc&gt;Step-by-step details about how to install Acme.&lt;/shortdesc&gt;
- &lt;body&gt;
-  &lt;section&gt;
-   &lt;title&gt;Before you begin&lt;/title&gt;
-   &lt;p&gt;Special notes when installing Acme in France:&lt;/p&gt;
-   &lt;note <ph rev="DITA1.2-errata">id="mynote"</ph> conref="warningsAcme.dita#topic_warnings/frenchwarnings"&gt;&lt;/note&gt;
-  &lt;/section&gt;
- &lt;/body&gt;
-&lt;/topic&gt;
-&lt;/dita&gt;
-*******************************************
-
-&lt;-- **************** warningsAcme.dita ********************* --&gt;
-&lt;?xml version="1.0"?&gt;
-&lt;!DOCTYPE topic PUBLIC "-//OASIS//DTD DITA Topic//EN" "topic.dtd"&gt;
-&lt;topic id="topic_warnings"&gt;
- &lt;title&gt;Warnings&lt;/title&gt;
- &lt;body&gt;
-  &lt;section id="qqwwee" <b>xml:lang="fr"</b>&gt;
-   &lt;title&gt;French warnings&lt;/title&gt;
-   &lt;p&gt;These are our French warnings.&lt;/p&gt;
-   &lt;note id="frenchwarnings"&gt;Note in French!&lt;/note&gt;
-  &lt;/section&gt;
-  &lt;section <b>xml:lang="en"</b>&gt;
-   &lt;title&gt;English warnings&lt;/title&gt;
-   &lt;p&gt;These are our English warnings.&lt;/p&gt;
-   &lt;note id="englishwarnings"&gt;Note in English!&lt;/note&gt;
-  &lt;/section&gt;
- &lt;/body&gt;
-&lt;/topic&gt;
-*************************************
+				parent <xmlelement>section</xmlelement> element that sets the
+					<xmlatt>xml:lang</xmlatt> attribute to "fr". When the
+					<filepath>installingAcme.dita</filepath> topic is processed, the
+					<xmlelement>note</xmlelement> element with the <xmlatt>id</xmlatt> attribute set
+				to "mynote" has an effective value for the <xmlatt>xml:lang</xmlatt> attribute of
+				"fr". </p>
+			<fig>
+				<title><filepath>installingAcme.dita</filepath></title>
+				<codeblock>&lt;?xml version="1.0"?>
+&lt;!DOCTYPE task PUBLIC "-//OASIS//DTD DITA Task//EN" "topic.dtd">
+&lt;task xml:lang="en" id="install_acme">
+ &lt;title>Installing Acme&lt;/title>
+ &lt;shortdesc>Step-by-step details about how to install Acme.&lt;/shortdesc>
+ &lt;taskbody>
+   &lt;prereq>
+   &lt;p>Special notes when installing Acme in France:&lt;/p>
+   &lt;note <ph rev="DITA1.2-errata">id="mynote"</ph> conref="warningsAcme.dita#topic_warnings/frenchwarnings"/>
+  &lt;/prereq>
+ &lt;/taskbody>
+&lt;/task>
 </codeblock>
+			</fig>
+			<fig>
+				<title><filepath>warningsAcme.dita</filepath></title>
+				<codeblock>&lt;?xml version="1.0"?>
+&lt;!DOCTYPE topic PUBLIC "-//OASIS//DTD DITA Topic//EN" "topic.dtd">
+&lt;topic id="topic_warnings">
+ &lt;title>Warnings&lt;/title>
+ &lt;body>
+  &lt;section id="qqwwee" xml:lang="fr">
+   &lt;title>French warnings&lt;/title>
+   &lt;p>These are our French warnings.&lt;/p>
+   &lt;note id="frenchwarnings">Note in French!&lt;/note>
+  &lt;/section>
+  &lt;section xml:lang="en">
+   &lt;title>English warnings&lt;/title>
+   &lt;p>These are our English warnings.&lt;/p>
+   &lt;note id="englishwarnings">Note in English!&lt;/note>
+  &lt;/section>
+ &lt;/body>
+&lt;/topic>
+</codeblock>
+			</fig>
 			<?Pub Caret 957?>
 		</section> 
   </refbody> 
