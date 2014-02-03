@@ -4,103 +4,101 @@
  <title>Printing </title>
  <shortdesc>By default, the content of most elements is included in all output media. The DITA map
   provides a means to suppress element content from appearing in print-oriented media, or from
-  appearing in non-print-oriented media, such as HTML. The generation or non-generation of print and
-  other forms of output can also be affected through the use of other navigation-related attributes. </shortdesc>
+  appearing in non-print-oriented media, such as HTML.</shortdesc>
  <conbody>
-  <p>The author can specify whether individual topics or groups of topics referenced in a DITA map
-   should be included for processing to print-oriented outputs such as PDF. Each map (or map
-   specialization) and topicref (or topicref specialization) in a DITA map supports the attributes
-   @toc, @processing-role, and @print. </p>
+  <p>Authors can specify whether individual topics or groups of topics referenced in a DITA map
+   should be included for processing to print-oriented outputs such as PDF. Each
+    <xmlelement>map</xmlelement> and <xmlelement>topicref</xmlelement> element supports the
+    <xmlatt>print</xmlatt> and <xmlatt>deliveryTarget</xmlatt> attributes.</p>
   <note conref="../../common/conref_file.dita#reuse_file/deprecated-print-attribute"/>
-  <p>The @print attribute supports the following enumerated values, each controlling the way that
-   print-oriented processors handle the inclusion or exclusion of topics or groups of topics.</p>
-  <p>
-   <simpletable frame="all">
+  <section>
+   <title><xmlatt>print</xmlatt> attribute</title>
+   <p>The <xmlatt>print</xmlatt> attribute supports the following enumerated values, each of which
+    control the way that print-oriented processors handle the inclusion or exclusion of topics or
+    groups of topics.</p>
+   <simpletable frame="all" relcolwidth="1* 2* 1* 1*">
     <sthead>
-     <stentry>@print value</stentry>
-     <stentry>Print-oriented Processing</stentry>
-     <stentry>Non-print-oriented Processing</stentry>
+     <stentry>Value</stentry>
+     <stentry>Example</stentry>
+     <stentry>Print-oriented processing</stentry>
+     <stentry>Non-print-oriented processing</stentry>
     </sthead>
     <strow>
+     <stentry>Unspecified (default)</stentry>
+     <stentry><codeph>&lt;topicref href="foo.dita"></codeph></stentry>
      <stentry>
-      <p>unspecified (default)</p>
-      <p><b>Example:</b></p>
-      <p><codeph>&lt;topicref href="foo.dita"></codeph></p>
+      <p>Topics are <b>included</b> in output. </p>
      </stentry>
      <stentry>
-      <p>Topics referenced by the map element are <b>included</b> in output. </p>
-     </stentry>
-     <stentry>
-      <p>Topics referenced by the map element are <b>included</b> in output. </p>
+      <p>Topics are <b>included</b> in output. </p>
      </stentry>
     </strow>
     <strow>
+     <stentry>yes</stentry>
+     <stentry><codeph>&lt;topicref href="foo.dita" print="yes"></codeph></stentry>
      <stentry>
-      <p><codeph>yes</codeph></p>
-      <p><b>Example:</b></p>
-      <p><codeph>&lt;topicref href="foo.dita" print="yes"></codeph></p>
+      <p>Topics are <b>included</b> in output. </p>
      </stentry>
      <stentry>
-      <p>Topics referenced by the map element are <b>included</b> in output. </p>
-     </stentry>
-     <stentry>
-      <p>Topics referenced by the map element are <b>included</b> in output. </p>
+      <p>Topics are <b>included</b> in output. </p>
      </stentry>
     </strow>
     <strow>
+     <stentry>printonly</stentry>
+     <stentry><codeph>&lt;topicref href="foo.dita" print="printonly"></codeph></stentry>
      <stentry>
-      <p><codeph>printonly</codeph></p>
-      <p><b>Example:</b></p>
-      <p><codeph>&lt;topicref href="foo.dita" print="printonly"></codeph></p>
+      <p>Topics  are <b>included</b> in output. </p>
      </stentry>
      <stentry>
-      <p>Topics referenced by the map element are <b>included</b> in output. </p>
-     </stentry>
-     <stentry>
-      <p>Topics referenced by the map element are <b>excluded</b> in output. </p>
+      <p>Topics are <b>excluded</b> from the output. </p>
      </stentry>
     </strow>
     <strow>
+     <stentry>no</stentry>
+     <stentry><codeph>&lt;topicref href="foo.dita" print="no"></codeph></stentry>
      <stentry>
-      <p><codeph>no</codeph></p>
-      <p><b>Example:</b></p>
-      <p><codeph>&lt;topicref href="foo.dita" print="no"></codeph></p>
+      <p>Topics are <b>excluded</b> from the output. </p>
      </stentry>
      <stentry>
-      <p>Topics referenced by the map element are <b>excluded</b> in output. </p>
-     </stentry>
-     <stentry>
-      <p>Topics referenced by the map element are <b>included</b> in output. </p>
+      <p>Topics are <b>included</b> in output. </p>
      </stentry>
     </strow>
     <strow>
+     <stentry>-dita-use-conref-target</stentry>
+     <stentry><codeph>&lt;topicref conref="#foo-topic"
+      print="-dita-use-conref-target"></codeph></stentry>
      <stentry>
-      <p><codeph>-dita-use-conref-target</codeph></p>
-      <p><b>Example:</b></p>
-      <p><codeph>&lt;topicref conref="#foo-topic" print="-dita-use-conref-target"></codeph></p>
+      <p>Topics derive a value for the <xmlatt>print</xmlatt> attribute from the
+        <xmlatt>print</xmlatt> attribute of the referenced element. </p>
+      <p>See <xref href="../../langRef/attributes/ditauseconreftarget.dita"/> for more
+       information.</p>
      </stentry>
      <stentry>
-      <p>Topics referenced by the map element derive a value for @print from the @print value of the
-       referenced map element. </p>
-      <p>See <xref href="../../langRef/attributes/ditauseconreftarget.dita"/> for more details on
-       this value.</p>
-     </stentry>
-     <stentry>
-      <p>Topics referenced by the map element derive a value for @print from the @print value of the
-       referenced map element. </p>
-      <p>See <xref href="../../langRef/attributes/ditauseconreftarget.dita"/> for more details on
-       this value.</p>
+      <p>Topics derive a value for the <xmlatt>print</xmlatt> attribute from the
+        <xmlatt>print</xmlatt> attribute of the referenced element. </p>
+      <p>See <xref href="../../langRef/attributes/ditauseconreftarget.dita"/> for more
+       information.</p>
      </stentry>
     </strow>
    </simpletable>
-  </p>
-  <note>If a value for @print is not specified explicitly in a map element, but is specified in a
-   map that references the map element, the @print value cascades to the referenced map. If the
-   @print value is not specified on the referencing map, a default of "yes" is assumed.</note>
-  <p>Use <codeph>@print="printonly"</codeph> to identify transitional topics to be included
-   exclusively in highly contextual or linear print-oriented output.</p>
-  <p>If the referenced topic should be excluded from all output formats, set the @processing-role
-   attribute to "resource-only" instead of using the @print attribute. Content within that topic may
-   still be referenced for display in other locations.</p>
+   <note>If a value for the <xmlatt>print</xmlatt> is not specified explicitly in a map element, but
+    is specified in a map that references the map element, the <xmlatt>print</xmlatt> value cascades
+    to the referenced map. If the <xmlatt>print</xmlatt> value is not specified on the referencing
+    map, a default of "yes" is assumed.</note>
+   <p>Use <codeph>@print="printonly"</codeph> to identify transitional topics that you want included
+    only in highly contextual or linear print-oriented output.</p>
+   <p>If the referenced topic should be excluded from all output formats, set the
+     <xmlatt>processing-role</xmlatt> attribute to "resource-only" instead of using the
+     <xmlatt>print</xmlatt> attribute. Content within that topic can still be referenced for display
+    in other locations.</p>
+  </section>
+  <section>
+   <title><xmlatt>deliveryTarget</xmlatt> attribute</title>
+   <p>
+    <draft-comment author="Kristen Eberlein" time="2 February 2014">Content parallel to that in the
+     preceding section needed here</draft-comment>
+   </p>
+  </section>
+  <!--<section><title>Content removed</title> <p>The generation or non-generation of print and other forms of output also can be affected through the use of other navigation-related attributes, such as <xmlatt>toc</xmlatt> and <xmlatt>processing-role</xmlatt>.</p></section>-->
  </conbody>
 </concept>
