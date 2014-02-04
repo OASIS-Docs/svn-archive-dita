@@ -3,7 +3,7 @@
 <!DOCTYPE reference PUBLIC "-//OASIS//DTD DITA Reference//EN" "reference.dtd">
 <?Pub Sty _display FontColor="red"?>
 <reference id="ditavalref" xml:lang="en-us" rev="DITA1.3 proposal-13059a">
-  <title>ditavalref</title>
+  <title><xmlelement>ditavalref</xmlelement></title>
   <shortdesc>The <xmlelement>ditavalref</xmlelement> element references a DITAVAL document in order
     to specify filter conditions that can be used to process only a subset of the content in a map.
     Additionally, DITAVAL-reference domain elements can be used to imply multiple copies of the map
@@ -61,7 +61,7 @@
   &lt;/topicref>
 &lt;/topicref></codeblock></p>
     </section>
-    <section>
+    <section id="limitations">
       <title>Limitations</title>
       <p>The following limitations apply when using the <xmlelement>ditavalref</xmlelement> element,
         which cannot be enforced through the DTD or Schema.</p>
@@ -71,7 +71,7 @@
         is an error condition for multiple <xmlelement>ditavalref</xmlelement> elements to result in
         conflicting resource names for different content. Processors <term outputclass="RFC-2119"
           >MAY</term> recover by using an alternate naming scheme for the conflicting copies. For
-        example, the following map fragment  would result in two distinct copies of
+        example, the following map fragment would result in two distinct copies of
           <filepath>c.dita</filepath> using the same file
         name:<codeblock>&lt;topicref href="c.dita">
   &lt;ditavalref href="one.ditaval"/>
@@ -100,115 +100,34 @@
       conref="../../common/conref-examples.dita#conref-examples/mutltiple-ditavalref-create-multiple-branches"/>
     <section id="attributes">
       <title>Attributes</title>
-      <simpletable id="topichead_attr" relcolwidth="2* 3* 1* 1* 1*">
-        <sthead>
-          <stentry>Name</stentry>
-          <stentry>Description</stentry>
-          <stentry>Data Type</stentry>
-          <stentry>Default Value</stentry>
-          <stentry>Required?</stentry>
-        </sthead>
-        <strow>
-          <stentry>href</stentry>
-          <stentry>Provides a reference to a DITAVAL document. See <xref
-              href="../attributes/thehrefattribute.dita"/> for general information on the
-            format and processing implications of the href attribute.</stentry>
-          <stentry>CDATA</stentry>
-          <stentry>#IMPLIED</stentry>
-          <stentry>No</stentry>
-        </strow>
-        <strow>
-          <stentry>format</stentry>
-          <stentry>Format of the target document, which should be a DITAVAL document.</stentry>
-          <stentry>CDATA</stentry>
-          <stentry>ditaval</stentry>
-          <stentry>No</stentry>
-        </strow>
-        <!--<strow>
-          <stentry>toc</stentry>
-          <stentry>Specifies whether the DITAVAL document appears in the TOC; fixed to
-            "no".</stentry>
-          <stentry>(no)</stentry>
-          <stentry>no</stentry>
-          <stentry>No</stentry>
-        </strow>
-        <strow>
-          <stentry>print</stentry>
-          <stentry>Specifies whether the DITAVAL document appears in a print-oriented version of the
-            content; fixed to "no".</stentry>
-          <stentry>(no)</stentry>
-          <stentry>no</stentry>
-          <stentry>No</stentry>
-        </strow>
-        <strow>
-          <stentry>linking</stentry>
-          <stentry>Defines linking characteristics for the DITAVAL document. By default, the DITAVAL
-            will not be the target of any links.</stentry>
-          <stentry>(none)</stentry>
-          <stentry>none</stentry>
-          <stentry>No</stentry>
-        </strow>-->
-        <strow>
-          <stentry>processing-role</stentry>
-          <stentry>The processing role defaults to "resource-only" for DITAVAL documents, which are
-            only used for processing, and do not contain content.</stentry>
-          <stentry>(resource-only)</stentry>
-          <stentry>resource-only</stentry>
-          <stentry>No</stentry>
-        </strow>
-        <!--<strow id="scope">
-          <stentry>scope</stentry>
-          <stentry>The scope attribute identifies the closeness of the relationship between the
-            current document and the target resource. See <xref
-              href="../langref/attributes/thescopeattribute.dita"/> for more information on values.
-            Defaults to "local" for &lt;ditavalref&gt;.</stentry>
-          <stentry>(local | peer | external | -dita-use-​conref-​target)</stentry>
-          <stentry>local</stentry>
-          <stentry>No</stentry>
-        </strow>-->
-        <strow conref="../../common/commonLRdefs.dita#commonLRdefs/keys">
-          <stentry/>
-          <stentry/>
-          <stentry/>
-          <stentry/>
-          <stentry/>
-        </strow>
-        <strow conref="../../common/commonLRdefs.dita#commonLRdefs/keyref">
-          <stentry/>
-          <stentry/>
-          <stentry/>
-          <stentry/>
-          <stentry/>
-        </strow>
-        <strow conref="../../common/commonLRdefs.dita#commonLRdefs/query">
-          <stentry/>
-          <stentry/>
-          <stentry/>
-          <stentry/>
-          <stentry/>
-        </strow>
-        <strow conref="../../common/commonLRdefs.dita#commonLRdefs/univ-atts">
-          <stentry/>
-          <stentry/>
-          <stentry/>
-          <stentry/>
-          <stentry/>
-        </strow>
-        <strow conref="../../common/commonLRdefs.dita#commonLRdefs/global-atts">
-          <stentry/>
-          <stentry/>
-          <stentry/>
-          <stentry/>
-          <stentry/>
-        </strow>
-        <strow conref="../../common/commonLRdefs.dita#commonLRdefs/class">
-          <stentry/>
-          <stentry/>
-          <stentry/>
-          <stentry/>
-          <stentry/>
-        </strow>
-      </simpletable>
+      <p>The following attributes are available on this element: <xref
+          href="../attributes/universalAttributes.dita"/>, <xref
+          href="../attributes/thekeysattribute.dita"><xmlatt>keys</xmlatt></xref>, <xref
+          href="../attributes/thekeyrefattribute.dita"><xmlatt>keyref</xmlatt></xref>, and the
+        attributes defined below.</p>
+      <dl>
+        <dlentry>
+          <dt id="ditavalref-href"><xmlatt>href</xmlatt></dt>
+          <dd>Provides a reference to a DITAVAL document. See <xref
+              href="../attributes/thehrefattribute.dita"/> for general information on the format and
+            processing implications of the href attribute.</dd>
+        </dlentry>
+        <dlentry>
+          <dt id="ditavalref-format"><xmlatt>format</xmlatt></dt>
+          <dd>Format of the target document, which should be a DITAVAL document. The default value
+            for this element is "ditaval". See <xref href="../attributes/theformatattribute.dita"/>
+            for additional information about this attribute.</dd>
+        </dlentry>
+        <dlentry>
+          <dt id="ditavalref-processing-role"><xmlatt>processing-role</xmlatt></dt>
+          <dd>The processing role defaults to "resource-only" for DITAVAL documents, which are only
+            used for processing, and do not contain content. There is no other valid value for this
+            attribute on this element.</dd>
+        </dlentry>
+      </dl>
+      <draft-comment author="robander">The first draft of this document included @query, which was
+        deprecated, so I've removed it.</draft-comment>
+      <!--<simpletable id="topichead_attr" relcolwidth="2* 3* 1* 1* 1*"><sthead><stentry>Name</stentry><stentry>Description</stentry><stentry>Data Type</stentry><stentry>Default Value</stentry><stentry>Required?</stentry></sthead><strow><stentry>href</stentry><stentry>Provides a reference to a DITAVAL document. See <xref href="../attributes/thehrefattribute.dita"/> for general information on the format and processing implications of the href attribute.</stentry><stentry>CDATA</stentry><stentry>#IMPLIED</stentry><stentry>No</stentry></strow><strow><stentry>format</stentry><stentry>Format of the target document, which should be a DITAVAL document.</stentry><stentry>CDATA</stentry><stentry>ditaval</stentry><stentry>No</stentry></strow><strow><stentry>processing-role</stentry><stentry>The processing role defaults to "resource-only" for DITAVAL documents, which are only used for processing, and do not contain content.</stentry><stentry>(resource-only)</stentry><stentry>resource-only</stentry><stentry>No</stentry></strow><strow conref="../../common/commonLRdefs.dita#commonLRdefs/keys"><stentry/><stentry/><stentry/><stentry/><stentry/></strow><strow conref="../../common/commonLRdefs.dita#commonLRdefs/keyref"><stentry/><stentry/><stentry/><stentry/><stentry/></strow><strow conref="../../common/commonLRdefs.dita#commonLRdefs/query"><stentry/><stentry/><stentry/><stentry/><stentry/></strow><strow conref="../../common/commonLRdefs.dita#commonLRdefs/univ-atts"><stentry/><stentry/><stentry/><stentry/><stentry/></strow><strow conref="../../common/commonLRdefs.dita#commonLRdefs/global-atts"><stentry/><stentry/><stentry/><stentry/><stentry/></strow><strow conref="../../common/commonLRdefs.dita#commonLRdefs/class"><stentry/><stentry/><stentry/><stentry/><stentry/></strow></simpletable>-->
     </section>
   </refbody>
 </reference>
