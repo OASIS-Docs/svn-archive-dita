@@ -14,22 +14,27 @@
       likely to read troubleshooting information if it is visibly labeled. We recommend that
       implementations use stylesheets that add symbols or text to draw attention to the
       troubleshooting elements in the topics. </p>
-    <p>Troubleshooting information may be added to an individual step in a DITA Task and may be
-      added after the steps are completed. Troubleshooting information may also be added in any
-      topic type as an attribute on the &lt;note> element. However, it is strongly recommended that
-      users select either &lt;steptroubleshooting> or &lt;tasktroubleshooting> when working on a
-      task topic, rather than selecting the note attribute for trouble. </p>
+    <p>Troubleshooting information may be added to an individual step in a DITA task and may be
+      added after the steps are completed. Troubleshooting information also can be added in any
+      topic type in a <xmlelement>note</xmlelement> element with the <xmlatt>type</xmlatt> attribute
+      set to "trouble". However, it is strongly recommended that users select either
+        <xmlelement>steptroubleshooting</xmlelement> or <xmlelement>tasktroubleshooting</xmlelement>
+      when working on a task topic, rather than selecting the <xmlatt>note</xmlatt> attribute for
+      trouble. </p>
     <p>The examples below illustrate the three options.</p>
     <section>
       <title>Step troubleshooting</title>
       <p>Troubleshooting information may be added following a step in a procedure if it is likely
         that the user will encounter a problem in performing the step. </p>
-      <p>The &lt;steptroubleshooting> element may occur alone following the &lt;cmd> element in the
-        &lt;step> element. The &lt;steptroubleshooting> element ends the &lt;step> element. Another
-        element, such as &lt;info> or &lt;stepxmp>, may not be added after the
-        &lt;steptroubleshooting> element. </p>
-      <p>The &lt;steptroubleshooting> element may not be inserted in the &lt;substeps> element or in
-        other subelements of the &lt;step> element.</p>
+      <p>The <xmlelement>steptroubleshooting</xmlelement> element may occur alone following the
+          <xmlelement>cmd</xmlelement> element in the <xmlelement>step</xmlelement> element. The
+          <xmlelement>steptroubleshooting</xmlelement> element ends the
+          <xmlelement>step</xmlelement> element. Another element, such as
+          <xmlelement>info</xmlelement> or <xmlelement>stepxmp</xmlelement>, may not be added after
+        the <xmlelement>steptroubleshooting</xmlelement> element. </p>
+      <p>The <xmlelement>steptroubleshooting</xmlelement> element may not be inserted in the
+          <xmlelement>substeps</xmlelement> element or in other subelements of the
+          <xmlelement>step</xmlelement> element.</p>
       <p>The first example shows troubleshooting information added to a step. The second example
         shows the troubleshooting information following a step result.</p>
       <codeblock><![CDATA[    
@@ -77,12 +82,14 @@
     <section>
       <title>Task troubleshooting</title>
       <p>Troubleshooting information may be added after the completion of a task to assist the user
-        in correcting a problem in completing the task. The &lt;tasktroubleshooting> element may
-        follow the &lt;result> element and precede &lt;example> element as an optional element, or
-        it may stand alone following the end of the steps. </p>
-      <p>The &lt;tasktroubleshooting> element may occur alone following the end of the &lt;steps>
-        but if it is placed in combination with other elements following &lt;steps>, it must follow
-        &lt;example> and precede &lt;postreq>.</p>
+        in correcting a problem in completing the task. The
+          <xmlelement>tasktroubleshooting</xmlelement> element may follow the
+          <xmlelement>result</xmlelement> element and precede <xmlelement>example</xmlelement>
+        element as an optional element, or it may stand alone following the end of the steps. </p>
+      <p>The <xmlelement>tasktroubleshooting</xmlelement> element may occur alone following the end
+        of the <xmlelement>steps</xmlelement> but if it is placed in combination with other elements
+        following <xmlelement>steps</xmlelement>, it must follow <xmlelement>example</xmlelement>
+        and precede <xmlelement>postreq</xmlelement>.</p>
       <codeblock><![CDATA[
   <task>
     . . .
@@ -102,12 +109,16 @@
     </section>
     <section>
       <title>Troubleshooting note</title>
-      <p>A &lt;note> may include the attribute @trouble to add a word or a symbol informing the user
-        that the note deals with a potential problem that the user might encounter in understanding
-        a concept, executing a task, or referring to factual information. The @trouble attribute is
-        available on any &lt;note> element in any DITA topic type.</p>
-      <p>It is strongly recommended that the troubleshooting note type not be used in lieu of
-        &lt;steptroubleshooting> or &lt;tasktroubleshooting> in a task topic.</p>
+      <p>A <xmlelement>note</xmlelement> element can include <codeph>type="trouble"</codeph> to add
+        a word or a symbol that informs the user that the note deals with a potential problem that
+        the user might encounter in understanding a concept, performing a task, or referring to
+        factual information. The <xmlatt>type</xmlatt> attribute is available on any
+          <xmlelement>note</xmlelement> element in any DITA topic type.<draft-comment
+          author="Kristen Eberlein" time="4 February 2014">Are we making the value "trouble"
+          available on the @type attribute everywhere? I think not.</draft-comment></p>
+      <p>Best practices for authoring DITA content mandate that the troubleshooting note should not
+        be used in place of <xmlelement>steptroubleshooting</xmlelement> or
+          <xmlelement>tasktroubleshooting</xmlelement> in a task topic.</p>
       <codeblock><![CDATA[
   <concept>
     . . .

@@ -1,90 +1,56 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!--Arbortext, Inc., 1988-2009, v.4002-->
 <!DOCTYPE reference PUBLIC "-//OASIS//DTD DITA Reference//EN"
  "reference.dtd">
-<?Pub Sty _display FontColor="red"?>
-<!--[Hackos, 20 September 2009]
-    * Recommend not use the @ sign as redundant with attribute
-    * Corrected the en-US attribute in the source 
-    [Hackos, 21 September 2009] Major modifications based on feedback from RRaya, Translation SC member
--->
-<?Pub Caret -1?>
-<!--[Eberlein, 19 September 2009]
-    * Changed "dir attribute" to "@dir attribute"
-    * Removed unnecessary @id attributes from element markup (visual clutter)
-    * Removed element identifying Nancy Harrison as the author
-    * Commented out two paragraphs in the "Implementation precautions" section
-    * Drafted a new <shortdec>
-    * Trying to get rid of all references to "directionality"; is this a valid phrase????
-    * Edited "The @dir attribute" section-->
 <reference id="diratt" xml:lang="en-US">
-  <title>The dir attribute</title>
-  <shortdesc>The dir attribute provides direction about how processors render bidirectional text.
-    Languages such as Arabic, Hebrew, Farsi, Urdu, and Yiddish have text written from right to left.
-    Numerics and embedded sections of Western language text, however, are written from left to
-    right. Some multilingual documents also contain a mixture of text segments in two directions.
-    This attribute specifies how such text is rendered to a reader.</shortdesc>
+  <title>The <xmlatt>dir</xmlatt> attribute</title>
+  <shortdesc>The <xmlatt>dir</xmlatt> attribute provides direction to processors about how
+      <term>bi-directional text</term> should be rendered.</shortdesc>
   <refbody>
     <section>
-      <p>Bidirectional text processing is controlled by several factors:<ul>
-          <li>The xml:lang attribute <term rev="terminology">can</term> be used to identify text
-            that requires bidirectional rendering. The Unicode Bidirectional algorithm provides the
-            means to properly identify western content in mixed text.
-            <!-- The dir attribute is either set on the root element "or determined by the
- Unicode directionality properties of the content" (Elliot's phrasing, which
- needs polishing; replaced "or, when not set, assumed by the processing
- application." ) --></li>
-          <li>The dir attribute <term rev="terminology">can</term> be set on the root element, in
-            combination with the xml:lang attribute. <ph>For example, to correctly set in a web
-              browser a text in Arabic with embedded English content, the root element <term
-                rev="terminology" outputclass="RFC-2119">SHOULD</term> be set with xml:lang="ar" and
-              dir="rtl". All text, including punctuation marks, will be set correctly. </ph></li>
-          <li>The dir attribute <term rev="terminology">can</term> be set to either "ltr" or "rtl"
-            on an element in the document.<draft-comment>JTH: 21 Sept 2009; changed dir values to
-              all uppercase to conform with the reference below.</draft-comment><draft-comment>RDA
-              29 Jan 2010: changed back to lower case to conform with the DTD (upper case values are
-              invalid in DITA content). Also added quotes to further clarify that these are
-              attribute
-            values.</draft-comment><!-- [JTH: 21 September 2009] "The specified direction overrides the Unicode bidirectional algorithm 
- only on neutral Unicode characters (spaces, punctuation, and digits, 
- for example) in the content of the element. 
- When the @dir attribute is set to either "ltr" or "rtl", strongly typed 
- Unicode characters are not overridden." --></li>
-          <li>The dir attribute <term rev="terminology">can</term> be set to either "lro" or "rlo"
-            on an element in the document.
-            <!-- [JTH:21 September 2009] see above. "The specified direction overrides the Unicode bidirectional
- algorithm on all Unicode characters in the content of the element." --></li>
-        </ul></p>
-      <p>The Unicode bidirectional algorithm positions the punctuation correctly for a given
-        language. The rendering is responsible for displaying the text properly.
-        <!-- Deleted: [JTH: 21 Sept 2009] "In most cases, authors need to set the dir attribute to ensure that punctuation that
- surrounds a right-to-left phrase inside a left-to-right element (or vice versa) is
- rendered correctly. To override the direction of strongly typed Unicode characters
- (most characters that apply to a language except for punctuation, spaces and
- digits), the author needs to set the dir attribute to either "lror" or "rlo"." --></p>
-      <p>The use of the dir attribute and the Unicode algorithm is explained in the article <xref
-          href="http://www.w3.org/TR/html4/struct/dirlang.html#adef-dir" scope="external"
-          format="html"> Specifying the direction of text and tables: the dir attribute
-          (http://www.w3.org/TR/html4/struct/dirlang.html#adef-dir) </xref>. This article contains
-        several examples of how to use the dir attribute set to either left-to-right or
-        right-to-left. There is no example of setting the dir attribute to either "lro" or "rlo",
-        although it can be inferred from the example that uses the &lt;bdo> element, a
-        now-deprecated W3C mechanism for overriding the entire Unicode bidirectional algorithm.</p>
-      <p>Note that properly written mixed text does not need any special markers. The Unicode
-        bidirectional algorithm is sufficient. However, some rendering systems <keyword
-          rev="terminology">might</keyword> need directions for displaying bidirectional text, such
-        as Arabic, properly. For example, the Apache FOP tool <keyword rev="terminology"
-          >might</keyword> not render Arabic properly unless the left-to-right and right-to-left
-        indicators are used.</p>
+      <p>Bi-directional text is text that contains text in both text directionalities, right-to-left
+        (RTL) and left-to-right (LTR). For example, languages such as Arabic, Hebrew, Farsi, Urdu,
+        and Yiddish have text written from right-to-left; however, numerics and embedded sections of
+        Western language text are written from left to right. Some multilingual documents also
+        contain a mixture of text segments in two directions.</p>
+      <p>DITA contains the following attributes that have an effect on bi-directional text processing:<dl>
+          <dlentry>
+            <dt><xmlatt>xml:lang</xmlatt></dt>
+            <dd>Identifies the language and locale, and so can be used to identify text that
+              requires bi-directional rendering.</dd>
+          </dlentry>
+          <dlentry>
+            <dt><xmlatt>dir</xmlatt></dt>
+            <dd>Identifies or overrides the text directionality. It can be set to "ltr", "rtl",
+              "lro", or "rlo"</dd>
+          </dlentry>
+        </dl></p>
+      <p>In general, properly-written mixed text does not need any special markers; the Unicode
+        bidirectional algorithm positions the punctuation correctly for a given language. The
+        processor is responsible for displaying the text properly. However, some rendering systems
+        might need directions for displaying bidirectional text, such as Arabic, properly. For
+        example, Apache FOP might not render Arabic properly unless the left-to-right and
+        right-to-left indicators are used.</p>
+      <p>The use of the <xmlatt>dir</xmlatt> attribute and the Unicode algorithm is explained in the
+        article <xref href="http://www.w3.org/TR/html4/struct/dirlang.html#adef-dir"
+          scope="external" format="html"> Specifying the direction of text and tables: the dir
+          attribute (http://www.w3.org/TR/html4/struct/dirlang.html#adef-dir) </xref>. This article
+        contains several examples of how to use the <xmlatt>dir</xmlatt> attribute set to either
+        "ltr" or "rtl". There is no example of setting the <xmlatt>dir</xmlatt> attribute to either
+        "lro" or "rlo", although it can be inferred from the example that uses the
+          <xmlelement>bdo</xmlelement> element, a now-deprecated W3C mechanism for overriding the
+        entire Unicode bidirectional algorithm.</p>
+      <draft-comment author="Kristen Eberlein" time="3 February 2014">The &lt;xref> goes to the a
+        portion of the W3C HTML 4.01 Specification, not an article with the given title. It also
+        does mention overrides.</draft-comment>
     </section>
     <section>
       <title>Recommended usage</title>
-      <p>The dir attribute, together with the xml:lang attribute, is essential for rendering table
-        columns and definition lists &lt;dl> to ensure proper order.</p>
-      <p>In general text, the Unicode Bidirectional algorithm, as specified by the xml:lang
-        attribute together with the dir attribute, provides for various levels of bidirectionality,
-        as follows:<ul id="ul_2e2dcdcf-9265-4f9e-b49b-a67af4e4a94c">
-          <li rev="">Directionality is either explicitly specified via the xml:lang attribute in
+      <p>The <xmlatt>dir</xmlatt> attribute, together with the <xmlatt>xml:lang</xmlatt> attribute,
+        is essential for rendering table columns and definition lists in the proper order.</p>
+      <p>In general text, the Unicode Bidirectional algorithm, as specified by the
+          <xmlatt>xml:lang</xmlatt> attribute together with the <xmlatt>dir</xmlatt> attribute,
+        provides for various levels of bidirectionality:<ul>
+          <li>Directionality is either explicitly specified via the xml:lang attribute in
             combination with the dir attribute on the highest level element (topic or derived peer
             for topics, map for ditamaps) or assumed by the processing application. If used,
             <!--it is recommended to specify--> the dir attribute <term outputclass="RFC-2119"
@@ -164,14 +130,30 @@
             in Safari, chances are very good it will display correctly in Internet
             Explorer as well. This isnâ•˙t a certainty, however. Each case should
             be tested and confirmed by qualified individuals. </p>-->
+      <draft-comment author="Kristen Eberlein" time="30 January 2014">The actual content of this
+        section is not about "Implementation precautions". It specifies what the DITA TC expects
+        from processors.</draft-comment>
       <p>Applications that process DITA documents, whether at the authoring, translation,
         publishing, or any other stage, <term outputclass="RFC-2119">SHOULD</term> fully support the
         Unicode bidirectional algorithm to correctly implement the script and directionality for
-        each language used in the document.</p>
-      <p>Applications <term outputclass="RFC-2119">SHOULD</term> ensure every highest level topic
-        element and the root map element explicitly assign the dir attribute, as well as the
-        xml:lang attribute. </p>
+        each language that is used in the document.</p>
+      <draft-comment author="Kristen Eberlein" time="30 January 2014">Let's define a meaning for
+        processors early on -- probably in the "Terminology" topic -- and then we can avoid
+        descriptive verbage like this.</draft-comment>
+      <p>Applications <term outputclass="RFC-2119">SHOULD</term> ensure every highest-level topic
+        element and the root map element explicitly assign the <xmlatt>dir</xmlatt>and
+          <xmlatt>xml:lang</xmlatt> attribute. </p>
+      <draft-comment author="Kristen Eberlein" time="30 January 2014">Can we replace "Applications
+          <term outputclass="RFC-2119">SHOULD</term> ensure every highest-level topic element and
+        the root map element explicitly assign the <xmlatt>dir</xmlatt>and <xmlatt>xml:lang</xmlatt>
+        attribute. " with  "Applications <term outputclass="RFC-2119">SHOULD</term> ensure that
+        every topic and map explicitly assigns the <xmlatt>dir</xmlatt>and <xmlatt>xml:lang</xmlatt>
+        attribute on the root element.</draft-comment>
     </section>
+    <section><title>Content removed</title><ph>For example, to correctly render in a Web browser a
+        text in Arabic with embedded English content, the root element should contain
+          <codeph>xml:lang="ar"</codeph> and <codeph>dir="rtl"</codeph>. All text, including
+        punctuation marks, will be set correctly. </ph></section>
   </refbody>
 </reference>
 <?Pub *0000015111?>
