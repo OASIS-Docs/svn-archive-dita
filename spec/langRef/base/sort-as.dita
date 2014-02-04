@@ -2,11 +2,13 @@
 <!DOCTYPE reference PUBLIC "-//OASIS//DTD DITA Reference//EN" "reference.dtd">
 <reference id="sort-as" rev="DITA1.3 proposal-13010">
   <title>sort-as</title>
-  <shortdesc>The <xmlelement>sort-as</xmlelement> element defines the <term>sort phrase</term>,
-    which is a string by which the containing element should be sorted or grouped (or the nearest
-    ancestor to which sorting or grouping will be applied). The sort phrase can be specified in the
-    content of <xmlelement>sort-as</xmlelement> element or in the  <xmlatt>value</xmlatt> attribute
-    on the <xmlelement>sort-as</xmlelement> element.</shortdesc>
+  <shortdesc>For elements that are sorted, the <xmlelement>sort-as</xmlelement> element provides
+    text that is combined with the base sort phrase to construct the effective sort phrase. The text
+    can be specified in the content of <xmlelement>sort-as</xmlelement> element or in the
+      <xmlatt>value</xmlatt> attribute on the <xmlelement>sort-as</xmlelement> element. The
+      <xmlelement>sort-as</xmlelement> element is useful for elements where the base sort phrase is
+    inadequate or non-existent, for example, a glossary entry for a Japanese Kanji
+    phrase.</shortdesc>
   <prolog>
     <metadata>
       <keywords>
@@ -17,54 +19,29 @@
   </prolog>
   <refbody>
     <section>
-      <draft-comment author="Kristen Eberlein" time="25 January 2014">The first sentence of the
-        short description is problematic; the parenthetical statement does not make sense. It
-        implies that sort phrase is "the nearest ancestor to which sorting or grouping will be
-        applied." Is the following sentence what was intended? " The
-          <xmlelement>sort-as</xmlelement> defines the <term>sort phrase</term>, which is a string
-        by which the containing element -- or the nearest ancestor element to which sorting or
-        grouping applies -- is sorted or grouped.</draft-comment>
-      <draft-comment author="Kristen Eberlein" time="30 January 2014">Given the content of the
-        "Sorting" topic, we might need to revise the short description. The "Sorting topic defines
-        the term "base sort phrase"; it also explicates how the effective sort phrase is constructed
-        by prepending the contents of the <xmlelement>sort-as</xmlelement> element to the base sort
-        phrase. If this is the case, the <xmlelement>sort-as</xmlelement> element does not
-          <i>define</i> the <term>sort phrase</term>; it specifies a value that is prepended to the
-        base sort phrase to construct the effective sort phrase. Should the short description be
-        rewritten as follows, with X and Y replaced with short descriptions of use cases?<p>The
-            <xmlelement>sort-as</xmlelement> element provides text that is combined with the base
-          sort phrase to construct the effective sort phrase. The text can be specified in the the
-          content of <xmlelement>sort-as</xmlelement> element or in the  <xmlatt>value</xmlatt>
-          attribute on the <xmlelement>sort-as</xmlelement> element. This is useful for X and
-        Y.</p></draft-comment>
       <p>The <xmlelement>sort-as</xmlelement> can contain <xmlelement>text</xmlelement> and
-          <xmlelement>keyword</xmlelement> elements in order to enable content referencing. If  a
+          <xmlelement>keyword</xmlelement> elements in order to enable content referencing. If a
           <xmlelement>keyword</xmlelement> element is used within <xmlelement>sort-as</xmlelement>,
         the <xmlelement>keyref</xmlelement> attribute can be used to set the sort phrase. If a
           <xmlelement>keyword</xmlelement> uses <xmlelement>keyref</xmlelement> and would otherwise
         also act as a navigation link, the link aspect of the <xmlelement>keyref</xmlelement>
         element is ignored.</p>
       <p>As a specialization of <xmlelement>data</xmlelement>, the <xmlelement>sort-as</xmlelement>
-        element is nominally allowed in any context where <xmlelement>data</xmlelement> is allowed.
-        However, the presence of <xmlelement>sort-as</xmlelement> within an element does not, by
-        itself, indicate that the containing element should be sorted. Processors can choose to sort
-        any DITA elements for any reason. Likewise, processors are not required to sort any
-        elements. See <xref href="../../archSpec/base/sort-as-processing.dita"/>.<draft-comment
-          author="Kristen Eberlein" time="25 January 2014">What does "nominally" mean in the above
-          paragraph? Always? Usually? Nominally means "by or as regards; in name;
-          ostensibly".</draft-comment></p>
+        element is allowed in any context where <xmlelement>data</xmlelement> is allowed. However,
+        the presence of <xmlelement>sort-as</xmlelement> within an element does not, by itself,
+        indicate that the containing element should be sorted. Processors can choose to sort any
+        DITA elements for any reason. Likewise, processors are not required to sort any elements.
+        See <xref href="../../archSpec/base/sort-as-processing.dita"/>.</p>
       <p>Some elements in the base DITA vocabulary are natural candidates for sorting, including
-        topics, definition list entries, and rows in tables and simple tables. For those elements,
-        processors <term outputclass="RFC-2119">SHOULD</term> apply <xmlelement>sort-as</xmlelement>
-        in the following way:<ul id="ul_ush_jnn_zj">
+        topics, definition list entries, and rows in tables and simple tables. Authors are likely to
+        include <xmlelement>sort-as</xmlelement> elements in the following locations:<ul
+          id="ul_ush_jnn_zj">
           <li>For topics, the <xmlelement>sort-as</xmlelement> element can be included directly in
               <xmlelement>title</xmlelement>, <xmlelement>searchtitle</xmlelement>, or
               <xmlelement>navtitle</xmlelement> when the different forms of title need different
-            sort phrases. If the sort phrase is common to all the titles for a topic, the
-              <xmlelement>sort-as</xmlelement> element can be included in the topic prolog anywhere
-              <xmlelement>data</xmlelement> is allowed. A <xmlelement>sort-as</xmlelement> specified
-            in a title takes precedence over <xmlelement>sort-as</xmlelement> specified in the topic
-            prolog.</li>
+            effective sort phrases. If the effective sort phrase is common to all the titles for a
+            topic, the <xmlelement>sort-as</xmlelement> element can be included in the topic prolog
+            anywhere <xmlelement>data</xmlelement> is allowed. </li>
           <li>For glossary entry topics, the <xmlelement>sort-as</xmlelement> element can be
             included directly in <xmlelement>glossterm</xmlelement> or within
               <xmlelement>prolog</xmlelement>.</li>
@@ -74,34 +51,30 @@
               <xmlelement>topicmeta</xmlelement>.</li>
           <li>For definition list items, the <xmlelement>sort-as</xmlelement> element should be
             included in the <xmlelement>dt</xmlelement> element.</li>
-        </ul><draft-comment author="Kristen Eberlein" time="24 January 2014">The above paragraph is
-          problematic. We start by stating that processors SHOULD apply sort-as in particular way,
-          but then most of the unordered list simply covers where authors should place the
-          &lt;sort-as> elements. I think we need to separate best practices for authoring from what
-          we expect processors to do.</draft-comment><draft-comment author="Kristen Eberlein"
-          time="30 January 2014">In the first list item, I think the use of the term "sort phrase"
-          is problematic. Do we mean base sort phrase? Effective sort phrase?</draft-comment></p>
-      <p>Except as stated above, processors should only apply <xmlelement>sort-as</xmlelement>
-        elements that are either a direct child of the element to be sorted or a direct child of the
-        title- or label-defining element of the element to be sorted.<draft-comment
-          author="Kristen Eberlein" time="24 January 2014">Should this be a normative
-          SHOULD?</draft-comment></p>
-      <p>When an element contains multiple, direct-child, <xmlelement>sort-as</xmlelement> elements,
-        the first direct-child <xmlelement>sort-as</xmlelement> in document order takes precedence.
-        Within topic prologs, the first <xmlelement>sort-as</xmlelement> in document order takes
-          precedence.<draft-comment author="Kristen Eberlein" time="24 January 2014">We need to
-          standardize the terminology. In the above paragraph we refer to "direct-child"
-          &lt;sort-as> elements. In the short description we refer to "containing element ... (or
-          the nearest ancestor to which sorting or grouping will be applied."</draft-comment></p>
-      <p>Within located within <xmlelement>indexterm</xmlelement>, the
-          <xmlelement>sort-as</xmlelement> is equivalent to <xmlelement>index-sort-as</xmlelement>.
-        It is an error for an <xmlelement>indexterm</xmlelement> element to contain both
-          <xmlelement>sort-as</xmlelement> and <xmlelement>index-sort-as</xmlelement> [as direct
-        children or multiple &lt;sort-as> or &lt;index-sort-as> direct children, per the rules for
-          &lt;index-sort-as>.]<draft-comment author="Kristen Eberlein" time="24 January 2014">I
-          think the content within brackets should be removed.</draft-comment></p>
-      <p>Sort phrases are determined after filtering and content reference resolution is
-        applied.</p>
+        </ul></p>
+      <p>Processors <term outputclass="RFC-2119">SHOULD</term> expect to encounter
+          <xmlelement>sort-as</xmlelement> elements in the above locations and process them
+        correctly, including the following considerations and precedence rules:</p>
+      <ul>
+        <li>A <xmlelement>sort-as</xmlelement> that is specified in a title takes precedence over
+            <xmlelement>sort-as</xmlelement> that is specified in the topic prolog.</li>
+        <li>Except for instances in the topic prolog, processors should only apply
+            <xmlelement>sort-as</xmlelement> elements that are either a direct child of the element
+          to be sorted or a direct child of the title- or label-defining element of the element to
+          be sorted.</li>
+        <li>When an element contains multiple, direct-child, <xmlelement>sort-as</xmlelement>
+          elements, the first direct-child <xmlelement>sort-as</xmlelement> in document order takes
+          precedence. Within topic prologs, the first <xmlelement>sort-as</xmlelement> in document
+          order takes precedence.</li>
+        <li>When located within <xmlelement>indexterm</xmlelement>, the
+            <xmlelement>sort-as</xmlelement> is equivalent to
+          <xmlelement>index-sort-as</xmlelement>. It is an error for an
+            <xmlelement>indexterm</xmlelement> element to directly contain both
+            <xmlelement>sort-as</xmlelement> and <xmlelement>index-sort-as</xmlelement>
+          elements.</li>
+        <li>Sort phrases are determined after filtering and content reference resolution is
+          applied.</li>
+      </ul>
     </section>
     <section>
       <title>Inheritance</title>
@@ -109,23 +82,27 @@
     </section>
     <section>
       <title>Example</title>
-      <p>A glossary entry with a &lt;sort-as> within the
-        &lt;glossterm>:<codeblock>&lt;glossentry id="gloss-dada">
+      <p>The following examples illustrate how a glossary entry for the Chinese ideographic
+        character for "big" might specify an effective sort phrase of "big big":</p>
+      <fig>
+        <title>The <xmlelement>sort-as</xmlelement> element located within
+            <xmlelement>glossterm</xmlelement></title>
+        <codeblock>&lt;glossentry id="gloss-dada">
   &lt;glossterm>&lt;sort-as value="dada"/>&amp;#x5927;&amp;#x5927;&lt;/glossterm>
     &lt;glossdef>Literally "big big".&lt;/glossdef>
-&lt;/glossentry></codeblock></p>
-      <p>A glossary entry with a &lt;sort-as> within
-        &lt;prolog>:<codeblock>&lt;glossentry id="gloss-dada">
+&lt;/glossentry></codeblock>
+      </fig>
+      <fig>
+        <title>The <xmlelement>sort-as</xmlelement> element within
+          <xmlelement>prolog</xmlelement></title>
+        <codeblock>&lt;glossentry id="gloss-dada">
   &lt;glossterm>&amp;#x5927;&amp;#x5927;&lt;/glossterm>
   &lt;prolog>
     &lt;sort-as>dada&lt;/sort-as>
   &lt;/prolog>
     &lt;glossdef>Literally "big big".&lt;/glossdef>
-&lt;/glossentry></codeblock></p>
-      <draft-comment author="Kristen Eberlein" time="24 January 2014">I think this section needs
-        more information about how these glossary entries are sorted. Also, I have no earthly idea
-        what the content of the <xmlelement>glosstern</xmlelement> element is supposed to be
-        ...</draft-comment>
+&lt;/glossentry></codeblock>
+      </fig>
     </section>
     <section>
       <title>Attributes</title>
@@ -135,14 +112,9 @@
         <dlentry>
           <dt><xmlatt>name</xmlatt></dt>
           <dd>Names the metadata item that the element represents. The default value is "sort-as".
-            Specializations of <xmlelement>sort-as</xmlelement> can set the <xmlatt>name</xmlatt>
-            attribute to reflect the tag name of the specialized element. <ph
-              conref="../../common/conref-attribute.dita#conref-attribute/define-CDATA"
-              /><draft-comment author="Kristen Eberlein" time="24 January 2014">Should this read
-              "Specializations of <xmlelement>sort-as</xmlelement> can set the <b>default value of
-                the</b>
-              <xmlatt>name</xmlatt> attribute to reflect the tag name of the specialized element."
-              Suggested change highlighted.</draft-comment></dd>
+            Specializations of <xmlelement>sort-as</xmlelement> can set the default value of the
+              <xmlatt>name</xmlatt> attribute to reflect the tag name of the specialized element.
+              <ph conref="../../common/conref-attribute.dita#conref-attribute/define-CDATA"/></dd>
         </dlentry>
         <dlentry>
           <dt><xmlatt>value</xmlatt></dt>
