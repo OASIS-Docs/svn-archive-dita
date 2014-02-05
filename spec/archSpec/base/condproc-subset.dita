@@ -14,46 +14,53 @@
         instance of the branch. If a separate set of DITAVAL conditions is applied globally to the
         content, those take precedence over any conditions specified within a DITAVAL referenced by
             <xmlelement>ditavalref</xmlelement>.</shortdesc>
+    <prolog>
+        <metadata>
+            <keywords>
+                <indexterm>branch filtering</indexterm>
+            </keywords>
+        </metadata>
+    </prolog>
     <conbody>
-        <p>There are two primary situations where <xmlelement>ditavalref</xmlelement> is intended to
-            help manage conditional processing:<ol>
-                <li>Typically, a set of DITAVAL conditions is applied globally within a content set.
-                    In some cases, there is a need to apply specific conditions to one subset of
-                    information, which do not apply elsewhere. This may be especially useful when
-                    mixing content from different sources, where the author may not have control
-                    over the conditions specified in part of the content. In this case, the
-                        <xmlelement>ditavalref</xmlelement> element may be used to selectively
-                    filter a subset of the overall content, without affecting the rest of the
+        <p>The <xmlelement>ditavalref</xmlelement> element is designed to help manage conditional
+            processing: in the following situations:<ol>
+                <li>A set of DITAVAL conditions is applied globally to a content set. However, one
+                    subset of information needs to be filtered using a different set of DITAVAL
+                    conditions. This is a common use case when content is aggregated from different
+                    authoring groups or companies. In this case, the
+                        <xmlelement>ditavalref</xmlelement> element can be used to selectively
+                    filter the subset of information, without affecting the rest of the
                     content.</li>
-                <li>In some cases, a set of content may contain a large amount of information common
-                    to all users, along with a subset that varies based on conditions such as
-                    audience or platform. In this case, there is often a need to repeat that subset
-                    once for each audience. For example, a set of software documentation may contain
-                    information that is almost always common to every user, along with installation
-                    instructions that vary by operating system. With
-                        <xmlelement>ditavalref</xmlelement>, it is possible to define the sequence
-                    of installation instructions once while publishing unique copies specific to
-                    each operating system (among the common information, which is not
-                    repeated).</li>
+                <li>A set of content contains information that is common to all users, along with a
+                    subset of information that varies based on a condition such as audience or
+                    platform. The subset of information needs to be repeated once for each
+                    condition. For example, a set of software documentation contains common
+                    information, as well as installation instructions that vary by operating system.
+                    In this case, the <xmlelement>ditavalref</xmlelement> element can be used to
+                    publish installation instructions that are specific to each operating system,
+                    without repeating the common information that is applicable to all operating
+                    systems.</li>
             </ol></p>
         <p>In the second case, a fully resolved view of the map contains multiple instances of a
-            single branch of content. This may result in duplicate keys, duplicate key scopes, and
+            single branch of content. This might result in duplicate keys, duplicate key scopes, and
             URIs that specify the same resource with conflicting conditions. Metadata inside of the
-            &lt;ditavalref> is available to provide control over these values, so that keys, key
-            scopes, and URIs may be individually referenced within a branch. This means that
-            processors <term outputclass="RFC-2119">MUST</term> understand the result of this branch
-            filtering process before they can establish the complete key space for a
+                <xmlelement>ditavalref</xmlelement> element is available to provide control over
+            these values, so that keys, key scopes, and URIs can be individually referenced within a
+            branch. This means that processors <term outputclass="RFC-2119">MUST</term> resolve
+            branch filtering before they can establish the complete key space for a
                 map.<draft-comment author="robander">Not sure about the terminology here, needs
                 extra review when editing. Processors MUST understand? interpret? be aware of? I
                 don't think "implement branch filtering" is right ... maybe "... MUST resolve the
-                branch filtering process..."</draft-comment></p>
-        <p>One or more <xmlelement>ditavalref</xmlelement> elements may appear as a child of the
+                branch filtering process..."</draft-comment><draft-comment author="Kristen Eberlein"
+                time="5 February 2014">Changed to read "MUST resolve branch filtering before
+                ...</draft-comment></p>
+        <p>One or more <xmlelement>ditavalref</xmlelement> elements can appear as a child of the
                 <xmlelement>map</xmlelement>, which results in the filters being applied to the
             entire map. Using the <xmlelement>ditavalref</xmlelement> as a child of a reference to a
             map (such as within <xmlelement>mapref</xmlelement>) is similar, and results in the
-            conditions being applied to the referenced map; see samples of both usages below.</p>
+            conditions being applied to the referenced map; see examples of both usages below.</p>
         <p>It is an error if following these rules results in conflicting copies of a result
-            document with the same name; see sample error conditions below.</p>
+            document with the same name; see the sample error conditions below.</p>
         <example
             conref="../../common/conref-examples.dita#conref-examples/ditaval-specific-to-branch"/>
         <example
