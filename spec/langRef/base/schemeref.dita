@@ -3,7 +3,7 @@
  "reference.dtd">
 <?Pub Sty _display FontColor="red"?>
 <reference id="schemeref" xml:lang="en-us">
-<title>schemeref</title>
+<title><xmlelement>schemeref</xmlelement></title>
 <shortdesc>The <xmlelement>schemeref</xmlelement> element provides a reference to another scheme.
     Typically, the referenced scheme defines a base set of controlled values that are extended by
     the current scheme. The values in the referenced scheme are merged with the current scheme; the
@@ -45,7 +45,7 @@ specific values</title><fig><title>The map <filepath>baseOS.ditamap</filepath></
           structure, new relationships can be added to existing subjects. In particular, the
           referencing scheme can extend an enumeration by adding new relationships to existing
           subjects that belong to the enumeration. For instance, a scheme could extend the
-            <filepath>baseOS.ditama</filepath>p scheme shown above by adding Macintosh OS as a child
+            <filepath>baseOS.ditamap</filepath> scheme shown above by adding Macintosh OS as a child
           of the existing os subject and adding special versions of Windows under the existing mswin
           subject:</p>
 <codeblock>&lt;subjectScheme>
@@ -58,8 +58,8 @@ specific values</title><fig><title>The map <filepath>baseOS.ditamap</filepath></
     &lt;/subjectdef>
   &lt;/subjectdef>
 &lt;/subjectScheme></codeblock>
-<p>The references to the subjects defined by the base scheme use the
-keyref attribute to avoid duplicate definitions of the keys.</p>
+<p>The references to the subjects defined by the base scheme use the <xmlatt>keyref</xmlatt>
+          attribute to avoid duplicate definitions of the keys.</p>
 </fig><fig><title>Resulting scheme</title>
 <p>The result of merging the extension scheme with the base scheme
 is exactly the same as the following single scheme.</p>
@@ -81,11 +81,10 @@ is exactly the same as the following single scheme.</p>
     &lt;subjectdef keyref="os"/>
   &lt;/enumerationdef>
 &lt;/subjectScheme></codeblock>
-<p>Because the extended baseOS scheme bound the os subject to the
-platform attribute, the extension scheme doesn't provide that binding.
-The controlled values added by the extension to the hierarchy for
-the os subject become part of the enumeration bound to the platform
-attribute.</p>
+<p>Because the extended baseOS scheme bound the os subject to the <xmlatt>platform</xmlatt>
+          attribute, the extension scheme doesn't provide that binding. The controlled values added
+          by the extension to the hierarchy for the os subject become part of the enumeration bound
+          to the <xmlatt>platform</xmlatt> attribute.</p>
 </fig></example>
 <example><title>Example: Extending a category upwards</title><p>A
 category can also be extended upward. For instance, an extension scheme
@@ -99,104 +98,127 @@ well as applications.</p><codeblock>&lt;subjectScheme>
       &lt;subjectdef keys="mysql"      navtitle="MySQL Database"/>
     &lt;/subjectdef>
   &lt;/subjectdef>
-&lt;/subjectScheme></codeblock><p>If the extended baseOS scheme defines
-the binding of the os subject with the platform attribute, the app
-subjects provided by the extension scheme aren't subordinate to the
-os subject and thus don't become part of that enumeration. To leave
-open the possibility of upward extension of an enumeration, the content
-provider should define the controlled values in one scheme and define
-the binding to the attribute separately in a extension scheme. That
-way, the content provider can substitute a binding to a different
-extension without rework.</p><p>An adopter would identify the extension
+&lt;/subjectScheme></codeblock><p>If the extended baseOS scheme defines the binding of the os subject with the
+          <xmlatt>platform</xmlatt> attribute, the app subjects provided by the extension scheme
+        aren't subordinate to the os subject and thus don't become part of that enumeration. To
+        leave open the possibility of upward extension of an enumeration, the content provider
+        should define the controlled values in one scheme and define the binding to the attribute
+        separately in a extension scheme. That way, the content provider can substitute a binding to
+        a different extension without rework.</p><p>An adopter would identify the extension
 scheme as the scheme governing controlled values in the DITA environment.
 Any base schemes referenced by the extension scheme are, from a logical
 view, part of the extension scheme.</p></example>
-<section id="attributes"><title>Attributes</title><simpletable
-id="attribute_table" relcolwidth="2* 3* 1* 1* 1*">
-<sthead>
-<stentry>Name</stentry>
-<stentry>Description</stentry>
-<stentry>Data Type</stentry>
-<stentry>Default Value</stentry>
-<stentry>Required?</stentry>
-</sthead>
-<strow conref="../../common/commonLRdefs.dita#commonLRdefs/navtitle">
-<stentry></stentry>
-<stentry></stentry>
-<stentry></stentry>
-<stentry></stentry>
-<stentry></stentry>
-</strow>
-<strow conref="../../common/commonLRdefs.dita#commonLRdefs/href-topicref">
-<stentry></stentry>
-<stentry></stentry>
-<stentry></stentry>
-<stentry></stentry>
-<stentry></stentry>
-</strow>
-<strow conref="../../common/commonLRdefs.dita#commonLRdefs/keys">
-<stentry></stentry>
-<stentry></stentry>
-<stentry></stentry>
-<stentry></stentry>
-<stentry></stentry>
-</strow>
-<strow conref="../../common/commonLRdefs.dita#commonLRdefs/processing-role">
-<stentry></stentry>
-<stentry></stentry>
-<stentry></stentry>
-<stentry></stentry>
-<stentry></stentry>
-</strow>
-<strow conref="../../common/commonLRdefs.dita#commonLRdefs/query">
-<stentry></stentry>
-<stentry></stentry>
-<stentry></stentry>
-<stentry></stentry>
-<stentry></stentry>
-</strow>
-<strow conref="../../common/commonLRdefs.dita#commonLRdefs/type-schemeref">
-<stentry></stentry>
-<stentry></stentry>
-<stentry></stentry>
-<stentry></stentry>
-<stentry></stentry>
-</strow>
-<strow conref="../../common/commonLRdefs.dita#commonLRdefs/format-mapref">
-<stentry></stentry>
-<stentry></stentry>
-<stentry></stentry>
-<stentry></stentry>
-<stentry></stentry>
-</strow>
-<strow conref="../../common/commonLRdefs.dita#commonLRdefs/scope">
-<stentry></stentry>
-<stentry></stentry>
-<stentry></stentry>
-<stentry></stentry>
-<stentry></stentry>
-</strow>
-<strow conref="../../common/commonLRdefs.dita#commonLRdefs/univ-atts">
-<stentry></stentry>
-<stentry></stentry>
-<stentry></stentry>
-<stentry></stentry>
-<stentry></stentry>
-</strow>
-<strow conref="../../common/commonLRdefs.dita#commonLRdefs/global-atts">
-<stentry></stentry>
-<stentry></stentry>
-<stentry></stentry>
-<stentry></stentry>
-<stentry></stentry>
-</strow>
-<strow conref="../../common/commonLRdefs.dita#commonLRdefs/classoutkey">
-<stentry></stentry>
-<stentry></stentry>
-<stentry></stentry>
-<stentry></stentry>
-<stentry></stentry>
-</strow>
-</simpletable></section>
+<section id="attributes"><title>Attributes</title><sectiondiv id="standard-topicref-attributes">
+        <p>The following attributes are available on this element: <xref
+            href="../attributes/universalAttributes.dita"/>, <xref
+            href="../attributes/linkRelationshipAttributes.dita"/> (with narrowed definitions of
+            <xmlatt>href</xmlatt>, <xmlatt>format</xmlatt>, and <xmlatt>type</xmlatt>, given below),
+            <xmlatt>navtitle</xmlatt> and <xmlatt>query</xmlatt> from  <xref
+            href="../attributes/topicrefElementAttributes.dita"/>, <xref
+            href="../langRef/attributes/commonAttributes.dita#common-atts/outputclass"/>, <xref
+            href="../langRef/attributes/thekeysattribute.dita">keys</xref>, and <xref
+            href="../langRef/attributes/thekeyrefattribute.dita">keyref</xref>.</p>
+        <dl>
+          <dlentry conref="../../common/conref-attribute.dita#conref-attribute/href-on-topicref">
+            <dt/>
+            <dd/>
+          </dlentry>
+          <dlentry conref="../../common/conref-attribute.dita#conref-attribute/format-mapref">
+            <dt/>
+            <dd/>
+          </dlentry>
+          <dlentry>
+            <dt><xmlatt>type</xmlatt></dt>
+            <dd>Describes the target of a reference. For the <xmlelement>schemeref</xmlelement>
+              element, this value defaults to "scheme", because the element is expected to point to
+              another subject scheme.</dd>
+          </dlentry>
+        </dl>
+      </sectiondiv><simpletable id="attribute_table" relcolwidth="2* 3* 1* 1* 1*">
+        <sthead>
+          <stentry>Name</stentry>
+          <stentry>Description</stentry>
+          <stentry>Data Type</stentry>
+          <stentry>Default Value</stentry>
+          <stentry>Required?</stentry>
+        </sthead>
+        <strow conref="../../common/commonLRdefs.dita#commonLRdefs/navtitle">
+          <stentry/>
+          <stentry/>
+          <stentry/>
+          <stentry/>
+          <stentry/>
+        </strow>
+        <strow conref="../../common/commonLRdefs.dita#commonLRdefs/href-topicref">
+          <stentry/>
+          <stentry/>
+          <stentry/>
+          <stentry/>
+          <stentry/>
+        </strow>
+        <strow conref="../../common/commonLRdefs.dita#commonLRdefs/keys">
+          <stentry/>
+          <stentry/>
+          <stentry/>
+          <stentry/>
+          <stentry/>
+        </strow>
+        <strow conref="../../common/commonLRdefs.dita#commonLRdefs/processing-role">
+          <stentry/>
+          <stentry/>
+          <stentry/>
+          <stentry/>
+          <stentry/>
+        </strow>
+        <strow conref="../../common/commonLRdefs.dita#commonLRdefs/query">
+          <stentry/>
+          <stentry/>
+          <stentry/>
+          <stentry/>
+          <stentry/>
+        </strow>
+        <strow conref="../../common/commonLRdefs.dita#commonLRdefs/type-schemeref">
+          <stentry/>
+          <stentry/>
+          <stentry/>
+          <stentry/>
+          <stentry/>
+        </strow>
+        <strow conref="../../common/commonLRdefs.dita#commonLRdefs/format-mapref">
+          <stentry/>
+          <stentry/>
+          <stentry/>
+          <stentry/>
+          <stentry/>
+        </strow>
+        <strow conref="../../common/commonLRdefs.dita#commonLRdefs/scope">
+          <stentry/>
+          <stentry/>
+          <stentry/>
+          <stentry/>
+          <stentry/>
+        </strow>
+        <strow conref="../../common/commonLRdefs.dita#commonLRdefs/univ-atts">
+          <stentry/>
+          <stentry/>
+          <stentry/>
+          <stentry/>
+          <stentry/>
+        </strow>
+        <strow conref="../../common/commonLRdefs.dita#commonLRdefs/global-atts">
+          <stentry/>
+          <stentry/>
+          <stentry/>
+          <stentry/>
+          <stentry/>
+        </strow>
+        <strow conref="../../common/commonLRdefs.dita#commonLRdefs/classoutkey">
+          <stentry/>
+          <stentry/>
+          <stentry/>
+          <stentry/>
+          <stentry/>
+        </strow>
+      </simpletable></section>
 </refbody>
 </reference>
