@@ -28,17 +28,11 @@
 				content does not set the <xmlatt>xml:lang</xmlatt> attribute, it might be difficult
 				or impossible for the translator to add the <xmlatt>xml:lang</xmlatt> attribute to
 				the translated document.</p>
-			<p> If the <xmlatt>xml:lang</xmlatt> attribute on the root element of a map or a
-				top-level topic has no value, the processor <term outputclass="RFC-2119"
-					rev="terminology">SHOULD</term> assume a default value. The default value of the
-				processor can be either fixed, configurable, or derived from the content itself,
-				such as the <xmlatt>xml:lang</xmlatt> attribute on the root map.</p>
-			<draft-comment author="Kristen Eberlein" time="2 February 2014">OK, are we talking about
-					<codeph>@xml:lang=""</codeph> or the absence of an <xmlatt>xml:lang</xmlatt>
-				attribute? Two different things, and the current wording suggests
-					<codeph>@xml:lang=""</codeph>. Also consider a sentence below in this topic, in
-				the "map" section: "When no <xmlatt>xml:lang</xmlatt> value is supplied locally or
-				on an ancestor, a processor-determined default value is assumed."</draft-comment>
+			<p> If the root element of a map or a top-level topic has no value, a processor <term
+					outputclass="RFC-2119" rev="terminology">SHOULD</term> assume a default value.
+				The default value of the processor can be either fixed, configurable, or derived
+				from the content itself, such as the <xmlatt>xml:lang</xmlatt> attribute on the root
+				map.</p>
 			<p>The <xmlatt>xml:lang</xmlatt> attribute is described in the <xref
 					href="http://www.w3.org/TR/REC-xml/#sec-lang-tag" scope="external" format="html"
 					>XML Recommendation</xref>. Note that the recommended style for the
@@ -61,23 +55,18 @@
 		</section> 
 	 <section>
 			<title>Recommended use in maps</title>
-			<p>The <xmlatt>xml:lang</xmlatt> attribute can be specified on the <xmlatt>map</xmlatt> element.
-				The <xmlatt>xml:lang</xmlatt> attribute cascades within the map in the same way that
-				it cascades within a topic. The <xmlatt>xml:lang</xmlatt> value does not cascade
-				from one map to another [or from a map to a topic], and the value of the
-					<xmlatt>xml:lang</xmlatt> attribute that is specified in a map does not override
-					<xmlatt>xml:lang</xmlatt> values that are specified in other maps or in
-				topics.</p>
+			<p>The <xmlatt>xml:lang</xmlatt> attribute can be specified on the <xmlelement>map</xmlelement>
+				element. The <xmlatt>xml:lang</xmlatt> attribute cascades within the map in the same
+				way that it cascades within a topic. However, since the <xmlatt>xml:lang</xmlatt>
+				attribute is an inherent property of the XML document, the value of the
+					<xmlatt>xml:lang</xmlatt> attribute does not cascade from one map to another or
+				from a map to a topic; the value of the <xmlatt>xml:lang</xmlatt> attribute that is
+				specified in a map does not override <xmlatt>xml:lang</xmlatt> values that are
+				specified in other maps or in topics.</p>
 			<p>The primary language for the map <term outputclass="RFC-2119" rev="terminology">SHOULD</term>
 				be set on the <xmlatt>map</xmlatt> element. The specified language remains in effect
 				for all child <xmlelement>topicref</xmlelement> elements, unless a child specifies a
 				different value for the <xmlatt>xml:lang</xmlatt> attribute. </p>
-			<draft-comment author="Kristen Eberlein" time="2 February 2014">These two paragraphs seem
-				to contradict each other. The <xmlatt>xml:lang</xmlatt> attribute cascades from
-					<xmlatt>map</xmlatt> to <xmlelement>topicref</xmlelement>, but not from the map
-				to the topic referenced by the <xmlelement>topicref</xmlelement> element? My brain
-				can parse the verbiage logically if I remove the content that I placed brackets
-				around above.</draft-comment>
 			<p>When no <xmlatt>xml:lang</xmlatt> value is supplied locally or on an ancestor, a
 				processor-determined default value is assumed.</p>
 		</section> 
