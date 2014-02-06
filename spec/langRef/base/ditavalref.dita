@@ -24,31 +24,28 @@
         might want to consider standardizing use of branch terminology.</draft-comment>
       <p>When a <xmlelement>ditavalref</xmlelement> element is included in a map, the conditions in
         the referenced DITAVAL document are used to filter the elements in the branch. The branch
-        includes the parent element that contains the <xmlelement>ditavalref</xmlelement> element
-        and the resources that are referenced within the branch. In the simple case, a map can use
-          <xmlelement>ditavalref</xmlelement> as follows:<draft-comment author="Kristen Eberlein"
-          time="5 February 2014">@Robert, in the 2nd sentence above, what are you trying to
-          communicate by "and the resources that are referenced within the branch"? Topics and other
-          targets of &lt;topicref> elements? Topics and other targets of &lt;topicref> elements plus
-          targets of &lt;ditavalref>?
-        </draft-comment><codeblock>&lt;map>
+        includes the parent element that contains the <xmlelement>ditavalref</xmlelement> element,
+        any child elements, and all resources that are referenced by the parent element or its
+        children. In the simple case, a map can use <xmlelement>ditavalref</xmlelement> as
+        follows:<codeblock>&lt;map>
   &lt;topicref href="sampleBranch.dita" audience="admin">
+    &lt;topicmeta>
+      &lt;navtitle>Navigation title for branch&lt;/navtitle>
+    &lt;/topicmeta>
     &lt;ditavalref href="conditions.ditaval"/>
     &lt;topicref href="insideBranch.dita" platform="win linux mac"/>
-    &lt;!-- ... -->
   &lt;/topicref>
   &lt;!-- Other branches not affected by conditions.ditaval -->
 &lt;/map></codeblock></p>
       <p>The filtering conditions specified in the <filepath>conditions.ditaval</filepath> file
         apply to the following:<ul>
           <li>The <xmlelement>topicref</xmlelement> element that references
-              <filepath>sampleBranch.dita</filepath>, and all elements within that branch</li>
+              <filepath>sampleBranch.dita</filepath> and all child elements:
+              <xmlelement>topicmeta</xmlelement>, <xmlelement>navtitle</xmlelement>, and
+              <xmlelement>topicref</xmlelement> elements</li>
           <li>The <filepath>sampleBranch.dita</filepath> topic</li>
           <li>The <filepath>insideBranch.dita</filepath> topic</li>
-          <li>All other topics referenced within the branch</li>
-        </ul><draft-comment author="Kristen Eberlein" time="5 February 2014">@Robert, what are you
-          trying to imply in the first list item by ", and all elements within that
-          branch"?</draft-comment></p>
+        </ul></p>
       <p>When more than one <xmlelement>ditavalref</xmlelement> element is specified in the same
         branch at the same level, the effective result is one copy of the branch for each
           <xmlelement>ditavalref</xmlelement> element. If the example above contains a reference to
@@ -57,9 +54,10 @@
         reflect two copies of "Sample branch", each reflecting the conditions that are specified in
         the corresponding DITAVAL document. One copy is created using the conditions in
           <filepath>conditions.ditaval</filepath>, while the other copy uses the conditions from
-          <filepath>otherConditions.ditaval</filepath>.<draft-comment author="Kristen Eberlein"
-          time="5 February 2014">@Robert, don't we need to mention using sub-elements of
-          &lt;ditavalref>? Otherwise, won't the copies overwrite each other? </draft-comment></p>
+          <filepath>otherConditions.ditaval</filepath>. Map authors can use specific elements from
+        the DITAVAL reference domain to indicate how resources should be renamed, or processors may
+        recover from naming collisions by using an alternate naming scheme. See <xref
+          href="#ditavalref/limitations" format="dita"/> below for more information.</p>
       <p>If DITAVAL conditions are specified at multiple levels within a single branch, the
         conditions that are specified at the higher level take precedence. In the following branch,
         assume alternate rules are specified for the condition <codeph>audience="novice"</codeph>.
@@ -139,8 +137,7 @@
             attribute on this element.</dd>
         </dlentry>
       </dl>
-      <draft-comment author="robander" time="February 2014">The first draft of this document
-        included @query, which was deprecated, so I've removed it.</draft-comment>
+      <!--<draft-comment author="robander" time="February 2014">The first draft of this document included @query, which was deprecated, so I've removed it.</draft-comment>-->
       <!--<simpletable id="topichead_attr" relcolwidth="2* 3* 1* 1* 1*"><sthead><stentry>Name</stentry><stentry>Description</stentry><stentry>Data Type</stentry><stentry>Default Value</stentry><stentry>Required?</stentry></sthead><strow><stentry>href</stentry><stentry>Provides a reference to a DITAVAL document. See <xref href="../attributes/thehrefattribute.dita"/> for general information on the format and processing implications of the href attribute.</stentry><stentry>CDATA</stentry><stentry>#IMPLIED</stentry><stentry>No</stentry></strow><strow><stentry>format</stentry><stentry>Format of the target document, which should be a DITAVAL document.</stentry><stentry>CDATA</stentry><stentry>ditaval</stentry><stentry>No</stentry></strow><strow><stentry>processing-role</stentry><stentry>The processing role defaults to "resource-only" for DITAVAL documents, which are only used for processing, and do not contain content.</stentry><stentry>(resource-only)</stentry><stentry>resource-only</stentry><stentry>No</stentry></strow><strow conref="../../common/commonLRdefs.dita#commonLRdefs/keys"><stentry/><stentry/><stentry/><stentry/><stentry/></strow><strow conref="../../common/commonLRdefs.dita#commonLRdefs/keyref"><stentry/><stentry/><stentry/><stentry/><stentry/></strow><strow conref="../../common/commonLRdefs.dita#commonLRdefs/query"><stentry/><stentry/><stentry/><stentry/><stentry/></strow><strow conref="../../common/commonLRdefs.dita#commonLRdefs/univ-atts"><stentry/><stentry/><stentry/><stentry/><stentry/></strow><strow conref="../../common/commonLRdefs.dita#commonLRdefs/global-atts"><stentry/><stentry/><stentry/><stentry/><stentry/></strow><strow conref="../../common/commonLRdefs.dita#commonLRdefs/class"><stentry/><stentry/><stentry/><stentry/><stentry/></strow></simpletable>-->
     </section>
   </refbody>
