@@ -8,21 +8,30 @@
     that <ph rev="DITA1.3 proposal-13008">must use their own identifier scheme, such as
       context-sensitive help systems and databases.</ph></shortdesc>
 <prolog><metadata>
-<keywords><indexterm>resourceid</indexterm><indexterm>prolog elements<indexterm>resourceid</indexterm></indexterm>
+<keywords>
+        <indexterm>appid attribute (resourceid)</indexterm>
+        <indexterm>appname attribute (resourceid)</indexterm>
+        <indexterm>attributes<indexterm>appid (resourceid)</indexterm><indexterm>appname
+            (resourceid)</indexterm><indexterm>id (resourceid)</indexterm></indexterm>
+        <indexterm>id attribute<indexterm>resourceid</indexterm></indexterm>
+        <indexterm> </indexterm><indexterm>prolog elements<indexterm>resourceid</indexterm></indexterm>
+        <indexterm>resourceid<indexterm>appid</indexterm><indexterm>appname</indexterm><indexterm>id</indexterm><indexterm>overview</indexterm></indexterm>
 </keywords>
 </metadata></prolog>
 <refbody>
 <section rev="DITA1.3 proposal-13008">
-      <p>Multiple <xmlatt>appid</xmlatt> values may be associated with a single
-          <xmlatt>appname</xmlatt> value, and multiple <xmlatt>appname</xmlatt> values may be
+      <p>Multiple <xmlatt>appid</xmlatt> values can be associated with a single
+          <xmlatt>appname</xmlatt> value, and multiple <xmlatt>appname</xmlatt> values can be
         associated with a single <xmlatt>appid</xmlatt> value. Because the values for the
           <xmlatt>appid</xmlatt> and <xmlatt>appname</xmlatt> attributes work in combination to
         specify a specific ID for a specific application, each combination of values for the
           <xmlatt>appid</xmlatt> and <xmlatt>appname</xmlatt> attributes should be unique.</p>
+      <draft-comment author="Kristen Eberlein" time="6 February 2014">I think the above paragraph
+        might need more of an introduction.</draft-comment>
       <p>Versions of DITA before 1.3 used the <xmlatt>id</xmlatt> attribute on the
           <xmlelement>resourceid</xmlelement> element to specify an ID for an external application.
-        This use of the <xmlatt>id</xmlatt> attribute is deprecated in favor of using the
-          <xmlatt>appid</xmlatt> attribute.</p>
+        Beginning with DITA 1.3, this use of the <xmlatt>id</xmlatt> attribute is deprecated in
+        favor of using the <xmlatt>appid</xmlatt> attribute.</p>
     </section>
 <section
 conref="../../common/commonNavLibraryTable.dita#contentmodel-resourceid/contains"
@@ -40,8 +49,8 @@ keyref="resourceid-contained-by"></xref></p>   </section>
   <p>- topic/resourceid </p>   </section>
 <example id="example" rev="DITA1.3 proposal-13008">
       <title>Example</title>
-      <p>In the following example, user assistance context hooks are applied to three topics. The
-        second topic has two hooks for the same topic.</p>
+      <p>In the following example, user-assistance context hooks are applied to three topics that
+        are referenced from a DITA map. The second topic has two hooks for the same topic.</p>
       <codeblock>&lt;map title="Widget Help">
  &lt;topicref href="file_ops.dita" type="concept">
    &lt;topicref href="saving.dita" type="task">
@@ -66,8 +75,9 @@ keyref="resourceid-contained-by"></xref></p>   </section>
    &lt;/topicref>
 &lt;/topicref>
 &lt;/map></codeblock>
-      <p>In the following example, a user assistance context hook, made up of a context ID (appid)
-        and a context string (ux-context-string) pair, is defined in the prolog of a task topic. A
+      <p>In the following example, a user-assistance context hook is defined in the prolog of a task
+        topic. The context hook is made up of a context ID (value for <xmlatt>appid</xmlatt>
+        attribute) and a context string (value for <xmlatt>ux-context-string</xmlatt> attribute). A
         user assistance window is also referenced for this topic. </p>
       <codeblock>&lt;task id="fedt">
  &lt;title>Editing a File&lt;/title>
@@ -88,55 +98,51 @@ keyref="resourceid-contained-by"></xref></p>   </section>
     </example>
 <section id="attributes">    <title>Attributes</title>
       <p>The following attributes are available on this element: <xref
-          href="../attributes/universalAttributes.dita"/> (with a narrowed definition of @id, given
-        below) and the attributes defined below.</p>
+          href="../attributes/universalAttributes.dita"/> (with a narrowed definition of
+          <xmlatt>id</xmlatt>, given below) and the attributes defined below.</p>
       <dl>
         <!--<dlhead conref="../../common/conref_file.dita#reuse_file/attributeDlhead"><dthd/><ddhd/></dlhead>-->
         <dlentry id="id">
           <dt><xmlatt>id</xmlatt></dt>
-          <dd><indexterm>id attribute (resourceid)</indexterm><indexterm>Attributes<indexterm>id
-                (resourceid)</indexterm></indexterm><ph rev="DITA1.3 proposal-13008 proposal-13060"
-              >Before DITA 1.3, this attribute specified a value used by a specific application to
-              identify the topic. That usage is deprecated in favor of using the
-                <xmlatt>appid</xmlatt> attribute.</ph>
+          <dd><ph rev="DITA1.3 proposal-13008 proposal-13060">Before DITA 1.3, this attribute
+              specified a value that was used by a specific application to identify the topic. That
+              usage is deprecated in favor of using the <xmlatt>appid</xmlatt> attribute.</ph>
             <ph conref="../../common/conref-attribute.dita#conref-attribute/define-CDATA"/>
           </dd>
         </dlentry>
         <dlentry id="appname">
           <dt><xmlatt>appname</xmlatt></dt>
-          <dd><indexterm>appname attribute
-                (resourceid)</indexterm><indexterm>Attributes<indexterm>appname
-                (resourceid)</indexterm></indexterm><ph rev="DITA1.3 proposal-13008">A name for the
-              external application that references the topic.</ph>
+          <dd><ph rev="DITA1.3 proposal-13008">A name for the external application that references
+              the topic.</ph>
             <ph conref="../../common/conref-attribute.dita#conref-attribute/define-CDATA"/>
           </dd>
         </dlentry>
         <dlentry id="appid">
           <dt><xmlatt>appid</xmlatt></dt>
-          <dd><indexterm>appid attribute
-                (resourceid)</indexterm><indexterm>Attributes<indexterm>appid
-                (resourceid)</indexterm></indexterm>An ID used by an application to identify the
-            topic. <ph conref="../../common/conref-attribute.dita#conref-attribute/define-CDATA"/>
+          <dd>An ID used by an application to identify the topic. <ph
+              conref="../../common/conref-attribute.dita#conref-attribute/define-CDATA"/>
           </dd>
         </dlentry>
       </dl>
       <dl>
         <dlentry rev="DITA1.3 proposal-13060">
-          <dt>ux-context-string</dt>
-          <dd>Contains the value of a user assistance (Help) context-string used to identify the
-            topic. <ph conref="../../common/conref-attribute.dita#conref-attribute/define-CDATA"/></dd>
+          <dt><xmlatt>ux-context-string</xmlatt></dt>
+          <dd>Contains the value of a user-assistance context-string that is used to identify the
+            topic. <ph conref="../../common/conref-attribute.dita#conref-attribute/define-CDATA"
+            /></dd>
         </dlentry>
         <dlentry rev="DITA1.3 proposal-13060">
-          <dt>ux-source-priority</dt>
-          <dd>Contains a value which indicates the precedence of context hooks in the map and
-            context hooks in the topic. (This attribute is only valid when used within a
-            &lt;topicref> in a &lt;map>.) Allowable values are topic-and-map, topic-only, map-only,
-            map-takes-priority, topic-takes-priority, and -dita-use-conref-target.</dd>
+          <dt><xmlatt>ux-source-priority</xmlatt></dt>
+          <dd>Contains a value that indicates the precedence of context hooks in the map and context
+            hooks in the topic. This attribute is only valid when used within a
+              <xmlelement>topicref</xmlelement> element in a map. Allowable values are
+            topic-and-map, topic-only, map-only, map-takes-priority, topic-takes-priority, and
+            -dita-use-conref-target.</dd>
         </dlentry>
         <dlentry rev="DITA1.3 proposal-13060">
-          <dt>ux-windowref</dt>
-          <dd>Contains the name of the ux-window element which will be used to display this topic
-            when called from a Help API. <ph
+          <dt><xmlatt>ux-windowref</xmlatt></dt>
+          <dd>Contains the name of the <xmlelement>ux-window</xmlelement> element that is used to
+            display the topic when called from a help API. <ph
               conref="../../common/conref-attribute.dita#conref-attribute/define-CDATA"/></dd>
         </dlentry>
       </dl>
