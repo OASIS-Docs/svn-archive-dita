@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE concept PUBLIC "-//OASIS//DTD DITA Concept//EN" "concept.dtd">
+<concept id="table-of-contents">
+ <title>Table of contents</title>
+ <shortdesc>Processors can generate a table of contents (TOC) based on the hierarchy of the elements
+  in the DITA map. By default, each <xmlelement>topicref</xmlelement> element in the map represents
+  a node in the TOC. These topic references define a navigation tree.</shortdesc>
+ <conbody>
+  <p>When a map contains a topic reference to a map (often called a map reference), processors
+   should integrate the navigation tree of the referenced map with the navigation tree of the
+   referencing map at the point of reference. In this way, a deliverable can be compiled from
+   multiple DITA maps.<draft-comment author="Kristen Eberlein" time="29 January 2014">Can we
+    simplify or clarify the following phrase: "processors should integrate the navigation tree of
+    the referenced map with the navigation tree of the referencing map at the point of
+    reference."</draft-comment></p>
+  <note>If a <xmlelement>topicref</xmlelement> element that references a map contains child
+    <xmlelement>topicref</xmlelement> elements, the processing behavior regarding the child
+    <xmlelement>topicref</xmlelement> elements is undefined.</note>
+  <p>By default, processors obtain the text for each TOC node from the title of the referenced
+   topic. If the <xmlatt>locktitle</xmlatt> attribute on the <xmlelement>topicref</xmlelement>
+   element is set to "yes", the node text is taken from the <xmlatt>navtitle</xmlatt> attribute or
+   the <xmlelement>navtitle</xmlelement> element; it must not be read from the title of the
+   referenced topic. If a <xmlelement>topicref</xmlelement> element contains both a
+    <xmlelement>navtitle</xmlelement> child element and a <xmlatt>navtitle</xmlatt> attribute, the
+    <xmlatt>locktitle</xmlatt> attribute applies to both <xmlelement>navtitle</xmlelement> and
+    <xmlatt>navtitle</xmlatt> and, when set to "yes", the value of the
+    <xmlelement>navtitle</xmlelement> element must be used.<draft-comment author="Kristen Eberlein"
+    time="29 January 2014">I'm a little at a loss by the final sentence. I think it could be
+    simplified as " If a <xmlelement>topicref</xmlelement> element contains both a
+     <xmlelement>navtitle</xmlelement> child element and a <xmlatt>navtitle</xmlatt> attribute, and
+    the <xmlatt>locktitle</xmlatt> attribute is set to "yes", the value of the
+     <xmlelement>navtitle</xmlelement> element must be used."</draft-comment></p>
+  <p>A TOC node is generated for every <xmlelement>topicref</xmlelement> element that references a
+   topic or specifies a navigation title, except in the following cases:</p>
+  <ul id="ul_8477b748-2748-45c3-b8ca-df776f1b536d">
+   <li>The <xmlatt>processing-role</xmlatt> attribute that is specified on the
+     <xmlelement>topicref</xmlelement> element or an ancestor element is set to
+    "resource-only".</li>
+   <li>The <xmlatt>print</xmlatt> attribute is specified on the <xmlelement>topicref</xmlelement>
+    element or an ancestor element, and the current processing does not match the value set by the
+     <xmlatt>print</xmlatt> attribute. For example, <codeph>print="printonly"</codeph> and the
+    output format is XHTML-based, or <codeph>print="no"</codeph> and the output format is PDF.</li>
+   <li>Conditional processing is used to filter out the node or an ancestor node.</li>
+   <li>There is no information from which a TOC entry can be constructed; there is no<xmlatt>
+     href</xmlatt> attribute or <xmlatt>navtitle</xmlatt> attribute or
+     <xmlelement>navtitle</xmlelement> element.</li>
+   <li>The node is a <xmlelement>topicgroup</xmlelement> element.</li>
+  </ul>
+  <p>To suppress a <xmlelement>topicref</xmlelement> element from appearing in the TOC, set the
+    <xmlatt>toc</xmlatt> attribute to "no". The value of the <xmlatt>toc</xmlatt> attribute cascades
+   to child <xmlelement>topicref</xmlelement> elements, so if <xmlatt>toc</xmlatt> is set to "no" on
+   a particular <xmlelement>topicref</xmlelement>, all children of the
+    <xmlelement>topicref</xmlelement> element are also excluded from the TOC. If a child
+    <xmlelement>topicref</xmlelement> overrides the cascading operation by specifying
+    <codeph>@toc="yes"</codeph>, then the node that specifies <codeph>@toc="yes"</codeph> appears in
+   the TOC (minus the intermediate nodes that set <xmlatt>toc</xmlatt> to "no").</p>
+ </conbody>
+</concept>
