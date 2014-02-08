@@ -54,7 +54,7 @@
       <title>Example: Using multiple <xmlelement>ditavalref</xmlelement> elements to create multiple
         branch copies</title>
       <p>Consider the following DITA map which contains a branch with three peer
-          <xmlelement>ditavalref</xmlelement> elements;  two of the
+          <xmlelement>ditavalref</xmlelement> elements; two of the
           <xmlelement>ditavalref</xmlelement> elements contain sub-elements that specify how
         effective resource names should be constructed:</p>
       <fig>
@@ -62,7 +62,7 @@
         <codeblock>
 &lt;map>
   &lt;topicref href="intro.dita"/>
-  <b>&lt;-- Begining of installing branch --></b>
+  <b>&lt;!-- Begining of installing branch --!></b>
   &lt;topicref href="install.dita">
     &lt;ditavalref href="win.ditaval"/>
     &lt;ditavalref href="mac.ditaval">
@@ -73,12 +73,10 @@
     &lt;/ditavalref>
     &lt;topicref href="do-stuff.dita">
       &lt;topicref href="mac-specific-stuff.dita" platform="mac"/>
-      &lt;!-- more topics and nested branches -->
     &lt;/topicref>
-    <b>&lt;-- End of installing branch --></b>
+    <b>&lt;!-- End of installing branch --!></b>
     &lt;topicref href="cleanup.dita"/>
   &lt;/topicref>
-  &lt;!-- Several chapters worth of other material -->
 &lt;/map>
 </codeblock>
       </fig>
@@ -90,6 +88,14 @@
   &lt;prop att="platform" val="linux" action="exclude"/>
 &lt;/val></codeblock>
       </fig>
+      <draft-comment author="Kristen Eberlein" time="8 February 2014">Jarno Elvirta suggests that we
+        change the DITAVAL file to the
+        following:<codeblock>&lt;val>
+  &lt;prop att="platform" val="win" action="include"/>
+  &lt;prop att="platform" action="exclude"/>
+&lt;/val></codeblock>He
+        thinks that this would height the fact that everyone other than the one value is excluded.
+        Same for the other DITAVAL files.</draft-comment>
       <fig>
         <title>Contents of <filepath>mac.ditaval</filepath></title>
         <codeblock>&lt;val>

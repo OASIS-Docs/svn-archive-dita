@@ -48,12 +48,12 @@ DITAVAL file</title>
                         <li>The image <filepath>endflag.jpg</filepath> is placed at the end of the
                            element.</li>
                         <li>The element gets a background color of blue.</li>
-                        <li>The text in the element appears in yellow, and is underlined.</li>
+                        <li>The text in the element appears in yellow; the text is underlined.</li>
                      </ul></li>
                   <li>Elements marked with are flagged with the default revision flags,
                      which are implementation dependent.</li>
-                  <li>When there are conflicts - such as if an element is marked with
-                        <codeph>product="MyProd YourProd"</codeph> - it will be flagged with a
+                  <li>When there are conflicts, for example,  if an element is marked with
+                        <codeph>product="MyProd YourProd"</codeph>, it will be flagged with a
                      background color of red.</li>
                </ul></p>
 </fig><fig><title>DITAVAL file that overrides the default "include"
@@ -65,22 +65,24 @@ action</title>
    &lt;prop action="include" att="product" val="productA"/>
    &lt;prop action="include" att="product" val="productB"/>
 &lt;/val></codeblock>
-<p>This simple DITAVAL file ditaval performs the following actions:<ul>
-<li>The first <xmlelement>prop</xmlelement> element does not specify an attribute, which sets a
-                     default action of "exclude" for every prop value. This means that, by default,
-                     any property value not otherwise defined in this file evaluates to "exclude".
-                     Note that this same behavior can be limited to a single attribute; the
-                     following <xmlelement>prop</xmlelement> element sets a default action of
+<p>This simple DITAVAL file performs the following actions:<ul>
+                  <li>The first <xmlelement>prop</xmlelement> element does not specify an attribute,
+                     which sets a default action of "exclude" for every prop value. This means that,
+                     by default, any property value not otherwise defined in this file evaluates to
+                     "exclude". Note that this same behavior can be limited to a single attribute;
+                     the following <xmlelement>prop</xmlelement> element sets a default action of
                      "exclude" for all properties specified on the platform attribute:
                         <codeph>&lt;prop action="exclude" <ph rev="DITA1.2-errata"
                            >att="platform"</ph>/></codeph></li>
-<li>The second and third <xmlelement>prop</xmlelement> elements set an action of "include" for two
-                     values on the <xmlatt>audience</xmlatt> attribute. All other values on the
-                        <xmlatt>audience</xmlatt> attribute still evaluate to "exclude".</li>
-<li>The fourth and fifth <xmlelement>prop</xmlelement> elements set an action of "include" for two
-                     values on the <xmlatt>product</xmlatt> attribute. All other values on the
-                        <xmlatt>product</xmlatt> attribute still evaluate to "exclude".</li>
-</ul></p>
+                  <li>The second and third <xmlelement>prop</xmlelement> elements set an action of
+                     "include" for two values on the <xmlatt>audience</xmlatt> attribute. All other
+                     values on the <xmlatt>audience</xmlatt> attribute still evaluate to
+                     "exclude".</li>
+                  <li>The fourth and fifth <xmlelement>prop</xmlelement> elements set an action of
+                     "include" for two values on the <xmlatt>product</xmlatt> attribute. All other
+                     values on the <xmlatt>product</xmlatt> attribute still evaluate to
+                     "exclude".</li>
+               </ul></p>
 </fig>
    <fig rev="DITA1.3 proposal-13056">
             <title>DITAVAL with conditions for groups</title>
@@ -99,7 +101,7 @@ action</title>
                      of "exclude" for values within any appserver() group inside of the
                         <xmlatt>product</xmlatt> attribute.</li>
                   <li>The second <xmlelement>prop</xmlelement> element sets "mySERVER" to include;
-                     this applies whether mySERVER appears alone in the <xmlatt>product</xmlatt>
+                     this applies whether "mySERVER" appears alone in the <xmlatt>product</xmlatt>
                      attribute (<codeph>product="mySERVER"</codeph>) or inside of any group
                         (<codeph>product="appserver(mySERVER)"</codeph> or
                         <codeph>product="otherGroup(mySERVER)"</codeph>).</li>
@@ -116,7 +118,7 @@ action</title>
                </ul></p>
             <p>Remember that with groups, if all values inside of a single group evaluate to
                "exclude", that is equivalent to an entire attribute evaluating to "exclude", which
-               results in the removal of the content. Using this sample DITAVAL:<ul>
+               results in the removal of the content. Using the above sample DITAVAL:<ul>
                   <li><codeph>&lt;p product="appserver"></codeph> is filtered out, because this
                      value is excluded.</li>
                   <li><codeph>&lt;p product="appserver(A B)"></codeph> is filtered out, because
