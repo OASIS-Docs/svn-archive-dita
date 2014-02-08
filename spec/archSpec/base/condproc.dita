@@ -86,7 +86,8 @@
                     <dd>
                         <p>The product attribute takes a space-delimited list of values, which may
                             or might or might not match the value of the prodname element in the
-                            prolog. <ph conref="#condproc/groupdefn"/></p>
+                            prolog. <ph conref="../../common/conref_file.dita#reuse_file/groupdefn"
+                            /></p>
                     </dd>
                 </dlentry>
                 <dlentry conref="../../common/conref_file.dita#reuse_file/deliveryTarget">
@@ -106,7 +107,7 @@
                         for the topic metadata. <p>The attribute takes a space-delimited list of
                             values, which might or might not match the values of
                                 <xmlelement>othermeta</xmlelement> elements in the prolog. <ph
-                                conref="#condproc/groupdefn"/>
+                                conref="../../common/conref_file.dita#reuse_file/groupdefn"/>
                             <ph rev="DITA1.3 proposal-13056">The grouping syntax matches the
                                 original <xmlatt>otherprops</xmlatt> grouping syntax defined in DITA
                                 1.0 and 1.1. That usage was reserved exclusively for
@@ -284,26 +285,27 @@ product="database(a b c) appserver(APPNAME)"</codeblock></p>
                 <codeblock conref="#condproc/groupcodesample"/></p>
             <p rev="DITA1.3 proposal-13056">If a publisher decides to exclude the application server
                 mySERVER, then the appserver() group evaluates to exclude. This may be done by
-                setting product="mySERVER" to exclude <i>or</i> by setting appserver="mySERVER" to
-                exclude. This means the step should be excluded, regardless of how the values "ABC"
-                or "dbOtherName" evaluate. If a rule is specified for both product="mySERVER" and
-                appserver="mySERVER", the rule for the more specific group name "appserver" takes
-                precedence.</p>
+                setting <codeph>product="mySERVER"</codeph> to exclude <i>or</i> by setting
+                    <codeph>appserver="mySERVER"</codeph> to exclude. This means the step should be
+                excluded, regardless of how the values "ABC" or "dbOtherName" evaluate. If a rule is
+                specified for both <codeph>product="mySERVER"</codeph> and
+                    <codeph>appserver="mySERVER"</codeph>, the rule for the more specific group name
+                "appserver" takes precedence.</p>
             <p rev="DITA1.3 proposal-13056">Similarly, if both "ABC" and "dbOtherName" evaluate to exclude,
                 then the database() group evaluates to exclude and the element should be excluded
                 regardless of how the "mySERVER" value is set.</p>
-            <p rev="DITA1.3 proposal-13056">In more advanced usage, a DITAVAL may be used to specify a rule
-                for a group name. For example, an author could create a DITAVAL rule that sets
-                    <codeph>product="database"</codeph> to "exclude". This is equivalent to setting
-                a default of "exclude" for any value in a database group (it would also exclude the
-                more common usage of "database" as a single token within the product attribute).
-                Thus when the token "myDB" appears in a database() group within the product
-                attribute, the full precedence for determining whether to include or exclude the
-                value is as follows: <ol>
-                    <li>Check for a DITAVAL rule for database="myDB"</li>
-                    <li>Check for a DITAVAL rule for product="myDB"</li>
-                    <li>Check for a DITAVAL rule for product="database" (default for the database
-                        group)</li>
+            <p rev="DITA1.3 proposal-13056">In more advanced usage, a DITAVAL can be used to specify
+                a rule for a group name. For example, an author could create a DITAVAL rule that
+                sets <codeph>product="database"</codeph> to "exclude". This is equivalent to setting
+                a default of "exclude" for any value in a database group; it would also exclude the
+                more common usage of "database" as a single token within the product attribute. Thus
+                when the token "myDB" appears in a database() group within the
+                    <xmlatt>product</xmlatt> attribute, the full precedence for determining whether
+                to include or exclude the value is as follows: <ol>
+                    <li>Check for a DITAVAL rule for <codeph>database="myDB"</codeph></li>
+                    <li>Check for a DITAVAL rule for <codeph>product="myDB"</codeph></li>
+                    <li>Check for a DITAVAL rule for <codeph>product="database"</codeph> (default
+                        for the database group)</li>
                     <li>Check for a DITAVAL rule for "product" (default for the product
                         attribute)</li>
                     <li>Check for a default rule for all conditions</li>
@@ -313,14 +315,17 @@ product="database(a b c) appserver(APPNAME)"</codeblock></p>
         <section id="flaglogic">
             <title>Flagging logic</title>
             <p>When deciding whether to flag a particular element, a processor should evaluate each
-                value. Wherever a value that has been set as flagged appears in its attribute (for
-                example, audience="administrator") the process should add the flag. When multiple
-                flags apply to a single element, multiple flags should be rendered, typically in the
-                order they are encountered.</p>
-            <p>Flagging could be done using text (for example, bold text against a colored
+                value. Wherever an attribute value that has been set as flagged appears (for
+                example, <codeph>audience="administrator"</codeph>), the processor should add the
+                flag. When multiple flags apply to a single element, multiple flags should be
+                rendered, typically in the order that they are encountered.</p>
+            <p>Flagging might be done using text (for example, bold text against a colored
                 background) or using images. When the same element evaluates as both flagged and
-                filtered (for example, flagged because of an audience attribute value and filtered
-                because of its product attribute values), the element should be filtered.</p>
+                filtered (for example, flagged because of a value for the <xmlatt>audience </xmlatt>
+                attribute and filtered because of a value for the <xmlatt>product</xmlatt> attribute
+                value), the element should be filtered.<draft-comment author="Kristen Eberlein"
+                    time="8 February 2014">Should such a element also be flagged if it is evaluated
+                    to being included?</draft-comment></p>
         </section>
     </conbody>
 </concept>

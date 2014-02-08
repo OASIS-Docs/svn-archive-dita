@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE concept PUBLIC "-//OASIS//DTD DITA Concept//EN" "concept.dtd">
+<concept id="evaluating-conditional-processing-attributes">
+ <title>Evaluating conditional processing attributes</title>
+ <shortdesc/>
+ <conbody>
+  <p>At processing time, a DITAVAL conditional-processing profile can be used to specify values that
+   you want to include, exclude, or flag. </p>
+  <p>For example, a publisher might want to flag information that applies to administrators, and to
+   exclude information that applies to the extended product. The following conditional processing
+   profile could work in conjunction with the DITA source in figure <xref
+    href="#condproc/basic-DITA-source" format="dita"/> to accomplish
+   that:<codeblock>&lt;val>
+  &lt;prop att="audience" val="administrator" action="flag">
+    &lt;startflag>&lt;alt-text>ADMIN&lt;/alt-text>&lt;/startflag>
+  &lt;/prop>
+  &lt;prop att="product" val="extendedprod" action="exclude"/>
+&lt;/val></codeblock></p>
+  <p>At output time, the paragraph is flagged, and the first list item is excluded (since it applies
+   to extendedprod). The second list item is still included; even though it does apply to
+   extendedprod, it also applies to basicprod, which was not excluded.</p>
+  <p>The result should look something like the following: <fig>
+    <p><b>ADMIN</b> Set the configuration options: <ul>
+      <li>Set your blink rate</li>
+      <li>Do some other stuff </li>
+      <li>Do a special thing for Linux</li>
+     </ul></p>
+   </fig></p>
+  <p rev="DITA1.3 proposal-13056">If a conditional processing attribute is set to an empty value,
+   for example, <codeph>product=""</codeph>, this is equivalent to an unspecified attribute. An
+   empty group within an attribute is equivalent to an unspecified group. For example,
+    <codeph>product="database()"</codeph> is equivalent to <codeph>product=""</codeph>, and
+    <codeph>product="database() A"</codeph> is equivalent to <codeph>product="A"</codeph>.</p>
+  <p rev="DITA1.3 proposal-13056">If two groups of the same name exist on different attributes, each
+   group will evaluate the same way. Subject schemes can be used to define the same group name
+   differently for two different attributes, but for the purposes of DITAVAL filtering or flagging,
+   there is no way to distinguish. If there is a need to distinguish between a similarly named group
+   on different attributes, the best practice is to use more specific group names such as
+   platformGroupname and productGroupname. Alternatively, DITAVAL rules can be specified based on
+   the attribute name rather than the group name.<draft-comment author="Kristen Eberlein"
+    time="8 February 2014">We need to clarify the wording here. "each group will evaluate the same
+    way"? "there is no way to distinguish"? These phrases are unclear.</draft-comment></p>
+  <p rev="DITA1.3 proposal-13056">If the same group name is used in different attributes, a complex
+   scenario could be created where different defaults are specified for different attributes, with
+   no rule set for a group or individual value. In this case a value might end up evaluating
+   differently in the different attributes. For example, a DITAVAL can set a default of "exclude"
+   for <xmlatt>platform</xmlatt> and a default of "include" for <xmlatt>product</xmlatt>. If no
+   rules are specified for group oddgroup(), or for the value <codeph>oddgroup="edgecase"</codeph>,
+   the attribute <codeph>platform="oddgroup(edgecase)"</codeph> will evaluate to "exclude" while
+    <codeph>product="oddgroup(edgecase)"</codeph> will resolve to "include".</p>
+  <draft-comment author="Kristen Eberlein" time="8 February 2014">We need to clarify the wording
+   here. "Might end up evaluating"?</draft-comment>
+ </conbody>
+</concept>

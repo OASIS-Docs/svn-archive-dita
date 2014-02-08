@@ -1,0 +1,100 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE concept PUBLIC "-//OASIS//DTD DITA Concept//EN" "concept.dtd">
+<concept id="conditional-processing-attributes-and-metadata-elements">
+ <title>Conditional processing attributes and metadata elements</title>
+ <shortdesc/>
+ <conbody>
+  <draft-comment author="Kristen Eberlein" time="8 February 2014">Should this be a separate topic?
+   What really is the focus -- a lot of the content really focuses on the coordination of attributes
+   and elements ...? How should this content connect with that in the "Conditional processing
+   attributes" topic in the "Markup" section?</draft-comment>
+  <p>Audience, platform, and product metadata can be expressed in two ways:<ul>
+    <li>Using attributes on the <xmlelement>topic</xmlelement> or <xmlelement>topicref</xmlelement>
+     element</li>
+    <li>Using elements within the <xmlelement>prolog</xmlelement> element (topics) or
+      <xmlelement>topicmeta</xmlelement> element (maps)</li>
+   </ul></p>
+  <p>While the metadata elements are more expressive, the meaning of the values is the same, and can
+   be used in coordination. For example, the prolog elements can fully define the audiences for a
+   topic, and then metadata attributes can be used within the content to identify parts that apply
+   to only some of those audiences.<draft-comment author="Kristen Eberlein" time="8 February 2014"
+    >Do we want to provide an example of this? While this material has been in the spec for a long
+    time, I've never seen DITA content that actually coordinated the attributes and
+    elements.</draft-comment></p>
+  <draft-comment author="robander" rev="proposal-13056">Deb's review pointed out that the attribute
+   descriptions below are very inconsistent in their style / wording. This wording goes back to DITA
+   1.2 or earlier, but should be cleaned up when integrating the new material..</draft-comment>
+  <dl>
+   <dlentry>
+    <dt><xmlatt>audience</xmlatt></dt>
+    <dd>The values in the <xmlatt>audience</xmlatt> attribute can be used to reference a more
+     complete description of an audience in an <xmlelement>audience</xmlelement> element. Use the
+     name of the audience in the <xmlelement>audience</xmlelement> element when referring to the
+     same audience in an <xmlatt>audience</xmlatt> attribute.<p>The <xmlatt>audience</xmlatt>
+      attribute takes a space-delimited list of values, which might or might not match the name
+      value of any <xmlelement>audience</xmlelement> elements. <ph
+       conref="../../common/conref_file.dita#reuse_file/groupdefn" rev="DITA1.3 proposal-13056"
+      /></p>
+    </dd>
+   </dlentry>
+   <dlentry>
+    <dt><xmlatt>platform</xmlatt></dt>
+    <dd>The platform might be the operating system, hardware, or other environment. This attribute
+     is equivalent to the <xmlelement>platform</xmlelement> element for the topic metadata.</dd>
+    <dd>
+     <p>The <xmlatt>platform</xmlatt> attribute takes a space-delimited list of values, which might
+      or might not match the content of a <xmlelement>platform</xmlelement> element in the prolog.
+       <ph conref="../../common/conref_file.dita#reuse_file/groupdefn" rev="DITA1.3 proposal-13056"
+      /></p>
+    </dd>
+   </dlentry>
+   <dlentry>
+    <dt><xmlatt>product</xmlatt></dt>
+    <dd>The product or component name, version, brand, or internal code or number. This attribute is
+     equivalent to the <xmlelement>prodinfo</xmlelement> element for the topic metadata.</dd>
+    <dd>
+     <p>The product attribute takes a space-delimited list of values, which may or might or might
+      not match the value of the prodname element in the prolog. <ph
+       conref="../../common/conref_file.dita#reuse_file/groupdefn"/></p>
+    </dd>
+   </dlentry>
+   <dlentry conref="../../common/conref_file.dita#reuse_file/deliveryTarget">
+    <dt/>
+    <dd/>
+   </dlentry>
+   <dlentry>
+    <dt><xmlatt>rev</xmlatt></dt>
+    <dd>The identifier for the revision level. For example, if a paragraph was changed or added
+     during revision 1.1, the <xmlatt>rev</xmlatt> attribute might contain the value "1.1". </dd>
+   </dlentry>
+   <dlentry>
+    <dt><xmlatt>otherprops</xmlatt></dt>
+    <dd>A catch-all for metadata qualification values about the content. This attribute is
+     equivalent to the <xmlelement>othermeta</xmlelement> element for the topic metadata. <p>The
+      attribute takes a space-delimited list of values, which might or might not match the values of
+       <xmlelement>othermeta</xmlelement> elements in the prolog. <ph
+       conref="../../common/conref_file.dita#reuse_file/groupdefn"/>
+      <ph rev="DITA1.3 proposal-13056">The grouping syntax matches the original
+        <xmlatt>otherprops</xmlatt> grouping syntax defined in DITA 1.0 and 1.1. That usage was
+       reserved exclusively for <xmlatt>otherprops</xmlatt>; it was deprecated in DITA
+      1.2.</ph></p><draft-comment author="robander" rev="proposal-13056">Removed these paragraphs
+      from 1.2: <p>For example, a simple otherprops value list: <codeph>&lt;codeblock
+        otherprops="java cpp"></codeph></p><p><draft-comment>MP: deprecated grouped value syntax per
+        TC meeting 2007/01/02</draft-comment>The attribute <term>may</term> take labeled groups of
+       values as for @props. Processors <term>may</term> treat such values as equivalent to @props
+       or they <term>may</term> treat such values as simple strings. The use of labeled groups in
+       @otherprops is deprecated in favor of using specializations of @props. Processors
+        <term>should</term> clearly document how they treat grouped @otherprops values. See <xref
+        href="attributegeneralize.dita#attributegeneralize" format="dita"/> for details on
+       generalized @props attribute values.</p></draft-comment>
+    </dd>
+   </dlentry>
+   <dlentry>
+    <dt><xmlatt>props</xmlatt></dt>
+    <dd>A generic attribute for conditional processing values. Starting with DITA 1.1, the
+      <xmlatt>props</xmlatt> attribute can be specialized to create new conditional processing
+     attributes. <ph>See <xref href="attributegeneralize.dita"/>.</ph></dd>
+   </dlentry>
+  </dl>
+ </conbody>
+</concept>
