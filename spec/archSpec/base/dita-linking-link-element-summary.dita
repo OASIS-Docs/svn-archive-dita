@@ -3,9 +3,9 @@
  "concept.dtd">
 <concept id="dita-linking-link-element-summary" xml:lang="en-us">
  <title>Summary of addressing elements</title>
- <shortdesc>This topic contains a table of DITA elements that may be used to link to or address
-  other items. The table describes how and why each element uses the addressing mechanism, rather
-  than defining the element itself.</shortdesc>
+ <shortdesc>This topic summarizes DITA elements that can be used to link to or address other items.
+  The table describes how and why each element uses the addressing mechanism, rather than defining
+  the element itself.</shortdesc>
  <conbody>
   <table frame="all">
    <title>DITA addressing elements</title>
@@ -14,24 +14,24 @@
     <colspec colname="c2" colnum="2"/>
     <thead>
      <row>
-      <entry>Base element type</entry>
+      <entry>Element</entry>
       <entry>Description and notes</entry>
      </row>
     </thead>
     <tbody>
      <row>
-      <entry>topicref</entry>
+      <entry><xmlelement>topicref</xmlelement></entry>
       <entry>Establishes a relationship between the containing map and another map, DITA topic, or
-       non-DITA resource when @href or @keyref is specified. When @processing-role is
-       "resource-only", establishes a dependency on the target resource but does not contribute to
-       the navigation tree. May establish additional relationships between the referenced resource
-       and other resources in the navigation hierarchy as determined by the values of the
-       @collection-type attribute. By default, these additional relationships are bi-directional.
-       The directionality of additional relationships can be controlled using the @linking
-       attribute. </entry>
+       non-DITA resource when the <xmlatt>href</xmlatt> or <xmlatt>keyref </xmlatt> attribute is
+       specified. When <xmlatt>processing-role</xmlatt> is set to "resource-only", it establishes a
+       dependency on the target resource but does not contribute to the navigation tree. Might
+       establish additional relationships between the referenced resource and other resources in the
+       navigation hierarchy as determined by the values of the <xmlatt>collection-type</xmlatt>
+       attribute. By default, these additional relationships are bi-directional. The directionality
+       of additional relationships can be controlled using the <xmlatt>linking</xmlatt> attribute. </entry>
      </row>
      <row>
-      <entry>reltable</entry>
+      <entry><xmlelement>reltable</xmlelement></entry>
       <entry>Establishes relations of a specific type (as defined by the relationship table) among
        topicref-linked resources where each row in the table establishes a single set of
        relationships among the topicref-linked resources in each cell of the row. Relationships
@@ -39,104 +39,106 @@
        map.</entry>
      </row>
      <row>
-      <entry>navref</entry>
+      <entry><xmlelement>navref</xmlelement></entry>
       <entry>Establishes a map-to-map relationship where the integration of the referenced map's
        navigation structure is deferred. The referenced map is processed independently from the
-       referencing map and does not contribute to the referencing map's key space.</entry>
+       referencing map and does not contribute to the key space of the referencing map.</entry>
      </row>
      <row>
-      <entry>link</entry>
-      <entry>Establishes a link from its containing topic to another resource. Any &lt;link&gt;
-       element within a topic can be functionally replaced by the equivalent link defined in a
-       relationship table. Likewise, topic-to-topic links defined by relationship tables can be
-       replaced by the equivalent set of &lt;link&gt; elements in the topics involved.</entry>
+      <entry><xmlelement>link</xmlelement></entry>
+      <entry>Establishes a link from its containing topic to another resource. Any
+        <xmlelement>link</xmlelement> element within a topic can be functionally replaced by the
+       equivalent link defined in a relationship table. Likewise, topic-to-topic links defined by
+       relationship tables can be replaced by the equivalent set of <xmlelement>link</xmlelement>
+       elements in the topics involved.</entry>
      </row>
      <row>
-      <entry>xref</entry>
-      <entry>Establishes a navigation link from a topic's abstract or body to another DITA element
-       or non-DITA resource.</entry>
+      <entry><xmlelement>xref</xmlelement></entry>
+      <entry>Establishes a navigation link from a topic abstract or body to another DITA element or
+       non-DITA resource.</entry>
      </row>
      <row>
-      <entry>image</entry>
-      <entry>Links to an image for display at the point of reference.</entry>
+      <entry><xmlelement>image</xmlelement></entry>
+      <entry>Links to an image that should be displayed at the point of reference.</entry>
      </row>
      <row>
-      <entry>object</entry>
-      <entry>Links to a media object for display at the point of reference.</entry>
+      <entry><xmlelement>object</xmlelement></entry>
+      <entry>Links to a media object that should be displayed at the point of reference.</entry>
      </row>
      <row>
-      <entry>longdescref</entry>
+      <entry><xmlelement>longdescref</xmlelement></entry>
       <entry>Links to a long description for an image or object. Can be used in place of the
-       @longdescref attribute on the parent image or object element.</entry>
+        <xmlatt>longdescref</xmlatt> attribute on the parent image or object element.</entry>
      </row>
      <row>
-      <entry>longquoteref</entry>
-      <entry>Links to the source of a long quotation. Used in place of the @href or @keyref
-       attribute on &lt;lq&gt; and enables use of all the normal link-controlling
-       attributes.</entry>
+      <entry><xmlelement>longquoteref</xmlelement></entry>
+      <entry>Links to the source of a long quotation. Used in place of the <xmlatt>href</xmlatt> or
+        <xmlatt>keyref</xmlatt> attribute on the <xmlelement>lq</xmlelement> element. Enables use of
+       all the normal link-controlling attributes.</entry>
      </row>
      <row>
-      <entry>data-about</entry>
-      <entry>Establishes an explicit relationship between one or more &lt;data&gt; elements and the
-       DITA element or non-DITA resource to which the data applies.</entry>
+      <entry><xmlelement>data-about</xmlelement></entry>
+      <entry>Establishes an explicit relationship between one or more <xmlelement>data</xmlelement>
+       elements and the DITA element or non-DITA resource to which the data applies.</entry>
      </row>
      <row>
-      <entry>Elements that take @keyref but not @href</entry>
-      <entry>Elements that take @keyref but not @href establish navigation links to the referenced
-       DITA element or non-DITA resource when @keyref is specified and the key is bound to a topic,
-       map, or non-DITA resource. If the linking element has empty content and the key definition
-       has a matching subelement in its &lt;topicmeta&gt;, establishes a use-by-reference
-       relationship to the matching element in the key definition. Includes &lt;ph&gt;,
-       &lt;cite&gt;, &lt;keyword&gt;, and &lt;term&gt;.</entry>
+      <entry>Elements that take <xmlatt>keyref</xmlatt> but not <xmlatt>href</xmlatt></entry>
+      <entry>Establishes navigation links to the referenced DITA element or non-DITA resource when
+        <xmlatt>keyref</xmlatt> is specified and the key is bound to a topic, map, or non-DITA
+       resource. If the linking element has empty content and the key definition has a matching
+       subelement in its <xmlelement>topicmeta</xmlelement>, establishes a use-by-reference
+       relationship to the matching element in the key definition. Includes
+        <xmlelement>ph</xmlelement>, <xmlelement>cite</xmlelement>,
+       <xmlelement>keyword</xmlelement>, and <xmlelement>term</xmlelement>.</entry>
      </row>
      <row>
-      <entry>imagemap (utilities domain)</entry>
-      <entry>Enables linking from defined areas overlaid on a graphic. Modeled on the HTML image map
-       facility.</entry>
+      <entry><xmlelement>imagemap</xmlelement> (utilities domain)</entry>
+      <entry>Enables linking from defined areas that are overlaid on a graphic. Modeled on the HTML
+       image map.</entry>
      </row>
      <row>
-      <entry>author</entry>
-      <entry>May link to a resource that represents the author in some way, such as a biographical
-       topic or image.</entry>
+      <entry><xmlelement>author</xmlelement></entry>
+      <entry>Might link to a resource that represents the author, for example, a biographical topic
+       or image.</entry>
      </row>
      <row>
-      <entry>data</entry>
-      <entry>May link to a resource that represents the metadata value in some way.</entry>
+      <entry><xmlelement>data</xmlelement></entry>
+      <entry>Might link to a resource that represents the metadata value.</entry>
      </row>
-     <row>
-      <entry>fragref (programming domain)</entry>
+     <row product="technicalContent">
+      <entry><xmlelement>fragref</xmlelement> (programming domain)</entry>
       <entry>Links to a syntax definition fragment.</entry>
      </row>
      <row>
-      <entry>lq</entry>
-      <entry>May link to the source of the quotation.</entry>
+      <entry><xmlatt>lq</xmlatt></entry>
+      <entry>Might link to the source of the quotation.</entry>
      </row>
      <row>
-      <entry>publisher</entry>
-      <entry>May link to a resource that represents the publisher in some way, such as the
-       Publisher's Web site or a publisher description topic.</entry>
+      <entry><b>publisher</b></entry>
+      <entry>Might link to a resource that represents the publisher, for example, the publisher Web
+       site or a descriptive topic.</entry>
      </row>
      <row>
-      <entry>source</entry>
-      <entry>May link to a description of the source for the topic to which the &lt;source> element
-       applies.</entry>
+      <entry><xmlelement>source</xmlelement></entry>
+      <entry>Might link to a description of the source for the topic.</entry>
+     </row>
+     <row product="technicalContent">
+      <entry><xmlelement>synnoteref</xmlelement> (programming domain)</entry>
+      <entry>Might link to a syntax note.</entry>
      </row>
      <row>
-      <entry>synnoteref (programming domain)</entry>
-      <entry>May link to a syntax note.</entry>
-     </row>
-     <row>
-      <entry>fn</entry>
+      <entry><xmlelement>fn</xmlelement></entry>
       <entry>Establishes a relationship between the content within which the footnote appears and
        the note itself, such that the footnote is an annotation of the content.</entry>
      </row>
-     <row rev="DITA1.3 proposal-13111">
-      <entry>mathmlref (MathML domain)</entry>
-      <entry>Uses a MathML &lt;math> element stored in a non-DITA document by reference.</entry>
+     <row rev="DITA1.3 proposal-13111" product="technicalContent">
+      <entry><xmlelement>mathmlref </xmlelement>(MathML domain)</entry>
+      <entry>References a MathML <xmlelement>math</xmlelement> element that is stored in a non-DITA
+       document.</entry>
      </row>
-     <row rev="DITA1.3 proposal-13119">
-      <entry>svgref (SVG domain)</entry>
-      <entry>Uses an SVG &lt;svg> element stored in a non-DITA document by reference.</entry>
+     <row rev="DITA1.3 proposal-13119" product="technicalContent">
+      <entry><xmlelement>svgref </xmlelement>(SVG domain)</entry>
+      <entry>References an SVG &lt;svg> element that stored in a non-DITA document .</entry>
      </row>
     </tbody>
    </tgroup>
