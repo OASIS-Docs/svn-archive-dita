@@ -1,12 +1,14 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE reference PUBLIC "-//OASIS//DTD DITA Reference//EN" "reference.dtd">
 <reference id="learningObjectMap" rev="DITA1.3 proposal-13111">
-  <title>learningObjectMap</title>
-  <shortdesc>Use a <keyword>learningObjectMap</keyword> to create standalone aggregations of
-    learningContent together with its supporting plan, overview, summary, and assessments, according
-    to the needs identified by the learning goals and objectives. The learningObjectMap references
-    one and only one learningObject. Any topicrefs that occur before the learningObject are intended
-    to be resource-only topicrefs such as key definitions.</shortdesc>
+  <title><xmlelement>learningObjectMap</xmlelement></title>
+  <shortdesc>Use a <xmlelement>learningObjectMap</xmlelement> to create standalone aggregations of
+      <xmlelement>learningContent</xmlelement> together with its supporting plan, overview, summary,
+    and assessments, according to the needs identified by the learning goals and objectives. The
+      <xmlelement>learningObjectMap</xmlelement> references one and only one
+      <xmlelement>learningObject</xmlelement>. Any <xmlelement>topicref</xmlelement> elements that
+    occur before the <xmlelement>learningObject</xmlelement> are intended to be resource-only
+    references such as key definitions.</shortdesc>
   <prolog>
     <metadata>
       <keywords>
@@ -19,8 +21,9 @@
   <refbody>
     <section>
       <title>Description and Semantics</title>
-      <p>The learningObjectMap is a map specialization which supports the DITA Learning and Training
-        Map domain. It is used to aggregate learningContent, together with its supporting files and
+      <p>The <xmlelement>learningObjectMap</xmlelement> is a map specialization which supports the
+        DITA Learning and Training Map domain. It is used to aggregate
+          <xmlelement>learningContent</xmlelement>, together with its supporting files and
         assessments, into a single standalone map type.</p>
     </section>
     <section id="learningObjectMapinheritance" otherprops="inheritance">
@@ -55,136 +58,8 @@
     &lt;/learningObject>
 &lt;/learningObjectMap></codeblock>
     </example>
-    <section id="attributes">
-      <title>Attributes</title>
-      <simpletable id="learningObjectMap_attr" relcolwidth="2* 3* 1* 1* 1*">
-        <sthead>
-          <stentry>Name</stentry>
-          <stentry>Description</stentry>
-          <stentry>Data Type</stentry>
-          <stentry>Default Value</stentry>
-          <stentry>Required?</stentry>
-        </sthead>
-        <!--<strow conref="../common/commonLRdefs.dita#commonLRdefs/title-map"/>-->
-        <strow id="title-map">
-          <stentry>title</stentry>
-          <stentry>An identifying title for the map. May be used or ignored, depending on the
-            capabilities of the display mechanism. Note that beginning with DITA 1.1, the map can
-            include a title element, which is preferred over the title attribute.<indexterm>title
-              attribute</indexterm></stentry>
-          <stentry>CDATA</stentry>
-          <stentry>#IMPLIED</stentry>
-          <stentry>No</stentry>
-        </strow>
-        <!--<strow conref="../common/commonLRdefs.dita#commonLRdefs/id-map"/>-->
-        <strow id="id-map">
-          <stentry>id</stentry>
-          <stentry>Allows an ID to be specified for the map. Note that maps do not require IDs
-            (unlike topics), and the map ID is not included in references to elements within a
-              map.<indexterm id="att-idmap">id
-            attribute<indexterm>map</indexterm></indexterm></stentry>
-          <stentry>ID</stentry>
-          <stentry>#IMPLIED</stentry>
-          <stentry>No</stentry>
-        </strow>
-        <!--<strow conref="../common/commonLRdefs.dita#commonLRdefs/conref-atts"/>-->
-        <strow id="conref-atts">
-          <stentry>conref-atts attribute group (conref, conrefend, conaction, conkeyref)</stentry>
-          <stentry>A set of related attributes; includes all of the attributes described in <xref
-              href="../attributes/id-atts.dita"/>
-            <i>except</i> for the id attribute.</stentry>
-          <stentry/>
-          <stentry/>
-          <stentry/>
-        </strow>
-        <!--<strow conref="../common/commonLRdefs.dita#commonLRdefs/anchorref"/>-->
-        <strow id="anchorref">
-          <stentry>anchorref</stentry>
-          <stentry>Identifies a location within another map file where this map will be
-            anchored at runtime. Resolution of the map is deferred until the final step in the
-            delivery of any rendered content. For example,
-              <codeph>anchorref=&quot;map1.ditamap/a1&quot;</codeph> causes this map to be pulled
-            into the location of the anchor point "a1" inside map1.ditamap when map1.ditamap is
-            rendered for delivery.<indexterm id="att-anchorref">anchorref
-            attribute</indexterm></stentry>
-          <stentry>CDATA</stentry>
-          <stentry>#IMPLIED</stentry>
-          <stentry>No</stentry>
-        </strow>
-        <!--<strow conref="../common/commonLRdefs.dita#commonLRdefs/xmlnsditaarch"/>-->
-        <strow id="xmlnsditaarch">
-          <stentry>xmlns:ditaarch</stentry>
-          <stentry>Declares the default DITA namespace.</stentry>
-          <stentry/>
-          <stentry>"http://dita.​oasis-open.​org/​architecture/​2005/"</stentry>
-          <stentry/>
-        </strow>
-        <!--<strow conref="../common/commonLRdefs.dita#commonLRdefs/DITAArchVersion"/>-->
-        <strow id="DITAArchVersion">
-          <stentry>DITAArchVersion</stentry>
-          <stentry>Designates the version of the architecture that is in use. The default value will
-            increase with each release of DITA.<indexterm id="att-DITAArchVersion">DITAArchVersion
-              attribute</indexterm></stentry>
-          <stentry>CDATA</stentry>
-          <stentry>"1.2"</stentry>
-          <stentry>No</stentry>
-        </strow>
-        <!--<strow conref="../common/commonLRdefs.dita#commonLRdefs/domains/">-->
-        <strow id="domains">
-          <stentry>domains</stentry>
-          <stentry>Indicates the specialized domains that are included in the DTD or Schema. This
-            value will differ depending on what domains are included in the current DTD or
-              Schema.<indexterm>domains attribute</indexterm></stentry>
-          <stentry>CDATA</stentry>
-          <stentry><i>Varies based on the DTD or Schema; a sample value is "(topic ui-d) (topic
-              hi-d) (topic pr-d) (topic sw-d) (topic ut-d) (topic indexing-d)"</i></stentry>
-          <stentry>No</stentry>
-        </strow>
-        <!--<strow conref="../common/commonLRdefs.dita#commonLRdefs/topicref-atts"/>-->
-        <strow id="topicref-atts">
-          <stentry>topicref-atts attribute group (collection-type, processing-role, type, scope,
-            locktitle, format, linking, toc, print, search, chunk)</stentry>
-          <stentry>A set of related attributes. See <xref href="../attributes/topicref-atts.dita"/>.</stentry>
-          <stentry/>
-          <stentry/>
-          <stentry/>
-        </strow>
-        <!--<strow conref="../common/commonLRdefs.dita#commonLRdefs/select-atts"/>-->
-        <strow id="select-atts">
-          <stentry>select-atts attribute group (props, base, platform, product, audience,
-            otherprops, importance, rev, status)</stentry>
-          <stentry>A set of related attributes, described in <xref href="../attributes/select-atts.dita"
-            /></stentry>
-          <stentry/>
-          <stentry/>
-          <stentry/>
-        </strow>
-        <!--<strow conref="../common/commonLRdefs.dita#commonLRdefs/localization-atts"/>-->
-        <strow id="localization-atts">
-          <stentry>localization-atts attribute group (translate, xml:lang, dir)</stentry>
-          <stentry>A set of related attributes, described in <xref href="../attributes/localization-atts.dita"/>. </stentry>
-          <stentry/>
-          <stentry/>
-          <stentry/>
-        </strow>
-        <!--<strow conref="../common/commonLRdefs.dita#commonLRdefs/global-atts"/>-->
-        <strow id="global-atts">
-          <stentry>global-atts attribute group (xtrf, xtrc)</stentry>
-          <stentry>A set of related attributes, described in <xref href="../attributes/global-atts.dita"
-            /></stentry>
-          <stentry/>
-          <stentry/>
-          <stentry/>
-        </strow>
-        <!--<strow conref="../common/commonLRdefs.dita#commonLRdefs/classandout"/>-->
-        <strow id="classandout">
-          <stentry>class, outputclass</stentry>
-          <stentry>Common attributes described in <xref href="../attributes/othercommon.dita"/></stentry>
-          <stentry/>
-          <stentry/>
-          <stentry/>
-        </strow>
-      </simpletable>
-    </section>
+    <section id="attributes"><title>Attributes</title><sectiondiv
+        conref="../../common/conref-attribute.dita#conref-attribute/all-map-attributes"
+      /><!--<simpletable id="learningObjectMap_attr" relcolwidth="2* 3* 1* 1* 1*"><sthead><stentry>Name</stentry><stentry>Description</stentry><stentry>Data Type</stentry><stentry>Default Value</stentry><stentry>Required?</stentry></sthead><strow id="title-map"><stentry>title</stentry><stentry>An identifying title for the map. May be used or ignored, depending on the capabilities of the display mechanism. Note that beginning with DITA 1.1, the map can include a title element, which is preferred over the title attribute.<indexterm>title attribute</indexterm></stentry><stentry>CDATA</stentry><stentry>#IMPLIED</stentry><stentry>No</stentry></strow><strow id="id-map"><stentry>id</stentry><stentry>Allows an ID to be specified for the map. Note that maps do not require IDs (unlike topics), and the map ID is not included in references to elements within a map.<indexterm id="att-idmap">id attribute<indexterm>map</indexterm></indexterm></stentry><stentry>ID</stentry><stentry>#IMPLIED</stentry><stentry>No</stentry></strow><strow id="conref-atts"><stentry>conref-atts attribute group (conref, conrefend, conaction, conkeyref)</stentry><stentry>A set of related attributes; includes all of the attributes described in <xref href="../attributes/id-atts.dita"/> <i>except</i> for the id attribute.</stentry><stentry/><stentry/><stentry/></strow><strow id="anchorref"><stentry>anchorref</stentry><stentry>Identifies a location within another map file where this map will be anchored at runtime. Resolution of the map is deferred until the final step in the delivery of any rendered content. For example, <codeph>anchorref=&quot;map1.ditamap/a1&quot;</codeph> causes this map to be pulled into the location of the anchor point "a1" inside map1.ditamap when map1.ditamap is rendered for delivery.<indexterm id="att-anchorref">anchorref attribute</indexterm></stentry><stentry>CDATA</stentry><stentry>#IMPLIED</stentry><stentry>No</stentry></strow><strow id="xmlnsditaarch"><stentry>xmlns:ditaarch</stentry><stentry>Declares the default DITA namespace.</stentry><stentry/><stentry>"http://dita.​oasis-open.​org/​architecture/​2005/"</stentry><stentry/></strow><strow id="DITAArchVersion"><stentry>DITAArchVersion</stentry><stentry>Designates the version of the architecture that is in use. The default value will increase with each release of DITA.<indexterm id="att-DITAArchVersion">DITAArchVersion attribute</indexterm></stentry><stentry>CDATA</stentry><stentry>"1.2"</stentry><stentry>No</stentry></strow><strow id="domains"><stentry>domains</stentry><stentry>Indicates the specialized domains that are included in the DTD or Schema. This value will differ depending on what domains are included in the current DTD or Schema.<indexterm>domains attribute</indexterm></stentry><stentry>CDATA</stentry><stentry><i>Varies based on the DTD or Schema; a sample value is "(topic ui-d) (topic hi-d) (topic pr-d) (topic sw-d) (topic ut-d) (topic indexing-d)"</i></stentry><stentry>No</stentry></strow><strow id="topicref-atts"><stentry>topicref-atts attribute group (collection-type, processing-role, type, scope, locktitle, format, linking, toc, print, search, chunk)</stentry><stentry>A set of related attributes. See <xref href="../attributes/topicref-atts.dita"/>.</stentry><stentry/><stentry/><stentry/></strow><strow id="select-atts"><stentry>select-atts attribute group (props, base, platform, product, audience, otherprops, importance, rev, status)</stentry><stentry>A set of related attributes, described in <xref href="../attributes/select-atts.dita"/></stentry><stentry/><stentry/><stentry/></strow><strow id="localization-atts"><stentry>localization-atts attribute group (translate, xml:lang, dir)</stentry><stentry>A set of related attributes, described in <xref href="../attributes/localization-atts.dita"/>. </stentry><stentry/><stentry/><stentry/></strow><strow id="global-atts"><stentry>global-atts attribute group (xtrf, xtrc)</stentry><stentry>A set of related attributes, described in <xref href="../attributes/global-atts.dita"/></stentry><stentry/><stentry/><stentry/></strow><strow id="classandout"><stentry>class, outputclass</stentry><stentry>Common attributes described in <xref href="../attributes/othercommon.dita"/></stentry><stentry/><stentry/><stentry/></strow></simpletable>--></section>
   </refbody>
 </reference>
