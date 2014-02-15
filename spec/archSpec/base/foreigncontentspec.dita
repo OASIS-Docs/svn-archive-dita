@@ -2,35 +2,36 @@
 <!DOCTYPE concept PUBLIC "-//OASIS//DTD DITA Concept//EN" "concept.dtd">
 <concept id="concept-1" xml:lang="en-us">
   <title>Specializing foreign or unknown content</title>
-  <shortdesc>Specializing the &lt;foreign&gt; or &lt;unknown&gt; element is an open extension to
-    DITA for the purpose of incorporating standard vocabularies for non-textual content, such as
-    MathML and SVG, <ph rev="DITA1.3 proposal-13119">as markup within DITA documents.</ph>These elements <keyword>should
-      not</keyword> be used to include textual content or metadata in DITA documents except where
-    such content acts as an example or display, rather than as the primary content of a
-    topic.</shortdesc>
+  <shortdesc>Specializing the <xmlelement>foreign</xmlelement> or <xmlelement>unknown</xmlelement>
+    element is an open extension to DITA for the purpose of incorporating standard vocabularies for
+    non-textual content, such as MathML and SVG, <ph rev="DITA1.3 proposal-13119">as markup within
+      DITA documents.</ph> These elements should not be used to include textual content or metadata
+    in DITA documents, except where such content acts as an example or display, rather than as the
+    primary content of a topic.</shortdesc>
   <conbody>
-    <note rev="DITA1.3 proposal-13119">Both MathML and SVG are built-in domains starting with DITA 1.3 and serve as
-      working examples of &lt;foreign> specializations.</note>
+    <note rev="DITA1.3 proposal-13119">Both MathML and SVG are built-in domains starting with DITA
+      1.3 and serve as working examples of  <xmlelement>foreign</xmlelement> specializations.</note>
     <section id="section_C45458033A7347F8BF2D99D251A611C4">
       <title>Incorporating foreign or unknown content</title>
       <p>There are three methods of incorporating foreign content into DITA. </p>
       <ul id="ul_35DA1E5F56044DE3BCF73F8CFCCB55DA">
-        <li id="li_73ABC413E3DA4472BF55D0EF1B73C728">A domain specialization of the &lt;foreign&gt;
-          or &lt;unknown&gt; element. This is the usual implementation.</li>
+        <li id="li_73ABC413E3DA4472BF55D0EF1B73C728">A domain specialization of the
+            <xmlelement>foreign</xmlelement> or <xmlelement>unknown</xmlelement> element. This is
+          the usual implementation.</li>
         <li id="li_3DA9AC4CE9114E28A0F601CB66D26A29">A structural specialization using the
-          &lt;foreign&gt; or &lt;unknown&gt; element. This affords more control over the
-          content.</li>
-        <li id="li_7F1FFDC5D0C54080B1E819E4C1F7B685">Do nothing: simply embed the foreign
-          content within &lt;foreign&gt; or &lt;unknown&gt;.</li>
+            <xmlelement>foreign</xmlelement> or <xmlelement>unknown</xmlelement> element. This
+          affords more control over the content.</li>
+        <li id="li_7F1FFDC5D0C54080B1E819E4C1F7B685">Do nothing: simply embed the foreign content
+          within <xmlelement>foreign</xmlelement> or <xmlelement>unknown</xmlelement>.</li>
       </ul>
     </section>
     <section id="section_9867B44DADC644579062CBA3B116AF61">
       <title>Foreign or unknown content and the architectural @class attribute</title>
       <p>Foreign content that is incorporated in DITA by one of these methods is not specialized.
-        Specialization depends upon the architectural @class attribute found in every DITA element.
-        If the foreign content has interoperability or vocabulary naming issues such as those that
-        are addressed by specialization in DITA, they must be addressed by means that are
-        appropriate to the foreign content. </p>
+        Specialization depends upon the architectural <xmlatt>class</xmlatt> attribute found in
+        every DITA element. If the foreign content has interoperability or vocabulary naming issues
+        such as those that are addressed by specialization in DITA, they must be addressed by means
+        that are appropriate to the foreign content. </p>
     </section>
     <example id="example_0566553963A34B66AFC511C71D16B023" rev="DITA1.3 proposal-13119">
       <title>Example of specializing foreign or unknown content using DTDs</title>
@@ -55,10 +56,10 @@
 &lt;!ENTITY   svg-d-att     
   "(topic svg-d)"
 ></codeblock></p>
-      <p>Note that the SVG-specific <keyword>%SVG.prefix</keyword> parameter entity is declared.
-        This establishes the namespace prefix to be used for the SVG content. It could be overridden
-        in a document type shell by declaring the parameter entity before the reference to the
-          <filepath>svgDomain.ent</filepath> file.</p>
+      <p>Note that the SVG-specific <parameterentity>%SVG.prefix</parameterentity> parameter entity
+        is declared. This establishes the namespace prefix to be used for the SVG content. It could
+        be overridden in a document type shell by declaring the parameter entity before the
+        reference to the <filepath>svgDomain.ent</filepath> file.</p>
       <p>From the <filepath>svgDomain.mod</filepath> file:</p>
       <pre>&lt;!-- =============================================================
      DITA SVG Domain
@@ -178,7 +179,7 @@
   ...</codeblock></p>
     </example>
     <example id="example_8C8549BD3D814F978CAC1C6667B82BE4" rev="DITA1.3 proposal-13119">
-      <title>Example of SVG within a &lt;p&gt; element </title>
+      <title>Example of SVG within a <xmlelement>p</xmlelement> element </title>
       <pre>&lt;p&gt;This is an ellipse:
   &lt;svg_container&gt;
     &lt;svg:svg width="100%" height="100%" version="1.1"
@@ -191,6 +192,174 @@ stroke:rgb(0,0,100);stroke-width:2"/&gt;
     &lt;/svg:svg&gt;    
   &lt;/svg_container&gt;.
 &lt;/p&gt; </pre>
+    </example>
+    <example rev="DITA1.3 proposal-13112">
+      <title>Example of specializing foreign content using RELAX NG</title> The code samle below
+      illustrates how to create a domain declaration for the RELAX NG
+        <xmlelement>grammar</xmlelement> element and integrate it into a document type shell.
+      Domain modules that include foreign grammars should use the <xmlelement>externalRef
+      </xmlelement> element to refer to the foreign grammar when the grammar specifies a
+        <xmlelement>start</xmlelement> element. When using the <xmlelement>externalRef</xmlelement>
+      element, it is possible to safely include foreign vocabularies that are not in a namespace,
+      because the externally-referenced grammar patterns are not merged with those of the
+      referencing grammar. <p>The following domain specialization specializes
+          <xmlelement>foreign</xmlelement> in order to contain RELAX NG
+          <xmlelement>grammar</xmlelement> elements, for example, to document document types by
+        rendering the grammar markup as diagrams. </p>
+      <codeblock>&lt;?xml version="1.0" encoding="UTF-8"?>
+&lt;?xml-model href="urn:oasis:names:tc:dita:rng:vocabularyModuleDesc.rng"
+                         schematypens="http://relaxng.org/ns/structure/1.0"?>
+&lt;grammar xmlns:a="http://relaxng.org/ns/compatibility/annotations/1.0" 
+  xmlns:ditaarch="http://dita.oasis-open.org/architecture/2005/"
+  xmlns="http://relaxng.org/ns/structure/1.0">
+&lt;moduleDesc xmlns="http://dita.oasis-open.org/architecture/2005/">
+   &lt;moduleTitle>RelaxNG Foreign Domain&lt;/moduleTitle>
+   &lt;headerComment>
+============================================================= 
+Define the Relax NG XML syntax as a DITA foreign vocabulary
+=============================================================      
+&lt;/headerComment>
+   &lt;moduleMetadata>
+     &lt;moduleType>elementdomain&lt;/moduleType>
+     &lt;moduleShortName>rnggrammar-d&lt;/moduleShortName>
+     &lt;modulePublicIds>
+       &lt;dtdMod>urn:oasis.org:elements:dita:dtd:rnggrammarDomain.mod&lt;/dtdMod>
+       &lt;dtdEnt>urn:oasis.org:entities:dita:dtd:rnggrammarDomain.ent&lt;/dtdEnt>
+       &lt;xsdMod>urn:oasis.org:names:dita:xsd:rnggrammarDomain.xsd&lt;/xsdMod>
+       &lt;rncMod>urn:oasis.org:names:dita:rnc:rnggrammarDomain.rnc&lt;/rncMod>
+       &lt;rngMod>urn:oasis.org:names:dita:rng:rnggrammarDomain.rng&lt;/rngMod>
+     &lt;/modulePublicIds>
+     &lt;domainsContribution>(topic rnggrammar-d)&lt;/domainsContribution>
+   &lt;/moduleMetadata>
+ &lt;/moduleDesc>  
+  
+ &lt;div>
+   &lt;a:documentation>DOMAIN EXTENSION PATTERNS&lt;/a:documentation>
+ 
+  &lt;define name="rnggrammar-d-foreign">
+    &lt;choice>
+      &lt;ref name="rng_grammar"/>
+    &lt;/choice>
+  &lt;/define>
+  
+  &lt;define name="foreign" combine="choice">
+    &lt;ref name="rnggrammar-d-foreign"/>
+  &lt;/define>
+ &lt;/div>
+ &lt;div>
+   &lt;a:documentation>ELEMENT TYPE NAME PATTERNS&lt;/a:documentation>
+  &lt;define name="rng_grammar">
+    &lt;ref name="rng_grammar.element"/>
+  &lt;/define>
+ &lt;/div>
+ &lt;div>
+   &lt;a:documentation>ELEMENT TYPE DECLARATIONS&lt;/a:documentation>  
+    &lt;div>&lt;a:documentation>LONG NAME: RNG Grammar Container&lt;/a:documentation>
+      &lt;define name="rng_grammar.content">
+        &lt;zeroOrMore>
+          &lt;choice>
+            &lt;externalRef href="rngGrammarProxy.rng"
+              ditaarch:dtdPublicId="-//OASIS//DTD DITA RNG Grammar//EN"
+              ditaarch:dtdSystemId="rngGrammar.dtd"
+              ditaarch:xsdURI="rngGrammar.xsd"
+                 
+            />
+            &lt;ref name="data"/>
+            &lt;ref name="data-about"/>
+          &lt;/choice>
+        &lt;/zeroOrMore>
+      &lt;/define>
+      &lt;define
+        name="rng_grammar.attributes">
+        &lt;ref name="univ-atts"/>
+        &lt;optional>
+          &lt;attribute name="outputclass"/>
+        &lt;/optional>
+      &lt;/define>
+      &lt;define name="rng_grammar.element">
+        &lt;element name="rng_grammar" ditaarch:longName="RNG grammar">
+          &lt;ref name="rng_grammar.attlist"/>
+          &lt;ref name="rng_grammar.content"/>
+        &lt;/element>
+      &lt;/define>
+      &lt;define name="rng_grammar.attlist"
+        combine="interleave">
+        &lt;ref name="rng_grammar.attributes"/>
+      &lt;/define>
+    &lt;/div>  
+ &lt;/div>
+ &lt;div>
+   &lt;a:documentation>SPECIALIZATION ATTRIBUTE DECLARATIONS&lt;/a:documentation>
+  &lt;define name="rng_grammar.attlist" combine="interleave">
+    &lt;ref name="global-atts"/>
+    &lt;optional>
+      &lt;attribute name="class" a:defaultValue="+ topic/foreign rnggrammar-d/rng_grammar "/>
+    &lt;/optional>
+  &lt;/define>
+ &lt;/div>
+&lt;/grammar> </codeblock>
+      <p>Because the RELAX NG grammar defines patterns that match any element with any content
+        (patterns named "other" and "any" in the RELAX NG grammar), the domain requires overriding
+        these patterns to exclude the element names that define an attribute with an ID type in
+        order to satisfy <xmlatt>id</xmlatt> attribute declaration consistency requirements that are
+        imposed by the RELAX NG DTD compatibility facility, elements that are referred explicitly in
+        these patterns with the reference to the "idElements" pattern. This is done through an
+        intermediate file, <filepath>rngGrammarProxy.rng</filepath>, which then references the main
+        RELAX NG grammar document, overriding the two patterns:</p>
+      <codeblock>&lt;?xml version="1.0" encoding="UTF-8"?>
+&lt;grammar datatypeLibrary="http://www.w3.org/2001/XMLSchema-datatypes"
+  ns="http://relaxng.org/ns/structure/1.0"
+  xmlns="http://relaxng.org/ns/structure/1.0">
+  &lt;include href="rngGrammar.rng">
+    &lt;define name="other">
+      &lt;zeroOrMore>
+        &lt;choice>
+          &lt;parentRef name="idElements"/>
+          &lt;element>
+            &lt;anyName>
+              &lt;except>
+                &lt;name ns="">topic&lt;/name>
+                &lt;nsName/>
+              &lt;/except>
+            &lt;/anyName>
+            &lt;zeroOrMore>
+              &lt;choice>
+                &lt;attribute>
+                  &lt;anyName/>
+                &lt;/attribute>
+                &lt;text/>
+                &lt;ref name="any"/>
+              &lt;/choice>
+            &lt;/zeroOrMore>
+          &lt;/element>  
+        &lt;/choice>
+      &lt;/zeroOrMore>
+    &lt;/define>
+    
+    &lt;define name="any">
+      &lt;choice>
+        &lt;parentRef name="idElements"/>      
+        &lt;element>
+          &lt;anyName>
+            &lt;except>
+              &lt;name ns="">topic&lt;/name>
+            &lt;/except>
+          &lt;/anyName>
+          &lt;zeroOrMore>
+            &lt;choice>
+              &lt;attribute>
+                &lt;anyName/>
+              &lt;/attribute>
+              &lt;text/>
+              &lt;ref name="any"/>
+            &lt;/choice>
+          &lt;/zeroOrMore>
+        &lt;/element>
+      &lt;/choice>
+    &lt;/define>
+  &lt;/include>
+  
+&lt;/grammar></codeblock>
     </example>
     <example id="example_B14351B0016E4065A4D5CFE991D30BC0" rev="DITA1.3 proposal-13119">
       <title>Example of specializing foreign content using XML Schemas</title>
@@ -257,22 +426,23 @@ stroke:rgb(0,0,100);stroke-width:2"/&gt;
 &lt;/xs:schema>  </pre>
     </example>
     <example id="example_34AAE3513574457F8FE30CC970D35211" rev="DITA1.3 proposal-13119">
-      <title>Example of MathML within an &lt;equation-block&gt; element </title>
-      <pre>&lt;p&gt;... as in the formula 
-&lt;equation-block&gt;
-  &lt;!-- sum 4 + x --&gt;
-  &lt;mathML&gt;
-    &lt;mml:math display="block"&gt;
-      &lt;mml:mrow&gt;
-        &lt;mml:mo&gt;&amp;sum;&lt;/mml:mo&gt;
-        &lt;mml:mn&gt;4&lt;/mml:mn&gt;
-        &lt;mml:mo&gt;+&lt;/mml:mo&gt;
-        &lt;mml:mi&gt;x&lt;/mml:mi&gt;
-      &lt;/mml:mrow&gt;
-    &lt;/mml:math&gt;    
-  &lt;/mathML&gt;
- &lt;equation-block&gt;.
-&lt;/p&gt; </pre>
+      <title>Example of MathML within an <xmlelement>equation-block</xmlelement> element </title>
+      <codeblock>&lt;p>
+<!--... as in the formula -->
+&lt;equation-block>
+  &lt;!-- sum 4 + x -->
+  &lt;mathML>
+    &lt;mml:math display="block">
+      &lt;mml:mrow>
+        &lt;mml:mo>&amp;sum;&lt;/mml:mo>
+        &lt;mml:mn>4&lt;/mml:mn>
+        &lt;mml:mo>+&lt;/mml:mo>
+        &lt;mml:mi>x&lt;/mml:mi>
+      &lt;/mml:mrow>
+    &lt;/mml:math>    
+  &lt;/mathML>
+ &lt;equation-block>.
+&lt;/p> </codeblock>
     </example>
   </conbody>
 </concept>

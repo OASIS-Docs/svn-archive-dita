@@ -1,0 +1,91 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE concept PUBLIC "-//OASIS//DTD DITA Concept//EN" "concept.dtd">
+<concept id="using-relax-ng" rev="DITA1.3 proposal-13112">
+ <title>Using RELAX NG for document type shells, vocabulary modules, and constraint modules</title>
+ <shortdesc/>
+ <conbody>
+  <p>The RELAX NG specification defines two syntaxes for RELAX NG grammars: the XML syntax and the
+   compact syntax. The two syntaxes are functionally equivalent, and either syntax can be reliably
+   converted into the other (for example, by using the open-source Trang tool). However, the XML
+   syntax allows the easiest use of foreign markup within RELAX NG grammars. The DITA coding
+   requirements depend on this feature of RELAX NG in order to capture metadata about document type
+   shells and modules that are required in order to generate DTD- and XSD-based versions of the
+   files. In addition, the foreign vocabulary feature can be used to include Schematron rules
+   directly in RELAX NG grammars. Schematron rules can check rules that are not expressible with
+   RELAX NG directly or that would be inconvenient to express.<note>The DITA Technical Committee
+    maintain utilities for generating conforming DTD- and XSD-based document-type shells and modules
+    from the DITA RELAX NG grammars.</note></p>
+  <p>In addition, the RELAX NG XML syntax provides a general grouping element,
+    <xmlelement>div</xmlelement>, that allows for arbitrary organization and grouping of patterns
+   within grammar documents. Such grouping tends to make the grammar documents easier to work with,
+   especially in XML-aware editors. The use or non-use of the RELAX NG <xmlelement>div</xmlelement>
+   element does not affect the meaning of the patterns defined in a RELAX NG schema. </p>
+  <p>For these reasons, the normative version of all OASIS-defined, DITA document-type shells,
+   vocabulary modules, and constraint modules use the RELAX NG XML syntax. The DITA coding
+   requirements are defined for the RELAX NG XML syntax. Document type shells, vocabulary modules,
+   and constraint modules that use the RELAX NG compact syntax <term outputclass="RFC-2119"
+    >MUST</term> use the same file naming and organization requirements as those defined for the
+   RELAX NG XML syntax, substituting ".rnc" for ".rng" as the file name extension. </p>
+  <p>By definition, RELAX NG compact syntax modules generated from conforming RELAX NG XML syntax
+   modules such that there is a one-to-one correspondence between XML files and compact syntax files
+   are conforming. While the resulting compact syntax files are able to include the information from
+   foreign vocabularies and annotations, there is no requirement to be able to process those
+   annotations when generating XML-syntax RELAX NG declarations. Thus, generation of XML syntax
+   modules from conforming compact syntax modules need only result in minimally-conforming XML
+   syntax modules.<draft-comment author="Kristen Eberlein" time="15 February 2014">What is the point
+    of the first sentence? It lacks a critical verb. In general, what points are you trying to make
+    in this paragraph, and why do they need to be in the spec?</draft-comment></p>
+  <p>The DITA use of RELAX NG depends on the companion <cite>RELAX NG DTD Compatibility</cite>
+   specification, which provides a mechanism for defining default attribute values and embedded
+   documentation. Processors that use RELAX NG for DITA documents for which not all required
+   attributes are present in the document instances have to implement the DTD compatibility
+   specification in order to get default attribute values (for example, values for the
+    <xmlatt>domains</xmlatt> and <xmlatt>class</xmlatt> attributes). The DTD compatibility
+   specification defines the namespace name
+    <xmlnsname>http://relaxng.org/ns/compatibility/annotations/1.0</xmlnsname>, which is bound to
+   the prefix "a" by convention. The <xmlelement>a:documentation</xmlelement> refers to the
+    <xmlelement>documentation</xmlelement> element type from the
+    <xmlnsname>http://relaxng.org/ns/compatibility/annotations/1.0</xmlnsname> namespace as defined
+   by the DTD compatibility specification.</p>
+  <p>RELAX NG grammars for DITA document-type shells, vocabulary modules, and constraint modules
+    <term outputclass="RFC-2119">MAY</term> use the <xmlelement>a:documentation</xmlelement> element
+   anywhere that foreign elements are allowed by RELAX NG. RELAX NG grammars for DITA document-type
+   shells, vocabulary modules, and constraint modules <term outputclass="RFC-2119">MAY</term> use
+    <xmlelement>div</xmlelement> to group pattern declarations without restriction.</p>
+  <p>RELAX NG grammars for DITA document-type shells, vocabulary modules, and constraint modules
+    <term outputclass="RFC-2119">MAY</term> include embedded Schematron rules or any other foreign
+   vocabulary. Processors <term outputclass="RFC-2119">MAY</term> ignore any foreign vocabularies
+   within DITA grammars that are not in the
+    <xmlnsname>http://relaxng.org/ns/compatibility/annotations/1.0</xmlnsname> or
+    <xmlnsname>http://dita.oasis-open.org/architecture/2005/</xmlnsname> namespaces.<draft-comment
+    author="Kristen Eberlein" time="15 February 2014">In the 2nd sentence, should "DITA grammars" be
+    "DITA documents"?</draft-comment></p>
+  <p>Each section of a DITA grammar document either is introduced by a comment or represented by a
+    <xmlelement>div</xmlelement> element with a child <xmlelement>a:documentation</xmlelement>
+   element that contains the section header. Grammars <term outputclass="RFC-2119">SHOULD</term> use
+   these <xmlelement>div</xmlelement> elements or comments to identify each section of the grammar.
+   Sections <term outputclass="RFC-2119">SHOULD</term> occur in the order that is specified in these
+   coding requirements. Grammars <term outputclass="RFC-2119">SHOULD</term> have an initial set of
+   comments or a <xmlelement>moduleMetadata</xmlelement> element that describes the grammar document
+   and indicates the URNs or absolute URLs by which the grammar should be referenced in RELAX NG
+   grammar references (see <xref href="#concept_lbt_ct4_2m" format="dita"/>).<draft-comment
+    author="Kristen Eberlein" time="15 February 2014">In the 2nd sentence, the subject is
+    "Grammars." Is this truly correct? Is what we are referring to here more correctly phrased as
+    "RELAX NG grammars for DITA document-type shells, vocabulary modules, and constraint
+    modules"?</draft-comment></p>
+  <p>Section titles that use <xmlelement>div</xmlelement> elements <term outputclass="RFC-2119"
+    >SHOULD</term> have the following
+   form:<codeblock>&lt;div>
+  &lt;a:documentation><i>SECTION TITLE</i>&lt;/a:documentation>
+ <!--...-->
+&lt;/div></codeblock></p>
+  <p>RELAX NG is capable of expressing constraints that are more precise than is possible with
+   either DTDs or XSDs. For example, RELAX NG patterns can be context specific such that the same
+   element type can allow different content or attributes in different contexts. Where generation of
+   DTD or XSD schema modules from RELAX NG modules is a requirement, care should be taken to avoid
+   RELAX NG features that cannot be translated into DTD or XSD constructs. When RELAX NG is used
+   directly for DITA document validation, the document type shells for those documents <term
+    outputclass="RFC-2119">MAY</term> integrate constraint modules that use the full power of RELAX
+   NG to enforce constraints that cannot be enforced by DTDs or XSD schemas.</p>
+ </conbody>
+</concept>
