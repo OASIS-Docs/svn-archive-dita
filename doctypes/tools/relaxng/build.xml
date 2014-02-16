@@ -42,6 +42,8 @@
   <property name="ditaVersion" value="1.2"/>
   <property name="usePublicIDsInShell" value="false"/><!-- For testing. True for production -->
   <property name="debug" value="true"/>
+  
+  <property name="inputRngFile" location="${rngsrc}/base/rng/basetopic.rng"/>
 	
   <target name="init">
 		<buildnumber/>
@@ -59,16 +61,33 @@
       <include name="saxon9*.jar"/>
     </fileset>
   </path>
-	
+
+  <target name="clean">
+    <delete failonerror="false">
+      <fileset dir="${manifestOutputDir}">
+        <include name="**/*"/>
+      </fileset>
+    </delete>
+
+  </target>
 
  <target name="generate-all" 
    description="Generates all OASIS-defined shells and modules for both DTD and XSD syntax"
-   depends="generate-dtd, generate-xsd-url, generate-xsd-urn"
+   depends="init, clean, generate-dtd, generate-xsd-url, generate-xsd-urn"
    >
   
  </target> 
   
-  <target name="generate-dtd" description="Generates the DTDs from the RNGs">
+  <!-- NOTE: In the XSLT tasks below, I'm not sure that the
+       <factory> specification is necessary since we're also
+       putting the saxon jar on the classpath. However, it doesn't 
+       seem to hurt and may help when the effective class path
+       doesn't end up with Saxon first.
+    -->
+  
+  <target name="generate-dtd" description="Generates the DTDs from the RNGs"
+    depends="init, clean"
+    >
   	
   	<delete failonerror="false">
   		<fileset dir="${dtd-outdir}">
@@ -77,15 +96,13 @@
     </delete>
   	
     <xslt
-      basedir="${rngsrc}" 
-      destdir="${manifestOutputDir}"
+      in="${inputRngFile}"
+      out="${manifestOutputDir}/dtd-generation-manifest.xml"
       style="${xslsrc}/rng2ditadtd/rng2ditadtd.xsl"
       classpathref="saxonClasspath"
       force="true"
-      out="dtd-generation-manifest.xml"
-      
       >
-      <outputproperty name="method" value="xml"/>
+      <factory name="net.sf.saxon.TransformerFactoryImpl"/>
       <param name="outdir" expression="${dtd-outdir}"/>
       <param name="usePublicIDsInShell" expression="false"/>
       <param name="ditaVersion" expression="${ditaVersion}"/>
@@ -94,21 +111,23 @@
     </xslt>
   </target>
   
-  <target name="generate-xsd-url">
+  <target name="generate-xsd-url"
+    depends="init, clean"
+    >
     <delete failonerror="false">
   		<fileset dir="${xsd-url-outdir}">
   			<include name="**/*"/>
   		</fileset>
   	</delete>
     <xslt
-  		basedir="${rngsrc}" 
-  		destdir="${manifestOutputDir}"
+      in="${inputRngFile}"
+      out="${manifestOutputDir}/xsd-url-generation-manifest.xml"
   		style="${xslsrc}/rng2ditaxsd/rng2ditaxsd.xsl"
   		classpathref="saxonClasspath"      
       force="true"
-      out="xsd-url-generation-manifest.xml"
      >
-      <param name="outdir" expression="${dtd-outdir}"/>
+      <factory name="net.sf.saxon.TransformerFactoryImpl"/>
+      <param name="outdir" expression="${xsd-url-outdir}"/>
       <param name="usePublicIDsInShell" expression="false"/>
       <param name="ditaVersion" expression="${ditaVersion}"/>
       <param name="debug" expression="${debug}"/>
@@ -116,21 +135,23 @@
     </xslt>
   </target>
 
-  <target name="generate-xsd-urn">
+  <target name="generate-xsd-urn"
+    depends="init, clean"
+    >
     <delete failonerror="false">
       <fileset dir="${xsd-urn-outdir}">
         <include name="**/*"/>
       </fileset>
     </delete>
     <xslt
-      basedir="${rngsrc}" 
-      destdir="${manifestOutputDir}"
+      in="${inputRngFile}"
+      out="${manifestOutputDir}/xsd-urn-generation-manifest.xml"
       style="${xslsrc}/rng2ditaxsd/rng2ditaxsd.xsl"
       classpathref="saxonClasspath"      
       force="true"
-      out="xsd-urn-generation-manifest.xml"
      >
-      <param name="outdir" expression="${dtd-outdir}"/>
+      <factory name="net.sf.saxon.TransformerFactoryImpl"/>
+      <param name="outdir" expression="${xsd-urn-outdir}"/>
       <param name="usePublicIDsInShell" expression="true"/>
       <param name="ditaVersion" expression="${ditaVersion}"/>
       <param name="debug" expression="${debug}"/>
