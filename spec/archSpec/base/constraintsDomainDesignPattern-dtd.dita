@@ -3,28 +3,66 @@
  "concept.dtd">
 <?Pub Sty _display FontColor="red"?>
 <concept id="constraintsDomainDesignPattern-dtd" xml:lang="en-us">
-<title>DTD constraint module: Coding requirements </title>
+<title>DTD: Coding requirements for constraint modules</title>
+  <shortdesc>A structural constraint module defines the constraints for exactly one map or topic
+    element type. A domain constraint module defines the constraints for exactly one element domain
+    module.</shortdesc>
 <conbody>
-<section><title>Requirements for structural constraint modules</title><p>A
-structural constraint module defines the constraints for exactly one
-map or topic element         type.</p><p>Constraint modules <term outputclass="RFC-2119">SHOULD</term> be named
-            <filepath><varname>qualifier</varname><varname>tagname</varname>Constraints.mod</filepath>,
-        where <varname>qualifier</varname> is specific to the constraints module and characterizes
-        it, for example, "strict", "requiredTitle", etc. and <varname>tagname</varname> is the name
-        of the element type to which the constraints apply, for example, "topic", "p",
-        "myNewTopicType", etc.</p><p>Within the constraint module there <term outputclass="RFC-2119">MUST</term> be a declaration for
-        a general text entity named "<varname>tagname</varname>-constraints", where
-          <varname>tagname</varname> is the name of the element type to which the constraints apply.
-        The replacement text for the entity <term outputclass="RFC-2119">must</term> be of the form
-          "(<varname>tagname</varname>
-        <varname>qualifier</varname><varname>Tagname</varname>-c)", where <varname>tagname</varname>
-        is the name of the element type to which the constraints apply, <varname>qualifier</varname>
-        is as for the module filename (e.g., "strict"), and <varname>Tagname</varname> is the
-        element type name with an initial capital (e.g. "Topic"). The literal "-c" indicates that
-        the name is the name of a constraints domain. There <term outputclass="RFC-2119">MUST</term>
-        also be a declaration of the %<varname>tagname</varname>.content parameter entity that
-        defines the constrained content model. For
-        example:<codeblock>&lt;!ENTITY  topic-constraints  "(topic strictTopic-c)">
+    <draft-comment author="Kristen Eberlein" time="15 February 2014">The short description is very
+      generic. If this is a unique topic about coding requirements for constraint modules that are
+      implemented using DTDs, then the short description should say so.</draft-comment>
+<section><title>Structural constraint modules</title>
+      <p>Structural constraint modules have the following requirements:</p>
+      <dl>
+        <dlentry>
+          <dt>Names</dt>
+          <dd>Structural constraint modules <term outputclass="RFC-2119">SHOULD</term> be named
+            using the following format:<codeblock><filepath><varname>qualifier</varname><varname>tagname</varname>Constraint.mod</filepath></codeblock>where:<ul>
+              <li><varname>qualifier</varname> is a string that is specific to the constraints
+                module and characterizes it, for example, "strict" or "requiredTitle".</li>
+              <li><varname>tagname</varname> is the name of the element type to which the
+                constraints apply, for example, "topic", "p", or "myNewTopicType".</li>
+            </ul><draft-comment author="Kristen Eberlein" time="15 February 2014">Should the
+              definition of <varname>tagname</varname> be closer to that in the RNG constraints
+              topic? It reads "<varname>Tagname</varname> is the element type name with an initial
+              capital, for example, "Taskbody"." That would also match the
+            example.</draft-comment></dd>
+          <dd outputclass="example">For example, the file name for the constraint that is applied to
+            the general task to create the strict task type is
+              <filepath>strictTaskbodyConstraint.mod</filepath>.</dd>
+        </dlentry>
+        <dlentry>
+          <dt>General text-entity declaration</dt>
+          <dd>The constraint module <term outputclass="RFC-2119">MUST</term> contain a declaration
+            for a general text entity with the following
+            name:<codeblock>"<varname>tagname</varname>-constraints"</codeblock>where
+              <varname>tagname</varname> is the name of the element type to which the constraints
+            apply.</dd>
+        </dlentry>
+        <dlentry>
+          <dt>Replacement text for the general text-entity declaration </dt>
+          <dd>The replacement text for the entity <term outputclass="RFC-2119">MUST</term> be of the
+            following form:<codeblock>"(<varname>tagname</varname> <varname>qualifier</varname><varname>Tagname</varname>-c)"</codeblock>where:<ul>
+              <li><varname>tagname</varname> is the name of the element type to which the
+                constraints apply.</li>
+              <li><varname>qualifier</varname> is a string that is specific to the constraints
+                module and characterizes it, for example, "strict" or "requiredTitle".</li>
+              <li><varname>Tagname</varname> is the element type name with an initial capital, for
+                example, "Taskbody"."</li>
+              <li>The literal "-c" indicates that the name is the name of a constraints domain.</li>
+            </ul></dd>
+        </dlentry>
+        <dlentry>
+          <dt>Declaration of the
+              <parameterentity><varname>tagname</varname>.content</parameterentity> parameter
+            entity</dt>
+          <dd>There also <term outputclass="RFC-2119">MUST</term> be a declaration of the
+                <parameterentity><varname>tagname</varname>.content</parameterentity> parameter
+            entity that defines the constrained content model.</dd>
+          <dd outputclass="example">The following parameter entity defines a more restricted content
+            model for <xmlelement>topic</xmlelement>, in which either the
+              <xmlelement>abstract</xmlelement> or <xmlelement>shortdesc</xmlelement> element is
+            required.<codeblock>&lt;!ENTITY  topic-constraints  "(topic strictTopic-c)">
 &lt;!ENTITY % topic.content 
   "((%title;), 
     (%titlealts;)?, 
@@ -33,34 +71,67 @@ map or topic element         type.</p><p>Constraint modules <term outputclass="R
     (%prolog;)?, 
     (%body;)?, 
     (%topic-info-types;)*)"
-></codeblock></p><p>In this example, the shortdesc-or-abstract choice,
-which is optional in the base &lt;topic>         content model, is
-required, defining a more-constrained content model.</p></section>
-<section><title>Requirements for domain constraint modules</title><p>A
-domain constraint module defines the constraints for exactly one element
-domain         module.</p><p>Domain constraint modules <term outputclass="RFC-2119">SHOULD</term> be named
-            <filepath><varname>qualifier</varname><varname>domain</varname>DomainConstraints.mod</filepath>,
-        where <varname>qualifier</varname> is specific to the constraints module and characterizes
-        it, for example. "strict", "requiredTitle", etc. and <varname>domain</varname> is the name
-        of the domain to which the constraints apply, for example, "hi-d", "pr-d", "mydomain-d",
-        etc.</p><p>Within the constraint module there <term outputclass="RFC-2119">MUST</term> be a declaration for
-        a general text entity named "<varname>tagname</varname>-constraints", where
-          <varname>tagname</varname> is the name of the element type to which the constraints apply.
-        The replacement text for the entity <term outputclass="RFC-2119">must</term> be of the form
-          "(<varname>tagname</varname>
-        <varname>qualifier</varname><varname>Tagname</varname>-c)", where <varname>tagname</varname>
-        is the name of the element type to which the constraints apply, <varname>qualifier</varname>
-        is as for the module filename (for example, "strict"), and <varname>Tagname</varname> is the
-        element type name with an initial capital (for example, "Topic"). The literal "-c" indicates
-        that the name is the name of a constraints domain. There <term outputclass="RFC-2119"
-          >MUST</term> also be a declaration of the %<varname>tagname</varname>.content parameter
-        entity that defines the constrained content model.</p><p>For         example:<codeblock>&lt;!ENTITY % basicHighlight-c-ph  "b | i">
+></codeblock></dd>
+        </dlentry>
+      </dl></section>
+<section><title>Domain constraint modules</title>
+      <p>Domain constraint modules have the following requirements:</p>
+      <dl>
+        <dlentry>
+          <dt>Names</dt>
+          <dd outputclass="example">Domain constraint modules <term outputclass="RFC-2119"
+              >SHOULD</term> be named using the following
+            format:<codeblock><filepath><varname>qualifier</varname><varname>domain</varname>DomainConstraints.mod</filepath></codeblock>where: <ul>
+              <li><varname>qualifier</varname> is a string that is specific to the constraints
+                module and characterizes it, for example, "noSyntaxDiagram".</li>
+              <li><varname>domain</varname> is the name of the domain to which the constraints
+                apply, for example, "hi-d", "pr-d", or "mydomain-d".</li>
+            </ul><draft-comment author="Kristen Eberlein" time="14 February 2014">For the 2nd list
+              item, should it read "<varname>domain</varname> is the short name of the domain
+              ..."</draft-comment></dd>
+          <dd outputclass="example">
+            <draft-comment author="Kristen Eberlein" time="14 February 2014">Example
+              needed.</draft-comment>
+          </dd>
+        </dlentry>
+        <dlentry>
+          <dt>General text-entity declaration</dt>
+          <dd>The constraint module <term outputclass="RFC-2119">MUST</term> contain a declaration
+            for a general text entity with the following
+            name:<codeblock> "<varname>tagname</varname>-constraints"</codeblock>where
+              <varname>tagname</varname> is the name of the element type to which the constraints
+            apply.</dd>
+        </dlentry>
+        <dlentry>
+          <dt>Replacement text for the general text-entity declaration </dt>
+          <dd>The replacement text for the entity <term outputclass="RFC-2119">MUST</term> be of the
+            following form:<codeblock>"(<varname>tagname</varname> <varname>qualifier</varname><varname>Tagname</varname>-c)"</codeblock>where:<ul>
+              <li><varname>tagname</varname> is the name of the element type to which the
+                constraints apply.</li>
+              <li><varname>qualifier</varname> is a string that is specific to the constraints
+                module and characterizes it, for example, "strict" or "requiredTitle".</li>
+              <li><varname>Tagname</varname> is the element type name with an initial capital, for
+                example, "Topic"."</li>
+              <li>The literal "-c" indicates that the name is the name of a constraints domain.</li>
+            </ul></dd>
+        </dlentry>
+        <dlentry>
+          <dt>Declaration of the
+              <parameterentity><varname>tagname</varname>.content</parameterentity> parameter
+            entity</dt>
+          <dd>There also <term outputclass="RFC-2119">MUST</term> be a declaration of the
+                <parameterentity><varname>tagname</varname>.content</parameterentity> parameter
+            entity that defines the constrained content model.</dd>
+          <dd outputclass="example">The following parameter entity defines a more restricted content
+            model for the highlighting domain, in which the elements are reduced to just
+              <xmlelement>b</xmlelement> and
+            <xmlelement>i</xmlelement>.<codeblock>&lt;!ENTITY % basicHighlight-c-ph  "b | i">
 
-&lt;!ENTITY   basicHighlight-c-att   "(topic hi-d basicHighlight-c)"></codeblock></p><p>In
-this example, the set of highlight domain elements has been reduced
-to just &lt;b> and         &lt;i>.</p></section>
-<section><title>Requirements for shell document types</title><p>Information on how to incorporate a constraint module into a DTD document-type shell can be found
-        in <xref href="shell-dtd-coding-reqs.dita"/>.</p><?Pub
+&lt;!ENTITY   basicHighlight-c-att   "(topic hi-d basicHighlight-c)"></codeblock></dd>
+        </dlentry>
+      </dl></section>
+<section><title>Requirements for document type shells</title><p>Information on how to integrate a constraint module into a DTD-based, document-type shell can be
+        found in <xref href="shell-dtd-coding-reqs.dita"/>.</p><?Pub
 Caret -1?></section>
 </conbody>
 </concept>
