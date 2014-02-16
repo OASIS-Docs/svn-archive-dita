@@ -1,25 +1,25 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE concept PUBLIC "-//OASIS//DTD DITA Concept//EN" "concept.dtd">
-<concept id="relax-ng-constraint-module-coding-requirements">
+<concept id="relax-ng-constraint-module-coding-requirements" rev="DITA1.3 proposal-13112">
  <title>RELAX NG: Coding requirements for constraint modules</title>
  <shortdesc>A structural constraint module defines the constraints for exactly one map or topic
   element type. A domain constraint module defines the constraints for exactly one element or
   attribute domain.</shortdesc>
  <conbody>
   <draft-comment author="Kristen Eberlein" time="15 February 2014">The short description is very
-   generic. If this is a unique topic about coding requirements for constraint modules implemented
-   using RELAX NG, then the short description should say so.</draft-comment>
+   generic. If this is a unique topic about coding requirements for constraint modules that are
+   implemented using RELAX NG, then the short description should say so.</draft-comment>
   <section>
    <title>Structural constraint modules</title>
    <p>Structural constraint modules have the following requirements:</p>
    <dl>
     <dlentry>
      <dt>Names</dt>
-     <dd>Constraint modules <term outputclass="RFC-2119">SHOULD</term> be named using the following format:<codeblock><filepath><varname>qualifier</varname><varname>element</varname>ConstraintsMod.<varname>extension</varname></filepath></codeblock>where:<ul>
+     <dd>Constraint modules <term outputclass="RFC-2119">SHOULD</term> be named using the following format:<codeblock><filepath><varname>qualifier</varname><varname>Tagname</varname>ConstraintsMod.<varname>extension</varname></filepath></codeblock>where:<ul>
        <li><varname>qualifier</varname> is a string that is specific to the constraints module and
         characterizes it, for example, "strict" or "requiredTitle".</li>
-       <li><varname>element</varname> is the name of the element which the constraints apply, for
-        example, "topic", "p", "taskbody", or "myNewTopicType".</li>
+       <li><varname>Tagname</varname> is the element type name with an initial capital, for example,
+        "Taskbody".</li>
        <li><varname>extension</varname> is either "rng" or "rnc".</li>
       </ul></dd>
      <dd outputclass="example">For example, the file name for the constraint that is applied to the
@@ -29,8 +29,8 @@
     <dlentry>
      <dt><xmlatt>domains</xmlatt> contribution pattern</dt>
      <dd>The constraint-module <xmlatt>domains</xmlatt> contribution pattern <term
-       outputclass="RFC-2119">MUST</term> take the following form:<codeblock>(<varname>expandedElement</varname> <varname>qualifier</varname><varname>Tagname</varname>-c)</codeblock>where:<ul>
-       <li><varname>expandedElement</varname> is the name of the element to which the constraints
+       outputclass="RFC-2119">MUST</term> take the following form:<codeblock>(<varname>elementTypeName</varname> <varname>qualifier</varname><varname>Tagname</varname>-c)</codeblock>where:<ul>
+       <li><varname>elementTypeName</varname> is the name of the element to which the constraints
         apply, preceded by the topic or map type specialization hierarchy to which the domain
         applies, for example, <codeph>topic task</codeph>.</li>
        <li><varname>qualifier</varname> is a string that is specific to the constraints module and
@@ -58,13 +58,11 @@
     <dlentry>
      <dt>Names</dt>
      <dd>Domain constraint modules <term outputclass="RFC-2119">SHOULD</term> be named using the
-      following format:<codeblock><filepath><varname>qualifier</varname><varname>shortName</varname>DomainConstraintsMod.<varname>extension</varname></filepath></codeblock>where:<ul>
+      following format:<codeblock><filepath><varname>qualifier</varname><varname>domain</varname>DomainConstraintsMod.<varname>extension</varname></filepath></codeblock>where:<ul>
        <li><varname>qualifier</varname> is a string that is specific to the constraints module and
         characterizes it, for example, strict" or "requiredTitle".</li>
-       <li><varname>shortName</varname> is the short name of the domain to which the constraints
-        apply, for example, hi-d", "pr-d", "mydomain-d", or "deliveryTargetAtt-d".</li>
-       <li><varname>element</varname> is the name of the element type to which the constraints
-        apply.</li>
+       <li><varname>domain</varname> is the short name of the domain to which the constraints apply,
+        for example, hi-d", "pr-d", "mydomain-d", or "deliveryTargetAtt-d".</li>
        <li><varname>extension</varname> is either "rng" or "rnc".</li>
       </ul></dd>
      <dd outputclass="example">
@@ -75,19 +73,23 @@
     <dlentry>
      <dt><xmlatt>domains</xmlatt> contribution pattern</dt>
      <dd>The constraint-module <xmlatt>domains</xmlatt> contribution pattern <term
-       outputclass="RFC-2119">MUST</term> take the following form:<codeblock>(<varname>domain</varname> <varname>qualifier</varname><varname>Domain</varname>-c)</codeblock>where:<ul>
-       <li><varname>domain</varname> is the name of the domain to which the constraints apply,
-        preceded by the topic or map type specialization hierarchy to which the domain applies, for
-        example, "topic task".</li>
-       <li><varname>Domain</varname> is the domain name with an initial capital, for example,
+       outputclass="RFC-2119">MUST</term> take the following form:<codeblock>(<varname>domain</varname> <varname>qualifier</varname><varname>DomainName</varname>-c)</codeblock>where:<ul>
+       <li><varname>domain</varname> is the short name of the domain to which the constraints apply
+        (for example, hi-d", "pr-d", "mydomain-d", or "deliveryTargetAtt-d"), preceded by the topic
+        or map type specialization hierarchy to which the domain applies (for example, "topic
+        task").</li>
+       <li><varname>qualifier</varname> is a string that is specific to the constraints module and
+        characterizes it, for example, strict" or "required" or "requiredReqconds".</li>
+       <li><varname>DomainName</varname> is the domain name with an initial capital, for example,
         "Taskreq".</li>
       </ul></dd>
-     <dd outputclass="example">For example,
-      X:<codeblock>&lt;moduleDesc>
+     <dd outputclass="example">The following code fragment illustrates the domains contribution for
+      a constraint module that makes the <xmlelement>reqconds</xmlelement> element
+      required:<codeblock>&lt;moduleDesc>
   &lt;!-- ... --!>
   &lt;moduleMetadata>
     &lt;!-- ... --!>   
-    &lt;domainsContribution>(topic task taskreq- requiredReqcondsTaskreq-c)&lt;/domainsContribution>
+    &lt;domainsContribution>(topic task taskreq-d requiredReqcondsTaskreq-c)&lt;/domainsContribution>
   &lt;/moduleMetadata>
 &lt;/moduleDesc></codeblock></dd>
     </dlentry>
