@@ -1,0 +1,142 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project basedir="." default="generate-all" name="dita-rng2dtdxsd">
+   
+  <property environment="env"/>
+  
+  <property name="doctypesDir" location="${basedir}../../../../doctypes"/>
+	
+  <property name="toolsDir" location="${doctypesDir}/tools"/>
+  <property name="javaLibDir" location="${toolsDir}/lib"/>
+  <property name="saxonDir" location="${javaLibDir}/saxon"/>
+		 
+  <property name="outdir" description="Root output directory for the generated files"
+      location="${doctypesDir}/src"
+   />
+  
+   <property name="ditaver" description="The DITA version to generate (1.2, 1.3, etc.)"
+      value="1.2"
+   />
+  
+   <property name="dtd-outdir" description="Output directory for DTD files"
+     location="${outdir}/${ditaver}/dtd"
+   />
+   <property name="xsd-urn-outdir" description="Output directory for URN-based XSD files"
+     location="${outdir}/${ditaver}/schema"
+   />
+   <property name="xsd-url-outdir" description="Output directory for URL-based XSD files"
+     location="${outdir}/${ditaver}/schema-url"
+   />
+  
+   <property name="manifestOutputDir" description="Directory to put the generation manifest in" 
+     location="${outdir}/generationManifests"
+   />
+  
+  <property name="xslsrc" location="${basedir}/xsl"/>
+  <property name="src" description="root source directory for the doctypes"
+      location="${basedir}/../../src"
+  />
+  <property name="rngsrc" description="Parent source dir for all RNG files" 
+    location="${src}/${ditaver}/rng"
+  />
+  
+  <property name="ditaVersion" value="1.2"/>
+  <property name="usePublicIDsInShell" value="false"/><!-- For testing. True for production -->
+  <property name="debug" value="true"/>
+	
+  <target name="init">
+		<buildnumber/>
+    <tstamp/>
+  </target>
+
+  <tstamp>
+  	<format property="build-date-time"
+  	         pattern="yyyy-MM-dd HH:mm:SSS z"/>
+  </tstamp>
+	
+  	
+  <path id="saxonClasspath">
+    <fileset dir="${saxonDir}" >
+      <include name="saxon9*.jar"/>
+    </fileset>
+  </path>
+	
+
+ <target name="generate-all" 
+   description="Generates all OASIS-defined shells and modules for both DTD and XSD syntax"
+   depends="generate-dtd, generate-xsd-url, generate-xsd-urn"
+   >
+  
+ </target> 
+  
+  <target name="generate-dtd" description="Generates the DTDs from the RNGs">
+  	
+  	<delete failonerror="false">
+  		<fileset dir="${dtd-outdir}">
+  			<include name="**/*"/>
+  		</fileset>
+    </delete>
+  	
+    <xslt
+      basedir="${rngsrc}" 
+      destdir="${manifestOutputDir}"
+      style="${xslsrc}/rng2ditadtd/rng2ditadtd.xsl"
+      classpathref="saxonClasspath"
+      force="true"
+      out="dtd-generation-manifest.xml"
+      
+      >
+      <outputproperty name="method" value="xml"/>
+      <param name="outdir" expression="${dtd-outdir}"/>
+      <param name="usePublicIDsInShell" expression="false"/>
+      <param name="ditaVersion" expression="${ditaVersion}"/>
+      <param name="debug" expression="${debug}"/>
+      <include name="base/rng/basetopic.rng"/>               
+    </xslt>
+  </target>
+  
+  <target name="generate-xsd-url">
+    <delete failonerror="false">
+  		<fileset dir="${xsd-url-outdir}">
+  			<include name="**/*"/>
+  		</fileset>
+  	</delete>
+    <xslt
+  		basedir="${rngsrc}" 
+  		destdir="${manifestOutputDir}"
+  		style="${xslsrc}/rng2ditaxsd/rng2ditaxsd.xsl"
+  		classpathref="saxonClasspath"      
+      force="true"
+      out="xsd-url-generation-manifest.xml"
+     >
+      <param name="outdir" expression="${dtd-outdir}"/>
+      <param name="usePublicIDsInShell" expression="false"/>
+      <param name="ditaVersion" expression="${ditaVersion}"/>
+      <param name="debug" expression="${debug}"/>
+      <include name="base/rng/basetopic.rng"/>               
+    </xslt>
+  </target>
+
+  <target name="generate-xsd-urn">
+    <delete failonerror="false">
+      <fileset dir="${xsd-urn-outdir}">
+        <include name="**/*"/>
+      </fileset>
+    </delete>
+    <xslt
+      basedir="${rngsrc}" 
+      destdir="${manifestOutputDir}"
+      style="${xslsrc}/rng2ditaxsd/rng2ditaxsd.xsl"
+      classpathref="saxonClasspath"      
+      force="true"
+      out="xsd-urn-generation-manifest.xml"
+     >
+      <param name="outdir" expression="${dtd-outdir}"/>
+      <param name="usePublicIDsInShell" expression="true"/>
+      <param name="ditaVersion" expression="${ditaVersion}"/>
+      <param name="debug" expression="${debug}"/>
+      <include name="base/rng/basetopic.rng"/>               
+    </xslt>
+  </target>
+
+  
+</project>

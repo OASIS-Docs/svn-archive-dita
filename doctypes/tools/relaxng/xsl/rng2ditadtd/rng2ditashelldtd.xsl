@@ -37,6 +37,8 @@
     <xsl:param name="dtdDir" tunnel="yes" as="xs:string" />
     <xsl:param name="modulesToProcess" tunnel="yes" as="document-node()*" />
     
+    <xsl:message> + [DEBUG] dtdFile: rng:grammar: dtdDir="<xsl:sequence select="$dtdDir"/>"</xsl:message>
+    
     <xsl:variable name="rootElement" 
       select="substring-before(/*/rng:start/rng:ref/@name,'.element')" 
       as="xs:string" />

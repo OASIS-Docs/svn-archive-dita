@@ -69,6 +69,9 @@
     -->
   <xsl:param name="headerCommentStyle" select="'comment-per-line'" as="xs:string"/>
   
+  <!-- Controls whether or not DTDs and XSDs use public IDs or URNs
+       to refer to included modules or use direct URLs.
+    -->
   <xsl:param name="usePublicIDsInShell" as="xs:string"
     select="'true'"
   />
@@ -110,6 +113,7 @@
          such that all generated files reflect the same relative locations
          as for the RNG modules.
       -->
+    <xsl:call-template name="reportParameters"/>
     <!-- For OASIS modules, any shell will be in rng/{package}/rng
          The output needs to be in dtd/{package}/dtd
       -->
@@ -186,6 +190,7 @@
     />
       
     <dtdFile><xsl:sequence select="$dtdResultUrl" /></dtdFile>
+      <xsl:message> + [DEBUG] / applying templates in mode dtdFile. $dtdOutputDir="<xsl:sequence select="$dtdOutputDir"/></xsl:message>
     <xsl:result-document href="{$dtdResultUrl}" format="dtd">
       <xsl:apply-templates mode="dtdFile">
         <xsl:with-param name="dtdFilename" select="$dtdFilename" tunnel="yes" as="xs:string" />
@@ -325,6 +330,21 @@
          gathered the modules to be processed.
       -->
     <xsl:apply-templates mode="#current"/>
+  </xsl:template>
+  
+  <xsl:template name="reportParameters">
+<xsl:message> + [INFO] Parameters:
+  
+  debug              ="<xsl:value-of select="$debug"/>"
+  ditaVersion        ="<xsl:value-of select="$ditaVersion"/>"
+  headerCommentStyle ="<xsl:value-of select="$headerCommentStyle"/>"
+  moduleOutdir       ="<xsl:value-of select="$moduleOutdir"/>"
+  outdir             ="<xsl:value-of select="$outdir"/>"
+  usePublicIDsInShell="<xsl:value-of select="$usePublicIDsInShell"/>"
+
+</xsl:message>    
+    
+    
   </xsl:template>
 
 </xsl:stylesheet>

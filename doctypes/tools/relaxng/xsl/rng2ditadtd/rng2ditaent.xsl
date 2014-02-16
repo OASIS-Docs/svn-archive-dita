@@ -70,7 +70,6 @@
 &lt;!-- ============================================================= -->&#x0a;</xsl:text>
       
       <xsl:apply-templates  select="rng:define" mode="element-name-entities" />
-      <xsl:message> + [DEBUG] in element-name-entities for commonElements</xsl:message>
       <!-- commonElements.ent includes the element name entities for the metaDecl and tblDecl modules -->
       <xsl:for-each select="$modulesToProcess[rngfunc:getModuleShortName(./*) = ('metaDecl', 'tblDecl')]">
  <xsl:text>
