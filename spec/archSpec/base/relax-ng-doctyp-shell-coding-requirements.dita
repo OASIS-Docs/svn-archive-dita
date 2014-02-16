@@ -100,33 +100,34 @@
     <dt>Override of "any" patterns</dt>
     <dd>
      <p>The "any" pattern is used as content for the <xmlelement>foreign</xmlelement>,
-       <xmlelement>unknown</xmlelement> and <xmlelement>required-cleanup</xmlelement> elements. The
-      "any" pattern should accept any element with any content or attributes. The RELAX NG DTD
-      compatibility processing rules require that any elements that match two or more patterns have
-      consistent declarations for all attributes with respect to their ID type. In DITA,
-       <xmlelement>topic</xmlelement> and all specializations of <xmlelement>topic</xmlelement>,
-       <xmlelement>map</xmlelement> and all specializations of <xmlelement>map</xmlelement>,
-       <xmlelement>anchor</xmlelement> and all specializations of <xmlelement>anchor</xmlelement>
-      declare the <xmlatt>id</xmlatt> attribute as an XML ID (datatype "ID"). This requires that
-      shells override the "any" pattern to exclude these element types from the pattern that matches
-      any element name with any attributes and any content, because this pattern will match the
-       <xmlatt>id</xmlatt> attribute without specifying that it is an XML ID, thus resulting in an
-      ID type conflict. These elements should be added explicitly to the choice group that defines
-      the "any" pattern, and this is done by contributing these elements to the "idElements"
-      pattern. The set of element types that have to be reflected in this pattern depends on the set
-      of map or topic types and domains integrated by the shell, but at a minimum, any topic types
-      or map types have to be listed. For maps, the <xmlelement>anchor</xmlelement> element and any
-      specializations of <xmlelement>anchor</xmlelement> have to be listed. In addition, foreign
-      vocabularies intregrated through specializations of <xmlelement>foreign</xmlelement>> may also
-      define similar patterns that require the same accommodation (see <xref
-       href="#concept_aqh_5zt_3h" format="dita"/>).<draft-comment author="Kristen Eberlein"
-       time="15 February 2014">How do we want to markup a specific pattern?
-        <xmlelement>markupname</xmlelement> element with an <xmlatt>outputclass</xmlatt>
-       value?</draft-comment></p>
+              <xmlelement>unknown</xmlelement> and <xmlelement>required-cleanup</xmlelement>
+            elements. The "any" pattern should accept any element with any content or attributes.
+            The RELAX NG DTD compatibility processing rules require that any elements that match two
+            or more patterns have consistent declarations for all attributes with respect to their
+            ID type. In DITA, <xmlelement>topic</xmlelement> and all specializations of
+              <xmlelement>topic</xmlelement>, <xmlelement>map</xmlelement> and all specializations
+            of <xmlelement>map</xmlelement>, <xmlelement>anchor</xmlelement> and all specializations
+            of <xmlelement>anchor</xmlelement> declare the <xmlatt>id</xmlatt> attribute as an XML
+            ID (datatype "ID"). This requires that shells override the "any" pattern to exclude
+            these element types from the pattern that matches any element name with any attributes
+            and any content, because this pattern will match the <xmlatt>id</xmlatt> attribute
+            without specifying that it is an XML ID, thus resulting in an ID type conflict. These
+            elements should be added explicitly to the choice group that defines the "any" pattern,
+            and this is done by contributing these elements to the "idElements" pattern. The set of
+            element types that have to be reflected in this pattern depends on the set of map or
+            topic types and domains integrated by the shell, but at a minimum, any topic types or
+            map types have to be listed. For maps, the <xmlelement>anchor</xmlelement> element and
+            any specializations of <xmlelement>anchor</xmlelement> have to be listed. In addition,
+            foreign vocabularies intregrated through specializations of
+              <xmlelement>foreign</xmlelement>> may also define similar patterns that require the
+            same accommodation (see <xref href="foreigncontentspec.dita"/>).<draft-comment
+              author="Kristen Eberlein" time="15 February 2014">How do we want to markup a specific
+              pattern? <xmlelement>markupname</xmlelement> element with an
+                <xmlatt>outputclass</xmlatt> value?</draft-comment></p>
      <p>The pattern "idElements" is defined in the <filepath>commonElementsMod.rng</filepath> module
-      as an empty pattern. Modules that define element types with <xmlatt>id</xmlatt> attributes of
-      type ID then contribute to this pattern (see <xref href="#concept_vmn_pbr_2m" format="dita"
-      />).</p>
+            as an empty pattern. Modules that define element types with <xmlatt>id</xmlatt>
+            attributes of type ID then contribute to this pattern (see <xref
+              href="relax-ng-element-type-coding-requirements.dita"/>).</p>
      <p>This section <term outputclass="RFC-2119">SHOULD</term> start with the header "OVERRIDE OF
       "any" PATTERNS".</p>
      <p>The general structure of this pattern
