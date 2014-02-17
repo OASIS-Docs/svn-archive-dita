@@ -3,15 +3,16 @@
  "concept.dtd">
 <concept id="constraintsGeneralize" xml:lang="en-us">
        <title>Conref and generalization for constraint modules</title>
-       <shortdesc>When documents use different constraints, conref and generalization processors may
-              examine the @domains to verify compatibility between the document
-              instances.</shortdesc>
+       <shortdesc>When documents use different constraints, conref and generalization processors can
+              examine the <xmlatt>domains</xmlatt> attribute to verify compatibility between the
+              document instances.</shortdesc>
        <conbody>
               <section>
                      <title>Conref compatibility with constraints</title>
                      <?Pub Caret -1?>
                      <p>To determine compatibility between two document instances, a conref
-                            processor can check the @domains attribute to confirm that </p>
+                            processor can check the <xmlatt>domains</xmlatt> attribute to confirm
+                            the following:</p>
                      <ul>
                             <li>The referencing document has a superset of the vocabulary modules in
                                    the referenced document.</li>
@@ -87,23 +88,24 @@
               <section>
                      <title>Generalization and constraints</title>
                      <p>Similarly, to determine compatibility between a document instance and a
-                            target document type, a generalization processor can use the @domains
-                            and @class attributes for the document instance and the @domains
-                            attribute for the target document type to determine how to rename
-                            elements in the document instance. For each element instance, the
-                            generalization processor:</p>
+                            target document type, a generalization processor can use the
+                                   <xmlatt>domains</xmlatt> and <xmlatt>class</xmlatt> attributes
+                            for the document instance and the <xmlatt>domains</xmlatt> attribute for
+                            the target document type to determine how to rename elements in the
+                            document instance. For each element instance, the generalization
+                            processor:</p>
                      <ul>
                             <li>
-                                   <p>Iterates over the @class attribute on the element instance
-                                          from specific to general, inspecting the vocabulary
-                                          modules.</p>
+                                   <p>Iterates over the <xmlatt>class</xmlatt> attribute on the
+                                          element instance from specific to general, inspecting the
+                                          vocabulary modules.</p>
                             </li>
                             <li>
                                    <p>Looks for the first vocabulary module that is both present in
                                           the target document type and that has a subset of the
                                           constraints in the document instance.</p>
                                    <p>If a module is found in the target document type, that module
-                                          becomes the minimum threshhold for the generalization of
+                                          becomes the minimum threshold for the generalization of
                                           contained element instances.</p>
                                    <p>If a module is not found, the document instance cannot be
                                           generalized to the target document type and, instead, can
@@ -114,8 +116,9 @@
                      <p>Note that a document instance can always be converted from a constrained
                             document type to an unconstrained document type merely by switching the
                             binding of the document instance to the less restricted schema (which
-                            would also have a different @domains attribute declaration). No renaming
-                            of elements is needed to remove constraints.</p>
+                            would also have a different <xmlatt>domains</xmlatt> attribute
+                            declaration). No renaming of elements is needed to remove
+                            constraints.</p>
               </section>
        </conbody>
 </concept>

@@ -4,26 +4,64 @@
 <concept id="constraintsDomainDesignPattern-xsd" xml:lang="en-us">
 <title>XML Schema: Coding requirements for constraint modules</title>
 <conbody>
-<p>A given constraint definition module corresponds to exactly one
-topic, map, or domain       vocabulary module.</p>
+<p>A given constraint module corresponds to exactly one topic, map, or domain vocabulary module.</p>
 <section>
-      <title>Requirements for constraint definition modules</title>
-      <p>Topic and map type constraint modules <term>should</term> be named "<varname>qualifier</varname><varname>tagname</varname>Constraints.xsd", where <varname>qualifier</varname> is specific to the constraints module and characterizes it, e.g. "strict", "requiredTitle", etc. and <varname>tagname</varname> is the name of the element type to which the constraints apply, e.g. "topic", "p", "myNewTopicType", etc.</p>
-      <p>Domain constraint modules <term>should</term> be named "<varname>qualifier</varname><varname>domain</varname>DomainConstraints.xsd", where <varname>qualifier</varname> is specific to the constraints module and characterizes it, e.g. "strict", "requiredTitle", etc. and <varname>domain</varname> is the name of the domain to which the constraints apply, e.g. "hi-d", "pr-d", "mydomain-d", etc.</p>
-      <p
-        >Because of restrictions on the redefine feature of XML Schema, it is sometimes necessary to use an intermediate level of redefinition, which requires a separate XSD document. In that case, the intermediate XSD document <term>should</term> be named "<varname>qualifier</varname><varname>domain</varname>DomainConstraintsInt.xsd". </p>
-      <p>For each extension element type in the base vocabulary module whose content model or attributes are to be constrained in the constraint module, there <term>must</term> be a xs:redefine element that defines the restricted content model for the base element. Attributes for an element type <term>may</term> be constrained as part of the redefinition of the complex type.</p>
-      <note type="other" othertype="non-normative" >When adding an xs:redefine
-        element to an existing document type shell you must remove any xs:include elements that
-        refer to the XSD module to which the redefine is applied. For example, to redefine groups
-        defined in commonElementsMod.xsd you must remove any xs:include of
-        commonElementsMod.xsd.</note>
-      <fig frame="all" >
+      <title>Structural constraint modules</title>
+      <p>Structural constraint modules have the following requirements:</p>
+      <dl>
+        <dlentry>
+          <dt>Names</dt>
+          <dd>Structural constraint modules <term outputclass="RFC-2119">SHOULD</term> be named
+            using the following format::<codeblock><varname>qualifier</varname><varname>tagname</varname>Constraints.xsd</codeblock>where:<ul>
+              <li><varname>qualifier</varname> is a string that is specific to the constraints
+                module and characterizes it, for example, "strict" or "requiredTitle".</li>
+              <li><varname>tagname</varname> is the name of the element type to which the
+                constraints apply, for example, "topic", "p", or "myNewTopicType".</li>
+            </ul><draft-comment author="Kristen Eberlein" time="16 February 2014">A couple of things
+              here. The above content is from the DITA 1.2, simply with a new information design to
+              improve clarity. But it does not match our OASIS file-naming practices for 1.2. We
+              shipped the following constraint modules in 1.2:<ul>
+                <li><filepath>strictTaskbodyConstraintMod.xsd</filepath></li>
+                <li><filepath>machineryTaskbodyConstraintMod.xsd</filepath></li>
+                <li><filepath>machineryTaskbodyConstraintIntMod.xsd</filepath></li>
+              </ul>Note the two distinct differences:<ul>
+                <li>The <varname>tagname</varname> is not "the name of the element type to which the
+                  constraints apply, for example, "topic", "p", or "myNewTopicType". Instead, it is
+                  "the element type name with an initial capital, for example, "Taskbody".</li>
+                <li>Regarding the literal part of the file name: The spec lists it as
+                  "Constraints.xsd", but the constraints modules shipped with 1.2 use
+                  "ConstraintMod.xsd".</li>
+              </ul></draft-comment></dd>
+        </dlentry>
+        <dlentry>
+          <dt>Intermediate names</dt>
+          <dd>Because of restrictions on the redefine feature of XML Schema, it sometimes is
+            necessary to use an intermediate level of redefinition, which requires a separate XSD
+            document. The intermediate XSD document <term outputclass="RFC-2119">SHOULD</term> be
+            named using the following
+            format:<codeblock><filepath><varname>qualifier</varname><varname>domain</varname>DomainConstraintsInt.xsd</filepath></codeblock> where:<ul>
+              <li><varname>qualifier</varname> is a string that is specific to the constraints
+                module and characterizes it, for example, "strict" or "requiredTitle".</li>
+              <li><varname>tagname</varname> is the name of the element type to which the
+                constraints apply, for example, "topic", "p", or "myNewTopicType".</li>
+            </ul><draft-comment author="Kristen Eberlein" time="16 February 2014">A couple of things
+              here. The above content is from the DITA 1.2 spec, simply with a new information
+              design to improve clarity. Obviously this is not the correct syntax for naming a
+              structural constraint module, nor does it match the intermediate structural constraint
+              file that we shipped with DITA 1.2:
+                <filepath>machineryTaskbodyConstraintIntMod.xsd</filepath>
+            </draft-comment></dd>
+        </dlentry>
+      </dl>
+      <fig frame="all">
         <title>Example of a structural constraint module</title>
-        <desc>The following code sample shows how the &lt;topic> element may be constrained to
-          create a stricter form of the element, in this case, disallowing the &lt;body> element.
-          This xs:redefine element would be placed in a file named noBodyTopicConstraint.xsd.</desc>
-        <codeblock>...
+        <desc>The code fragment shows how the <xmlelement>topic</xmlelement> element can be
+          constrained to restrict the content model. In this example, the
+            <xmlelement>body</xmlelement> element is disallowed. This
+            <xmlelement>xs:redefine</xmlelement> element would be placed in a file named
+            <xmlelement>noBodyTopicConstraint.xsd</xmlelement>.</desc>
+        <codeblock>
+&lt;!-- ... -->
 &lt;xs:redefine schemaLocation="urn:oasis:names:tc:dita:xsd:topicMod.xsd:1.2">
   &lt;xs:group name="topic.content">
     &lt;xs:sequence>
@@ -43,14 +81,51 @@ topic, map, or domain       vocabulary module.</p>
     &lt;/xs:sequence>
   &lt;/xs:group>
 &lt;/xs:redefine>
-...</codeblock>
+&lt;!-- ... --></codeblock>
       </fig>
-      <p>For selective restriction there <keyword>must</keyword> be a group with a subset list of extension elements for a domain in a reusable constraints module. The group name <keyword>should</keyword> be named "<varname>qualifier</varname><varname>domain</varname>-c-<varname>tagname</varname>" where <varname>qualifier</varname> is a description for the constraint vocabulary constraint module file, <varname>domain</varname> is the name of the domain, map, or topic being constrained, and <varname>tagname</varname> is the name of the extension element being restricted.</p>
       <?Pub Caret 278?>
-      <fig
-        frame="all">
+    </section>
+    <section>
+      <title>Domain constraint modules</title>
+      <p>Domain constraint modules have the following requirements:</p>
+      <dl>
+        <dlentry>
+          <dt>Names</dt>
+          <dd>Domain constraint modules <term outputclass="RFC-2119">SHOULD</term> be named using
+            the following format::<codeblock><varname>qualifier</varname><varname>domain</varname>Constraints.xsd</codeblock>where:<ul>
+              <li><varname>qualifier</varname> is a string that is specific to the constraints
+                module and characterizes it, for example, "strict" or "requiredTitle".</li>
+              <li><varname>domain</varname> is the name of the domain to which the constraints
+                apply, for example,  "hi-d", "pr-d", or "mydomain-d".</li>
+            </ul><draft-comment author="Kristen Eberlein" time="16 February 2014">A couple of things
+              here. The above content is from the DITA 1.2 spec, simply with a new information
+              design to improve clarity. But it does not match the file name in the example below.
+              Note the following differences:<ul>
+                <li>The file name in the example uses the domain long name, not the short name.</li>
+                <li>The literal in the example is "Constraint.xsd", not "Constraints.xsd".</li>
+              </ul></draft-comment></dd>
+        </dlentry>
+        <dlentry>
+          <dt>Intermediate names</dt>
+          <dd>Because of restrictions on the redefine feature of XML Schema, it sometimes is
+            necessary to use an intermediate level of redefinition, which requires a separate XSD
+            document. The intermediate XSD document <term outputclass="RFC-2119">SHOULD</term> be
+            named using the following
+            format:<codeblock><filepath><varname>qualifier</varname><varname>domain</varname>DomainConstraintsInt.xsd</filepath></codeblock> where:<ul>
+              <li><varname>qualifier</varname> is a string that is specific to the constraints
+                module and characterizes it, for example, "strict" or "requiredTitle".</li>
+              <li><varname>domain</varname> is the name of the domain to which the constraints
+                apply, for example,  "hi-d", "pr-d", or "mydomain-d".</li>
+            </ul><draft-comment author="Kristen Eberlein" time="16 February 2014">A couple of things
+              here. The above content is from the DITA 1.2 spec, simply with a new information
+              design to improve clarity.</draft-comment></dd>
+        </dlentry>
+      </dl>
+      <fig frame="all">
         <title>Example of a domain constraint module</title>
-        <desc>The following code sample shows how the highlight domain can be constrained to limit the elements that are available in the domain to only &lt;b> and &lt;i>. These declarations would be placed in a file named basicHighlightConstraint.xsd.</desc>
+        <desc>The following code fragment shows how the highlighting domain can be constrained to
+          include only <xmlelement>b</xmlelement> and <xmlelement>i</xmlelement>. These declarations
+          would be placed in a file named <filepath>basicHighlightConstraint.xsd</filepath>.</desc>
         <codeblock><![CDATA[...
 <xs:group name="basicHighlight-c-ph">
   <xs:choice>
@@ -61,22 +136,81 @@ topic, map, or domain       vocabulary module.</p>
 ...]]></codeblock>
       </fig>
     </section>
-<section>       <title>Requirements for shell document types</title> 
-     <p>Document type shell schemas that integrate constraint modules <term>must</term> reflect
-        these requirements:<ul>
-<li>For content model constraints, <term>must</term> include the constraint
-module instead             of the vocabulary module that it constrains.</li>
-<li>For selective extension, <term>must</term> include the extension
-subset constraint             module and use that group for domain
-or topic type extension.</li>
-<li><term>Must</term> declare the constraints in the domains attribute.</li>
-</ul><fig frame="all"><title>strictTopic.xsd (shell)</title><desc>The
-following code sample demonstrates the markup used to constrain the
-standard             &lt;topic> element. These declarations would
-be placed in a shell file named             "strictTopic.xsd".</desc>
-<codeblock><![CDATA[...
+    <section>
+      <title>Other material</title>
+      <p>For each extension element type in the base vocabulary module whose content model or
+        attributes are to be constrained in the constraint module, there <term
+          outputclass="RFC-2119">MUST</term> be a <xmlelement>xs:redefine</xmlelement> element that
+        defines the restricted content model for the base element. Attributes for an element type
+          <term outputclass="RFC-2119">MAY</term> be constrained as part of the redefinition of the
+        complex type.<draft-comment author="Kristen Eberlein" time="16 February 2014">The above
+          content is from the DITA 1.2 spec, simply with XML mention domain implemented, and correct
+          markup for normative terminology. My questions:<ul>
+            <li>Does this apply to structural constraint modules?</li>
+            <li>Does this apply to domain constraint modules?</li>
+            <li>What do we mean by "extension element type"? By "base vocabulary module"?</li>
+            <li>Should this material be added to the "Structural constraint module" section, in a
+                <xmlelement>dlentry</xmlelement> element named "Defining the restricted content
+              model"?</li>
+          </ul></draft-comment></p>
+      <note type="other" othertype="non-normative">When adding an
+          <xmlelement>xs:redefine</xmlelement> element to an existing document-type shell, you must
+        remove any <xmlelement>xs:include</xmlelement> elements that refer to the XSD module to
+        which the redefine is applied. For example, to redefine the groups that are defined in
+          <filepath>commonElementsMod.xsd</filepath>, you must remove any
+          <xmlelement>xs:include</xmlelement> of <filepath>commonElementsMod.xsd</filepath>.</note>
+      <draft-comment author="Kristen Eberlein" time="16 February 2014">My questions:<ul>
+          <li>Why is the note non-normative? Why is it a note?</li>
+          <li>In the first sentence, should "elements that refer to the XSD module to which the
+            redefine is applied" be changed to "elements that refer to the XSD module <b>in</b>
+            which the redefine is applied"? Emphasis added.</li>
+          <li>In second sentence, what do we mean by "you must remove any
+              <xmlelement>xs:include</xmlelement> of <filepath>commonElementsMod.xsd</filepath>? Are
+            we missing a word or two?</li>
+        </ul></draft-comment>
+      <p>For selective restriction, there <term outputclass="RFC-2119">MUST</term> be a group with a
+        subset list of extension elements for a domain in a reusable constraints module. The group
+        name <term outputclass="RFC-2119">SHOULD</term> be named using the following
+        format:<codeblock>"<varname>qualifier</varname><varname>domain</varname>-c-<varname>tagname</varname>"</codeblock>  where:<ul>
+          <li><varname>qualifier</varname> is a description for the constraint vocabulary constraint
+            module file.</li>
+          <li><varname>domain</varname> is the name of the domain, map, or topic being
+            constrained.</li>
+          <li><varname>tagname</varname> is the name of the extension element being restricted.</li>
+        </ul>
+      </p>
+      <draft-comment author="Kristen Eberlein" time="16 February 2014">The above content is from the
+        DITA 1.2 spec, simply with a new information design to improve clarity. My questions:<ul>
+          <li>Why do we mean by "selective restriction"?</li>
+          <li>Does this apply to both structural and domain constraints? The explanation of the
+              <varname>domain</varname> variable suggests that it does, while the "Example of a
+            domain constraint module" suggests that this applies only to an (element or attribute)
+            domain module.</li>
+          <li>What do we mean by "with a subset list of extension elements for a domain in a
+            reusable constraints module"?</li>
+        </ul></draft-comment>
+    </section>
+<section>       <title>Document type shells that integrate constraint modules</title> 
+     <p>XSD-based document-type shells that integrate constraint modules <term
+          outputclass="RFC-2119">MUST</term> reflect the following requirements:<ul>
+          <li>(For content model constraints) Document type shells <term outputclass="RFC-2119"
+              >MUST</term> include the constraint module instead of the vocabulary module that it
+            constrains.</li>
+          <li>(For selective extension) Document type shells <term outputclass="RFC-2119"
+              >MUST</term> include the extension subset constraint module and use that group for
+            domain or topic type extension.</li>
+          <li>Document type shells <term outputclass="RFC-2119">MUST</term> declare the constraints
+            in the <xmlatt>domains</xmlatt> attribute.</li>
+        </ul><draft-comment author="Kristen Eberlein" time="16 February 2014">In the DITA 1.2 spec,
+          the above list omitted the subjects. I have added them, assuming that the subject of the
+          normative MUST was the document type shell.</draft-comment><fig frame="all">
+          <title>Example of a document type shell that integrates a constraint module</title>
+          <desc>The code fragment demonstrates the markup that is used to constrain the standard
+              <xmlelement>topic</xmlelement> element. These declarations would be placed in a
+            document type shell named <filepath>strictTopic.xsd</filepath>.</desc>
+          <codeblock><![CDATA[<!-- ... -->
 <xs:include schemaLocation="basicHighlightConstraint.xsd"/>
-...
+<!-- ... -->
 <xs:redefine schemaLocation="commonElementGrp.xsd">
   <xs:group name="ph">
     <!-- drop base <ph> as well as apply basic subset of highlight domain -->
@@ -84,7 +218,7 @@ be placed in a shell file named             "strictTopic.xsd".</desc>
       <xs:group ref="basicHighlight-c-ph"/>
     </xs:choice>
   </xs:group>
-  ...
+  <!-- ... -->
 </xs:redefine>
 
 <xs:redefine schemaLocation="strictTopicConstraint.xsd">
@@ -98,14 +232,17 @@ be placed in a shell file named             "strictTopic.xsd".</desc>
             default="(topic noBasePhrase-c)
                      (topic strictTopic-c)
                      (topic strictTopic-c hi-d basicHighlight-c)"/>
-        ...
+        <!-- ... -->
       </xs:extension>
     </xs:complexContent>
   </xs:complexType>
-  ...
+  <!-- ... -->
 </xs:redefine>
 ...]]></codeblock>
-</fig></p>     </section>
+        </fig><draft-comment author="Kristen Eberlein" time="16 February 2014">There is a lot going
+          on in the above example. Can we explicate it more thoroughly in the
+            <xmlelement>desc</xmlelement> element? Clarify how it relates to the paragraph that
+          preceded it?</draft-comment></p>     </section>
 </conbody>
 </concept>
 <?Pub *0000006168?>
