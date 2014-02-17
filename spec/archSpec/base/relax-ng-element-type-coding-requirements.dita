@@ -74,21 +74,21 @@
       <dt>Element type name patterns</dt>
       <dd>
        <p>This section <term outputclass="RFC-2119">SHOULD</term> have the section heading "ELEMENT
-        TYPE NAME
-        PATTERNS"<codeblock>&lt;div>
+                TYPE NAME
+                PATTERNS"<codeblock>&lt;div>
   &lt;a:documentation>ELEMENT TYPE NAME PATTERNS&lt;/a:documentation>
-  &lt;!-- ... --!>
+  &lt;!-- ... -->
 &lt;/div></codeblock></p>
-       <p>For each element type that is declared in the vocabulary module,  there <term
-         outputclass="RFC-2119">MUST</term> be a pattern whose name is the element type name and
-        whose content is a reference to the element type "<varname>tagname</varname>.element"
-        pattern. For
-        example:<codeblock>&lt;div>
+       <p>For each element type that is declared in the vocabulary module, there <term
+                  outputclass="RFC-2119">MUST</term> be a pattern whose name is the element type
+                name and whose content is a reference to the element type
+                  "<varname>tagname</varname>.element" pattern. For
+                example:<codeblock>&lt;div>
   &lt;a:documentation>ELEMENT TYPE NAME PATTERNS&lt;/a:documentation>
   &lt;define name="b">
     &lt;ref name="b.element"/>
   &lt;/define>
-  &lt;! ... !>
+  &lt;!-- ... -->
 &lt;/div></codeblock></p>
        <p>The element-type name pattern provides a layer of abstraction that facilitates
         redefinition. The element-type name patterns are referenced from content model and domain
@@ -102,44 +102,46 @@
      <dlentry>
       <dt>Common content-model patterns</dt>
       <dd>Structural and element-domain modules <term outputclass="RFC-2119">MAY</term> include a
-       section that defines the patterns that contribute to the content models of the element types
-       that are defined in the module. This section <term outputclass="RFC-2119">SHOULD</term> use
-       the section header "COMMON CONTENT MODEL
-        PATTERNS":<codeblock>&lt;div>
+              section that defines the patterns that contribute to the content models of the element
+              types that are defined in the module. This section <term outputclass="RFC-2119"
+                >SHOULD</term> use the section header "COMMON CONTENT MODEL
+                PATTERNS":<codeblock>&lt;div>
   &lt;a:documentation>COMMON CONTENT MODEL PATTERNS&lt;/a:documentation>
-  &lt;!-- ... --!>
+  &lt;!-- ... -->
 &lt;/div></codeblock><p>Common
-        content-model patterns <term outputclass="RFC-2119">SHOULD</term> use names that end with
-        ".cnt", for example, "body.cnt".</p></dd>
+                content-model patterns <term outputclass="RFC-2119">SHOULD</term> use names that end
+                with ".cnt", for example, "body.cnt".</p></dd>
      </dlentry>
      <dlentry>
       <dt>Common attribute sets</dt>
       <dd>Structural and element-domain modules <term outputclass="RFC-2119">MAY</term> include a
-       section that defines patterns for attribute sets that are common to one or more of the
-       element types that are defined in the module. This section <term outputclass="RFC-2119"
-        >SHOULD</term> use the section header "COMMON ATTRIBUTE
-        SETS":<codeblock>&lt;div>
+              section that defines patterns for attribute sets that are common to one or more of the
+              element types that are defined in the module. This section <term
+                outputclass="RFC-2119">SHOULD</term> use the section header "COMMON ATTRIBUTE
+                SETS":<codeblock>&lt;div>
   &lt;a:documentation>COMMON ATTRIBUTE SETS&lt;/a:documentation>
-  &lt;!-- ... --!>
+  &lt;!-- ... -->
 &lt;/div></codeblock><p>Common
-        attribute set patterns <term outputclass="RFC-2119">SHOULD</term> use names that end with
-        "-atts", for example, "topicref-atts".</p></dd>
+                attribute set patterns <term outputclass="RFC-2119">SHOULD</term> use names that end
+                with "-atts", for example, "topicref-atts".</p></dd>
      </dlentry>
      <dlentry>
       <dt>Element type declarations</dt>
       <dd>For each element type that is declared in the vocabulary module there <term
-        outputclass="RFC-2119">MUST</term> be a set of patterns that define the content model and
-       attributes for the element type. Each set of patterns <term outputclass="RFC-2119"
-        >SHOULD</term> be grouped within a <xmlelement>div</xmlelement> element and should start
-       with a descriptive comment of the
-        form:<codeblock>&lt;div>
+                outputclass="RFC-2119">MUST</term> be a set of patterns that define the content
+              model and attributes for the element type. Each set of patterns <term
+                outputclass="RFC-2119">SHOULD</term> be grouped within a
+                <xmlelement>div</xmlelement> element and should start with a descriptive comment of
+              the
+                form:<codeblock>&lt;div>
   &lt;a:documentation>LONG NAME: <i>Long Name</i>&lt;/a:documentation>
-  &lt;!-- ... --!>
+  &lt;!-- ... -->
 &lt;/div></codeblock><p>Each
-        element type <term outputclass="RFC-2119">MUST</term> have a content model pattern named
-          <codeph><varname>tagname</varname>.content</codeph>. The value of the pattern <term
-         outputclass="RFC-2119">MUST</term> be the complete content-model definition. For
-        example:<codeblock>  &lt;define name="topichead.content">
+                element type <term outputclass="RFC-2119">MUST</term> have a content model pattern
+                named <codeph><varname>tagname</varname>.content</codeph>. The value of the pattern
+                  <term outputclass="RFC-2119">MUST</term> be the complete content-model definition.
+                For
+                example:<codeblock>  &lt;define name="topichead.content">
     &lt;optional>
       &lt;ref name="topicmeta"/>
     &lt;/optional>
@@ -152,15 +154,16 @@
       &lt;/choice>
     &lt;/zeroOrMore>
   &lt;/define></codeblock>The
-        content model pattern <term outputclass="RFC-2119">MAY</term> be overridden in constraint
-        modules to further constrain the content model for the element type.</p><p>Each element type
-         <term outputclass="RFC-2119" audience="">MUST</term> have an attribute list pattern named
-          <codeph><varname>tagname</varname>.attributes</codeph>. The pattern entity <term
-         outputclass="RFC-2119">MUST</term> declare all attributes that are used by the element type
-        (except for the attributes provided by the "global-atts" pattern, which is always referenced
-        as part of the attribute list declaration for the <xmlatt>class</xmlatt> attribute for an
-        element). For
-        example:<codeblock>  &lt;define name="topichead.attributes">
+                content model pattern <term outputclass="RFC-2119">MAY</term> be overridden in
+                constraint modules to further constrain the content model for the element
+                type.</p><p>Each element type <term outputclass="RFC-2119" audience="">MUST</term>
+                have an attribute list pattern named
+                  <codeph><varname>tagname</varname>.attributes</codeph>. The pattern entity <term
+                  outputclass="RFC-2119">MUST</term> declare all attributes that are used by the
+                element type (except for the attributes provided by the "global-atts" pattern, which
+                is always referenced as part of the attribute list declaration for the
+                  <xmlatt>class</xmlatt> attribute for an element). For
+                example:<codeblock>  &lt;define name="topichead.attributes">
     &lt;optional>
       &lt;attribute name="navtitle"/>
     &lt;/optional>
@@ -176,27 +179,29 @@
     &lt;ref name="topicref-atts"/>
     &lt;ref name="univ-atts"/>
   &lt;/define></codeblock></p><p>The
-        attribute list declaration <term outputclass="RFC-2119">MAY</term> be overridden in
-        constraint modules to further constrain the attribute list for the element
-         type.<draft-comment author="Kristen Eberlein" time="15 February 2014">Should the wording be
-         "can" here rather than "MAY"? I think we need to express possibility --that the attribute
-         list declaration can be overridden -- rather than MAY, which might suggest that constraint
-         modules are optional features which processors can choose to implement or not as they
-         please.</draft-comment></p><p>Each element type <term outputclass="RFC-2119">MUST</term>
-        have a pattern named <codeph><varname>tagname</varname>.element</codeph> that contains an
-         <xmlelement>element</xmlelement> element whose <xmlatt>name</xmlatt> value is the element
-        type name and whose content is a reference to the
-         <codeph><varname>tagname</varname>.attlist</codeph> and
-         <codeph><varname>tagname</varname>.content</codeph> patterns. The
-         <xmlelement>element</xmlelement> element <term outputclass="RFC-2119">SHOULD</term> include
-        an <xmlelement>a:documentation </xmlelement>element that contains a short description of the
-        element type. The description should not include any un-escaped XML markup. For grammars
-        intended for use in generating DTD- and XSD-based modules, the
-         <xmlelement>element</xmlelement> element <term outputclass="RFC-2119">SHOULD</term> specify
-        the attribute "longName" in the DITA architecture namespace
-         (<xmlnsname>http://dita.oasis-open.org/architecture/2005/</xmlnsname>, by convention bound
-        to the prefix "ditaarch"). For
-        example:<codeblock>  &lt;define name="topichead.element">
+                attribute list declaration <term outputclass="RFC-2119">MAY</term> be overridden in
+                constraint modules to further constrain the attribute list for the element
+                  type.<draft-comment author="Kristen Eberlein" time="15 February 2014">Should the
+                  wording be "can" here rather than "MAY"? I think we need to express possibility
+                  --that the attribute list declaration can be overridden -- rather than MAY, which
+                  might suggest that constraint modules are optional features which processors can
+                  choose to implement or not as they please.</draft-comment></p><p>Each element type
+                  <term outputclass="RFC-2119">MUST</term> have a pattern named
+                    <codeph><varname>tagname</varname>.element</codeph> that contains an
+                  <xmlelement>element</xmlelement> element whose <xmlatt>name</xmlatt> value is the
+                element type name and whose content is a reference to the
+                    <codeph><varname>tagname</varname>.attlist</codeph> and
+                    <codeph><varname>tagname</varname>.content</codeph> patterns. The
+                  <xmlelement>element</xmlelement> element <term outputclass="RFC-2119"
+                  >SHOULD</term> include an <xmlelement>a:documentation </xmlelement>element that
+                contains a short description of the element type. The description should not include
+                any un-escaped XML markup. For grammars intended for use in generating DTD- and
+                XSD-based modules, the <xmlelement>element</xmlelement> element <term
+                  outputclass="RFC-2119">SHOULD</term> specify the attribute "longName" in the DITA
+                architecture namespace
+                  (<xmlnsname>http://dita.oasis-open.org/architecture/2005/</xmlnsname>, by
+                convention bound to the prefix "ditaarch"). For
+                example:<codeblock>  &lt;define name="topichead.element">
     &lt;element name="topichead" ditaarch:longName="Topic Head">
       &lt;a:documentation>The &amp;lt;topichead> element provides a title-only entry in a navigation map,
         as an alternative to the fully-linked title provided by the &amp;lt;topicref> element. 
@@ -205,17 +210,18 @@
       &lt;ref name="topichead.content"/>
     &lt;/element>
   &lt;/define></codeblock></p><p>Each
-        element type <term outputclass="RFC-2119">MUST</term> have a pattern named
-          <codeph><varname>tagname</varname>.attlist</codeph> with a <xmlatt>combine</xmlatt> value
-        of "interleave" that contains only a reference to the
-         <codeph><varname>tagname</varname>.attributes</codeph> pattern. For
-        example:<codeblock>&lt;define name="topichead.attlist" combine="interleave">
+                element type <term outputclass="RFC-2119">MUST</term> have a pattern named
+                    <codeph><varname>tagname</varname>.attlist</codeph> with a
+                  <xmlatt>combine</xmlatt> value of "interleave" that contains only a reference to
+                the <codeph><varname>tagname</varname>.attributes</codeph> pattern. For
+                example:<codeblock>&lt;define name="topichead.attlist" combine="interleave">
   &lt;ref name="topichead.attributes"/>
 &lt;/define></codeblock></p><p
-        outputclass="example">
-        <draft-comment author="Kristen Eberlein" time="15 February 2014">We need a sentence or more
-         explaining what this code sample illustrates or is an example of.</draft-comment>
-        <codeblock>&lt;div>
+                outputclass="example">
+                <draft-comment author="Kristen Eberlein" time="15 February 2014">We need a sentence
+                  or more explaining what this code sample illustrates or is an example
+                  of.</draft-comment>
+                <codeblock>&lt;div>
   &lt;a:documentation>LONG NAME: Topic Head&lt;/a:documentation>
   &lt;define name="topichead.content">
     &lt;optional>
@@ -259,21 +265,22 @@
     &lt;ref name="topichead.attributes"/>
   &lt;/define>
 &lt;/div></codeblock>
-       </p></dd>
+              </p></dd>
      </dlentry>
      <dlentry>
       <dt>idElements pattern contribution</dt>
       <dd>
        <p>Element types that declare the <xmlatt>id</xmlatt> attribute as type "ID", including all
-        topic and map element types, <term outputclass="RFC-2119">MUST</term> be included in the
-        idElements pattern in order to correctly configure the "any" pattern overrides that are
-        defined in document type shells. Each such element type <term outputclass="RFC-2119"
-         >MUST</term> have a pattern declaration named "idElements" with a <xmlatt>combine</xmlatt>
-        value of "choice" and a reference to the element-type
-         <codeph><varname>tagname</varname>.element</codeph> pattern. The pattern declaration <term
-         outputclass="RFC-2119">SHOULD</term> follow the "<varname>tagname</varname>.attlist"
-        pattern:<codeblock>&lt;div>
-  &lt;!-- ... --!>
+                topic and map element types, <term outputclass="RFC-2119">MUST</term> be included in
+                the idElements pattern in order to correctly configure the "any" pattern overrides
+                that are defined in document type shells. Each such element type <term
+                  outputclass="RFC-2119">MUST</term> have a pattern declaration named "idElements"
+                with a <xmlatt>combine</xmlatt> value of "choice" and a reference to the
+                element-type <codeph><varname>tagname</varname>.element</codeph> pattern. The
+                pattern declaration <term outputclass="RFC-2119">SHOULD</term> follow the
+                  "<varname>tagname</varname>.attlist"
+                pattern:<codeblock>&lt;div>
+  &lt;!-- ... -->
   &lt;define name="map.attlist" combine="interleave">
     &lt;ref name="map.attributes"/>
     &lt;ref name="arch-atts"/>
@@ -296,7 +303,7 @@
         section header "SPECIALIZATION ATTRIBUTE DECLARATIONS":</p>
        <codeblock>&lt;div>
   &lt;a:documentation>SPECIALIZATION ATTRIBUTE DECLARATIONS&lt;/a:documentation>
-  &lt;!-- ... --!>
+  &lt;!-- ... -->
 &lt;/div></codeblock>
        <p>For each element type that is defined in the module there <term outputclass="RFC-2119"
          >MUST</term> be a pattern named <codeph><varname>tagname</varname>.attlist</codeph> that
