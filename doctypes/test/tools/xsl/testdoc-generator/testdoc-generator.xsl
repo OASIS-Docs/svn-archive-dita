@@ -1,0 +1,231 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xsl:stylesheet xmlns:xsl="http://www.w3.org/1999/XSL/Transform"
+  xmlns:xs="http://www.w3.org/2001/XMLSchema"
+  xmlns:xd="http://www.oxygenxml.com/ns/doc/xsl"
+  xmlns:relpath="http://dita2indesign/functions/relpath"
+  xmlns:local="urn:local-functions"
+  xmlns:testing="urn:oasis-open:dita:testing"
+  exclude-result-prefixes="xs xd relpath local testing"
+  version="2.0">
+  
+  <!-- Test document generator. Generates schema-type-specific
+       instances from files that have no associated schemas.
+
+       Each document has two attributes on the root element:
+       
+       @shellPackage - Specifies the package the shell is in, e.g.
+         "base", "technicalContent", etc.
+       @shellName - Specifies the base name of the shell to use,
+         e.g. "concept", "bookmap", etc.
+         
+       This information is then used to construct the appropriate
+       DOCTYPE declaration, schemaLocation, or RNG grammar
+       association.
+       
+       The input to the transform is a file in the root of the 
+       directory tree containing the files to be processed. This
+       file is required by Ant's XSLT task and simply serves to
+       establish the directory tree to be processed.
+       
+       The files in the directory are processed using Saxon's
+       collection() mechanism. The output files are generated
+       relative to the specified output directory.
+       
+    -->
+ 
+  <xsl:import href="../lib/relpath_util.xsl"/>
+
+
+  <xsl:output omit-xml-declaration="yes"/>
+  
+  <xsl:output name="xml" omit-xml-declaration="no"/>
+  
+  <!-- The directory to put the output into. It must be
+       specified since there is no useful default here.
+    -->
+  <xsl:param name="outdir" as="xs:string" required="yes"/>
+  
+  
+  <xsl:template match="/">
+    <xsl:message> + [INFO] outdir="<xsl:value-of select="$outdir"/>"</xsl:message>
+    <xsl:variable name="baseInputDir" as="xs:string"
+      select="relpath:getParent(document-uri(.))"
+      />
+    <xsl:message> + [INFO] base input directory="<xsl:value-of select="$baseInputDir"/>"</xsl:message>
+    
+    <xsl:variable name="dtdOutDir" as="xs:string" select="relpath:newFile($outdir, 'dtd')"/>
+    <xsl:variable name="rngUrlOutDir" as="xs:string" select="relpath:newFile($outdir, 'rngUrl')"/>
+    <xsl:variable name="rngUrnOutDir" as="xs:string" select="relpath:newFile($outdir, 'rngUrn')"/>
+    <xsl:variable name="xsdUrlOutDir" as="xs:string" select="relpath:newFile($outdir, 'xsdUrl')"/>
+    <xsl:variable name="xsdUrnOutDir" as="xs:string" select="relpath:newFile($outdir, 'xsdUrn')"/>
+
+    
+    <xsl:variable name="collectionUrl" as="xs:string"
+      select="concat($baseInputDir, 
+      '?',
+      'recurse=yes;',      
+      'on-error=warning;',
+      'select=*.(dita|ditamap|xml);'
+      )"
+    />
+    <xsl:message> + [DEBUG] collectionUrl="<xsl:sequence select="$collectionUrl"/>"</xsl:message>
+    <xsl:variable name="docsToProcess" as="document-node()*"     
+      select="collection(iri-to-uri($collectionUrl))"
+    />
+<!--    <xsl:message> + [DEBUG] Files to process: 
+      <xsl:sequence select="for $doc in $docsToProcess return concat(document-uri($doc), '&#x0a;')"/>
+    </xsl:message>
+-->
+     <xsl:apply-templates select="$docsToProcess" mode="generateTestFiles">
+      <xsl:with-param name="dtdOutDir" select="$dtdOutDir" as="xs:string"/>
+      <xsl:with-param name="rngUrlOutDir" select="$rngUrlOutDir" as="xs:string"/>
+      <xsl:with-param name="rngUrnOutDir" select="$rngUrnOutDir" as="xs:string"/>
+      <xsl:with-param name="xsdUrlOutDir" select="$xsdUrlOutDir" as="xs:string"/>
+      <xsl:with-param name="xsdUrnOutDir" select="$xsdUrnOutDir" as="xs:string"/>       
+     </xsl:apply-templates>
+  </xsl:template>
+  
+  <xsl:template mode="generateTestFiles" match="/">
+    <xsl:param name="dtdOutDir" as="xs:string"/>
+    <xsl:param name="rngUrlOutDir" as="xs:string"/>
+    <xsl:param name="rngUrnOutDir" as="xs:string"/>
+    <xsl:param name="xsdUrlOutDir" as="xs:string"/>
+    <xsl:param name="xsdUrnOutDir" as="xs:string"/>
+    
+    <xsl:variable name="docUri" select="string(document-uri(.))" as="xs:string"/>
+    <xsl:message> + [INFO] Handling doc <xsl:value-of select="$docUri"/></xsl:message>
+    <xsl:variable name="baseName" select="relpath:getNamePart($docUri)"/>
+    <xsl:variable name="ext" select="relpath:getExtension($docUri)"/>
+    
+    <xsl:variable name="package" select="/*/@shellPackage" as="xs:string"/>
+    
+    <xsl:variable name="dtdResultUri" as="xs:string"
+      select="relpath:newFile(relpath:newFile($dtdOutDir, $package), concat($baseName, '.dtd.', $ext))"
+      />
+    <xsl:variable name="rngUrnResultUri" as="xs:string"
+      select="relpath:newFile(relpath:newFile($rngUrnOutDir, $package), concat($baseName, '.rngurn.', $ext))"
+      />
+    <xsl:variable name="rngUrlResultUri" as="xs:string"
+      select="relpath:newFile(relpath:newFile($rngUrlOutDir, $package), concat($baseName, '.rngurl.', $ext))"
+      />
+    <xsl:variable name="xsdUrnResultUri" as="xs:string"
+      select="relpath:newFile(relpath:newFile($xsdUrnOutDir, $package), concat($baseName, '.xsdurn.', $ext))"
+      />
+    <xsl:variable name="xsdUrlResultUri" as="xs:string"
+      select="relpath:newFile(relpath:newFile($xsdUrlOutDir, $package), concat($baseName, '.xsdurl.', $ext))"
+      />
+    
+    <xsl:message> + [INFO]  Generating DTD document <xsl:value-of select="$dtdResultUri"/></xsl:message>
+    <xsl:result-document href="{$dtdResultUri}" format="xml"
+      doctype-public="{local:getDtdPubId(.)}"
+      doctype-system="{local:getDtdSysId(.)}"
+      >
+      <xsl:apply-templates mode="copy" select="node()">
+        <xsl:with-param name="schemaType" as="xs:string" select="'dtd'" tunnel="yes"/>
+      </xsl:apply-templates>
+    </xsl:result-document>
+    
+    <xsl:message> + [INFO]  Generating RNG URL document <xsl:value-of select="$rngUrlResultUri"/></xsl:message>
+    <xsl:result-document href="{$rngUrlResultUri}" format="xml"
+      >
+      <xsl:apply-templates mode="copy" select="node()">
+        <xsl:with-param name="schemaType" as="xs:string" select="'rngurl'" tunnel="yes"/>
+      </xsl:apply-templates>
+    </xsl:result-document>
+    
+    <xsl:message> + [INFO]  Generating RNG URN document <xsl:value-of select="$rngUrnResultUri"/></xsl:message>
+    <xsl:result-document href="{$rngUrnResultUri}" format="xml"
+      >
+      <xsl:apply-templates mode="copy" select="node()">
+        <xsl:with-param name="schemaType" as="xs:string" select="'rngurn'" tunnel="yes"/>
+      </xsl:apply-templates>
+    </xsl:result-document>
+    
+    <xsl:message> + [INFO]  Generating XSD URL document <xsl:value-of select="$xsdUrlResultUri"/></xsl:message>
+    <xsl:result-document href="{$xsdUrlResultUri}" format="xml"
+      >
+      <xsl:apply-templates mode="copy" select="node()">
+        <xsl:with-param name="schemaType" as="xs:string" select="'xsdurl'" tunnel="yes"/>
+      </xsl:apply-templates>
+    </xsl:result-document>
+    
+    <xsl:message> + [INFO]  Generating XSD URN document <xsl:value-of select="$xsdUrnResultUri"/></xsl:message>
+    <xsl:result-document href="{$xsdUrnResultUri}" format="xml"
+      >
+      <xsl:apply-templates mode="copy" select="node()">
+        <xsl:with-param name="schemaType" as="xs:string" select="'xsdurn'" tunnel="yes"/>
+      </xsl:apply-templates>
+    </xsl:result-document>
+  </xsl:template>
+  
+  <xsl:template mode="copy" match="/*">
+    <xsl:copy>
+      <xsl:apply-templates select="@* except (@shellPackage, @shellName)" mode="#current"/>
+      <xsl:apply-templates select="node()" mode="#current"/>
+    </xsl:copy>
+  </xsl:template>
+  
+  <xsl:template mode="copy" match="testing:entityref">
+    <xsl:param name="schemaType" as="xs:string" tunnel="yes"/>
+    <xsl:choose>
+      <xsl:when test="$schemaType = 'dtd'">
+        <xsl:text disable-output-escaping="yes">&amp;nbsp;</xsl:text>
+      </xsl:when>
+      <xsl:otherwise>
+        <xsl:apply-templates mode="#current" select="node()"/>
+      </xsl:otherwise>
+    </xsl:choose>
+  </xsl:template>
+  
+  <xsl:template mode="copy" match="*" priority="-1">
+    <xsl:copy>
+      <xsl:apply-templates select="@*, node()" mode="#current"/>
+    </xsl:copy>
+  </xsl:template>
+  
+  <xsl:template mode="copy" match="@* | processing-instruction() | comment() | text()">
+    <xsl:sequence select="."/>
+  </xsl:template>
+  
+  <xsl:function name="local:getDtdPubId" as="xs:string">
+    <xsl:param name="doc" as="document-node()"/>
+    <xsl:variable name="shellPackage" as="xs:string" select="$doc/*/@shellPackage"/>
+    <xsl:variable name="shellName" as="xs:string" select="$doc/*/@shellName"/>
+    <xsl:if test="$shellPackage = ''">
+      <xsl:message> - [WARN] local:getDtdPubId: No value for @shellPackage attribute.</xsl:message>      
+    </xsl:if>
+    <xsl:if test="$shellName = ''">
+      <xsl:message> - [WARN] local:getDtdPubId: No value for @shellName attribute.</xsl:message>      
+    </xsl:if>
+    <xsl:variable name="key" as="xs:string"
+      select="concat($shellPackage, '/', $shellName)"
+    />
+<!--    <xsl:message> + [DEBUG] local:getDtdPubId: key="<xsl:value-of select="$key"/>"</xsl:message>-->
+    <xsl:variable name="shellMap" as="document-node()"
+      select="document('shell2pubidMap.xml')"
+    />
+    <xsl:variable name="pubId" as="xs:string?"
+      select="$shellMap/*/mapitem[@key = $key]/@dtdPubId"
+    />
+    <xsl:if test="$pubId = ''">
+      <xsl:message> - [WARN] local:getDtdPubId: Failed to find an entry for key "<xsl:sequence select="$key"/>" in <xsl:value-of select="document-uri($shellMap)"/></xsl:message>
+    </xsl:if>
+    <xsl:variable name="result" as="xs:string"
+      select="if ($pubId) then $pubId else 'PubID not found'"
+    />
+    <xsl:sequence select="$result"/>
+  </xsl:function>
+
+  <xsl:function name="local:getDtdSysId" as="xs:string">
+    <xsl:param name="doc" as="document-node()"/>
+    <xsl:variable name="rootTagname" as="xs:string"
+      select="name($doc/*)"
+    />
+<!--    <xsl:message> + [DEBUG] local:getDtdSysId: key="<xsl:value-of select="$rootTagname"/>"</xsl:message>-->
+    <xsl:variable name="result" as="xs:string"
+      select="concat($rootTagname, '.dtd')"
+    />
+    <xsl:sequence select="$result"/>
+  </xsl:function>
+
+</xsl:stylesheet>
