@@ -11,10 +11,30 @@
     location="${basedir}/temp"/>
   
   <property name="toolsDir" location="${basedir}/../tools"/>
+  <property name="javaLibDir" location="${toolsDir}/lib"/>
+  <property name="saxonDir" location="${javaLibDir}/saxon"/>
   
   <property name="toolsRngDir" location="${toolsDir}/relaxng"/>
   
   <property name="debug" value="true"/>
+
+  <property name="baseDocsDir" 
+    description="Directory that contains the base documents from which validable docs are generated"
+    location="${basedir}/${ditaver}/basedocs"
+  />
+  <property name="docsToValidateDir" description="Directory to contain generated docs for validation process"
+    location="${testOutputDir}/${ditaver}/testdocs"
+  />
+  
+  <property name="generatedDtdsDir" description="Directory into which the DTDs are generated"
+    location="${testOutputDir}/generated"
+  />
+  
+  <path id="saxonClasspath">
+    <fileset dir="${saxonDir}" >
+      <include name="saxon9*.jar"/>
+    </fileset>
+  </path>
 
   <target name="init">
     <buildnumber/>
@@ -34,14 +54,64 @@
    <ant antfile="${toolsRngDir}/build.xml"
      inheritall="false"
      >
-     <property name="outdir" location="${testOutputDir}/generated"/>
+     <property name="outdir" location="${generatedDtdsDir}"/>
    </ant>
  </target>
   
  <target name="validate-results" depends="init, validate-dtds">
  </target>
   
- <target name="validate-dtds" depends="init">
-   <xmlvalidate></xmlvalidate>
+ <target name="clean-test-dirs" description="Clean up the temp areas used for testing">
+   <delete failonerror="false" includeemptydirs="true">
+     <fileset dir="${docsToValidateDir}">
+      <include name="**/*"/>
+     </fileset>
+   </delete>
+ </target>
+  
+ <target name="generate-test-docs" description="Generate the schema-specific docs used in the validation tests"
+   depends="init, clean-test-dirs"
+  >
+   <!-- Generate Valid docs: -->
+   <xslt
+     in="${baseDocsDir}/valid/basedocs.root"
+     out="${testOutputDir}/temp"
+     style="tools/xsl/testdoc-generator/testdoc-generator.xsl"
+     classpathref="saxonClasspath"
+     force="true"
+     >
+     <factory name="net.sf.saxon.TransformerFactoryImpl"/>
+     <param name="outdir" expression="${docsToValidateDir}/valid"/>
+     <param name="debug" expression="${debug}"/>
+   </xslt>
+   <!-- Generate invalid docs: -->
+   <xslt
+     in="${baseDocsDir}/invalid/basedocs.root"
+     out="${testOutputDir}/temp"
+     style="tools/xsl/testdoc-generator/testdoc-generator.xsl"
+     classpathref="saxonClasspath"
+     force="true"
+     >
+     <factory name="net.sf.saxon.TransformerFactoryImpl"/>
+     <param name="outdir" expression="${docsToValidateDir}/invalid"/>
+     <param name="debug" expression="${debug}"/>
+   </xslt>
+  
+ </target>
+ <target name="validate-dtds" depends="init, generate-test-docs">
+   <echo>catalog path=${generatedDtdsDir}/${ditaver}/catalog-dita_template.xml</echo>
+   <xmlvalidate 
+     failonerror="no" 
+     warn="yes"
+     >
+     <fileset dir="${docsToValidateDir}/valid">
+       <include name="**/*.dita"/>
+       <include name="**/*.ditamap"/>
+       <include name="**/*.xml"/>
+     </fileset>    
+     <xmlcatalog>
+       <catalogpath path="${generatedDtdsDir}/${ditaver}/catalog-dita_template.xml"/>
+     </xmlcatalog>
+   </xmlvalidate>
  </target>
 </project>

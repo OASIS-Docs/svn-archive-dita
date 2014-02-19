@@ -1,8 +1,12 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <project basedir="." default="generate-all" name="dita-rng2dtdxsd">
    
-  <property environment="env"/>
+<!--  <property environment="env"/> -->
   
+  <property name="ditaver" description="The DITA version to generate (1.2, 1.3, etc.)"
+     value="1.2"
+  />
+
   <property name="doctypesDir" location="${basedir}../../../../doctypes"/>
 	
   <property name="toolsDir" location="${doctypesDir}/tools"/>
@@ -13,22 +17,22 @@
       location="${doctypesDir}/src"
    />
   
-   <property name="ditaver" description="The DITA version to generate (1.2, 1.3, etc.)"
-      value="1.2"
-   />
+  <property name="verSpecificOutDir" 
+    location="${outdir}/${ditaver}"
+  />
   
-   <property name="dtd-outdir" description="Output directory for DTD files"
-     location="${outdir}/${ditaver}/dtd"
+  <property name="dtd-outdir" description="Output directory for DTD files"
+     location="${verSpecificOutDir}/dtd"
    />
    <property name="xsd-urn-outdir" description="Output directory for URN-based XSD files"
-     location="${outdir}/${ditaver}/schema"
+     location="${verSpecificOutDir}/schema"
    />
    <property name="xsd-url-outdir" description="Output directory for URL-based XSD files"
-     location="${outdir}/${ditaver}/schema-url"
+     location="${verSpecificOutDir}/schema-url"
    />
   
    <property name="manifestOutputDir" description="Directory to put the generation manifest in" 
-     location="${outdir}/generationManifests"
+     location="${verSpecificOutDir}/generationManifests"
    />
   
   <property name="xslsrc" location="${basedir}/xsl"/>
@@ -73,10 +77,18 @@
 
  <target name="generate-all" 
    description="Generates all OASIS-defined shells and modules for both DTD and XSD syntax"
-   depends="init, clean, generate-dtd, generate-xsd-url, generate-xsd-urn"
+   depends="init, clean, copy-catalogs, generate-dtd, generate-xsd-url, generate-xsd-urn"
    >
   
  </target> 
+  
+  <target name="copy-catalogs">
+    <copy todir="${verSpecificOutDir}">
+      <fileset dir="${src}/${ditaver}">
+        <include name="catalog*.*"/>
+      </fileset>
+    </copy>
+  </target>
   
   <!-- NOTE: In the XSLT tasks below, I'm not sure that the
        <factory> specification is necessary since we're also

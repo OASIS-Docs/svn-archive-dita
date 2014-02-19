@@ -68,7 +68,7 @@
       'select=*.(dita|ditamap|xml);'
       )"
     />
-    <xsl:message> + [DEBUG] collectionUrl="<xsl:sequence select="$collectionUrl"/>"</xsl:message>
+<!--    <xsl:message> + [DEBUG] collectionUrl="<xsl:sequence select="$collectionUrl"/>"</xsl:message>-->
     <xsl:variable name="docsToProcess" as="document-node()*"     
       select="collection(iri-to-uri($collectionUrl))"
     />
