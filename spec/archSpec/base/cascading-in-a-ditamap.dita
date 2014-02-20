@@ -108,29 +108,29 @@
           <xmlatt>audience</xmlatt> attribute for topic.dita is "a b c". For map B, the values for
         the attribute are not additive, and the effective value of the <xmlatt>audience</xmlatt>
         attribute for topic.dita is "c".</p>
-      <p>Processors <term outputclass="RFC-2119">MAY</term> define implementation-specific values
+      <p>Processors <term outputclass="RFC-2119" rev="terminology">MAY</term> define implementation-specific values
         for the <xmlatt>cascade</xmlatt> attribute. For example, a processor might define the token
         "APPTOKEN audience" in order to specify cascading and merging behaviors for <b>only</b> the
           <xmlatt>audience</xmlatt> attribute. The following rules apply:<ul>
           <li>The predefined values for the <xmlatt>cascade</xmlatt> attribute <term
-              outputclass="RFC-2119">MUST</term> precede any implementation-specific values, for
+              outputclass="RFC-2119" rev="terminology">MUST</term> precede any implementation-specific values, for
             example, <codeph>cascade="merge APPTOKEN audience"</codeph>.</li>
-          <li>Uppercase <term outputclass="RFC-2119">SHOULD</term> be used for the
-            implementation-specific tokens, although this <term outputclass="RFC-2119">MAY</term> be
+          <li>Uppercase <term outputclass="RFC-2119" rev="terminology">SHOULD</term> be used for the
+            implementation-specific tokens, although this <term outputclass="RFC-2119" rev="terminology">MAY</term> be
             followed by lower-case values, such as a list of attributes covered by the token.</li>
         </ul></p>
     </section>
   <section>
    <title>Rules for cascading in the map</title>
-   <p>When determining the value of an attribute, processors <term outputclass="RFC-2119"
+   <p>When determining the value of an attribute, processors <term outputclass="RFC-2119" rev="terminology"
           >MUST</term> evaluate each attribute on each individual element in a specific order; this
-        order is specified in the following list. Applications <term outputclass="RFC-2119"
+        order is specified in the following list. Applications <term outputclass="RFC-2119" rev="terminology"
           >MUST</term> continue through the list until a value is established or until the end of
         the list is reached (at which point no value is established for the attribute). In essence,
         the list provides instructions on how processors can construct a map where all attribute
         values are set and all cascading is complete.</p>
    <p>For example, in the case of <codeph rev="DITA1.2-errata">&lt;topicref toc="yes"></codeph>,
-        applications <term outputclass="RFC-2119">MUST</term> stop at <xref
+        applications <term outputclass="RFC-2119" rev="terminology">MUST</term> stop at <xref
           href="#cascading-in-a-ditamap/explicit-values" format="dita"/> in the list; a value is
         specified for <xmlatt>toc</xmlatt> in the document instance, so <xmlatt>toc</xmlatt> values
         from containing elements will not cascade to that specific <xmlelement>topicref</xmlelement>
@@ -138,7 +138,7 @@
         element will cascade to contained elements, provided those elements reach <xref
           href="#cascading-in-a-ditamap/attributes-cascade" format="dita"/> below when evaluating
         the <xmlatt>toc</xmlatt> attribute.</p>
-   <p>For attributes within a map, the following processing order <term outputclass="RFC-2119"
+   <p>For attributes within a map, the following processing order <term outputclass="RFC-2119" rev="terminology"
           >MUST</term> occur:<ol id="ol_6eb4fb9c-b56f-4471-bb2d-b183fef5980c">
           <li id="common-start">The <xmlatt>conref</xmlatt> and <xmlatt>keyref</xmlatt> attributes
             are evaluated.</li>
@@ -157,11 +157,11 @@
               example, most processors will supply a default value of <codeph>toc="yes"</codeph>
               when no <xmlatt>toc</xmlatt> attribute is specified. However, a processor-supplied
               default of <codeph>toc="yes"</codeph>
-              <term outputclass="RFC-2119">MUST</term> not override a value of
+              <term outputclass="RFC-2119" rev="terminology">MUST</term> not override a value of
                 <codeph>toc="no"</codeph> that is set on a referenced map. If the
                 <codeph>toc="yes"</codeph> value is explicitly specified, is given as a default
               through a DTD, XSD, or controlled values file, or cascades from a containing element
-              in the map, it <term outputclass="RFC-2119">MUST</term> override a
+              in the map, it <term outputclass="RFC-2119" rev="terminology">MUST</term> override a
                 <codeph>toc="no"</codeph> setting on the referenced map. See <xref
                 href="map-to-map-cascading-of-metadata.dita"/> for more details.<draft-comment
                 author="Kristen Eberlein" time="28 January 2014">Do we need to add a reference to
