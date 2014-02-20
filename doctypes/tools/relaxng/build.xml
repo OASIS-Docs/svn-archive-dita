@@ -47,8 +47,6 @@
   <property name="usePublicIDsInShell" value="false"/><!-- For testing. True for production -->
   <property name="debug" value="true"/>
   
-  <property name="inputRngFile" location="${rngsrc}/base/rng/basetopic.rng"/>
-	
   <target name="init">
 		<buildnumber/>
     <tstamp/>
@@ -83,6 +81,13 @@
  </target> 
   
   <target name="copy-catalogs">
+    
+    <!-- NOTE: Eventually the catalogs will be generated
+               from the RNG source, but for now they
+               are statically-defined since they are invariant
+               for DITA 1.2 and will change seldom for
+               DITA 1.3
+      -->
     <copy todir="${verSpecificOutDir}">
       <fileset dir="${src}/${ditaver}">
         <include name="catalog*.*"/>
@@ -107,8 +112,27 @@
   		</fileset>
     </delete>
   	
+    <!-- FIXME: Need to refine the transform process so it
+                can take a directory as input and 
+                process all the shell RNGs in the
+                directory.
+      -->
     <xslt
-      in="${inputRngFile}"
+      in="${rngsrc}/base/rng/basetopic.rng"
+      out="${manifestOutputDir}/dtd-generation-manifest.xml"
+      style="${xslsrc}/rng2ditadtd/rng2ditadtd.xsl"
+      classpathref="saxonClasspath"
+      force="true"
+      >
+      <factory name="net.sf.saxon.TransformerFactoryImpl"/>
+      <param name="outdir" expression="${dtd-outdir}"/>
+      <param name="usePublicIDsInShell" expression="false"/>
+      <param name="ditaVersion" expression="${ditaVersion}"/>
+      <param name="debug" expression="${debug}"/>
+      <include name="base/rng/basetopic.rng"/>               
+    </xslt>
+    <xslt
+      in="${rngsrc}/base/rng/basemap.rng"
       out="${manifestOutputDir}/dtd-generation-manifest.xml"
       style="${xslsrc}/rng2ditadtd/rng2ditadtd.xsl"
       classpathref="saxonClasspath"
@@ -132,7 +156,7 @@
   		</fileset>
   	</delete>
     <xslt
-      in="${inputRngFile}"
+      in="${rngsrc}/base/rng/basetopic.rng"
       out="${manifestOutputDir}/xsd-url-generation-manifest.xml"
   		style="${xslsrc}/rng2ditaxsd/rng2ditaxsd.xsl"
   		classpathref="saxonClasspath"      
@@ -156,7 +180,7 @@
       </fileset>
     </delete>
     <xslt
-      in="${inputRngFile}"
+      in="${rngsrc}/base/rng/basetopic.rng"
       out="${manifestOutputDir}/xsd-urn-generation-manifest.xml"
       style="${xslsrc}/rng2ditaxsd/rng2ditaxsd.xsl"
       classpathref="saxonClasspath"      

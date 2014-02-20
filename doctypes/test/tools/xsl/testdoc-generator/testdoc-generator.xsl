@@ -44,14 +44,26 @@
        specified since there is no useful default here.
     -->
   <xsl:param name="outdir" as="xs:string" required="yes"/>
-  
+  <xsl:param name="info" as="xs:string" select="'no'"/>
+  <xsl:param name="debug" as="xs:string" select="'no'"/>
+  <xsl:variable name="debugBoolean" as="xs:boolean"
+    select="matches($debug, 'yes|true|1|on', 'i')"
+  />
+  <xsl:variable name="infoBoolean" as="xs:boolean"
+    select="matches($info, 'yes|true|1|on', 'i') or 
+            $debugBoolean"
+  />
   
   <xsl:template match="/">
-    <xsl:message> + [INFO] outdir="<xsl:value-of select="$outdir"/>"</xsl:message>
+    <xsl:if test="$infoBoolean">
+      <xsl:message> + [INFO] outdir="<xsl:value-of select="$outdir"/>"</xsl:message>
+    </xsl:if>
     <xsl:variable name="baseInputDir" as="xs:string"
       select="relpath:getParent(document-uri(.))"
       />
-    <xsl:message> + [INFO] base input directory="<xsl:value-of select="$baseInputDir"/>"</xsl:message>
+    <xsl:if test="$infoBoolean">
+      <xsl:message> + [INFO] base input directory="<xsl:value-of select="$baseInputDir"/>"</xsl:message>
+    </xsl:if>
     
     <xsl:variable name="dtdOutDir" as="xs:string" select="relpath:newFile($outdir, 'dtd')"/>
     <xsl:variable name="rngUrlOutDir" as="xs:string" select="relpath:newFile($outdir, 'rngUrl')"/>
@@ -68,14 +80,20 @@
       'select=*.(dita|ditamap|xml);'
       )"
     />
-<!--    <xsl:message> + [DEBUG] collectionUrl="<xsl:sequence select="$collectionUrl"/>"</xsl:message>-->
+  
+    <xsl:if test="$debugBoolean">
+      <xsl:message> + [DEBUG] collectionUrl="<xsl:sequence select="$collectionUrl"/>"</xsl:message>
+    </xsl:if>
+    
     <xsl:variable name="docsToProcess" as="document-node()*"     
       select="collection(iri-to-uri($collectionUrl))"
     />
-<!--    <xsl:message> + [DEBUG] Files to process: 
-      <xsl:sequence select="for $doc in $docsToProcess return concat(document-uri($doc), '&#x0a;')"/>
-    </xsl:message>
--->
+    <xsl:if test="false() and $debugBoolean">
+      <xsl:message> + [DEBUG] Files to process: 
+        <xsl:sequence select="for $doc in $docsToProcess return concat(document-uri($doc), '&#x0a;')"/>
+      </xsl:message>
+    </xsl:if>
+
      <xsl:apply-templates select="$docsToProcess" mode="generateTestFiles">
       <xsl:with-param name="dtdOutDir" select="$dtdOutDir" as="xs:string"/>
       <xsl:with-param name="rngUrlOutDir" select="$rngUrlOutDir" as="xs:string"/>
@@ -93,7 +111,9 @@
     <xsl:param name="xsdUrnOutDir" as="xs:string"/>
     
     <xsl:variable name="docUri" select="string(document-uri(.))" as="xs:string"/>
-    <xsl:message> + [INFO] Handling doc <xsl:value-of select="$docUri"/></xsl:message>
+    <xsl:if test="$infoBoolean">
+      <xsl:message> + [INFO] Handling doc <xsl:value-of select="$docUri"/></xsl:message>
+    </xsl:if>
     <xsl:variable name="baseName" select="relpath:getNamePart($docUri)"/>
     <xsl:variable name="ext" select="relpath:getExtension($docUri)"/>
     
@@ -115,7 +135,10 @@
       select="relpath:newFile(relpath:newFile($xsdUrlOutDir, $package), concat($baseName, '.xsdurl.', $ext))"
       />
     
-    <xsl:message> + [INFO]  Generating DTD document <xsl:value-of select="$dtdResultUri"/></xsl:message>
+    
+    <xsl:if test="$infoBoolean">
+      <xsl:message> + [INFO]  Generating DTD document <xsl:value-of select="$dtdResultUri"/></xsl:message>
+    </xsl:if>
     <xsl:result-document href="{$dtdResultUri}" format="xml"
       doctype-public="{local:getDtdPubId(.)}"
       doctype-system="{local:getDtdSysId(.)}"
@@ -125,7 +148,9 @@
       </xsl:apply-templates>
     </xsl:result-document>
     
-    <xsl:message> + [INFO]  Generating RNG URL document <xsl:value-of select="$rngUrlResultUri"/></xsl:message>
+    <xsl:if test="$infoBoolean">
+      <xsl:message> + [INFO]  Generating RNG URL document <xsl:value-of select="$rngUrlResultUri"/></xsl:message>
+    </xsl:if>
     <xsl:result-document href="{$rngUrlResultUri}" format="xml"
       >
       <xsl:apply-templates mode="copy" select="node()">
@@ -133,7 +158,9 @@
       </xsl:apply-templates>
     </xsl:result-document>
     
-    <xsl:message> + [INFO]  Generating RNG URN document <xsl:value-of select="$rngUrnResultUri"/></xsl:message>
+    <xsl:if test="$infoBoolean">
+      <xsl:message> + [INFO]  Generating RNG URN document <xsl:value-of select="$rngUrnResultUri"/></xsl:message>
+    </xsl:if>
     <xsl:result-document href="{$rngUrnResultUri}" format="xml"
       >
       <xsl:apply-templates mode="copy" select="node()">
@@ -141,7 +168,9 @@
       </xsl:apply-templates>
     </xsl:result-document>
     
-    <xsl:message> + [INFO]  Generating XSD URL document <xsl:value-of select="$xsdUrlResultUri"/></xsl:message>
+    <xsl:if test="$infoBoolean">
+      <xsl:message> + [INFO]  Generating XSD URL document <xsl:value-of select="$xsdUrlResultUri"/></xsl:message>
+    </xsl:if>
     <xsl:result-document href="{$xsdUrlResultUri}" format="xml"
       >
       <xsl:apply-templates mode="copy" select="node()">
@@ -149,7 +178,9 @@
       </xsl:apply-templates>
     </xsl:result-document>
     
-    <xsl:message> + [INFO]  Generating XSD URN document <xsl:value-of select="$xsdUrnResultUri"/></xsl:message>
+    <xsl:if test="$infoBoolean">
+      <xsl:message> + [INFO]  Generating XSD URN document <xsl:value-of select="$xsdUrnResultUri"/></xsl:message>
+    </xsl:if>
     <xsl:result-document href="{$xsdUrnResultUri}" format="xml"
       >
       <xsl:apply-templates mode="copy" select="node()">
@@ -218,12 +249,14 @@
 
   <xsl:function name="local:getDtdSysId" as="xs:string">
     <xsl:param name="doc" as="document-node()"/>
-    <xsl:variable name="rootTagname" as="xs:string"
-      select="name($doc/*)"
+    <xsl:variable name="shellName" as="xs:string"
+      select="string($doc/*/@shellName)"
     />
-<!--    <xsl:message> + [DEBUG] local:getDtdSysId: key="<xsl:value-of select="$rootTagname"/>"</xsl:message>-->
+    <xsl:if test="$debugBoolean">
+      <xsl:message> + [DEBUG] local:getDtdSysId: key="<xsl:value-of select="$shellName"/>"</xsl:message>
+    </xsl:if>
     <xsl:variable name="result" as="xs:string"
-      select="concat($rootTagname, '.dtd')"
+      select="concat($shellName, '.dtd')"
     />
     <xsl:sequence select="$result"/>
   </xsl:function>

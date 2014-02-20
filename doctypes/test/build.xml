@@ -6,6 +6,8 @@
   <property name="ditaver" description="The DITA version to generate (1.2, 1.3, etc.)"
      value="1.2"
   />
+  
+  <property name="basedocsSubdir" value=""/>
 
   <property name="testOutputDir" description="The directory to put all output into." 
     location="${basedir}/temp"/>
@@ -16,7 +18,8 @@
   
   <property name="toolsRngDir" location="${toolsDir}/relaxng"/>
   
-  <property name="debug" value="true"/>
+  <property name="debug" value="false"/>
+  <property name="info" value="false"/>
 
   <property name="baseDocsDir" 
     description="Directory that contains the base documents from which validable docs are generated"
@@ -34,6 +37,9 @@
     <fileset dir="${saxonDir}" >
       <include name="saxon9*.jar"/>
     </fileset>
+    <fileset dir="${javaLibDir}" >
+      <include name="resolver.jar"/>
+    </fileset>
   </path>
 
   <target name="init">
@@ -50,7 +56,8 @@
     depends="init, generate-dtds-and-schemas, validate-results"
    />
   
- <target name="generate-dtds-and-schemas" depends="init">
+ <target name="generate-dtds-and-schemas" description="Generate all the DTDs and XSDs" 
+   depends="init">
    <ant antfile="${toolsRngDir}/build.xml"
      inheritall="false"
      >
@@ -58,7 +65,7 @@
    </ant>
  </target>
   
- <target name="validate-results" depends="init, validate-dtds">
+ <target name="validate-results" depends="init, validate-dtds-using-xslt">
  </target>
   
  <target name="clean-test-dirs" description="Clean up the temp areas used for testing">
@@ -84,6 +91,12 @@
      <param name="outdir" expression="${docsToValidateDir}/valid"/>
      <param name="debug" expression="${debug}"/>
    </xslt>
+   <copy todir="${docsToValidateDir}/valid/dtd" 
+         file="${baseDocsDir}/valid/basedocs.root"
+   />
+   <copy todir="${docsToValidateDir}/valid/dtd" 
+         file="${baseDocsDir}/invalid/basedocs.root"
+   />
    <!-- Generate invalid docs: -->
    <xslt
      in="${baseDocsDir}/invalid/basedocs.root"
@@ -98,20 +111,25 @@
    </xslt>
   
  </target>
- <target name="validate-dtds" depends="init, generate-test-docs">
-   <echo>catalog path=${generatedDtdsDir}/${ditaver}/catalog-dita_template.xml</echo>
-   <xmlvalidate 
-     failonerror="no" 
-     warn="yes"
+
+  <target name="validate-dtds-using-xslt" depends="init, generate-test-docs">
+   <property name="catalogPath" location="${generatedDtdsDir}/${ditaver}/catalog-dita.xml"/>
+   <echo>catalog path=${catalogPath}</echo>
+    <!-- NOTE: The direct output of this transform is the validation report and we want it to
+         go to the Ant log, not to a file, since we inspect the Ant log to determine
+         test success and failure.
+      -->
+    <!-- NOTE: Using direct java call rather than Ant <xslt> task so that we have complete
+               control over the Saxon invocation details.
+      -->
+    <java classname="net.sf.saxon.Transform"
+      classpathref="saxonClasspath"
      >
-     <fileset dir="${docsToValidateDir}/valid">
-       <include name="**/*.dita"/>
-       <include name="**/*.ditamap"/>
-       <include name="**/*.xml"/>
-     </fileset>    
-     <xmlcatalog>
-       <catalogpath path="${generatedDtdsDir}/${ditaver}/catalog-dita_template.xml"/>
-     </xmlcatalog>
-   </xmlvalidate>
+      <arg line="-s:${docsToValidateDir}/valid/dtd/basedocs.root"/>
+      <arg line="-xsl:tools/xsl/validator/validator.xsl"/>
+      <arg line="-catalog:${catalogPath}"/>
+      <arg line="-t"/>
+      <arg line="basedocsSubdir=${basedocsSubdir}"/>
+    </java>
  </target>
 </project>
