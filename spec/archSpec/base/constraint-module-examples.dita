@@ -6,14 +6,22 @@
 <shortdesc>This section provides examples of constraint declaration
 modules.</shortdesc>
 <conbody>
-<example>
+<example id="constrain-content">
       <title>Constraining element content in a topic vocabulary module</title>
-      <p>A constraint module named shortdescReq redefines the content model of the
+      <p>A constraint module named <codeph>shortdescReq</codeph> redefines the content model of the
           <xmlelement>topic</xmlelement> element so that the <xmlelement>shortdesc</xmlelement>
-        element is required. The DTD declarations for this module would
+        element is required, and the <xmlelement>abstract</xmlelement> element is disallowed. The
+        DTD declarations for this module would
         be:<codeblock>&lt;!ENTITY shortdescReq.constraint 
   "(topic shortdescReq-c)"
 >
+
+&lt;!ENTITY % title         "title">
+&lt;!ENTITY % titlealts     "titlealts">
+&lt;!ENTITY % shortdesc     "shortdesc">
+&lt;!ENTITY % prolog        "prolog">
+&lt;!ENTITY % body          "body">
+&lt;!ENTITY % related-links "related-links">
 
 &lt;!ENTITY % topic.content  
    "((%title;), 
@@ -24,31 +32,31 @@ modules.</shortdesc>
      (%related-links;)?, 
      (%topic-info-types;)*)"
 >
-&lt;!ENTITY % topic.attributes
-            "id          ID                                #REQUIRED
-             conref      CDATA                             #IMPLIED
-             %select-atts;
-             %localization-atts;
-             outputclass CDATA                             #IMPLIED">
-...
-&lt;!ELEMENT topic  %topic.content;>
-&lt;!ATTLIST topic  %topic.attributes;>
-&lt;!ATTLIST topic
-             %arch-atts;
-             domains    CDATA                    
-             "&amp;included-domains;"
-></codeblock></p>
+</codeblock></p>
+    </example>
+    <example id="constraint-attribute">
+      <title>Constraining attributes in a topic vocabulary module</title>
+      <p>A constraint module named <codeph>sectionAttributes</codeph> redefines and restricts the
+        attribute list for the <xmlelement>section</xmlelement> element so that the
+          <xmlatt>id</xmlatt> attribute is required and the <xmlelement>spectitle</xmlelement>
+        attribute is removed. The DTD declarations for this module would
+        be:<codeblock>&lt;!ENTITY sectionAttributes.constraint 
+  "(topic sectionAttributes-c)"
+>
+
+&lt;!-- Original definition includes %univ-atts;, spectitle, and outputclass -->
+&lt;!-- Include individual pieces of univ-atts, to make ID required -->
+&lt;! ENTITY % section.attributes 
+          "id          CDATA   #REQUIRED
+           %conref-atts;
+           %select-atts;
+           %localization-atts;
+           outputclass CDATA   #IMPLIED">
+</codeblock></p>
       <draft-comment>[Anderson 17 May 2010] The following section about domain vocabulary modules
         was removed until a sample can be completed. </draft-comment>
     </example>
-<!--<section>       <title>Constraining element content in a domain vocabulary
-module</title>       <p>A constraint module named noNestedHighlight
-redefines the content models of the highlight         elements to
-prevent self-nesting. For example, the constrained content model for
-the         &lt;b&gt; element replaces the nested &lt;ph&gt; element
-with the &lt;i&gt;, &lt;u&gt;,         &lt;sub&gt;, and &lt;sup&gt;
-elements. The DTD declarations for this module would         be:<codeblock></codeblock></p> 
-   </section>-->
+    <!--<section><title>Constraining element content in a domain vocabulary module</title><p>A constraint module named noNestedHighlight redefines the content models of the highlight elements to prevent self-nesting. For example, the constrained content model for the &lt;b&gt; element replaces the nested &lt;ph&gt; element with the &lt;i&gt;, &lt;u&gt;, &lt;sub&gt;, and &lt;sup&gt; elements. The DTD declarations for this module would be:<codeblock/></p></section>-->
 <example>
       <title>Integrating a subset of the extension elements from a domain module</title>
       <p>A constraint module named basicHighlight includes the <xmlelement>b </xmlelement>and
