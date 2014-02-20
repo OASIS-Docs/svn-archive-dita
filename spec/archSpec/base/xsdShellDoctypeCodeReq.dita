@@ -7,11 +7,11 @@
     more domain modules, and zero or more constraint modules. A shell XSD is organized into
     sections, where each section contains a specific type of declaration.</shortdesc>
   <conbody>
-    <p>An XSD document type shell <keyword>must</keyword> conform to the following coding
-      requirements. XSD document type shells <term outputclass="RFC-2119" rev="terminology">MUST
-        NOT</term> directly declare element types or attributes (except for the @domains attribute,
-      which always reflects the details of the domains and structural types integrated by the
-      shell).</p>
+    <p>An XSD document type shell <term outputclass="RFC-2119" rev="terminology">MUST</term> conform
+      to the following coding requirements. XSD document type shells <term outputclass="RFC-2119"
+        rev="terminology">MUST NOT</term> directly declare element types or attributes (except for
+      the @domains attribute, which always reflects the details of the domains and structural types
+      integrated by the shell).</p>
     <p>DITA XSDs use the XML Schema redefine feature (xs:redefine) to override base group
       definitions for content models and attribute lists. This facility is analogous to the
       parameter entities used for DTDs. Unlike DTD parameter entities, an xs:redefine both includes
@@ -66,19 +66,20 @@
           integrate domain-provided element and attribute types into base content models. This
           section <term outputclass="RFC-2119" rev="terminology">SHOULD</term> use the
             comment:<codeblock>&lt;!--  ================ GROUP DEFINITIONS =====================  --></codeblock><p>For
-            both map and topic shells, this section <keyword>must</keyword> include or redefine the
-            common element group, the metadata declaration group, and the table model group.
-            </p><p>For topic shells, this section <keyword>must</keyword> include or redefine the
-            group XSD for each topic type used by the shell. For example, from a shell for the task
-            topic
+            both map and topic shells, this section <term outputclass="RFC-2119" rev="terminology"
+              >MUST</term> include or redefine the common element group, the metadata declaration
+            group, and the table model group. </p><p>For topic shells, this section <term
+              outputclass="RFC-2119" rev="terminology">MUST</term> include or redefine the group XSD
+            for each topic type used by the shell. For example, from a shell for the task topic
             type:<codeblock>&lt;xs:include schemaLocation="urn:oasis:names:tc:dita:xsd:taskGrp.xsd:1.2" />
 &lt;xs:include schemaLocation="urn:oasis:names:tc:dita:xsd:metaDeclGrp.xsd:1.2"/>
 &lt;xs:include schemaLocation="urn:oasis:names:tc:dita:xsd:tblDeclGrp.xsd:1.2"/>
 &lt;xs:include schemaLocation="urn:oasis:names:tc:dita:xsd:topicGrp.xsd:1.2"/></codeblock></p><p>For
-            map shells, this section <keyword>must</keyword> include or redefine the group XSD for
-            each map type used by the shell (that is, the module for the specialization of &lt;map>
-            the shell uses, as well as any ancestor map types from which the shell's map element is
-            specialized). For example, from the learningMap
+            map shells, this section <term outputclass="RFC-2119" rev="terminology">MUST</term>
+            include or redefine the group XSD for each map type used by the shell (that is, the
+            module for the specialization of &lt;map> the shell uses, as well as any ancestor map
+            types from which the shell's map element is specialized). For example, from the
+            learningMap
             shell:<codeblock>    &lt;xs:include schemaLocation="urn:oasis:names:tc:dita:xsd:tblDeclGrp.xsd:1.2"/>
     &lt;xs:redefine schemaLocation="urn:oasis:names:tc:dita:xsd:mapGrp.xsd:1.2">
       &lt;xs:group name="topicref">
@@ -115,14 +116,14 @@
         &lt;/xs:choice>
       &lt;/xs:group>
     &lt;/xs:redefine></codeblock></p><p>For
-            each element extended by one or more domains, the document type shell
-              <keyword>must</keyword> redefine the model group for the element to a list of
-            alternatives including the literal name of the element and the element extension model
-            group from each domain that is providing specializations. To integrate a new domain in
-            the document type shell use the schema &lt;redefine&gt; mechanism to manage the number
-            of domains used by the document type shell. The model group requires a reference to
-            itself to extend the base model group. To see an example, look at the
-              <filepath>topic.xsd</filepath> schema document.
+            each element extended by one or more domains, the document type shell <term
+              outputclass="RFC-2119" rev="terminology">MUST</term> redefine the model group for the
+            element to a list of alternatives including the literal name of the element and the
+            element extension model group from each domain that is providing specializations. To
+            integrate a new domain in the document type shell use the schema &lt;redefine&gt;
+            mechanism to manage the number of domains used by the document type shell. The model
+            group requires a reference to itself to extend the base model group. To see an example,
+            look at the <filepath>topic.xsd</filepath> schema document.
             <codeblock>&lt;xs:group name=&quot;pre&quot;&gt;   
   &lt;xs:choice&gt;       
     &lt;xs:group ref=&quot;pre&quot; /&gt;
@@ -141,12 +142,13 @@
     &lt;xs:group ref=&quot;domainName-d-element&quot;/&gt;
   &lt;/xs:choice&gt; 
 &lt;/xs:group&gt;</codeblock></p><p>For
-            each attribute extended by one or more domains, the document type shell
-              <keyword>must</keyword> redefine the attribute extension model group for the attribute
-            to a list of alternatives including the literal name of the attribute and the attribute
-            extension model group from each domain that is providing specializations. To integrate a
-            new attribute domain in the document type shell use the schema &lt;redefine&gt;
-            mechanism to manage the number of attribute domains used by the document type
+            each attribute extended by one or more domains, the document type shell <term
+              outputclass="RFC-2119" rev="terminology">MUST</term> redefine the attribute extension
+            model group for the attribute to a list of alternatives including the literal name of
+            the attribute and the attribute extension model group from each domain that is providing
+            specializations. To integrate a new attribute domain in the document type shell use the
+            schema &lt;redefine&gt; mechanism to manage the number of attribute domains used by the
+            document type
             shell.<codeblock>&lt;xs:attributeGroup name=&quot;props-attribute-extensions&quot;&gt;
   &lt;xs:attributeGroup ref=&quot;props-attribute-extensions&quot;/&gt;
   &lt;xs:attributeGroup ref=&quot;newAtt-d-attribute&quot;/&gt;
@@ -165,10 +167,11 @@
           in the shell. This section <term outputclass="RFC-2119" rev="terminology">SHOULD</term>
           use the
             comment:<codeblock>&lt;!-- =================  MODULE INCLUDE DEFINITION  ==================  --></codeblock><p>For
-            each map or topic type used by the shell, this section <keyword>must</keyword> include
-            either the module XSD file for that type or a constraint module for that type . It
-              <keyword>must</keyword> also include any other module XSD files required by the topic
-            or map types, normally the common element module, meta declaration module, and table
+            each map or topic type used by the shell, this section <term outputclass="RFC-2119"
+              rev="terminology">MUST</term> include either the module XSD file for that type or a
+            constraint module for that type . It <term outputclass="RFC-2119" rev="terminology"
+              >MUST</term> also include any other module XSD files required by the topic or map
+            types, normally the common element module, meta declaration module, and table
             declaration module. For
             example:<codeblock>&lt;xs:include schemaLocation="urn:oasis:names:tc:dita:xsd:commonElementMod.xsd:1.2"/>
 &lt;!-- ======== Table elements ======== -->
@@ -195,9 +198,10 @@
 &lt;!-- ============================================================= --></codeblock></p>
           
           <p>For example, if a troubleshooting specialization is specialized from topic but includes
-            elements from task, then the task structural model <keyword>must</keyword> be included
-            in the document shell as well as it's structrual dependency on the domains attribute.
-            See <xref format="dita" href="domainsatt.dita#domainsatt"/> for details.</p>
+            elements from task, then the task structural model <term outputclass="RFC-2119"
+              rev="terminology">MUST</term> be included in the document shell as well as it's
+            structrual dependency on the domains attribute. See <xref format="dita"
+              href="domainsatt.dita#domainsatt"/> for details.</p>
           <codeblock>&lt;xs:include schemaLocation="urn:oasis:names:tc:dita:xsd:taskMod.xsd:1.2" /></codeblock>
           <note>When getting the @domains attribute value from the &lt;dita:domainsModule&gt; from
             the <filepath>*Mod.xsd</filepath> files you will need to add the element type hierarchy
@@ -248,12 +252,13 @@
             definition of the effective value of the info types groups for topics used by the shell.
             This section <term outputclass="RFC-2119" rev="terminology">SHOULD</term> use the
             comment:<codeblock>&lt;!-- =================  INFO TYPES DEFINITION  ==================  --></codeblock></p><p>This
-            section <keyword>must not</keyword> be included in map shells.</p><p>The shell
-              <keyword>must</keyword> define a model group with the name
-            <codeph>info-types</codeph>. This model group can define a list of allowed subordinate
-            topics. If the topic type should not allow subordinate topics, then the default value
-            for the <codeph>info-types</codeph> model group <keyword>must</keyword> be defined as an
-            empty group, as
+            section <term outputclass="RFC-2119" rev="terminology">MUST NOT</term> be included in
+            map shells.</p><p>The shell <term outputclass="RFC-2119" rev="terminology">MUST</term>
+            define a model group with the name <codeph>info-types</codeph>. This model group can
+            define a list of allowed subordinate topics. If the topic type should not allow
+            subordinate topics, then the default value for the <codeph>info-types</codeph> model
+            group <term outputclass="RFC-2119" rev="terminology">MUST</term> be defined as an empty
+            group, as
             follows:<codeblock>&lt;xs:group name="info-types"&gt;
   &lt;xs:sequence/&gt;
 &lt;/xs:group&gt;</codeblock></p><p>The

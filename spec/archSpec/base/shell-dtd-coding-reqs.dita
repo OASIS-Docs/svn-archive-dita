@@ -7,17 +7,19 @@
     into sections, where each section contains a specific type of declaration.</shortdesc>
   <conbody>
     <p> DTD document type shells <term outputclass="RFC-2119" rev="terminology">MUST NOT</term>
-      directly declare element types or attributes. A DTD document type shell
-        <keyword>must</keyword> conform to the following coding requirements.</p>
+      directly declare element types or attributes. A DTD document type shell <term
+        outputclass="RFC-2119" rev="terminology">MUST</term> conform to the following coding
+      requirements.</p>
     <p>Each section of the shell is introduced by a comment. Shells <term outputclass="RFC-2119"
         rev="terminology">SHOULD</term> use these comments to identify each section of the shell.
       Each section <term outputclass="RFC-2119" rev="terminology">SHOULD</term> be present in the
-      shell DTD, even if the section contains no declarations, and <keyword>must</keyword> occur in
-      the order they are presented here. The ordering is required by the XML rules for entity
-      declaration precedence and also serve to enable automatic shell creation and modification.
-      Shells <term outputclass="RFC-2119" rev="terminology">SHOULD</term> have an initial set of
-      comments that describe the shell and indicate the public identifiers, URNs, or absolute URLs
-      by which the shell should be referenced in DOCTYPE declarations. </p>
+      shell DTD, even if the section contains no declarations, and <term outputclass="RFC-2119"
+        rev="terminology">MUST</term> occur in the order they are presented here. The ordering is
+      required by the XML rules for entity declaration precedence and also serve to enable automatic
+      shell creation and modification. Shells <term outputclass="RFC-2119" rev="terminology"
+        >SHOULD</term> have an initial set of comments that describe the shell and indicate the
+      public identifiers, URNs, or absolute URLs by which the shell should be referenced in DOCTYPE
+      declarations. </p>
     <dl>
       <dlentry>
         <dt>Topic or map entity inclusions</dt>
@@ -33,17 +35,18 @@
             comment:<codeblock>&lt;!-- ============================================================= -->
 &lt;!--                    MAP ENTITY DECLARATIONS                    -->
 &lt;!-- ============================================================= --></codeblock></p>
-          <p>This section <keyword>must</keyword> declare and reference as an external parameter
-            entity the <filepath>.ent</filepath> file for the topic or map module where the entity
-            is named <codeph>%<i>typename</i>-dec</codeph>. For
+          <p>This section <term outputclass="RFC-2119" rev="terminology">MUST</term> declare and
+            reference as an external parameter entity the <filepath>.ent</filepath> file for the
+            topic or map module where the entity is named <codeph>%<i>typename</i>-dec</codeph>. For
             example:<codeblock>&lt;!ENTITY % concept-dec     
   PUBLIC "-//OASIS//ENTITIES DITA 1.3 Concept//EN" 
          "concept.ent"
 >%concept-dec;</codeblock></p>
-          <p rev="DITA1.3 proposal-13121">This section <keyword>must</keyword> declare and reference
-            as an external parameter entity the <filepath>.ent</filepath> file for any additional
-            structural specialization modules on which the primary specialization depends; the
-            entity is named <codeph>%<i>typename</i>-dec</codeph>. For example, if a troubleshooting
+          <p rev="DITA1.3 proposal-13121">This section <term outputclass="RFC-2119"
+              rev="terminology">MUST</term> declare and reference as an external parameter entity
+            the <filepath>.ent</filepath> file for any additional structural specialization modules
+            on which the primary specialization depends; the entity is named
+                <codeph>%<i>typename</i>-dec</codeph>. For example, if a troubleshooting
             specialization is specialized from topic but includes elements from task, it will need
             to include the <filepath>.ent</filepath> file for task:</p>
           <codeblock rev="DITA1.3 proposal-13121">&lt;!ENTITY % task-dec     
@@ -63,11 +66,12 @@
             comment:<codeblock>&lt;!-- ============================================================= -->
 &lt;!--                    DOMAIN ENTITY DECLARATIONS                 -->
 &lt;!-- ============================================================= --></codeblock></p>
-          <p>For each element domain included in the shell, this section <keyword>must</keyword>
-            declare an external parameter entity for the domain's entity declaration file and
-            immediately reference the entity. The entity name for the domain declaration consists of
-            the domain name plus the <codeph>dec</codeph> suffix. In the following example, the
-            entity file for the highlight domain is included in the document type shell:</p>
+          <p>For each element domain included in the shell, this section <term
+              outputclass="RFC-2119" rev="terminology">MUST</term> declare an external parameter
+            entity for the domain's entity declaration file and immediately reference the entity.
+            The entity name for the domain declaration consists of the domain name plus the
+              <codeph>dec</codeph> suffix. In the following example, the entity file for the
+            highlight domain is included in the document type shell:</p>
           <codeblock><![CDATA[<!ENTITY % hi-d-dec PUBLIC
     "-//OASIS//ENTITIES DITA Highlight Domain//EN" 
     "highlightDomain.ent"
@@ -83,11 +87,12 @@
           <codeblock>&lt;!-- ============================================================= -->
 &lt;!--                    DOMAIN ATTRIBUTE DECLARATIONS              -->
 &lt;!-- ============================================================= --></codeblock>
-          <p>For each attribute domain included in the shell, this section <keyword>must</keyword>
-            declare an external parameter entity for the domain's entity declaration file and
-            immediately reference the entity. The entity name for the domain declaration consists of
-            the domain name plus the <codeph>ent</codeph> suffix. In the following example, the
-            entity file for a new attribute domain is included in the document type shell:</p>
+          <p>For each attribute domain included in the shell, this section <term
+              outputclass="RFC-2119" rev="terminology">MUST</term> declare an external parameter
+            entity for the domain's entity declaration file and immediately reference the entity.
+            The entity name for the domain declaration consists of the domain name plus the
+              <codeph>ent</codeph> suffix. In the following example, the entity file for a new
+            attribute domain is included in the document type shell:</p>
           <codeblock><![CDATA[<!ENTITY % newAtt-d-dec PUBLIC
     "-//My Company//ENTITIES New Attribute Domain//EN"
     "newAttDomain.ent"
@@ -122,10 +127,11 @@
      %sw-d-pre; | 
      %ui-d-pre;">]]></codeblock></p>
           <note>Omitting base types from domain extensions constitutes a form of constraint. The
-            constraint <keyword>must</keyword> be represented by a constraint module that declares
-            the @domains attribute declaration for the constraint. For the omission of &lt;pre> in
-            the preceding example the constraint might be called "noBasePre-c" and would be declared
-            in a file named "noBasePreConstraint.mod", containing the following declarations:
+            constraint <term outputclass="RFC-2119" rev="terminology">MUST</term> be represented by
+            a constraint module that declares the @domains attribute declaration for the constraint.
+            For the omission of &lt;pre> in the preceding example the constraint might be called
+            "noBasePre-c" and would be declared in a file named "noBasePreConstraint.mod",
+            containing the following declarations:
             <codeblock>&lt;!ENTITY noBasePre-c-pre  "%pr-d-pre; | %sw-d-pre; | %ui-d-pre;">
 &lt;!ENTITY noBasePre-c-att  "(topic noBasePre-c)" >
 &lt;!ENTITY % pre          “%noBasePre-c-pre ;“></codeblock></note>
@@ -144,9 +150,10 @@
             default:</p>
           <codeblock>&lt;!ENTITY % props-attribute-extensions  "" &gt;
 &lt;!ENTITY % base-attribute-extensions   "" &gt;</codeblock>
-          <p>For each attribute domain included by the shell, the shell <keyword>must</keyword>
-            redefine the entity that is extended. The new definition is a list of the attribute
-            extension entities for the domains that are providing specializations. </p>
+          <p>For each attribute domain included by the shell, the shell <term outputclass="RFC-2119"
+              rev="terminology">MUST</term> redefine the entity that is extended. The new definition
+            is a list of the attribute extension entities for the domains that are providing
+            specializations. </p>
           <codeblock>&lt;!ENTITY % props-attribute-extensions
         "%newAtt-d-attribute; 
          %othernewAtt-d-attribute;"&gt;
@@ -186,14 +193,14 @@
             comment:<codeblock>&lt;!-- ============================================================= -->
 &lt;!--                    DOMAINS ATTRIBUTE OVERRIDE                 -->
 &lt;!-- ============================================================= --></codeblock></p>
-          <p rev="DITA1.3 proposal-13121">The document type shell <keyword>must</keyword> redefine
-            the <codeph>included-domains</codeph> entity to list the values for element and
-            attribute domains, constraints, and structural specializations that are either included
-            in the document type or have elements that are reused in the document type. In the
-            following example, entities are included for both the troubleshooting specialization and
-            for the task specialization on which troubleshooting depends; for the element domains
-            hi-d, ut-d, ui-d, pr-d, and sw-d; for the attribute domain newAtt-d; for the constraint
-            noBasePre-c; and; :</p>
+          <p rev="DITA1.3 proposal-13121">The document type shell <term outputclass="RFC-2119"
+              rev="terminology">MUST</term> redefine the <codeph>included-domains</codeph> entity to
+            list the values for element and attribute domains, constraints, and structural
+            specializations that are either included in the document type or have elements that are
+            reused in the document type. In the following example, entities are included for both
+            the troubleshooting specialization and for the task specialization on which
+            troubleshooting depends; for the element domains hi-d, ut-d, ui-d, pr-d, and sw-d; for
+            the attribute domain newAtt-d; for the constraint noBasePre-c; and; :</p>
           <codeblock rev="DITA1.3 proposal-13121"><![CDATA[<!ENTITY included-domains
     "&troubleshooting-att;
      &task-att;
@@ -219,13 +226,13 @@
             comment:<codeblock>&lt;!-- ============================================================= -->
 &lt;!--                    CONTENT CONSTRAINT INTEGRATION             -->
 &lt;!-- ============================================================= --></codeblock><p>For
-            each constraint module integrated in the shell, the shell <keyword>must</keyword>
-            declare an external parameter entity for the constraint's <filepath>.mod</filepath> file
-            and immediately reference the entity. The entity name for the constraint declaration
-            consists of the constraint module name plus the <codeph rev="DITA1.2-errata"
-              >-c-def</codeph> suffix. For example, this constraint inclusion for the task topic
-            type constrains the DITA 1.2 relaxed task content model to match the more constrained
-            DITA 1.1 task content
+            each constraint module integrated in the shell, the shell <term outputclass="RFC-2119"
+              rev="terminology">MUST</term> declare an external parameter entity for the
+            constraint's <filepath>.mod</filepath> file and immediately reference the entity. The
+            entity name for the constraint declaration consists of the constraint module name plus
+            the <codeph rev="DITA1.2-errata">-c-def</codeph> suffix. For example, this constraint
+            inclusion for the task topic type constrains the DITA 1.2 relaxed task content model to
+            match the more constrained DITA 1.1 task content
             model:<codeblock>&lt;!ENTITY % strictTaskbody-c-def  
   PUBLIC "-//OASIS//ELEMENTS DITA 1.2 Strict Taskbody Constraint//EN" 
   "strictTaskbodyConstraint.mod"
@@ -246,10 +253,11 @@
             comment:<codeblock>&lt;!-- ============================================================= -->
 &lt;!--                    MAP ELEMENT INTEGRATION                    -->
 &lt;!-- ============================================================= --></codeblock></p>
-          <p>For each structural type integrated in the document type, the document type shell
-              <keyword>must</keyword> declare and reference an external parameter entity for the
-            structural type module's <filepath>.mod</filepath> file. The entity name consists of the
-            name of the structural type plus a <codeph>-type</codeph> suffix. For example:</p>
+          <p>For each structural type integrated in the document type, the document type shell <term
+              outputclass="RFC-2119" rev="terminology">MUST</term> declare and reference an external
+            parameter entity for the structural type module's <filepath>.mod</filepath> file. The
+            entity name consists of the name of the structural type plus a <codeph>-type</codeph>
+            suffix. For example:</p>
           <codeblock><![CDATA[<!ENTITY % topic-type PUBLIC
     "-//OASIS//ELEMENTS DITA Topic//EN" 
     "topic.mod"
@@ -279,10 +287,11 @@
             comment:<codeblock>&lt;!-- ============================================================= -->
 &lt;!--                    DOMAIN ELEMENT INTEGRATION                 -->
 &lt;!-- ============================================================= --></codeblock></p>
-          <p>For each element domain used in the document type, the document type shell
-              <keyword>must</keyword> declare and reference an external parameter entity for the
-            domain definition module file (<filepath>.mod</filepath>). The entity name consists of
-            the domain name plus a <codeph>-def</codeph> suffix. For example:</p>
+          <p>For each element domain used in the document type, the document type shell <term
+              outputclass="RFC-2119" rev="terminology">MUST</term> declare and reference an external
+            parameter entity for the domain definition module file (<filepath>.mod</filepath>). The
+            entity name consists of the domain name plus a <codeph>-def</codeph> suffix. For
+            example:</p>
           <codeblock><![CDATA[<!ENTITY % hi-d-def PUBLIC
     "-//OASIS//ELEMENTS DITA Highlight Domain//EN" 
     "highlightDomain.mod"
