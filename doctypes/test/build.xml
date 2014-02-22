@@ -8,9 +8,15 @@
   />
   
   <property name="basedocsSubdir" value=""/>
-
-  <property name="testOutputDir" description="The directory to put all output into." 
-    location="${basedir}/temp"/>
+  
+  
+  <condition property="testOutputDir" description="The directory to put all output into."
+    value="${outdir}"
+    >
+    <isset property="outdir"/>
+  </condition>
+  <property name="testOutputDir" value="${basedir}/temp"/>
+  <echo>testOutputDir=${testOutputDir}</echo>
   
   <property name="toolsDir" location="${basedir}/../tools"/>
   <property name="javaLibDir" location="${toolsDir}/lib"/>
@@ -29,9 +35,19 @@
     location="${testOutputDir}/${ditaver}/testdocs"
   />
   
+  <!-- Because properties specified on the command line, in particular, outdir, cannot
+       be overridden from a nested <ant> call, the generatedDtdsDir has to be
+       the same as what the DTD-generation Ant script gets from the value of
+       ${outdir}
+    -->
   <property name="generatedDtdsDir" description="Directory into which the DTDs are generated"
-    location="${testOutputDir}/generated"
+    location="${testOutputDir}"
   />
+  
+  <property name="catalogDir" description="Directory to hold the XML entity resolution catalogs"
+    location="${generatedDtdsDir}/${ditaver}"
+  />
+  <echo>catalogDir="${catalogDir}"</echo>
   
   <path id="saxonClasspath">
     <fileset dir="${saxonDir}" >
@@ -53,15 +69,20 @@
   </tstamp>
   
  <target name="run-all-tests" description="Run all the document type tests"
-    depends="init, generate-dtds-and-schemas, validate-results"
+    depends="init, clean, generate-dtds-and-schemas, validate-results"
    />
+  
+ <target name="clean" description="Clean up the output directory">
+   <delete dir="${testOutputDir}" failonerror="false" includeemptydirs="true">
+   </delete>
+ </target>
   
  <target name="generate-dtds-and-schemas" description="Generate all the DTDs and XSDs" 
    depends="init">
    <ant antfile="${toolsRngDir}/build.xml"
      inheritall="false"
      >
-     <property name="outdir" location="${generatedDtdsDir}"/>
+     <property name="catalogDir" location="${catalogDir}"/>
    </ant>
  </target>
   
@@ -80,9 +101,10 @@
    depends="init, clean-test-dirs"
   >
    <!-- Generate Valid docs: -->
+   <mkdir dir="${testOutputDir}"/>
    <xslt
      in="${baseDocsDir}/valid/basedocs.root"
-     out="${testOutputDir}/temp"
+     out="${testOutputDir}/validdoc-generation-manifest.xml"
      style="tools/xsl/testdoc-generator/testdoc-generator.xsl"
      classpathref="saxonClasspath"
      force="true"
@@ -100,7 +122,7 @@
    <!-- Generate invalid docs: -->
    <xslt
      in="${baseDocsDir}/invalid/basedocs.root"
-     out="${testOutputDir}/temp"
+     out="${testOutputDir}/invaliddoc-generation-manifest.xml"
      style="tools/xsl/testdoc-generator/testdoc-generator.xsl"
      classpathref="saxonClasspath"
      force="true"
@@ -113,7 +135,7 @@
  </target>
 
   <target name="validate-dtds-using-xslt" depends="init, generate-test-docs">
-   <property name="catalogPath" location="${generatedDtdsDir}/${ditaver}/catalog-dita.xml"/>
+   <property name="catalogPath" location="${catalogDir}/catalog-dita.xml"/>
    <echo>catalog path=${catalogPath}</echo>
     <!-- NOTE: The direct output of this transform is the validation report and we want it to
          go to the Ant log, not to a file, since we inspect the Ant log to determine
