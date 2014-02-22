@@ -31,12 +31,18 @@
        collection() mechanism. The output files are generated
        relative to the specified output directory.
        
+       The direct output of the transform is a manifest of the
+       documents generated.
+       
     -->
  
   <xsl:import href="../lib/relpath_util.xsl"/>
 
 
-  <xsl:output omit-xml-declaration="yes"/>
+  <xsl:output 
+    omit-xml-declaration="no" 
+    indent="yes"
+  />
   
   <xsl:output name="xml" omit-xml-declaration="no"/>
   
@@ -94,13 +100,19 @@
       </xsl:message>
     </xsl:if>
 
-     <xsl:apply-templates select="$docsToProcess" mode="generateTestFiles">
-      <xsl:with-param name="dtdOutDir" select="$dtdOutDir" as="xs:string"/>
-      <xsl:with-param name="rngUrlOutDir" select="$rngUrlOutDir" as="xs:string"/>
-      <xsl:with-param name="rngUrnOutDir" select="$rngUrnOutDir" as="xs:string"/>
-      <xsl:with-param name="xsdUrlOutDir" select="$xsdUrlOutDir" as="xs:string"/>
-      <xsl:with-param name="xsdUrnOutDir" select="$xsdUrnOutDir" as="xs:string"/>       
-     </xsl:apply-templates>
+     <doc-generation-manifest
+       timestamp="{current-dateTime()}"
+       collectionUri="{$collectionUrl}"
+       >
+       
+       <xsl:apply-templates select="$docsToProcess" mode="generateTestFiles">
+        <xsl:with-param name="dtdOutDir" select="$dtdOutDir" as="xs:string"/>
+        <xsl:with-param name="rngUrlOutDir" select="$rngUrlOutDir" as="xs:string"/>
+        <xsl:with-param name="rngUrnOutDir" select="$rngUrnOutDir" as="xs:string"/>
+        <xsl:with-param name="xsdUrlOutDir" select="$xsdUrlOutDir" as="xs:string"/>
+        <xsl:with-param name="xsdUrnOutDir" select="$xsdUrnOutDir" as="xs:string"/>       
+       </xsl:apply-templates>
+     </doc-generation-manifest>
   </xsl:template>
   
   <xsl:template mode="generateTestFiles" match="/">
@@ -135,58 +147,56 @@
       select="relpath:newFile(relpath:newFile($xsdUrlOutDir, $package), concat($baseName, '.xsdurl.', $ext))"
       />
     
-    
+    <xsl:call-template name="generateTestDoc">
+      <xsl:with-param name="resultUri" select="$dtdResultUri" as="xs:string"/>
+      <xsl:with-param name="schemaType" select="'dtd'" as="xs:string"/>
+    </xsl:call-template>
+    <xsl:call-template name="generateTestDoc">
+      <xsl:with-param name="resultUri" select="$rngUrlResultUri" as="xs:string"/>
+      <xsl:with-param name="schemaType" select="'rngurl'" as="xs:string"/>
+    </xsl:call-template>
+    <xsl:call-template name="generateTestDoc">
+      <xsl:with-param name="resultUri" select="$rngUrnResultUri" as="xs:string"/>
+      <xsl:with-param name="schemaType" select="'rngurn'" as="xs:string"/>
+    </xsl:call-template>
+    <xsl:call-template name="generateTestDoc">
+      <xsl:with-param name="resultUri" select="$xsdUrlResultUri" as="xs:string"/>
+      <xsl:with-param name="schemaType" select="'xsdurl'" as="xs:string"/>
+    </xsl:call-template>
+    <xsl:call-template name="generateTestDoc">
+      <xsl:with-param name="resultUri" select="$xsdUrnResultUri" as="xs:string"/>
+      <xsl:with-param name="schemaType" select="'xsdurn'" as="xs:string"/>
+    </xsl:call-template>
+  </xsl:template>
+  
+  <xsl:template name="generateTestDoc">
+    <xsl:param name="resultUri" as="xs:string"/>
+    <xsl:param name="schemaType" as="xs:string"/>
     <xsl:if test="$infoBoolean">
-      <xsl:message> + [INFO]  Generating DTD document <xsl:value-of select="$dtdResultUri"/></xsl:message>
+      <xsl:message> + [INFO]  Generating <xsl:value-of select="$schemaType"/> document <xsl:value-of select="$resultUri"/></xsl:message>
     </xsl:if>
-    <xsl:result-document href="{$dtdResultUri}" format="xml"
-      doctype-public="{local:getDtdPubId(.)}"
-      doctype-system="{local:getDtdSysId(.)}"
-      >
-      <xsl:apply-templates mode="copy" select="node()">
-        <xsl:with-param name="schemaType" as="xs:string" select="'dtd'" tunnel="yes"/>
-      </xsl:apply-templates>
-    </xsl:result-document>
-    
-    <xsl:if test="$infoBoolean">
-      <xsl:message> + [INFO]  Generating RNG URL document <xsl:value-of select="$rngUrlResultUri"/></xsl:message>
-    </xsl:if>
-    <xsl:result-document href="{$rngUrlResultUri}" format="xml"
-      >
-      <xsl:apply-templates mode="copy" select="node()">
-        <xsl:with-param name="schemaType" as="xs:string" select="'rngurl'" tunnel="yes"/>
-      </xsl:apply-templates>
-    </xsl:result-document>
-    
-    <xsl:if test="$infoBoolean">
-      <xsl:message> + [INFO]  Generating RNG URN document <xsl:value-of select="$rngUrnResultUri"/></xsl:message>
-    </xsl:if>
-    <xsl:result-document href="{$rngUrnResultUri}" format="xml"
-      >
-      <xsl:apply-templates mode="copy" select="node()">
-        <xsl:with-param name="schemaType" as="xs:string" select="'rngurn'" tunnel="yes"/>
-      </xsl:apply-templates>
-    </xsl:result-document>
-    
-    <xsl:if test="$infoBoolean">
-      <xsl:message> + [INFO]  Generating XSD URL document <xsl:value-of select="$xsdUrlResultUri"/></xsl:message>
-    </xsl:if>
-    <xsl:result-document href="{$xsdUrlResultUri}" format="xml"
-      >
-      <xsl:apply-templates mode="copy" select="node()">
-        <xsl:with-param name="schemaType" as="xs:string" select="'xsdurl'" tunnel="yes"/>
-      </xsl:apply-templates>
-    </xsl:result-document>
-    
-    <xsl:if test="$infoBoolean">
-      <xsl:message> + [INFO]  Generating XSD URN document <xsl:value-of select="$xsdUrnResultUri"/></xsl:message>
-    </xsl:if>
-    <xsl:result-document href="{$xsdUrnResultUri}" format="xml"
-      >
-      <xsl:apply-templates mode="copy" select="node()">
-        <xsl:with-param name="schemaType" as="xs:string" select="'xsdurn'" tunnel="yes"/>
-      </xsl:apply-templates>
-    </xsl:result-document>
+    <doc uri="{$resultUri}"
+         schemaType="{$schemaType}"
+      />
+    <xsl:choose>
+      <xsl:when test="$schemaType = 'dtd'">
+        <xsl:result-document href="{$resultUri}" format="xml"
+            doctype-public="{local:getDtdPubId(.)}"
+            doctype-system="{local:getDtdSysId(.)}"
+          >
+          <xsl:apply-templates mode="copy" select="node()">
+            <xsl:with-param name="schemaType" as="xs:string" select="$schemaType" tunnel="yes"/>
+          </xsl:apply-templates>
+        </xsl:result-document>
+      </xsl:when>
+      <xsl:otherwise>
+        <xsl:result-document href="{$resultUri}" format="xml">
+          <xsl:apply-templates mode="copy" select="node()">
+            <xsl:with-param name="schemaType" as="xs:string" select="$schemaType" tunnel="yes"/>
+          </xsl:apply-templates>
+        </xsl:result-document>
+      </xsl:otherwise>
+    </xsl:choose>
   </xsl:template>
   
   <xsl:template mode="copy" match="/*">
