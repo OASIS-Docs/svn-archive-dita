@@ -51,7 +51,22 @@ PUBLIC "-//OASIS//DTD DITA Learning Assessment//EN"
 <!--                    DOMAIN ENTITY DECLARATIONS                 -->
 <!-- ============================================================= -->
 
-<!ENTITY % learningInteractionBase-d-dec 
+<!ENTITY % hi-d-dec
+  PUBLIC "-//OASIS//ENTITIES DITA 1.2 Highlight Domain//EN" 
+         "../../base/dtd/highlightDomain.ent"
+>%hi-d-dec;
+
+<!ENTITY % ut-d-dec
+  PUBLIC "-//OASIS//ENTITIES DITA 1.2 Utilities Domain//EN" 
+         "../../base/dtd/utilitiesDomain.ent"                                                
+>%ut-d-dec;
+
+<!ENTITY % indexing-d-dec
+  PUBLIC "-//OASIS//ENTITIES DITA 1.2 Indexing Domain//EN" 
+         "../../base/dtd/indexingDomain.ent"                                                 
+>%indexing-d-dec;
+
+<!ENTITY % learningInteractionBase-d-dec
   PUBLIC "-//OASIS//ENTITIES DITA 1.2 Learning Interaction Base Domain//EN" 
          "learningInteractionBaseDomain.ent">
   %learningInteractionBase-d-dec;
@@ -61,25 +76,10 @@ PUBLIC "-//OASIS//DTD DITA Learning Assessment//EN"
          "learningDomain.ent">
   %learning-d-dec;
 
-<!ENTITY % learningmeta-d-dec 
+<!ENTITY % learningmeta-d-dec
   PUBLIC "-//OASIS//ENTITIES DITA 1.2 Learning Metadata Domain//EN" 
          "learningMetadataDomain.ent">
   %learningmeta-d-dec;
-
-<!ENTITY % hi-d-dec     
-  PUBLIC "-//OASIS//ENTITIES DITA 1.2 Highlight Domain//EN" 
-         "../../base/dtd/highlightDomain.ent"
->%hi-d-dec;
-
-<!ENTITY % ut-d-dec     
-  PUBLIC "-//OASIS//ENTITIES DITA 1.2 Utilities Domain//EN" 
-         "../../base/dtd/utilitiesDomain.ent"                                                
->%ut-d-dec;
-
-<!ENTITY % indexing-d-dec     
-  PUBLIC "-//OASIS//ENTITIES DITA 1.2 Indexing Domain//EN" 
-         "../../base/dtd/indexingDomain.ent"                                                 
->%indexing-d-dec;
 
 
 <!-- ============================================================= -->
@@ -88,6 +88,9 @@ PUBLIC "-//OASIS//DTD DITA Learning Assessment//EN"
 <!--                    One for each extended base element, with
                         the name of the domain(s) in which the
                         extension was declared                     -->
+<!ENTITY % index-base   "index-base |
+                         %indexing-d-index-base;
+                        ">
 <!ENTITY % ph           "ph |
                          %hi-d-ph;
                         ">
@@ -96,14 +99,11 @@ PUBLIC "-//OASIS//DTD DITA Learning Assessment//EN"
                          %learningInteractionBase-d-fig; |
                          %learning-d-fig;
                         ">
+<!ENTITY % note         "note |
+                         %learning-d-note;
+                        ">
 <!ENTITY % lcInteractionBase "lcInteractionBase |
                          %learning-d-lcInteractionBase;
-                        ">                        
-<!ENTITY % index-base   "index-base | 
-                         %indexing-d-index-base;
-                        ">
-<!ENTITY % note         "note | 
-                         %learning-d-note;
                         ">
 <!ENTITY % metadata     "metadata |
                          %learningmeta-d-metadata;
@@ -127,14 +127,14 @@ PUBLIC "-//OASIS//DTD DITA Learning Assessment//EN"
                         puts @domains first in order               -->
 
 <!ENTITY included-domains 
-                          "&hi-d-att; 
-                           &ut-d-att; 
+                          "&learningBase-att;
+                           &learningAssessment-att;
+                           &hi-d-att;
+                           &ut-d-att;
                            &indexing-d-att;
                            &learningInteractionBase-d-att;
                            &learning-d-att;
                            &learningmeta-d-att;
-                           &learningBase-att;
-                           &learningAssessment-att;
   "
 >
 
@@ -164,33 +164,33 @@ PUBLIC "-//OASIS//DTD DITA Learning Assessment//EN"
 <!--                    DOMAIN ELEMENT INTEGRATION                 -->
 <!-- ============================================================= -->
 
-<!ENTITY % hi-d-def     
+<!ENTITY % hi-d-def
   PUBLIC "-//OASIS//ELEMENTS DITA 1.2 Highlight Domain//EN" 
          "../../base/dtd/highlightDomain.mod"
 >%hi-d-def;
 
-<!ENTITY % ut-d-def     
+<!ENTITY % ut-d-def
   PUBLIC "-//OASIS//ELEMENTS DITA 1.2 Utilities Domain//EN" 
          "../../base/dtd/utilitiesDomain.mod"
 >%ut-d-def;
 
-<!ENTITY % indexing-d-def     
+<!ENTITY % indexing-d-def
   PUBLIC "-//OASIS//ELEMENTS DITA 1.2 Indexing Domain//EN" 
          "../../base/dtd/indexingDomain.mod"
 >%indexing-d-def;
 
 <!ENTITY % learningInteractionBase-d-def
-  PUBLIC "-//OASIS//ELEMENTS DITA 1.2 Learning Interaction Base Domain//EN" 
+  PUBLIC "-//OASIS//ELEMENTS DITA 1.2 Learning Interaction Base Domain//EN"
          "learningInteractionBaseDomain.mod">
   %learningInteractionBase-d-def;
 
 <!ENTITY % learning-d-def
-  PUBLIC "-//OASIS//ELEMENTS DITA 1.2 Learning Domain//EN" 
+  PUBLIC "-//OASIS//ELEMENTS DITA 1.2 Learning Domain//EN"
          "learningDomain.mod">
   %learning-d-def;
 
 <!ENTITY % learningmeta-d-def
-  PUBLIC "-//OASIS//ELEMENTS DITA 1.2 Learning Metadata Domain//EN" 
+  PUBLIC "-//OASIS//ELEMENTS DITA 1.2 Learning Metadata Domain//EN"
          "learningMetadataDomain.mod">
   %learningmeta-d-def;
 
