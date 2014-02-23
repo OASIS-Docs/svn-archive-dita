@@ -50,6 +50,14 @@
   
   <property name="usePublicIDsInShell" value="false"/><!-- For testing. True for production -->
   <property name="debug" value="true"/>
+  <condition property="doGenerateModules" value="${generateModules}">
+    <isset property="generateModules"/>
+  </condition>
+  <condition property="doGenerateModules" value="false">
+    <not>
+      <isset property="generateModules"/>
+    </not>
+  </condition>
   
   <target name="init">
     <echo>outdir=${outdir}</echo>
@@ -125,34 +133,21 @@
                 process all the shell RNGs in the
                 directory.
       -->
-    <xslt
-      in="${rngsrc}/base/rng/basetopic.rng"
-      out="${manifestOutputDir}/dtd-generation-manifest.xml"
-      style="${xslsrc}/rng2ditadtd/rng2ditadtd.xsl"
+    <java classname="net.sf.saxon.Transform"
       classpathref="saxonClasspath"
-      force="true"
-      >
-      <factory name="net.sf.saxon.TransformerFactoryImpl"/>
-      <param name="outdir" expression="${dtd-outdir}"/>
-      <param name="usePublicIDsInShell" expression="false"/>
-      <param name="ditaVersion" expression="${ditaver}"/>
-      <param name="debug" expression="${debug}"/>
-      <include name="base/rng/basetopic.rng"/>               
-    </xslt>
-    <xslt
-      in="${rngsrc}/base/rng/basemap.rng"
-      out="${manifestOutputDir}/dtd-generation-manifest.xml"
-      style="${xslsrc}/rng2ditadtd/rng2ditadtd.xsl"
-      classpathref="saxonClasspath"
-      force="true"
-      >
-      <factory name="net.sf.saxon.TransformerFactoryImpl"/>
-      <param name="outdir" expression="${dtd-outdir}"/>
-      <param name="usePublicIDsInShell" expression="false"/>
-      <param name="ditaVersion" expression="${ditaver}"/>
-      <param name="debug" expression="${debug}"/>
-      <include name="base/rng/basetopic.rng"/>               
-    </xslt>
+     >
+      <arg line="-o:${manifestOutputDir}/dtd-generation-manifest.xml"/>
+      <arg line="-it:processDir"/>
+      <arg line="-xsl:${xslsrc}/rng2ditadtd/rng2ditadtd.xsl"/>
+      <!--  <arg line="-t"/> -->
+      <arg line="outdir=${dtd-outdir}"/>
+      <arg line="usePublicIDsInShell=false"/>
+      <arg line="ditaVersion=${ditaver}"/>
+      <arg line="debug=${debug}"/>
+      <arg line="rootDir=${rngsrc}"/>
+      <arg line="generateModules=${doGenerateModules}"/>
+    </java>
+   
   </target>
   
   <target name="generate-xsd-url"

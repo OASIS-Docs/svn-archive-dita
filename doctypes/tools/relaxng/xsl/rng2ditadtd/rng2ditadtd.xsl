@@ -39,18 +39,31 @@
       <xd:p>This means that the code uses xsl:sequence *only* to return
       non-string, non-text nodes. Anywhere that the code generates
       literal strings it uses xsl:value-of.</xd:p>
+      <xd:p>This transform can process either a single input RNG shell
+        or an entire directory tree containing shells to process.</xd:p>
+      <xd:p>To process a directory, omit the source document and 
+      specify the initial template "processDir" and set the parameter
+      rootDir to URI of the directory to process.</xd:p>
     </xd:desc>
   </xd:doc>
 
   <xsl:include href="../lib/relpath_util.xsl" />
   <xsl:include href="rng2functions.xsl"/>
   <xsl:include href="rng2gatherModules.xsl"/>
-  <xsl:include href="rng2preprocess.xsl"/>
+  <xsl:include href="rng2removeDivs.xsl"/>
   <xsl:include href="rng2normalize.xsl"/>
   <xsl:include href="rng2ditashelldtd.xsl"/>
   <xsl:include href="rng2ditaent.xsl" />
   <xsl:include href="rng2ditamod.xsl" />
  
+  <!-- When true, turn on generation of modules, otherwise, only generate
+       shells.
+    -->
+  <xsl:param name="generateModules" as="xs:string" select="'false'"/>
+  <xsl:variable name="generateModulesBoolean" as="xs:boolean"
+    select="matches($generateModules, 'true|yes|1|on', 'i')"
+  />
+  
   <!-- Output directory to put the generated DTD shell files in. 
       
        If not specified, output is relative to the input shell.
@@ -80,6 +93,10 @@
     select="'1.2'"
   />
 
+  <xsl:param name="debug" as="xs:string" select="'false'"/>
+  
+  <xsl:param name="rootDir" as="xs:string" required="no"/>
+  
   <xsl:variable name="usePublicIDsInShellBoolean" as="xs:boolean"
     select="lower-case($usePublicIDsInShell) = ('yes', 'true', '1')"
   />
@@ -98,46 +115,174 @@
     method="text"
   />
 
-  <xsl:param name="debug" as="xs:string" select="'false'"/>
-  
   <xsl:variable name="doDebug" as="xs:boolean" select="$debug = 'true'" />
 
   <xsl:strip-space elements="*"/>
   
   <xsl:key name="definesByName" match="rng:define" use="@name" />
   <xsl:key name="attlistIndex" match="rng:element" use="rng:ref[ends-with(@name, '.attlist')]/@name" />
+  
+  <xsl:template name="processDir">
+    <!-- Template to process a directory tree. The "rootDir" parameter must
+         be set, either the parent dir of the source document or explicitly
+         specified as a runtime parameter.
+      -->
+     <xsl:call-template name="reportParameters"/>
+
+    <xsl:message> + [INFO] Preparing documents to process...</xsl:message>
+    <xsl:variable name="effectiveRootDir" as="xs:string" 
+      select="if ($rootDir != '')
+        then $rootDir
+        else relpath:getParent(document-uri(root(.)))
+      "/>
+    <xsl:message> + [INFO] processDir: effectiveRootDir="<xsl:value-of select="$effectiveRootDir"/></xsl:message>
+    <xsl:variable name="collectionUri" 
+      select="concat($effectiveRootDir, '?', 
+          'recurse=yes;',
+          'select=*.rng'
+          )" 
+      as="xs:string"/>
+    <xsl:variable name="rngDocs" as="document-node()*"
+      select="collection(iri-to-uri($collectionUri))"
+    />
+    <xsl:variable name="shellDocs" as="document-node()*"
+      select="for $doc in $rngDocs 
+      return if (not(matches(string(document-uri($doc)), '.+Mod.rng')))
+      then $doc
+      else ()
+      "
+    />
+    <xsl:variable name="moduleDocs" as="document-node()*"
+      select="for $doc in $rngDocs 
+      return if (matches(string(document-uri($doc)), '.+Mod.rng'))
+      then $doc
+      else ()
+      "
+    />
+    
+    <xsl:if test="false() and $doDebug">
+      <xsl:message> + [DEBUG] Shell documents to process:</xsl:message>
+        <xsl:message> + [DEBUG]</xsl:message>
+        <xsl:for-each select="$shellDocs">
+          <xsl:message> + [DEBUG]  <xsl:value-of 
+            select="substring-after(string(document-uri(.)), concat($effectiveRootDir, '/'))"/></xsl:message>
+        </xsl:for-each>
+        <xsl:message> + [DEBUG]</xsl:message>
+        <xsl:message> + [DEBUG] Module documents to process:</xsl:message>
+        <xsl:message> + [DEBUG]</xsl:message>
+        <xsl:for-each select="$moduleDocs">
+          <xsl:message> + [DEBUG] - <xsl:value-of select="/*/ditaarch:moduleDesc/ditaarch:moduleTitle"/></xsl:message>
+          <xsl:message> + [DEBUG]    <xsl:value-of 
+            select="substring-after(string(document-uri(.)), concat($effectiveRootDir, '/'))"/></xsl:message>
+        </xsl:for-each>
+        <xsl:message> + [DEBUG]</xsl:message>
+    </xsl:if>    
+    
+    <!-- Construct the set of all modules. This list may
+         contain duplicates.
+      -->
+    <xsl:message> + [INFO] Getting all modules...</xsl:message>
+    <xsl:variable name="allModules" as="document-node()*">
+      <xsl:for-each select="$shellDocs">
+        <xsl:apply-templates mode="gatherModules" select="."/>
+      </xsl:for-each>
+    </xsl:variable>
+
+    <xsl:message> + [INFO] Getting list of unique modules...</xsl:message>
+    <!-- Construct list of unique modules -->
+    <xsl:variable name="modulesToProcess" as="document-node()*">
+      <xsl:for-each-group select="$allModules" group-by="string(document-uri(.))">
+        <xsl:sequence select="."/><!-- Select first member of each group -->
+      </xsl:for-each-group>
+    </xsl:variable>
+    
+    <xsl:if test="count($modulesToProcess) = 0">
+      <xsl:message terminate="yes"> - [ERROR] construction of modulesNoDivs failed. Count is <xsl:value-of select="count($modulesToProcess)"/>, should be greater than zero</xsl:message>
+    </xsl:if>
+    
+    <xsl:message> + [INFO] Removing div elements from modules...</xsl:message>
+
+    <!-- Now preprocess the modules to remove rng:div elements: -->
+    <xsl:variable name="modulesNoDivs" as="document-node()*">
+      <xsl:for-each select="$modulesToProcess">
+         <xsl:apply-templates mode="removeDivs" select="."/>
+      </xsl:for-each>
+    </xsl:variable>
+    
+    <xsl:if test="count($modulesNoDivs) lt count($modulesToProcess)">
+      <xsl:message terminate="yes"> - [ERROR] constructionof modulesNoDivs failed. Count is <xsl:value-of select="count($modulesNoDivs)"/>, should be <xsl:value-of select="count($modulesToProcess)"/></xsl:message>
+    </xsl:if>
+    
+<!--    <xsl:message> + [DEBUG] Got <xsl:value-of select="count($modulesNoDivs)"/> modulesNoDivs.</xsl:message>-->
+    
+    <!-- NOTE: At this point, the modules have been preprocessed to remove
+         <div> elements. This means that any module may be an intermediate
+         document-node that has no associated document-uri() value. The @origURI
+         attribute will have been added to the root element so we know where
+         it came from.
+      -->
+    
+    <xsl:variable name="dtdOutputDir" as="xs:string"
+      select="if ($outdir = '') 
+                 then relpath:newFile($effectiveRootDir, 'dtd') 
+                 else relpath:getAbsolutePath($outdir)"
+    />
+
+    <xsl:message> + [INFO] Generating DTD files...</xsl:message>
+    
+    <rng2ditadtd:conversionManifest xmlns="http://dita.org/rng2ditadtd"
+      timestamp="{current-dateTime()}"
+      processor="{'rng2ditadtd.xsl'}"
+      >
+      <generatedShells>
+        <xsl:message> + [INFO] Generating shell DTDs...</xsl:message>
+        <xsl:apply-templates select="$shellDocs" mode="processShell">
+          <xsl:with-param name="dtdOutputDir" as="xs:string" tunnel="yes"
+            select="$dtdOutputDir"
+          />
+          <xsl:with-param name="modulesToProcess" tunnel="yes" as="document-node()*"
+            select="$modulesNoDivs"
+          />
+        </xsl:apply-templates>
+      </generatedShells>
+      <xsl:if test="$generateModulesBoolean">
+        <xsl:message> + [INFO] Generating .mod and .ent files...</xsl:message>
+        <generatedModules>
+          <xsl:apply-templates select="$modulesNoDivs" mode="processModules">
+            <xsl:with-param name="dtdOutputDir" as="xs:string" tunnel="yes"
+              select="$dtdOutputDir"
+            />
+            <xsl:with-param name="modulesToProcess" tunnel="yes" as="document-node()*"
+              select="$modulesToProcess"
+            />
+          </xsl:apply-templates>
+        </generatedModules>
+      </xsl:if>
+    </rng2ditadtd:conversionManifest>
+    <xsl:message> + [INFO] Done.</xsl:message>
+  </xsl:template>
 
   <xsl:template match="/">
-    <!-- The base directory under which all output will be generated. This
-         implements the organization structure of the OASIS-provided modules,
-         such that all generated files reflect the same relative locations
-         as for the RNG modules.
-      -->
     <xsl:call-template name="reportParameters"/>
-    <!-- For OASIS modules, any shell will be in rng/{package}/rng
-         The output needs to be in dtd/{package}/dtd
-      -->
+
     <xsl:variable name="dtdOutputDir" as="xs:string"
       select="if ($outdir = '') 
                  then relpath:newFile(relpath:getParent(relpath:getParent(relpath:getParent(string(base-uri(.))))), 'dtd') 
                  else relpath:getAbsolutePath($outdir)"
     />
-    
-    <xsl:message> + [INFO] DTD output directory is  "<xsl:sequence select="$dtdOutputDir"/>"</xsl:message>
 
-    <!-- STEP 1: Figure out the RNG modules to be processed: -->
-    <!-- Construct a sequence of all the input modules so we can
-         then process them serially, rather than in tree order.
-         We have to do this because in XSLT you can't start a new
-         result document while you're in the process of creating
-         another result document.
-      -->
+    <xsl:apply-templates mode="processShell" select=".">
+      <xsl:with-param name="dtdOutputDir" as="xs:string" tunnel="yes"
+        select="$dtdOutputDir"
+      />
+    </xsl:apply-templates>
+    
     <xsl:variable name="modulesToProcess" as="document-node()*">
       <xsl:apply-templates mode="gatherModules" >
         <xsl:with-param name="origModule" select="root(.)"/>
       </xsl:apply-templates>
     </xsl:variable>
-    
+
     <!-- NOTE: At this point, the modules have been preprocessed to remove
          <div> elements. This means that any module may be an intermediate
          node that has no associated document-uri() value. The @origURI
@@ -145,77 +290,46 @@
          it came from.
       -->
     
-<!--    <xsl:message> + [DEBUG] Initial process: Found <xsl:sequence select="count($modulesToProcess)" /> modules.</xsl:message>-->
-
-    <!-- STEP 2: Generate the manifest and process the modules: -->
-    
-    <xsl:variable name="rngShellUrl" as="xs:string"
-      select="string(base-uri(root(.)))" />
-
-    <rng2ditadtd:conversionManifest xmlns="http://dita.org/rng2ditadtd">
-      <inputDoc><xsl:sequence select="base-uri(root(.))"></xsl:sequence></inputDoc>
-    <xsl:choose>
-      <xsl:when test="count(rng:grammar/*)=1 and rng:grammar/rng:include">
-        <!--  simple redirection, as in technicalContent/glossary.dtd -->
-          <redirectedTo>
-            <xsl:value-of select="concat(substring-before(rng:grammar/rng:include/@href,'.rng'),'.dtd')" />
-          </redirectedTo>
-      </xsl:when>
-      <xsl:otherwise>
-          <generatedModules>
-            <xsl:apply-templates select="$modulesToProcess" mode="generate-modules">
-              <xsl:with-param name="dtdOutputDir"
-                select="$dtdOutputDir"
-                tunnel="yes"
-                as="xs:string"
-              />
-              <xsl:with-param name="rngShellUrl" select="$rngShellUrl" tunnel="yes" as="xs:string"/>
-              <xsl:with-param name="modulesToProcess" as="document-node()*"
-                tunnel="yes"
-                select="$modulesToProcess"
-              />
-            </xsl:apply-templates>
-          </generatedModules>
-      </xsl:otherwise>
-    </xsl:choose>
-
-    <!-- Generate the .dtd file: -->
-    <xsl:variable name="packageName" as="xs:string" 
-      select="relpath:getName(relpath:getParent(relpath:getParent($rngShellUrl)))"
-    />
-    <xsl:variable name="dtdFilename" as="xs:string"
-      select="concat(relpath:getNamePart($rngShellUrl), '.dtd')" />
-    <xsl:variable name="dtdResultUrl"
-      select="relpath:newFile(relpath:newFile(relpath:newFile($dtdOutputDir, $packageName), 'dtd'), $dtdFilename)" 
-    />
-      
-    <dtdFile><xsl:sequence select="$dtdResultUrl" /></dtdFile>
-      <xsl:message> + [DEBUG] / applying templates in mode dtdFile. $dtdOutputDir="<xsl:sequence select="$dtdOutputDir"/></xsl:message>
-    <xsl:result-document href="{$dtdResultUrl}" format="dtd">
-      <xsl:apply-templates mode="dtdFile">
-        <xsl:with-param name="dtdFilename" select="$dtdFilename" tunnel="yes" as="xs:string" />
-        <xsl:with-param name="dtdDir" select="$dtdOutputDir" tunnel="yes" as="xs:string" />
-        <xsl:with-param name="modulesToProcess"  select="$modulesToProcess" tunnel="yes" as="document-node()*" />
-        <xsl:with-param name="rngShellUrl" select="$rngShellUrl" tunnel="yes" as="xs:string"/>
-      </xsl:apply-templates>
-    </xsl:result-document>
+    <rng2ditadtd:conversionManifest xmlns="http://dita.org/rng2ditadtd"
+      timestamp="{current-dateTime()}"
+      processor="{'rng2ditadtd.xsl'}"
+      >
+      <generatedShells>
+        <xsl:apply-templates select="." mode="processShell"/>
+      </generatedShells>
+      <xsl:if test="$generateModulesBoolean">
+        <generatedModules>
+          <xsl:apply-templates select="$modulesToProcess" mode="processModules">
+            <xsl:with-param name="dtdOutputDir"
+              select="$dtdOutputDir"
+              tunnel="yes"
+              as="xs:string"
+            />
+            <xsl:with-param name="modulesToProcess" as="document-node()*"
+              tunnel="yes"
+              select="$modulesToProcess"
+            />          
+          </xsl:apply-templates>
+        </generatedModules>
+      </xsl:if>  
     </rng2ditadtd:conversionManifest>
-
   </xsl:template>
-
-  <xsl:template match="/" mode="generate-modules">
+  
+  <xsl:template match="/" mode="processModules">    
     <xsl:param 
       name="dtdOutputDir"
       tunnel="yes" 
       as="xs:string"
     />
-    
+    <xsl:if test="$doDebug">
+      <xsl:message> + [DEBUG] processModules: /</xsl:message>
+    </xsl:if> 
     <xsl:variable name="rngModuleUrl" as="xs:string"
       select="if (*/@origURI) then */@origURI else base-uri(.)"
     />
-    <xsl:if test="true() and $doDebug">
-<!--      <xsl:message> + [DEBUG] generate-modules: rngModuleUrl="<xsl:sequence
-        select="$rngModuleUrl"/>"</xsl:message>-->
+    <xsl:if test="true() or $doDebug">
+      <xsl:message> + [DEBUG] generate-modules: rngModuleUrl="<xsl:sequence
+        select="$rngModuleUrl"/>"</xsl:message>
     </xsl:if>
     <!-- Use the RNG module's grandparent directory name to construct output
          dir so the DTD module organization mirrors the RNG organization.
@@ -284,17 +398,18 @@
        'metaDecl', 
        'map')"
       >    
+      <xsl:message> + [DEBUG] processModules: Applying templates in mode entityFile to generate "<xsl:value-of select="$entResultUrl"/>"</xsl:message>
       <xsl:result-document href="{$entResultUrl}" format="dtd">
           <xsl:apply-templates mode="entityFile">
-            <xsl:with-param name="thisFile" select="$entResultUrl" tunnel="yes" as="xs:string" />
+            
           </xsl:apply-templates>
         </xsl:result-document>
     </xsl:if>
     <!-- Generate the .mod file: NOTE: Attribute modules only have .ent files -->
     <xsl:if test="$moduleType != 'attributedomain'">
+      <xsl:message> + [DEBUG] processModules: Applying templates in mode moduleFile to generate "<xsl:value-of select="$modResultUrl"/>"</xsl:message>
       <xsl:result-document href="{$modResultUrl}" format="dtd">
         <xsl:apply-templates mode="moduleFile" >
-          <xsl:with-param name="thisFile" select="$modResultUrl" tunnel="yes" as="xs:string" />
         </xsl:apply-templates>
       </xsl:result-document>
     </xsl:if>
@@ -337,10 +452,11 @@
   
   debug              ="<xsl:value-of select="$debug"/>"
   ditaVersion        ="<xsl:value-of select="$ditaVersion"/>"
+  generateModules    ="<xsl:value-of select="concat($generateModules, ' (', $generateModulesBoolean, ')')"/>"
   headerCommentStyle ="<xsl:value-of select="$headerCommentStyle"/>"
   moduleOutdir       ="<xsl:value-of select="$moduleOutdir"/>"
   outdir             ="<xsl:value-of select="$outdir"/>"
-  usePublicIDsInShell="<xsl:value-of select="$usePublicIDsInShell"/>"
+  usePublicIDsInShell="<xsl:value-of select="concat($usePublicIDsInShell, ' (', $usePublicIDsInShellBoolean, ')')"/>"
 
 </xsl:message>    
     

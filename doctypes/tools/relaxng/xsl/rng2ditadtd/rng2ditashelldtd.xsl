@@ -27,6 +27,82 @@
       </xd:p>
     </xd:desc>
   </xd:doc>
+  
+  <!-- ================================================================= 
+       Root processing template for individual RNG document type shells.
+       ================================================================= -->
+  
+  <xsl:template mode="processShell" match="/">
+    <xsl:param name="dtdOutputDir" as="xs:string" tunnel="yes"/>
+    <xsl:param name="modulesToProcess"  tunnel="yes" as="document-node()*" />
+    
+    <!-- The base directory under which all output will be generated. This
+         implements the organizational structure of the OASIS-provided modules,
+         such that all generated files reflect the same relative locations
+         as for the RNG modules.
+      -->
+    <!-- For OASIS modules, any shell will be in rng/{package}/rng
+         The output needs to be in dtd/{package}/dtd
+      -->
+    
+<!--    <xsl:message> + [DEBUG] Initial process: Found <xsl:sequence select="count($modulesToProcess)" /> modules.</xsl:message>-->
+
+    
+    <xsl:variable name="rngShellUrl" as="xs:string"
+      select="string(base-uri(root(.)))" />
+    <xsl:variable name="packageName" as="xs:string" 
+      select="relpath:getName(relpath:getParent(relpath:getParent($rngShellUrl)))"
+    />
+    <xsl:variable name="dtdFilename" as="xs:string"
+      select="concat(relpath:getNamePart($rngShellUrl), '.dtd')" />
+    <xsl:variable name="dtdResultUrl"
+      select="relpath:newFile(relpath:newFile(relpath:newFile($dtdOutputDir, $packageName), 'dtd'), $dtdFilename)" 
+    />
+    
+    <xsl:variable name="referencedModules" as="document-node()*">
+      <xsl:apply-templates select="." mode="getReferencedModules">
+        <xsl:with-param name="origModule" select="root(.)" as="document-node()" tunnel="yes"/>
+        <xsl:with-param name="modulesToProcess" as="document-node()*" tunnel="yes"
+          select="$modulesToProcess" 
+        />
+        
+      </xsl:apply-templates>
+    </xsl:variable>
+
+    <shell>
+      <inputDoc><xsl:sequence select="base-uri(root(.))"></xsl:sequence></inputDoc>
+      <xsl:choose>
+        <xsl:when test="count(rng:grammar/*)=1 and rng:grammar/rng:include">
+          <!--  simple redirection, as in technicalContent/glossary.dtd -->
+            <redirectedTo>
+              <xsl:value-of select="concat(substring-before(rng:grammar/rng:include/@href,'.rng'),'.dtd')" />
+            </redirectedTo>
+        </xsl:when>
+        <xsl:otherwise>
+          <dtdFile><xsl:sequence select="$dtdResultUrl" /></dtdFile>
+  
+        </xsl:otherwise>
+      </xsl:choose>
+      
+      <!-- Generate the .dtd file: -->
+        
+      <xsl:if test="$doDebug">
+        <xsl:message> + [DEBUG] / applying templates in mode dtdFile. $dtdOutputDir="<xsl:sequence select="$dtdOutputDir"/>", rngShellUrl="<xsl:value-of select="$rngShellUrl"/>"</xsl:message>
+      </xsl:if>
+      <xsl:result-document href="{$dtdResultUrl}" format="dtd">
+        <xsl:apply-templates mode="dtdFile">
+          <xsl:with-param name="dtdFilename" select="$dtdFilename" tunnel="yes" as="xs:string" />
+          <xsl:with-param name="dtdDir" select="$dtdOutputDir" tunnel="yes" as="xs:string" />
+          <xsl:with-param name="modulesToProcess"  select="$referencedModules" tunnel="yes" as="document-node()*" />
+          <xsl:with-param name="rngShellUrl" select="$rngShellUrl" tunnel="yes" as="xs:string"/>
+        </xsl:apply-templates>
+      </xsl:result-document>
+        
+    </shell>
+
+  </xsl:template>
+  
+
 
   <!-- ==============================
        .dtd file generation mode
@@ -37,8 +113,9 @@
     <xsl:param name="dtdDir" tunnel="yes" as="xs:string" />
     <xsl:param name="modulesToProcess" tunnel="yes" as="document-node()*" />
     
-    <xsl:message> + [DEBUG] dtdFile: rng:grammar: dtdDir="<xsl:sequence select="$dtdDir"/>"</xsl:message>
-    
+      <xsl:if test="$doDebug">
+        <xsl:message> + [DEBUG] dtdFile: rng:grammar: dtdDir="<xsl:sequence select="$dtdDir"/>"</xsl:message>
+      </xsl:if>    
     <xsl:variable name="rootElement" 
       select="substring-before(/*/rng:start/rng:ref/@name,'.element')" 
       as="xs:string" />
@@ -49,7 +126,7 @@
     <xsl:variable name="shellType" select="rngfunc:getModuleType(.)" as="xs:string"/>
     
     <xsl:if test="$shellType != 'topicshell' and $shellType != 'mapshell'">
-      <xsl:message terminate="yes"> - [ERROR] mode dtdFile: Expected module type 'topicshell' or 'mapshell', got "<xsl:sequence select="$shellType"/>".</xsl:message>
+      <xsl:message terminate="no"> - [ERROR] mode dtdFile: Expected module type 'topicshell' or 'mapshell', got "<xsl:sequence select="$shellType"/>".</xsl:message>
     </xsl:if>
     
     <!-- ====================================
@@ -94,6 +171,9 @@
             as="xs:string" 
             tunnel="yes"
           />
+          <xsl:with-param name="rngShellUri" as="xs:string"
+            select="document-uri(root(.))"
+          />
         </xsl:apply-templates>
 
 <xsl:text>
@@ -101,7 +181,7 @@
 &lt;!--             DOMAIN ENTITY DECLARATIONS                        -->
 &lt;!-- ============================================================= -->
 </xsl:text>
-        
+
         <xsl:apply-templates 
           select="$modulesToProcess[rngfunc:getModuleType(*) = 'elementdomain']" 
           mode="entityDeclaration" 
@@ -119,7 +199,7 @@
 &lt;!--             DOMAIN ATTRIBUTES DECLARATIONS                    -->
 &lt;!-- ============================================================= -->
 </xsl:text>
-        
+
         <xsl:apply-templates 
           select="$modulesToProcess[rngfunc:getModuleType(*) = 'attributedomain']" 
           mode="entityDeclaration" 
@@ -376,6 +456,7 @@
 </xsl:text>
       </xsl:otherwise>
     </xsl:choose>
+
           <xsl:apply-templates 
             select="$modulesToProcess[rngfunc:getModuleType(*) = 'topic' or 
                                       rngfunc:getModuleType(*) = 'map']"
@@ -395,6 +476,7 @@
 &lt;!--                    DOMAIN ELEMENT INTEGRATION                 -->
 &lt;!-- ============================================================= -->
 </xsl:text>
+
         <xsl:apply-templates 
           select="$modulesToProcess[rngfunc:getModuleType(*) = 'elementdomain']" 
           mode="entityDeclaration" 
@@ -646,5 +728,55 @@
     <!-- Suppress comments in dtdFile mode -->
   </xsl:template>
   
+  <!-- =======================
+       Mode referencedModules
+       ======================= -->
+  
+  <xsl:template match="rng:grammar" mode="getReferencedModules">
+    <xsl:apply-templates select="rng:include | rng:div" mode="#current" />
+  </xsl:template>
+
+  <xsl:template match="rng:include" mode="getReferencedModules">
+    <xsl:param name="origModule" as="document-node()" tunnel="yes" select="root(.)"/>
+    <xsl:param name="modulesToProcess" as="document-node()*" tunnel="yes"/>
+    
+<!--    <xsl:message> + [DEBUG] getReferencedModules: origModule="<xsl:value-of select="document-uri($origModule)"/>"</xsl:message>-->
+<!--    <xsl:message> + [DEBUG] getReferencedModules: href="<xsl:value-of select="@href"/>"</xsl:message>-->
+
+    <xsl:variable name="rngModule" as="document-node()?" select="document(@href, $origModule)" />
+    <xsl:choose>
+      <xsl:when test="$rngModule">
+        <xsl:variable name="gatheredModule" 
+          select="$modulesToProcess[string(/*/@origURI) = string(document-uri($rngModule))]" as="document-node()?"
+        />
+        <xsl:choose>
+          <xsl:when test="$gatheredModule">
+            <xsl:if test="true() or $doDebug">
+<!--              <xsl:message> + [DEBUG] getReferencedModules: Found referenced module <xsl:value-of select="$gatheredModule/*/@origURI"/></xsl:message>-->
+            </xsl:if>
+            <xsl:sequence select="$gatheredModule"/>
+            <xsl:apply-templates select="$gatheredModule/*" mode="#current">
+              <xsl:with-param name="origModule" select="$rngModule" as="document-node()" tunnel="yes"/>
+            </xsl:apply-templates>
+          </xsl:when>
+          <xsl:otherwise>
+            <xsl:variable name="moduleUri" select="string(document-uri($rngModule))" as="xs:string"/>
+            <xsl:choose>
+              <xsl:when test="ends-with($moduleUri, 'Mod.rng')">
+                <xsl:message> - [ERROR] getReferencedModules: Failed to find gathered module for referenced module "<xsl:value-of select="$moduleUri"/>"</xsl:message>
+              </xsl:when>
+              <xsl:otherwise>
+                <!-- Not a DITA module, ignore it -->
+              </xsl:otherwise>
+            </xsl:choose>
+          </xsl:otherwise>
+        </xsl:choose>
+      </xsl:when>
+      <xsl:otherwise>
+        <xsl:message> - [WARN] getReferencedModules: Failed to resolve reference to module for href "<xsl:value-of select="@href"/> relative to URI "<xsl:value-of select="document-uri($origModule)"/>".</xsl:message>
+      </xsl:otherwise>
+    </xsl:choose>
+  </xsl:template>
+
 
 </xsl:stylesheet>

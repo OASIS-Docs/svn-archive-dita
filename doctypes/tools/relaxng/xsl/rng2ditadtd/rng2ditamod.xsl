@@ -34,13 +34,14 @@
        ============================== -->
 
   <xsl:template match="/" mode="moduleFile">
-    <xsl:param name="thisFile" tunnel="yes" as="xs:string" />
+    <xsl:message> + [DEBUG] moduleFile: / ...</xsl:message>
     <xsl:apply-templates mode="#current" >
     </xsl:apply-templates>
   </xsl:template>
 
   <xsl:template match="rng:grammar" mode="moduleFile">
-    <xsl:param name="thisFile" tunnel="yes" as="xs:string" />
+
+    <xsl:message> + [DEBUG] moduleFile: rng:grammar ...</xsl:message>
 
     <xsl:variable name="moduleTitle" 
       select="rngfunc:getModuleTitle(.)" 
@@ -718,13 +719,24 @@
     <xsl:variable name="module" select="document($targetUri)"/>
     <xsl:choose>
       <xsl:when test="$module">
+        <xsl:variable name="rngShellUrl" as="xs:string" 
+          select="string(/*/@origURI)"
+        />
+        <xsl:message> + [DEBUG]   rngShellUrl="<xsl:value-of select="$rngShellUrl"/>"</xsl:message>
+
           <xsl:apply-templates select="$module" mode="entityDeclaration">
-                <xsl:with-param 
-                  name="entityType" 
-                  as="xs:string" 
-                  tunnel="yes"
-                  select="'mod'"
-                />
+              <xsl:with-param 
+                name="entityType" 
+                as="xs:string" 
+                tunnel="yes"
+                select="'mod'"
+              />
+            <!-- FIXME: rngShellUrl is not the best name. This is really the URI
+                 of the referencing module, shell or not.
+              -->
+            <xsl:with-param name="rngShellUrl" tunnel="yes" as="xs:string"
+              select="$rngShellUrl"
+            />
           </xsl:apply-templates>
       </xsl:when>
       <xsl:otherwise>

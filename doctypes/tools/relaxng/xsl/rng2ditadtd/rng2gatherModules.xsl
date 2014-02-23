@@ -13,49 +13,29 @@
   version="2.0">
   <!-- ==============================
        Gather Modules mode
+       
+       This mode takes as input shell documents and resolves
+       all the includes to construct the set of referenced
+       modules.      
        ============================== -->
 
   <xsl:template match="rng:grammar" mode="gatherModules">
-    <xsl:apply-templates select="rng:include | rng:div" mode="#current" />
+    <xsl:apply-templates select=".//rng:include" mode="#current" />
   </xsl:template>
 
   <xsl:template match="rng:include" mode="gatherModules">
-    <xsl:param name="origModule" as="document-node()" tunnel="yes" select="root(.)"/>
-    <xsl:variable name="rngModule" as="document-node()?" select="document(@href, $origModule)" />
+    <xsl:variable name="rngModule" as="document-node()?" select="document(@href, .)" />
     <xsl:choose>
       <xsl:when test="$rngModule">
         <xsl:if test="false() and $doDebug">
-          <xsl:message> + [DEBUG] Resolved reference to module <xsl:sequence select="string(@href)" /></xsl:message>
+<!--          <xsl:message> + [DEBUG] gatherModules: Resolved reference to module <xsl:sequence select="string(@href)" /></xsl:message>-->
+<!--          <xsl:message> + [DEBUG]   document-uri($rngModule)="<xsl:value-of select="document-uri($rngModule)"/>"</xsl:message>-->
         </xsl:if>
-        <xsl:variable name="rngModuleNoDivs" as="document-node()">
-          <xsl:choose>
-            <xsl:when test="$rngModule//rng:div">
-              <xsl:apply-templates mode="removeDivs" select="$rngModule"/>
-            </xsl:when>
-            <xsl:otherwise>
-              <xsl:sequence select="$rngModule"/>
-            </xsl:otherwise>
-          </xsl:choose>
-        </xsl:variable>
-<!--        <xsl:result-document href="{relpath:newFile(relpath:getParent(document-uri($rngModule)), concat(relpath:getNamePart(document-uri($rngModule)), '-nodiv', '.rng'))}">
-          <xsl:sequence select="$rngModuleNoDivs"/>
-        </xsl:result-document>
--->        
-        <xsl:sequence select="$rngModuleNoDivs" />
-        <xsl:variable name="newBaseDoc" as="document-node()"
-          select="if ($rngModule/*/@origURI) then $origModule else $rngModule"
-        />
-        <xsl:apply-templates mode="gatherModules" select="$rngModuleNoDivs" >
-          <xsl:with-param 
-            name="origModule" 
-            as="document-node()" 
-            tunnel="yes" 
-            select="$newBaseDoc"
-          />
-        </xsl:apply-templates>
+        <xsl:sequence select="$rngModule"/>
+        <xsl:apply-templates mode="gatherModules" select="$rngModule"/>
       </xsl:when>
       <xsl:otherwise>
-        <xsl:message> - [ERROR] Failed to resolve reference to module <xsl:sequence select="string(@href)" /> relative to base "<xsl:sequence select="document-uri($origModule)"/>"</xsl:message>
+        <xsl:message> - [ERROR] Failed to resolve reference to module <xsl:sequence select="string(@href)" /> relative to base "<xsl:sequence select="document-uri(.)"/>"</xsl:message>
       </xsl:otherwise>
     </xsl:choose>
   </xsl:template>

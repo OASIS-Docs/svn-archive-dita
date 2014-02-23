@@ -32,7 +32,7 @@
   <xsl:include href="../lib/relpath_util.xsl" />
   <xsl:include href="../rng2ditadtd/rng2functions.xsl"/>
   <xsl:include href="../rng2ditadtd/rng2gatherModules.xsl"/>
-  <xsl:include href="../rng2ditadtd/rng2preprocess.xsl"/>
+  <xsl:include href="../rng2ditadtd/rng2removeDivs.xsl"/>
   <xsl:include href="../rng2ditadtd/rng2normalize.xsl"/>
   <xsl:include href="rng2ditashellxsd.xsl"/>
   <xsl:include href="rng2ditaxsdmod.xsl"/>
