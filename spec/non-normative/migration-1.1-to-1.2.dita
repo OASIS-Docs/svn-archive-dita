@@ -10,8 +10,8 @@
  <conbody>
   <section>
    <title>Migration of task specializations</title>
-   <p>DITA 1.2 relaxes the content model for the &lt;taskbody> element in the base &lt;task> topic
-    type. Specializations of &lt;task> that use the &lt;taskbody> element unchanged or use the
+   <p>DITA 1.2 relaxes the content model for the <xmlelement>taskbody</xmlelement> element in the base <xmlelement>task</xmlelement> topic
+    type. Specializations of <xmlelement>task</xmlelement> that use the <xmlelement>taskbody</xmlelement> element unchanged or use the
     content-model parameter entities for task body will use the more general DITA 1.2 task model
     when used with the DITA 1.2 task module.</p>
    <p>If a document should use the strict task model instead of the new general task model:<ul>
@@ -22,8 +22,8 @@
       local ditabase document type, <b>will</b> need to migrate in order to preserve the
       module.</li>
      <li>Documents that use a specialization of task with a specialized element to replace
-      &lt;taskbody> <b>will not</b> need to migrate. Documents that specialize task but reuse the
-      &lt;taskbody> element <b>will</b> need to migrate.</li>
+      <xmlelement>taskbody</xmlelement> <b>will not</b> need to migrate. Documents that specialize task but reuse the
+      <xmlelement>taskbody</xmlelement> element <b>will</b> need to migrate.</li>
     </ul></p>
    <p>For documents that do not use the standard OASIS DITA doctypes for which the strict task model
     from DITA 1.0 and 1.1 is desired, the strict task model can be restored by using the strict
@@ -41,10 +41,10 @@
 %strictTaskbody-c-def;</codeblock></p>
    <p>To do the same thing for a schema, the <filepath>strictTaskbodyConstraintMod.xsd</filepath>
     file must be defined in the catalog used to resolve the schema using the following URN. The
-    &lt;xs:include> element should be placed immediately before the &lt;xs:include> for
+    <xmlelement>xs:include</xmlelement> element should be placed immediately before the <xmlelement>xs:include</xmlelement> for
      <filepath>topicMod.xsd</filepath>:<codeblock>&lt;xs:include schemaLocation="urn:oasis:names:tc:dita:xsd:strictTaskbodyConstraintMod.xsd:1.2" /></codeblock></p>
    <p>Documents which use the task document type from OASIS and wish to make use of the general
-    &lt;taskbody> model must also be migrated. In this case, the documents must be updated to
+    <xmlelement>taskbody</xmlelement> model must also be migrated. In this case, the documents must be updated to
     reference the General Task document type instead of the traditional Task document type. For
     DTD-based documents, this means that the document type declaration must change as follows within
     each task
@@ -109,7 +109,7 @@ DITA 1.2:
   <section>
    <title>XML Schema declaration of domains attribute</title>
    <p>For XML schema shell document types, the way the domains attribute is declared has changed. In
-    DITA 1.1 the domains attribute was defined using an &lt;xs:redefine> element. For DITA 1.2 the
+    DITA 1.1 the domains attribute was defined using an <xmlelement>xs:redefine</xmlelement> element. For DITA 1.2 the
     attribute is defined in document type shells and referenced from modules, like
     so:<codeblock>&lt;xs:attributeGroup name="domains-att">
     &lt;xs:attribute name="domains" type="xs:string" 
