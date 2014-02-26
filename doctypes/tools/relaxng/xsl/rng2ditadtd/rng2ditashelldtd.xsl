@@ -444,6 +444,18 @@
 &lt;!--                      MAP ELEMENT INTEGRATION                  -->
 &lt;!-- ============================================================= -->
 </xsl:text>
+        <!-- The reference to the topic.mod must always be first -->
+         <xsl:apply-templates 
+            select="$modulesToProcess[rngfunc:getModuleShortName(./*) = 'map']"
+            mode="entityDeclaration"
+          >
+            <xsl:with-param 
+              name="entityType" 
+              select="'type'" 
+              as="xs:string" 
+              tunnel="yes"
+            />
+          </xsl:apply-templates>
       </xsl:when>
       <xsl:when test="$shellType='topicshell'">
 <xsl:text>
@@ -451,6 +463,19 @@
 &lt;!--                    TOPIC ELEMENT INTEGRATION                  -->
 &lt;!-- ============================================================= -->
 </xsl:text>
+        <!-- The reference to the topic.mod must always be first -->
+         <xsl:apply-templates 
+            select="$modulesToProcess[rngfunc:getModuleShortName(./*) = 'topic']"
+            mode="entityDeclaration"
+          >
+            <xsl:with-param 
+              name="entityType" 
+              select="'type'" 
+              as="xs:string" 
+              tunnel="yes"
+            />
+          </xsl:apply-templates>
+
       </xsl:when>
       <xsl:otherwise>
 <xsl:text>
@@ -462,7 +487,9 @@
     </xsl:choose>
 
           <xsl:apply-templates 
-            select="$modulesToProcess[rngfunc:getModuleType(*) = ('topic', 'map')]"
+            select="$modulesToProcess[
+            rngfunc:getModuleType(*) = ('topic', 'map') and 
+            not(rngfunc:getModuleShortName(./*) = ('topic', 'map'))]"
             mode="entityDeclaration"
           >
             <xsl:with-param 
