@@ -32,10 +32,12 @@
        ============================== -->
 
   <xsl:template mode="entityFile" match="/">
+    <xsl:param name="doDebug" as="xs:boolean" tunnel="yes" select="false()"/>
     <xsl:apply-templates select="node()" />
   </xsl:template>
 
   <xsl:template mode="entityFile" match="rng:grammar">
+    <xsl:param name="doDebug" as="xs:boolean" tunnel="yes" select="false()"/>
     <xsl:param name="modulesToProcess" 
       as="document-node()*"
       tunnel="yes"
@@ -76,8 +78,7 @@
 &lt;!-- </xsl:text><xsl:value-of select="str:indent(18)"/><xsl:text>Elements in </xsl:text>
         <xsl:value-of select="str:pad(concat(rngfunc:getModuleShortName(./*), '.mod'), 32)"/><xsl:text>-->
 </xsl:text>
-        
-        <xsl:apply-templates mode="element-name-entities" select="./*/rng:define"/>
+        <xsl:apply-templates mode="element-name-entities" select=".//rng:define[rng:element]"/>        
       </xsl:for-each>
     </xsl:if>
 
@@ -107,7 +108,7 @@
     </xsl:if>
     
     <xsl:choose>
-      <xsl:when test="$moduleShortName = 'topic'">
+      <xsl:when test="$moduleShortName = ('topic', 'map')">
         <xsl:text>
 
 &lt;!-- ============================================================= -->
@@ -140,7 +141,7 @@
           </xsl:text>
       </xsl:when>
       <xsl:otherwise>
-          <xsl:if test="ends-with($moduleType, 'domain') or $moduleType = 'topic' or $moduleType = 'map'" >
+          <xsl:if test="ends-with($moduleType, 'domain') or $moduleType = ('topic', 'map')" >
       <xsl:text>
 &lt;!-- ============================================================= -->
 &lt;!--                    DOMAIN ENTITY DECLARATION                  -->
@@ -162,6 +163,7 @@
   </xsl:template>
   
   <xsl:template match="dita:domainsContribution" mode="domainAttContributeEntityDecl">
+    <xsl:param name="doDebug" as="xs:boolean" tunnel="yes" select="false()"/>
     <xsl:param name="domainPrefix" as="xs:string"/>
 
     <xsl:text>&#x0a;</xsl:text>

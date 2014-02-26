@@ -20,10 +20,12 @@
        ============================== -->
 
   <xsl:template match="rng:grammar" mode="gatherModules">
+    <xsl:param name="doDebug" as="xs:boolean" tunnel="yes" select="false()"/>
     <xsl:apply-templates select=".//rng:include" mode="#current" />
   </xsl:template>
 
   <xsl:template match="rng:include" mode="gatherModules">
+    <xsl:param name="doDebug" as="xs:boolean" tunnel="yes" select="false()"/>
     <xsl:variable name="rngModule" as="document-node()?" select="document(@href, .)" />
     <xsl:choose>
       <xsl:when test="$rngModule">

@@ -33,6 +33,7 @@
        ================================================================= -->
   
   <xsl:template mode="processShell" match="/">
+    <xsl:param name="doDebug" as="xs:boolean" tunnel="yes" select="false()"/>
     <xsl:param name="dtdOutputDir" as="xs:string" tunnel="yes"/>
     <xsl:param name="modulesToProcess"  tunnel="yes" as="document-node()*" />
     
@@ -109,6 +110,7 @@
        ============================== -->
 
   <xsl:template match="rng:grammar" mode="dtdFile">
+    <xsl:param name="doDebug" as="xs:boolean" tunnel="yes" select="false()"/>
     <xsl:param name="dtdFilename" tunnel="yes" as="xs:string" />
     <xsl:param name="dtdDir" tunnel="yes" as="xs:string" />
     <xsl:param name="modulesToProcess" tunnel="yes" as="document-node()*" />
@@ -163,7 +165,7 @@
       </xsl:when>
       <xsl:otherwise>
         <xsl:apply-templates 
-          select="$modulesToProcess[rngfunc:getModuleType(*) = 'topic']" 
+          select="$modulesToProcess[rngfunc:getModuleType(*) = ('topic', 'map')]" 
           mode="entityDeclaration" >
           <xsl:with-param 
             name="entityType" 
@@ -228,11 +230,13 @@
              
              Note: No space between declarations within this group.
           -->
-        <xsl:message> + [INFO] Generating domain extension integration entities... </xsl:message>
+        <xsl:if test="$doDebug">
+          <xsl:message> + [DEBUG] dtdFile: rng:grammar - Generating domain extension integration entities... </xsl:message>
+        </xsl:if>
         <xsl:variable name="domainModules" as="element()*"
           select="$modulesToProcess[rngfunc:isElementDomain(.)]/*" 
         />
-        <xsl:message> + [INFO] Domain modules to integrate: <xsl:sequence select="for $mod in $domainModules return rngfunc:getModuleShortName($mod)"/></xsl:message>
+        <xsl:message> + [INFO]    Domain modules to integrate: <xsl:sequence select="for $mod in $domainModules return rngfunc:getModuleShortName($mod)"/></xsl:message>
         <xsl:variable name="domainExtensionPatterns" as="element()*"
           select="$domainModules//rng:define[starts-with(@name, rngfunc:getModuleShortName(root(.)/*))]"
         />
@@ -396,7 +400,7 @@
                rngfunc:isElementDomain($module) or 
                rngfunc:isAttributeDomain($module)  or 
                (rngfunc:isTypeModule($module) and 
-                not(rngfunc:getModuleShortName($module/*) = 'topic'))">
+                not(rngfunc:getModuleShortName($module/*) = ('topic', 'map')))">
               <xsl:sequence select="$module/*"/>
             </xsl:if>              
           </xsl:for-each>
@@ -458,8 +462,7 @@
     </xsl:choose>
 
           <xsl:apply-templates 
-            select="$modulesToProcess[rngfunc:getModuleType(*) = 'topic' or 
-                                      rngfunc:getModuleType(*) = 'map']"
+            select="$modulesToProcess[rngfunc:getModuleType(*) = ('topic', 'map')]"
             mode="entityDeclaration"
           >
             <xsl:with-param 
@@ -503,6 +506,7 @@
   </xsl:template>
 
   <xsl:template match="rng:include" mode="dtdRedirect">
+    <xsl:param name="doDebug" as="xs:boolean" tunnel="yes" select="false()"/>
     
     <!-- FIXME: Should be able to put this through the generic entity
                 reference code, but not 100% sure.
@@ -523,10 +527,12 @@
 
 
   <xsl:template match="*" mode="entityDeclaration">
+    <xsl:param name="doDebug" as="xs:boolean" tunnel="yes" select="false()"/>
     <xsl:apply-templates mode="#current" select="node()" />
   </xsl:template>
 
   <xsl:template match="rng:grammar" mode="entityDeclaration">
+    <xsl:param name="doDebug" as="xs:boolean" tunnel="yes" select="false()"/>
     <xsl:param 
       name="entityType" 
       as="xs:string" 
@@ -609,14 +615,17 @@
   </xsl:template>
 
   <xsl:template match="*" mode="domainExtension">
+    <xsl:param name="doDebug" as="xs:boolean" tunnel="yes" select="false()"/>
     <xsl:apply-templates mode="#current" select="node()" />
   </xsl:template>
 
   <xsl:template match="*" mode="nestingOverride">
+    <xsl:param name="doDebug" as="xs:boolean" tunnel="yes" select="false()"/>
     <xsl:apply-templates mode="#current" select="node()" />
   </xsl:template>
 
   <xsl:template match="rng:zeroOrMore" mode="nestingOverride">
+    <xsl:param name="doDebug" as="xs:boolean" tunnel="yes" select="false()"/>
     <xsl:text>(</xsl:text>
     <xsl:apply-templates mode="#current" />
     <xsl:text>)*</xsl:text>
@@ -624,6 +633,7 @@
   </xsl:template>
 
   <xsl:template match="rng:oneOrMore" mode="nestingOverride">
+    <xsl:param name="doDebug" as="xs:boolean" tunnel="yes" select="false()"/>
     <xsl:text>(</xsl:text>
     <xsl:apply-templates mode="#current" />
     <xsl:text>)+</xsl:text>
@@ -631,6 +641,7 @@
   </xsl:template>
 
   <xsl:template match="rng:choice" mode="nestingOverride">
+    <xsl:param name="doDebug" as="xs:boolean" tunnel="yes" select="false()"/>
     <xsl:for-each select="rng:*">
         <xsl:apply-templates select="." mode="#current" />
         <xsl:if test="not(position()=last())"><xsl:text> |&#x0a;</xsl:text></xsl:if>
@@ -639,6 +650,7 @@
   </xsl:template>
   
   <xsl:template match="rng:optional" mode="nestingOverride">
+    <xsl:param name="doDebug" as="xs:boolean" tunnel="yes" select="false()"/>
     <xsl:text>(</xsl:text>
     <xsl:apply-templates mode="#current" />
     <xsl:text>)?</xsl:text>
@@ -646,10 +658,12 @@
   </xsl:template>
 
   <xsl:template match="rng:define" mode="nestingOverride">
+    <xsl:param name="doDebug" as="xs:boolean" tunnel="yes" select="false()"/>
     <xsl:apply-templates mode="#current" />
   </xsl:template>
 
   <xsl:template match="rng:ref[@name='info-types']" mode="nestingOverride">
+    <xsl:param name="doDebug" as="xs:boolean" tunnel="yes" select="false()"/>
     <xsl:variable name="refTarget" select="key('definesByName',@name)" />
     <xsl:if test="$refTarget">
        <xsl:apply-templates select="$refTarget/rng:*" mode="#current" />
@@ -657,10 +671,12 @@
   </xsl:template>
 
   <xsl:template match="rng:ref[ends-with(@name,'.element')]" mode="nestingOverride">
+    <xsl:param name="doDebug" as="xs:boolean" tunnel="yes" select="false()"/>
     <xsl:value-of select="substring-before(@name,'.element')" />
   </xsl:template>
 
   <xsl:template match="rng:ref" mode="dtdExtension domainExtension">
+    <xsl:param name="doDebug" as="xs:boolean" tunnel="yes" select="false()"/>
     <xsl:text>%</xsl:text><xsl:value-of select="@name" /><xsl:text>; </xsl:text>
     <xsl:if test="not(position()=last())">
       <xsl:text>|</xsl:text>
@@ -669,14 +685,17 @@
   </xsl:template>
 
   <xsl:template match="rng:empty" mode="dtdExtension">
+    <xsl:param name="doDebug" as="xs:boolean" tunnel="yes" select="false()"/>
     <xsl:comment> empty </xsl:comment>
   </xsl:template>
 
   <xsl:template match="*" mode="localDefinition">
+    <xsl:param name="doDebug" as="xs:boolean" tunnel="yes" select="false()"/>
     <xsl:apply-templates mode="#current" select="node()" />
   </xsl:template>
 
   <xsl:template match="rng:element" mode="localDefinition">
+    <xsl:param name="doDebug" as="xs:boolean" tunnel="yes" select="false()"/>
     <xsl:apply-templates select="../rnga:documentation | rnga:documentation" />
     <!-- Element declaration -->
     <xsl:text>&lt;!ELEMENT  </xsl:text>
@@ -719,12 +738,14 @@
   </xsl:template>
 
   <xsl:template match="*" mode="dtdFile">
+    <xsl:param name="doDebug" as="xs:boolean" tunnel="yes" select="false()"/>
     <!-- Most stuff we don't care about -->
   </xsl:template>
 
   <xsl:template match="rnga:documentation" mode="dtdFile" />
 
   <xsl:template match="comment()" mode="dtdFile">
+    <xsl:param name="doDebug" as="xs:boolean" tunnel="yes" select="false()"/>
     <!-- Suppress comments in dtdFile mode -->
   </xsl:template>
   
@@ -733,10 +754,12 @@
        ======================= -->
   
   <xsl:template match="rng:grammar" mode="getReferencedModules">
+    <xsl:param name="doDebug" as="xs:boolean" tunnel="yes" select="false()"/>
     <xsl:apply-templates select="rng:include | rng:div" mode="#current" />
   </xsl:template>
 
   <xsl:template match="rng:include" mode="getReferencedModules">
+    <xsl:param name="doDebug" as="xs:boolean" tunnel="yes" select="false()"/>
     <xsl:param name="origModule" as="document-node()" tunnel="yes" select="root(.)"/>
     <xsl:param name="modulesToProcess" as="document-node()*" tunnel="yes"/>
     

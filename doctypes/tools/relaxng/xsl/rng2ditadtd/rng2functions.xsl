@@ -112,7 +112,7 @@
       select="rngfunc:getModuleType($grammarDoc/*)"/>
     <xsl:variable name="result" 
       as="xs:boolean"
-      select="$moduleType = 'topic' or $moduleType = 'map'" 
+      select="$moduleType = ('topic', 'map')" 
     />
     <xsl:sequence select="$result"/>
   </xsl:function>

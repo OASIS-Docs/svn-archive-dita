@@ -74,7 +74,7 @@
        This allows you to have shell DTDs go to one location and
        modules to another.
     -->
-  <xsl:param name="moduleOutdir" as="xs:string" select="''"/>
+  <xsl:param name="moduleOutdir" as="xs:string" select="$outdir"/>
   
   <!-- Set this parameter to "as-is" to output the comments exactly
        as they are within the RNG documentation and header comment
@@ -115,7 +115,9 @@
     method="text"
   />
 
-  <xsl:variable name="doDebug" as="xs:boolean" select="$debug = 'true'" />
+  <xsl:variable name="doDebug" as="xs:boolean" 
+    select="matches($debug, 'true|yes|on|1', 'i')" 
+  />
 
   <xsl:strip-space elements="*"/>
   
@@ -160,7 +162,7 @@
       "
     />
     
-    <xsl:if test="false() and $doDebug">
+    <xsl:if test="true() or $doDebug">
       <xsl:message> + [DEBUG] Shell documents to process:</xsl:message>
         <xsl:message> + [DEBUG]</xsl:message>
         <xsl:for-each select="$shellDocs">
@@ -184,14 +186,16 @@
     <xsl:message> + [INFO] Getting all modules...</xsl:message>
     <xsl:variable name="allModules" as="document-node()*">
       <xsl:for-each select="$shellDocs">
-        <xsl:apply-templates mode="gatherModules" select="."/>
+        <xsl:apply-templates mode="gatherModules" select=".">
+          <xsl:with-param name="doDebug" as="xs:boolean" tunnel="yes" select="$doDebug"/>
+        </xsl:apply-templates>
       </xsl:for-each>
     </xsl:variable>
 
     <xsl:message> + [INFO] Getting list of unique modules...</xsl:message>
     <!-- Construct list of unique modules -->
     <xsl:variable name="modulesToProcess" as="document-node()*">
-      <xsl:for-each-group select="$allModules" group-by="string(document-uri(.))">
+      <xsl:for-each-group select="$moduleDocs" group-by="string(document-uri(.))">
         <xsl:sequence select="."/><!-- Select first member of each group -->
       </xsl:for-each-group>
     </xsl:variable>
@@ -205,7 +209,9 @@
     <!-- Now preprocess the modules to remove rng:div elements: -->
     <xsl:variable name="modulesNoDivs" as="document-node()*">
       <xsl:for-each select="$modulesToProcess">
-         <xsl:apply-templates mode="removeDivs" select="."/>
+         <xsl:apply-templates mode="removeDivs" select=".">
+          <xsl:with-param name="doDebug" as="xs:boolean" tunnel="yes" select="$doDebug"/>
+         </xsl:apply-templates>
       </xsl:for-each>
     </xsl:variable>
     
@@ -243,9 +249,11 @@
           <xsl:with-param name="modulesToProcess" tunnel="yes" as="document-node()*"
             select="$modulesNoDivs"
           />
+          <xsl:with-param name="doDebug" as="xs:boolean" tunnel="yes" select="$doDebug"/>         
         </xsl:apply-templates>
       </generatedShells>
       <xsl:if test="$generateModulesBoolean">
+        <xsl:message> + [INFO] =================================</xsl:message>
         <xsl:message> + [INFO] Generating .mod and .ent files...</xsl:message>
         <generatedModules>
           <xsl:apply-templates select="$modulesNoDivs" mode="processModules">
@@ -255,6 +263,7 @@
             <xsl:with-param name="modulesToProcess" tunnel="yes" as="document-node()*"
               select="$modulesToProcess"
             />
+            <xsl:with-param name="doDebug" as="xs:boolean" tunnel="yes" select="$doDebug"/>         
           </xsl:apply-templates>
         </generatedModules>
       </xsl:if>
@@ -275,11 +284,13 @@
       <xsl:with-param name="dtdOutputDir" as="xs:string" tunnel="yes"
         select="$dtdOutputDir"
       />
-    </xsl:apply-templates>
+          <xsl:with-param name="doDebug" as="xs:boolean" tunnel="yes" select="$doDebug"/>
+      </xsl:apply-templates>
     
     <xsl:variable name="modulesToProcess" as="document-node()*">
       <xsl:apply-templates mode="gatherModules" >
         <xsl:with-param name="origModule" select="root(.)"/>
+        <xsl:with-param name="doDebug" as="xs:boolean" tunnel="yes" select="$doDebug"/>
       </xsl:apply-templates>
     </xsl:variable>
 
@@ -316,18 +327,18 @@
   </xsl:template>
   
   <xsl:template match="/" mode="processModules">    
+   <xsl:param name="doDebug" as="xs:boolean" tunnel="yes" select="false()"/>
+
     <xsl:param 
       name="dtdOutputDir"
       tunnel="yes" 
       as="xs:string"
     />
-    <xsl:if test="$doDebug">
-      <xsl:message> + [DEBUG] processModules: /</xsl:message>
-    </xsl:if> 
     <xsl:variable name="rngModuleUrl" as="xs:string"
       select="if (*/@origURI) then */@origURI else base-uri(.)"
     />
-    <xsl:if test="true() or $doDebug">
+    <xsl:message> + [INFO] processModules: Handling module <xsl:value-of select="$rngModuleUrl"/>...</xsl:message>
+    <xsl:if test="$doDebug">
       <xsl:message> + [DEBUG] generate-modules: rngModuleUrl="<xsl:sequence
         select="$rngModuleUrl"/>"</xsl:message>
     </xsl:if>
@@ -355,7 +366,7 @@
     <xsl:variable name="resultDir"
       select="relpath:newFile(relpath:newFile($dtdOutputDir, $packageName), 'dtd')"
     />
-    <xsl:if test="false() and $doDebug">
+    <xsl:if test="$doDebug">
       <xsl:message> + [DEBUG] generate-modules: resultDir="<xsl:sequence select="$resultDir"/>"</xsl:message>
     </xsl:if>
 
@@ -398,7 +409,9 @@
        'metaDecl', 
        'map')"
       >    
-      <xsl:message> + [DEBUG] processModules: Applying templates in mode entityFile to generate "<xsl:value-of select="$entResultUrl"/>"</xsl:message>
+      <xsl:if test="$doDebug">
+        <xsl:message> + [DEBUG] processModules: Applying templates in mode entityFile to generate "<xsl:value-of select="$entResultUrl"/>"</xsl:message>
+      </xsl:if>
       <xsl:result-document href="{$entResultUrl}" format="dtd">
           <xsl:apply-templates mode="entityFile">
             
@@ -407,7 +420,9 @@
     </xsl:if>
     <!-- Generate the .mod file: NOTE: Attribute modules only have .ent files -->
     <xsl:if test="$moduleType != 'attributedomain'">
-      <xsl:message> + [DEBUG] processModules: Applying templates in mode moduleFile to generate "<xsl:value-of select="$modResultUrl"/>"</xsl:message>
+      <xsl:if test="$doDebug">
+        <xsl:message> + [DEBUG] processModules: Applying templates in mode moduleFile to generate "<xsl:value-of select="$modResultUrl"/>"</xsl:message>
+      </xsl:if>
       <xsl:result-document href="{$modResultUrl}" format="dtd">
         <xsl:apply-templates mode="moduleFile" >
         </xsl:apply-templates>

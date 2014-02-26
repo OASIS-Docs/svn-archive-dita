@@ -34,14 +34,20 @@
        ============================== -->
 
   <xsl:template match="/" mode="moduleFile">
-    <xsl:message> + [DEBUG] moduleFile: / ...</xsl:message>
+    <xsl:param name="doDebug" as="xs:boolean" tunnel="yes" select="false()"/>
+    <xsl:if test="$doDebug">
+      <xsl:message> + [DEBUG] moduleFile: / ...</xsl:message>
+    </xsl:if>
     <xsl:apply-templates mode="#current" >
     </xsl:apply-templates>
   </xsl:template>
 
   <xsl:template match="rng:grammar" mode="moduleFile">
+    <xsl:param name="doDebug" as="xs:boolean" tunnel="yes" select="false()"/>
 
-    <xsl:message> + [DEBUG] moduleFile: rng:grammar ...</xsl:message>
+    <xsl:if test="$doDebug">
+      <xsl:message> + [DEBUG] moduleFile: rng:grammar ...</xsl:message>
+    </xsl:if>
 
     <xsl:variable name="moduleTitle" 
       select="rngfunc:getModuleTitle(.)" 
@@ -57,7 +63,7 @@
     <xsl:text>&lt;?xml version="1.0" encoding="UTF-8"?>&#x0a;</xsl:text>
     
     <xsl:apply-templates select="dita:moduleDesc" mode="header-comment"/>
-    <xsl:if test="$moduleShortName = 'topic'">
+    <xsl:if test="$moduleShortName = ('topic', 'map')">
     <xsl:text><![CDATA[
 <!-- ============================================================= -->
 <!--                   ARCHITECTURE ENTITIES                       -->
@@ -161,7 +167,8 @@
            <xsl:text>
     SYSTEM</xsl:text>
          </xsl:otherwise>
-       </xsl:choose><xsl:text>
+       </xsl:choose>
+       <xsl:text>
          "metaDecl.mod" 
 >%metaXML;
 </xsl:text>       
@@ -170,7 +177,7 @@
        <!-- metaDecl.mod does not include it's element name entities but tblDecl does -->
      </xsl:when>
      <xsl:otherwise>
-        <xsl:apply-templates mode="element-name-entities" select="rng:define"/>       
+        <xsl:apply-templates mode="element-name-entities" select="rng:define[rng:element]"/>       
      </xsl:otherwise>
    </xsl:choose>
     
@@ -286,10 +293,18 @@
       ================================ -->
   
   <xsl:template mode="element-name-entities" match="rng:define">
+    <xsl:param name="doDebug" as="xs:boolean" tunnel="yes" select="false()"/>
+    <xsl:if test="$doDebug">
+      <xsl:message> + [DEBUG] element-name-entities: rng:define: name="<xsl:value-of select="@name"/>"</xsl:message>
+    </xsl:if>
     <xsl:apply-templates mode="#current" select="rng:element"/>
   </xsl:template>
 
   <xsl:template mode="element-name-entities" match="rng:element">    
+    <xsl:param name="doDebug" as="xs:boolean" tunnel="yes" select="false()"/>
+    <xsl:if test="$doDebug">
+      <xsl:message> + [DEBUG] element-name-entities: rng:element: name="<xsl:value-of select="@name"/>"</xsl:message>
+    </xsl:if>
     <!-- Generate an element name entity declaration 
     
     <!ENTITY % b           "b"                                           >
@@ -326,8 +341,8 @@
 
   <xsl:template match="rng:define[starts-with(@name, concat(rngfunc:getModuleShortName(ancestor::rng:grammar), '-'))]" 
     mode="element-decls" priority="30"
-  >
-  </xsl:template>
+  />
+  
 
   <xsl:template match="rng:define[@combine = 'choice']" mode="element-decls" priority="20">
       <!-- Domain integration entity. Not output in the DTD. -->
@@ -335,6 +350,7 @@
 
   <xsl:template match="rng:define[ends-with(@name, '.content') or ends-with(@name, '.attributes')]" 
     mode="element-decls" priority="15">
+    <xsl:param name="doDebug" as="xs:boolean" tunnel="yes" select="false()"/>
     <xsl:param name="tagname" tunnel="yes" as="xs:string" select="'unset'"/>
       <!-- content and attlist declarations are handled from within the rng:element processing 
       
@@ -369,7 +385,10 @@
        ================================ -->
 
   <xsl:template match="rng:define[rng:element]" mode="element-decls" priority="15">
-<!--    <xsl:message> + [DEBUG] mode: element-decls: element-defining define, name="<xsl:value-of select="@name"/>"</xsl:message>-->
+    <xsl:param name="doDebug" as="xs:boolean" tunnel="yes" select="false()"/>
+    <xsl:if test="$doDebug">
+      <xsl:message> + [DEBUG] mode: element-decls: element-defining define, name="<xsl:value-of select="@name"/>"</xsl:message>
+    </xsl:if>    
     <xsl:apply-templates mode="#current" select="rng:element"/>
   </xsl:template>
 
@@ -378,6 +397,7 @@
     
          Note that the .content and .attributes handling is driven from within the rng:element
     -->
+    <xsl:param name="doDebug" as="xs:boolean" tunnel="yes" select="false()"/>
     <xsl:param name="domainPfx" tunnel="yes" as="xs:string" />
 <!--    <xsl:message> + [DEBUG] mode: element-decls: rng:define name="<xsl:value-of select="@name"/>"</xsl:message>-->
     <xsl:choose>
@@ -396,6 +416,7 @@
   </xsl:template>
   
   <xsl:template mode="generate-parment-decl-from-define" match="rng:define">
+    <xsl:param name="doDebug" as="xs:boolean" tunnel="yes" select="false()"/>
     <xsl:param name="indent" as="xs:integer" select="14"/>
     <xsl:param name="nlBeforeClosingQuote" as="xs:boolean" select="false()"/>
     
@@ -443,6 +464,7 @@
   </xsl:template>
   
   <xsl:template match="rng:zeroOrMore" mode="element-decls" priority="10">
+    <xsl:param name="doDebug" as="xs:boolean" tunnel="yes" select="false()"/>
     <xsl:param name="indent" as="xs:integer" tunnel="yes"/>
     <xsl:if test="not(parent::rng:define) or preceding-sibling::rng:*">
       <xsl:value-of select="str:indent($indent)"/>
@@ -459,6 +481,7 @@
   </xsl:template>
 
   <xsl:template match="rng:oneOrMore" mode="element-decls" priority="10">
+    <xsl:param name="doDebug" as="xs:boolean" tunnel="yes" select="false()"/>
     <xsl:param name="indent" as="xs:integer" tunnel="yes"/>
     <xsl:if test="preceding-sibling::rng:*">
       <xsl:value-of select="str:indent($indent)"/>
@@ -475,6 +498,7 @@
   </xsl:template>
 
   <xsl:template match="rng:group" mode="element-decls">
+    <xsl:param name="doDebug" as="xs:boolean" tunnel="yes" select="false()"/>
     <xsl:param name="indent" as="xs:integer" tunnel="yes"/>
     <xsl:if test="preceding-sibling::rng:*">
       <xsl:value-of select="str:indent($indent)"/>
@@ -488,6 +512,7 @@
   </xsl:template>
 
   <xsl:template match="rng:attribute/rng:choice" mode="element-decls" priority="15">
+    <xsl:param name="doDebug" as="xs:boolean" tunnel="yes" select="false()"/>
     <xsl:param name="indent" as="xs:integer" tunnel="yes"/>
     <xsl:if test="preceding-sibling::rng:* or 
       parent::rng:*[not(self::rng:define)]/preceding-sibling::rng:*">
@@ -508,6 +533,7 @@
   
   <!-- Choice for content models, not attribute decls -->
   <xsl:template match="rng:choice" mode="element-decls" priority="10">
+    <xsl:param name="doDebug" as="xs:boolean" tunnel="yes" select="false()"/>
     <xsl:param name="indent" as="xs:integer" tunnel="yes"/>
     <xsl:for-each select="rng:*">
       <xsl:if test="not(position()=1)">
@@ -518,6 +544,7 @@
   </xsl:template>
 
   <xsl:template match="rng:ref" mode="element-decls" priority="10">
+    <xsl:param name="doDebug" as="xs:boolean" tunnel="yes" select="false()"/>
     <xsl:param name="indent" as="xs:integer" tunnel="yes"/>
     <xsl:param name="isAttSet" as="xs:boolean" tunnel="yes"/>
     <xsl:if test="preceding-sibling::rng:*">
@@ -564,12 +591,14 @@
   </xsl:template>
 
   <xsl:template match="rng:text" mode="element-decls" priority="10">
+    <xsl:param name="doDebug" as="xs:boolean" tunnel="yes" select="false()"/>
     <!-- NOTE: #PCDATA must always be the first token in a repeating OR
          group so it will never be indented. -->
     <xsl:text>#PCDATA</xsl:text>
   </xsl:template>
 
   <xsl:template match="rng:value" mode="element-decls" priority="10">
+    <xsl:param name="doDebug" as="xs:boolean" tunnel="yes" select="false()"/>
     <xsl:param name="indent" as="xs:integer" tunnel="yes"/>
     <xsl:if test="preceding-sibling::rng:*">
       <xsl:value-of select="str:indent($indent)"/>
@@ -578,6 +607,7 @@
   </xsl:template>
 
   <xsl:template match="rng:data" mode="element-decls" priority="10">
+    <xsl:param name="doDebug" as="xs:boolean" tunnel="yes" select="false()"/>
     <xsl:choose>
       <xsl:when test="@type='string'">
         <xsl:value-of select="'CDATA'" />
@@ -589,6 +619,7 @@
   </xsl:template>
 
   <xsl:template match="rng:optional" mode="element-decls" priority="10">
+    <xsl:param name="doDebug" as="xs:boolean" tunnel="yes" select="false()"/>
     <xsl:param name="indent" as="xs:integer" tunnel="yes"/>
     <xsl:param name="isAttSet" as="xs:boolean" tunnel="yes"/>
     <xsl:choose>
@@ -617,6 +648,7 @@
   </xsl:template>
 
   <xsl:template match="rng:empty" mode="element-decls" priority="10">
+    <xsl:param name="doDebug" as="xs:boolean" tunnel="yes" select="false()"/>
     <xsl:choose>
       <xsl:when test="ancestor::rng:element">
         <!-- empty element content -->
@@ -633,6 +665,7 @@
   </xsl:template>
 
   <xsl:template match="rng:attribute" mode="element-decls" priority="10">
+    <xsl:param name="doDebug" as="xs:boolean" tunnel="yes" select="false()"/>
     <!--
       <!ENTITY % data-element-atts
              '%univ-atts;
@@ -710,6 +743,7 @@
   </xsl:template>
   
   <xsl:template match="rng:include" mode="element-decls">
+    <xsl:param name="doDebug" as="xs:boolean" tunnel="yes" select="false()"/>
     <xsl:variable name="thisModuleURI" as="xs:string"
       select="rngfunc:getGrammarUri(root(.)/*)"
     />
@@ -722,7 +756,9 @@
         <xsl:variable name="rngShellUrl" as="xs:string" 
           select="string(/*/@origURI)"
         />
-        <xsl:message> + [DEBUG]   rngShellUrl="<xsl:value-of select="$rngShellUrl"/>"</xsl:message>
+        <xsl:if test="$doDebug">
+          <xsl:message> + [DEBUG]   rngShellUrl="<xsl:value-of select="$rngShellUrl"/>"</xsl:message>
+        </xsl:if>
 
           <xsl:apply-templates select="$module" mode="entityDeclaration">
               <xsl:with-param 
@@ -749,6 +785,7 @@
        Element declaration generation
        ================================ -->
   <xsl:template match="rng:element" mode="element-decls" priority="10">
+    <xsl:param name="doDebug" as="xs:boolean" tunnel="yes" select="false()"/>
     <!-- Generate the content and attribute list parameter entities: -->
     <!-- Generate the element type and attribute list declarations -->
 <!--    <xsl:message> + [DEBUG] element-decls: rng:element, name="<xsl:value-of select="@name"/>" </xsl:message>-->
@@ -782,13 +819,17 @@
   </xsl:template>
   
   <xsl:template mode="generate-element-type-parameter-entities" match="rng:ref">
+    <xsl:param name="doDebug" as="xs:boolean" tunnel="yes" select="false()"/>
     <xsl:variable name="define" as="element()?" 
       select="key('definesByName', @name)[1]"
     />
-    <xsl:if test="count($define) = 0">
-      <xsl:message> - [WARN] No rng:define element for referenced name "<xsl:value-of select="@name"/>".</xsl:message>
-    </xsl:if>
     <xsl:choose>
+      <xsl:when test="string(@name) = ('arch-atts', 'domains-att') and count($define) = 0">
+        <!-- Silently ignore: these references are a special case -->
+      </xsl:when>
+      <xsl:when test="count($define) = 0">        
+        <xsl:message> - [WARN] generate-element-type-parameter-entities: rng:ref - No rng:define element for referenced name "<xsl:value-of select="@name"/>".</xsl:message>
+      </xsl:when>
       <xsl:when test="ends-with($define/@name, '.attlist')">
         <!-- .attlist define is always a reference to the .attributes definition -->
         <xsl:apply-templates select="$define/rng:ref" mode="#current"/>
@@ -805,6 +846,7 @@
   </xsl:template>
 
   <xsl:template mode="generate-attlist-decl" match="rng:ref[ends-with(@name, '.attlist')]">
+    <xsl:param name="doDebug" as="xs:boolean" tunnel="yes" select="false()"/>
     <xsl:variable name="define" as="element()?" 
       select="key('definesByName', @name)[1]"
     />
@@ -816,6 +858,7 @@
   
 
   <xsl:template mode="generate-element-decl" match="rng:ref">
+    <xsl:param name="doDebug" as="xs:boolean" tunnel="yes" select="false()"/>
     <xsl:param name="tagname" tunnel="yes" as="xs:string"/>
     <xsl:text>&lt;!ELEMENT  </xsl:text>
     <xsl:value-of select="$tagname" />
@@ -825,6 +868,7 @@
   </xsl:template>
   
   <xsl:template mode="generate-attlist-decl" match="rng:ref[ends-with(@name, '.attributes')]">
+    <xsl:param name="doDebug" as="xs:boolean" tunnel="yes" select="false()"/>
     <xsl:param name="tagname" tunnel="yes" as="xs:string"/>
     
     <xsl:variable name="moduleShortName" as="xs:string"
@@ -849,27 +893,10 @@
   <xsl:template mode="generate-attlist-decl" match="rng:ref" priority="-1">
     
   </xsl:template>
-  
 
-<!-- others -->
-<!--  <xsl:template match="rng:include" mode="moduleFile">
-    <!-\- FIXME: Use the public ID data from the module documentation -\->
-    <xsl:variable name="includedDoc" select="document(@href)" />
-    <xsl:if test="$includedDoc/rng:grammar">
-      <xsl:variable name="includedDomain" select="normalize-space(substring-before(substring-after($includedDoc/comment()[1],'MODULE:'),'VERSION:'))" />
-      <!-\- FIXME: Need to parameterize the public ID. See Issue 8. -\->
-      <xsl:text>
-  &lt;!ENTITY % </xsl:text><xsl:value-of select="substring-before(@href,'.')" /><xsl:text>
-     PUBLIC "-//OASIS//ELEMENTS </xsl:text><xsl:value-of select="$includedDomain" /><xsl:text>//EN"
-     "</xsl:text><xsl:value-of select="substring-before(@href,'.rng')" /><xsl:text>" 
-&gt;%</xsl:text><xsl:value-of select="substring-before(@href,'.')" /><xsl:text>;
-
-</xsl:text>
-    </xsl:if>
-  </xsl:template>
--->  
 
   <xsl:template match="comment()" mode="moduleFile" >
+    <xsl:param name="doDebug" as="xs:boolean" tunnel="yes" select="false()"/>
     <!-- FIXME: I don't think we want to echo comments from the RNG to the DTD -->
     <xsl:choose>
       <xsl:when test="not(following::rng:grammar)">
@@ -888,6 +915,7 @@
        ==================== -->
   
   <xsl:template match="rng:define[.//rng:attribute[@name='class']]" mode="class-att-decls">
+    <xsl:param name="doDebug" as="xs:boolean" tunnel="yes" select="false()"/>
     <!-- specialization attribute declaration 
     
     <!ATTLIST b           %global-atts;  class CDATA "+ topic/ph hi-d/b "  >
@@ -909,10 +937,12 @@
        ==================== -->
 
   <xsl:template match="dita:moduleDesc" mode="header-comment">
+    <xsl:param name="doDebug" as="xs:boolean" tunnel="yes" select="false()"/>
     <xsl:apply-templates select="dita:headerComment" mode="#current"/>
   </xsl:template>
   
   <xsl:template match="dita:headerComment" mode="header-comment">
+    <xsl:param name="doDebug" as="xs:boolean" tunnel="yes" select="false()"/>
     <!-- Note that the header comment is a single string with
          space preserved.
       -->

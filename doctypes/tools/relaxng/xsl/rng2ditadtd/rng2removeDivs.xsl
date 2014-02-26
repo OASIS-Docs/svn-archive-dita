@@ -18,6 +18,7 @@
     -->
   
   <xsl:template match="/" mode="removeDivs">
+    <xsl:param name="doDebug" as="xs:boolean" tunnel="yes" select="false()"/>
 <!--    <xsl:message> + [DEBUG] removeDivs: /, document-uri(.)=<xsl:value-of select="document-uri(.)"/></xsl:message>-->
     <xsl:document>
       <xsl:apply-templates mode="#current"/>
@@ -25,6 +26,7 @@
   </xsl:template>
   
   <xsl:template mode="removeDivs" match="rng:grammar" priority="10">
+    <xsl:param name="doDebug" as="xs:boolean" tunnel="yes" select="false()"/>
     <xsl:variable name="origURI" select="string(document-uri(root(.)))" as="xs:string?"/>
     <!--<xsl:message> + [DEBUG] removeDivs: rng:grammar, origURI="<xsl:value-of select="$origURI"/>"</xsl:message>-->
     <xsl:copy>
@@ -37,16 +39,19 @@
   </xsl:template>
   
   <xsl:template mode="removeDivs" match="*">
+    <xsl:param name="doDebug" as="xs:boolean" tunnel="yes" select="false()"/>
     <xsl:copy>
       <xsl:apply-templates select="@*,node()" mode="#current"/>
     </xsl:copy>
   </xsl:template>
   
   <xsl:template match="@*|text()|processing-instruction()|comment()" mode="removeDivs">
+    <xsl:param name="doDebug" as="xs:boolean" tunnel="yes" select="false()"/>
     <xsl:sequence select="."/>
   </xsl:template>
   
   <xsl:template mode="removeDivs" match="rng:div" priority="10">
+    <xsl:param name="doDebug" as="xs:boolean" tunnel="yes" select="false()"/>
     <xsl:apply-templates mode="#current" select="node()"/>
   </xsl:template>
   

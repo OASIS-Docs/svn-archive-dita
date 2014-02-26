@@ -19,7 +19,10 @@
     -->
 
   <xsl:template match="/" mode="normalize">
-<!--    <xsl:message> + [DEBUG] normalize: Starting...</xsl:message>-->
+    <xsl:param name="doDebug" as="xs:boolean" tunnel="yes" select="false()"/>
+    <xsl:if test="$doDebug">
+      <xsl:message> + [DEBUG] normalize: Starting...</xsl:message>
+    </xsl:if>
     <xsl:variable name="grammarIncludesResolved" as="document-node()">
       <xsl:document>
         <xsl:apply-templates mode="resolveIncludesNormalize">
@@ -50,6 +53,7 @@
   <xsl:template mode="resolveIncludesNormalize expandRefs" match="a:* | dita:*"/>
   
   <xsl:template mode="resolveIncludesNormalize" match="/*">
+    <xsl:param name="doDebug" as="xs:boolean" tunnel="yes" select="false()"/>
     <xsl:copy>
       <xsl:attribute name="datatypeLibrary" select="'http://www.w3.org/2001/XMLSchema-datatypes'"/>
       <xsl:apply-templates mode="#current" select="@*, node()"/>
@@ -57,12 +61,14 @@
   </xsl:template>
 
   <xsl:template mode="resolveIncludesNormalize" match="*" priority="-1">
+    <xsl:param name="doDebug" as="xs:boolean" tunnel="yes" select="false()"/>
     <xsl:copy>
       <xsl:apply-templates mode="#current" select="@*, node()"/>
     </xsl:copy>
   </xsl:template>
   
   <xsl:template mode="resolveIncludesNormalize" match="rng:include">
+    <xsl:param name="doDebug" as="xs:boolean" tunnel="yes" select="false()"/>
     <xsl:param name="origModule" as="document-node()" tunnel="yes" select="root(.)"/>
     <xsl:variable name="rngModule" as="document-node()?" select="document(@href, $origModule)" />
     <xsl:choose>
@@ -78,10 +84,12 @@
   </xsl:template>
   
   <xsl:template mode="resolveIncludesNormalize expandRefs" match="@* | text()">
+    <xsl:param name="doDebug" as="xs:boolean" tunnel="yes" select="false()"/>
     <xsl:sequence select="."/>
   </xsl:template>
   
   <xsl:template mode="expandRefs" match="/*"> 
+    <xsl:param name="doDebug" as="xs:boolean" tunnel="yes" select="false()"/>
     <!-- Process each element-defining define once -->
     <xsl:copy>
       <xsl:apply-templates select="@*, rng:define | rng:start" mode="#current"/>
@@ -89,17 +97,22 @@
   </xsl:template>
   
   <xsl:template mode="expandRefs" match="*" priority="-1">
-<!--    <xsl:message> + [DEBUG] expandRefs: catch-all: <xsl:value-of select="name(..), '/', name(.)"/></xsl:message>-->
+    <xsl:param name="doDebug" as="xs:boolean" tunnel="yes" select="false()"/>
+    <xsl:if test="$doDebug">
+      <xsl:message> + [DEBUG] expandRefs: catch-all: <xsl:value-of select="name(..), '/', name(.)"/></xsl:message>
+    </xsl:if>
     <xsl:copy>
       <xsl:apply-templates mode="#current" select="@*,node()"/>
     </xsl:copy>
   </xsl:template>
   
   <xsl:template mode="expandRefs" match="rng:start">
+    <xsl:param name="doDebug" as="xs:boolean" tunnel="yes" select="false()"/>
     <xsl:sequence select="."/>
   </xsl:template>
   
   <xsl:template mode="expandRefs" match="rng:define[rng:element]" priority="10">
+    <xsl:param name="doDebug" as="xs:boolean" tunnel="yes" select="false()"/>
     <xsl:copy>
       <xsl:apply-templates mode="#current" select="@*,node()"/>
     </xsl:copy>
@@ -109,18 +122,25 @@
     match="rng:define[ends-with(@name, '.attributes') or
            ends-with(@name, '-atts') or
            ends-with(@name, 'att')]" priority="20">
+    <xsl:param name="doDebug" as="xs:boolean" tunnel="yes" select="false()"/>
+    <xsl:if test="$doDebug">
+      <xsl:message> + [DEBUG] expandRefs: catch-all: <xsl:value-of select="name(..), '/', name(.)"/></xsl:message>
+    </xsl:if>
     <xsl:sequence select="."/>
   </xsl:template>
 
   <xsl:template mode="expandRefs" match="rng:define[count(*) = 1][rng:ref[ends-with(@name, '.element')]]" priority="20">
-    <!-- [rng:ref[ends-with(@name, '.element')]] -->
-<!--    <xsl:message> + [DEBUG] expandRefs: define <xsl:value-of select="@name"/>: with exactly one rng:ref child, </xsl:message>-->
+    <xsl:param name="doDebug" as="xs:boolean" tunnel="yes" select="false()"/>
+    <xsl:if test="$doDebug">
+      <xsl:message> + [DEBUG] expandRefs: define <xsl:value-of select="@name"/>: with exactly one rng:ref child, </xsl:message>
+    </xsl:if>
     <xsl:sequence select="."/>
   </xsl:template>
   
   <xsl:template mode="expandRefs" match="rng:define"/>
   
   <xsl:template mode="expandRefs" match="rng:ref">
+    <xsl:param name="doDebug" as="xs:boolean" tunnel="yes" select="false()"/>
     <xsl:variable name="targetName" select="@name" as="xs:string"/>
     <xsl:variable name="target" as="element()*"
       select="//*[@name = $targetName][not(self::rng:ref)]"
