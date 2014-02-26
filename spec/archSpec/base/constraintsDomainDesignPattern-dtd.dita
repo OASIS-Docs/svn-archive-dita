@@ -11,7 +11,7 @@
     <draft-comment author="Kristen Eberlein" time="15 February 2014">The short description is very
       generic. If this is a unique topic about coding requirements for constraint modules that are
       implemented using DTDs, then the short description should say so.</draft-comment>
-<section><title>Structural constraint modules</title>
+<section><title>Constraints that limit the content model of a specific element</title>
       <p>Structural constraint modules have the following requirements:</p>
       <dl>
         <dlentry>
@@ -32,25 +32,27 @@
               <filepath>strictTaskbodyConstraint.mod</filepath>.</dd>
         </dlentry>
         <dlentry>
-          <dt>General text-entity declaration</dt>
+          <dt>Domain entity name and value</dt>
           <dd>The constraint module <term outputclass="RFC-2119" rev="terminology">MUST</term> contain a declaration
             for a general text entity with the following
             name:<codeblock>"<varname>tagname</varname>-constraints"</codeblock>where
               <varname>tagname</varname> is the name of the element type to which the constraints
             apply.</dd>
-        </dlentry>
-        <dlentry>
-          <dt>Replacement text for the general text-entity declaration </dt>
-          <dd>The replacement text for the entity <term outputclass="RFC-2119" rev="terminology">MUST</term> be of the
-            following form:<codeblock>"(<varname>tagname</varname> <varname>qualifier</varname><varname>Tagname</varname>-c)"</codeblock>where:<ul>
-              <li><varname>tagname</varname> is the name of the element type to which the
-                constraints apply.</li>
+          <dd>It also <term outputclass="RFC-2119" rev="terminology">MUST</term> contain the value
+            for entity in the following format:<codeblock>"(<varname>interitance-hierachy</varname> <varname>qualifier</varname><varname>Tagname</varname>-c)"</codeblock>where:<ul>
+              <li><varname>interitance-hierachy</varname> is the specialization hierarchy, for
+                example, <codeph>topic task</codeph>.</li>
               <li><varname>qualifier</varname> is a string that is specific to the constraints
                 module and characterizes it, for example, "strict" or "requiredTitle".</li>
               <li><varname>Tagname</varname> is the element type name with an initial capital, for
                 example, "Taskbody"."</li>
               <li>The literal "-c" indicates that the name is the name of a constraints domain.</li>
             </ul></dd>
+          <dd>For example, the following code provides the declaration for the strict task
+            constraint that is shipped with the DITA
+            standard.<codeblock>&lt;!ENTITY taskbody-constraints     
+  "(topic task strictTaskbody-c)"
+></codeblock></dd>
         </dlentry>
         <dlentry>
           <dt>Declaration of the
@@ -64,6 +66,14 @@
               <xmlelement>abstract</xmlelement> or <xmlelement>shortdesc</xmlelement> element is
             required.<codeblock>&lt;!ENTITY  topic-constraints  "(topic strictTopic-c)">
 &lt;!ENTITY % topic.content 
+
+&lt;!ENTITY % title         "title">
+&lt;!ENTITY % titlealts      "titlealts">
+&lt;!ENTITY % shortdesc      "shortdesc">
+&lt;!ENTITY % abstract       "abstract">
+&lt;!ENTITY % prolog          "prolog">
+&lt;!ENTITY % body            "body">
+
   "((%title;), 
     (%titlealts;)?, 
     (%shortdesc;|
@@ -79,16 +89,14 @@
       <dl>
         <dlentry>
           <dt>Names</dt>
-          <dd outputclass="example">Domain constraint modules <term outputclass="RFC-2119" rev="terminology"
-              >SHOULD</term> be named using the following
+          <dd outputclass="example">Domain constraint modules <term outputclass="RFC-2119"
+              rev="terminology">SHOULD</term> be named using the following
             format:<codeblock><filepath><varname>qualifier</varname><varname>domain</varname>DomainConstraints.mod</filepath></codeblock>where: <ul>
               <li><varname>qualifier</varname> is a string that is specific to the constraints
                 module and characterizes it, for example, "noSyntaxDiagram".</li>
               <li><varname>domain</varname> is the name of the domain to which the constraints
-                apply, for example, "hi-d", "pr-d", or "mydomain-d".</li>
-            </ul><draft-comment author="Kristen Eberlein" time="14 February 2014">For the 2nd list
-              item, should it read "<varname>domain</varname> is the short name of the domain
-              ..."</draft-comment></dd>
+                apply, for example, "highlighting" or "programming".</li>
+            </ul></dd>
           <dd outputclass="example">
             <draft-comment author="Kristen Eberlein" time="14 February 2014">Example
               needed.</draft-comment>
