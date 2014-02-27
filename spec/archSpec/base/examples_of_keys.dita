@@ -4,7 +4,8 @@
     <title>Examples of keys</title>
     <conbody>
         <section>
-            <title>A generic topicref element used to define a key bound to a topic:</title>
+            <title>A generic <xmlelement>topicref</xmlelement> element used to define a key bound to
+                a topic:</title>
             <p>
                 <codeblock>&lt;map&gt;
   ...
@@ -14,10 +15,10 @@
   ...
 &lt;/map&gt;</codeblock>
             </p>
-            <p>In this example, the topicref is acting as both a key definition and contributing to
-                the navigation structure of the map, meaning the topic <filepath
-                    >apple-gloss-en-US.dita</filepath> will be processed as it would be if the <xmlatt>keys</xmlatt>
-                attribute were not present.</p>
+            <p>In this example, the <xmlelement>topicref</xmlelement> is acting as both a key
+                definition and contributing to the navigation structure of the map, meaning the
+                topic <filepath>apple-gloss-en-US.dita</filepath> will be processed as it would be
+                if the <xmlatt>keys</xmlatt> attribute were not present.</p>
         </section>
         <section>
             <title>The same key definition using the <xmlelement>keydef</xmlelement> specialization of
@@ -142,23 +143,23 @@ submap-02.ditamap:
                     </sthead>
                     <strow>
                         <stentry>toner-specs</stentry>
-                        <stentry>toner-type-a-specs.dita</stentry>
+                        <stentry><filepath>toner-type-a-specs.dita</filepath></stentry>
                     </strow>
                     <strow>
                         <stentry>toner-handling</stentry>
-                        <stentry>toner-type-b-handling.dita</stentry>
+                        <stentry><filepath>toner-type-b-handling.dita</filepath></stentry>
                     </strow>
                     <strow>
                         <stentry>toner-disposal</stentry>
-                        <stentry>toner-type-c-disposal.dita</stentry>
+                        <stentry><filepath>toner-type-c-disposal.dita</filepath></stentry>
                     </strow>
                 </simpletable></p>
             <p>The binding for the key "toner-specs" in the root map is effective because it is the
                 first encountered in a breadth-first traversal of the map tree. The binding for the
-                key "toner-handling" to the definition in submap-01.ditamap is effective because
-                submap-01 is included before submap-02 and therefore comes first in the map tree.
-                The binding for the key "toner-disposal" is effective because it is the only
-                definition of the key in the map tree.</p>
+                key "toner-handling" to the definition in <filepath>submap-01.ditamap</filepath> is
+                effective because submap-01 is included before submap-02 and therefore comes first
+                in the map tree. The binding for the key "toner-disposal" is effective because it is
+                the only definition of the key in the map tree.</p>
         </section>
         <section>
             <title>A key definition that uses elements within the key definition rather than a
@@ -194,39 +195,44 @@ submap-02.ditamap:
     &lt;/topicmeta&gt;
   &lt;/keydef&gt;
 &lt;/map&gt;</codeblock>
-            <p>When referenced from a <xmlelement>keyword</xmlelement> element with no directly-specified content,
-                normal processing sets the effective content of the keyword to "yaw restrictor
-                assembly" and makes the keyword a navigation link to the topic <filepath
-                    >subassm-9414-C.dita</filepath>.</p>
+            <p>When referenced from a <xmlelement>keyword</xmlelement> element with no
+                directly-specified content, normal processing sets the effective content of the
+                keyword to "yaw restrictor assembly" and makes the <xmlelement>keyword</xmlelement>
+                a navigation link to the topic <filepath>subassm-9414-C.dita</filepath>.</p>
         </section>
         <section>
-            <title>Redirect a link or xref</title>
+            <title>Redirect a <xmlelement>link</xmlelement> or <xmlelement>xref</xmlelement></title>
             <ol id="ol_0cf5778b-de2a-4d1e-8fad-e28030f8fc33">
                 <li id="li_CD65EA0F7712444EA4B87F68D332ECA8">Author 1 creates a map that associates
-                    keys with each topic, for example <xmlelement>topicref keys="a" href="a1.dita"/</xmlelement></li>
-                <li id="li_22996FC5630D4AF4A5F6C20F35846E7E">Author 1 creates topic c.dita that
-                    contains a related link to a0.dita - but uses the keyref attribute: <xmlelement>link
-                    keyref="a" href="a0.dita"/</xmlelement></li>
-                <li id="li_364530015F1E42CCAE34BACC4F6841B3">Author 2 reuses c.dita, but wants to
-                    redirect the link, so applies a different map with <xmlelement>topicref keys="a"
-                    href="a2.dita"/</xmlelement>. The link in c.dita now resolves to a2.dita when author 2
-                    builds it (it continues to resolve to a1.dita when author 1 builds it)</li>
-                <li id="li_D9B27F0085974B6287E8FB94654A3AD7">Author 3 also reuses c.dita, but wants
-                    the link to point to an external resource, so creates an external-pointing
-                    topicref to resolve the key:
+                    keys with each topic, for example <codeph>&lt;topicref keys="a"
+                        href="a1.dita"/></codeph></li>
+                <li id="li_22996FC5630D4AF4A5F6C20F35846E7E">Author 1 creates topic
+                        <filepath>c.dita</filepath> that contains a related link to a0.dita - but
+                    uses the <xmlatt>keyref</xmlatt> attribute: <codeph>&lt;link keyref="a"
+                        href="a0.dita"/></codeph></li>
+                <li id="li_364530015F1E42CCAE34BACC4F6841B3">Author 2 reuses
+                        <filepath>c.dita</filepath>, but wants to redirect the link, so applies a
+                    different map with <codeph>&lt;topicref keys="a" href="a2.dita"/></codeph>. The
+                    link in <filepath>c.dita</filepath> now resolves to <filepath>a2.dita</filepath>
+                    when author 2 builds it (it continues to resolve to <filepath>a1.dita</filepath>
+                    when author 1 builds it)</li>
+                <li id="li_D9B27F0085974B6287E8FB94654A3AD7">Author 3 also reuses
+                        <filepath>c.dita</filepath>, but wants the link to point to an external
+                    resource, so creates an external-pointing <xmlelement>topicref</xmlelement> to
+                    resolve the key:
                         <codeblock>&lt;topicref  keys="a" href="http://www.a..." scope="external"&gt;
   &lt;topicmeta&gt;
     &lt;linktext&gt;This links to A2&lt;/linktext&gt;
     &lt;shortdesc&gt;Because it does.&lt;/shortdesc&gt;
   &lt;/topicmeta&gt;
-&lt;/topicref&gt;</codeblock><p
-                        >The link in c.dita now resolves to an external URI reference when author 3
-                        builds it (without affecting how it resolves for the other two
-                    reusers).</p></li>
+&lt;/topicref&gt;</codeblock><p>The
+                        link in <filepath>c.dita</filepath> now resolves to an external URI
+                        reference when author 3 builds it (without affecting how it resolves for the
+                        other two reusers).</p></li>
                 <li id="li_F8397A4820B44FF2B5794B4A65108CBC">Author 4 wants to get rid of the link,
-                    so creates an explicitly empty topicref to get rid of it: <xmlelement>topicref
-                    keys="a"/</xmlelement>. This gets rid of the link for author 4 without affecting the
-                    other reusers.</li>
+                    so creates an explicitly empty <xmlelement>topicref</xmlelement> to get rid of
+                    it: <codeph>&lt;topicref keys="a"/></codeph>. This gets rid of the link for
+                    author 4 without affecting the other reusers.</li>
                 <li id="li_54889890328B49098272842DEA7307B3">Author 5 wants to turn the link into
                     just plain text (not hypertext) - for example a citation of a print-only
                     magazine article.
@@ -235,9 +241,10 @@ submap-02.ditamap:
     &lt;linktext&gt;This is just text.&lt;/linktext&gt;
   &lt;/topicmeta&gt;
 &lt;/topicref&gt;</codeblock></li>
-                <li id="li_9E2B98D24BFA4ECA91DD0531DB09274D">Author 6 reuses c.dita, but does not
-                    include a topicref that defines the key “a” in the map. Topic a0.dita is used as
-                    the “fallback” related link.</li>
+                <li id="li_9E2B98D24BFA4ECA91DD0531DB09274D">Author 6 reuses
+                        <filepath>c.dita</filepath>, but does not include a
+                        <xmlelement>topicref</xmlelement> that defines the key “a” in the map. Topic
+                        <filepath>a0.dita</filepath> is used as the “fallback” related link.</li>
             </ol>
         </section>
         <section>
@@ -247,16 +254,16 @@ submap-02.ditamap:
                     a key with a topic that contains reusable elements, for example <codeph
                         >&lt;topicref keys="reuse" href="prodA/reuse.dita"/&gt;</codeph></li>
                 <li id="li_8E9C6705D0984FDE8131798BC42AA48E">Author 1 uses the key instead of the
-                    full href whenever creating conrefs - for example <codeph>&lt;p
+                    full <xmlatt>href</xmlatt> whenever creating conrefs - for example <codeph>&lt;p
                         conkeyref="reuse/para1"/&gt;</codeph></li>
                 <li id="li_21009D9CEDAA446CA15306C4517049E1">Author 2 wants to reuse author 1's
                     content, but swap in a different set of reusable content. So Author 2 associates
                     the key "reuse" with a different topic: <codeph>&lt;topicref keys="reuse"
                         href="prodB/mytopic.dita"/&gt;</codeph>. So now <codeph>&lt;p
                         conkeyref="reuse/para1"/&gt;</codeph> will resolve to a paragraph with the
-                    id “para1” in prodB/mytopic.dita when author 2 builds the content, while
-                    continuing to resolve to the para with the id “para1” in prodA/reuse.dita for
-                    author 1.</li>
+                    id “para1” in <filepath>prodB/mytopic.dita</filepath> when author 2 builds the
+                    content, while continuing to resolve to the para with the id “para1” in
+                        <filepath>prodA/reuse.dita</filepath> for author 1.</li>
             </ol>
         </section>
         <section>
@@ -278,8 +285,8 @@ submap-02.ditamap:
             <ol id="ol_a5c390f3-e824-40ab-ae6d-7d7c25570378">
                 <li id="li_0EFC06E987504FC68597F9CDB3537F4A">Author 1 creates a map for key words
                     and phrases that tend to change, such as UI labels and product names. The
-                    topicrefs do not in this case contain any actual hrefs, just the text that
-                    should be used:
+                        <xmlelement>topicref</xmlelement> elements do not in this case contain any
+                    actual <xmlatt>href</xmlatt> attributes, just the text that should be used:
                     <codeblock>&lt;topicref keys="prodname"&gt;
   &lt;topicmeta&gt;
     &lt;linktext&gt;My Product&lt;/linktext&gt;
@@ -289,14 +296,15 @@ submap-02.ditamap:
                     text into empty keywords: <codeph>&lt;keyword
                     keyref="prodname"/&gt;</codeph></li>
                 <li id="li_DC0DD3D51FDF4FB69A4ECC52DB00765D">Author 2 reuses the content but wants
-                    to use a different product name, so associates prodname with a different string:
+                    to use a different product name, so associates the key "prodname" with a
+                    different string:
                         <codeblock>&lt;topicref keys="prodname"&gt;
   &lt;topicmeta&gt;
     &lt;linktext&gt;Another Product&lt;/linktext&gt;
   &lt;/topicmeta&gt;
-&lt;/topicref&gt;</codeblock><p
-                        >The keyword now resolves to "Another Product" for author 2, while
-                        continuing to resolve to "My Product" for author 1.</p></li>
+&lt;/topicref&gt;</codeblock><p>The
+                        keyword now resolves to "Another Product" for author 2, while continuing to
+                        resolve to "My Product" for author 1.</p></li>
             </ol>
             <note>A processor should generate a warning message when a key reference on an empty
                 element cannot be resolved, resulting in the element effectively being
@@ -317,7 +325,7 @@ submap-02.ditamap:
                     valid and does not need to be reworked.</li>
                 <li>Author 3 is reusing a bunch of author 1's content, but in a context where blats
                     are not available, and are instead replaced by foobars. So author 3 simply adds
-                    the blat keys to their own foobar topicref:
+                    the blat keys to their own foobar <xmlelement>topicref</xmlelement>:
                     <codeblock>&lt;topicref keys="blat-overview blat-intro blat-example blat-reference foobar" 
           href="foobar.dita"/&gt;</codeblock></li>
             </ol>
@@ -328,24 +336,26 @@ submap-02.ditamap:
                 <li>Author 1 creates a map which defines the key "overview":
                     <codeblock>&lt;topicref keys="overview" 
           href="blat-overview.dita"/></codeblock></li>
-                <li>Author 1 adds a link to the topic productInfo.dita using they keyref attribute,
-                    and using the href as a
+                <li>Author 1 adds a link to the topic <filepath>productInfo.dita</filepath> using
+                    they <xmlatt>keyref</xmlatt> attribute, and using the <xmlatt>href</xmlatt> as a
                     fallback:<codeblock>&lt;link keyref="overview" href="blat-overview.dita"/></codeblock></li>
-                <li>Author 2 wishes to reuse productInfo.dita, but does not want a link to overview
-                    information. So, author 2 creates a new definition for the key overview that
-                    does not have a target:<codeblock>&lt;topicref keys="overview"/></codeblock><p
-                        >The link element which uses keyref="overview" is now removed, because there
-                        is no target and no link text.</p></li>
+                <li>Author 2 wishes to reuse <filepath>productInfo.dita</filepath>, but does not
+                    want a link to overview information. So, author 2 creates a new definition for
+                    the key overview that does not have a
+                        target:<codeblock>&lt;topicref keys="overview"/></codeblock><p>The
+                            <xmlelement>link</xmlelement> element which uses
+                            <codeph>keyref="overview"</codeph> is now removed, because there is no
+                        target and no link text.</p></li>
             </ol>
         </section>
         <section rev="DITA1.3 proposal-13004">
             <title>Topic reuse with varying key behavior</title>
             <p>In this example, the “oil change” procedures for Tractor X and Tractor Y are similar
                 enough to reuse the same topic for both, but the name of the product is included in
-                the title via <codeph>keyref</codeph>. In the map below, the topic
+                the title via <xmlatt>keyref</xmlatt>. In the map below, the topic
                     <filepath>common/oilchange.dita</filepath> is referenced twice. Each reference
-                is wrapped within a <codeph>topicgroup</codeph> that defines a key scope, and each
-                scope has its own definition of the <codeph>ProductName</codeph> key.</p>
+                is wrapped within a <xmlelement>topicgroup</xmlelement> that defines a key scope,
+                and each scope has its own definition of the <codeph>ProductName</codeph> key.</p>
             <codeblock>&lt;map xml:lang="en">
   &lt;title>Equipment Oil Change Procedures&lt;/title>
 
@@ -383,9 +393,9 @@ submap-02.ditamap:
   &lt;topicref keys="summary" href="omnibus-summary.dita"/>
 &lt;/map></codeblock>
             <p>This map combines three standalone maps, each with its own set of keys. Each of the
-                    <codeph>mapref</codeph> elements is marked with a <codeph>keyscope</codeph>
-                attribute, meaning that the key definitions within the referenced maps will be
-                confined to those sub-structures.</p>
+                    <xmlelement>mapref</xmlelement> elements is marked with a
+                    <xmlatt>keyscope</xmlatt> attribute, meaning that the key definitions within the
+                referenced maps will be confined to those sub-structures.</p>
             <p>Since the <codeph>summary</codeph> key is defined in this map as part of the implicit
                 root scope, and keys defined in parent scopes override those in child scopes, its
                 definition overrides any conflicting definition of <codeph>summary</codeph> in any
