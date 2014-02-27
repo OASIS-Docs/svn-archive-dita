@@ -150,15 +150,16 @@
             the extension may actually be ".html", but this is not required.</p>
          <p>The examples below assume the existence of the following files:<ul
                id="ul_51f70fb1-03f5-460c-8990-6614b124ecc2">
-               <li>parent1.dita, parent2.dita, etc., each containing a single topic with id P1, P2,
-                  etc.</li>
-               <li>child1.dita, child2.dita, etc., each containing a single topic with id C1, C2,
-                  etc.</li>
-               <li>grandchild1.dita, grandchild2.dita, etc., each containing a single topic with id
-                  GC1, GC2, etc.</li>
-               <li>nested1.dita, nested2.dita, etc., each containing two topics: parent topics with
-                  id N1, N2, etc., and child topics with ids N1a, N2a, etc.</li>
-               <li>ditabase.dita, with the following
+               <li><filepath>parent1.dita</filepath>, <filepath>parent2.dita</filepath>, etc., each
+                  containing a single topic with id P1, P2, etc.</li>
+               <li><filepath>child1.dita</filepath>, <filepath>child2.dita</filepath>, etc., each
+                  containing a single topic with id C1, C2, etc.</li>
+               <li><filepath>grandchild1.dita</filepath>, <filepath>grandchild2.dita</filepath>,
+                  etc., each containing a single topic with id GC1, GC2, etc.</li>
+               <li><filepath>nested1.dita</filepath>, <filepath>nested2.dita</filepath>, etc., each
+                  containing two topics: parent topics with id N1, N2, etc., and child topics with
+                  ids N1a, N2a, etc.</li>
+               <li><filepath>ditabase.dita</filepath>, with the following
                   contents:<codeblock>&lt;dita xml:lang="en-us">
   &lt;topic id="X">
     &lt;title>Topic X&lt;/title>&lt;body>&lt;p>content&lt;/p>&lt;/body>
@@ -191,16 +192,17 @@
       &lt;topicref href="child2.dita"/> 
    &lt;/topicref> 
 &lt;/map> </codeblock></li>
-            <li>The following map will generate a separate chunk for every topic in every
-               document referenced by the map. In this case, it will result in the topics P1.xxxx,
-               N1.xxxx, and
-               N1a.xxxx.<codeblock>&lt;map chunk="by-topic"> 
+            <li>The following map will generate a separate chunk for every topic in every document
+               referenced by the map. In this case, it will result in the topics
+                  <filepath>P1.xxxx</filepath>, <filepath>N1.xxxx</filepath>, and
+                  <filepath>N1a.xxxx</filepath>.<codeblock>&lt;map chunk="by-topic"> 
    &lt;topicref href="parent1.dita"> 
       &lt;topicref href="nested1.dita"/> 
    &lt;/topicref> 
 &lt;/map> </codeblock></li>
-            <li>The following map will generate two chunks: parent1.xxxx will contain only topic P1,
-               while child1.xxxx will contain topic C1, with topics GC1 and GC2 nested within
+            <li>The following map will generate two chunks: <filepath>parent1.xxxx</filepath> will
+               contain only topic P1, while <filepath>child1.xxxx</filepath> will contain topic C1,
+               with topics GC1 and GC2 nested within
                C1.<codeblock>&lt;map> 
    &lt;topicref href="parent1.dita"> 
       &lt;topicref href="child1.dita" chunk="to-content"> 
@@ -209,11 +211,12 @@
       &lt;/topicref>
    &lt;/topicref> 
 &lt;/map> </codeblock></li>
-            <li>The following map breaks down portions of ditabase.dita into three chunks. The first
-               chunk Y.xxxx will contain only the single topic Y. The second chunk Y1.xxxx will
-               contain the topic Y1 along with its child Y1a. The final chunk Y2.xxxx will contain
-               only the topic Y2. For navigation purposes, the chunks for Y1 and Y2 are still nested
-               within the chunk for
+            <li>The following map breaks down portions of <filepath>ditabase.dita</filepath> into
+               three chunks. The first chunk <filepath>Y.xxxx</filepath> will contain only the
+               single topic Y. The second chunk <filepath>Y1.xxxx</filepath> will contain the topic
+               Y1 along with its child Y1a. The final chunk <filepath>Y2.xxxx</filepath> will
+               contain only the topic Y2. For navigation purposes, the chunks for Y1 and Y2 are
+               still nested within the chunk for
                Y.<codeblock>&lt;map>
   &lt;topicref href="ditabase.dita#Y" copy-to="Y.dita"
             chunk="to-content select-topic">
@@ -223,43 +226,46 @@
               chunk="to-content select-topic"/>
   &lt;/topicref>
 &lt;/map></codeblock></li>
-            <li>The following map will produce a single output chunk named parent1.xxxx, containing
-               topic P1, with topic Y1 nested within P1, but without topic
+            <li>The following map will produce a single output chunk named
+                  <filepath>parent1.xxxx</filepath>, containing topic P1, with topic Y1 nested
+               within P1, but without topic
                Y1a.<codeblock>&lt;map chunk="by-document"> 
    &lt;topicref href="parent1.dita" chunk="to-content"> 
       &lt;topicref href="ditabase.dita#Y1" 
          chunk="select-topic"/> 
    &lt;/topicref> 
 &lt;/map> </codeblock></li>
-            <li>The following map will produce a single output chunk, parent1.xxxx, containing topic
-               P1, topic Y1 nested within P1, and topic Y1a nested within
+            <li>The following map will produce a single output chunk,
+                  <filepath>parent1.xxxx</filepath>, containing topic P1, topic Y1 nested within P1,
+               and topic Y1a nested within
                Y1.<codeblock>&lt;map chunk="by-document"> 
    &lt;topicref href="parent1.dita" chunk="to-content"> 
       &lt;topicref href="ditabase.dita#Y1" 
          chunk="select-branch"/> 
    &lt;/topicref> 
 &lt;/map> </codeblock></li>
-            <li>The following map will produce a single output chunk, P1.xxxx. The topic P1 will be
-               the root topic, and topics X, Y, and Z (together with their descendents) will be
-               nested within topic
+            <li>The following map will produce a single output chunk, <filepath>P1.xxxx</filepath>.
+               The topic P1 will be the root topic, and topics X, Y, and Z (together with their
+               descendents) will be nested within topic
                P1.<codeblock>&lt;map chunk="by-topic"> 
    &lt;topicref href="parent1.dita" chunk="to-content"> 
       &lt;topicref href="ditabase.dita#Y1" 
          chunk="select-document"/> 
    &lt;/topicref> 
 &lt;/map> </codeblock></li>
-            <li>The following map will produce a single output chunk named parentchunk.xxxx
-               containing topic P1 at the root. Topic N1 will be nested within P1, and N1a will be
-               nested within
+            <li>The following map will produce a single output chunk named
+                  <filepath>parentchunk.xxxx</filepath> containing topic P1 at the root. Topic N1
+               will be nested within P1, and N1a will be nested within
                N1.<codeblock>&lt;map chunk="by-document"> 
    &lt;topicref href="parent1.dita" chunk="to-content" copy-to="parentchunk.dita"> 
       &lt;topicref href="nested1.dita" chunk="select-branch"/> 
    &lt;/topicref> 
 &lt;/map> </codeblock></li>
             <li>The following map will produce two output chunks. The first chunk named
-               parentchunk.xxxx will contain the topics P1, C1, C3, and GC3. The "to-content" token
-               on the reference to child2.dita causes that branch to begin a new chunk named
-               child2chunk.xxxx, which will contain topics C2 and
+                  <filepath>parentchunk.xxxx</filepath> will contain the topics P1, C1, C3, and GC3.
+               The "to-content" token on the reference to <filepath>child2.dita</filepath> causes
+               that branch to begin a new chunk named <filepath>child2chunk.xxxx</filepath>, which
+               will contain topics C2 and
                GC2.<codeblock>&lt;map chunk="by-document"> 
    &lt;topicref href="parent1.dita" 
       chunk="to-content" copy-to="parentchunk.dita"> 
@@ -275,17 +281,18 @@
       &lt;/topicref> 
    &lt;/topicref> 
  &lt;/map> </codeblock></li>
-            <li>The following map produces a single chunk named nestedchunk.xxxx, which contains
-               topic N1 with no topics nested
+            <li>The following map produces a single chunk named
+                  <filepath>nestedchunk.xxxx</filepath>, which contains topic N1 with no topics
+               nested
                within.<codeblock>&lt;map> 
    &lt;topicref href="nested1.dita#N1" 
              copy-to="nestedchunk.dita" 
              chunk="to-content select-topic"/> 
 &lt;/map> </codeblock></li>
             <li>The following map will produce two navigation chunks, one for P1, C1, and the other
-               topic references nested under parent1.dita, and a second for P2, C2, and the other
-               topic references nested under
-               parent2.dita.<codeblock>&lt;map> 
+               topic references nested under <filepath>parent1.dita</filepath>, and a second for P2,
+               C2, and the other topic references nested under
+               <filepath>parent2.dita</filepath>.<codeblock>&lt;map> 
     &lt;topicref href="parent1.dita" 
           navtitle="How to set up a web server"
           chunk="to-navigation"> 
