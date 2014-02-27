@@ -352,13 +352,18 @@
             </xsl:if>              
           </xsl:for-each>
         </xsl:variable>
+        <xsl:message> + [DEBUG] match="rng:grammar" mode="dtdFile": count(topicModuleIncludes)="<xsl:value-of select="count($topicModuleIncludes)"/>"</xsl:message>
         
-        <xsl:for-each select="$topicModuleIncludes">
+        <xsl:for-each select="$topicModuleIncludes">          
           <xsl:choose>
             <xsl:when test=".//rng:define">
-              <xsl:apply-templates select=".//rng:define" mode="generate-parment-decl-from-define"/>
+              <xsl:message> + [DEBUG] match="rng:grammar" mode="dtdFile": Found defines, processing them...</xsl:message>
+              <xsl:apply-templates select=".//rng:define" mode="generate-parment-decl-from-define">
+                <xsl:with-param name="doDebug" select="true()" tunnel="yes" as="xs:boolean"/>
+              </xsl:apply-templates>
             </xsl:when>
             <xsl:otherwise>
+              <xsl:message> + [DEBUG] match="rng:grammar" mode="dtdFile": No defines, generating *-info-types declaration...</xsl:message>
               <xsl:variable name="module" select="document(./@href,.)" as="document-node()"/>
               <xsl:variable name="topicType" as="xs:string" select="rngfunc:getModuleShortName($module/*)"/>
               <!-- The topic module is always included and we don't want to 
@@ -367,10 +372,16 @@
                    However, for shells that are configuring <topic>, we do want it.
                 -->
               <xsl:if test="$topicType != 'topic' or (normalize-space(//rng:start/rng:ref/@name) = 'topic.element')">
+              <xsl:message> + [DEBUG] match="rng:grammar" mode="dtdFile": A topic-type module, applying templates to *-info-types defines...</xsl:message>
+                <xsl:message> + [DEBUG]  info-types defines in <xsl:value-of select="document-uri($module)"/>:
+                  <xsl:sequence select="$module//rng:define[ends-with(@name, '-info-types')]"/>
+                </xsl:message>
                 <xsl:apply-templates 
                   select="$module//rng:define[ends-with(@name, '-info-types')]"
-                  mode="generate-parment-decl-from-define"
-                />
+                  mode="handle-info-types-pattern"
+                >
+                  <xsl:with-param name="doDebug" select="true()" tunnel="yes" as="xs:boolean"/>
+                </xsl:apply-templates>
               </xsl:if>
             </xsl:otherwise>
           </xsl:choose>
@@ -550,6 +561,28 @@
     <xsl:text>;&#x0a;</xsl:text>
     
   </xsl:template>
+
+  <xsl:template mode="handle-info-types-pattern" match="rng:define[ends-with(@name, '-info-types')]" priority="10">
+    <xsl:param name="doDebug" as="xs:boolean" tunnel="yes" select="false()"/>
+    <xsl:if test="$doDebug">
+      <xsl:message> + [DEBUG] handle-info-types-pattern: rng:define, name="<xsl:value-of select="@name"/>"</xsl:message>
+    </xsl:if>
+    <xsl:choose>
+      <xsl:when test="rng:ref[@name = 'info-types']">
+        <!-- Don't output in the shell since it's not different from the base declaration -->        
+      </xsl:when>
+      <xsl:when test="rng:empty">
+        <xsl:text>
+&lt;!ENTITY % </xsl:text><xsl:value-of select="@name"/><xsl:text>&#x0a;</xsl:text>
+        <xsl:text>"no-topic-nesting"&#x0a;
+&gt;&#x0a;</xsl:text>        
+      </xsl:when>
+      <xsl:otherwise>
+        <xsl:apply-templates mode="generate-parment-decl-from-define" select="."/>
+      </xsl:otherwise>
+    </xsl:choose>
+  </xsl:template>
+  
 
 
 

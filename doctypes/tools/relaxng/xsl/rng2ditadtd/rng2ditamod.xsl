@@ -64,6 +64,102 @@
     
     <xsl:apply-templates select="dita:moduleDesc" mode="header-comment"/>
     <xsl:if test="$moduleShortName = ('topic', 'map')">
+      <xsl:call-template name="generateArchAttsDecls"/>
+    </xsl:if>
+    <xsl:if test="not($moduleShortName = ('metaDecl', 'tblDecl'))">
+      <xsl:text>
+&lt;!-- ============================================================= -->
+&lt;!--                   ELEMENT NAME ENTITIES                       -->
+&lt;!-- ============================================================= -->
+
+</xsl:text>
+    </xsl:if>
+    <!-- Special Case: the commonElements.mod file references commonElements.ent,
+         which contains the element type name entities for the 
+         common elements. This organization isn't required by DTD processing
+         rules but is just how it was done.
+         
+      -->
+   <xsl:choose>
+    <xsl:when test="$moduleShortName = 'commonElements'">
+      <xsl:call-template name="generateCommontElementsDeclsPart1"/>
+    </xsl:when>
+     <xsl:when test="$moduleShortName = 'topic'">
+       <xsl:call-template name="generateTopicDeclsPart1"/>      
+     </xsl:when>
+     <xsl:when test="$moduleShortName = ('metaDecl')">
+       <!-- metaDecl.mod does not include it's element name entities but tblDecl does -->
+     </xsl:when>
+     <xsl:otherwise>
+        <xsl:apply-templates mode="element-name-entities" select="rng:define[rng:element]"/>       
+     </xsl:otherwise>
+   </xsl:choose>
+    
+    <xsl:if test="$moduleShortName = 'topic'">
+      <xsl:call-template name="generateTopicDeclsPart2"/>      
+    </xsl:if>
+
+    <xsl:text>
+&lt;!-- ============================================================= -->
+&lt;!--                    ELEMENT DECLARATIONS                       -->
+&lt;!-- ============================================================= -->
+
+</xsl:text>    
+
+    <!-- Process all defines in the order they occur, except
+         those that define @class attributes, which come at the
+         end of the module file.
+         
+         The info-types defines need to be processed first so that they
+         precede any possible reference to them.
+         
+      -->
+    
+    <xsl:apply-templates mode="generate-parment-decl-from-define"
+      select="rng:define[ends-with(@name, 'info-types')]"
+    />
+    
+    <xsl:choose>
+      <xsl:when test="$moduleShortName = 'topic'">
+        <!-- All the includes for the topic module are hard coded above -->
+        <xsl:apply-templates mode="element-decls" 
+          select="(rng:define) except 
+                      (rng:define[.//rng:attribute[@name='class']],
+                       rng:define[ends-with(@name, 'info-types')])"
+          >
+          <xsl:with-param name="domainPfx" select="$domainPrefix" tunnel="yes" as="xs:string" />
+        </xsl:apply-templates>
+      </xsl:when>
+      <xsl:otherwise>
+        <xsl:apply-templates mode="element-decls" 
+          select="(rng:define | rng:include) except 
+                      (rng:define[.//rng:attribute[@name='class']],
+                       rng:define[ends-with(@name, 'info-types')])"
+          >
+          <xsl:with-param name="domainPfx" select="$domainPrefix" tunnel="yes" as="xs:string" />
+        </xsl:apply-templates>
+      </xsl:otherwise>
+    </xsl:choose>
+
+<xsl:text>
+&lt;!-- ============================================================= -->
+&lt;!--             SPECIALIZATION ATTRIBUTE DECLARATIONS             -->
+&lt;!-- ============================================================= -->
+  
+</xsl:text>    
+
+    <xsl:apply-templates mode="class-att-decls" 
+      select="rng:define[.//rng:attribute[@name='class']]"/>
+
+<xsl:text>
+&lt;!-- ================== </xsl:text><xsl:value-of select="$moduleTitle"/><xsl:text> ==================== -->&#x0a; </xsl:text>    
+  </xsl:template>
+  
+  <!-- ========================================================
+       Named template for module generation components
+       ======================================================== -->
+  
+<xsl:template name="generateArchAttsDecls">
     <xsl:text><![CDATA[
 <!-- ============================================================= -->
 <!--                   ARCHITECTURE ENTITIES                       -->
@@ -88,23 +184,9 @@
 
 
 ]]></xsl:text>
-    </xsl:if>
-    <xsl:if test="not($moduleShortName = ('metaDecl', 'tblDecl'))">
-      <xsl:text>
-&lt;!-- ============================================================= -->
-&lt;!--                   ELEMENT NAME ENTITIES                       -->
-&lt;!-- ============================================================= -->
-
-</xsl:text>
-    </xsl:if>
-    <!-- Special Case: the commonElements.mod file references commonElements.ent,
-         which contains the element type name entities for the 
-         common elements. This organization isn't required by DTD processing
-         rules but is just how it was done.
-         
-      -->
-   <xsl:choose>
-    <xsl:when test="$moduleShortName = 'commonElements'">
+</xsl:template>  
+  
+ <xsl:template name="generateCommontElementsDeclsPart1">
       <xsl:text>
 &lt;!ENTITY % commonDefns</xsl:text>
       <xsl:choose>
@@ -121,8 +203,10 @@
 <xsl:text>         "commonElements.ent" 
 >%commonDefns;
 </xsl:text>
-    </xsl:when>
-     <xsl:when test="$moduleShortName = 'topic'">
+   
+ </xsl:template> 
+  
+  <xsl:template name="generateTopicDeclsPart1">
 <xsl:text>
 &lt;!--                    Definitions of declared elements           -->
 &lt;!ENTITY % topicDefns</xsl:text>
@@ -171,17 +255,11 @@
        <xsl:text>
          "metaDecl.mod" 
 >%metaXML;
-</xsl:text>       
-     </xsl:when>
-     <xsl:when test="$moduleShortName = ('metaDecl')">
-       <!-- metaDecl.mod does not include it's element name entities but tblDecl does -->
-     </xsl:when>
-     <xsl:otherwise>
-        <xsl:apply-templates mode="element-name-entities" select="rng:define[rng:element]"/>       
-     </xsl:otherwise>
-   </xsl:choose>
-    
-    <xsl:if test="$moduleShortName = 'topic'">
+</xsl:text> 
+  </xsl:template>
+  
+  <xsl:template name="generateTopicDeclsPart2">
+
 <xsl:text><![CDATA[
 <!-- ============================================================= -->
 <!--                COMMON ENTITY DECLARATIONS                     -->
@@ -239,53 +317,7 @@
   ""
 >
 
-]]></xsl:text>      
-    </xsl:if>
-
-    <xsl:text>
-&lt;!-- ============================================================= -->
-&lt;!--                    ELEMENT DECLARATIONS                       -->
-&lt;!-- ============================================================= -->
-
-</xsl:text>    
-
-    <!-- Process all defines in the order they occur, except
-         those that define @class attributes, which come at the
-         end of the module file.
-         
-      -->
-    <xsl:choose>
-      <xsl:when test="$moduleShortName = 'topic'">
-        <!-- All the includes for the topic module are hard coded above -->
-        <xsl:apply-templates mode="element-decls" 
-          select="(rng:define) except 
-                      (rng:define[.//rng:attribute[@name='class']])"
-          >
-          <xsl:with-param name="domainPfx" select="$domainPrefix" tunnel="yes" as="xs:string" />
-        </xsl:apply-templates>
-      </xsl:when>
-      <xsl:otherwise>
-        <xsl:apply-templates mode="element-decls" 
-          select="(rng:define | rng:include) except 
-                      (rng:define[.//rng:attribute[@name='class']])"
-          >
-          <xsl:with-param name="domainPfx" select="$domainPrefix" tunnel="yes" as="xs:string" />
-        </xsl:apply-templates>
-      </xsl:otherwise>
-    </xsl:choose>
-
-<xsl:text>
-&lt;!-- ============================================================= -->
-&lt;!--             SPECIALIZATION ATTRIBUTE DECLARATIONS             -->
-&lt;!-- ============================================================= -->
-  
-</xsl:text>    
-
-    <xsl:apply-templates mode="class-att-decls" 
-      select="rng:define[.//rng:attribute[@name='class']]"/>
-
-<xsl:text>
-&lt;!-- ================== </xsl:text><xsl:value-of select="$moduleTitle"/><xsl:text> ==================== -->&#x0a; </xsl:text>    
+]]></xsl:text>
   </xsl:template>
   
   <!--================================
@@ -413,6 +445,26 @@
   
   <xsl:template mode="generate-parment-decl-from-define" match="rng:define[@name = 'arch-atts']" priority="10">
     <!-- arch-atts declaration is hard-coded -->
+  </xsl:template>
+  
+  <xsl:template mode="generate-parment-decl-from-define"
+                      match="rng:define[ends-with(@name,'info-types')]" priority="10">
+    <xsl:param name="doDebug" as="xs:boolean" tunnel="yes" select="false()"/>
+    <xsl:param name="indent" as="xs:integer" select="14"/>
+    <xsl:choose>
+      <xsl:when test="rng:empty">
+    <xsl:text>&lt;!ENTITY % </xsl:text>
+    <xsl:value-of select="@name" />
+    <xsl:text>&#x0a;</xsl:text>
+    <xsl:value-of select="str:indent($indent)"/>        
+    <xsl:text>&quot;no-topic-nesting&quot;</xsl:text>
+    <xsl:text>&#x0a;</xsl:text>
+    <xsl:text>&gt;&#x0a;</xsl:text>        
+      </xsl:when>
+      <xsl:otherwise>
+        <xsl:next-match/>
+      </xsl:otherwise>
+    </xsl:choose>
   </xsl:template>
   
   <xsl:template mode="generate-parment-decl-from-define" match="rng:define">
