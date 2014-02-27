@@ -6,7 +6,7 @@
   space), creating peer map-to-map links These map-to-map links enable the production of
   deliverables with working links to other deliverables (cross-deliverable links).</shortdesc>
  <conbody>
-  <p>When a key scope is defined on a topic reference to a DITA map and the value of @scope is
+  <p>When a key scope is defined on a topic reference to a DITA map and the value of <xmlatt>scope</xmlatt> is
    "peer", then the referenced map is a <term>peer map</term> with respect to the map making the
    reference. The implication of a scope of "peer" in this case is that the target map is managed
    along with the referencing map such that the author or processor of the first map likely has
@@ -48,7 +48,7 @@
    processing purpose. Depending on how a given set of DITA resources is authored, managed, and
    processed, peer resources may be resolvable or not at different points in the content's life
    cycle.</p>
-  <p>The referenced peer map may specify @keyscope on its root element. In that case, the @keyscope
+  <p>The referenced peer map may specify <xmlatt>keyscope</xmlatt> on its root element. In that case, the <xmlatt>keyscope</xmlatt>
    on the peer map is ignored for the purpose of resolving scoped key references from the
    referencing map. This avoids the need for processors to have access to or examine the peer map
    before being able to determine that a given key reference is or is not in a peer scope.</p>
@@ -63,14 +63,14 @@
 &lt;/map></codeblock></p>
   <p>For references from the context of Map A, key references of the form "scope-b.somekey" will be
    resolved to keys defined in the global scope of map B, but key referenes of the form
-   "scopeB.somekey" will not. The presence or absence of a @keyscope attribute on Map B's <xmlelement>map</xmlelement>
+   "scopeB.somekey" will not. The presence or absence of a <xmlatt>keyscope</xmlatt> attribute on Map B's <xmlelement>map</xmlelement>
    element has no effect in this case. Another way to view this is that a key reference to the scope
    "scope-b.somekey" is equivalent to the unscoped reference "somekey" processed in the context of
-   Map B as the root map. In both cases, the presence of @keyscope on Map B's <xmlelement>map</xmlelement> element has
+   Map B as the root map. In both cases, the presence of <xmlatt>keyscope</xmlatt> on Map B's <xmlelement>map</xmlelement> element has
    no effect, in the first case (peer key reference) because it is explicitly ignored, in the second
    because the key reference will necessarily be within the scope "scope-b" and therefore does not
    need to be scope qualified.</p>
-  <p>For local-scope map references, the @keyscope attribute values on the map reference and the map
+  <p>For local-scope map references, the <xmlatt>keyscope</xmlatt> attribute values on the map reference and the map
    element are merged, meaning that both the scopes named on the map reference and on the map will
    be resolvable for key references processed in the context of the referencing parent root map. The
    referenced map does not create another level of scope hierarchy when referenced as a sub
