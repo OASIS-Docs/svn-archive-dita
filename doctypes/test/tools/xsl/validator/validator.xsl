@@ -49,6 +49,8 @@
       select="collection(iri-to-uri($collectionUri))"/>
     <validation-report>
       <xsl:for-each select="$docs">
+        <xsl:sort select="relpath:getName(relpath:getParent(document-uri(.)))"/>
+        <xsl:sort select="relpath:getName(document-uri(.))"/>
         <xsl:variable name="pathTokens" select="tokenize(document-uri(.), '/')" as="xs:string*"/>
         <xsl:variable name="last3Tokens" as="xs:string*" select="$pathTokens[position() > last() - 3]"/>
         <document valid="true" uri="{string-join($last3Tokens, '/')}"/><xsl:text>&#x0a;</xsl:text>
