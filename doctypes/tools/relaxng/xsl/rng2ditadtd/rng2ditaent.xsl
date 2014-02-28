@@ -58,7 +58,7 @@
     <xsl:variable name="moduleType" as="xs:string"
       select="rngfunc:getModuleType(.)"
     />
-    <xsl:if test="false() and $doDebug">
+    <xsl:if test="$doDebug">
         <xsl:message> + [DEBUG] moduleType="<xsl:sequence select="$moduleType"/>"</xsl:message>
     </xsl:if>
     <xsl:text>&lt;?xml version="1.0" encoding="UTF-8"?>&#x0a;</xsl:text>

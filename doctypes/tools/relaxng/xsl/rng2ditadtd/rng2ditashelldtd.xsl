@@ -352,18 +352,23 @@
             </xsl:if>              
           </xsl:for-each>
         </xsl:variable>
-        <xsl:message> + [DEBUG] match="rng:grammar" mode="dtdFile": count(topicModuleIncludes)="<xsl:value-of select="count($topicModuleIncludes)"/>"</xsl:message>
+        <xsl:if test="$doDebug">
+          <xsl:message> + [DEBUG] match="rng:grammar" mode="dtdFile": count(topicModuleIncludes)="<xsl:value-of
+            select="count($topicModuleIncludes)"/>"</xsl:message>
+        </xsl:if>
         
         <xsl:for-each select="$topicModuleIncludes">          
           <xsl:choose>
             <xsl:when test=".//rng:define">
-              <xsl:message> + [DEBUG] match="rng:grammar" mode="dtdFile": Found defines, processing them...</xsl:message>
-              <xsl:apply-templates select=".//rng:define" mode="generate-parment-decl-from-define">
-                <xsl:with-param name="doDebug" select="true()" tunnel="yes" as="xs:boolean"/>
-              </xsl:apply-templates>
+              <xsl:if test="$doDebug">
+                <xsl:message> + [DEBUG] match="rng:grammar" mode="dtdFile": Found defines, processing them...</xsl:message>
+              </xsl:if>
+              <xsl:apply-templates select=".//rng:define" mode="generate-parment-decl-from-define"/>              
             </xsl:when>
             <xsl:otherwise>
-              <xsl:message> + [DEBUG] match="rng:grammar" mode="dtdFile": No defines, generating *-info-types declaration...</xsl:message>
+              <xsl:if test="$doDebug">
+                <xsl:message> + [DEBUG] match="rng:grammar" mode="dtdFile": No defines, generating *-info-types declaration...</xsl:message>
+              </xsl:if>
               <xsl:variable name="module" select="document(./@href,.)" as="document-node()"/>
               <xsl:variable name="topicType" as="xs:string" select="rngfunc:getModuleShortName($module/*)"/>
               <!-- The topic module is always included and we don't want to 
@@ -372,16 +377,16 @@
                    However, for shells that are configuring <topic>, we do want it.
                 -->
               <xsl:if test="$topicType != 'topic' or (normalize-space(//rng:start/rng:ref/@name) = 'topic.element')">
-              <xsl:message> + [DEBUG] match="rng:grammar" mode="dtdFile": A topic-type module, applying templates to *-info-types defines...</xsl:message>
-                <xsl:message> + [DEBUG]  info-types defines in <xsl:value-of select="document-uri($module)"/>:
-                  <xsl:sequence select="$module//rng:define[ends-with(@name, '-info-types')]"/>
-                </xsl:message>
+                <xsl:if test="$doDebug">
+                  <xsl:message> + [DEBUG] match="rng:grammar" mode="dtdFile": A topic-type module, applying templates to *-info-types defines...</xsl:message>
+                  <xsl:message> + [DEBUG]  info-types defines in <xsl:value-of select="document-uri($module)"/>:
+                    <xsl:sequence select="$module//rng:define[ends-with(@name, '-info-types')]"/>
+                  </xsl:message>
+                </xsl:if>
                 <xsl:apply-templates 
                   select="$module//rng:define[ends-with(@name, '-info-types')]"
                   mode="handle-info-types-pattern"
-                >
-                  <xsl:with-param name="doDebug" select="true()" tunnel="yes" as="xs:boolean"/>
-                </xsl:apply-templates>
+                />                
               </xsl:if>
             </xsl:otherwise>
           </xsl:choose>
