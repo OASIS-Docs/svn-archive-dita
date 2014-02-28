@@ -561,6 +561,9 @@
         select="$indent + 1"/>
     </xsl:apply-templates>
     <xsl:text>)</xsl:text>
+    <xsl:if test="not(position()=last())">
+      <xsl:text>,&#x0a;</xsl:text>
+    </xsl:if>
   </xsl:template>
 
   <xsl:template match="rng:attribute/rng:choice" mode="element-decls" priority="15">
@@ -583,10 +586,87 @@
     <xsl:text>)</xsl:text>
   </xsl:template>
   
-  <!-- Choice for content models, not attribute decls -->
-  <xsl:template match="rng:choice" mode="element-decls" priority="10">
+  <xsl:template match="rng:optional" mode="element-decls" priority="10">
     <xsl:param name="doDebug" as="xs:boolean" tunnel="yes" select="false()"/>
     <xsl:param name="indent" as="xs:integer" tunnel="yes"/>
+    <xsl:param name="isAttSet" as="xs:boolean" tunnel="yes"/>
+    <xsl:choose>
+      <xsl:when test="not($isAttSet)">
+        <!-- optional element content -->
+        <xsl:if test="preceding-sibling::rng:*">
+          <xsl:value-of select="str:indent($indent)"/>
+        </xsl:if>
+        <xsl:text>(</xsl:text>
+        <xsl:apply-templates mode="#current" >
+          <xsl:with-param name="indent" select="$indent + 1" as="xs:integer" tunnel="yes"/>
+        </xsl:apply-templates>
+        <xsl:text>)?</xsl:text>
+        <xsl:if test="not(position()=last())">
+          <xsl:text>,&#x0a;</xsl:text>
+        </xsl:if>
+      </xsl:when>
+      <xsl:otherwise>
+        <!-- optional attribute value -->
+        <xsl:apply-templates mode="#current" />
+        <xsl:if test="not(position()=last())">
+          <xsl:text>&#x0a;</xsl:text>
+        </xsl:if>
+      </xsl:otherwise>
+    </xsl:choose>
+  </xsl:template>
+
+
+  <!-- Choice within a define with exactly one rng child. This should be a content model 
+       contribution pattern like data.cnt. It cannot have parents around the whole
+       choice group.
+    -->
+  <xsl:template match="rng:define[not(ends-with(@name, '.content'))]/rng:choice[count(../rng:*) = 1]" mode="element-decls" priority="15">    
+    <xsl:param name="doDebug" as="xs:boolean" tunnel="yes" select="false()"/>
+    <xsl:param name="indent" as="xs:integer" tunnel="yes"/>
+    <xsl:for-each select="rng:*">
+      <xsl:if test="not(position()=1)">
+        <xsl:text> |&#x0a;</xsl:text>
+      </xsl:if>
+      <xsl:apply-templates select="." mode="#current" />      
+    </xsl:for-each>
+  </xsl:template>
+  
+  <!-- Any choice child of rng:define that doesn't match the preceding template.
+    -->
+  <xsl:template mode="element-decls" priority="10"
+    match="rng:define/rng:choice"
+    >
+    <xsl:param name="doDebug" as="xs:boolean" tunnel="yes" select="false()"/>
+    <xsl:param name="indent" as="xs:integer" tunnel="yes"/>
+    <xsl:if test="preceding-sibling::rng:*">
+      <xsl:value-of select="str:indent($indent)"/>
+    </xsl:if>
+    <xsl:text>(</xsl:text>
+    <xsl:for-each select="rng:*">
+      <xsl:if test="not(position()=1)">
+        <xsl:text> |&#x0a;</xsl:text>
+      </xsl:if>
+      <xsl:apply-templates select="." mode="#current" >
+        <xsl:with-param name="indent" as="xs:integer" tunnel="yes" select="$indent + 1"/>
+      </xsl:apply-templates>      
+    </xsl:for-each>
+    <xsl:text>)</xsl:text>
+    <xsl:if test="not(position()=last())">
+      <xsl:text>,&#x0a;</xsl:text>
+    </xsl:if>
+  </xsl:template>
+
+  <xsl:template mode="element-decls" priority="20"
+    match="rng:optional/rng:choice | 
+           rng:zeroOrMore/rng:choice | 
+           rng:oneOrMore/rng:choice
+           "
+    >
+    <xsl:param name="doDebug" as="xs:boolean" tunnel="yes" select="false()"/>
+    <xsl:param name="indent" as="xs:integer" tunnel="yes"/>
+    <!-- Choice has its parens and occurrence indicator provided by the containing element
+         element.
+      -->
     <xsl:for-each select="rng:*">
       <xsl:if test="not(position()=1)">
         <xsl:text> |&#x0a;</xsl:text>
@@ -623,7 +703,10 @@
           <xsl:text>%</xsl:text><xsl:value-of select="@name" /><xsl:text>;</xsl:text>
         </xsl:variable>
         <xsl:choose>
-          <xsl:when test="not($isAttSet) and parent::rng:define and count(../rng:*) > 1">
+          <xsl:when test="not($isAttSet) and 
+                          parent::rng:define and 
+                          (count(../rng:*) > 1 or ends-with(../@name, '.content'))
+                          and not(../@name = 'entry.content')">
             <xsl:text>(</xsl:text>
             <xsl:sequence select="$entRef"/>
             <xsl:text>)</xsl:text>
@@ -633,6 +716,9 @@
           </xsl:when>
           <xsl:otherwise>
             <xsl:sequence select="$entRef"/>
+            <xsl:if test="not($isAttSet) and not(position() = last())">
+              <xsl:text>,</xsl:text>
+            </xsl:if>
           </xsl:otherwise>
         </xsl:choose>
       </xsl:otherwise>
@@ -666,35 +752,6 @@
       </xsl:when>
       <xsl:otherwise>
         <xsl:value-of select="@type" />
-      </xsl:otherwise>
-    </xsl:choose>
-  </xsl:template>
-
-  <xsl:template match="rng:optional" mode="element-decls" priority="10">
-    <xsl:param name="doDebug" as="xs:boolean" tunnel="yes" select="false()"/>
-    <xsl:param name="indent" as="xs:integer" tunnel="yes"/>
-    <xsl:param name="isAttSet" as="xs:boolean" tunnel="yes"/>
-    <xsl:choose>
-      <xsl:when test="not($isAttSet)">
-        <!-- optional element content -->
-        <xsl:if test="preceding-sibling::rng:*">
-          <xsl:value-of select="str:indent($indent)"/>
-        </xsl:if>
-        <xsl:text>(</xsl:text>
-        <xsl:apply-templates mode="#current" >
-          <xsl:with-param name="indent" select="$indent + 1" as="xs:integer" tunnel="yes"/>
-        </xsl:apply-templates>
-        <xsl:text>)?</xsl:text>
-        <xsl:if test="not(position()=last())">
-          <xsl:text>,&#x0a;</xsl:text>
-        </xsl:if>
-      </xsl:when>
-      <xsl:otherwise>
-        <!-- optional attribute value -->
-        <xsl:apply-templates mode="#current" />
-        <xsl:if test="not(position()=last())">
-          <xsl:text>&#x0a;</xsl:text>
-        </xsl:if>
       </xsl:otherwise>
     </xsl:choose>
   </xsl:template>
