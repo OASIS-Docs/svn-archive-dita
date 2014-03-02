@@ -1101,5 +1101,31 @@
       <xsl:call-template name="defaultFooter"/>
     </fo:static-content>
   </xsl:template>
+  
+  <!-- 2 March 2104, Eberlein: Added to include author and date info in draft comments -->
+  <xsl:template match="*[contains(@class,' topic/draft-comment ')]">
+    <xsl:if test="$DRAFT='yes'">
+      <fo:block xsl:use-attribute-sets="draft-comment">
+        <xsl:call-template name="commonattributes"/>
+        <fo:block xsl:use-attribute-sets="draft-comment__label">
+          <xsl:choose>
+            <xsl:when test="normalize-space(@author)!=''">
+              Comment by 
+              <xsl:value-of select="@author"/>
+              <xsl:choose>
+                <xsl:when test="normalize-space(@time)!=''">
+                  ,  
+                  <xsl:value-of select="@time"/>  
+                </xsl:when>
+                <xsl:otherwise/>
+              </xsl:choose>
+            </xsl:when>
+            <xsl:otherwise/>
+          </xsl:choose>
+        </fo:block>
+        <xsl:apply-templates/>
+      </fo:block>
+    </xsl:if>
+  </xsl:template>
 
 </xsl:stylesheet>

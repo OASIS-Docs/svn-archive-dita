@@ -56,6 +56,13 @@
         <xsl:attribute name="line-height">0.8</xsl:attribute>
     </xsl:attribute-set>
     
+    <!-- 2 March 2014, Eberlein: Added to override horrid default style -->
+    <xsl:attribute-set name="draft-comment" use-attribute-sets="common.border">
+        <xsl:attribute name="background-color">#BDFCC9</xsl:attribute>
+        <xsl:attribute name="color">#000000</xsl:attribute>
+        <xsl:attribute name="padding-before">5pt</xsl:attribute>
+    </xsl:attribute-set>
+    
     <xsl:attribute-set name="entry.codeph">
         <xsl:attribute name="font-family">Sans</xsl:attribute>
         <xsl:attribute name="font-size">6pt</xsl:attribute>
