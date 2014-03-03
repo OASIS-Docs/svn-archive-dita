@@ -14,7 +14,23 @@
   </target>
 
   <!-- Tagsmiths: removed obsolete target start-preprocess -02oct13-->
-  <target name="preprocess_oasis" depends="gen-list,debug-filter,copy-files,conrefpush,conref,move-meta-entries,keyref,coderef,mapref,mappull,chunk,maplink_oasis,move-links,topicpull" description="Preprocessing ended"></target>
+  <target name="preprocess_oasis"
+    depends="gen-list,
+             debug-filter,
+             copy-files,
+             conrefpush,
+             conref,
+             move-meta-entries,
+             keyref,
+             coderef,
+             mapref,
+             mappull,
+             chunk,
+             maplink_oasis,
+             move-links,
+             topicpull,
+             flag-module"
+    description="Preprocessing ended"/>
 
   <target name="maplink_oasis" depends="chunk,maplink-check" unless="preprocess.maplink.skip" description="Find and generate related link information">
     <dirname property="maplink.workdir" file="${dita.temp.dir}/${user.input.file}"></dirname>

@@ -38,7 +38,7 @@
         <isset property="args.css"/>
       </not>
     </condition>
-    
+
     <!-- Tagsmiths: args.outext was not defaulting to .html for some reason. -01nov13 -->
     <condition property="args.outext" value=".html">
       <not>
@@ -47,7 +47,8 @@
     </condition>
 
     <!-- Tagsmiths: Changed ${out.ext} to  ${args.outext} -01nov13 -->
-    <condition property="args.oasis.coverpage.filename" value="${dita.map.filename.root}${args.outext}">
+    <condition property="args.oasis.coverpage.filename"
+      value="${dita.map.filename.root}${args.outext}">
       <and>
         <isset property="args.outext"/>
         <not>
@@ -55,15 +56,15 @@
         </not>
       </and>
     </condition>
-    
+
     <!-- Tagsmiths: Added this. -01nov13-->
     <condition property="args.oasis.coverpage.source" value="oasis_cover${args.outext}">
       <not>
         <isset property="args.oasis.coverpage.source"/>
       </not>
     </condition>
-    
-    <!-- Tagsmiths: Added this. -01nov13-->    
+
+    <!-- Tagsmiths: Added this. -01nov13-->
     <condition property="args.oasis.notices.source" value="oasis_notices${args.outext}">
       <not>
         <isset property="args.oasis.notices.source"/>
@@ -76,7 +77,7 @@
   <!-- Mimic normal XHTML processing, but add in the cover page and adjust maplink -->
   <!-- Tagsmiths: Added delete_frontmatter_topics. 01nov13 -->
   <target name="dita2xhtml_oasis"
-    depends="build-init, oasis_xhtml_init, preprocess_oasis, dita.map.xhtml, copy-revflag, 
+    depends="build-init, oasis_xhtml_init, preprocess_oasis, dita.map.xhtml, 
                    copy-css, generate-xhtml-footer, dita.topics.xhtml, dita.inner.topics.xhtml,
                    dita.outer.topics.xhtml, build_oasis_xhtml_coverpage, delete_frontmatter_topics, zip_oasis_output">
     <copy file="${args.oasis.local.css}" todir="${args.oasis.xhtml.output.dir}"/>

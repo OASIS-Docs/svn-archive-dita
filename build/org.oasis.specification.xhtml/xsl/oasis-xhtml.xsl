@@ -2,6 +2,13 @@
 <xsl:stylesheet version="1.0" xmlns:xsl="http://www.w3.org/1999/XSL/Transform">
 
   <xsl:param name="INPUTMAP"/>
+  <xsl:param name="PATH2PROJ">
+    <xsl:call-template name="get-path2project">
+      <xsl:with-param name="s">
+        <xsl:value-of select="processing-instruction('path2project')"/>
+      </xsl:with-param>
+    </xsl:call-template>
+  </xsl:param>
   <xsl:variable name="topic-id-anchor" select="/*/@id|/dita/*[1]/@id"/>
   
   <xsl:template match="*[contains(@class,' topic/topic ')]/*[contains(@class,' topic/title ')]">
