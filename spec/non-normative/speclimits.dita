@@ -2,13 +2,13 @@
 <!DOCTYPE concept PUBLIC "-//OASIS//DTD DITA Concept//EN" "concept.dtd">
 <concept id="speclimits" xml:lang="en-us">
   <title>Specialization design, customization, and the limits of specialization</title>
-  <shortdesc>(Non-normative) DITA specialization imposes certain constraints. An inherent challenge
+  <shortdesc>(Non-normative) DITA specialization imposes certain restrictions. An inherent challenge
     in designing DITA vocabulary modules and document types is understanding how to satisfy markup
-    requirements within those constraints and, when the requirements cannot be met by a design that
+    requirements within those restrictions and, when the requirements cannot be met by a design that
     fully conforms to the DITA architecture, how to create customized document types that diverge
     from the DITA standard as little as possible.</shortdesc>
   <conbody>
-    <p>DITA imposes the following structural constraints:<ul>
+    <p>DITA imposes the following structural restrictions:<ul>
         <li>All topics must have titles.</li>
         <li>Topic body content must be contained within a body element.</li>
         <li>Section elements cannot nest.</li>
@@ -23,8 +23,7 @@
       not conform to the DITA standard. To reduce the cost of producing conforming documents from
       non-conforming documents, custom document types should minimize the extent to which they
       diverge from the DITA standard.</p>
-    <p>Typical reasons for considering custom document types include the following:<ul
-        id="ul_b2f0b152-7793-42fb-a1b1-b8d9b61eeabc">
+    <p>Typical reasons for considering custom document types include the following:<ul>
         <li>Optimizing markup for authoring by excluding unwanted element types and attributes that
           are included in the OASIS-provided vocabulary modules</li>
         <li>Supporting legacy markup structures that are not consistent with DITA structural rules,
@@ -37,15 +36,13 @@
             <xmlelement>foreign</xmlelement> or <xmlelement>unknown</xmlelement> elements</li>
       </ul></p>
     <p>In many of these cases, it is possible to define document types that conform to the DITA
-      standard. These techniques should be explored fully before developing customized document
-        types.<draft-comment author="Kristen Eberlein" time="4 February 2014">Umm -- What
-        techniques? What should people explore?</draft-comment></p>
+      standard. Explore this fully before developing customized document types.</p>
     <section>
       <title>Optimizing document types for authoring</title>
       <p>The base DITA element types provide relaxed content models in order to avoid imposing
         unnecessary constraints on specializers. However, these open content models are often
         inappropriately open for authoring purposes, where authors are better served by more
-        constrained content models. To address this requirement, DITA provides two configuration
+        restrictive content models. To address this requirement, DITA provides two configuration
         mechanisms for defining and configuring document types: document type shells and constraint
         modules.</p>
       <p>Document type shells pull together sets of vocabulary and constraint modules in order to
@@ -68,36 +65,28 @@
       <p>If the markup requirements include content models that are <i>less</i> constrained than
         those defined by DITA, you have no choice but to define custom document types.</p>
       <p>Where interchange and interoperation with other DITA systems and information sets are
-        required, you must first transform non-conforming documents into conforming documents.
-        <!-- Bob Thomas: This xref target doesn't exist anywhere in the spec. Commenting it
-             out along with its dependent text. 08feb14-->
-        <!--, as
-        described below under <xref href="#speclimits/section_C974E62D1D4D4191BA03E1B9823EDFC7"
-          format="dita"/>--></p>
+        required, you must first transform non-conforming documents into conforming documents.  See
+          <xref href="#speclimits/customized-type-to-dita" format="dita"/>.</p>
     </section>
     <section>
       <title>Specialization design considerations</title>
       <p>Requirements for new markup often appear to be inconsistent or incompatible with DITA
         architectural rules or existing markup, especially when mapping existing non-DITA markup
         practice to DITA, where the existing markup may have used structures that cannot be directly
-        expressed in DITA. For example, you may need markup for a specialized form of list where the
-        details are not consistent with the base model for DITA lists.</p>
+        expressed in DITA. For example, you might need markup for a specialized form of list where
+        the details are not consistent with the base model for DITA lists.</p>
       <p>In this case you have two alternatives, one that conforms to DITA and one that does
         not.</p>
-      <ul id="ul_B275D2FEAE724D3E9E1CB19523A425CF">
-        <li id="li_D7739DE9355A49DBB49EFDD68A60EB0B">
-          <p>Specialize from more generic base elements or attributes.</p>
-        </li>
-        <li id="li_585E540B082A4697993B3D12E1B8E61B">
-          <p>Define non-conforming structures and map them to conforming DITA structures as
-            necessary for processing by DITA-aware processors or for interchange as conforming DITA
-            documents.</p>
-        </li>
+      <ul>
+        <li>Specialize from more generic base elements or attributes.</li>
+        <li>Define non-conforming structures and map them to conforming DITA structures as necessary
+          for processing by DITA-aware processors or for interchange as conforming DITA
+          documents.</li>
       </ul>
       <p>Specializing from more generic base elements, such as defining a list using specializations
         of <xmlelement>ph</xmlelement> or <xmlelement>p</xmlelement>, while technically conforming,
-        may still impede interchange of such documents because generic DITA processors will have no
-        way of knowing that what they see as a sequence of phrases or paragraphs or whatever is
+        might still impede interchange of such documents because generic DITA processors will have
+        no way of knowing that what they see as a sequence of phrases or paragraphs or whatever is
         really a list and should be rendered in a listy way. However, your documents will be
         reliably interchangeable with conforming DITA systems.</p>
       <p>Defining non-conforming markup structures means that the documents that use those
@@ -121,10 +110,10 @@
         use of DITA specialization from non-DITA base types does not produce DITA-conforming
         vocabularies.</p>
     </section>
-    <section id="section_B6453E6353204D55BA2A7B8E1C6D99E8">
+    <section>
       <title>Specialize from generic elements or attributes</title>
-      <p>Most DITA element types have relaxed content models that are specifically designed  to
-        allow a wide set of options when specializing from them. However, some DITA element types do
+      <p>Most DITA element types have relaxed content models that are specifically designed to allow
+        a wide set of options when specializing from them. However, some DITA element types do
         impose constraints that might not be acceptable or appropriate for a specific markup
         application. In this case, consider specializing from a more generic base element or
         attribute. </p>
@@ -201,7 +190,7 @@
             <dd>A generic, untitled, nestable container for content within sections</dd>
           </dlentry>
           <dlentry rev="DITA1.3 proposal-13023">
-            <dt><xmlelement>bodydiv</xmlelement></dt>
+            <dt><xmlelement>div</xmlelement></dt>
             <dd>A generic, untitled, nestable container for content within topic bodies or sections
             </dd>
           </dlentry>
@@ -222,7 +211,7 @@
       <p>Whenever possible, specialize from the element or attribute that is the closest semantic
         match.</p>
     </section>
-    <section>
+    <section id="customized-type-to-dita">
       <title>Map from a customized document type to DITA during preprocessing</title>
       <p>Specializations of elements or attributes might not be sufficient for some authoring
         requirements. In particular, specialization cannot split or rename attributes, and an
