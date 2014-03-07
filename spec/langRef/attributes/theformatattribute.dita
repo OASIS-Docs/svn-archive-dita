@@ -3,37 +3,39 @@
  "reference.dtd">
 <reference id="theformatattribute" xml:lang="en-us">
 <title>The <xmlatt>format</xmlatt> attribute</title>
-<shortdesc>The <xmlatt>format</xmlatt> attribute identifies the format of the resource being cross
-referenced. The processing default for <xmlatt>format</xmlatt> is <q>dita</q>. <ph
-conref="../../common/conref-attribute.dita#conref-attribute/may-inherit"/></shortdesc>
+<shortdesc><ph rev="DITA1.3 proposal-13107">The <xmlatt>format</xmlatt> attribute identifies the format of
+   the resource that is referenced.</ph>
+  <ph conref="../../common/conref-attribute.dita#conref-attribute/may-inherit"/></shortdesc>
 <refbody>
-<section><title>Using the <xmlatt>format</xmlatt> attribute</title><p>Possible values
-for this attribute include:</p><dl><dlentry>
+<section><p>The possible values for this attribute include the following:</p><dl><dlentry>
 <dt>dita</dt>
-<dd>The destination uses DITA topic markup or markup specialized from
-a DITA topic. Unless otherwise specified, the corresponding default
-type will be treated as &quot;topic.&quot;</dd>
+<dd>The destination uses DITA topic markup or markup specialized from a DITA topic. Unless otherwise
+      specified, the value for the <xmlatt>type</xmlatt> attribute will be treated as
+      &quot;topic&quot;.</dd>
 </dlentry><dlentry>
 <dt>html</dt>
 <dd>The format of the linked-to resource is HTML or XHTML.</dd>
 </dlentry><dlentry>
 <dt>pdf</dt>
-<dd>The format of the linked-to resource is PDF (opens a new window).</dd>
+<dd>The format of the linked-to resource is PDF. Processors should open a new window.</dd>
 </dlentry><dlentry>
 <dt>ditamap</dt>
-<dd>The linked-to resource is a DITA map. It represents the referenced
-hierarchy at the current point in the referencing map. References
-to other maps may occur at any point in a map, but because relationship
-tables are only valid as children of a map, referenced relationship
-tables are treated as children of the referencing map.<!--It represents a referenced hierarchy at a position within referencing
-hierarchy, and a referenced relationship table included outside the
-referencing hierarchy.--></dd>
+<dd>The linked-to resource is a DITA map. It represents the referenced hierarchy at the current
+      point in the referencing map. References to other maps can occur at any point in a map, but
+      because relationship tables are only valid as children of a map, referenced relationship
+      tables are treated as children of the referencing map.</dd>
 </dlentry><dlentry>
 <dt>(no value)</dt>
-<dd>Processors default to &quot;dita&quot;</dd>
-</dlentry></dl><p>For other formats, you can use the file extension
-without the &quot;.&quot; (for example, in a link to file &quot;readme.txt&quot;,
-use &quot;txt&quot; as the value).</p></section>
+ <dd rev="DITA1.3 proposal-13107">The processing default is used. The processing default for the
+       <xmlatt>format</xmlatt> attribute is determined by inspecting the value of the
+       <xmlatt>href</xmlatt> attribute. If the <xmlatt>href</xmlatt> attribute specifies a file
+      extension, the processing default for the <xmlatt>format</xmlatt> attribute is that extension,
+      after conversion to lower-case and with no leading period. The only exception to this is if
+      the extension is <q>xml</q>, in which case the default format is <q>dita</q>. If there is no
+      extension, but the <xmlatt>href</xmlatt> value is an absolute URI whose scheme is <q>http</q>
+      or <q>https</q>, then the processing default is <q>html</q>. In all other cases where no
+      extension is available, the processing default is <q>dita</q>.</dd>
+</dlentry></dl><p>For other formats, you can use the file extension without the &quot;.&quot;. For example, for a
+    cross reference or topic reference to a text file, specify <codeph>format="txt"</codeph>.</p></section>
 </refbody>
 </reference>
-
