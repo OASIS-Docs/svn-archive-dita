@@ -380,8 +380,42 @@ ORIGINAL CREATION DATE:
       </div>
     </div>
     <div>
-      <a:documentation> fig in lcProject </a:documentation>
+      <a:documentation> fig in lcProject </a:documentation>      
       <div>
+        <a:documentation>Long Name: Learning Client</a:documentation>
+        <!-- ((%title;)?,
+                         (%fig.cnt;)* ) -->
+        <define name="lcClient.content">
+          <optional>
+            <ref name="title"/>
+          </optional>
+          <zeroOrMore>
+            <ref name="fig.cnt"/>
+          </zeroOrMore>
+        </define>
+        <define name="lcClient.attributes">
+          <ref name="display-atts"/>
+          <optional>
+            <attribute name="spectitle"/>
+          </optional>
+          <ref name="univ-atts"/>
+          <optional>
+            <attribute name="outputclass"/>
+          </optional>
+        </define>
+        <define name="lcClient.element">
+          <element name="lcClient" dita:longName="Learning Client">
+            <a:documentation><![CDATA[The <lcPlanTitle> provides a title for this plan. ]]></a:documentation>
+            <ref name="lcClient.attlist"/>
+            <ref name="lcClient.content"/>
+          </element>
+        </define>
+        <define name="lcClient.attlist" combine="interleave">
+          <ref name="lcClient.attributes"/>
+        </define>
+      </div>
+      <div>
+        <a:documentation>Long Name: Learning Plan Title</a:documentation>
         <define name="lcPlanTitle.content">
           <optional>
             <ref name="title"/>
