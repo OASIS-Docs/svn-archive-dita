@@ -28,26 +28,25 @@
     href="../map-b/map-b.ditamap"
     processing-role="resource-only"
   />
-  ...
+  &lt;!-- ... -->
 &lt;/map></codeblock>
-  <p>In this example, the map document <filepath>map-b.ditamap</filepath> is not a submap of Map A,
-   it is a peer map. </p>
+  <p>In this example, <filepath>map-b.ditamap</filepath> is not a submap of Map A; it is a peer
+      map.</p>
   <p>Conforming DITA processors are not required to support the resolution of or delivery of key
-   references to peer maps. Note, however, that the general implication of peer scope is that the
-   peer resources are all available in the same processing or management context. This means that
-   processors always have the potential to resolve peer key references when the peer resources are
-   in fact managed together. There may, of course, be performance, scale, and user interface
-   challenges in implementing such systems, but the fundamental ability to resolve any given
-   reference is ensured when the source files are physically accessible. That is, given a
-   correctly-specified reference to a peer map, if the map itself is accessible it must then be
-   possible to process that map in order to resolve keys defined by it, if it is also possible to
-   resolve keys in the map making the peer map reference.</p>
-  <p>Note also the inverse implication: if the peer resource is not available then it is necessarily
-   impossible to resolve the key reference. For that reason, processors must be prepared to provide
-   appropriate messages or other indicators when a peer resource cannot be resolved for a particular
-   processing purpose. Depending on how a given set of DITA resources is authored, managed, and
-   processed, peer resources may be resolvable or not at different points in the content's life
-   cycle.</p>
+      references to peer maps. Note, however, that the general implication of peer scope is that the
+      peer resources are all available in the same processing or management context. This means that
+      processors always have the potential to resolve peer key references when the peer resources
+      are in fact managed together. There may, of course, be performance, scale, and user interface
+      challenges in implementing such systems, but the fundamental ability to resolve any given
+      reference is ensured when the source files are physically accessible. That is, given a
+      correctly-specified reference to a peer map, if the map itself is accessible, it must then be
+      possible to process that map in order to resolve keys defined by it, if it is also possible to
+      resolve keys in the map making the peer map reference.</p>
+  <p>Note also the inverse implication: if the peer resource is not available, then it is impossible
+      to resolve the key reference. For that reason, processors should provide appropriate messages
+      when a peer resource cannot be resolved. Depending on how a set of DITA resources is authored,
+      managed, and processed, peer resources may be resolvable or not at different points in the
+      content life cycle.</p>
   <p>The referenced peer map may specify <xmlatt>keyscope</xmlatt> on its root element. In that case, the <xmlatt>keyscope</xmlatt>
    on the peer map is ignored for the purpose of resolving scoped key references from the
    referencing map. This avoids the need for processors to have access to or examine the peer map
