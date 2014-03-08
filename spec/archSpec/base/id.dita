@@ -3,51 +3,53 @@
  "concept.dtd">
 <concept id="id" xml:lang="en-us">
   <title>ID attribute</title>
-  <shortdesc>The DITA identity attribute provides a mechanism for identifying content for linking. </shortdesc>
+  <shortdesc>The <xmlatt>id</xmlatt> attribute assigns an identifier to DITA elements so that the
+    elements can be referenced.</shortdesc>
   <conbody>
-    <p>The <xmlatt>id</xmlatt> attribute assigns an identifier to DITA elements so the elements can be referenced.
-      The <xmlatt>id</xmlatt> attribute is available for most elements. The <xmlatt>id</xmlatt> attribute is required on some
-      elements. For a specific element to be referenced, it must have an <xmlatt>id</xmlatt> attribute with a valid
-      value, although entire maps and the first topic, only topic, or all direct-child topics
-      (depending on processing context) in a topic-containing document can be referenced without
-      using an ID. The requirements for the <xmlatt>id</xmlatt> attribute differ depending on whether it is used on a
-      topic element, a map element, or an element within a topic or map.</p>
-    <p>The <xmlatt>id</xmlatt> attributes for topic and map elements are true XML IDs and therefore <term
-        outputclass="RFC-2119" rev="terminology">MUST</term> be unique with respect to other XML IDs within the scope
-      of the XML document that contains the topic or map element. The <xmlatt>id</xmlatt> attribute for most other
-      elements within topics and maps are not declared to be XML IDs. This means that XML parsers do
-      not require that the values of those attributes be unique. All <xmlatt>id</xmlatt> attribute values <term
-        outputclass="RFC-2119" rev="terminology">MUST</term> be XML name tokens.</p>
-    <p>Within documents containing multiple topics, the IDs for all non-topic elements that have the
-      same nearest ancestor topic element <term outputclass="RFC-2119" rev="terminology">SHOULD</term> be unique with
-      respect to each other. The IDs for non-topic elements can be the
-      same as non-topic elements with different nearest ancestor topic elements.</p>
-    <note>Thus, within a single XML document containing multiple peer or nested topics, the IDs of
-      the non-topic elements only need to be unique within each topic without regard to the IDs of
-      elements within any ancestor or descendant topics.</note>
-    <p>The IDs of all elements within a map <term outputclass="RFC-2119" rev="terminology">SHOULD</term> be unique
-      within that map document. When two elements within a map have the same ID value, the first
-      element with a given ID value, in document order, <term outputclass="RFC-2119" rev="terminology">MUST</term> be
-      used as the target of any reference to that ID. </p>
+    <p> The <xmlatt>id</xmlatt> attribute is available for most elements. The <xmlatt>id</xmlatt>
+      attribute is required on some elements. For an element to be referenced, it must have an
+        <xmlatt>id</xmlatt> attribute with a valid value, although entire maps and the first topic,
+      only topic, or all direct-child topics (depending on processing context) in a topic-containing
+      document can be referenced without using an ID. The requirements for the <xmlatt>id</xmlatt>
+      attribute differ depending on whether it is used on a topic element, a map element, or an
+      element within a topic or map.</p>
+    <p>All values for the <xmlatt>id</xmlatt> attribute must be XML name tokens.</p>
+    <p>The <xmlatt>id</xmlatt> attributes for topic and map elements are true XML IDs; therefore,
+      they must be unique with respect to other XML IDs within the XML document that contains the
+      topic or map element. The <xmlatt>id</xmlatt> attribute for most other elements within topics
+      and maps are not declared to be XML IDs; this means that XML parsers do not require that the
+      values of those attributes be unique.</p>
+    <p>Within documents that contain multiple topics, the values of the <xmlatt>id</xmlatt>
+      attribute for all non-topic elements that have the same nearest-ancestor- topic element should
+      be unique with respect to each other. The values of the <xmlatt>id</xmlatt> attribute for
+      non-topic elements can be the same as non-topic elements with different nearest-ancestor-topic
+      elements. Therefore, within a single DITA document that contains multiple peer or nested
+      topics,  the values of the <xmlatt>id</xmlatt> attribute of the non-topic elements need only
+      to be unique within each topic.</p>
+    <p>Within a map document, the values of the <xmlatt>id</xmlatt> attributes for all elements
+      should be unique. When two elements within a map have the same value for the
+        <xmlatt>id</xmlatt> attribute, processors <term outputclass="RFC-2119" rev="terminology"
+        >MUST</term> resolve references to that ID to the first element with the given ID value in
+      document order.</p>
     <fig>
-      <title>ID requirements summary table</title>
+      <title>Summary of ID requirements</title>
       <simpletable frame="all">
         <sthead>
           <stentry>Element</stentry>
           <stentry>Attribute type</stentry>
           <stentry>Unique within</stentry>
-          <stentry>Required</stentry>
+          <stentry>Required?</stentry>
           <stentry>Value type</stentry>
         </sthead>
         <strow>
-          <stentry>map</stentry>
+          <stentry><xmlelement>map</xmlelement></stentry>
           <stentry>ID</stentry>
           <stentry>document</stentry>
           <stentry>No</stentry>
           <stentry>XML non-colonized name token</stentry>
         </strow>
         <strow>
-          <stentry>topic</stentry>
+          <stentry><xmlelement>topic</xmlelement></stentry>
           <stentry>ID</stentry>
           <stentry>document</stentry>
           <stentry>Yes</stentry>
