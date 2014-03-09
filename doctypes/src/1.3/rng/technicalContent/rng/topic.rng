@@ -2,10 +2,9 @@
 <?xml-model href="../../../checkShell.sch" schematypens="http://purl.oclc.org/dsdl/schematron"?>
 <?xml-model href="urn:oasis:names:tc:dita:rng:vocabularyModuleDesc.rng"
                          schematypens="http://relaxng.org/ns/structure/1.0"?>
-<grammar xmlns="http://relaxng.org/ns/structure/1.0"
-  xmlns:dita="http://dita.oasis-open.org/architecture/2005/"
-  xmlns:a="http://relaxng.org/ns/compatibility/annotations/1.0">
-   <moduleDesc xmlns="http://dita.oasis-open.org/architecture/2005/">
+<grammar xmlns="http://relaxng.org/ns/structure/1.0" xmlns:dita="http://dita.oasis-open.org/architecture/2005/" xmlns:a="http://relaxng.org/ns/compatibility/annotations/1.0"
+  xmlns:svg="http://www.w3.org/2000/svg">
+  <moduleDesc xmlns="http://dita.oasis-open.org/architecture/2005/">
     <moduleTitle>DITA Topic</moduleTitle>
     <headerComment>
 =============================================================
@@ -60,15 +59,17 @@ ORIGINAL CREATION DATE:
         <xsdShell>urn:oasis:names:tc:dita:rnc:topic.xsd</xsdShell>
       </shellPublicIds>
     </moduleMetadata>
-  </moduleDesc>  
-  <div><a:documentation>ROOT ELEMENT</a:documentation>
+  </moduleDesc>
+  <div>
+    <a:documentation>ROOT ELEMENT</a:documentation>
     <start>
       <ref name="topic.element"/>
     </start>
-  </div>  
-  <div><a:documentation>DOMAINS ATTRIBUTE</a:documentation>
+  </div>
+  <div>
+    <a:documentation>DOMAINS ATTRIBUTE</a:documentation>
     <define name="domains-att">
-      <attribute name="domains" 
+      <attribute name="domains"
         a:defaultValue="
         (topic topic)
         (topic abbrev-d)
@@ -78,49 +79,55 @@ ORIGINAL CREATION DATE:
         (topic pr-d)
         (topic relmgmt-d)
         (topic sw-d)
+        (topic svg-d)
         (topic ui-d)
         (topic ut-d)
         (topic xml-d)
         a(props deliveryTarget)
-        "/>
+        "
+      />
     </define>
   </div>
-    
-<div><a:documentation>INCLUDE MODULES</a:documentation>  
-  <include href="../../base/rng/topicMod.rng"/>
-  <include href="abbreviateDomainMod.rng"/>
-  <include href="../../base/rng/deliveryTargetAttDomain.rng"/>
-  <include href="../../base/rng/hazardstatementDomainMod.rng"/>
-  <include href="../../base/rng/highlightDomainMod.rng"/>
-  <include href="../../base/rng/indexingDomainMod.rng"/>
-  <include href="programmingDomainMod.rng"/>
-  <include href="releaseManagementDomainMod.rng"/>
-  <include href="softwareDomainMod.rng"/>
-  <include href="uiDomainMod.rng"/>
-  <include href="../../base/rng/utilitiesDomainMod.rng"/>
-  <include href="xmlDomainMod.rng"/>
-</div>
-<div><a:documentation>ID-DEFINING-ELEMENT OVERRIDES</a:documentation>
-  <define name="any">
-    <zeroOrMore>
-      <choice>
-        <ref name="idElements"/>
-        <element>
-          <anyName>
-            <except>
-              <name>topic</name>
-            </except>
-          </anyName>
-          <zeroOrMore>
-            <attribute>
-              <anyName/>
-            </attribute>
-          </zeroOrMore>
-          <ref name="any"/>
-        </element>
-        <text/>
-      </choice>
-    </zeroOrMore>
-  </define>
-</div>
+
+  <div>
+    <a:documentation>INCLUDE MODULES</a:documentation>
+    <include href="../../base/rng/topicMod.rng"/>
+    <include href="abbreviateDomainMod.rng"/>
+    <include href="../../base/rng/deliveryTargetAttDomain.rng"/>
+    <include href="../../base/rng/hazardstatementDomainMod.rng"/>
+    <include href="../../base/rng/highlightDomainMod.rng"/>
+    <include href="../../base/rng/indexingDomainMod.rng"/>
+    <include href="programmingDomainMod.rng"/>
+    <include href="releaseManagementDomainMod.rng"/>
+    <include href="softwareDomainMod.rng"/>
+    <include href="svgDomainMod.rng"/>
+    <include href="uiDomainMod.rng"/>
+    <include href="../../base/rng/utilitiesDomainMod.rng"/>
+    <include href="xmlDomainMod.rng"/>
+  </div>
+  <div>
+    <a:documentation>ID-DEFINING-ELEMENT OVERRIDES</a:documentation>
+    <define name="any">
+      <zeroOrMore>
+        <choice>
+          <ref name="idElements"/>
+          <element>
+            <anyName>
+              <except>
+                <name>topic</name>                
+                <nsName ns="http://www.w3.org/2000/svg"/>
+              </except>
+            </anyName>
+            <zeroOrMore>
+              <attribute>
+                <anyName/>
+              </attribute>
+            </zeroOrMore>
+            <ref name="any"/>
+          </element>
+          <text/>
+        </choice>
+      </zeroOrMore>
+    </define>
+  </div>
 </grammar>
