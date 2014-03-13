@@ -61,7 +61,9 @@ the same is true, with the following clarifications: <ul>
                 <xmlelement>ol</xmlelement> elements in that range.</li>
 </ul></li>
 </ul></section>
-<example><title>Example: reusing a set of list items</title><fig>
+<example id="example-reuse-li">
+      <title>Example: reusing a set of list items</title>
+      <fig>
         <title>List example: Source <filepath>topic.dita</filepath> with ids</title>
         <codeblock>&lt;topic id="x">
  	...
@@ -76,9 +78,10 @@ the same is true, with the following clarifications: <ul>
  	&lt;/body>
  &lt;/topic>
  </codeblock>
-      </fig><fig id="fig_C0AF6F23F1E74AF98540F736113DFFAB"><title>List example:
-Reusing topic with conrefs</title>
-<codeblock> &lt;topic id="y">
+      </fig>
+      <fig id="fig_C0AF6F23F1E74AF98540F736113DFFAB">
+        <title>List example: Reusing topic with conrefs</title>
+        <codeblock> &lt;topic id="y">
  	...
  	&lt;body>
  		&lt;ol>
@@ -89,9 +92,10 @@ Reusing topic with conrefs</title>
  	&lt;/body>
  &lt;/topic>
  </codeblock>
-</fig><fig id="fig_A79BE8A6869B4DFDAAFA2F55BC113AA1"><title>List example:
-Processed result of reusing topic</title>
-<codeblock> &lt;topic id="y">
+      </fig>
+      <fig id="fig_A79BE8A6869B4DFDAAFA2F55BC113AA1">
+        <title>List example: Processed result of reusing topic</title>
+        <codeblock> &lt;topic id="y">
  	...
  	&lt;body>
  		&lt;ol>
@@ -104,8 +108,11 @@ Processed result of reusing topic</title>
  	&lt;/body>
 &lt;/topic>
 </codeblock>
-</fig></example>
-<example><title>Example: Reusing a set of blocks</title><fig id="fig_7BB281DFE28F474BB9197BAE691B927C">
+      </fig>
+    </example>
+<example id="example-reuse-blocks">
+      <title>Example: Reusing a set of blocks</title>
+      <fig id="fig_7BB281DFE28F474BB9197BAE691B927C">
         <title>Block level example: Source <filepath>topic.dita</filepath> with ids</title>
         <codeblock>&lt;topic id="x">
  	...
@@ -122,17 +129,19 @@ Processed result of reusing topic</title>
  	&lt;/body&gt;
  &lt;/topic&gt;
  </codeblock>
-      </fig><fig id="fig_BF890E35527C41FBA93878660EFC1636"><title>Block
-level example: Reusing topic with conrefs</title>
-<codeblock> &lt;topic id="y"&gt;
+      </fig>
+      <fig id="fig_BF890E35527C41FBA93878660EFC1636">
+        <title>Block level example: Reusing topic with conrefs</title>
+        <codeblock> &lt;topic id="y"&gt;
  	...
  	&lt;body&gt;
  		&lt;p conref="topic.dita#x/p1" conrefend="topic.dita#x/p2"/&gt;
  	&lt;/body&gt;
  &lt;/topic&gt;</codeblock>
-</fig><fig id="fig_D257C3B1EE2B49DA85457B1753A8C79D"><title>Block
-level example: Processed result of reusing topic</title>
-<codeblock> &lt;topic id="y"&gt;
+      </fig>
+      <fig id="fig_D257C3B1EE2B49DA85457B1753A8C79D">
+        <title>Block level example: Processed result of reusing topic</title>
+        <codeblock> &lt;topic id="y"&gt;
  	...
  	&lt;body&gt;
     &lt;p&gt;First para&lt;/p&gt;
@@ -165,7 +174,7 @@ level example: Processed result of reusing topic</title>
         key name "config" is not defined, and the <xmlatt>conref</xmlatt> attribute itself is not
         present for fallback, the <xmlatt>conrefend</xmlatt> attribute is ignored.</p>
     </section>
-    <example>
+    <example id="conrefend-with-conkeyref">
       <title>Example: Combining <xmlatt>conrefend</xmlatt> with <xmlatt>conkeyref</xmlatt></title>
       <fig>
         <title>Defining and referencing a key with <xmlatt>conkeyref</xmlatt></title>
@@ -202,7 +211,8 @@ examples.dita:
           with the object represented by the key (the first topic in
             <filepath>examples.dita</filepath>), resulting in a range that ends with the object
             <codeph>examples.dita#examples/last</codeph>.</p>
-      </fig><fig>
+      </fig>
+      <fig>
         <title>Combining <xmlatt>conref</xmlatt>, <xmlatt>conkeyref</xmlatt>, and
             <xmlatt>conrefend</xmlatt></title>
         <p>When <xmlatt>conref</xmlatt>, <xmlatt>conkeyref</xmlatt>, and <xmlatt>conrefend</xmlatt>
@@ -222,48 +232,55 @@ examples.dita:
             will go from the list item with id="start" to the list item with id="end" within the
             topic <codeph>standardconfig.dita#config</codeph>.</li>
         </ul>
-      </fig></example>
-<section><title>Error conditions</title><p>When encountering  an error
-condition, an implementation may but need not issue an error message.</p><table>
-<tgroup cols="2"><colspec colname="col1" colnum="1" colwidth="1*"/>
-<colspec colname="col2" colnum="2" colwidth="1*"/>
-<thead>
-<row>
-<entry colname="col1">Condition or Issue</entry>
-<entry colname="col2">Result</entry>
-</row>
-</thead>
-<tbody>
-<row>
-<entry colname="col1">The <xmlatt>conref</xmlatt> attribute cannot be resolved in the target
-                document (the target element may have been removed or its id has changed). </entry>
-<entry colname="col2">The <xmlatt>conref</xmlatt> is ignored.</entry>
-</row>
-<row>
-<entry colname="col1">The <xmlatt>conrefend</xmlatt> attribute cannot be resolved in the target
-                document (the target element may have been removed or its id has changed).</entry>
-<entry colname="col2">Range cannot be resolved, optional recovery
-processes the result as a simple conref.</entry>
-</row>
-<row>
-<entry colname="col1">Start and end elements are not siblings in the
-target document.</entry>
-<entry colname="col2">If the start element exists, optional recovery
-processes the result as a simple conref. </entry>
-</row>
-<row>
-<entry colname="col1">End element occurs before the start element
-in the target document.</entry>
-<entry colname="col2">If the start element exists, optional recovery
-processes the result as a simple conref.</entry>
-</row>
-<row>
-<entry colname="col1">An element has a <xmlatt>conrefend</xmlatt> attribute but is missing the
-                  <xmlatt>conref</xmlatt> attribute.</entry>
-<entry colname="col2">No result.</entry>
-</row>
-</tbody>
-</tgroup>
-</table></section>
+      </fig>
+    </example>
+<section id="error-conditions">
+      <title>Error conditions</title>
+      <p>When encountering an error condition, an implementation may but need not issue an error
+        message.</p>
+      <table>
+        <tgroup cols="2">
+          <colspec colname="col1" colnum="1" colwidth="1*"/>
+          <colspec colname="col2" colnum="2" colwidth="1*"/>
+          <thead>
+            <row>
+              <entry colname="col1">Condition or Issue</entry>
+              <entry colname="col2">Result</entry>
+            </row>
+          </thead>
+          <tbody>
+            <row>
+              <entry colname="col1">The <xmlatt>conref</xmlatt> attribute cannot be resolved in the
+                target document (the target element may have been removed or its id has changed). </entry>
+              <entry colname="col2">The <xmlatt>conref</xmlatt> is ignored.</entry>
+            </row>
+            <row>
+              <entry colname="col1">The <xmlatt>conrefend</xmlatt> attribute cannot be resolved in
+                the target document (the target element may have been removed or its id has
+                changed).</entry>
+              <entry colname="col2">Range cannot be resolved, optional recovery processes the result
+                as a simple conref.</entry>
+            </row>
+            <row>
+              <entry colname="col1">Start and end elements are not siblings in the target
+                document.</entry>
+              <entry colname="col2">If the start element exists, optional recovery processes the
+                result as a simple conref. </entry>
+            </row>
+            <row>
+              <entry colname="col1">End element occurs before the start element in the target
+                document.</entry>
+              <entry colname="col2">If the start element exists, optional recovery processes the
+                result as a simple conref.</entry>
+            </row>
+            <row>
+              <entry colname="col1">An element has a <xmlatt>conrefend</xmlatt> attribute but is
+                missing the <xmlatt>conref</xmlatt> attribute.</entry>
+              <entry colname="col2">No result.</entry>
+            </row>
+          </tbody>
+        </tgroup>
+      </table>
+    </section>
 </refbody>
 </reference>
