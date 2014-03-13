@@ -7,50 +7,51 @@
     /></shortdesc>
   <conbody>
     <p>A DITA document type is defined by the following:</p>
-    <p><ul>
-        <li>The set of modules that are declared in the <xmlatt>domains</xmlatt> attribute of the
-          document root element</li>
-        <li>The values of the <xmlatt>class</xmlatt> attributes of all the elements in the
-          document</li>
-      </ul>If the <xmlatt>domains</xmlatt> attribute declares both structural and domain vocabulary
+    <ul>
+      <li>The set of modules that are declared in the <xmlatt>domains</xmlatt> attribute on the root
+        element of the document</li>
+      <li>The values of the <xmlatt>class</xmlatt> attributes of all the elements in the
+        document</li>
+    </ul>
+    <p>If the <xmlatt>domains</xmlatt> attribute declares both structural and domain vocabulary
       modules, then the <xmlatt>domains</xmlatt> attribute alone can serve to define the DITA
       document type. The information on the <xmlatt>domains</xmlatt> and <xmlatt>class</xmlatt>
       attributes is sufficient to implement all DITA-defined processing and constraint checking on
       documents (for example, determining if a referenced element in a content reference has a set
       of modules that are compatible with the modules that are used by the referencing element's
       document).</p>
-    <p>Thus, DITA does not require that conforming DITA documents have an associated DTD, XSD, <ph
-        rev="DITA1.3 proposal-13112">RELAX NG,</ph> or other formal document-type definition as long
-      as all required attributes are explicit in the document instances. However, most DITA
-      documents have an associated DTD, <ph rev="DITA1.3 proposal-13112">RELAX NG grammar,</ph> or
-      XML schema document. Such associated grammar documents enable validation using normal XML
-      processors; they also can provide default values for the <xmlatt>domains</xmlatt> and
-        <xmlatt>class</xmlatt> attributes. While the DITA specification only defines coding
-      requirements for DTDs, <ph rev="DITA1.3 proposal-13112">RELAX NG grammars,</ph> and XML schema
-      documents, conforming DITA documents <term outputclass="RFC-2119" rev="terminology">MAY</term> use other
-      document-type constraint languages, such as Schematron.</p>
-    <p>According to the coding requirements for DITA document types, a document type shells always
-      is implemented as a top-level file that only includes and configures vocabulary modules; a
+    <p>Thus, DITA does not require that conforming DITA documents have an associated document-type
+      definition as long as all required attributes are explicit in the document instances. However,
+      most DITA documents have an associated XML-schema document. Such documents enable validation
+      using normal XML processors; they also can provide default values for the
+        <xmlatt>domains</xmlatt> and <xmlatt>class</xmlatt> attributes. While the DITA specification
+      only defines coding requirements for DTD, <ph rev="DITA1.3 proposal-13112">RELAX NG,</ph> and
+      XML Schema documents, conforming DITA documents <term outputclass="RFC-2119" rev="terminology"
+        >MAY</term> use other document-type constraint languages, such as Schematron.</p>
+    <p>According to the coding requirements for DITA document types, a document type shell always is
+      implemented as a top-level file that only includes and configures vocabulary modules; a
       document type shell never directly defines new element or attribute types.</p>
     <p>Two document type shells define the same DITA document type if they integrate the same set of
       vocabulary and constraint modules. For example, a document type shell that is an unmodified
       copy of the OASIS-provided, document type shell for topic (<filepath>topic.dtd</filepath>,
         <filepath>topic.xsd</filepath><ph rev="DITA1.3 proposal-13112">,
           <filepath>topic.rng</filepath>, or <filepath>topic.rnc</filepath></ph>) defines the same
-      DITA document type as the original document type shell. However, the new document type shell
+      DITA document type as the original document-type shell. However, the new document type shell
       has the following differences:<ul>
         <li>It is a distinct file that is stored in a different location.</li>
         <li>(If it uses a system identifier) It has a distinct system identifier.</li>
         <li>(If it has a public identifier) It has a unique public identifier.</li>
       </ul></p>
-    <p>Document type shells that are not provided by OASIS <term outputclass="RFC-2119" rev="terminology" platform=""
-        >MUST</term> have a unique public identifier, if public identifiers are used. <term
-        outputclass="RFC-2119" rev="terminology">MUST NOT</term> indicate OASIS as the owner. The public identifier or
-      URN for such document type shell <term outputclass="RFC-2119" rev="terminology">SHOULD</term> reflect the owner
-      or creator of the document type shell. For example, if example.com creates a copy of the
-      document type shell for topic, an appropriate public identifier would be "-//example.com//DTD
-      DITA Topic//EN", where "example.com" is the owner identifier component of the public
-      identifier. An appropriate URN would be "urn:example.com:names:dita:xsd:topic.xsd".</p>
+    <p>Document type shells that are not provided by OASIS <term outputclass="RFC-2119"
+        rev="terminology" platform="">MUST</term> have a unique public identifier, if public
+      identifiers are used. Document type shells that are not provided by OASIS <term
+        outputclass="RFC-2119" rev="terminology">MUST NOT</term> indicate OASIS as the owner; the
+      public identifier or URN for such document type shell <term outputclass="RFC-2119"
+        rev="terminology">SHOULD</term> reflect the owner or creator of the document type shell. For
+      example, if example.com creates a copy of the document type shell for topic, an appropriate
+      public identifier would be "-//example.com//DTD DITA Topic//EN", where "example.com" is the
+      owner identifier component of the public identifier. An appropriate URN would be
+      "urn:example.com:names:dita:xsd:topic.xsd".</p>
     <note>The public or system identifier that is associated with a given document type shell is
       not, by itself, necessarily distinguishing. This is because two different document-type
       shells, owned by different owners, can define the same DITA document type as indicated by the
