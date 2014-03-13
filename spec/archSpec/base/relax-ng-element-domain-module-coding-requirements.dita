@@ -55,28 +55,40 @@
     model of the extended element in any grammar that includes the domain module.</p>
   </section>
   <section>
-   <title>Inclusion of foreign vocabularies</title>
-   <draft-comment author="Kristen Eberlein" time="15 February 2014">This section needs an additional
-    edit</draft-comment>
-   <p>In order to enable the generation of DTD- and XSD-based versions of the RELAX NG vocabulary,
-    domain modules that include foreign vocabularies using the <xmlelement>externalRef</xmlelement>
-    element <term outputclass="RFC-2119" rev="terminology">SHOULD</term> specify the attributes
-     <xmlatt>ditaarch:dtdSystemId</xmlatt> optionally, <xmlatt>ditaarch:dtdPublicId</xmlatt>, and
-     <xmlatt>ditaarch:xsdURI</xmlatt> and, if the schema is in a namespace, the
-     <xmlatt>ditaarch:xsdTargetNamespace</xmlatt> attribute. The
-     <xmlatt>ditaarch:dtdSystemId</xmlatt> attribute specifies the system ID URI to use for the
-    DTD-syntax version of the foreign vocabulary as it should be specified on the external
-    parameter-entity reference to the foreign vocabulary module in the generated DTD-syntax module.
-    The <xmlatt>ditaarch:dtdPublicId</xmlatt> attribute specifies the public ID or URN to use for
-    the DTD-syntax version of the foreign vocabulary as it should be specified on the external
-    parameter-entity reference to the foreign vocabulary module in the generated DTD-syntax module.
-    The <xmlatt>ditaarch:xsdURI</xmlatt> attribute specifies the URI reference as it should be
-    specified on the XSD <xmlelement>import</xmlelement> element or the
-     <xmlatt>schemalLocation</xmlatt> attribute on the <xmlelement>include</xmlelement> element in
-    the generated XSD-syntax module. The <xmlatt>ditaarch:xsdTargetNamespace</xmlatt> attribute
-    specifies the namespace that the the XSD schema targets.</p>
-   <p outputclass="example">For
-        example:<codeblock>...
+      <title>Inclusion of foreign vocabularies</title>
+      <p>In order to enable the generation of DTD- and XSD-based versions of the RELAX NG
+        vocabulary, domain modules that include foreign vocabularies by using the
+          <xmlelement>externalRef</xmlelement> element <term outputclass="RFC-2119"
+          rev="terminology">SHOULD</term> specify the following attributes:</p>
+      <dl>
+        <dlentry>
+          <dt><xmlatt>ditaarch:dtdSystemId</xmlatt></dt>
+          <dd>(DTD; optional) Specifies the system ID URI as it should be specified on the external
+            parameter-entity reference to the foreign vocabulary module</dd>
+        </dlentry>
+        <dlentry>
+          <dt><xmlatt>ditaarch:dtdPublicId</xmlatt></dt>
+          <dd>(DTD) Specifies the public ID or URN as it should be specified on the external
+            parameter-entity reference to the foreign vocabulary module</dd>
+        </dlentry>
+        <dlentry>
+          <dt><xmlatt>ditaarch:xsdURI</xmlatt></dt>
+          <dd>(XSD) Specifies the URI reference as it should be specified on the
+              <xmlatt>schemalLocation</xmlatt> attribute on the <xmlelement>import</xmlelement>
+            element or <xmlelement>include</xmlelement> element</dd>
+        </dlentry>
+        <dlentry>
+          <dt><xmlatt>ditaarch:xsdTargetNamespace</xmlatt></dt>
+          <dd>(XSD; required when the Schema targets a namespace) Specifies the namespace that the
+            XML Schema targets</dd>
+        </dlentry>
+      </dl>
+    </section>
+    <example>
+      <title>Example: RELAX NG code that includes a foreign vocabulary</title>
+      <p>The following code example illustrates markup in a RELAX NG vocabulary module that enables
+        the generation of DTD and XSD-based modules.</p>
+      <codeblock>
     &lt;div>&lt;a:documentation>LONG NAME: RNG Grammar Container&lt;/a:documentation>
       &lt;define name="rng_grammar.content">
         &lt;zeroOrMore>
@@ -93,7 +105,7 @@
         &lt;/zeroOrMore>
       &lt;/define>
     &lt;/div>
-...</codeblock></p>
-  </section>
+</codeblock>
+    </example>
  </conbody>
 </concept>
