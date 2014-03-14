@@ -45,15 +45,9 @@
   </xsl:template>
   
   <xsl:template mode="merge-grammar" match="rng:externalRef">
-    <xsl:variable name="doc" select="document(@href)" as="document-node()?"/>
-    <xsl:choose>
-      <xsl:when test="not($doc)">
-        <xsl:message> + [ERROR] rng:externalRef: Failed to resolve reference to @href value "<xsl:value-of select="@href"/>"</xsl:message>
-      </xsl:when>
-      <xsl:otherwise>
-        <xsl:apply-templates select="/rng:grammar/rng:start" mode="#current"/>
-      </xsl:otherwise>
-    </xsl:choose>
+    <!-- externalRefs are ignored for the purpose of generating the result
+         DITA DTDs.
+      -->
   </xsl:template>
   
   <xsl:template mode="merge-grammar" match="rng:div">

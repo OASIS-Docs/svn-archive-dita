@@ -98,7 +98,9 @@
     </xsl:if>
 
     <xsl:if test="$moduleType = 'attributedomain'">
-
+      <xsl:if test="$doDebug">
+        <xsl:message> + [DEBUG] entityFile: module is an attribute domain, applying templates in mode generate-parment-decl-from-define...</xsl:message>
+      </xsl:if>
       <xsl:apply-templates 
         select="/*/rng:define[starts-with(@name, $domainPrefix)]" 
         mode="generate-parment-decl-from-define">

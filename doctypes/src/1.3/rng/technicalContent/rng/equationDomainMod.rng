@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<grammar xmlns="http://relaxng.org/ns/structure/1.0" 
+<grammar xmlns="http://relaxng.org/ns/structure/1.0"
   xmlns:a="http://relaxng.org/ns/compatibility/annotations/1.0"
   xmlns:dita="http://dita.oasis-open.org/architecture/2005/"
   datatypeLibrary="http://www.w3.org/2001/XMLSchema-datatypes">
@@ -73,17 +73,15 @@ Copyright (c) OASIS Open 2014
   <div>
     <a:documentation>COMMON CONTENT MODEL PATTERNS</a:documentation>
     <define name="equation.cnt">
-      <zeroOrMore>
-        <choice>
-          <ref name="ph.cnt"/>
-          <ref name="text"/>
-        </choice>
-      </zeroOrMore>
+      <choice>
+        <ref name="ph.cnt"/>
+      </choice>
     </define>
   </div>
   <div>
     <a:documentation>ELEMENT TYPE DECLARATIONS</a:documentation>
-    <div><a:documentation>LONG NAME: Inline equation</a:documentation>
+    <div>
+      <a:documentation>LONG NAME: Inline equation</a:documentation>
       <define name="equation-inline.content">
         <zeroOrMore>
           <ref name="equation.cnt"/>
@@ -96,23 +94,14 @@ Copyright (c) OASIS Open 2014
         </optional>
       </define>
       <define name="equation-inline.element">
-        <element name="equation-inline" dita:longName="Inline equation"
-          dita:since="1.3"
-          >
-          <a:documentation>
-        The Inline Equation element (&lt;equation-inline&gt;) represents an
-        equation that is intended to be rendered inline with its surrounding
-        content. Inline equations may be rendered as inline or block and may
-        or may not be numbered.
-        
-        The equation content may be represented in any number of ways,
-        including embedded MathML using the &lt;mathml&gt; specialization of
-        &lt;foreign&gt;, a reference to an image, inline TeX markup,
-        or any other way that an equation might be defined.
-        
-        The equation may include alternative forms, such as both a MathML
-        version and an image.
-      </a:documentation>
+        <element name="equation-inline" dita:longName="Inline equation" dita:since="1.3">
+          <a:documentation> The Inline Equation element (&lt;equation-inline&gt;) represents an
+            equation that is intended to be rendered inline with its surrounding content. Inline
+            equations may be rendered as inline or block and may or may not be numbered. The
+            equation content may be represented in any number of ways, including embedded MathML
+            using the &lt;mathml&gt; specialization of &lt;foreign&gt;, a reference to an image,
+            inline TeX markup, or any other way that an equation might be defined. The equation may
+            include alternative forms, such as both a MathML version and an image. </a:documentation>
           <ref name="equation-inline.content"/>
           <ref name="equation-inline.attlist"/>
         </element>
@@ -121,11 +110,13 @@ Copyright (c) OASIS Open 2014
         <ref name="equation-inline.attributes"/>
       </define>
     </div>
-    <div><a:documentation>LONG NAME: Block equation</a:documentation>
+    <div>
+      <a:documentation>LONG NAME: Block equation</a:documentation>
       <define name="equation-block.content">
         <zeroOrMore>
-          <text/>
-          <ref name="equation.cnt"/>
+          <choice>
+            <ref name="equation.cnt"/>
+          </choice>
         </zeroOrMore>
       </define>
       <define name="equation-block.attributes">
@@ -135,22 +126,13 @@ Copyright (c) OASIS Open 2014
         </optional>
       </define>
       <define name="equation-block.element">
-        <element name="equation-block" dita:longName="Block equation"
-          dita:since="1.3"
-          >
-          <a:documentation>
-        The Block Equation element (&lt;equation-block&gt;) represents an
-        equation that occurs in a DITA block context. Block equations
-        may be numbered.
-        
-        The equation content may be represented in any number of ways,
-        including embedded MathML using the &lt;mathml&gt; specialization of
-        &lt;foreign&gt;, a reference to an image, inline TeX markup,
-        or any other way that an equation might be defined.
-        
-        The equation may include alternative forms, such as both a MathML
-        version and an image.
-      </a:documentation>
+        <element name="equation-block" dita:longName="Block equation" dita:since="1.3">
+          <a:documentation> The Block Equation element (&lt;equation-block&gt;) represents an
+            equation that occurs in a DITA block context. Block equations may be numbered. The
+            equation content may be represented in any number of ways, including embedded MathML
+            using the &lt;mathml&gt; specialization of &lt;foreign&gt;, a reference to an image,
+            inline TeX markup, or any other way that an equation might be defined. The equation may
+            include alternative forms, such as both a MathML version and an image. </a:documentation>
           <ref name="equation-block.content"/>
           <ref name="equation-block.attlist"/>
         </element>
@@ -159,7 +141,8 @@ Copyright (c) OASIS Open 2014
         <ref name="equation-block.attributes"/>
       </define>
     </div>
-    <div><a:documentation>LONG NAME: Equation figure</a:documentation>
+    <div>
+      <a:documentation>LONG NAME: Equation figure</a:documentation>
       <define name="equation-figure.content">
         <optional>
           <ref name="title"/>
@@ -185,33 +168,22 @@ Copyright (c) OASIS Open 2014
         </optional>
       </define>
       <define name="equation-figure.element">
-        <element name="equation-figure" dita:longName="Equation figure"
-          dita:since="1.3"
-          >
-          <a:documentation>
-        The Equation Figure element (&lt;equation-figure&gt;) represents an
-        equation that may have a title or a description and that may be
-        numbered. When equation figures are numbered they are often numbered separately
-        from figures. Note that block and inline equations may also be numbered.
-        The equation figure element is intended for equations that are not part of
-        the rhetorical flow of a document but that are presented either out of line
-        or otherwise need a title or description.
-        
-        Equation figures that are simply a single equation plus, optionally, a
-        title or description, may use the &lt;mathml&gt; element directly. When
-        the display equation content is more complicated, it should use
-        &gt;equation-block&gt; to clearly distinguish
-        the equation content from non-equation content, such as paragraphs that
-        provide commentary on the equations within the display equation.
-        
-        The equation content may be represented in any number of ways,
-        including embedded MathML using the &lt;mathml&gt; specialization of
-        &lt;foreign&gt;, a reference to an image, inline TeX markup,
-        or any other way that an equation might be defined.
-        
-        The equation may include alternative forms, such as both a MathML
-        version and an image.
-      </a:documentation>
+        <element name="equation-figure" dita:longName="Equation figure" dita:since="1.3">
+          <a:documentation> The Equation Figure element (&lt;equation-figure&gt;) represents an
+            equation that may have a title or a description and that may be numbered. When equation
+            figures are numbered they are often numbered separately from figures. Note that block
+            and inline equations may also be numbered. The equation figure element is intended for
+            equations that are not part of the rhetorical flow of a document but that are presented
+            either out of line or otherwise need a title or description. Equation figures that are
+            simply a single equation plus, optionally, a title or description, may use the
+            &lt;mathml&gt; element directly. When the display equation content is more complicated,
+            it should use &gt;equation-block&gt; to clearly distinguish the equation content from
+            non-equation content, such as paragraphs that provide commentary on the equations within
+            the display equation. The equation content may be represented in any number of ways,
+            including embedded MathML using the &lt;mathml&gt; specialization of &lt;foreign&gt;, a
+            reference to an image, inline TeX markup, or any other way that an equation might be
+            defined. The equation may include alternative forms, such as both a MathML version and
+            an image. </a:documentation>
           <ref name="equation-figure.content"/>
           <ref name="equation-figure.attlist"/>
         </element>

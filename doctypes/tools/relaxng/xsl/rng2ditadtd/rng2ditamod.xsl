@@ -318,7 +318,7 @@
 >
 
 ]]></xsl:text>
-  </xsl:template>
+  </xsl:template> 
   
   <!--================================
       Mode element-name-entities
@@ -483,8 +483,10 @@
       select="matches(@name, '-atts|attribute|\.att') or .//rng:attribute"
     />
     
-<!--    <xsl:message> + [DEBUG] generate-parment-decl-from-define: name="<xsl:value-of select="@name"/>"</xsl:message>
--->
+    <xsl:if test="$doDebug">
+      <xsl:message> + [DEBUG] generate-parment-decl-from-define: name="<xsl:value-of select="@name"/>"</xsl:message>
+      <xsl:message> + [DEBUG]   generate-parment-decl-from-define: isAttSet="<xsl:value-of select="$isAttSet"/>"</xsl:message>
+    </xsl:if>
     <xsl:text>&lt;!ENTITY % </xsl:text>
     <xsl:value-of select="@name" />
     <xsl:text>&#x0a;</xsl:text>
@@ -495,8 +497,11 @@
     <xsl:if test="$addparen">
       <xsl:text>(</xsl:text>
     </xsl:if>
+    <xsl:if test="$doDebug">
+      <xsl:message> + [DEBUG]   generate-parment-decl-from-define: Applying templates in mode element-decls</xsl:message>
+    </xsl:if>
     <xsl:apply-templates mode="element-decls">
-      <xsl:with-param name="indent" 
+        <xsl:with-param name="indent" 
         select="if ($addparen) then $indent + 2 else $indent + 1" 
         as="xs:integer" 
         tunnel="yes"
@@ -790,6 +795,9 @@
       >
 
       -->
+    <xsl:if test="$doDebug">
+      <xsl:message> + [DEBUG] element-decls: attribute "<xsl:value-of select="@name"/>"</xsl:message>
+    </xsl:if>
     <xsl:variable name="attributePos">
       <xsl:number level="any" from="rng:define"        
         count="rng:define/rng:attribute | 
@@ -806,7 +814,7 @@
     <xsl:text>&#x0a;</xsl:text>
     <xsl:value-of select="str:indent(26)"/>
     <xsl:choose>
-      <xsl:when test="not(node())">
+      <xsl:when test="not(rng:*)">
         <xsl:text>CDATA</xsl:text>
       </xsl:when>
       <xsl:when test="count(node())=1 and rng:value">

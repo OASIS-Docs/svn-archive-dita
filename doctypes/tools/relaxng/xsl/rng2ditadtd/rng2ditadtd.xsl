@@ -101,6 +101,7 @@
     select="lower-case($usePublicIDsInShell) = ('yes', 'true', '1')"
   />
   
+  
   <!-- NOTE: The primary output of this transform is an XML 
        manifest file that lists all input files and their
        corresponding outputs.
@@ -149,9 +150,9 @@
     />
     <xsl:variable name="shellDocs" as="document-node()*"
       select="for $doc in $rngDocs 
-      return if (not(matches(string(document-uri($doc)), '.+Mod.rng')))
-      then $doc
-      else ()
+      return if (local:isShellGrammar($doc))
+                then $doc
+                else ()
       "
     />
     <xsl:variable name="moduleDocs" as="document-node()*"
@@ -404,18 +405,17 @@
     <!-- Generate the .ent file: -->
     <!-- NOTE: Not all base modules have .ent files -->
     <xsl:if test="
-      $moduleShortName != 
+      not($moduleShortName = 
       ('tblDecl', 
        'metaDecl', 
-       'map')"
+       'map'))"
       >    
       <xsl:if test="$doDebug">
         <xsl:message> + [DEBUG] processModules: Applying templates in mode entityFile to generate "<xsl:value-of select="$entResultUrl"/>"</xsl:message>
       </xsl:if>
       <xsl:result-document href="{$entResultUrl}" format="dtd">
-        <xsl:apply-templates mode="entityFile">
-          </xsl:apply-templates>
-        </xsl:result-document>
+        <xsl:apply-templates mode="entityFile"/>        
+      </xsl:result-document>
     </xsl:if>
     <!-- Generate the .mod file: NOTE: Attribute modules only have .ent files -->
     <xsl:if test="$moduleType != 'attributedomain'">
@@ -460,6 +460,26 @@
       -->
     <xsl:apply-templates mode="#current"/>
   </xsl:template>
+  
+  <xsl:function name="local:isShellGrammar" as="xs:boolean">
+    <xsl:param name="doc" as="document-node()"/>
+    
+    <!-- NOTE: For now ignoring ditaval.rng as it is a special case.
+         Will need to handle it specially at some point. Or not.
+      -->
+    <xsl:variable name="result" as="xs:boolean"
+      select="
+      not(matches(string(document-uri($doc)), '.+Mod.rng')) and
+      not(matches(string(document-uri($doc)), '.+Proxy.rng')) and
+      not(contains(document-uri($doc), '/ditaval.rng')) and
+      not(contains(document-uri($doc), '/svg/')) and
+      not(contains(document-uri($doc), '/mathml')) and
+      not(ends-with(document-uri($doc), 'rngGrammarSimple.rng')) and
+      not(ends-with(document-uri($doc), 'rngGrammarFull.rng'))
+      "
+    />
+    <xsl:sequence select="$result"/>
+  </xsl:function>
   
   <xsl:template name="reportParameters">
 <xsl:message> + [INFO] Parameters:

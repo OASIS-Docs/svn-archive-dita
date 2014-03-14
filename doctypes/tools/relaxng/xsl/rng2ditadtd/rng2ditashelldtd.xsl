@@ -155,8 +155,11 @@
 </xsl:text>
       </xsl:when>
     </xsl:choose>
+    <xsl:if test="$doDebug">
+      <xsl:message> + [DEBUG] dtdFile: grammar - moduleShortName="<xsl:sequence select="rngfunc:getModuleShortName(.)"/>"</xsl:message>
+    </xsl:if>
     <xsl:choose>
-      <!-- The base topic module is a special case in that it has no
+      <!-- The base topic and map modules are special cases in that they have no
            corresponding .ent file.
         -->
       <xsl:when test="count(*)=1 and rng:include">
@@ -657,12 +660,16 @@
     <xsl:variable name="entitySystemID" as="xs:string"
       select="replace(relpath:newFile($relpathFromShell, $entFilename), '/rng/', '/dtd/')"
     />
-    <!-- Special case the topic module, which does not have a topic.ent file like all the rest (it has
+    <!-- Special case the topic and map modules, which do not have a *.ent file like all the rest 
+         (topic has
          topicDefn.ent, which is included in the topic.mod file. It has to be included *after* 
          all the domain entity integration parameter entities so that those declarations will
          take precedence over those in topicDefn.ent.
       -->
-    <xsl:if test="$entityType != 'ent' or ($entityType = 'ent' and not($entityName = 'topic-dec'))">    
+    <xsl:if test="$entityType != 'ent' or 
+                  ($entityType = 'ent' and 
+                  not($entityName = 'topic-dec') and 
+                  not($entityName = 'map-dec'))">    
       <xsl:text>&#x0a;&lt;!ENTITY % </xsl:text><xsl:value-of select="$entityName" /><xsl:text>&#x0a;</xsl:text> 
       <xsl:value-of select="str:indent(2)"/>
       <xsl:choose>
@@ -839,8 +846,8 @@
         />
         <xsl:choose>
           <xsl:when test="$gatheredModule">
-            <xsl:if test="true() or $doDebug">
-<!--              <xsl:message> + [DEBUG] getReferencedModules: Found referenced module <xsl:value-of select="$gatheredModule/*/@origURI"/></xsl:message>-->
+            <xsl:if test="$doDebug">
+              <xsl:message> + [DEBUG] getReferencedModules: Found referenced module <xsl:value-of select="$gatheredModule/*/@origURI"/></xsl:message>
             </xsl:if>
             <xsl:sequence select="$gatheredModule"/>
             <xsl:apply-templates select="$gatheredModule/*" mode="#current">
