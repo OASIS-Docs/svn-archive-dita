@@ -15,50 +15,223 @@
  <conbody>
     <draft-comment author="Kristen Eberlein" time="7 February 2014">This needs a better short
       description.</draft-comment>
-  <example conref="../../common/conref-examples.dita#conref-examples/ditaval-specific-to-branch"/>
-  <example
-   conref="../../common/conref-examples.dita#conref-examples/mutltiple-ditavalref-create-multiple-branches"/>
-  <example>
-   <title>Example: Using <xmlelement>ditavalref</xmlelement> as a direct child of
-     <xmlelement>map</xmlelement></title>
-   <p>The following map is equivalent to processing all contents of the map with the conditions in
-    the <filepath>novice.ditaval</filepath> file. If additional conditions are provided externally
-    (for example, as a parameter to the publishing process), the global conditions take
-    precedence.</p>
-   <codeblock>&lt;map>
+    <example id="ditaval-specific-to-branch">
+      <title>Example: Using a single <xmlelement>ditavalref</xmlelement> element to supply filtering
+        conditions for a branch</title>
+      <p>Consider the following DITA map and the DITAVAL file that is referenced from a
+          <xmlelement>ditavalref</xmlelement> element:</p>
+      <fig id="fig_bcv_nhj_ln">
+        <title><filepath>input.ditamap:</filepath></title>
+        <codeblock>
+&lt;map>
+  &lt;topicref href="intro.dita"/>
+  &lt;topicref href="install.dita">
+    &lt;ditavalref href="novice.ditaval"/>
+    &lt;topicref href="do-stuff.dita"/>
+    &lt;topicref href="advanced-stuff.dita" audience="admin"/>
+    &lt;!-- more topics -->
+  &lt;/topicref>
+  &lt;!-- Several chapters worth of other material -->
+&lt;/map>
+</codeblock>
+      </fig>
+      <fig id="fig_b3v_nhj_ln">
+        <title>Contents of <filepath>novice.ditaval</filepath></title>
+        <codeblock>&lt;val>
+  &lt;prop att="audience" val="novice" action="include"/>
+  &lt;prop att="audience" val="admin" action="exclude"/>
+&lt;/val></codeblock>
+      </fig>
+      <p>When this content is published, the following processing occurs:<ul>
+          <li>The first topic (<filepath>intro.dita</filepath>) does not use any of the conditions
+            that are specified in <filepath>novice.ditaval</filepath>. It is published normally,
+            potentially using other DITAVAL conditions that are specified externally.</li>
+          <li>The second topic (<filepath>install.dita</filepath>) is filtered using any external
+            conditions; then it is filtered using the conditions that are specified in
+              <filepath>novice.ditaval</filepath>.</li>
+          <li>The third topic (<filepath>do-stuff.dita</filepath>) is filtered using any external
+            conditions; then it is filtered using the conditions that are specified in
+              <filepath>novice.ditaval</filepath>.</li>
+          <li>The fourth topicref (<filepath>advanced-stuff.dita</filepath>) is removed from the map
+            entirely, because it is filtered out with the conditions that are specified for the
+            branch.</li>
+        </ul></p>
+      <p>None of the resources that are filtered by <filepath>novice.ditaval</filepath> are renamed.
+        This ensures that external links to those topics are stable, regardless of whether the
+        DITAVAL is used.</p>
+    </example>
+    <example id="mutltiple-ditavalref-create-multiple-branches">
+      <title>Example: Using multiple <xmlelement>ditavalref</xmlelement> elements to create multiple
+        branch copies</title>
+      <p>Consider the following DITA map which contains a branch with three peer
+          <xmlelement>ditavalref</xmlelement> elements; two of the
+          <xmlelement>ditavalref</xmlelement> elements contain sub-elements that specify how
+        effective resource names are constructed:</p>
+      <fig id="fig_gmm_phj_ln">
+        <title><filepath>input.ditamap</filepath></title>
+        <codeblock>
+&lt;map>
+  &lt;topicref href="intro.dita"/>
+  <b>&lt;!-- Begining of installing branch --!></b>
+  &lt;topicref href="install.dita">
+    &lt;ditavalref href="win.ditaval"/>
+    &lt;ditavalref href="mac.ditaval">
+      &lt;ditavalmeta>&lt;dvr-resourceSuffix>apple&lt;/dvr-resourceSuffix>&lt;/ditavalmeta>
+    &lt;/ditavalref>
+    &lt;ditavalref href="linux.ditaval">
+      &lt;ditavalmeta>&lt;dvr-resourceSuffix>linux&lt;/dvr-resourceSuffix>&lt;/ditavalmeta>
+    &lt;/ditavalref>
+    &lt;topicref href="do-stuff.dita">
+      &lt;topicref href="mac-specific-stuff.dita" platform="mac"/>
+    &lt;/topicref>
+    <b>&lt;!-- End of installing branch --!></b>
+    &lt;topicref href="cleanup.dita"/>
+  &lt;/topicref>
+&lt;/map>
+</codeblock>
+      </fig>
+      <fig id="fig_fsm_phj_ln">
+        <title>Contents of <filepath>win.ditaval</filepath></title>
+        <codeblock>&lt;val>
+  &lt;prop att="platform" val="win" action="include"/>
+  &lt;prop att="platform" action="exclude"/>
+&lt;/val></codeblock>
+      </fig>
+      <!--<draft-comment author="Kristen Eberlein" time="8 February 2014">Jarno Elvirta suggests that we change the DITAVAL file to the following:<codeblock>&lt;val>
+  &lt;prop att="platform" val="win" action="include"/>
+  &lt;prop att="platform" action="exclude"/>
+&lt;/val></codeblock>He thinks that this would height the fact that everyone other than the one value is excluded. Same for the other DITAVAL files.</draft-comment><draft-comment author="robander" time="14 March 2014">Done, as suggested.</draft-comment>-->
+      <fig id="fig_dym_phj_ln">
+        <title>Contents of <filepath>mac.ditaval</filepath></title>
+        <codeblock>&lt;val>
+  &lt;prop att="platform" val="mac" action="include"/>
+  &lt;prop att="platform" action="exclude"/>
+&lt;/val></codeblock>
+      </fig>
+      <fig id="fig_d2n_phj_ln">
+        <title>Contents of <filepath>linux.ditaval</filepath></title>
+        <codeblock>&lt;val>
+  &lt;prop att="platform" val="linux" action="include"/>
+  &lt;prop att="platform" action="exclude"/>
+&lt;/val></codeblock>
+      </fig>
+      <p>When a processor evaluates this markup, it results in three copies of the installing
+        branch. The following processing takes place:<ul>
+          <li>The first topic (<filepath>intro.dita</filepath>) is published normally, potentially
+            using other DITAVAL conditions that are specified externally.</li>
+          <li>The installing branch appears three times, once for each DITAVAL. The branches are
+            created as follows:<ul>
+              <li>The first branch uses the first DITAVAL file (<filepath>win.ditaval</filepath>).
+                Resources use their original names as specified in the map. The
+                  <filepath>mac-specific-stuff.dita</filepath> topic is removed. The resulting
+                branch, with indenting to show the hierarchy, matches the original without the mac
+                topic:
+                <codeblock>install.dita
+   do-stuff.dita
+     ...more topics and nested branches...
+   cleanup.dita
+</codeblock><!--<draft-comment author="Kristen Eberlein" time="5 February 2014">I think we need to explicate further why we are advocating the most common or default branch retains the original resource names. Why is this "typically best"?</draft-comment>--></li>
+              <li>The second branch uses the second DITAVAL file (<filepath>mac.ditaval</filepath>).
+                Resources are renamed based on the <xmlelement>dvr-resourceSuffix</xmlelement>
+                element. The <filepath>mac-specific-stuff.dita</filepath> topic is included. The
+                resulting branch, with indenting to show the hierarchy, is as follows:
+                <codeblock>install-apple.dita
+   do-stuff-apple.dita
+      mac-specific-stuff-apple.dita
+      ...more topics and nested branches...
+   cleanup-apple.dita
+</codeblock></li>
+              <li>The third branch uses the last DITAVAL file (<filepath>linux.ditaval</filepath>).
+                Resources are renamed based on the <xmlelement>dvr-resourceSuffix</xmlelement>
+                element. The <filepath>mac-specific-stuff.dita</filepath> topic is removed. The
+                resulting branch, with indenting to show the hierarchy, is as follows:
+                <codeblock>install-linux.dita
+   do-stuff-linux.dita
+     ...more topics and nested branches...
+   cleanup-linux.dita
+</codeblock></li>
+            </ul></li>
+        </ul></p>
+      <p>The example used three DITAVAL files to avoid triple maintenance of the installing branch
+        in a map; the following map is functionally equivalent, but it requires parallel maintenance
+        of each branch.</p>
+      <fig id="fig_akn_phj_ln">
+        <title><filepath>input.ditamap</filepath></title>
+        <codeblock>
+&lt;map>
+  &lt;topicref href="intro.dita"/>
+  <b>&lt;!-- Windows installing branch --></b>
+  &lt;topicref href="install.dita">
+    &lt;ditavalref href="win.ditaval"/>
+    &lt;topicref href="do-stuff.dita">
+      &lt;!-- more topics and nested branches -->
+    &lt;/topicref>
+    &lt;topicref href="cleanup.dita"/>
+  &lt;/topicref>
+  <b>&lt;!-- Mac installing branch --></b>
+  &lt;topicref href="install.dita">
+    &lt;ditavalref href="mac.ditaval">
+      &lt;ditavalmeta>&lt;dvr-resourceSuffix>apple&lt;/dvr-resourceSuffix>&lt;/ditavalmeta>
+    &lt;/ditavalref>
+    &lt;topicref href="do-stuff.dita">
+      &lt;topicref href="mac-specific-stuff.dita" platform="mac"/>
+      &lt;!-- more topics and nested branches -->
+    &lt;/topicref>
+    &lt;topicref href="cleanup.dita"/>
+  &lt;/topicref>
+  <b>&lt;!-- Linux installing branch --></b>
+  &lt;topicref href="install.dita">
+    &lt;ditavalref href="linux.ditaval"/>
+    &lt;topicref href="do-stuff.dita">
+      &lt;!-- more topics and nested branches -->
+    &lt;/topicref>
+    &lt;topicref href="cleanup.dita"/>
+  &lt;/topicref>
+  &lt;!-- Several chapters worth of other material -->
+&lt;/map></codeblock>
+      </fig>
+    </example>
+  <example id="ditavalref-as-child-of-map">
+      <title>Example: Using <xmlelement>ditavalref</xmlelement> as a direct child of
+          <xmlelement>map</xmlelement></title>
+      <p>The following map is equivalent to processing all contents of the map with the conditions
+        in the <filepath>novice.ditaval</filepath> file. If additional conditions are provided
+        externally (for example, as a parameter to the publishing process), the global conditions
+        take precedence.</p>
+      <codeblock>&lt;map>
   &lt;title>Sample map&lt;/title>
   &lt;ditavalref href="novice.ditaval"/>
   &lt;!-- lots of content -->
 &lt;/map></codeblock>
-  </example>
-  <example>
-   <title>Example: Using <xmlelement>ditavalref</xmlelement> in a reference to a map</title>
-   <p>Similarly, in the following example, <filepath>other.ditamap</filepath> is pulled into another
-    map. The <xmlelement>ditavalref</xmlelement> indicates that all of the content in
-     <filepath>other.ditamap</filepath> should be filtered using the conditions in
-     <filepath>some.ditaval</filepath>.</p>
-   <fig>
-    <title>Map fragment</title>
-    <codeblock>&lt;topicref href="parent.dita">
+    </example>
+  <example id="ditavalref-in-reference-to-map">
+      <title>Example: Using <xmlelement>ditavalref</xmlelement> in a reference to a map</title>
+      <p>Similarly, in the following example, <filepath>other.ditamap</filepath> is pulled into
+        another map. The <xmlelement>ditavalref</xmlelement> indicates that all of the content in
+          <filepath>other.ditamap</filepath> should be filtered using the conditions in
+          <filepath>some.ditaval</filepath>.</p>
+      <fig>
+        <title>Map fragment</title>
+        <codeblock>&lt;topicref href="parent.dita">
   &lt;topicref href="other.ditamap" format="ditamap">
     &lt;ditavalref href="some.ditaval"/>
   &lt;/topicref>
 &lt;/topicref></codeblock>
-   </fig>
-   <fig>
-    <title>Contents of <filepath>other.ditamap</filepath></title>
-    <codeblock>
+      </fig>
+      <fig>
+        <title>Contents of <filepath>other.ditamap</filepath></title>
+        <codeblock>
 &lt;map>
   &lt;topicref href="nestedTopic1.dita">
     &lt;topicref href="nestedTopic2.dita"/>
   &lt;/topicref>
   &lt;topicref href="nestedTopic3.dita"/>
 &lt;/map></codeblock>
-   </fig>
-   <p>This markup is functionally equivalent to applying the conditions in
-     <filepath>some.ditaval</filepath> to the topics that are referenced in the nested map. For the
-    purposes of filtering, it could be rewritten in the following way:
-     <codeblock>&lt;topicref href="parent.dita">
+      </fig>
+      <p>This markup is functionally equivalent to applying the conditions in
+          <filepath>some.ditaval</filepath> to the topics that are referenced in the nested map. For
+        the purposes of filtering, it could be rewritten in the following way:
+          <codeblock>&lt;topicref href="parent.dita">
   <b>&lt;topicref></b>
     &lt;ditavalref href="some.ditaval"/>
     &lt;topicref href="nestedTopic1.dita">
@@ -68,10 +241,50 @@
   <b>&lt;/topicref></b>
 &lt;/topicref>
 </codeblock><draft-comment
-     author="Kristen Eberlein" time="5 February 2014">@Robert, I think you've got an extra level of
-     <xmlelement>topicref</xmlelement> here. We need to remove the bolded content.</draft-comment></p>
-   <p>For the purposes of filtering, this map could also be rewritten
-    as:<codeblock>&lt;topicref href="parent.dita">
+          author="Kristen Eberlein" time="5 February 2014">@Robert, I think you've got an extra
+          level of <xmlelement>topicref</xmlelement> here. We need to remove the bolded
+          content.</draft-comment><draft-comment author="robander" time="14 March 2014">Not sure.
+          That was intentional. It's part of the gray somewhat-underspecified-area around resolving
+          a map reference. The grouping is there to show that there was a scope to the referenced
+          map (scope in the general sense, not the keyscope sense). For example, consider this
+          modified starting
+            branch:<codeblock>&lt;topicref href="parent.dita">
+  &lt;topicref href="other.ditamap" format="ditamap">
+    &lt;ditavalref href="some.ditaval"/>
+  &lt;/topicref>
+  &lt;topicref href="wacky.ditamap"/>
+  &lt;topicref href="i-like-puffins.dita"/>
+&lt;/topicref></codeblock><p>In
+            that case, if the "other.ditamap" is resolved with no grouping element and with
+            ditavalref at the same level as the map reference, you get this -- which suddenly
+            applies "some.ditaval" to the contents of wacky.ditamap and
+            i-like-puffins.dita:</p><codeblock>&lt;topicref href="parent.dita">
+    &lt;ditavalref href="some.ditaval"/>
+    &lt;topicref href="nestedTopic1.dita">
+      &lt;topicref href="nestedTopic2.dita"/>
+    &lt;/topicref>
+    &lt;topicref href="nestedTopic3.dita"/>
+    &lt;!-- contents of wacky.ditamap, now seem to be in the some.ditaval branch -->
+    &lt;topicref href="i-like-puffins.dita">
+      &lt;!-- This one is also filtered by some.ditaval -->
+    &lt;/topicref>
+&lt;/topicref></codeblock><p>If
+            we maintain that extra grouping element, then the original intent is
+          preserved:</p><codeblock>&lt;topicref href="parent.dita">
+  &lt;topicref>
+    &lt;ditavalref href="some.ditaval"/>
+    &lt;topicref href="nestedTopic1.dita">
+      &lt;topicref href="nestedTopic2.dita"/>
+    &lt;/topicref>
+    &lt;topicref href="nestedTopic3.dita"/>
+  &lt;/topicref>
+  &lt;!-- contents of wacky.ditamap, outside the some.ditaval branch -->
+  &lt;topicref href="i-like-puffins.dita">
+    &lt;!-- This one is not in the filtered branch -->
+  &lt;/topicref>
+&lt;/topicref></codeblock></draft-comment></p>
+      <p>For the purposes of filtering, this map could also be rewritten
+        as:<codeblock>&lt;topicref href="parent.dita">
   &lt;topicref href="nestedTopic1.dita">
     &lt;ditavalref href="some.ditaval"/>
     &lt;topicref href="nestedTopic2.dita"/>
@@ -81,11 +294,11 @@
   &lt;/topicref>
 &lt;/topicref>
 </codeblock></p>
-  </example>
-  <example>
-   <title>Example: Using <xmlelement>ditavalref</xmlelement> within a branch that already uses
-     <xmlelement>ditavalref</xmlelement></title>
-   <p>In the following map fragment, a set of operating system conditions applies to installation
+    </example>
+  <example id="ditavalref-in-branch-with-ditavalref">
+      <title>Example: Using <xmlelement>ditavalref</xmlelement> within a branch that already uses
+          <xmlelement>ditavalref</xmlelement></title>
+      <p>In the following map fragment, a set of operating system conditions applies to installation
         instructions. Within that common branch, a subset of content applies to different
         audiences.<codeblock>&lt;topicref href="install.dita">
   &lt;ditavalref href="linux.ditaval"/>
@@ -110,57 +323,59 @@
   &lt;/topicref>
   <b>&lt;!-- End configuration sub-branch --></b>
 &lt;/topicref></codeblock></p>
-   <p>In this case, the effective map contains three instances of the branch. The branches are
-    filtered by operating system.</p>
-   <p><draft-comment author="robander">Need to verify that the order here is correct --
-     configure-mac-novice.dita vs configure-novice-mac.dita. Basic assumption is that the spec
-     should give one order, but that should also be verified.</draft-comment>Within each operating
-    system instance, the configuration sub-branch is repeated; it is filtered once for novice users
-    and then again for advanced users. As a result, there are actually six instances of the
-    configuration sub-branch:<ol>
-     <li>The first instance is filtered using the conditions in <filepath>linux.ditaval</filepath>
-      and <filepath>novice.ditaval</filepath>. For this instance, the resource
-       <filepath>configure.dita</filepath> is treated as the resource
-       <filepath>configure-novice.dita</filepath>. There is no renaming based on
-       <filepath>linux.ditaval</filepath>, and <filepath>novice.ditaval</filepath> adds the suffix
-      "novice". </li>
-     <li>The second instance is filtered using the conditions in <filepath>linux.ditaval</filepath>
-      and <filepath>advanced.ditaval</filepath>. For this instance, the resource
-       <filepath>configure.dita</filepath> is treated as the resource
-       <filepath>configure-admin.dita</filepath>. There is no renaming based on
-       <filepath>linux.ditaval</filepath>, and <filepath>advanced.ditaval</filepath> adds the suffix
-      "admin". </li>
-     <li>The third instance is filtered using the conditions in <filepath>mac.ditaval</filepath> and
-       <filepath>novice.ditaval</filepath>. For this instance, the resource
-       <filepath>configure.dita</filepath> is treated as the resource
-       <filepath>configure-mac-novice.dita</filepath>. The <filepath>mac.ditaval</filepath> resource
-      adds the suffix "mac", resulting in <filepath>configure-mac.dita</filepath>, and then
-       <filepath>novice.ditaval</filepath> adds the additional suffix "novice". </li>
-     <li>The fourth instance is filtered using the conditions in <filepath>mac.ditaval</filepath>
-      and <filepath>advanced.ditaval</filepath>. For this instance, the resource
-       <filepath>configure.dita</filepath> is treated as the resource
-       <filepath>configure-mac-admin.dita</filepath>. The <filepath>mac.ditaval</filepath> resource
-      adds the suffix "mac", resulting in <filepath>configure-mac.dita</filepath>, and then
-       <filepath>advanced.ditaval</filepath> adds the additional suffix "admin". </li>
-     <li>The fifth instance is filtered using the conditions in <filepath>win.ditaval</filepath> and
-       <filepath>novice.ditaval</filepath>. For this instance, the resource
-       <filepath>configure.dita</filepath> is treated as the resource
-       <filepath>configure-win-novice.dita</filepath>. The <filepath>win.ditaval</filepath> resource
-      adds the suffix "win", resulting in <filepath>configure-win.dita</filepath>, and then
-       <filepath>novice.ditaval</filepath> adds the additional suffix "novice". </li>
-     <li>The sixth instance is filtered using the conditions in <filepath>win.ditaval</filepath> and
-       <filepath>advanced.ditaval</filepath>. For this instance, the resource
-       <filepath>configure.dita</filepath> is treated as the resource
-       <filepath>configure-win-admin.dita</filepath>. The <filepath>win.ditaval</filepath> resource
-      adds the suffix "win", resulting in <filepath>configure-win.dita</filepath>, and then
-       <filepath>advanced.ditaval</filepath> adds the additional suffix "admin". </li>
-    </ol>
-   </p>
-  </example>
-  <example>
-   <title>Example: Multiple non-equivalent copies of the same file copied to the same name</title>
-   <p>The following map fragment contains several error conditions that result in name clashes:</p>
-   <codeblock>&lt;topicref href="a.dita" keys="a">
+      <p>In this case, the effective map contains three instances of the branch. The branches are
+        filtered by operating system.</p>
+      <p><draft-comment author="robander" time="1 February 2014">Need to verify that the order here
+          is correct: configure-mac-novice.dita vs configure-novice-mac.dita. Basic assumption is
+          that the spec should give one order, but that should also be
+        verified.</draft-comment>Within each operating system instance, the configuration sub-branch
+        is repeated; it is filtered once for novice users and then again for advanced users. As a
+        result, there are actually six instances of the configuration sub-branch:<ol>
+          <li>The first instance is filtered using the conditions in
+              <filepath>linux.ditaval</filepath> and <filepath>novice.ditaval</filepath>. For this
+            instance, the resource <filepath>configure.dita</filepath> is treated as the resource
+              <filepath>configure-novice.dita</filepath>. There is no renaming based on
+              <filepath>linux.ditaval</filepath>, and <filepath>novice.ditaval</filepath> adds the
+            suffix "novice". </li>
+          <li>The second instance is filtered using the conditions in
+              <filepath>linux.ditaval</filepath> and <filepath>advanced.ditaval</filepath>. For this
+            instance, the resource <filepath>configure.dita</filepath> is treated as the resource
+              <filepath>configure-admin.dita</filepath>. There is no renaming based on
+              <filepath>linux.ditaval</filepath>, and <filepath>advanced.ditaval</filepath> adds the
+            suffix "admin". </li>
+          <li>The third instance is filtered using the conditions in
+              <filepath>mac.ditaval</filepath> and <filepath>novice.ditaval</filepath>. For this
+            instance, the resource <filepath>configure.dita</filepath> is treated as the resource
+              <filepath>configure-mac-novice.dita</filepath>. The <filepath>mac.ditaval</filepath>
+            resource adds the suffix "mac", resulting in <filepath>configure-mac.dita</filepath>,
+            and then <filepath>novice.ditaval</filepath> adds the additional suffix "novice". </li>
+          <li>The fourth instance is filtered using the conditions in
+              <filepath>mac.ditaval</filepath> and <filepath>advanced.ditaval</filepath>. For this
+            instance, the resource <filepath>configure.dita</filepath> is treated as the resource
+              <filepath>configure-mac-admin.dita</filepath>. The <filepath>mac.ditaval</filepath>
+            resource adds the suffix "mac", resulting in <filepath>configure-mac.dita</filepath>,
+            and then <filepath>advanced.ditaval</filepath> adds the additional suffix "admin". </li>
+          <li>The fifth instance is filtered using the conditions in
+              <filepath>win.ditaval</filepath> and <filepath>novice.ditaval</filepath>. For this
+            instance, the resource <filepath>configure.dita</filepath> is treated as the resource
+              <filepath>configure-win-novice.dita</filepath>. The <filepath>win.ditaval</filepath>
+            resource adds the suffix "win", resulting in <filepath>configure-win.dita</filepath>,
+            and then <filepath>novice.ditaval</filepath> adds the additional suffix "novice". </li>
+          <li>The sixth instance is filtered using the conditions in
+              <filepath>win.ditaval</filepath> and <filepath>advanced.ditaval</filepath>. For this
+            instance, the resource <filepath>configure.dita</filepath> is treated as the resource
+              <filepath>configure-win-admin.dita</filepath>. The <filepath>win.ditaval</filepath>
+            resource adds the suffix "win", resulting in <filepath>configure-win.dita</filepath>,
+            and then <filepath>advanced.ditaval</filepath> adds the additional suffix "admin". </li>
+        </ol>
+      </p>
+    </example>
+  <example id="ditavalref-error-conditions">
+      <title>Example: Multiple non-equivalent copies of the same file copied to the same
+        name</title>
+      <p>The following map fragment contains several error conditions that result in name
+        clashes:</p>
+      <codeblock>&lt;topicref href="a.dita" keys="a">
   &lt;ditavalref href="one.ditaval"/>
   &lt;ditavalref href="two.ditaval"/>
   &lt;topicref href="b.dita" keys="b"/>
@@ -181,12 +396,12 @@
   &lt;/ditavalref>
 &lt;/topicref>
 </codeblock>
-   <p>In this sample, the effective map that results from evaluating the branch filter conditions
-    will have several clashes. In some cases the same file must be processed with conflicting
-    conditions, using the same URI. In addition, keys are duplicated without renaming, meaning that
-    only the first instance can be referenced. Evaluating the filtered branches in this sample will
-    result in the following equivalent
-    map:<codeblock>&lt;topicref href="a.dita" keys="a"> &lt;!-- a.dita to be filtered by one.ditaval -->
+      <p>In this sample, the effective map that results from evaluating the branch filter conditions
+        will have several clashes. In some cases the same file must be processed with conflicting
+        conditions, using the same URI. In addition, keys are duplicated without renaming, meaning
+        that only the first instance can be referenced. Evaluating the filtered branches in this
+        sample will result in the following equivalent
+        map:<codeblock>&lt;topicref href="a.dita" keys="a"> &lt;!-- a.dita to be filtered by one.ditaval -->
   &lt;topicref href="b.dita" keys="b"/>  &lt;!-- b.dita to be filtered by one.ditaval -->
 &lt;/topicref>
 &lt;topicref href="a.dita" keys="a"> &lt;!-- a.dita to be filtered by two.ditaval; key "a" ignored -->
@@ -199,20 +414,20 @@
 &lt;topicref href="c-token.dita" keys="c-token"> 
   &lt;!-- c-token.ditaval to be filtered by two.ditaval, key "c-token" ignored -->
 &lt;/topicref></codeblock>
-   </p>
-   <p>As an additional example, in a situation where resource file names map directly to generated
-    XHTML file names, this map results in the following conflicts:<ol>
-     <li><filepath>a.dita</filepath> generates <filepath>a.html</filepath> using three alternate set
-      of conditions -- from <filepath>one.ditaval</filepath>, <filepath>two.ditaval</filepath>, and
-      no ditaval.</li>
-     <li><filepath>b.dita</filepath> generates <filepath>b.html</filepath> using two alternate set
-      of conditions -- from <filepath>one.ditaval</filepath> and
-      <filepath>two.ditaval</filepath>.</li>
-     <li><filepath>c.dita</filepath> generates <filepath>c-token.html</filepath> using both extra
-      sets of conditions.</li>
-    </ol></p>
-   <p>In this situation, processors <term outputclass="RFC-2119" rev="terminology">MAY</term> recover by using an
-    alternate naming scheme for the conflicting copies.</p>
-  </example>
+      </p>
+      <p>As an additional example, in a situation where resource file names map directly to
+        generated XHTML file names, this map results in the following conflicts:<ol>
+          <li><filepath>a.dita</filepath> generates <filepath>a.html</filepath> using three
+            alternate set of conditions -- from <filepath>one.ditaval</filepath>,
+              <filepath>two.ditaval</filepath>, and no ditaval.</li>
+          <li><filepath>b.dita</filepath> generates <filepath>b.html</filepath> using two alternate
+            set of conditions -- from <filepath>one.ditaval</filepath> and
+              <filepath>two.ditaval</filepath>.</li>
+          <li><filepath>c.dita</filepath> generates <filepath>c-token.html</filepath> using both
+            extra sets of conditions.</li>
+        </ol></p>
+      <p>In this situation, processors <term outputclass="RFC-2119" rev="terminology">MAY</term>
+        recover by using an alternate naming scheme for the conflicting copies.</p>
+    </example>
  </conbody>
 </concept>
