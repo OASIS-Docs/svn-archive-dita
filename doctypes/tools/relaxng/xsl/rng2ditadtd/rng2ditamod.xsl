@@ -732,6 +732,59 @@
       <xsl:text>&#x0a;</xsl:text>
     </xsl:if>
   </xsl:template>
+  
+  <xsl:template match="rng:externalRef" mode="element-decls" priority="10">
+    <xsl:param name="doDebug" as="xs:boolean" tunnel="yes" select="false()"/>
+    <xsl:param name="indent" as="xs:integer" tunnel="yes"/>
+    <xsl:param name="isAttSet" as="xs:boolean" tunnel="yes"/>
+    
+    <xsl:if test="$doDebug">
+      <xsl:message> + [DEBUG] element-decls: rng:externalRef, href="<xsl:value-of select="@href"/>"</xsl:message>
+    </xsl:if>
+
+    <!-- I'm not sure this check is sufficient but it's good enough for now -->
+    <xsl:variable name="sep" as="xs:string"
+      select="if (parent::rng:choice)
+        then ' |' else ','
+      "
+    />
+    <xsl:if test="$doDebug">
+      <xsl:message> + [DEBUG]  element-decls: rng:externalRef, sep="<xsl:value-of select="$sep"/>"</xsl:message>
+    </xsl:if>
+    
+    <xsl:if test="preceding-sibling::rng:*">
+      <!-- NOTE: It is up to the processor of the group
+                 this ref must be part of to emit
+                 a newline after whatever precedes this ref. 
+      -->
+      <xsl:value-of select="str:indent($indent)"/>
+    </xsl:if>
+    
+    <!-- External refs are to grammars that are not merged, so we need to get
+         the list of allowed start elements and emit them here as
+         options in the current group.
+      -->
+    
+    <xsl:variable name="elementTypeNames" as="xs:string*"
+       select="rngfunc:getStartElementsForExternalRef(., $doDebug)"
+    />
+    <xsl:if test="true() or $doDebug">
+      <xsl:message> + [DEBUG] element-decls: elementTypeNames != '' ="<xsl:value-of select="$elementTypeNames != ''"/>"</xsl:message>
+    </xsl:if>
+    <xsl:if test="true() or $doDebug">
+      <xsl:message> + [DEBUG] element-decls: elementTypeNames="<xsl:value-of select="$elementTypeNames"/>"</xsl:message>
+    </xsl:if>
+    <xsl:for-each select="$elementTypeNames">
+      <xsl:sequence select="."/>
+      <xsl:if test="position() > 1">
+        <xsl:sequence select="concat($sep, '&#x0a;', str:indent($indent))"/>
+      </xsl:if>
+    </xsl:for-each>
+    
+    <xsl:if test="not(position() = last())">
+      <xsl:text>&#x0a;</xsl:text>
+    </xsl:if>
+  </xsl:template>
 
   <xsl:template match="rng:text" mode="element-decls" priority="10">
     <xsl:param name="doDebug" as="xs:boolean" tunnel="yes" select="false()"/>

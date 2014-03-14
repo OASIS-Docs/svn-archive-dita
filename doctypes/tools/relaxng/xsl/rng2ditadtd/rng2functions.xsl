@@ -176,6 +176,117 @@
     <xsl:sequence select="$result"/>
   </xsl:function>
   
+  <xsl:function name="rngfunc:getStartElementsForExternalRef" as="xs:string*">
+    <xsl:param name="externalRef" as="element(rng:externalRef)"/>
+    <xsl:sequence select="rngfunc:getStartElementsForExternalRef($externalRef, false())"/>
+  </xsl:function>
+  
+  <xsl:function name="rngfunc:getStartElementsForExternalRef" as="xs:string*">
+    <xsl:param name="externalRef" as="element(rng:externalRef)"/>
+    <xsl:param name="doDebug" as="xs:boolean" required="no"/>
+    
+    <xsl:variable name="moduleUri" as="xs:string" 
+      select="$externalRef/ancestor-or-self::*[@origURI != ''][1]/@origURI"
+    />
+    
+    <xsl:variable name="moduleResolvedUri" select="resolve-uri($externalRef/@href, $moduleUri)"/>
+    <xsl:if test="$doDebug">
+      <xsl:message> + [DEBUG] getStartElementsForExternalRef(): moduleResolvedUri="<xsl:value-of select="$moduleResolvedUri"/>"</xsl:message>
+    </xsl:if>
+    
+    <xsl:variable name="targetGrammar" as="document-node()?"
+      select="document($moduleResolvedUri)"
+    />
+    <xsl:if test="not($targetGrammar)">
+      <xsl:message> - [ERROR] getStartElementsForExternalRef(): Failed to resolve reference to external grammar usin g URI "<xsl:value-of select="$externalRef/@href"/>" against base URI "<xsl:value-of select="base-uri($externalRef)"/>"</xsl:message>
+    </xsl:if>
+    <xsl:if test="$doDebug">
+      <xsl:message> + [DEBUG] getStartElementsForExternalRef(): Applying templates in mode getStartElements  to target grammar...</xsl:message>
+    </xsl:if>
+    <xsl:variable name="result" as="xs:string*">
+      <xsl:apply-templates select="$targetGrammar" mode="getStartElements">
+        <xsl:with-param name="doDebug" as="xs:boolean" tunnel="yes" select="$doDebug"/>
+      </xsl:apply-templates>
+    </xsl:variable>
+    <xsl:if test="$doDebug">
+      <xsl:message> + [DEBUG] getStartElementsForExternalRef(): result="<xsl:sequence select="$result"/>"</xsl:message>
+    </xsl:if>
+    
+    <xsl:sequence select="$result"/>
+    
+  </xsl:function>
+  
+  <!-- =======================================
+       Mode getStartElements 
+       ======================================= -->
+  
+  <xsl:template mode="getStartElements" match="/">
+    <!-- FIXME: Apply the merge process to the root grammar and then analyze that -->
+    <xsl:param name="doDebug" as="xs:boolean" tunnel="yes" select="false()"/>
+    
+    <xsl:if test="$doDebug">
+      <xsl:message> + [DEBUG] getStartElements: Matched on "/"</xsl:message>
+    </xsl:if>
+    <xsl:apply-templates select="//rng:start | //rng:include" mode="#current"/>
+  </xsl:template>
+  
+  <xsl:template mode="getStartElements" match="rng:include">
+    <xsl:param name="doDebug" as="xs:boolean" tunnel="yes" select="false()"/>
+    <xsl:if test="$doDebug">
+      <xsl:message> + [DEBUG] getStartElements: rng:include, href="<xsl:value-of select="@href"/>"</xsl:message>
+    </xsl:if>
+    <xsl:variable name="targetGrammar" as="document-node()?"
+      select="document(string(@href), .)"
+    />
+    <xsl:if test="not($targetGrammar)">
+      <xsl:message> - [ERROR] getStartElements: Failed to resolve reference to external grammar usin g URI "<xsl:value-of select="./@href"/>" against base URI "<xsl:value-of select="base-uri(.)"/>"</xsl:message>
+    </xsl:if>
+    
+    <xsl:apply-templates mode="#current" select="$targetGrammar"/>
+    
+  </xsl:template>
+  
+  <xsl:template mode="getStartElements" match="rng:start">
+    <xsl:param name="doDebug" as="xs:boolean" tunnel="yes" select="false()"/>
+    <xsl:if test="$doDebug">
+      <xsl:message> + [DEBUG] getStartElements: rng:start: <xsl:sequence select="."/></xsl:message>
+    </xsl:if>
+    <xsl:apply-templates mode="#current"/>
+  </xsl:template>
+  
+  <xsl:template mode="getStartElements" match="rng:ref" >
+    <xsl:param name="doDebug" as="xs:boolean" tunnel="yes" select="false()"/>
+    <xsl:variable name="targetName" as="xs:string" select="@name"/>
+    <xsl:if test="$doDebug">
+      <xsl:message> + [DEBUG] getStartElements: rng:ref: targetName="<xsl:sequence select="$targetName"/>"</xsl:message>
+      <xsl:message> + [DEBUG]   count(//rng:define[@name = $targetName][.//rng:element])=<xsl:sequence select="count(//rng:define[@name = $targetName][.//rng:element])"/>"</xsl:message>
+    </xsl:if>
+    <xsl:apply-templates select="//rng:define[@name = $targetName][.//rng:element]" mode="#current"/>
+  </xsl:template>
+  
+  <xsl:template mode="getStartElements" match="rng:define">
+    <xsl:param name="doDebug" as="xs:boolean" tunnel="yes" select="false()"/>
+    <xsl:if test="$doDebug">
+      <xsl:message> + [DEBUG] getStartElements: rng:define: name="<xsl:sequence select="@name"/>"</xsl:message>
+    </xsl:if>
+    <xsl:apply-templates mode="#current" select=".//rng:element"/>
+  </xsl:template>
+  
+  <xsl:template mode="getStartElements" match="rng:element">
+    <xsl:param name="doDebug" as="xs:boolean" tunnel="yes" select="false()"/>
+    <xsl:variable name="tagName" as="xs:string"
+      select="if (@name) then @name else string(name)"
+    />
+    <xsl:if test="$doDebug">
+      <xsl:message> + [DEBUG] getStartElements: rng:element: tagName="<xsl:sequence select="$tagName"/>"</xsl:message>
+    </xsl:if>
+    <xsl:sequence select="$tagName"/>
+  </xsl:template>
+  
+  <xsl:template mode="getStartElements" match="node()" priority="-1">
+    
+  </xsl:template>
+  
    <!-- ==========================================
         String formatting functions
         ========================================== -->

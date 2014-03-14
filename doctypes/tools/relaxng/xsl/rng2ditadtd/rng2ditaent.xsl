@@ -42,8 +42,9 @@
       as="document-node()*"
       tunnel="yes"
     />
-<!--    <xsl:message> + [DEBUG] === entityFile: rng:grammar <xsl:value-of select="@origURI"/></xsl:message>-->
-    
+    <xsl:if test="$doDebug"> 
+      <xsl:message> + [DEBUG] === entityFile: rng:grammar <xsl:value-of select="@origURI"/></xsl:message>
+    </xsl:if>    
     <xsl:variable name="moduleTitle" 
       select="rngfunc:getModuleTitle(.)" 
       as="xs:string"/>
