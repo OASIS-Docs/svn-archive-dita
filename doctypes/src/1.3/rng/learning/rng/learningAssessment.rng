@@ -8,8 +8,8 @@
                    HEADER                                    
 =============================================================
  MODULE:    DITA Learning Assessment DTD                     
- VERSION:   1.2                                              
- DATE:      November 2009                                    
+ VERSION:   1.3                                              
+ DATE:      March 2014                                    
                                                              
 =============================================================
 
@@ -19,8 +19,8 @@
                                                              
  Refer to this file by the following public identifier or an 
       appropriate system identifier 
+
 PUBLIC "-//OASIS//DTD DITA Learning Assessment//EN"
-      Delivered as file "learningAssessment.dtd"                  
 
 =============================================================
 SYSTEM:     Darwin Information Typing Architecture (DITA)    
@@ -36,13 +36,14 @@ ORIGINAL CREATION DATE:
  UPDATES:                                                    
    2007.05.01 JPH: Original creation                         
    2007.10.30 JPH: Draft TC submission                       
+   2014.03.13 WEK: Updated for DITA 1.3, reimplemented as RNG
 =============================================================
   </headerComment>
     <moduleMetadata>
       <moduleType>topicshell</moduleType>
       <moduleShortName>learningAssessment</moduleShortName>
       <shellPublicIds>
-        <dtdShell>-//OASIS//DTD DITA 1.2 1.2Learning Assessment//EN</dtdShell>
+        <dtdShell>-//OASIS//DTD DITA 1.3 Learning Assessment//EN</dtdShell>
         <rncShell>urn:oasis:names:tc:dita:rnc:learningAssessment.rnc</rncShell>
         <rngShell>urn:oasis:names:tc:dita:rng:learningAssessment.rng</rngShell>
         <xsdShell>urn:oasis:names:tc:dita:xsd:learningAssessment.xsd</xsdShell>
@@ -61,22 +62,19 @@ ORIGINAL CREATION DATE:
     <define name="domains-att" combine="interleave">
       <optional>
         <attribute name="domains"
-          a:defaultValue="
-          (topic learningBase+learningInteractionBase-d) 
-          (topic learningBase+learningInteractionBase2-d) 
-          (topic learningBase+learningInteractionBase-d learningAssessment)
-          (topic learningBase+learningInteractionBase2-d learningAssessment)
-          (topic learningInteractionBase-d) 
-          (topic learningInteractionBase2-d) 
-          (topic learningInteractionBase-d learning-d)
-          (topic learningInteractionBase2-d learning2-d)
-          (topic learningmeta-d)
-          (topic hi-d) 
-          (topic indexing-d)
-          (topic relmgmt-d)
-          (topic ut-d)
-          a(props deliveryTarget) 
-          "
+          a:defaultValue="(topic hi-d)
+                         (topic indexing-d)
+                         (topic learningAssessment)
+                         (topic learningBase+learningInteractionBase-d+learningInteractionBase2)
+                         (topic learningInteractionBase-d learning-d)
+                         (topic learningInteractionBase-d)
+                         (topic learningInteractionBase2-d learning2-d)
+                         (topic learningInteractionBase2-d)
+                         (topic learningmeta-d)
+                         (topic relmgmt-d)
+                         (topic topic)
+                         (topic ut-d)
+                         a(props deliveryTarget)"
         />
       </optional>
     </define>
@@ -93,7 +91,7 @@ ORIGINAL CREATION DATE:
     <include href="learningBaseMod.rng"/>
     <include href="learningAssessmentMod.rng"/>
     <include href="../../base/rng/topicMod.rng"/>
-    <include href="../../base/rng/deliveryTargetAttDomain.rng"/>
+    <include href="../../base/rng/deliveryTargetAttDomainMod.rng"/>
     <include href="../../base/rng/highlightDomainMod.rng"/>
     <include href="../../base/rng/indexingDomainMod.rng"/>
     <include href="../../base/rng/utilitiesDomainMod.rng"/>

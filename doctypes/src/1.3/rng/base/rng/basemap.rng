@@ -2,54 +2,54 @@
 <?xml-model href="../../../checkShell.sch" schematypens="http://purl.oclc.org/dsdl/schematron"?>
 <?xml-model href="../../vocabularyModuleDesc/rng/vocabularyModuleDesc.rng"
                          schematypens="http://relaxng.org/ns/structure/1.0"?>
-<grammar xmlns="http://relaxng.org/ns/structure/1.0"
-  xmlns:dita="http://dita.oasis-open.org/architecture/2005/"
-  xmlns:a="http://relaxng.org/ns/compatibility/annotations/1.0">
+<grammar xmlns="http://relaxng.org/ns/structure/1.0" xmlns:dita="http://dita.oasis-open.org/architecture/2005/" xmlns:a="http://relaxng.org/ns/compatibility/annotations/1.0">
   <moduleDesc xmlns="http://dita.oasis-open.org/architecture/2005/">
     <moduleTitle>DITA Highlight Domain</moduleTitle>
     <headerComment xml:space="preserve">
 =============================================================
-                              HEADER                                    
+                              HEADER           
 =============================================================
- MODULE:    DITA Base MAP DTD (only base domains)            
- VERSION:   1.2                                              
- DATE:      April 2010                                       
+ MODULE:    DITA Base MAP DTD (only base domains)
+ VERSION:   1.3
+ DATE:      March 2014
                                                              
 =============================================================
 
 =============================================================
-                   PUBLIC DOCUMENT TYPE DEFINITION           
-                       TYPICAL INVOCATION                    
+                   PUBLIC DOCUMENT TYPE DEFINITION
+                       TYPICAL INVOCATION
                                                              
 Refer to this file by the following public identifier or an
      appropriate system identifier:
+     
 PUBLIC "-//OASIS//DTD DITA Base Map//EN"
-     Delivered as file "basemap.dtd"                              
 
 The public ID above refers to the latest version of this DTD.
      To refer to this specific version, you may use this value:
-PUBLIC "-//OASIS//DTD DITA 1.2  Base Map//EN"                      
+     
+PUBLIC "-//OASIS//DTD DITA 1.3 Base Map//EN"
 
 =============================================================
-SYSTEM:     Darwin Information Typing Architecture (DITA)    
+SYSTEM:     Darwin Information Typing Architecture (DITA)
                                                              
-PURPOSE:    DTD to describe DITA maps                        
+PURPOSE:    DTD to describe DITA maps
                                                              
-ORIGINAL CREATION DATE:                                      
-            April 2010                                       
+ORIGINAL CREATION DATE:
+            April 2010
                                                              
-            (C) Copyright OASIS Open 2010                    
-            All Rights Reserved.                             
+            (C) Copyright OASIS Open 2010, 2014
+            All Rights Reserved.
                                                              
- UPDATES:                                                    
-   2010.09.20 RDA: Add topic-based domains                   
+ UPDATES:
+   2010.09.20 RDA: Add topic-based domains
+   2014.03.13 WEK: Updated for DITA 1.3, reimplemented as RNG
 =============================================================
 </headerComment>
     <moduleMetadata>
       <moduleType>mapshell</moduleType>
       <moduleShortName>basemap</moduleShortName>
       <shellPublicIds>
-        <dtdShell>-//OASIS//DTD DITA 1.2 1.2Base Map//EN</dtdShell>
+        <dtdShell>-//OASIS//DTD DITA 1.3 Base Map//EN</dtdShell>
         <xsdShell>urn:oasis:names:tc:dita:xsd:basemap.xsd</xsdShell>
         <rncShell>urn:oasis:names:tc:dita:rng:basemap.rnc</rncShell>
         <rngShell>urn:oasis:names:tc:dita:rng:basemap.rng</rngShell>
@@ -69,16 +69,16 @@ ORIGINAL CREATION DATE:
     <define name="domains-att">
       <optional>
         <attribute name="domains"
-          a:defaultValue="
-        (topic delay-d) 
-        (map ditavalref-d) 
-        (topic hazard-d)
-        (topic hi-d) 
-        (topic indexing-d) 
-        (map mapgroup-d)
-        (topic ut-d) 
-        a(props deliveryTarget)
-        "/>
+          a:defaultValue="(map map)
+                          (topic delay-d)
+                          (topic ditavalref-d)
+                          (topic hazard-d)
+                          (topic hi-d)
+                          (topic indexing-d)
+                          (topic mapgroup-d)
+                          (topic ut-d)
+                          a(props deliveryTarget)"
+        />
       </optional>
     </define>
 
@@ -89,8 +89,8 @@ ORIGINAL CREATION DATE:
 
     <include href="mapMod.rng"/>
     <include href="delayResolutionDomainMod.rng"/>
-    <include href="deliveryTargetAttDomain.rng"/>
-    <include href="ditavalrefDomain.rng"/>
+    <include href="deliveryTargetAttDomainMod.rng"/>
+    <include href="ditavalrefDomainMod.rng"/>
     <include href="indexingDomainMod.rng"/>
     <include href="mapGroupDomainMod.rng"/>
     <include href="highlightDomainMod.rng"/>
