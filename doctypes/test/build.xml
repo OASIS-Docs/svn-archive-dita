@@ -48,6 +48,12 @@
     location="${generatedDtdsDir}/${ditaver}"
   />
   <echo>catalogDir="${catalogDir}"</echo>
+
+  <property name="catalogPath" location="${catalogDir}/catalog-dita.xml"/>
+  
+  <path id="catalogPath">
+    <pathelement location="${catalogPath}"/>
+  </path>
   
   <path id="saxonClasspath">
     <fileset dir="${saxonDir}" >
@@ -138,7 +144,6 @@
   <target name="validate-dtds-using-xslt" depends="init, generate-test-docs"
     description="Validates the DTDs using XSLT, which will attempt to parse all the input docs and report errors for those that fail"
     >
-   <property name="catalogPath" location="${catalogDir}/catalog-dita.xml"/>
    <echo>catalog path=${catalogPath}</echo>
     <!-- NOTE: The direct output of this transform is the validation report and we want it to
          go to the Ant log, not to a file, since we inspect the Ant log to determine
@@ -162,7 +167,7 @@
     description="Validates the docs using normal XML parser validation. Fails utterly on any DTDs that don't parse"
     >
     
-    <xmlvalidate failonerror="no" warn="yes">
+    <xmlvalidate failonerror="no" warn="yes" classpathref="saxonClasspath">
       <attribute name="http://xml.org/sax/features/namespaces" value="true"/>
       <fileset dir="${docsToValidateDir}/valid/dtd">
         <include name="**/*.xml"/>
@@ -170,7 +175,7 @@
         <include name="**/*.ditamap"/>
       </fileset>
       <xmlcatalog>
-        <catalogpath path="${catalogDir}/catalog-dita.xml"/>
+        <catalogpath refid="catalogPath"/>
       </xmlcatalog>
     </xmlvalidate>
     
