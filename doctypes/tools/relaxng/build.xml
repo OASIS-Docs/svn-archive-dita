@@ -43,9 +43,12 @@
   <property name="xslsrc" location="${basedir}/xsl"/>
   <property name="src" description="root source directory for the doctypes"
       location="${basedir}/../../src"
-  />
+  />  
   <property name="rngsrc" description="Parent source dir for all RNG files" 
     location="${src}/${ditaver}/rng"
+  />
+  <property name="foreignsrc" description="Directory containing foreign vocabulary declarations"
+    location="${src}/${ditaver}/foreign"
   />
   
   <property name="usePublicIDsInShell" value="false"/><!-- For testing. True for production -->
@@ -146,8 +149,46 @@
       <arg line="debug=${debug}"/>
       <arg line="rootDir=${rngsrc}"/>
       <arg line="generateModules=${doGenerateModules}"/>
-    </java>
+    </java>        
+    
+    <antcall target="copy1.3ForeignVocabs"/>
    
+  </target>
+  
+  <target name="check.copyVocabs">
+    <condition property="doCopyVocabs">
+      <and>
+        <equals 
+          arg1="${ditaver}"
+          arg2="1.3"
+          />
+        <istrue value="${doGenerateModules}"
+        />
+      </and>
+    </condition>
+  </target>
+  
+  <target name="copy1.3ForeignVocabs" depends="check.copyVocabs" if="doCopyVocabs"
+    description="Copy the SVG and MathML declarations to the output if module generation is requested"
+    >
+    <echo>Copying foreign vocabularies to output...</echo>
+    <!-- Copy the foreign DTDs: -->
+    <copy todir="${dtd-outdir}/technicalContent/dtd">
+      <fileset dir="${foreignsrc}/dtd">
+        <include name="**/*"/>
+      </fileset>
+    </copy>
+    <!-- Copy the foreign XSDs: -->
+    <copy todir="${xsd-urn-outdir}/technicalContent/xsd">
+      <fileset dir="${foreignsrc}/xsd">
+        <include name="**/*"/>
+      </fileset>
+    </copy>
+    <copy todir="${xsd-url-outdir}/technicalContent/xsd">
+      <fileset dir="${foreignsrc}/xsd">
+        <include name="**/*"/>
+      </fileset>
+    </copy>
   </target>
   
   <target name="generate-xsd-url"

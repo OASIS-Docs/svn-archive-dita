@@ -87,7 +87,7 @@
    </ant>
  </target>
   
- <target name="validate-results" depends="init, validate-dtds-using-xslt">
+ <target name="validate-results" depends="init, validate-dtds-using-xslt, validate-dtds-using-xmlvalidate">
  </target>
   
  <target name="clean-test-dirs" description="Clean up the temp areas used for testing">
@@ -135,7 +135,9 @@
   
  </target>
 
-  <target name="validate-dtds-using-xslt" depends="init, generate-test-docs">
+  <target name="validate-dtds-using-xslt" depends="init, generate-test-docs"
+    description="Validates the DTDs using XSLT, which will attempt to parse all the input docs and report errors for those that fail"
+    >
    <property name="catalogPath" location="${catalogDir}/catalog-dita.xml"/>
    <echo>catalog path=${catalogPath}</echo>
     <!-- NOTE: The direct output of this transform is the validation report and we want it to
@@ -155,4 +157,22 @@
       <arg line="basedocsSubdir=${basedocsSubdir}"/>
     </java>
  </target>
+  
+  <target name="validate-dtds-using-xmlvalidate" depends="init, generate-test-docs"
+    description="Validates the docs using normal XML parser validation. Fails utterly on any DTDs that don't parse"
+    >
+    
+    <xmlvalidate failonerror="no" warn="yes">
+      <attribute name="http://xml.org/sax/features/namespaces" value="true"/>
+      <fileset dir="${docsToValidateDir}/valid/dtd">
+        <include name="**/*.xml"/>
+        <include name="**/*.dita"/>
+        <include name="**/*.ditamap"/>
+      </fileset>
+      <xmlcatalog>
+        <catalogpath path="${catalogDir}/catalog-dita.xml"/>
+      </xmlcatalog>
+    </xmlvalidate>
+    
+  </target>
 </project>

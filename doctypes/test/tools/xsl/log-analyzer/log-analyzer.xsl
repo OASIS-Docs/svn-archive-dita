@@ -44,7 +44,7 @@
    
   <xsl:variable name="errorLines" as="xs:string*">
     <xsl:for-each select="$lines">
-      <xsl:if test="matches(., '\[ERROR\]|error\s|error!', 'i')">
+      <xsl:if test="matches(., '\[ERROR\]|error\s|error!|not a valid XML document', 'i')">
         <xsl:sequence select="."/>
       </xsl:if>
     </xsl:for-each>
