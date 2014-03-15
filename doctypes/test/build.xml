@@ -87,6 +87,10 @@
   
  <target name="generate-dtds-and-schemas" description="Generate all the DTDs and XSDs" 
    depends="init">
+   <!-- NOTE: We don't depend on clean because there might be times we need to manually
+        set things up before testing this target in isolation. The main test target
+        calls clean.
+     -->
    <record name="generate-dtds-and-schemas.log"/>
    
    <ant antfile="${toolsRngDir}/build.xml"
