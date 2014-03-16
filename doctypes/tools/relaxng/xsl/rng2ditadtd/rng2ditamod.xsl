@@ -98,6 +98,12 @@
     <xsl:if test="$moduleShortName = 'topic'">
       <xsl:call-template name="generateTopicDeclsPart2"/>      
     </xsl:if>
+    
+    <!-- For modules that integrate foreign vocabularies, find any rng:externalRef
+         elements and generate the corresponding external parameter entity reference.
+      -->
+    
+    <xsl:apply-templates select="//rng:externalRef" mode="externalRef"/>
 
     <xsl:text>
 &lt;!-- ============================================================= -->
@@ -768,14 +774,22 @@
     <xsl:variable name="elementTypeNames" as="xs:string*"
        select="rngfunc:getStartElementsForExternalRef(., $doDebug)"
     />
-    <xsl:if test="true() or $doDebug">
+    <xsl:if test="$doDebug">
       <xsl:message> + [DEBUG] element-decls: elementTypeNames != '' ="<xsl:value-of select="$elementTypeNames != ''"/>"</xsl:message>
     </xsl:if>
-    <xsl:if test="true() or $doDebug">
+    <xsl:if test="$doDebug">
       <xsl:message> + [DEBUG] element-decls: elementTypeNames="<xsl:value-of select="$elementTypeNames"/>"</xsl:message>
     </xsl:if>
+    <xsl:variable name="nsPrefix" as="xs:string?"
+      select="@dita:dtdNamespacePrefix"
+    />
+    <xsl:if test="not($nsPrefix)">
+      <xsl:message> - [WARN] No @dita:dtdNamespacePrefix for rng:externalRef with href "<xsl:value-of select="@href"/>".</xsl:message>
+      <xsl:message> - [WARN]    Foreign vocabularies must be in a namespace and must be prefixed to avoid collision with DITA-defined names.</xsl:message>
+    </xsl:if>
+    <xsl:variable name="nsPrefixString" as="xs:string" select="if ($nsPrefix) then concat($nsPrefix, ':') else 'ns1:'"/>
     <xsl:for-each select="$elementTypeNames">
-      <xsl:sequence select="."/>
+      <xsl:sequence select="concat($nsPrefixString, .)"/>
       <xsl:if test="position() > 1">
         <xsl:sequence select="concat($sep, '&#x0a;', str:indent($indent))"/>
       </xsl:if>
@@ -949,6 +963,44 @@
         <xsl:message> - [ERROR] Failed to resolve grammar reference <xsl:value-of select="@href"/> using full URL "<xsl:value-of select="$targetUri"/>"</xsl:message>
       </xsl:otherwise>
     </xsl:choose>
+  </xsl:template>
+  
+  <!-- ================================
+       Mode externalRef
+       ================================ -->
+  
+  <xsl:template mode="externalRef" match="rng:externalRef">
+    <!-- Expect to find the attributes dita:dtdPublicId (optional)
+         and dita:dtdSystemId (required).
+      -->
+    
+    <xsl:variable name="dtdPublicId" as="xs:string?"
+      select="@dita:dtdPublicId"
+    />
+    <xsl:variable name="dtdSystemId" as="xs:string?"
+      select="@dita:dtdSystemId"
+    />
+    <xsl:if test="not($dtdSystemId)">
+      <xsl:message> - [ERROR] No @dita:dtdSystemId specified for rng:externalRef href="<xsl:value-of select="@href"/>"</xsl:message>
+    </xsl:if>
+    <xsl:variable name="entityName" as="xs:string"
+      select="relpath:getNamePart(relpath:getName($dtdSystemId))"
+    />
+    <xsl:variable name="externalIds">
+      <xsl:choose>
+        <xsl:when test="$dtdPublicId">
+          <xsl:text>   PUBLIC "</xsl:text><xsl:value-of select="$dtdPublicId"/><xsl:text>"&#x0a;</xsl:text>
+          <xsl:text>          "</xsl:text><xsl:value-of select="$dtdSystemId"/><xsl:text>"&#x0a;</xsl:text>
+        </xsl:when>
+        <xsl:otherwise>
+          <xsl:text>   SYSTEM "</xsl:text><xsl:value-of select="$dtdSystemId"/><xsl:text>"&#x0a;</xsl:text>
+        </xsl:otherwise>
+      </xsl:choose>
+    </xsl:variable>
+    <xsl:text>
+&lt;!ENTITY % </xsl:text><xsl:value-of select="$entityName"/><xsl:text>&#x0a;</xsl:text>
+    <xsl:value-of select="$externalIds"/>
+    <xsl:text>&gt;</xsl:text><xsl:value-of select="concat('%', $entityName, ';', '&#x0a;')"/>
   </xsl:template>
 
   <!-- ================================

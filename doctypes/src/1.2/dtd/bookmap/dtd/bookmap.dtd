@@ -1,0 +1,249 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- ============================================================= -->
+<!--                    HEADER                                     -->
+<!-- ============================================================= -->
+<!--  MODULE:    DITA Bookmap DTD                                  -->
+<!--  VERSION:   1.2                                               -->
+<!--  DATE:      November 2009                                     -->
+<!--                                                               -->
+<!-- ============================================================= -->
+<!-- ============================================================= -->
+<!--                    PUBLIC DOCUMENT TYPE DEFINITION            -->
+<!--                    TYPICAL INVOCATION                         -->
+<!--                                                               -->
+<!--  Refer to this file by the following public identifier or an  -->
+<!--       appropriate system identifier                           -->
+<!-- PUBLIC "-//OASIS//DTD DITA BookMap//EN"                       -->
+<!--       Delivered as file "bookmap.dtd"                              -->
+<!-- The public ID above refers to the latest version of this DTD. -->
+<!--      To refer to this specific version, you may use this value: -->
+<!-- PUBLIC "-//OASIS//DTD DITA 1.2  BookMap//EN"                        -->
+<!-- ============================================================= -->
+<!-- SYSTEM:     Darwin Information Typing Architecture (DITA)     -->
+<!--                                                               -->
+<!-- PURPOSE:    DTD to describe DITA Book Maps                    -->
+<!--                                                               -->
+<!-- ORIGINAL CREATION DATE:                                       -->
+<!--             March 2004                                        -->
+<!--                                                               -->
+<!--             (C) Copyright OASIS Open 2006, 2009.              -->
+<!--             (C) Copyright IBM Corporation 2004, 2005.         -->
+<!--             All Rights Reserved.                              -->
+<!--                                                               -->
+<!--  UPDATES:                                                     -->
+<!--    2008.02.01 RDA: Added reference to bookmap.ent             -->
+<!--    2008.02.12 RDA: Modify imbeds to use specific 1.2 version  -->
+<!--    2008.04.15 RDA: Added delay resolution domain              -->
+<!--    2010.09.21 RDA: Added base and tec. content topic domains  -->
+<!-- ============================================================= -->
+
+<!-- ============================================================= -->
+<!--                MAP ENTITY DECLARATIONS                        -->
+<!-- ============================================================= -->
+
+<!ENTITY % bookmap-dec
+  SYSTEM "bookmap.ent"
+>%bookmap-dec;
+
+<!-- ============================================================= -->
+<!--             DOMAIN ENTITY DECLARATIONS                        -->
+<!-- ============================================================= -->
+
+<!ENTITY % delay-d-dec
+  SYSTEM "../../base/dtd/delayResolutionDomain.ent"
+>%delay-d-dec;
+
+<!ENTITY % indexing-d-dec
+  SYSTEM "../../base/dtd/indexingDomain.ent"
+>%indexing-d-dec;
+
+<!ENTITY % mapgroup-d-dec
+  SYSTEM "../../base/dtd/mapGroupDomain.ent"
+>%mapgroup-d-dec;
+
+<!ENTITY % xnal-d-dec
+  SYSTEM "../../xnal/dtd/xnalDomain.ent"
+>%xnal-d-dec;
+
+<!ENTITY % hi-d-dec
+  SYSTEM "../../base/dtd/highlightDomain.ent"
+>%hi-d-dec;
+
+<!ENTITY % ut-d-dec
+  SYSTEM "../../base/dtd/utilitiesDomain.ent"
+>%ut-d-dec;
+
+<!ENTITY % hazard-d-dec
+  SYSTEM "../../base/dtd/hazardstatementDomain.ent"
+>%hazard-d-dec;
+
+<!ENTITY % abbrev-d-dec
+  SYSTEM "../../technicalContent/dtd/abbreviateDomain.ent"
+>%abbrev-d-dec;
+
+<!ENTITY % ui-d-dec
+  SYSTEM "../../technicalContent/dtd/uiDomain.ent"
+>%ui-d-dec;
+
+<!ENTITY % pr-d-dec
+  SYSTEM "../../technicalContent/dtd/programmingDomain.ent"
+>%pr-d-dec;
+
+<!ENTITY % sw-d-dec
+  SYSTEM "../../technicalContent/dtd/softwareDomain.ent"
+>%sw-d-dec;
+
+<!-- ============================================================= -->
+<!--             DOMAIN ATTRIBUTES DECLARATIONS                    -->
+<!-- ============================================================= -->
+
+<!-- ============================================================= -->
+<!--                    DOMAIN EXTENSIONS                          -->
+<!-- ============================================================= -->
+<!--                    One for each extended base element, with
+                        the name of the domain(s) in which the
+                        extension was declared                     -->
+
+<!ENTITY % keywords     "keywords |
+                         %delay-d-keywords;
+                        ">
+<!ENTITY % note         "note |
+                         %hazard-d-note;
+                        ">
+<!ENTITY % ph           "ph |
+                         %hi-d-ph; |
+                         %pr-d-ph; |
+                         %sw-d-ph; |
+                         %ui-d-ph;
+                        ">
+<!ENTITY % index-base   "index-base |
+                         %indexing-d-index-base;
+                        ">
+<!ENTITY % topicref     "topicref |
+                         %mapgroup-d-topicref;
+                        ">
+<!ENTITY % fig          "fig |
+                         %ut-d-fig; |
+                         %pr-d-fig;
+                        ">
+<!ENTITY % term         "term |
+                         %abbrev-d-term;
+                        ">
+<!ENTITY % pre          "pre |
+                         %pr-d-pre; |
+                         %sw-d-pre; |
+                         %ui-d-pre;
+                        ">
+<!ENTITY % keyword      "keyword |
+                         %pr-d-keyword; |
+                         %sw-d-keyword; |
+                         %ui-d-keyword;
+                        ">
+<!ENTITY % dl           "dl |
+                         %pr-d-dl;
+                        ">
+<!ENTITY % author       "author |
+                         %xnal-d-author;
+                        ">
+
+<!-- ============================================================= -->
+<!--                    DOMAIN ATTRIBUTE EXTENSIONS                -->
+<!-- ============================================================= -->
+
+<!ENTITY % props-attribute-extensions
+  ""
+>
+<!ENTITY % base-attribute-extensions
+  ""
+>
+
+<!-- ============================================================= -->
+<!--                    TOPIC NESTING OVERRIDE                     -->
+<!-- ============================================================= -->
+
+
+<!-- ============================================================= -->
+<!--                    DOMAINS ATTRIBUTE OVERRIDE                 -->
+<!-- ============================================================= -->
+
+<!ENTITY included-domains
+                          "&bookmap-att;
+                           &delay-d-att;
+                           &indexing-d-att;
+                           &mapgroup-d-att;
+                           &xnal-d-att;
+                           &hi-d-att;
+                           &ut-d-att;
+                           &hazard-d-att;
+                           &abbrev-d-att;
+                           &ui-d-att;
+                           &pr-d-att;
+                           &sw-d-att;
+  "
+>
+
+<!-- ============================================================= -->
+<!--                    CONTENT CONSTRAINT INTEGRATION             -->
+<!-- ============================================================= -->
+
+<!-- ============================================================= -->
+<!--                      MAP ELEMENT INTEGRATION                  -->
+<!-- ============================================================= -->
+
+<!ENTITY % map-type
+  SYSTEM "../../base/dtd/map.mod"
+>%map-type;
+
+<!ENTITY % bookmap-type
+  SYSTEM "bookmap.mod"
+>%bookmap-type;
+
+<!-- ============================================================= -->
+<!--                    DOMAIN ELEMENT INTEGRATION                 -->
+<!-- ============================================================= -->
+
+<!ENTITY % delay-d-def
+  SYSTEM "../../base/dtd/delayResolutionDomain.mod"
+>%delay-d-def;
+
+<!ENTITY % indexing-d-def
+  SYSTEM "../../base/dtd/indexingDomain.mod"
+>%indexing-d-def;
+
+<!ENTITY % mapgroup-d-def
+  SYSTEM "../../base/dtd/mapGroupDomain.mod"
+>%mapgroup-d-def;
+
+<!ENTITY % xnal-d-def
+  SYSTEM "../../xnal/dtd/xnalDomain.mod"
+>%xnal-d-def;
+
+<!ENTITY % hi-d-def
+  SYSTEM "../../base/dtd/highlightDomain.mod"
+>%hi-d-def;
+
+<!ENTITY % ut-d-def
+  SYSTEM "../../base/dtd/utilitiesDomain.mod"
+>%ut-d-def;
+
+<!ENTITY % hazard-d-def
+  SYSTEM "../../base/dtd/hazardstatementDomain.mod"
+>%hazard-d-def;
+
+<!ENTITY % abbrev-d-def
+  SYSTEM "../../technicalContent/dtd/abbreviateDomain.mod"
+>%abbrev-d-def;
+
+<!ENTITY % ui-d-def
+  SYSTEM "../../technicalContent/dtd/uiDomain.mod"
+>%ui-d-def;
+
+<!ENTITY % pr-d-def
+  SYSTEM "../../technicalContent/dtd/programmingDomain.mod"
+>%pr-d-def;
+
+<!ENTITY % sw-d-def
+  SYSTEM "../../technicalContent/dtd/softwareDomain.mod"
+>%sw-d-def;
+
+<!-- ================= End of DITA Book Map ================= -->

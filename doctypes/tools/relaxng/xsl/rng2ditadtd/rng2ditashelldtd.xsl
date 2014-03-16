@@ -118,8 +118,11 @@
       <xsl:if test="$doDebug">
         <xsl:message> + [DEBUG] dtdFile: rng:grammar: dtdDir="<xsl:sequence select="$dtdDir"/>"</xsl:message>
       </xsl:if>    
+    <xsl:variable name="firstStart" as="element()?"
+      select="(//rng:start/rng:ref)[1]"
+    />
     <xsl:variable name="rootElement" 
-      select="substring-before(/*/rng:start/rng:ref/@name,'.element')" 
+      select="substring-before($firstStart/@name,'.element')" 
       as="xs:string" />
     
     <xsl:message> + [INFO] === Generating DTD shell <xsl:value-of select="$dtdFilename" />...</xsl:message>
@@ -346,11 +349,15 @@
          for each reference to a topic module we have to see what the effective
          definition for the {topictype}-info-types pattern is and use it
          here.
+         
+         The override may also be in a reference to a constraint module, so
+         need to check that to (e.g., strict taskbody constraint).
       -->
         <xsl:variable name="topicModuleIncludes" as="element()*">
           <xsl:for-each select=".//rng:include">
             <xsl:variable name="module" select="document(@href,.)"/>
-            <xsl:if test="rngfunc:getModuleType($module/*) = 'topic'">
+            <xsl:if test="./rng:define[ends-with(@name , 'info-types')] or 
+                          rngfunc:getModuleType($module/*) = 'topic'">
               <xsl:sequence select="."/>
             </xsl:if>              
           </xsl:for-each>
@@ -398,13 +405,16 @@
         <!-- Only the ditabase doctype has a locally-defined containment
              section.
           -->
-        <xsl:if test="$rootElement = 'ditabase'">
+        <xsl:if test="$rootElement = 'dita'">
 <xsl:text>
 &lt;!-- ============================================================= -->
 &lt;!--                    LOCALLY DEFINED CONTAINMENT                -->
 &lt;!-- ============================================================= -->
 </xsl:text>
-          <xsl:apply-templates select="rng:define/rng:element" mode="localDefinition" />
+          <!-- WEK: For now just hard-coding this because it is invariant. -->
+          <xsl:text><![CDATA[
+<!ELEMENT dita          (%info-types;)+                              >            
+            ]]></xsl:text>
         </xsl:if>
 
 <xsl:text>
