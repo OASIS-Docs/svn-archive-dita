@@ -92,7 +92,7 @@
 
  <target name="generate-all" 
    description="Generates all OASIS-defined shells and modules for both DTD and XSD syntax"
-   depends="init, clean, copy-catalogs, generate-dtd, generate-xsd-url, generate-xsd-urn"
+   depends="init, clean, generate-dtd, copy-catalogs, generate-xsd-url, generate-xsd-urn"
    >
   
  </target> 
@@ -109,6 +109,11 @@
       -->
     <copy todir="${catalogDir}">
       <fileset dir="${src}/${ditaver}">
+        <include name="catalog*.*"/>
+      </fileset>
+    </copy>
+    <copy todir="${catalogDir}/dtd">
+      <fileset dir="${src}/${ditaver}/dtd">
         <include name="catalog*.*"/>
       </fileset>
     </copy>

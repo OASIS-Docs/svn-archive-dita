@@ -126,47 +126,58 @@
     <xsl:if test="$infoBoolean">
       <xsl:message> + [INFO] Handling doc <xsl:value-of select="$docUri"/></xsl:message>
     </xsl:if>
-    <xsl:variable name="baseName" select="relpath:getNamePart($docUri)"/>
-    <xsl:variable name="ext" select="relpath:getExtension($docUri)"/>
-    
-    <xsl:variable name="package" select="/*/@shellPackage" as="xs:string"/>
-    
-    <xsl:variable name="dtdResultUri" as="xs:string"
-      select="relpath:newFile(relpath:newFile($dtdOutDir, $package), concat($baseName, '.dtd.', $ext))"
-      />
-    <xsl:variable name="rngUrnResultUri" as="xs:string"
-      select="relpath:newFile(relpath:newFile($rngUrnOutDir, $package), concat($baseName, '.rngurn.', $ext))"
-      />
-    <xsl:variable name="rngUrlResultUri" as="xs:string"
-      select="relpath:newFile(relpath:newFile($rngUrlOutDir, $package), concat($baseName, '.rngurl.', $ext))"
-      />
-    <xsl:variable name="xsdUrnResultUri" as="xs:string"
-      select="relpath:newFile(relpath:newFile($xsdUrnOutDir, $package), concat($baseName, '.xsdurn.', $ext))"
-      />
-    <xsl:variable name="xsdUrlResultUri" as="xs:string"
-      select="relpath:newFile(relpath:newFile($xsdUrlOutDir, $package), concat($baseName, '.xsdurl.', $ext))"
-      />
-    
-    <xsl:call-template name="generateTestDoc">
-      <xsl:with-param name="resultUri" select="$dtdResultUri" as="xs:string"/>
-      <xsl:with-param name="schemaType" select="'dtd'" as="xs:string"/>
-    </xsl:call-template>
-    <xsl:call-template name="generateTestDoc">
-      <xsl:with-param name="resultUri" select="$rngUrlResultUri" as="xs:string"/>
-      <xsl:with-param name="schemaType" select="'rngurl'" as="xs:string"/>
-    </xsl:call-template>
-    <xsl:call-template name="generateTestDoc">
-      <xsl:with-param name="resultUri" select="$rngUrnResultUri" as="xs:string"/>
-      <xsl:with-param name="schemaType" select="'rngurn'" as="xs:string"/>
-    </xsl:call-template>
-    <xsl:call-template name="generateTestDoc">
-      <xsl:with-param name="resultUri" select="$xsdUrlResultUri" as="xs:string"/>
-      <xsl:with-param name="schemaType" select="'xsdurl'" as="xs:string"/>
-    </xsl:call-template>
-    <xsl:call-template name="generateTestDoc">
-      <xsl:with-param name="resultUri" select="$xsdUrnResultUri" as="xs:string"/>
-      <xsl:with-param name="schemaType" select="'xsdurn'" as="xs:string"/>
-    </xsl:call-template>
+    <xsl:choose>
+      <xsl:when test="contains($docUri, '/media/')">
+        <!-- Skip this file -->
+      </xsl:when>
+      <xsl:otherwise>
+        
+        <xsl:variable name="baseName" select="relpath:getNamePart($docUri)"/>
+        <xsl:variable name="ext" select="relpath:getExtension($docUri)"/>
+        
+        <xsl:variable name="package" select="/*/@shellPackage" as="xs:string?"/>
+        <xsl:if test="not($package)">
+          <xsl:message terminate="yes"> - [ERROR] No value for @shellPackage in document <xsl:value-of select="$docUri"/></xsl:message>
+        </xsl:if>
+        
+        <xsl:variable name="dtdResultUri" as="xs:string"
+          select="relpath:newFile(relpath:newFile($dtdOutDir, $package), concat($baseName, '.dtd.', $ext))"
+          />
+        <xsl:variable name="rngUrnResultUri" as="xs:string"
+          select="relpath:newFile(relpath:newFile($rngUrnOutDir, $package), concat($baseName, '.rngurn.', $ext))"
+          />
+        <xsl:variable name="rngUrlResultUri" as="xs:string"
+          select="relpath:newFile(relpath:newFile($rngUrlOutDir, $package), concat($baseName, '.rngurl.', $ext))"
+          />
+        <xsl:variable name="xsdUrnResultUri" as="xs:string"
+          select="relpath:newFile(relpath:newFile($xsdUrnOutDir, $package), concat($baseName, '.xsdurn.', $ext))"
+          />
+        <xsl:variable name="xsdUrlResultUri" as="xs:string"
+          select="relpath:newFile(relpath:newFile($xsdUrlOutDir, $package), concat($baseName, '.xsdurl.', $ext))"
+          />
+        
+        <xsl:call-template name="generateTestDoc">
+          <xsl:with-param name="resultUri" select="$dtdResultUri" as="xs:string"/>
+          <xsl:with-param name="schemaType" select="'dtd'" as="xs:string"/>
+        </xsl:call-template>
+        <xsl:call-template name="generateTestDoc">
+          <xsl:with-param name="resultUri" select="$rngUrlResultUri" as="xs:string"/>
+          <xsl:with-param name="schemaType" select="'rngurl'" as="xs:string"/>
+        </xsl:call-template>
+        <xsl:call-template name="generateTestDoc">
+          <xsl:with-param name="resultUri" select="$rngUrnResultUri" as="xs:string"/>
+          <xsl:with-param name="schemaType" select="'rngurn'" as="xs:string"/>
+        </xsl:call-template>
+        <xsl:call-template name="generateTestDoc">
+          <xsl:with-param name="resultUri" select="$xsdUrlResultUri" as="xs:string"/>
+          <xsl:with-param name="schemaType" select="'xsdurl'" as="xs:string"/>
+        </xsl:call-template>
+        <xsl:call-template name="generateTestDoc">
+          <xsl:with-param name="resultUri" select="$xsdUrnResultUri" as="xs:string"/>
+          <xsl:with-param name="schemaType" select="'xsdurn'" as="xs:string"/>
+        </xsl:call-template>
+      </xsl:otherwise>
+    </xsl:choose>
   </xsl:template>
   
   <xsl:template name="generateTestDoc">

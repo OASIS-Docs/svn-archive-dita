@@ -45,11 +45,11 @@
   />
   
   <property name="catalogDir" description="Directory to hold the XML entity resolution catalogs"
-    location="${generatedDtdsDir}/${ditaver}"
+    location="${testOutputDir}/${ditaver}"
   />
-  <echo>catalogDir="${catalogDir}"</echo>
   
-  <property name="catalogPath" location="${catalogDir}/catalog-dita.xml"/>
+  <property name="catalogPath" location="${catalogDir}/catalog.xml"/>
+  <echo>catalogPath="${catalogPath}"</echo>
   
   <path id="catalogPath">
     <pathelement location="${catalogPath}"/>
@@ -130,9 +130,17 @@
      <param name="outdir" expression="${docsToValidateDir}/valid"/>
      <param name="debug" expression="${debug}"/>
    </xslt>
-   <copy todir="${docsToValidateDir}/valid/dtd" 
-         file="${baseDocsDir}/valid/basedocs.root"
-   />
+   <copy todir="${docsToValidateDir}/valid/dtd">
+     <fileset dir="${baseDocsDir}/valid">
+       <include name="basedocs.root"/>
+     </fileset>
+   </copy> 
+   <copy todir="${docsToValidateDir}/valid">
+     <fileset dir="${baseDocsDir}">
+       <include name="media/**/*"/>
+     </fileset>
+   </copy> 
+   
    <copy todir="${docsToValidateDir}/valid/dtd" 
          file="${baseDocsDir}/invalid/basedocs.root"
    />
