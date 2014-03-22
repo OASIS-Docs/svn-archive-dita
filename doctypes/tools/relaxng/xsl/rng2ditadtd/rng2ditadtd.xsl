@@ -48,10 +48,10 @@
   </xd:doc>
 
   <xsl:include href="../lib/relpath_util.xsl" />
-  <xsl:include href="rng2functions.xsl"/>
-  <xsl:include href="rng2gatherModules.xsl"/>
-  <xsl:include href="rng2removeDivs.xsl"/>
-  <xsl:include href="rng2normalize.xsl"/>
+  <xsl:include href="../lib/rng2functions.xsl"/>
+  <xsl:include href="../lib/rng2gatherModules.xsl"/>
+  <xsl:include href="../lib/rng2removeDivs.xsl"/>
+  <xsl:include href="../lib/rng2normalize.xsl"/>
   <xsl:include href="rng2ditashelldtd.xsl"/>
   <xsl:include href="rng2ditaent.xsl" />
   <xsl:include href="rng2ditamod.xsl" />
@@ -60,7 +60,7 @@
        shells.
     -->
   <xsl:param name="generateModules" as="xs:string" select="'false'"/>
-  <xsl:variable name="generateModulesBoolean" as="xs:boolean"
+  <xsl:variable name="doGenerateModules" as="xs:boolean"
     select="matches($generateModules, 'true|yes|1|on', 'i')"
   />
   
@@ -97,8 +97,27 @@
   
   <xsl:param name="rootDir" as="xs:string" required="no"/>
   
-  <xsl:variable name="usePublicIDsInShellBoolean" as="xs:boolean"
-    select="lower-case($usePublicIDsInShell) = ('yes', 'true', '1')"
+  <xsl:param name="generateCatalogs" as="xs:string" required="no" select="'false'"/>
+  <!-- When true, generate XML entity resolution catalogs reflecting
+       the generated shells and modules.
+    -->
+  <xsl:variable name="doGenerateCatalogs" as="xs:boolean"
+    select="matches($generateCatalogs, 'yes|1|true|on', 'i')"
+  />
+  
+  <!-- NOTE: for a general solution we need to be able to control where
+       the catalogs for the shells and for the modules go, including
+       different choices of organizational pattern.
+       
+       For now, the generation is hard-coded to the OASIS pattern
+       of one catalog over all the shells and modules that is output
+       to the top-level DTD output directory.
+       
+    -->
+  
+  
+  <xsl:variable name="doUsePublicIDsInShell" as="xs:boolean"
+    select="matches($usePublicIDsInShell, 'yes|true|1|on', 'i')"
   />
   
   
@@ -253,7 +272,7 @@
           <xsl:with-param name="doDebug" as="xs:boolean" tunnel="yes" select="$doDebug"/>         
         </xsl:apply-templates>
       </generatedShells>
-      <xsl:if test="$generateModulesBoolean">
+      <xsl:if test="$doGenerateModules">
         <xsl:message> + [INFO] =================================</xsl:message>
         <xsl:message> + [INFO] Generating .mod and .ent files...</xsl:message>
         <generatedModules>
@@ -309,7 +328,7 @@
       <generatedShells>
         <xsl:apply-templates select="." mode="processShell"/>
       </generatedShells>
-      <xsl:if test="$generateModulesBoolean">
+      <xsl:if test="$doGenerateModules">
         <generatedModules>
           <xsl:apply-templates select="$modulesToProcess" mode="processModules">
             <xsl:with-param name="dtdOutputDir"
@@ -486,11 +505,12 @@
   
   debug              ="<xsl:value-of select="$debug"/>"
   ditaVersion        ="<xsl:value-of select="$ditaVersion"/>"
-  generateModules    ="<xsl:value-of select="concat($generateModules, ' (', $generateModulesBoolean, ')')"/>"
+  generateModules    ="<xsl:value-of select="concat($generateModules, ' (', $doGenerateModules, ')')"/>"
+  generateCatalogs   ="<xsl:value-of select="concat($generateCatalogs, ' (', $doGenerateCatalogs, ')')"/>"
   headerCommentStyle ="<xsl:value-of select="$headerCommentStyle"/>"
   moduleOutdir       ="<xsl:value-of select="$moduleOutdir"/>"
   outdir             ="<xsl:value-of select="$outdir"/>"
-  usePublicIDsInShell="<xsl:value-of select="concat($usePublicIDsInShell, ' (', $usePublicIDsInShellBoolean, ')')"/>"
+  usePublicIDsInShell="<xsl:value-of select="concat($usePublicIDsInShell, ' (', $doUsePublicIDsInShell, ')')"/>"
 
 </xsl:message>    
     

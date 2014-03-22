@@ -683,7 +683,7 @@
       <xsl:text>&#x0a;&lt;!ENTITY % </xsl:text><xsl:value-of select="$entityName" /><xsl:text>&#x0a;</xsl:text> 
       <xsl:value-of select="str:indent(2)"/>
       <xsl:choose>
-        <xsl:when test="$usePublicIDsInShellBoolean">
+        <xsl:when test="$doUsePublicIDsInShell">
           <xsl:text>PUBLIC "</xsl:text><xsl:value-of select="$publicId" /><xsl:text>"&#x0a;</xsl:text>
           <xsl:value-of select="str:indent(9)"/>
         </xsl:when>

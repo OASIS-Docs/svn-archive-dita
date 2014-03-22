@@ -196,7 +196,7 @@
       <xsl:text>
 &lt;!ENTITY % commonDefns</xsl:text>
       <xsl:choose>
-        <xsl:when test="$usePublicIDsInShellBoolean">
+        <xsl:when test="$doUsePublicIDsInShell">
 <xsl:text>
   PUBLIC "-//OASIS//ENTITIES DITA </xsl:text>          
 <xsl:value-of select="$ditaVersion"/><xsl:text> Common Elements//EN" </xsl:text>
@@ -217,7 +217,7 @@
 &lt;!--                    Definitions of declared elements           -->
 &lt;!ENTITY % topicDefns</xsl:text>
        <xsl:choose>
-       <xsl:when test="$usePublicIDsInShellBoolean">
+       <xsl:when test="$doUsePublicIDsInShell">
   <xsl:text>
     PUBLIC "-//OASIS//ENTITIES DITA </xsl:text><xsl:value-of select="$ditaVersion"/><xsl:text> Topic Definitions//EN"</xsl:text>          
        </xsl:when>
@@ -233,7 +233,7 @@
 &lt;!ENTITY % commonElements
 </xsl:text>
        <xsl:choose>
-       <xsl:when test="$usePublicIDsInShellBoolean">
+       <xsl:when test="$doUsePublicIDsInShell">
   <xsl:text>
   PUBLIC "-//OASIS//ELEMENTS DITA </xsl:text><xsl:value-of select="$ditaVersion"/><xsl:text> Common Elements//EN"</xsl:text> 
        </xsl:when>
@@ -250,7 +250,7 @@
 &lt;!ENTITY % metaXML 
 </xsl:text>
        <xsl:choose>
-       <xsl:when test="$usePublicIDsInShellBoolean">
+       <xsl:when test="$doUsePublicIDsInShell">
   <xsl:text>  PUBLIC "-//OASIS//ELEMENTS DITA </xsl:text><xsl:value-of select="$ditaVersion"/><xsl:text> Metadata//EN"</xsl:text> 
        </xsl:when>
          <xsl:otherwise>

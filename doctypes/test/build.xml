@@ -23,6 +23,7 @@
   <property name="saxonDir" location="${javaLibDir}/saxon"/>
   
   <property name="toolsRngDir" location="${toolsDir}/relaxng"/>
+  <property name="doctypesSrcDir" location="${basedir}/../src"/>
   
   <property name="debug" value="false"/>
   <property name="info" value="false"/>
@@ -98,8 +99,17 @@
      >
      <property name="catalogDir" location="${catalogDir}"/>
      <property name="generateModules" value="true"/>
+     <property name="generateCatalogs" value="true"/>
    </ant>
    <record name="generate-dtds-and-schemas.log" action="stop"/>
+   <!-- Now just copy the RNG directory to the output so we can validate against
+        it as well.
+     -->
+   <copy todir="${testOutputDir}/${ditaver}/rng">
+     <fileset dir="${doctypesSrcDir}/${ditaver}/rng">
+       <include name="**/*"/>
+     </fileset>
+   </copy>
  </target>
   
  <target name="validate-results" depends="init, validate-dtds-using-xslt, validate-dtds-using-xmlvalidate">

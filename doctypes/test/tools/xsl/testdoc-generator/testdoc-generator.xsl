@@ -116,6 +116,9 @@
   </xsl:template>
   
   <xsl:template mode="generateTestFiles" match="/">
+    <!-- The context node for this template is the document node
+         for a base test document.
+      -->
     <xsl:param name="dtdOutDir" as="xs:string"/>
     <xsl:param name="rngUrlOutDir" as="xs:string"/>
     <xsl:param name="rngUrnOutDir" as="xs:string"/>
@@ -181,6 +184,7 @@
   </xsl:template>
   
   <xsl:template name="generateTestDoc">
+    <!-- Context node is the document node for a base test document -->
     <xsl:param name="resultUri" as="xs:string"/>
     <xsl:param name="schemaType" as="xs:string"/>
     <xsl:if test="$infoBoolean">
@@ -200,6 +204,14 @@
           </xsl:apply-templates>
         </xsl:result-document>
       </xsl:when>
+      <xsl:when test="$schemaType = 'xsdurl'">
+        <xsl:result-document href="{$resultUri}" format="xml"
+          >
+          <xsl:apply-templates mode="copy" select="node()">
+            <xsl:with-param name="schemaType" as="xs:string" select="$schemaType" tunnel="yes"/>
+          </xsl:apply-templates>
+        </xsl:result-document>
+      </xsl:when>
       <xsl:otherwise>
         <xsl:result-document href="{$resultUri}" format="xml">
           <xsl:apply-templates mode="copy" select="node()">
@@ -211,7 +223,42 @@
   </xsl:template>
   
   <xsl:template mode="copy" match="/*">
+    <xsl:param name="schemaType" as="xs:string" tunnel="yes"/>
+    <xsl:choose>
+      <xsl:when test="$schemaType = 'rngurl'">
+        <xsl:text>&#x0a;</xsl:text><xsl:processing-instruction name="xml-model">
+          <xsl:text>href="</xsl:text><xsl:value-of select="local:getRngUrl(root(.))"/><xsl:text>"
+      type="application/xml" 
+      schematypens="http://relaxng.org/ns/structure/1.0"</xsl:text>
+        </xsl:processing-instruction><xsl:text>&#x0a;</xsl:text>
+      </xsl:when>
+      <xsl:when test="$schemaType = 'rngurn'">
+        <xsl:text>&#x0a;</xsl:text><xsl:processing-instruction name="xml-model">
+          <xsl:text>href="</xsl:text><xsl:value-of select="local:getRngUrn(root(.))"/><xsl:text>"
+      type="application/xml" 
+      schematypens="http://relaxng.org/ns/structure/1.0"</xsl:text>
+        </xsl:processing-instruction><xsl:text>&#x0a;</xsl:text>
+      </xsl:when>
+      <xsl:otherwise><!-- Nothing to do --></xsl:otherwise>
+    </xsl:choose>
     <xsl:copy>
+      <xsl:choose>
+        <xsl:when test="$schemaType = 'xsdurl'">
+          <xsl:attribute 
+            name="xsi:noNamespaceSchemaLocation" 
+            xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+            select="local:getSchemaUrl(root(.))"
+          />
+        </xsl:when>
+        <xsl:when test="$schemaType = 'xsdurn'">
+          <xsl:attribute 
+            name="xsi:noNamespaceSchemaLocation" 
+            xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+            select="local:getSchemaUrn(root(.))"
+          />
+        </xsl:when>
+        <xsl:otherwise><!-- nothing to do --></xsl:otherwise>
+      </xsl:choose>
       <xsl:apply-templates select="@* except (@shellPackage, @shellName)" mode="#current"/>
       <xsl:apply-templates select="node()" mode="#current"/>
     </xsl:copy>
@@ -282,4 +329,112 @@
     <xsl:sequence select="$result"/>
   </xsl:function>
 
+  <xsl:function name="local:getSchemaUrl" as="xs:string">
+    <xsl:param name="doc" as="document-node()"/>
+    <xsl:variable name="shellPackage" as="xs:string" select="$doc/*/@shellPackage"/>
+    <xsl:variable name="shellName" as="xs:string" select="$doc/*/@shellName"/>
+    <xsl:if test="$shellPackage = ''">
+      <xsl:message> - [WARN] local:getSchemaUrl: No value for @shellPackage attribute.</xsl:message>      
+    </xsl:if>
+    <xsl:if test="$shellName = ''">
+      <xsl:message> - [WARN] local:getSchemaUrl: No value for @shellName attribute.</xsl:message>      
+    </xsl:if>
+    <!-- NOTE: This code presumes/depends on consistent relative locations for the test
+         document and the generated XSDs. If that can't be dependedn on, will need to
+         pass in the root folder for the XSDs so we can construct absolute URLs and then
+         use relpath functions to construct a working relative URL from the test doc
+         to the XSD.
+      -->
+    <xsl:variable name="basePath" as="xs:string" select="'../../../../schema-url/'"/>
+    <xsl:variable name="packageAndFile" as="xs:string" 
+      select="concat($shellPackage, '/xsd/', $shellName, '.xsd')"/>
+    <xsl:variable name="result" as="xs:string"
+      select="concat($basePath, $packageAndFile)"
+    />
+    <xsl:sequence select="$result"/>
+  </xsl:function>
+  
+  <xsl:function name="local:getRngUrl" as="xs:string">
+    <xsl:param name="doc" as="document-node()"/>
+    <xsl:variable name="shellPackage" as="xs:string" select="$doc/*/@shellPackage"/>
+    <xsl:variable name="shellName" as="xs:string" select="$doc/*/@shellName"/>
+    <xsl:if test="$shellPackage = ''">
+      <xsl:message> - [WARN] local:getRngUrl: No value for @shellPackage attribute.</xsl:message>      
+    </xsl:if>
+    <xsl:if test="$shellName = ''">
+      <xsl:message> - [WARN] local:getRngUrl: No value for @shellName attribute.</xsl:message>      
+    </xsl:if>
+    <!-- NOTE: This code presumes/depends on consistent relative locations for the test
+         document and the generated XSDs. If that can't be dependedn on, will need to
+         pass in the root folder for the XSDs so we can construct absolute URLs and then
+         use relpath functions to construct a working relative URL from the test doc
+         to the XSD.
+      -->
+    <xsl:variable name="basePath" as="xs:string" select="'../../../../rng/'"/>
+    <xsl:variable name="packageAndFile" as="xs:string" 
+      select="concat($shellPackage, '/rng/', $shellName, '.rng')"/>
+    <xsl:variable name="result" as="xs:string"
+      select="concat($basePath, $packageAndFile)"
+    />
+    <xsl:sequence select="$result"/>
+  </xsl:function>
+  
+  <xsl:function name="local:getSchemaUrn" as="xs:string">
+    <xsl:param name="doc" as="document-node()"/>
+    <xsl:variable name="shellPackage" as="xs:string" select="$doc/*/@shellPackage"/>
+    <xsl:variable name="shellName" as="xs:string" select="$doc/*/@shellName"/>
+    <xsl:if test="$shellPackage = ''">
+      <xsl:message> - [WARN] local:getSchemaUrl: No value for @shellPackage attribute.</xsl:message>      
+    </xsl:if>
+    <xsl:if test="$shellName = ''">
+      <xsl:message> - [WARN] local:getSchemaUrl: No value for @shellName attribute.</xsl:message>      
+    </xsl:if>
+    <xsl:variable name="key" as="xs:string"
+      select="concat($shellPackage, '/', $shellName)"
+    />
+    <!--    <xsl:message> + [DEBUG] local:getDtdPubId: key="<xsl:value-of select="$key"/>"</xsl:message>-->
+    <xsl:variable name="shellMap" as="document-node()"
+      select="document('shell2pubidMap.xml')"
+    />
+    <xsl:variable name="urn" as="xs:string?"
+      select="$shellMap/*/mapitem[@key = $key]/@xsdUrn"
+    />
+    <xsl:if test="$urn = ''">
+      <xsl:message> - [WARN] local:getSchemaUrn: Failed to find an entry for key "<xsl:sequence select="$key"/>" in <xsl:value-of select="document-uri($shellMap)"/></xsl:message>
+    </xsl:if>
+    <xsl:variable name="result" as="xs:string"
+      select="$urn"
+    />
+    <xsl:sequence select="$result"/>
+  </xsl:function>
+  
+  <xsl:function name="local:getRngUrn" as="xs:string">
+    <xsl:param name="doc" as="document-node()"/>
+    <xsl:variable name="shellPackage" as="xs:string" select="$doc/*/@shellPackage"/>
+    <xsl:variable name="shellName" as="xs:string" select="$doc/*/@shellName"/>
+    <xsl:if test="$shellPackage = ''">
+      <xsl:message> - [WARN] local:getRngUrn: No value for @shellPackage attribute.</xsl:message>      
+    </xsl:if>
+    <xsl:if test="$shellName = ''">
+      <xsl:message> - [WARN] local:getRngUrn: No value for @shellName attribute.</xsl:message>      
+    </xsl:if>
+    <xsl:variable name="key" as="xs:string"
+      select="concat($shellPackage, '/', $shellName)"
+    />
+    <!--    <xsl:message> + [DEBUG] local:getRngUrn: key="<xsl:value-of select="$key"/>"</xsl:message>-->
+    <xsl:variable name="shellMap" as="document-node()"
+      select="document('shell2pubidMap.xml')"
+    />
+    <xsl:variable name="urn" as="xs:string?"
+      select="$shellMap/*/mapitem[@key = $key]/@rngUrn"
+    />
+    <xsl:if test="$urn = ''">
+      <xsl:message> - [WARN] local:getRngUrn: Failed to find an entry for key "<xsl:sequence select="$key"/>" in <xsl:value-of select="document-uri($shellMap)"/></xsl:message>
+    </xsl:if>
+    <xsl:variable name="result" as="xs:string"
+      select="$urn"
+    />
+    <xsl:sequence select="$result"/>
+  </xsl:function>
+  
 </xsl:stylesheet>

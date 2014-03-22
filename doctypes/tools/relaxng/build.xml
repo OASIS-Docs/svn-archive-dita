@@ -61,6 +61,14 @@
       <isset property="generateModules"/>
     </not>
   </condition>
+  <condition property="doGenerateCatalogs" value="${generateCatalogs}">
+    <isset property="generateCatalogs"/>
+  </condition>
+  <condition property="doGenerateCatalogs" value="false">
+    <not>
+      <isset property="generateCatalogs"/>
+    </not>
+  </condition>
   
   <target name="init">
     <echo>outdir=${outdir}</echo>
@@ -154,6 +162,7 @@
       <arg line="debug=${debug}"/>
       <arg line="rootDir=${rngsrc}"/>
       <arg line="generateModules=${doGenerateModules}"/>
+      <arg line="generateCatalogs=${doGenerateCatalogs}"/>
     </java>        
     
     <antcall target="copy1.3ForeignVocabs"/>
@@ -244,5 +253,24 @@
     </xslt>
   </target>
 
+  <target name="generate-catalogs" description="Generate all the entity resolution catalogs for a specific DITA version"
+    depends="init, clean"
+    >
+    <delete failonerror="false">
+      <fileset dir="${catalogDir}">
+        <include name="**/catalog.xml"/>
+      </fileset>
+    </delete>
+    <java classname="net.sf.saxon.Transform"
+      classpathref="saxonClasspath"
+      >
+      <arg line="-xsl:${basedir}/xsl/rng2catalogs/rng2catalogs.xsl"/>
+      <arg line="-it:processDir"/>
+      <arg line="rootDir=${rngsrc}"/>
+      <arg line="ditaVersion=${ditaver}"/>
+      <arg line="outdir=${verSpecificOutDir}"/>
+    </java>
+  </target>
+  
   
 </project>

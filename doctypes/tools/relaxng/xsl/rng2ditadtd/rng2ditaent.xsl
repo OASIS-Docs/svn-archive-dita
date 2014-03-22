@@ -128,7 +128,7 @@
         <xsl:text>
 &lt;!ENTITY % commonDefns </xsl:text>
 <xsl:choose>
-  <xsl:when test="$usePublicIDsInShellBoolean">
+  <xsl:when test="$doUsePublicIDsInShell">
     <xsl:text>
   PUBLIC 
                        "-//OASIS//ENTITIES DITA </xsl:text><xsl:value-of select="$ditaVersion"/><xsl:text> Common Elements//EN" 

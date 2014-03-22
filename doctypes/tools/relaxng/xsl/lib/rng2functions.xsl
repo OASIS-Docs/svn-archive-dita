@@ -287,6 +287,21 @@
     
   </xsl:template>
   
+  <xsl:function name="rngfunc:getModulePackage" as="xs:string">
+    <!-- Given a grammar module document, determines the package it belongs to. -->
+    <xsl:param name="grammarDoc" as="document-node()"/>
+    <!-- The OASIS file organization scheme is package/rng/foo.rng
+         so the package is the grandparent directory name.
+      -->
+    <xsl:variable name="pathTokens" as="xs:string*"
+      select="tokenize(document-uri($grammarDoc), '/')"
+    />
+    <xsl:variable name="result" as="xs:string"
+      select="$pathTokens[last() - 2]"
+    />
+    <xsl:sequence select="$result"/>
+  </xsl:function>
+  
    <!-- ==========================================
         String formatting functions
         ========================================== -->
