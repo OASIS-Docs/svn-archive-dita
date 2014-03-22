@@ -1101,13 +1101,14 @@
     <xsl:value-of select="$tagname" />
     <xsl:text> </xsl:text>
     <xsl:value-of select="concat('%', @name, ';')"/>
-    <xsl:if test="rngfunc:getModuleType(ancestor-or-self::rng:grammar) = ('topic', 'map')">
-<xsl:text>
+    <xsl:if test="rngfunc:getModuleType(ancestor-or-self::rng:grammar) = ('topic', 'map') and
+      $moduleShortName = $tagname
+      ">
+      <xsl:text>
                  %arch-atts;
                  domains 
                         CDATA
-                                  "&amp;included-domains;"
-</xsl:text>      
+                                  "&amp;included-domains;"&#x0a;</xsl:text>      
     </xsl:if>
     <xsl:text>&gt;&#x0a;</xsl:text>
   </xsl:template>
