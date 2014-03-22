@@ -91,12 +91,7 @@
                                     #IMPLIED"
 >
 <!ELEMENT  learningContentbody %learningContentbody.content;>
-<!ATTLIST  learningContentbody %learningContentbody.attributes;
-                 %arch-atts;
-                 domains 
-                        CDATA
-                                  "&included-domains;"
->
+<!ATTLIST  learningContentbody %learningContentbody.attributes;>
 
 
 

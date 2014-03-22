@@ -130,12 +130,7 @@
                                     #IMPLIED"
 >
 <!ELEMENT  glossterm %glossterm.content;>
-<!ATTLIST  glossterm %glossterm.attributes;
-                 %arch-atts;
-                 domains 
-                        CDATA
-                                  "&included-domains;"
->
+<!ATTLIST  glossterm %glossterm.attributes;>
 
 
 <!ENTITY % glossdef.attributes
@@ -155,12 +150,7 @@
                                     #IMPLIED"
 >
 <!ELEMENT  glossdef %glossdef.content;>
-<!ATTLIST  glossdef %glossdef.attributes;
-                 %arch-atts;
-                 domains 
-                        CDATA
-                                  "&included-domains;"
->
+<!ATTLIST  glossdef %glossdef.attributes;>
 
 
 <!ENTITY % glossBody.attributes
@@ -198,12 +188,7 @@
                                     #IMPLIED"
 >
 <!ELEMENT  glossBody %glossBody.content;>
-<!ATTLIST  glossBody %glossBody.attributes;
-                 %arch-atts;
-                 domains 
-                        CDATA
-                                  "&included-domains;"
->
+<!ATTLIST  glossBody %glossBody.attributes;>
 
 
 <!ENTITY % glossAbbreviation.attributes
@@ -237,12 +222,7 @@
                                     #IMPLIED"
 >
 <!ELEMENT  glossAbbreviation %glossAbbreviation.content;>
-<!ATTLIST  glossAbbreviation %glossAbbreviation.attributes;
-                 %arch-atts;
-                 domains 
-                        CDATA
-                                  "&included-domains;"
->
+<!ATTLIST  glossAbbreviation %glossAbbreviation.attributes;>
 
 
 <!ENTITY % glossAcronym.attributes
@@ -276,12 +256,7 @@
                                     #IMPLIED"
 >
 <!ELEMENT  glossAcronym %glossAcronym.content;>
-<!ATTLIST  glossAcronym %glossAcronym.attributes;
-                 %arch-atts;
-                 domains 
-                        CDATA
-                                  "&included-domains;"
->
+<!ATTLIST  glossAcronym %glossAcronym.attributes;>
 
 
 <!ENTITY % glossShortForm.attributes
@@ -315,12 +290,7 @@
                                     #IMPLIED"
 >
 <!ELEMENT  glossShortForm %glossShortForm.content;>
-<!ATTLIST  glossShortForm %glossShortForm.attributes;
-                 %arch-atts;
-                 domains 
-                        CDATA
-                                  "&included-domains;"
->
+<!ATTLIST  glossShortForm %glossShortForm.attributes;>
 
 
 <!ENTITY % glossSynonym.attributes
@@ -354,12 +324,7 @@
                                     #IMPLIED"
 >
 <!ELEMENT  glossSynonym %glossSynonym.content;>
-<!ATTLIST  glossSynonym %glossSynonym.attributes;
-                 %arch-atts;
-                 domains 
-                        CDATA
-                                  "&included-domains;"
->
+<!ATTLIST  glossSynonym %glossSynonym.attributes;>
 
 
 <!ENTITY % glossPartOfSpeech.attributes
@@ -373,12 +338,7 @@
               "%data-element-atts;"
 >
 <!ELEMENT  glossPartOfSpeech %glossPartOfSpeech.content;>
-<!ATTLIST  glossPartOfSpeech %glossPartOfSpeech.attributes;
-                 %arch-atts;
-                 domains 
-                        CDATA
-                                  "&included-domains;"
->
+<!ATTLIST  glossPartOfSpeech %glossPartOfSpeech.attributes;>
 
 
 <!ENTITY % glossStatus.attributes
@@ -392,12 +352,7 @@
               "%data-element-atts;"
 >
 <!ELEMENT  glossStatus %glossStatus.content;>
-<!ATTLIST  glossStatus %glossStatus.attributes;
-                 %arch-atts;
-                 domains 
-                        CDATA
-                                  "&included-domains;"
->
+<!ATTLIST  glossStatus %glossStatus.attributes;>
 
 
 <!ENTITY % glossProperty.attributes
@@ -411,12 +366,7 @@
               "%data-element-atts;"
 >
 <!ELEMENT  glossProperty %glossProperty.content;>
-<!ATTLIST  glossProperty %glossProperty.attributes;
-                 %arch-atts;
-                 domains 
-                        CDATA
-                                  "&included-domains;"
->
+<!ATTLIST  glossProperty %glossProperty.attributes;>
 
 
 <!ENTITY % glossSurfaceForm.attributes
@@ -440,12 +390,7 @@
                                     #IMPLIED"
 >
 <!ELEMENT  glossSurfaceForm %glossSurfaceForm.content;>
-<!ATTLIST  glossSurfaceForm %glossSurfaceForm.attributes;
-                 %arch-atts;
-                 domains 
-                        CDATA
-                                  "&included-domains;"
->
+<!ATTLIST  glossSurfaceForm %glossSurfaceForm.attributes;>
 
 
 <!ENTITY % glossUsage.attributes
@@ -501,12 +446,7 @@
                                     #IMPLIED"
 >
 <!ELEMENT  glossUsage %glossUsage.content;>
-<!ATTLIST  glossUsage %glossUsage.attributes;
-                 %arch-atts;
-                 domains 
-                        CDATA
-                                  "&included-domains;"
->
+<!ATTLIST  glossUsage %glossUsage.attributes;>
 
 
 <!ENTITY % glossScopeNote.attributes
@@ -562,12 +502,7 @@
                                     #IMPLIED"
 >
 <!ELEMENT  glossScopeNote %glossScopeNote.content;>
-<!ATTLIST  glossScopeNote %glossScopeNote.attributes;
-                 %arch-atts;
-                 domains 
-                        CDATA
-                                  "&included-domains;"
->
+<!ATTLIST  glossScopeNote %glossScopeNote.attributes;>
 
 
 <!ENTITY % glossSymbol.attributes
@@ -662,12 +597,7 @@
                                     #IMPLIED"
 >
 <!ELEMENT  glossSymbol %glossSymbol.content;>
-<!ATTLIST  glossSymbol %glossSymbol.attributes;
-                 %arch-atts;
-                 domains 
-                        CDATA
-                                  "&included-domains;"
->
+<!ATTLIST  glossSymbol %glossSymbol.attributes;>
 
 
 <!ENTITY % glossAlt.attributes
@@ -695,12 +625,7 @@
                                     #IMPLIED"
 >
 <!ELEMENT  glossAlt %glossAlt.content;>
-<!ATTLIST  glossAlt %glossAlt.attributes;
-                 %arch-atts;
-                 domains 
-                        CDATA
-                                  "&included-domains;"
->
+<!ATTLIST  glossAlt %glossAlt.attributes;>
 
 
 <!ENTITY % glossAlternateFor.attributes
@@ -756,12 +681,7 @@
                                     #IMPLIED"
 >
 <!ELEMENT  glossAlternateFor %glossAlternateFor.content;>
-<!ATTLIST  glossAlternateFor %glossAlternateFor.attributes;
-                 %arch-atts;
-                 domains 
-                        CDATA
-                                  "&included-domains;"
->
+<!ATTLIST  glossAlternateFor %glossAlternateFor.attributes;>
 
 
 

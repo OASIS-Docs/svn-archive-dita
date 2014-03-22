@@ -116,12 +116,7 @@
                                     #IMPLIED"
 >
 <!ELEMENT  conbody %conbody.content;>
-<!ATTLIST  conbody %conbody.attributes;
-                 %arch-atts;
-                 domains 
-                        CDATA
-                                  "&included-domains;"
->
+<!ATTLIST  conbody %conbody.attributes;>
 
 
 <!ENTITY % conbodydiv.attributes
@@ -142,12 +137,7 @@
                                     #IMPLIED"
 >
 <!ELEMENT  conbodydiv %conbodydiv.content;>
-<!ATTLIST  conbodydiv %conbodydiv.attributes;
-                 %arch-atts;
-                 domains 
-                        CDATA
-                                  "&included-domains;"
->
+<!ATTLIST  conbodydiv %conbodydiv.attributes;>
 
 
 

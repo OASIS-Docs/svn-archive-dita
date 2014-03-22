@@ -221,12 +221,7 @@
                %univ-atts;"
 >
 <!ELEMENT  bookmeta %bookmeta.content;>
-<!ATTLIST  bookmeta %bookmeta.attributes;
-                 %arch-atts;
-                 domains 
-                        CDATA
-                                  "&included-domains;"
->
+<!ATTLIST  bookmeta %bookmeta.attributes;>
 
 
 <!ENTITY % frontmatter.attributes
@@ -267,12 +262,7 @@
                %univ-atts;"
 >
 <!ELEMENT  frontmatter %frontmatter.content;>
-<!ATTLIST  frontmatter %frontmatter.attributes;
-                 %arch-atts;
-                 domains 
-                        CDATA
-                                  "&included-domains;"
->
+<!ATTLIST  frontmatter %frontmatter.attributes;>
 
 
 <!ENTITY % backmatter.attributes
@@ -311,12 +301,7 @@
                %univ-atts;"
 >
 <!ELEMENT  backmatter %backmatter.content;>
-<!ATTLIST  backmatter %backmatter.attributes;
-                 %arch-atts;
-                 domains 
-                        CDATA
-                                  "&included-domains;"
->
+<!ATTLIST  backmatter %backmatter.attributes;>
 
 
 <!ENTITY % publisherinformation.attributes
@@ -376,12 +361,7 @@
                %univ-atts;"
 >
 <!ELEMENT  publisherinformation %publisherinformation.content;>
-<!ATTLIST  publisherinformation %publisherinformation.attributes;
-                 %arch-atts;
-                 domains 
-                        CDATA
-                                  "&included-domains;"
->
+<!ATTLIST  publisherinformation %publisherinformation.attributes;>
 
 
 <!ENTITY % person.attributes
@@ -395,12 +375,7 @@
               "%data-element-atts;"
 >
 <!ELEMENT  person %person.content;>
-<!ATTLIST  person %person.attributes;
-                 %arch-atts;
-                 domains 
-                        CDATA
-                                  "&included-domains;"
->
+<!ATTLIST  person %person.attributes;>
 
 
 <!ENTITY % organization.attributes
@@ -414,12 +389,7 @@
               "%data-element-atts;"
 >
 <!ELEMENT  organization %organization.content;>
-<!ATTLIST  organization %organization.attributes;
-                 %arch-atts;
-                 domains 
-                        CDATA
-                                  "&included-domains;"
->
+<!ATTLIST  organization %organization.attributes;>
 
 
 <!ENTITY % bookchangehistory.attributes
@@ -437,12 +407,7 @@
               "%data-element-atts;"
 >
 <!ELEMENT  bookchangehistory %bookchangehistory.content;>
-<!ATTLIST  bookchangehistory %bookchangehistory.attributes;
-                 %arch-atts;
-                 domains 
-                        CDATA
-                                  "&included-domains;"
->
+<!ATTLIST  bookchangehistory %bookchangehistory.attributes;>
 
 
 <!ENTITY % bookid.attributes
@@ -461,12 +426,7 @@
               "%data-element-atts;"
 >
 <!ELEMENT  bookid %bookid.content;>
-<!ATTLIST  bookid %bookid.attributes;
-                 %arch-atts;
-                 domains 
-                        CDATA
-                                  "&included-domains;"
->
+<!ATTLIST  bookid %bookid.attributes;>
 
 
 <!ENTITY % summary.attributes
@@ -492,12 +452,7 @@
                                     #IMPLIED"
 >
 <!ELEMENT  summary %summary.content;>
-<!ATTLIST  summary %summary.attributes;
-                 %arch-atts;
-                 domains 
-                        CDATA
-                                  "&included-domains;"
->
+<!ATTLIST  summary %summary.attributes;>
 
 
 <!ENTITY % printlocation.attributes
@@ -511,12 +466,7 @@
               "%data-element-atts;"
 >
 <!ELEMENT  printlocation %printlocation.content;>
-<!ATTLIST  printlocation %printlocation.attributes;
-                 %arch-atts;
-                 domains 
-                        CDATA
-                                  "&included-domains;"
->
+<!ATTLIST  printlocation %printlocation.attributes;>
 
 
 <!ENTITY % published.attributes
@@ -537,12 +487,7 @@
               "%data-element-atts;"
 >
 <!ELEMENT  published %published.content;>
-<!ATTLIST  published %published.attributes;
-                 %arch-atts;
-                 domains 
-                        CDATA
-                                  "&included-domains;"
->
+<!ATTLIST  published %published.attributes;>
 
 
 <!ENTITY % publishtype.attributes
@@ -622,12 +567,7 @@
                                     #REQUIRED"
 >
 <!ELEMENT  publishtype %publishtype.content;>
-<!ATTLIST  publishtype %publishtype.attributes;
-                 %arch-atts;
-                 domains 
-                        CDATA
-                                  "&included-domains;"
->
+<!ATTLIST  publishtype %publishtype.attributes;>
 
 
 <!ENTITY % revisionid.attributes
@@ -654,12 +594,7 @@
                                     #IMPLIED"
 >
 <!ELEMENT  revisionid %revisionid.content;>
-<!ATTLIST  revisionid %revisionid.attributes;
-                 %arch-atts;
-                 domains 
-                        CDATA
-                                  "&included-domains;"
->
+<!ATTLIST  revisionid %revisionid.attributes;>
 
 
 <!ENTITY % started.attributes
@@ -693,12 +628,7 @@
                                     #IMPLIED"
 >
 <!ELEMENT  started %started.content;>
-<!ATTLIST  started %started.attributes;
-                 %arch-atts;
-                 domains 
-                        CDATA
-                                  "&included-domains;"
->
+<!ATTLIST  started %started.attributes;>
 
 
 <!ENTITY % completed.attributes
@@ -732,12 +662,7 @@
                                     #IMPLIED"
 >
 <!ELEMENT  completed %completed.content;>
-<!ATTLIST  completed %completed.attributes;
-                 %arch-atts;
-                 domains 
-                        CDATA
-                                  "&included-domains;"
->
+<!ATTLIST  completed %completed.attributes;>
 
 
 <!ENTITY % year.attributes
@@ -765,12 +690,7 @@
                                     #IMPLIED"
 >
 <!ELEMENT  year %year.content;>
-<!ATTLIST  year %year.attributes;
-                 %arch-atts;
-                 domains 
-                        CDATA
-                                  "&included-domains;"
->
+<!ATTLIST  year %year.attributes;>
 
 
 <!ENTITY % month.attributes
@@ -798,12 +718,7 @@
                                     #IMPLIED"
 >
 <!ELEMENT  month %month.content;>
-<!ATTLIST  month %month.attributes;
-                 %arch-atts;
-                 domains 
-                        CDATA
-                                  "&included-domains;"
->
+<!ATTLIST  month %month.attributes;>
 
 
 <!ENTITY % day.attributes
@@ -831,12 +746,7 @@
                                     #IMPLIED"
 >
 <!ELEMENT  day %day.content;>
-<!ATTLIST  day %day.attributes;
-                 %arch-atts;
-                 domains 
-                        CDATA
-                                  "&included-domains;"
->
+<!ATTLIST  day %day.attributes;>
 
 
 <!ENTITY % reviewed.attributes
@@ -856,12 +766,7 @@
               "%data-element-atts;"
 >
 <!ELEMENT  reviewed %reviewed.content;>
-<!ATTLIST  reviewed %reviewed.attributes;
-                 %arch-atts;
-                 domains 
-                        CDATA
-                                  "&included-domains;"
->
+<!ATTLIST  reviewed %reviewed.attributes;>
 
 
 <!ENTITY % edited.attributes
@@ -881,12 +786,7 @@
               "%data-element-atts;"
 >
 <!ELEMENT  edited %edited.content;>
-<!ATTLIST  edited %edited.attributes;
-                 %arch-atts;
-                 domains 
-                        CDATA
-                                  "&included-domains;"
->
+<!ATTLIST  edited %edited.attributes;>
 
 
 <!ENTITY % tested.attributes
@@ -906,12 +806,7 @@
               "%data-element-atts;"
 >
 <!ELEMENT  tested %tested.content;>
-<!ATTLIST  tested %tested.attributes;
-                 %arch-atts;
-                 domains 
-                        CDATA
-                                  "&included-domains;"
->
+<!ATTLIST  tested %tested.attributes;>
 
 
 <!ENTITY % approved.attributes
@@ -931,12 +826,7 @@
               "%data-element-atts;"
 >
 <!ELEMENT  approved %approved.content;>
-<!ATTLIST  approved %approved.attributes;
-                 %arch-atts;
-                 domains 
-                        CDATA
-                                  "&included-domains;"
->
+<!ATTLIST  approved %approved.attributes;>
 
 
 <!ENTITY % bookevent.attributes
@@ -957,12 +847,7 @@
               "%data-element-atts;"
 >
 <!ELEMENT  bookevent %bookevent.content;>
-<!ATTLIST  bookevent %bookevent.attributes;
-                 %arch-atts;
-                 domains 
-                        CDATA
-                                  "&included-domains;"
->
+<!ATTLIST  bookevent %bookevent.attributes;>
 
 
 <!ENTITY % bookeventtype.attributes
@@ -1042,12 +927,7 @@
                                     #IMPLIED"
 >
 <!ELEMENT  bookeventtype %bookeventtype.content;>
-<!ATTLIST  bookeventtype %bookeventtype.attributes;
-                 %arch-atts;
-                 domains 
-                        CDATA
-                                  "&included-domains;"
->
+<!ATTLIST  bookeventtype %bookeventtype.attributes;>
 
 
 <!ENTITY % bookpartno.attributes
@@ -1061,12 +941,7 @@
               "%data-element-atts;"
 >
 <!ELEMENT  bookpartno %bookpartno.content;>
-<!ATTLIST  bookpartno %bookpartno.attributes;
-                 %arch-atts;
-                 domains 
-                        CDATA
-                                  "&included-domains;"
->
+<!ATTLIST  bookpartno %bookpartno.attributes;>
 
 
 <!ENTITY % edition.attributes
@@ -1082,12 +957,7 @@
               "%data-element-atts;"
 >
 <!ELEMENT  edition %edition.content;>
-<!ATTLIST  edition %edition.attributes;
-                 %arch-atts;
-                 domains 
-                        CDATA
-                                  "&included-domains;"
->
+<!ATTLIST  edition %edition.attributes;>
 
 
 <!ENTITY % isbn.attributes
@@ -1103,12 +973,7 @@
               "%data-element-atts;"
 >
 <!ELEMENT  isbn %isbn.content;>
-<!ATTLIST  isbn %isbn.attributes;
-                 %arch-atts;
-                 domains 
-                        CDATA
-                                  "&included-domains;"
->
+<!ATTLIST  isbn %isbn.attributes;>
 
 
 <!ENTITY % booknumber.attributes
@@ -1122,12 +987,7 @@
               "%data-element-atts;"
 >
 <!ELEMENT  booknumber %booknumber.content;>
-<!ATTLIST  booknumber %booknumber.attributes;
-                 %arch-atts;
-                 domains 
-                        CDATA
-                                  "&included-domains;"
->
+<!ATTLIST  booknumber %booknumber.attributes;>
 
 
 <!ENTITY % volume.attributes
@@ -1143,12 +1003,7 @@
               "%data-element-atts;"
 >
 <!ELEMENT  volume %volume.content;>
-<!ATTLIST  volume %volume.attributes;
-                 %arch-atts;
-                 domains 
-                        CDATA
-                                  "&included-domains;"
->
+<!ATTLIST  volume %volume.attributes;>
 
 
 <!ENTITY % maintainer.attributes
@@ -1164,12 +1019,7 @@
               "%data-element-atts;"
 >
 <!ELEMENT  maintainer %maintainer.content;>
-<!ATTLIST  maintainer %maintainer.attributes;
-                 %arch-atts;
-                 domains 
-                        CDATA
-                                  "&included-domains;"
->
+<!ATTLIST  maintainer %maintainer.attributes;>
 
 
 <!ENTITY % bookrights.attributes
@@ -1187,12 +1037,7 @@
               "%data-element-atts;"
 >
 <!ELEMENT  bookrights %bookrights.content;>
-<!ATTLIST  bookrights %bookrights.attributes;
-                 %arch-atts;
-                 domains 
-                        CDATA
-                                  "&included-domains;"
->
+<!ATTLIST  bookrights %bookrights.attributes;>
 
 
 <!ENTITY % copyrfirst.attributes
@@ -1206,12 +1051,7 @@
               "%data-element-atts;"
 >
 <!ELEMENT  copyrfirst %copyrfirst.content;>
-<!ATTLIST  copyrfirst %copyrfirst.attributes;
-                 %arch-atts;
-                 domains 
-                        CDATA
-                                  "&included-domains;"
->
+<!ATTLIST  copyrfirst %copyrfirst.attributes;>
 
 
 <!ENTITY % copyrlast.attributes
@@ -1225,12 +1065,7 @@
               "%data-element-atts;"
 >
 <!ELEMENT  copyrlast %copyrlast.content;>
-<!ATTLIST  copyrlast %copyrlast.attributes;
-                 %arch-atts;
-                 domains 
-                        CDATA
-                                  "&included-domains;"
->
+<!ATTLIST  copyrlast %copyrlast.attributes;>
 
 
 <!ENTITY % bookowner.attributes
@@ -1245,12 +1080,7 @@
               "%data-element-atts;"
 >
 <!ELEMENT  bookowner %bookowner.content;>
-<!ATTLIST  bookowner %bookowner.attributes;
-                 %arch-atts;
-                 domains 
-                        CDATA
-                                  "&included-domains;"
->
+<!ATTLIST  bookowner %bookowner.attributes;>
 
 
 <!ENTITY % bookrestriction.attributes
@@ -1330,12 +1160,7 @@
                                     #REQUIRED"
 >
 <!ELEMENT  bookrestriction %bookrestriction.content;>
-<!ATTLIST  bookrestriction %bookrestriction.attributes;
-                 %arch-atts;
-                 domains 
-                        CDATA
-                                  "&included-domains;"
->
+<!ATTLIST  bookrestriction %bookrestriction.attributes;>
 
 
 <!ENTITY % booktitle.attributes
@@ -1367,12 +1192,7 @@
                                     #IMPLIED"
 >
 <!ELEMENT  booktitle %booktitle.content;>
-<!ATTLIST  booktitle %booktitle.attributes;
-                 %arch-atts;
-                 domains 
-                        CDATA
-                                  "&included-domains;"
->
+<!ATTLIST  booktitle %booktitle.attributes;>
 
 
 <!ENTITY % booklibrary.attributes
@@ -1400,12 +1220,7 @@
                                     #IMPLIED"
 >
 <!ELEMENT  booklibrary %booklibrary.content;>
-<!ATTLIST  booklibrary %booklibrary.attributes;
-                 %arch-atts;
-                 domains 
-                        CDATA
-                                  "&included-domains;"
->
+<!ATTLIST  booklibrary %booklibrary.attributes;>
 
 
 <!ENTITY % mainbooktitle.attributes
@@ -1433,12 +1248,7 @@
                                     #IMPLIED"
 >
 <!ELEMENT  mainbooktitle %mainbooktitle.content;>
-<!ATTLIST  mainbooktitle %mainbooktitle.attributes;
-                 %arch-atts;
-                 domains 
-                        CDATA
-                                  "&included-domains;"
->
+<!ATTLIST  mainbooktitle %mainbooktitle.attributes;>
 
 
 <!ENTITY % booktitlealt.attributes
@@ -1466,12 +1276,7 @@
                                     #IMPLIED"
 >
 <!ELEMENT  booktitlealt %booktitlealt.content;>
-<!ATTLIST  booktitlealt %booktitlealt.attributes;
-                 %arch-atts;
-                 domains 
-                        CDATA
-                                  "&included-domains;"
->
+<!ATTLIST  booktitlealt %booktitlealt.attributes;>
 
 
 <!ENTITY % draftintro.attributes
@@ -1486,12 +1291,7 @@
               "%chapter-atts;"
 >
 <!ELEMENT  draftintro %draftintro.content;>
-<!ATTLIST  draftintro %draftintro.attributes;
-                 %arch-atts;
-                 domains 
-                        CDATA
-                                  "&included-domains;"
->
+<!ATTLIST  draftintro %draftintro.attributes;>
 
 
 <!ENTITY % bookabstract.attributes
@@ -1505,12 +1305,7 @@
               "%chapter-atts;"
 >
 <!ELEMENT  bookabstract %bookabstract.content;>
-<!ATTLIST  bookabstract %bookabstract.attributes;
-                 %arch-atts;
-                 domains 
-                        CDATA
-                                  "&included-domains;"
->
+<!ATTLIST  bookabstract %bookabstract.attributes;>
 
 
 <!ENTITY % dedication.attributes
@@ -1524,12 +1319,7 @@
               "%chapter-atts;"
 >
 <!ELEMENT  dedication %dedication.content;>
-<!ATTLIST  dedication %dedication.attributes;
-                 %arch-atts;
-                 domains 
-                        CDATA
-                                  "&included-domains;"
->
+<!ATTLIST  dedication %dedication.attributes;>
 
 
 <!ENTITY % preface.attributes
@@ -1544,12 +1334,7 @@
               "%chapter-atts;"
 >
 <!ELEMENT  preface %preface.content;>
-<!ATTLIST  preface %preface.attributes;
-                 %arch-atts;
-                 domains 
-                        CDATA
-                                  "&included-domains;"
->
+<!ATTLIST  preface %preface.attributes;>
 
 
 <!ENTITY % chapter.attributes
@@ -1564,12 +1349,7 @@
               "%chapter-atts;"
 >
 <!ELEMENT  chapter %chapter.content;>
-<!ATTLIST  chapter %chapter.attributes;
-                 %arch-atts;
-                 domains 
-                        CDATA
-                                  "&included-domains;"
->
+<!ATTLIST  chapter %chapter.attributes;>
 
 
 <!ENTITY % part.attributes
@@ -1585,12 +1365,7 @@
               "%chapter-atts;"
 >
 <!ELEMENT  part %part.content;>
-<!ATTLIST  part %part.attributes;
-                 %arch-atts;
-                 domains 
-                        CDATA
-                                  "&included-domains;"
->
+<!ATTLIST  part %part.attributes;>
 
 
 <!ENTITY % appendix.attributes
@@ -1605,12 +1380,7 @@
               "%chapter-atts;"
 >
 <!ELEMENT  appendix %appendix.content;>
-<!ATTLIST  appendix %appendix.attributes;
-                 %arch-atts;
-                 domains 
-                        CDATA
-                                  "&included-domains;"
->
+<!ATTLIST  appendix %appendix.attributes;>
 
 
 <!ENTITY % appendices.attributes
@@ -1625,12 +1395,7 @@
               "%chapter-atts;"
 >
 <!ELEMENT  appendices %appendices.content;>
-<!ATTLIST  appendices %appendices.attributes;
-                 %arch-atts;
-                 domains 
-                        CDATA
-                                  "&included-domains;"
->
+<!ATTLIST  appendices %appendices.attributes;>
 
 
 <!ENTITY % notices.attributes
@@ -1645,12 +1410,7 @@
               "%chapter-atts;"
 >
 <!ELEMENT  notices %notices.content;>
-<!ATTLIST  notices %notices.attributes;
-                 %arch-atts;
-                 domains 
-                        CDATA
-                                  "&included-domains;"
->
+<!ATTLIST  notices %notices.attributes;>
 
 
 <!ENTITY % amendments.attributes
@@ -1664,12 +1424,7 @@
               "%chapter-atts;"
 >
 <!ELEMENT  amendments %amendments.content;>
-<!ATTLIST  amendments %amendments.attributes;
-                 %arch-atts;
-                 domains 
-                        CDATA
-                                  "&included-domains;"
->
+<!ATTLIST  amendments %amendments.attributes;>
 
 
 <!ENTITY % colophon.attributes
@@ -1683,12 +1438,7 @@
               "%chapter-atts;"
 >
 <!ELEMENT  colophon %colophon.content;>
-<!ATTLIST  colophon %colophon.attributes;
-                 %arch-atts;
-                 domains 
-                        CDATA
-                                  "&included-domains;"
->
+<!ATTLIST  colophon %colophon.attributes;>
 
 
 <!ENTITY % booklists.attributes
@@ -1722,12 +1472,7 @@
                %localization-atts;"
 >
 <!ELEMENT  booklists %booklists.content;>
-<!ATTLIST  booklists %booklists.attributes;
-                 %arch-atts;
-                 domains 
-                        CDATA
-                                  "&included-domains;"
->
+<!ATTLIST  booklists %booklists.attributes;>
 
 
 <!ENTITY % toc.attributes
@@ -1741,12 +1486,7 @@
               "%chapter-atts;"
 >
 <!ELEMENT  toc %toc.content;>
-<!ATTLIST  toc %toc.attributes;
-                 %arch-atts;
-                 domains 
-                        CDATA
-                                  "&included-domains;"
->
+<!ATTLIST  toc %toc.attributes;>
 
 
 <!ENTITY % figurelist.attributes
@@ -1760,12 +1500,7 @@
               "%chapter-atts;"
 >
 <!ELEMENT  figurelist %figurelist.content;>
-<!ATTLIST  figurelist %figurelist.attributes;
-                 %arch-atts;
-                 domains 
-                        CDATA
-                                  "&included-domains;"
->
+<!ATTLIST  figurelist %figurelist.attributes;>
 
 
 <!ENTITY % tablelist.attributes
@@ -1779,12 +1514,7 @@
               "%chapter-atts;"
 >
 <!ELEMENT  tablelist %tablelist.content;>
-<!ATTLIST  tablelist %tablelist.attributes;
-                 %arch-atts;
-                 domains 
-                        CDATA
-                                  "&included-domains;"
->
+<!ATTLIST  tablelist %tablelist.attributes;>
 
 
 <!ENTITY % abbrevlist.attributes
@@ -1798,12 +1528,7 @@
               "%chapter-atts;"
 >
 <!ELEMENT  abbrevlist %abbrevlist.content;>
-<!ATTLIST  abbrevlist %abbrevlist.attributes;
-                 %arch-atts;
-                 domains 
-                        CDATA
-                                  "&included-domains;"
->
+<!ATTLIST  abbrevlist %abbrevlist.attributes;>
 
 
 <!ENTITY % trademarklist.attributes
@@ -1817,12 +1542,7 @@
               "%chapter-atts;"
 >
 <!ELEMENT  trademarklist %trademarklist.content;>
-<!ATTLIST  trademarklist %trademarklist.attributes;
-                 %arch-atts;
-                 domains 
-                        CDATA
-                                  "&included-domains;"
->
+<!ATTLIST  trademarklist %trademarklist.attributes;>
 
 
 <!ENTITY % bibliolist.attributes
@@ -1836,12 +1556,7 @@
               "%chapter-atts;"
 >
 <!ELEMENT  bibliolist %bibliolist.content;>
-<!ATTLIST  bibliolist %bibliolist.attributes;
-                 %arch-atts;
-                 domains 
-                        CDATA
-                                  "&included-domains;"
->
+<!ATTLIST  bibliolist %bibliolist.attributes;>
 
 
 <!ENTITY % glossarylist.attributes
@@ -1856,12 +1571,7 @@
               "%chapter-atts;"
 >
 <!ELEMENT  glossarylist %glossarylist.content;>
-<!ATTLIST  glossarylist %glossarylist.attributes;
-                 %arch-atts;
-                 domains 
-                        CDATA
-                                  "&included-domains;"
->
+<!ATTLIST  glossarylist %glossarylist.attributes;>
 
 
 <!ENTITY % indexlist.attributes
@@ -1875,12 +1585,7 @@
               "%chapter-atts;"
 >
 <!ELEMENT  indexlist %indexlist.content;>
-<!ATTLIST  indexlist %indexlist.attributes;
-                 %arch-atts;
-                 domains 
-                        CDATA
-                                  "&included-domains;"
->
+<!ATTLIST  indexlist %indexlist.attributes;>
 
 
 <!ENTITY % booklist.attributes
@@ -1894,12 +1599,7 @@
               "%chapter-atts;"
 >
 <!ELEMENT  booklist %booklist.content;>
-<!ATTLIST  booklist %booklist.attributes;
-                 %arch-atts;
-                 domains 
-                        CDATA
-                                  "&included-domains;"
->
+<!ATTLIST  booklist %booklist.attributes;>
 
 
 

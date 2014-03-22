@@ -133,12 +133,7 @@
                                     #IMPLIED"
 >
 <!ELEMENT  refbody %refbody.content;>
-<!ATTLIST  refbody %refbody.attributes;
-                 %arch-atts;
-                 domains 
-                        CDATA
-                                  "&included-domains;"
->
+<!ATTLIST  refbody %refbody.attributes;>
 
 
 <!ENTITY % refbodydiv.attributes
@@ -166,12 +161,7 @@
                                     #IMPLIED"
 >
 <!ELEMENT  refbodydiv %refbodydiv.content;>
-<!ATTLIST  refbodydiv %refbodydiv.attributes;
-                 %arch-atts;
-                 domains 
-                        CDATA
-                                  "&included-domains;"
->
+<!ATTLIST  refbodydiv %refbodydiv.attributes;>
 
 
 <!ENTITY % refsyn.attributes
@@ -197,12 +187,7 @@
                                     #IMPLIED"
 >
 <!ELEMENT  refsyn %refsyn.content;>
-<!ATTLIST  refsyn %refsyn.attributes;
-                 %arch-atts;
-                 domains 
-                        CDATA
-                                  "&included-domains;"
->
+<!ATTLIST  refsyn %refsyn.attributes;>
 
 
 <!ENTITY % properties.attributes
@@ -249,12 +234,7 @@
                                     #IMPLIED"
 >
 <!ELEMENT  properties %properties.content;>
-<!ATTLIST  properties %properties.attributes;
-                 %arch-atts;
-                 domains 
-                        CDATA
-                                  "&included-domains;"
->
+<!ATTLIST  properties %properties.attributes;>
 
 
 <!ENTITY % prophead.attributes
@@ -276,12 +256,7 @@
                                     #IMPLIED"
 >
 <!ELEMENT  prophead %prophead.content;>
-<!ATTLIST  prophead %prophead.attributes;
-                 %arch-atts;
-                 domains 
-                        CDATA
-                                  "&included-domains;"
->
+<!ATTLIST  prophead %prophead.attributes;>
 
 
 <!ENTITY % proptypehd.attributes
@@ -307,12 +282,7 @@
                                     #IMPLIED"
 >
 <!ELEMENT  proptypehd %proptypehd.content;>
-<!ATTLIST  proptypehd %proptypehd.attributes;
-                 %arch-atts;
-                 domains 
-                        CDATA
-                                  "&included-domains;"
->
+<!ATTLIST  proptypehd %proptypehd.attributes;>
 
 
 <!ENTITY % propvaluehd.attributes
@@ -338,12 +308,7 @@
                                     #IMPLIED"
 >
 <!ELEMENT  propvaluehd %propvaluehd.content;>
-<!ATTLIST  propvaluehd %propvaluehd.attributes;
-                 %arch-atts;
-                 domains 
-                        CDATA
-                                  "&included-domains;"
->
+<!ATTLIST  propvaluehd %propvaluehd.attributes;>
 
 
 <!ENTITY % propdeschd.attributes
@@ -369,12 +334,7 @@
                                     #IMPLIED"
 >
 <!ELEMENT  propdeschd %propdeschd.content;>
-<!ATTLIST  propdeschd %propdeschd.attributes;
-                 %arch-atts;
-                 domains 
-                        CDATA
-                                  "&included-domains;"
->
+<!ATTLIST  propdeschd %propdeschd.attributes;>
 
 
 <!ENTITY % property.attributes
@@ -396,12 +356,7 @@
                                     #IMPLIED"
 >
 <!ELEMENT  property %property.content;>
-<!ATTLIST  property %property.attributes;
-                 %arch-atts;
-                 domains 
-                        CDATA
-                                  "&included-domains;"
->
+<!ATTLIST  property %property.attributes;>
 
 
 <!ENTITY % proptype.attributes
@@ -427,12 +382,7 @@
                                     #IMPLIED"
 >
 <!ELEMENT  proptype %proptype.content;>
-<!ATTLIST  proptype %proptype.attributes;
-                 %arch-atts;
-                 domains 
-                        CDATA
-                                  "&included-domains;"
->
+<!ATTLIST  proptype %proptype.attributes;>
 
 
 <!ENTITY % propvalue.attributes
@@ -458,12 +408,7 @@
                                     #IMPLIED"
 >
 <!ELEMENT  propvalue %propvalue.content;>
-<!ATTLIST  propvalue %propvalue.attributes;
-                 %arch-atts;
-                 domains 
-                        CDATA
-                                  "&included-domains;"
->
+<!ATTLIST  propvalue %propvalue.attributes;>
 
 
 <!ENTITY % propdesc.attributes
@@ -489,12 +434,7 @@
                                     #IMPLIED"
 >
 <!ELEMENT  propdesc %propdesc.content;>
-<!ATTLIST  propdesc %propdesc.attributes;
-                 %arch-atts;
-                 domains 
-                        CDATA
-                                  "&included-domains;"
->
+<!ATTLIST  propdesc %propdesc.attributes;>
 
 
 

@@ -171,12 +171,7 @@
                                     #IMPLIED"
 >
 <!ELEMENT  taskbody %taskbody.content;>
-<!ATTLIST  taskbody %taskbody.attributes;
-                 %arch-atts;
-                 domains 
-                        CDATA
-                                  "&included-domains;"
->
+<!ATTLIST  taskbody %taskbody.attributes;>
 
 
 <!ENTITY % prereq.attributes
@@ -196,12 +191,7 @@
                                     #IMPLIED"
 >
 <!ELEMENT  prereq %prereq.content;>
-<!ATTLIST  prereq %prereq.attributes;
-                 %arch-atts;
-                 domains 
-                        CDATA
-                                  "&included-domains;"
->
+<!ATTLIST  prereq %prereq.attributes;>
 
 
 <!ENTITY % context.attributes
@@ -221,12 +211,7 @@
                                     #IMPLIED"
 >
 <!ELEMENT  context %context.content;>
-<!ATTLIST  context %context.attributes;
-                 %arch-atts;
-                 domains 
-                        CDATA
-                                  "&included-domains;"
->
+<!ATTLIST  context %context.attributes;>
 
 
 <!ENTITY % steps-informal.attributes
@@ -246,12 +231,7 @@
                                     #IMPLIED"
 >
 <!ELEMENT  steps-informal %steps-informal.content;>
-<!ATTLIST  steps-informal %steps-informal.attributes;
-                 %arch-atts;
-                 domains 
-                        CDATA
-                                  "&included-domains;"
->
+<!ATTLIST  steps-informal %steps-informal.attributes;>
 
 
 <!ENTITY % steps.attributes
@@ -274,12 +254,7 @@
                                     #IMPLIED"
 >
 <!ELEMENT  steps %steps.content;>
-<!ATTLIST  steps %steps.attributes;
-                 %arch-atts;
-                 domains 
-                        CDATA
-                                  "&included-domains;"
->
+<!ATTLIST  steps %steps.attributes;>
 
 
 <!ENTITY % steps-unordered.attributes
@@ -302,12 +277,7 @@
                                     #IMPLIED"
 >
 <!ELEMENT  steps-unordered %steps-unordered.content;>
-<!ATTLIST  steps-unordered %steps-unordered.attributes;
-                 %arch-atts;
-                 domains 
-                        CDATA
-                                  "&included-domains;"
->
+<!ATTLIST  steps-unordered %steps-unordered.attributes;>
 
 
 <!ENTITY % stepsection.attributes
@@ -327,12 +297,7 @@
                                     #IMPLIED"
 >
 <!ELEMENT  stepsection %stepsection.content;>
-<!ATTLIST  stepsection %stepsection.attributes;
-                 %arch-atts;
-                 domains 
-                        CDATA
-                                  "&included-domains;"
->
+<!ATTLIST  stepsection %stepsection.attributes;>
 
 
 <!ENTITY % step.attributes
@@ -372,12 +337,7 @@
                                     #IMPLIED"
 >
 <!ELEMENT  step %step.content;>
-<!ATTLIST  step %step.attributes;
-                 %arch-atts;
-                 domains 
-                        CDATA
-                                  "&included-domains;"
->
+<!ATTLIST  step %step.attributes;>
 
 
 <!ENTITY % cmd.attributes
@@ -403,12 +363,7 @@
                                     #IMPLIED"
 >
 <!ELEMENT  cmd %cmd.content;>
-<!ATTLIST  cmd %cmd.attributes;
-                 %arch-atts;
-                 domains 
-                        CDATA
-                                  "&included-domains;"
->
+<!ATTLIST  cmd %cmd.attributes;>
 
 
 <!ENTITY % info.attributes
@@ -428,12 +383,7 @@
                                     #IMPLIED"
 >
 <!ELEMENT  info %info.content;>
-<!ATTLIST  info %info.attributes;
-                 %arch-atts;
-                 domains 
-                        CDATA
-                                  "&included-domains;"
->
+<!ATTLIST  info %info.attributes;>
 
 
 <!ENTITY % substeps.attributes
@@ -455,12 +405,7 @@
                                     #IMPLIED"
 >
 <!ELEMENT  substeps %substeps.content;>
-<!ATTLIST  substeps %substeps.attributes;
-                 %arch-atts;
-                 domains 
-                        CDATA
-                                  "&included-domains;"
->
+<!ATTLIST  substeps %substeps.attributes;>
 
 
 <!ENTITY % substep.attributes
@@ -496,12 +441,7 @@
                                     #IMPLIED"
 >
 <!ELEMENT  substep %substep.content;>
-<!ATTLIST  substep %substep.attributes;
-                 %arch-atts;
-                 domains 
-                        CDATA
-                                  "&included-domains;"
->
+<!ATTLIST  substep %substep.attributes;>
 
 
 <!ENTITY % tutorialinfo.attributes
@@ -521,12 +461,7 @@
                                     #IMPLIED"
 >
 <!ELEMENT  tutorialinfo %tutorialinfo.content;>
-<!ATTLIST  tutorialinfo %tutorialinfo.attributes;
-                 %arch-atts;
-                 domains 
-                        CDATA
-                                  "&included-domains;"
->
+<!ATTLIST  tutorialinfo %tutorialinfo.attributes;>
 
 
 <!ENTITY % stepxmp.attributes
@@ -546,12 +481,7 @@
                                     #IMPLIED"
 >
 <!ELEMENT  stepxmp %stepxmp.content;>
-<!ATTLIST  stepxmp %stepxmp.attributes;
-                 %arch-atts;
-                 domains 
-                        CDATA
-                                  "&included-domains;"
->
+<!ATTLIST  stepxmp %stepxmp.attributes;>
 
 
 <!ENTITY % choices.attributes
@@ -573,12 +503,7 @@
                                     #IMPLIED"
 >
 <!ELEMENT  choices %choices.content;>
-<!ATTLIST  choices %choices.attributes;
-                 %arch-atts;
-                 domains 
-                        CDATA
-                                  "&included-domains;"
->
+<!ATTLIST  choices %choices.attributes;>
 
 
 <!ENTITY % choice.attributes
@@ -598,12 +523,7 @@
                                     #IMPLIED"
 >
 <!ELEMENT  choice %choice.content;>
-<!ATTLIST  choice %choice.attributes;
-                 %arch-atts;
-                 domains 
-                        CDATA
-                                  "&included-domains;"
->
+<!ATTLIST  choice %choice.attributes;>
 
 
 <!ENTITY % choicetable.attributes
@@ -650,12 +570,7 @@
                                     #IMPLIED"
 >
 <!ELEMENT  choicetable %choicetable.content;>
-<!ATTLIST  choicetable %choicetable.attributes;
-                 %arch-atts;
-                 domains 
-                        CDATA
-                                  "&included-domains;"
->
+<!ATTLIST  choicetable %choicetable.attributes;>
 
 
 <!ENTITY % chhead.attributes
@@ -676,12 +591,7 @@
                                     #IMPLIED"
 >
 <!ELEMENT  chhead %chhead.content;>
-<!ATTLIST  chhead %chhead.attributes;
-                 %arch-atts;
-                 domains 
-                        CDATA
-                                  "&included-domains;"
->
+<!ATTLIST  chhead %chhead.attributes;>
 
 
 <!ENTITY % choptionhd.attributes
@@ -707,12 +617,7 @@
                                     #IMPLIED"
 >
 <!ELEMENT  choptionhd %choptionhd.content;>
-<!ATTLIST  choptionhd %choptionhd.attributes;
-                 %arch-atts;
-                 domains 
-                        CDATA
-                                  "&included-domains;"
->
+<!ATTLIST  choptionhd %choptionhd.attributes;>
 
 
 <!ENTITY % chdeschd.attributes
@@ -738,12 +643,7 @@
                                     #IMPLIED"
 >
 <!ELEMENT  chdeschd %chdeschd.content;>
-<!ATTLIST  chdeschd %chdeschd.attributes;
-                 %arch-atts;
-                 domains 
-                        CDATA
-                                  "&included-domains;"
->
+<!ATTLIST  chdeschd %chdeschd.attributes;>
 
 
 <!ENTITY % chrow.attributes
@@ -764,12 +664,7 @@
                                     #IMPLIED"
 >
 <!ELEMENT  chrow %chrow.content;>
-<!ATTLIST  chrow %chrow.attributes;
-                 %arch-atts;
-                 domains 
-                        CDATA
-                                  "&included-domains;"
->
+<!ATTLIST  chrow %chrow.attributes;>
 
 
 <!ENTITY % choption.attributes
@@ -795,12 +690,7 @@
                                     #IMPLIED"
 >
 <!ELEMENT  choption %choption.content;>
-<!ATTLIST  choption %choption.attributes;
-                 %arch-atts;
-                 domains 
-                        CDATA
-                                  "&included-domains;"
->
+<!ATTLIST  choption %choption.attributes;>
 
 
 <!ENTITY % chdesc.attributes
@@ -826,12 +716,7 @@
                                     #IMPLIED"
 >
 <!ELEMENT  chdesc %chdesc.content;>
-<!ATTLIST  chdesc %chdesc.attributes;
-                 %arch-atts;
-                 domains 
-                        CDATA
-                                  "&included-domains;"
->
+<!ATTLIST  chdesc %chdesc.attributes;>
 
 
 <!ENTITY % stepresult.attributes
@@ -851,12 +736,7 @@
                                     #IMPLIED"
 >
 <!ELEMENT  stepresult %stepresult.content;>
-<!ATTLIST  stepresult %stepresult.attributes;
-                 %arch-atts;
-                 domains 
-                        CDATA
-                                  "&included-domains;"
->
+<!ATTLIST  stepresult %stepresult.attributes;>
 
 
 <!ENTITY % steptroubleshooting.attributes
@@ -876,12 +756,7 @@
                                     #IMPLIED"
 >
 <!ELEMENT  steptroubleshooting %steptroubleshooting.content;>
-<!ATTLIST  steptroubleshooting %steptroubleshooting.attributes;
-                 %arch-atts;
-                 domains 
-                        CDATA
-                                  "&included-domains;"
->
+<!ATTLIST  steptroubleshooting %steptroubleshooting.attributes;>
 
 
 <!--                    LONG NAME: Task Troubleshooting            -->
@@ -895,12 +770,7 @@
                                     #IMPLIED"
 >
 <!ELEMENT  tasktroubleshooting %tasktroubleshooting.content;>
-<!ATTLIST  tasktroubleshooting %tasktroubleshooting.attributes;
-                 %arch-atts;
-                 domains 
-                        CDATA
-                                  "&included-domains;"
->
+<!ATTLIST  tasktroubleshooting %tasktroubleshooting.attributes;>
 
 
 <!ENTITY % result.attributes
@@ -920,12 +790,7 @@
                                     #IMPLIED"
 >
 <!ELEMENT  result %result.content;>
-<!ATTLIST  result %result.attributes;
-                 %arch-atts;
-                 domains 
-                        CDATA
-                                  "&included-domains;"
->
+<!ATTLIST  result %result.attributes;>
 
 
 <!ENTITY % postreq.attributes
@@ -945,12 +810,7 @@
                                     #IMPLIED"
 >
 <!ELEMENT  postreq %postreq.content;>
-<!ATTLIST  postreq %postreq.attributes;
-                 %arch-atts;
-                 domains 
-                        CDATA
-                                  "&included-domains;"
->
+<!ATTLIST  postreq %postreq.attributes;>
 
 
 

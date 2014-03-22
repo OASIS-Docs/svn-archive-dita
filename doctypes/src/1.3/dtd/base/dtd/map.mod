@@ -309,12 +309,7 @@
                                     #IMPLIED"
 >
 <!ELEMENT  navref %navref.content;>
-<!ATTLIST  navref %navref.attributes;
-                 %arch-atts;
-                 domains 
-                        CDATA
-                                  "&included-domains;"
->
+<!ATTLIST  navref %navref.attributes;>
 
 
 <!ENTITY % topicref.attributes
@@ -376,12 +371,7 @@
                %univ-atts;"
 >
 <!ELEMENT  topicref %topicref.content;>
-<!ATTLIST  topicref %topicref.attributes;
-                 %arch-atts;
-                 domains 
-                        CDATA
-                                  "&included-domains;"
->
+<!ATTLIST  topicref %topicref.attributes;>
 
 
 <!ENTITY % anchor.attributes
@@ -411,12 +401,7 @@
                %select-atts;"
 >
 <!ELEMENT  anchor %anchor.content;>
-<!ATTLIST  anchor %anchor.attributes;
-                 %arch-atts;
-                 domains 
-                        CDATA
-                                  "&included-domains;"
->
+<!ATTLIST  anchor %anchor.attributes;>
 
 
 <!ENTITY % reltable.attributes
@@ -447,12 +432,7 @@
                %univ-atts;"
 >
 <!ELEMENT  reltable %reltable.content;>
-<!ATTLIST  reltable %reltable.attributes;
-                 %arch-atts;
-                 domains 
-                        CDATA
-                                  "&included-domains;"
->
+<!ATTLIST  reltable %reltable.attributes;>
 
 
 <!ENTITY % relheader.attributes
@@ -466,12 +446,7 @@
               "%univ-atts;"
 >
 <!ELEMENT  relheader %relheader.content;>
-<!ATTLIST  relheader %relheader.attributes;
-                 %arch-atts;
-                 domains 
-                        CDATA
-                                  "&included-domains;"
->
+<!ATTLIST  relheader %relheader.attributes;>
 
 
 <!ENTITY % relcolspec.attributes
@@ -495,12 +470,7 @@
                %univ-atts;"
 >
 <!ELEMENT  relcolspec %relcolspec.content;>
-<!ATTLIST  relcolspec %relcolspec.attributes;
-                 %arch-atts;
-                 domains 
-                        CDATA
-                                  "&included-domains;"
->
+<!ATTLIST  relcolspec %relcolspec.attributes;>
 
 
 <!ENTITY % relrow.attributes
@@ -520,12 +490,7 @@
                %univ-atts;"
 >
 <!ELEMENT  relrow %relrow.content;>
-<!ATTLIST  relrow %relrow.attributes;
-                 %arch-atts;
-                 domains 
-                        CDATA
-                                  "&included-domains;"
->
+<!ATTLIST  relrow %relrow.attributes;>
 
 
 <!ENTITY % relcell.attributes
@@ -548,12 +513,7 @@
                %univ-atts;"
 >
 <!ELEMENT  relcell %relcell.content;>
-<!ATTLIST  relcell %relcell.attributes;
-                 %arch-atts;
-                 domains 
-                        CDATA
-                                  "&included-domains;"
->
+<!ATTLIST  relcell %relcell.attributes;>
 
 
 <!ENTITY % topicmeta.attributes
@@ -596,12 +556,7 @@
                %univ-atts;"
 >
 <!ELEMENT  topicmeta %topicmeta.content;>
-<!ATTLIST  topicmeta %topicmeta.attributes;
-                 %arch-atts;
-                 domains 
-                        CDATA
-                                  "&included-domains;"
->
+<!ATTLIST  topicmeta %topicmeta.attributes;>
 
 
 <!ENTITY % shortdesc.attributes
@@ -622,12 +577,7 @@
                                     #IMPLIED"
 >
 <!ELEMENT  shortdesc %shortdesc.content;>
-<!ATTLIST  shortdesc %shortdesc.attributes;
-                 %arch-atts;
-                 domains 
-                        CDATA
-                                  "&included-domains;"
->
+<!ATTLIST  shortdesc %shortdesc.attributes;>
 
 
 <!ENTITY % linktext.attributes
@@ -648,12 +598,7 @@
                %univ-atts;"
 >
 <!ELEMENT  linktext %linktext.content;>
-<!ATTLIST  linktext %linktext.attributes;
-                 %arch-atts;
-                 domains 
-                        CDATA
-                                  "&included-domains;"
->
+<!ATTLIST  linktext %linktext.attributes;>
 
 
 <!ENTITY % searchtitle.attributes
@@ -673,12 +618,7 @@
                %univ-atts;"
 >
 <!ELEMENT  searchtitle %searchtitle.content;>
-<!ATTLIST  searchtitle %searchtitle.attributes;
-                 %arch-atts;
-                 domains 
-                        CDATA
-                                  "&included-domains;"
->
+<!ATTLIST  searchtitle %searchtitle.attributes;>
 
 
 <!ENTITY % ux-window.attributes
@@ -760,12 +700,7 @@
                %select-atts;"
 >
 <!ELEMENT  ux-window %ux-window.content;>
-<!ATTLIST  ux-window %ux-window.attributes;
-                 %arch-atts;
-                 domains 
-                        CDATA
-                                  "&included-domains;"
->
+<!ATTLIST  ux-window %ux-window.attributes;>
 
 
 

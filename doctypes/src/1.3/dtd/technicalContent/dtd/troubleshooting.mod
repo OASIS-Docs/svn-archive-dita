@@ -119,12 +119,7 @@
                                     #IMPLIED"
 >
 <!ELEMENT  troublebody %troublebody.content;>
-<!ATTLIST  troublebody %troublebody.attributes;
-                 %arch-atts;
-                 domains 
-                        CDATA
-                                  "&included-domains;"
->
+<!ATTLIST  troublebody %troublebody.attributes;>
 
 
 <!ENTITY % cause.attributes
@@ -144,12 +139,7 @@
                                     #IMPLIED"
 >
 <!ELEMENT  cause %cause.content;>
-<!ATTLIST  cause %cause.attributes;
-                 %arch-atts;
-                 domains 
-                        CDATA
-                                  "&included-domains;"
->
+<!ATTLIST  cause %cause.attributes;>
 
 
 <!ENTITY % condition.attributes
@@ -169,12 +159,7 @@
                                     #IMPLIED"
 >
 <!ELEMENT  condition %condition.content;>
-<!ATTLIST  condition %condition.attributes;
-                 %arch-atts;
-                 domains 
-                        CDATA
-                                  "&included-domains;"
->
+<!ATTLIST  condition %condition.attributes;>
 
 
 <!ENTITY % remedy.attributes
@@ -196,12 +181,7 @@
                                     #IMPLIED"
 >
 <!ELEMENT  remedy %remedy.content;>
-<!ATTLIST  remedy %remedy.attributes;
-                 %arch-atts;
-                 domains 
-                        CDATA
-                                  "&included-domains;"
->
+<!ATTLIST  remedy %remedy.attributes;>
 
 
 <!ENTITY % responsibleParty.attributes
@@ -221,12 +201,7 @@
                                     #IMPLIED"
 >
 <!ELEMENT  responsibleParty %responsibleParty.content;>
-<!ATTLIST  responsibleParty %responsibleParty.attributes;
-                 %arch-atts;
-                 domains 
-                        CDATA
-                                  "&included-domains;"
->
+<!ATTLIST  responsibleParty %responsibleParty.attributes;>
 
 
 <!ENTITY % troubleSolution.attributes
@@ -247,12 +222,7 @@
                                     #IMPLIED"
 >
 <!ELEMENT  troubleSolution %troubleSolution.content;>
-<!ATTLIST  troubleSolution %troubleSolution.attributes;
-                 %arch-atts;
-                 domains 
-                        CDATA
-                                  "&included-domains;"
->
+<!ATTLIST  troubleSolution %troubleSolution.attributes;>
 
 
 

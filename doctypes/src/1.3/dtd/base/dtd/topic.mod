@@ -305,12 +305,7 @@
               "%univ-atts;"
 >
 <!ELEMENT  titlealts %titlealts.content;>
-<!ATTLIST  titlealts %titlealts.attributes;
-                 %arch-atts;
-                 domains 
-                        CDATA
-                                  "&included-domains;"
->
+<!ATTLIST  titlealts %titlealts.attributes;>
 
 
 <!ENTITY % searchtitle.attributes
@@ -325,12 +320,7 @@
               "%univ-atts;"
 >
 <!ELEMENT  searchtitle %searchtitle.content;>
-<!ATTLIST  searchtitle %searchtitle.attributes;
-                 %arch-atts;
-                 domains 
-                        CDATA
-                                  "&included-domains;"
->
+<!ATTLIST  searchtitle %searchtitle.attributes;>
 
 
 <!ENTITY % shortdesc.attributes
@@ -351,12 +341,7 @@
                                     #IMPLIED"
 >
 <!ELEMENT  shortdesc %shortdesc.content;>
-<!ATTLIST  shortdesc %shortdesc.attributes;
-                 %arch-atts;
-                 domains 
-                        CDATA
-                                  "&included-domains;"
->
+<!ATTLIST  shortdesc %shortdesc.attributes;>
 
 
 <!ENTITY % abstract.attributes
@@ -376,12 +361,7 @@
                                     #IMPLIED"
 >
 <!ELEMENT  abstract %abstract.content;>
-<!ATTLIST  abstract %abstract.attributes;
-                 %arch-atts;
-                 domains 
-                        CDATA
-                                  "&included-domains;"
->
+<!ATTLIST  abstract %abstract.attributes;>
 
 
 <!ENTITY % body.attributes
@@ -404,12 +384,7 @@
                                     #IMPLIED"
 >
 <!ELEMENT  body %body.content;>
-<!ATTLIST  body %body.attributes;
-                 %arch-atts;
-                 domains 
-                        CDATA
-                                  "&included-domains;"
->
+<!ATTLIST  body %body.attributes;>
 
 
 <!ENTITY % bodydiv.attributes
@@ -431,12 +406,7 @@
                                     #IMPLIED"
 >
 <!ELEMENT  bodydiv %bodydiv.content;>
-<!ATTLIST  bodydiv %bodydiv.attributes;
-                 %arch-atts;
-                 domains 
-                        CDATA
-                                  "&included-domains;"
->
+<!ATTLIST  bodydiv %bodydiv.attributes;>
 
 
 <!ENTITY % no-topic-nesting.attributes
@@ -450,12 +420,7 @@
               ""
 >
 <!ELEMENT  no-topic-nesting %no-topic-nesting.content;>
-<!ATTLIST  no-topic-nesting %no-topic-nesting.attributes;
-                 %arch-atts;
-                 domains 
-                        CDATA
-                                  "&included-domains;"
->
+<!ATTLIST  no-topic-nesting %no-topic-nesting.attributes;>
 
 
 <!ENTITY % section.attributes
@@ -481,12 +446,7 @@
                                     #IMPLIED"
 >
 <!ELEMENT  section %section.content;>
-<!ATTLIST  section %section.attributes;
-                 %arch-atts;
-                 domains 
-                        CDATA
-                                  "&included-domains;"
->
+<!ATTLIST  section %section.attributes;>
 
 
 <!ENTITY % sectiondiv.attributes
@@ -507,12 +467,7 @@
                                     #IMPLIED"
 >
 <!ELEMENT  sectiondiv %sectiondiv.content;>
-<!ATTLIST  sectiondiv %sectiondiv.attributes;
-                 %arch-atts;
-                 domains 
-                        CDATA
-                                  "&included-domains;"
->
+<!ATTLIST  sectiondiv %sectiondiv.attributes;>
 
 
 <!ENTITY % example.attributes
@@ -538,12 +493,7 @@
                                     #IMPLIED"
 >
 <!ELEMENT  example %example.content;>
-<!ATTLIST  example %example.attributes;
-                 %arch-atts;
-                 domains 
-                        CDATA
-                                  "&included-domains;"
->
+<!ATTLIST  example %example.attributes;>
 
 
 <!ENTITY % prolog.attributes
@@ -566,12 +516,7 @@
               "%univ-atts;"
 >
 <!ELEMENT  prolog %prolog.content;>
-<!ATTLIST  prolog %prolog.attributes;
-                 %arch-atts;
-                 domains 
-                        CDATA
-                                  "&included-domains;"
->
+<!ATTLIST  prolog %prolog.attributes;>
 
 
 <!ENTITY % related-links.attributes
@@ -595,12 +540,7 @@
                                     #IMPLIED"
 >
 <!ELEMENT  related-links %related-links.content;>
-<!ATTLIST  related-links %related-links.attributes;
-                 %arch-atts;
-                 domains 
-                        CDATA
-                                  "&included-domains;"
->
+<!ATTLIST  related-links %related-links.attributes;>
 
 
 <!ENTITY % link.attributes
@@ -641,12 +581,7 @@
                                     #IMPLIED"
 >
 <!ELEMENT  link %link.content;>
-<!ATTLIST  link %link.attributes;
-                 %arch-atts;
-                 domains 
-                        CDATA
-                                  "&included-domains;"
->
+<!ATTLIST  link %link.attributes;>
 
 
 <!ENTITY % linktext.attributes
@@ -661,12 +596,7 @@
               "%univ-atts;"
 >
 <!ELEMENT  linktext %linktext.content;>
-<!ATTLIST  linktext %linktext.attributes;
-                 %arch-atts;
-                 domains 
-                        CDATA
-                                  "&included-domains;"
->
+<!ATTLIST  linktext %linktext.attributes;>
 
 
 <!ENTITY % linklist.attributes
@@ -730,12 +660,7 @@
                                     #IMPLIED"
 >
 <!ELEMENT  linklist %linklist.content;>
-<!ATTLIST  linklist %linklist.attributes;
-                 %arch-atts;
-                 domains 
-                        CDATA
-                                  "&included-domains;"
->
+<!ATTLIST  linklist %linklist.attributes;>
 
 
 <!ENTITY % linkinfo.attributes
@@ -749,12 +674,7 @@
               "%univ-atts;"
 >
 <!ELEMENT  linkinfo %linkinfo.content;>
-<!ATTLIST  linkinfo %linkinfo.attributes;
-                 %arch-atts;
-                 domains 
-                        CDATA
-                                  "&included-domains;"
->
+<!ATTLIST  linkinfo %linkinfo.attributes;>
 
 
 <!ENTITY % linkpool.attributes
@@ -809,12 +729,7 @@
                                     #IMPLIED"
 >
 <!ELEMENT  linkpool %linkpool.content;>
-<!ATTLIST  linkpool %linkpool.attributes;
-                 %arch-atts;
-                 domains 
-                        CDATA
-                                  "&included-domains;"
->
+<!ATTLIST  linkpool %linkpool.attributes;>
 
 
 

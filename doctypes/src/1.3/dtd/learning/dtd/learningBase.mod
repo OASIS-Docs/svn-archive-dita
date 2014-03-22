@@ -124,12 +124,7 @@
                                     #IMPLIED"
 >
 <!ELEMENT  learningBasebody %learningBasebody.content;>
-<!ATTLIST  learningBasebody %learningBasebody.attributes;
-                 %arch-atts;
-                 domains 
-                        CDATA
-                                  "&included-domains;"
->
+<!ATTLIST  learningBasebody %learningBasebody.attributes;>
 
 
 <!ENTITY % lcIntro.attributes
@@ -155,12 +150,7 @@
                                     #IMPLIED"
 >
 <!ELEMENT  lcIntro %lcIntro.content;>
-<!ATTLIST  lcIntro %lcIntro.attributes;
-                 %arch-atts;
-                 domains 
-                        CDATA
-                                  "&included-domains;"
->
+<!ATTLIST  lcIntro %lcIntro.attributes;>
 
 
 <!ENTITY % lcObjectives.attributes
@@ -188,12 +178,7 @@
                                     #IMPLIED"
 >
 <!ELEMENT  lcObjectives %lcObjectives.content;>
-<!ATTLIST  lcObjectives %lcObjectives.attributes;
-                 %arch-atts;
-                 domains 
-                        CDATA
-                                  "&included-domains;"
->
+<!ATTLIST  lcObjectives %lcObjectives.attributes;>
 
 
 <!ENTITY % lcObjectivesStem.attributes
@@ -213,12 +198,7 @@
                                     #IMPLIED"
 >
 <!ELEMENT  lcObjectivesStem %lcObjectivesStem.content;>
-<!ATTLIST  lcObjectivesStem %lcObjectivesStem.attributes;
-                 %arch-atts;
-                 domains 
-                        CDATA
-                                  "&included-domains;"
->
+<!ATTLIST  lcObjectivesStem %lcObjectivesStem.attributes;>
 
 
 <!ENTITY % lcObjectivesGroup.attributes
@@ -240,12 +220,7 @@
                                     #IMPLIED"
 >
 <!ELEMENT  lcObjectivesGroup %lcObjectivesGroup.content;>
-<!ATTLIST  lcObjectivesGroup %lcObjectivesGroup.attributes;
-                 %arch-atts;
-                 domains 
-                        CDATA
-                                  "&included-domains;"
->
+<!ATTLIST  lcObjectivesGroup %lcObjectivesGroup.attributes;>
 
 
 <!ENTITY % lcObjective.attributes
@@ -265,12 +240,7 @@
                                     #IMPLIED"
 >
 <!ELEMENT  lcObjective %lcObjective.content;>
-<!ATTLIST  lcObjective %lcObjective.attributes;
-                 %arch-atts;
-                 domains 
-                        CDATA
-                                  "&included-domains;"
->
+<!ATTLIST  lcObjective %lcObjective.attributes;>
 
 
 <!ENTITY % lcAudience.attributes
@@ -296,12 +266,7 @@
                                     #IMPLIED"
 >
 <!ELEMENT  lcAudience %lcAudience.content;>
-<!ATTLIST  lcAudience %lcAudience.attributes;
-                 %arch-atts;
-                 domains 
-                        CDATA
-                                  "&included-domains;"
->
+<!ATTLIST  lcAudience %lcAudience.attributes;>
 
 
 <!ENTITY % lcDuration.attributes
@@ -328,12 +293,7 @@
                                     #IMPLIED"
 >
 <!ELEMENT  lcDuration %lcDuration.content;>
-<!ATTLIST  lcDuration %lcDuration.attributes;
-                 %arch-atts;
-                 domains 
-                        CDATA
-                                  "&included-domains;"
->
+<!ATTLIST  lcDuration %lcDuration.attributes;>
 
 
 <!ENTITY % lcTime.attributes
@@ -371,12 +331,7 @@
                                     #IMPLIED"
 >
 <!ELEMENT  lcTime %lcTime.content;>
-<!ATTLIST  lcTime %lcTime.attributes;
-                 %arch-atts;
-                 domains 
-                        CDATA
-                                  "&included-domains;"
->
+<!ATTLIST  lcTime %lcTime.attributes;>
 
 
 <!ENTITY % lcPrereqs.attributes
@@ -402,12 +357,7 @@
                                     #IMPLIED"
 >
 <!ELEMENT  lcPrereqs %lcPrereqs.content;>
-<!ATTLIST  lcPrereqs %lcPrereqs.attributes;
-                 %arch-atts;
-                 domains 
-                        CDATA
-                                  "&included-domains;"
->
+<!ATTLIST  lcPrereqs %lcPrereqs.attributes;>
 
 
 <!ENTITY % lcSummary.attributes
@@ -433,12 +383,7 @@
                                     #IMPLIED"
 >
 <!ELEMENT  lcSummary %lcSummary.content;>
-<!ATTLIST  lcSummary %lcSummary.attributes;
-                 %arch-atts;
-                 domains 
-                        CDATA
-                                  "&included-domains;"
->
+<!ATTLIST  lcSummary %lcSummary.attributes;>
 
 
 <!ENTITY % lcNextSteps.attributes
@@ -464,12 +409,7 @@
                                     #IMPLIED"
 >
 <!ELEMENT  lcNextSteps %lcNextSteps.content;>
-<!ATTLIST  lcNextSteps %lcNextSteps.attributes;
-                 %arch-atts;
-                 domains 
-                        CDATA
-                                  "&included-domains;"
->
+<!ATTLIST  lcNextSteps %lcNextSteps.attributes;>
 
 
 <!ENTITY % lcReview.attributes
@@ -495,12 +435,7 @@
                                     #IMPLIED"
 >
 <!ELEMENT  lcReview %lcReview.content;>
-<!ATTLIST  lcReview %lcReview.attributes;
-                 %arch-atts;
-                 domains 
-                        CDATA
-                                  "&included-domains;"
->
+<!ATTLIST  lcReview %lcReview.attributes;>
 
 
 <!ENTITY % lcResources.attributes
@@ -526,12 +461,7 @@
                                     #IMPLIED"
 >
 <!ELEMENT  lcResources %lcResources.content;>
-<!ATTLIST  lcResources %lcResources.attributes;
-                 %arch-atts;
-                 domains 
-                        CDATA
-                                  "&included-domains;"
->
+<!ATTLIST  lcResources %lcResources.attributes;>
 
 
 <!ENTITY % lcChallenge.attributes
@@ -557,12 +487,7 @@
                                     #IMPLIED"
 >
 <!ELEMENT  lcChallenge %lcChallenge.content;>
-<!ATTLIST  lcChallenge %lcChallenge.attributes;
-                 %arch-atts;
-                 domains 
-                        CDATA
-                                  "&included-domains;"
->
+<!ATTLIST  lcChallenge %lcChallenge.attributes;>
 
 
 <!ENTITY % lcInstruction.attributes
@@ -588,12 +513,7 @@
                                     #IMPLIED"
 >
 <!ELEMENT  lcInstruction %lcInstruction.content;>
-<!ATTLIST  lcInstruction %lcInstruction.attributes;
-                 %arch-atts;
-                 domains 
-                        CDATA
-                                  "&included-domains;"
->
+<!ATTLIST  lcInstruction %lcInstruction.attributes;>
 
 
 <!ENTITY % lcInteraction.attributes
@@ -620,12 +540,7 @@
                                     #IMPLIED"
 >
 <!ELEMENT  lcInteraction %lcInteraction.content;>
-<!ATTLIST  lcInteraction %lcInteraction.attributes;
-                 %arch-atts;
-                 domains 
-                        CDATA
-                                  "&included-domains;"
->
+<!ATTLIST  lcInteraction %lcInteraction.attributes;>
 
 
 

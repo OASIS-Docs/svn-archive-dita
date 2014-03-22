@@ -255,12 +255,7 @@
                %univ-atts;"
 >
 <!ELEMENT  schemeref %schemeref.content;>
-<!ATTLIST  schemeref %schemeref.attributes;
-                 %arch-atts;
-                 domains 
-                        CDATA
-                                  "&included-domains;"
->
+<!ATTLIST  schemeref %schemeref.attributes;>
 
 
 <!ENTITY % hasNarrower.attributes
@@ -342,12 +337,7 @@
                %univ-atts;"
 >
 <!ELEMENT  hasNarrower %hasNarrower.content;>
-<!ATTLIST  hasNarrower %hasNarrower.attributes;
-                 %arch-atts;
-                 domains 
-                        CDATA
-                                  "&included-domains;"
->
+<!ATTLIST  hasNarrower %hasNarrower.attributes;>
 
 
 <!ENTITY % hasKind.attributes
@@ -429,12 +419,7 @@
                %univ-atts;"
 >
 <!ELEMENT  hasKind %hasKind.content;>
-<!ATTLIST  hasKind %hasKind.attributes;
-                 %arch-atts;
-                 domains 
-                        CDATA
-                                  "&included-domains;"
->
+<!ATTLIST  hasKind %hasKind.attributes;>
 
 
 <!ENTITY % hasPart.attributes
@@ -516,12 +501,7 @@
                %univ-atts;"
 >
 <!ELEMENT  hasPart %hasPart.content;>
-<!ATTLIST  hasPart %hasPart.attributes;
-                 %arch-atts;
-                 domains 
-                        CDATA
-                                  "&included-domains;"
->
+<!ATTLIST  hasPart %hasPart.attributes;>
 
 
 <!ENTITY % hasInstance.attributes
@@ -603,12 +583,7 @@
                %univ-atts;"
 >
 <!ELEMENT  hasInstance %hasInstance.content;>
-<!ATTLIST  hasInstance %hasInstance.attributes;
-                 %arch-atts;
-                 domains 
-                        CDATA
-                                  "&included-domains;"
->
+<!ATTLIST  hasInstance %hasInstance.attributes;>
 
 
 <!ENTITY % hasRelated.attributes
@@ -702,12 +677,7 @@
                %univ-atts;"
 >
 <!ELEMENT  hasRelated %hasRelated.content;>
-<!ATTLIST  hasRelated %hasRelated.attributes;
-                 %arch-atts;
-                 domains 
-                        CDATA
-                                  "&included-domains;"
->
+<!ATTLIST  hasRelated %hasRelated.attributes;>
 
 
 <!ENTITY % subjectdef.attributes
@@ -860,12 +830,7 @@
                %univ-atts;"
 >
 <!ELEMENT  subjectdef %subjectdef.content;>
-<!ATTLIST  subjectdef %subjectdef.attributes;
-                 %arch-atts;
-                 domains 
-                        CDATA
-                                  "&included-domains;"
->
+<!ATTLIST  subjectdef %subjectdef.attributes;>
 
 
 <!ENTITY % subjectHead.attributes
@@ -925,12 +890,7 @@
                %univ-atts;"
 >
 <!ELEMENT  subjectHead %subjectHead.content;>
-<!ATTLIST  subjectHead %subjectHead.attributes;
-                 %arch-atts;
-                 domains 
-                        CDATA
-                                  "&included-domains;"
->
+<!ATTLIST  subjectHead %subjectHead.attributes;>
 
 
 <!ENTITY % subjectHeadMeta.attributes
@@ -955,12 +915,7 @@
                %univ-atts;"
 >
 <!ELEMENT  subjectHeadMeta %subjectHeadMeta.content;>
-<!ATTLIST  subjectHeadMeta %subjectHeadMeta.attributes;
-                 %arch-atts;
-                 domains 
-                        CDATA
-                                  "&included-domains;"
->
+<!ATTLIST  subjectHeadMeta %subjectHeadMeta.attributes;>
 
 
 <!ENTITY % enumerationdef.attributes
@@ -1006,12 +961,7 @@
                %base-attribute-extensions;"
 >
 <!ELEMENT  enumerationdef %enumerationdef.content;>
-<!ATTLIST  enumerationdef %enumerationdef.attributes;
-                 %arch-atts;
-                 domains 
-                        CDATA
-                                  "&included-domains;"
->
+<!ATTLIST  enumerationdef %enumerationdef.attributes;>
 
 
 <!ENTITY % elementdef.attributes
@@ -1069,12 +1019,7 @@
                %base-attribute-extensions;"
 >
 <!ELEMENT  elementdef %elementdef.content;>
-<!ATTLIST  elementdef %elementdef.attributes;
-                 %arch-atts;
-                 domains 
-                        CDATA
-                                  "&included-domains;"
->
+<!ATTLIST  elementdef %elementdef.attributes;>
 
 
 <!ENTITY % attributedef.attributes
@@ -1132,12 +1077,7 @@
                %base-attribute-extensions;"
 >
 <!ELEMENT  attributedef %attributedef.content;>
-<!ATTLIST  attributedef %attributedef.attributes;
-                 %arch-atts;
-                 domains 
-                        CDATA
-                                  "&included-domains;"
->
+<!ATTLIST  attributedef %attributedef.attributes;>
 
 
 <!ENTITY % defaultSubject.attributes
@@ -1267,12 +1207,7 @@
                %univ-atts;"
 >
 <!ELEMENT  defaultSubject %defaultSubject.content;>
-<!ATTLIST  defaultSubject %defaultSubject.attributes;
-                 %arch-atts;
-                 domains 
-                        CDATA
-                                  "&included-domains;"
->
+<!ATTLIST  defaultSubject %defaultSubject.attributes;>
 
 
 <!ENTITY % relatedSubjects.attributes
@@ -1386,12 +1321,7 @@
                %univ-atts;"
 >
 <!ELEMENT  relatedSubjects %relatedSubjects.content;>
-<!ATTLIST  relatedSubjects %relatedSubjects.attributes;
-                 %arch-atts;
-                 domains 
-                        CDATA
-                                  "&included-domains;"
->
+<!ATTLIST  relatedSubjects %relatedSubjects.attributes;>
 
 
 <!ENTITY % subjectRelTable.attributes
@@ -1410,12 +1340,7 @@
                %univ-atts;"
 >
 <!ELEMENT  subjectRelTable %subjectRelTable.content;>
-<!ATTLIST  subjectRelTable %subjectRelTable.attributes;
-                 %arch-atts;
-                 domains 
-                        CDATA
-                                  "&included-domains;"
->
+<!ATTLIST  subjectRelTable %subjectRelTable.attributes;>
 
 
 <!ENTITY % subjectRelHeader.attributes
@@ -1429,12 +1354,7 @@
               "%univ-atts;"
 >
 <!ELEMENT  subjectRelHeader %subjectRelHeader.content;>
-<!ATTLIST  subjectRelHeader %subjectRelHeader.attributes;
-                 %arch-atts;
-                 domains 
-                        CDATA
-                                  "&included-domains;"
->
+<!ATTLIST  subjectRelHeader %subjectRelHeader.attributes;>
 
 
 <!ENTITY % subjectRel.attributes
@@ -1448,12 +1368,7 @@
               "%univ-atts;"
 >
 <!ELEMENT  subjectRel %subjectRel.content;>
-<!ATTLIST  subjectRel %subjectRel.attributes;
-                 %arch-atts;
-                 domains 
-                        CDATA
-                                  "&included-domains;"
->
+<!ATTLIST  subjectRel %subjectRel.attributes;>
 
 
 <!ENTITY % subjectRole.attributes
@@ -1471,12 +1386,7 @@
                %univ-atts;"
 >
 <!ELEMENT  subjectRole %subjectRole.content;>
-<!ATTLIST  subjectRole %subjectRole.attributes;
-                 %arch-atts;
-                 domains 
-                        CDATA
-                                  "&included-domains;"
->
+<!ATTLIST  subjectRole %subjectRole.attributes;>
 
 
 
