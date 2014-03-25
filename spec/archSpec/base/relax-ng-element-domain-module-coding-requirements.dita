@@ -2,10 +2,10 @@
 <!DOCTYPE concept PUBLIC "-//OASIS//DTD DITA Concept//EN" "concept.dtd">
 <concept id="relax-ng-element-domain-module-coding-requirements" rev="DITA1.3 proposal-13112">
  <title>RELAX NG: Coding requirements for element domain modules</title>
- <shortdesc>An element-domain vocabulary module defines element types that are applicable for
-  specific subject-matter or application domain. The purpose of an element domain is usually to
-  provide semantic elements whose names more accurately denote their content, thus making content
-  easier to search and retrieve.</shortdesc>
+ <shortdesc>An element-domain vocabulary module defines element types that are applicable for a
+    specific subject-matter or application domain. The purpose of an element domain is usually to
+    provide semantic elements whose names more accurately denote their content, thus making content
+    easier to search and retrieve.</shortdesc>
  <conbody>
   <draft-comment author="Kristen Eberlein" time="15 February 2014">The short description is quite
    generic and could be used across DTD- and XSD-specific topics as well.</draft-comment>
@@ -28,16 +28,16 @@
      <varname>shortName</varname> is the short name for the domain, and
      <varname>elementName</varname> is the name of the element that is extended.</p>
    <p outputclass="example">For example, the following pattern extends the
-     <xmlelement>ph</xmlelement> element type by adding the specializations of
-     <xmlelement>ph</xmlelement> that are defined in the highlighting
-    domain:<codeblock>  &lt;define name="hi-d-ph">
+          <xmlelement>ph</xmlelement> element type by adding the specializations of
+          <xmlelement>ph</xmlelement> that are defined in the highlighting
+        domain:<codeblock>  &lt;define name="hi-d-ph">
     &lt;choice>
-      &lt;ref name="b"/>
-      &lt;ref name="i"/>
-      &lt;ref name="sup"/>
-      &lt;ref name="sub"/>
-      &lt;ref name="tt"/>
-      &lt;ref name="u"/>
+      &lt;ref name="b.element"/>
+      &lt;ref name="i.element"/>
+      &lt;ref name="sup.element"/>
+      &lt;ref name="sub.element"/>
+      &lt;ref name="tt.element"/>
+      &lt;ref name="u.element"/>
     &lt;/choice>
   &lt;/define>
 </codeblock></p>
@@ -46,13 +46,14 @@
      <xmlatt>combine</xmlatt> value of "choice" that contains a reference to the domain extension
     pattern. </p>
    <p outputclass="example">For example, the following pattern adds the highlighting domain
-    specializations of <xmlelement>ph</xmlelement> to the <xmlelement>ph</xmlelement><xmlelement>ph</xmlelement> content
-    model:<codeblock>  &lt;define name="ph" combine="choice">
+        specializations of the <xmlelement>ph</xmlelement> element to the content model of the
+          <xmlelement>ph</xmlelement>
+        element:<codeblock>  &lt;define name="ph" combine="choice">
     &lt;ref name="hi-d-ph"/>
   &lt;/define></codeblock>Because
-    the extension of the element type pattern uses a <xmlatt>combine</xmlatt> value of "choice", the
-    effect is that the domain-provided elements are automatically added to the effective content
-    model of the extended element in any grammar that includes the domain module.</p>
+        the extension of the element type pattern uses a <xmlatt>combine</xmlatt> value of "choice",
+        the effect is that the domain-provided elements are automatically added to the effective
+        content model of the extended element in any grammar that includes the domain module.</p>
   </section>
   <section>
       <title>Inclusion of foreign vocabularies</title>
