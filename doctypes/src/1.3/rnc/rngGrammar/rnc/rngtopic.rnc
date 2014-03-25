@@ -1,0 +1,30 @@
+# 
+# ============================================================= 
+# Test of RNG Grammar foreign specialization
+# =============================================================
+# 
+namespace a = "http://relaxng.org/ns/compatibility/annotations/1.0"
+namespace dita = "http://dita.oasis-open.org/architecture/2005/"
+
+div {
+start = topic.element
+
+}
+div {
+domains-att = 
+attribute domains { text}?
+}
+div {
+include "../../base/rng/topicMod.rnc"
+include "../../base/rng/deliveryTargetAttDomainMod.rnc"
+include "../../base/rng/hazardstatementDomainMod.rnc"
+include "../../base/rng/highlightDomainMod.rnc"
+include "../../base/rng/indexingDomainMod.rnc"
+include "rngForeignDomainMod.rnc"
+include "../../base/rng/utilitiesDomainMod.rnc"
+}
+div {
+any = (idElements | 
+element  * - (topic) {
+attribute  * { text}*, any} |  text )*
+}

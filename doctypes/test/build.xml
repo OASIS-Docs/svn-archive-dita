@@ -112,7 +112,8 @@
    </copy>
  </target>
   
- <target name="validate-results" depends="init, validate-dtds-using-xslt, validate-dtds-using-xmlvalidate">
+ <target name="validate-results" 
+   depends="init, validate-dtds-using-xslt, validate-dtds-using-xmlvalidate, validate-xsds-using-xmlvalidate">
  </target>
   
  <target name="clean-test-dirs" description="Clean up the temp areas used for testing">
@@ -194,7 +195,7 @@
   </target>
   
   <target name="validate-dtds-using-xmlvalidate" depends="init, generate-test-docs"
-    description="Validates the docs using normal XML parser validation. Fails utterly on any DTDs that don't parse"
+    description="Validates the docs against the DTDs using normal XML parser validation. Fails utterly on any DTDs that don't parse"
     >
     <record name="validate-dtds-using-xmlvalidate.log"/>
     
@@ -210,6 +211,36 @@
       </xmlcatalog>
     </xmlvalidate>
     <record name="validate-dtds-using-xmlvalidate.log" action="stop"/>
+    
+  </target>
+  <target name="validate-xsds-using-xmlvalidate" depends="init, generate-test-docs"
+    description="Validates the docs against the XSDs using normal XML parser validation. "
+    >
+    <record name="validate-xsds-using-xmlvalidate.log"/>
+    
+    <schemavalidate failonerror="no" warn="yes" classpathref="saxonClasspath">
+      <fileset dir="${docsToValidateDir}/valid/xsdUrn">
+        <include name="**/*.xml"/>
+        <include name="**/*.dita"/>
+        <include name="**/*.ditamap"/>
+      </fileset>
+      <xmlcatalog>
+        <catalogpath refid="catalogPath"/>
+      </xmlcatalog>
+    </schemavalidate>
+    
+    <schemavalidate failonerror="no" warn="yes" classpathref="saxonClasspath">
+      <fileset dir="${docsToValidateDir}/valid/xsdUrl">
+        <include name="**/*.xml"/>
+        <include name="**/*.dita"/>
+        <include name="**/*.ditamap"/>
+      </fileset>
+      <xmlcatalog>
+        <catalogpath refid="catalogPath"/>
+      </xmlcatalog>
+    </schemavalidate>
+
+    <record name="validate-xsds-using-xmlvalidate.log" action="stop"/>
     
   </target>
 </project>

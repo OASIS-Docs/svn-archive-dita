@@ -35,6 +35,9 @@
    <property name="xsd-url-outdir" description="Output directory for URL-based XSD files"
      location="${verSpecificOutDir}/schema-url"
    />
+  <property name="rnc-urn-outdir" description="Output directory for URN-based RNC files"
+    location="${verSpecificOutDir}/rnc"
+  />
   
    <property name="manifestOutputDir" description="Directory to put the generation manifest in" 
      location="${verSpecificOutDir}/generationManifests"
@@ -100,7 +103,7 @@
 
  <target name="generate-all" 
    description="Generates all OASIS-defined shells and modules for both DTD and XSD syntax"
-   depends="init, clean, generate-dtd, copy-catalogs, generate-xsd-url, generate-xsd-urn"
+   depends="init, clean, generate-dtd, generate-rnc-urn, generate-xsd-url, generate-xsd-urn, generate-catalogs"
    >
   
  </target> 
@@ -137,25 +140,13 @@
   <target name="generate-dtd" description="Generates the DTDs from the RNGs"
     depends="init, clean"
     >
-  	
-  	<delete failonerror="false">
-  		<fileset dir="${dtd-outdir}">
-  			<include name="**/*"/>
-  		</fileset>
-    </delete>
-  	
-    <!-- FIXME: Need to refine the transform process so it
-                can take a directory as input and 
-                process all the shell RNGs in the
-                directory.
-      -->
+  	  	
     <java classname="net.sf.saxon.Transform"
       classpathref="saxonClasspath"
      >
       <arg line="-o:${manifestOutputDir}/dtd-generation-manifest.xml"/>
       <arg line="-it:processDir"/>
       <arg line="-xsl:${xslsrc}/rng2ditadtd/rng2ditadtd.xsl"/>
-      <!--  <arg line="-t"/> -->
       <arg line="outdir=${dtd-outdir}"/>
       <arg line="usePublicIDsInShell=false"/>
       <arg line="ditaVersion=${ditaver}"/>
@@ -208,51 +199,60 @@
   <target name="generate-xsd-url"
     depends="init, clean"
     >
-    <delete failonerror="false">
-  		<fileset dir="${xsd-url-outdir}">
-  			<include name="**/*"/>
-  		</fileset>
-  	</delete>
-    <xslt
-      in="${rngsrc}/base/rng/basetopic.rng"
-      out="${manifestOutputDir}/xsd-url-generation-manifest.xml"
-  		style="${xslsrc}/rng2ditaxsd/rng2ditaxsd.xsl"
-  		classpathref="saxonClasspath"      
-      force="true"
-     >
-      <factory name="net.sf.saxon.TransformerFactoryImpl"/>
-      <param name="outdir" expression="${xsd-url-outdir}"/>
-      <param name="usePublicIDsInShell" expression="false"/>
-      <param name="ditaVersion" expression="${ditaver}"/>
-      <param name="debug" expression="${debug}"/>
-      <include name="base/rng/basetopic.rng"/>               
-    </xslt>
+    <java classname="net.sf.saxon.Transform"
+      classpathref="saxonClasspath"
+      >
+      <arg line="-o:${manifestOutputDir}/xsd-url-generation-manifest.xml"/>
+      <arg line="-it:processDir"/>
+      <arg line="-xsl:${xslsrc}/rng2ditaxsd/rng2ditaxsd.xsl"/>
+      <arg line="outdir=${xsd-url-outdir}"/>
+      <arg line="usePublicIDsInShell=false"/>
+      <arg line="ditaVersion=${ditaver}"/>
+      <arg line="debug=${debug}"/>
+      <arg line="rootDir=${rngsrc}"/>
+      <arg line="generateModules=${doGenerateModules}"/>
+      <arg line="generateCatalogs=${doGenerateCatalogs}"/>
+    </java>        
+    
+    <antcall target="copy1.3ForeignVocabs"/>
   </target>
 
   <target name="generate-xsd-urn"
     depends="init, clean"
     >
-    <delete failonerror="false">
-      <fileset dir="${xsd-urn-outdir}">
-        <include name="**/*"/>
-      </fileset>
-    </delete>
-    <xslt
-      in="${rngsrc}/base/rng/basetopic.rng"
-      out="${manifestOutputDir}/xsd-urn-generation-manifest.xml"
-      style="${xslsrc}/rng2ditaxsd/rng2ditaxsd.xsl"
-      classpathref="saxonClasspath"      
-      force="true"
-     >
-      <factory name="net.sf.saxon.TransformerFactoryImpl"/>
-      <param name="outdir" expression="${xsd-urn-outdir}"/>
-      <param name="usePublicIDsInShell" expression="true"/>
-      <param name="ditaVersion" expression="${ditaver}"/>
-      <param name="debug" expression="${debug}"/>
-      <include name="base/rng/basetopic.rng"/>               
-    </xslt>
+    <java classname="net.sf.saxon.Transform"
+      classpathref="saxonClasspath"
+      >
+      <arg line="-o:${manifestOutputDir}/xsd-urn-generation-manifest.xml"/>
+      <arg line="-it:processDir"/>
+      <arg line="-xsl:${xslsrc}/rng2ditaxsd/rng2ditaxsd.xsl"/>
+      <arg line="outdir=${xsd-urn-outdir}"/>
+      <arg line="usePublicIDsInShell=true"/>
+      <arg line="ditaVersion=${ditaver}"/>
+      <arg line="debug=${debug}"/>
+      <arg line="rootDir=${rngsrc}"/>
+      <arg line="generateModules=${doGenerateModules}"/>
+    </java>        
   </target>
 
+  <target name="generate-rnc-urn"
+    depends="init, clean"
+    >
+    <java classname="net.sf.saxon.Transform"
+      classpathref="saxonClasspath"
+      >
+      <arg line="-o:${manifestOutputDir}/rnc-urn-generation-manifest.xml"/>
+      <arg line="-it:processDir"/>
+      <arg line="-xsl:${xslsrc}/rng2ditarnc/rng2ditarnc.xsl"/>
+      <arg line="outdir=${rnc-urn-outdir}"/>
+      <arg line="usePublicIDsInShell=true"/>
+      <arg line="ditaVersion=${ditaver}"/>
+      <arg line="debug=${debug}"/>
+      <arg line="rootDir=${rngsrc}"/>
+      <arg line="generateModules=${doGenerateModules}"/>
+    </java>        
+  </target>
+  
   <target name="generate-catalogs" description="Generate all the entity resolution catalogs for a specific DITA version"
     depends="init, clean"
     >

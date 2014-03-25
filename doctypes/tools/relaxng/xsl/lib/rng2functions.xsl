@@ -20,16 +20,25 @@
       <xd:p>Defines utility functions for working with RNG-syntax DITA shells and modules.</xd:p>
     </xd:desc>
   </xd:doc>
+
+  <xsl:function name="rngfunc:getModuleType" as="xs:string">
+    <xsl:param name="rngGrammar" as="element(rng:grammar)"/>
+    <xsl:sequence select="rngfunc:getModuleType($rngGrammar, true())"/>
+  </xsl:function>  
   
   <xsl:function name="rngfunc:getModuleType" as="xs:string">
     <!-- Returns the declared module type of the module -->
     <xsl:param name="rngGrammar" as="element(rng:grammar)"/>
+    <xsl:param name="reportNoModuleDesc" as="xs:boolean"/>
     <xsl:variable name="type" as="xs:string?"
       select="$rngGrammar/dita:moduleDesc/dita:moduleMetadata/dita:moduleType"
     />
     <xsl:choose>
       <xsl:when test="$type">
         <xsl:sequence select="$type"/>
+      </xsl:when>
+      <xsl:when test="not($reportNoModuleDesc)">
+        <xsl:sequence select="'non-dita module'"/>
       </xsl:when>
       <xsl:otherwise>
         <xsl:message> + [ERROR] No moduleType element in module description for module "<xsl:sequence select="rngfunc:getModuleTitle($rngGrammar)"/>"</xsl:message>
@@ -301,6 +310,24 @@
     />
     <xsl:sequence select="$result"/>
   </xsl:function>
+  
+  <xsl:function name="rngfunc:isShellGrammar" as="xs:boolean">
+    <xsl:param name="doc" as="document-node()"/>
+    
+    <!-- NOTE: For now ignoring ditaval.rng as it is a special case.
+         Will need to handle it specially at some point. Or not.
+      -->
+    <xsl:variable name="isShell" as="xs:boolean"
+      select="rngfunc:getModuleType($doc/*, false()) = ('topicshell', 'mapshell')"
+    />
+    <xsl:variable name="result" as="xs:boolean"
+      select="
+      $isShell
+      "
+    />
+    <xsl:sequence select="$result"/>
+  </xsl:function>
+  
   
    <!-- ==========================================
         String formatting functions

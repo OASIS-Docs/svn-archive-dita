@@ -96,26 +96,7 @@
   <xsl:param name="debug" as="xs:string" select="'false'"/>
   
   <xsl:param name="rootDir" as="xs:string" required="no"/>
-  
-  <xsl:param name="generateCatalogs" as="xs:string" required="no" select="'false'"/>
-  <!-- When true, generate XML entity resolution catalogs reflecting
-       the generated shells and modules.
-    -->
-  <xsl:variable name="doGenerateCatalogs" as="xs:boolean"
-    select="matches($generateCatalogs, 'yes|1|true|on', 'i')"
-  />
-  
-  <!-- NOTE: for a general solution we need to be able to control where
-       the catalogs for the shells and for the modules go, including
-       different choices of organizational pattern.
-       
-       For now, the generation is hard-coded to the OASIS pattern
-       of one catalog over all the shells and modules that is output
-       to the top-level DTD output directory.
-       
-    -->
-  
-  
+      
   <xsl:variable name="doUsePublicIDsInShell" as="xs:boolean"
     select="matches($usePublicIDsInShell, 'yes|true|1|on', 'i')"
   />
@@ -169,7 +150,7 @@
     />
     <xsl:variable name="shellDocs" as="document-node()*"
       select="for $doc in $rngDocs 
-      return if (local:isShellGrammar($doc))
+      return if (rngfunc:isShellGrammar($doc))
                 then $doc
                 else ()
       "
@@ -203,14 +184,6 @@
     <!-- Construct the set of all modules. This list may
          contain duplicates.
       -->
-    <xsl:message> + [INFO] Getting all modules...</xsl:message>
-    <xsl:variable name="allModules" as="document-node()*">
-      <xsl:for-each select="$shellDocs">
-        <xsl:apply-templates mode="gatherModules" select=".">
-          <xsl:with-param name="doDebug" as="xs:boolean" tunnel="yes" select="$doDebug"/>
-        </xsl:apply-templates>
-      </xsl:for-each>
-    </xsl:variable>
 
     <xsl:message> + [INFO] Getting list of unique modules...</xsl:message>
     <!-- Construct list of unique modules -->
@@ -301,11 +274,11 @@
     />
 
     <xsl:apply-templates mode="processShell" select=".">
+      <xsl:with-param name="doDebug" as="xs:boolean" tunnel="yes" select="$doDebug"/>
       <xsl:with-param name="dtdOutputDir" as="xs:string" tunnel="yes"
         select="$dtdOutputDir"
       />
-          <xsl:with-param name="doDebug" as="xs:boolean" tunnel="yes" select="$doDebug"/>
-      </xsl:apply-templates>
+    </xsl:apply-templates>
     
     <xsl:variable name="modulesToProcess" as="document-node()*">
       <xsl:apply-templates mode="gatherModules" >
@@ -480,33 +453,12 @@
     <xsl:apply-templates mode="#current"/>
   </xsl:template>
   
-  <xsl:function name="local:isShellGrammar" as="xs:boolean">
-    <xsl:param name="doc" as="document-node()"/>
-    
-    <!-- NOTE: For now ignoring ditaval.rng as it is a special case.
-         Will need to handle it specially at some point. Or not.
-      -->
-    <xsl:variable name="result" as="xs:boolean"
-      select="
-      not(matches(string(document-uri($doc)), '.+Mod.rng')) and
-      not(matches(string(document-uri($doc)), '.+Proxy.rng')) and
-      not(contains(document-uri($doc), '/ditaval.rng')) and
-      not(contains(document-uri($doc), '/svg/')) and
-      not(contains(document-uri($doc), '/mathml')) and
-      not(ends-with(document-uri($doc), 'rngGrammarSimple.rng')) and
-      not(ends-with(document-uri($doc), 'rngGrammarFull.rng'))
-      "
-    />
-    <xsl:sequence select="$result"/>
-  </xsl:function>
-  
   <xsl:template name="reportParameters">
 <xsl:message> + [INFO] Parameters:
   
   debug              ="<xsl:value-of select="$debug"/>"
   ditaVersion        ="<xsl:value-of select="$ditaVersion"/>"
   generateModules    ="<xsl:value-of select="concat($generateModules, ' (', $doGenerateModules, ')')"/>"
-  generateCatalogs   ="<xsl:value-of select="concat($generateCatalogs, ' (', $doGenerateCatalogs, ')')"/>"
   headerCommentStyle ="<xsl:value-of select="$headerCommentStyle"/>"
   moduleOutdir       ="<xsl:value-of select="$moduleOutdir"/>"
   outdir             ="<xsl:value-of select="$outdir"/>"

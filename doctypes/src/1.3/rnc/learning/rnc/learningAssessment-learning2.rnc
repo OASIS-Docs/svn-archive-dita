@@ -1,0 +1,56 @@
+# 
+# =============================================================
+#                    HEADER                                    
+# =============================================================
+#  MODULE:    DITA Learning Assessment Learning 2                  
+#  VERSION:   1.3
+#  DATE:      March 2014
+#                                                              
+# =============================================================
+# 
+# =============================================================
+# SYSTEM:     Darwin Information Typing Architecture (DITA)
+# 
+# PURPOSE:    DITA learning Assessment topic using the learning2 
+#             interaction domain.
+# 
+# ORIGINAL CREATION DATE:
+#             March 2014
+# 
+#             (C) Copyright OASIS Open 2014
+#             All Rights Reserved.
+# 
+# =============================================================
+#   
+namespace a = "http://relaxng.org/ns/compatibility/annotations/1.0"
+namespace dita = "http://dita.oasis-open.org/architecture/2005/"
+
+div {
+start = learningAssessment.element
+
+}
+div {
+domains-att &= 
+attribute domains { text}?
+}
+div {
+learningAssessment-info-types =  empty 
+}
+div {
+include "learningNoLearning1ConstraintMod.rnc"
+include "learningAssessmentMod.rnc"
+include "../../base/rng/topicMod.rnc"
+include "../../base/rng/deliveryTargetAttDomainMod.rnc"
+include "../../base/rng/highlightDomainMod.rnc"
+include "../../base/rng/indexingDomainMod.rnc"
+include "../../base/rng/utilitiesDomainMod.rnc"
+include "../../technicalContent/rng/releaseManagementDomainMod.rnc"
+include "learningInteractionBase2DomainMod.rnc"
+include "learning2DomainMod.rnc"
+include "learningMetadataDomainMod.rnc"
+}
+div {
+any = (idElements | 
+element  * - (topic | learningAssessment) {
+attribute  * { text}*, any} |  text )*
+}
