@@ -96,21 +96,211 @@ topic/table </p></section>
             </row>
           </tbody>
         </tgroup>
-      </table></example>
-  <example rev="DITA1.3 proposal-62">
-      <title>Complex table with accessibility markup</title>
-      <p>The header entries are identified using <xmlatt>id</xmlatt> attributes, which are then
-        referenced in the <xmlatt>headers</xmlatt> attribute on data entries. This method is best
-        suited for very complex tables that cannot be otherwise simplified. </p>
-      <fig>
+      </table>
+      <p>In this example, the use of the <xmlelement>thead</xmlelement> element for the header
+        allows processors or screen readers to identify a header relationship between any cell in
+        the table body and the matching header cell above that column.</p></example>
+    <example id="implied-accessibility">
+      <title>Example: complex table with implied accessibility markup</title>
+      <p>In the following example, the table uses <xmlelement>thead</xmlelement> to identify header
+        rows and <xmlatt>rowheader</xmlatt> to identify a header column. This header relationship
+        can be used to automatically create accessible renderings of the table in other formats,
+        such as HTML.</p>
+      <fig id="source-implied-accessibility">
         <title>DITA source</title>
         <codeblock>&lt;table frame="all" rowheader="firstcol"&gt;
-  &lt;title&gt;
-example: assuring complex table accessibility using &lt;code&gt;headers&lt;/code&gt;&lt;/title>
-&lt;desc>Names are listed in the column c1. Points are listed in both data columns, with the
-expected in column c2 and the actual in column c3.&lt;/desc>
+  &lt;title&gt;Sample of automated table accessibility&lt;/title>
+&lt;desc>Names are listed in the column c1. Points are listed in both data columns, with
+expected points in column c2 and actual points in column c3.&lt;/desc>
   &lt;tgroup cols="3">
     &lt;colspec colname="c1/>
+    &lt;colspec colname="c2"/>
+    &lt;colspec colname="c3"/>
+    &lt;thead>
+      &lt;row>
+        &lt;entry morerows="1">Name&lt;/entry>
+        &lt;entry namest="c2" nameend="c3">points&lt;/entry>
+      &lt;/row>
+      &lt;row>
+        &lt;entry>expected&lt;/entry>
+        &lt;entry>actual&lt;/entry>
+      &lt;/row>
+    &lt;/thead>
+    &lt;tbody>
+      &lt;row>
+        &lt;entry>Mark&lt;/entry>
+        &lt;entry>10,000&lt;/entry>
+        &lt;entry>11,123.45&lt;/entry>
+      &lt;/row>
+      &lt;row>
+        &lt;entry>Peter&lt;/entry>
+        &lt;entry>9,000&lt;/entry>
+        &lt;entry>11,012.34&lt;/entry>
+      &lt;/row>
+      &lt;row>
+        &lt;entry>Cindy&lt;/entry>
+        &lt;entry>10,000&lt;/entry>
+        &lt;entry>10,987.64&lt;/entry>
+      &lt;/row>
+     &lt;/tbody>
+   &lt;/tgroup>
+&lt;/table></codeblock>
+      </fig>
+      <p>In this sample, accessibility information comes from two sources:<ul>
+          <li>The <xmlelement>thead</xmlelement> element contains two rows, and indicates that each
+              <xmlelement>entry</xmlelement> in those rows is a header cell for that column. This
+            means that each body cell can be associated with the header cell or cells above the
+            column. For example, in the second body row, the entry "Peter" can be associated with
+            the header "Name"; similarly, the entry "9,000" can be associated with the headers
+            "expected" and "points".</li>
+          <li>The <xmlatt>rowheader</xmlatt> attribute implies that the first column plays a similar
+            roll as a header. This means that each body cell in columns two and three can be
+            associated with the header cell in column one. For example, in the second body row, the
+            entry "9,000" can be associated with the header "Peter".</li>
+        </ul></p>
+      <p>As a result of these two sets of headers, a fully accessible rendering of the table can
+        associate the entry "9,000" with three headers: "Peter", "expected", and "points".</p>
+      <p>The formatted output might be displayed as follows:</p>
+      <table id="table_eww_xxl_4n" rowheader="firstcol" frame="all">
+        <title>Sample of automated table accessibility</title>
+        <desc>Names are listed in the column c1. Points are listed in both data columns, with
+          expected points in column c2 and actual points in column c3.</desc>
+        <tgroup cols="3">
+          <colspec colname="c1"/>
+          <colspec colname="c2"/>
+          <colspec colname="c3"/>
+          <thead>
+            <row>
+              <entry morerows="1">Name</entry>
+              <entry namest="c1" nameend="c2">points</entry>
+            </row>
+            <row>
+              <entry>expected</entry>
+              <entry>actual</entry>
+            </row>
+          </thead>
+          <tbody>
+            <row>
+              <entry>Mark</entry>
+              <entry>10,000</entry>
+              <entry>11,123.45</entry>
+            </row>
+            <row>
+              <entry>Peter</entry>
+              <entry>9,000</entry>
+              <entry>11,012.34</entry>
+            </row>
+            <row>
+              <entry>Cindy</entry>
+              <entry>10,000</entry>
+              <entry>10,987.64</entry>
+            </row>
+          </tbody>
+        </tgroup>
+      </table>
+    </example>
+  <example rev="DITA1.3 proposal-62" id="accessibility-manual">
+      <title>Complex table with some manually specified accessibility markup</title>
+      <p>In some complex tables, the <xmlelement>thead</xmlelement> element and
+          <xmlatt>rowheader</xmlatt> attribute may not be enough to support all accessibility needs.
+        Assume that the table above is flipped so that the names are listed across the top row,
+        instead of in the first column, as follows:</p>
+      <table frame="all" id="table_nzp_zzl_4n">
+        <title>Sample with two header columns</title>
+        <tgroup cols="5">
+          <colspec colname="c1" colnum="1" colwidth="1.0*"/>
+          <colspec colname="c2" colnum="2" colwidth="1.0*"/>
+          <colspec colname="c3" colnum="3" colwidth="1.0*"/>
+          <colspec colname="c4" colnum="4" colwidth="1.0*"/>
+          <colspec colname="newCol5" colnum="5" colwidth="1*"/>
+          <thead>
+            <row>
+              <entry namest="c1" nameend="c2"> Name</entry>
+              <entry>Mark</entry>
+              <entry>Peter</entry>
+              <entry>Cindy</entry>
+            </row>
+          </thead>
+          <tbody>
+            <row>
+              <entry morerows="1"><b>points</b></entry>
+              <entry><b>expected</b></entry>
+              <entry>10,000</entry>
+              <entry>9,000</entry>
+              <entry>10,000</entry>
+            </row>
+            <row>
+              <entry><b>actual</b></entry>
+              <entry>11,123.45</entry>
+              <entry>11,012.34</entry>
+              <entry>10,987.64</entry>
+            </row>
+          </tbody>
+        </tgroup>
+      </table>
+      <p>In this case the <xmlatt>rowheader</xmlatt> attribute cannot be used, because it is only
+        able to specify the first column as a header column. In this case, the
+          <xmlatt>scope</xmlatt> attribute can be used to indicate that entries in the first and
+        second columns function as headers for the entire row (or row group, in the case of a cell
+        that spans more than one row). The following code sample demonstrates the use of
+          <xmlatt>scope</xmlatt> to enable accessibility for these rows; note that the
+          <xmlelement>thead</xmlelement> element is still used to imply a header relationship with
+        the names at the top of each column.</p>
+      <codeblock>&lt;table frame="all">
+ &lt;title>Sample with two header columns&lt;/title>
+ &lt;tgroup cols="5">
+  &lt;colspec colname="c1"/>
+  &lt;colspec colname="c2"/>
+  &lt;colspec colname="c3"/>
+  &lt;colspec colname="c4"/>
+  &lt;colspec colname="c5"/>
+  &lt;thead>
+   &lt;row>
+    &lt;entry namest="c1" nameend="c2">Name&lt;/entry>
+    &lt;entry>Mark&lt;/entry>
+    &lt;entry>Peter&lt;/entry>
+    &lt;entry>Cindy&lt;/entry>
+   &lt;/row>
+  &lt;/thead>
+  &lt;tbody>
+   &lt;row>
+    &lt;entry morerows="1" <b>scope="rowgroup"</b>>&lt;b>points&lt;/b>&lt;/entry>
+    &lt;entry <b>scope="row"</b>>&lt;b>expected&lt;/b>&lt;/entry>
+    &lt;entry>10,000&lt;/entry>
+    &lt;entry>9,000&lt;/entry>
+    &lt;entry>10,000&lt;/entry>
+   &lt;/row>
+   &lt;row>
+    &lt;entry <b>scope="row"</b>>&lt;b>actual&lt;/b>&lt;/entry>
+    &lt;entry>11,123.45&lt;/entry>
+    &lt;entry>11,012.34&lt;/entry>
+    &lt;entry>10,987.64&lt;/entry>
+   &lt;/row>
+  &lt;/tbody>
+ &lt;/tgroup>
+&lt;/table></codeblock>
+    </example>
+    <example rev="DITA1.3 proposal-62">
+      <title>Example: complex table with manual accessibility markup</title>
+      <p>In extremely complex tables, such as those with a single header cell in the middle of the
+        table, extremely fine grained accessibility controls are available to explicitly associate
+        any content cell with any header cell. This may also be useful for cases where processors do
+        not support the implied accessibility relationships described above.</p>
+      <p>In the following sample, header cells are identified using the <xmlatt>id</xmlatt>
+        attribute, which is referenced  using the <xmlatt>headers</xmlatt> attribute on appropriate
+        content cells. This makes all header relationships in the table explicit. Note that this
+        sample ignores the <xmlatt>scope</xmlatt> attribute, which could be used to exercise manual
+        control without setting as many attribute values; it also ignores the fact that
+          <xmlelement>thead</xmlelement> creates a header relationship even when the
+          <xmlatt>id</xmlatt> and <xmlatt>headers</xmlatt> attributes are not used.</p>
+      <fig id="fig_qt4_sbm_4n">
+        <title>DITA source</title>
+        <codeblock>&lt;table frame="all"&gt;
+  &lt;title&gt;Sample with fully manual accessibility control&lt;/title>
+&lt;desc>Names are listed in the column c1. Points are listed in both data columns, with
+expected points in column c2 and actual points in column c3.&lt;/desc>
+  &lt;tgroup cols="3">
+    &lt;colspec colname="c1"/>
     &lt;colspec colname="c2"/>
     &lt;colspec colname="c3"/>
     &lt;thead>
@@ -144,8 +334,8 @@ expected in column c2 and the actual in column c3.&lt;/desc>
 &lt;/table></codeblock>
       </fig>
       <p>The formatted output might be displayed as follows:</p>
-      <table>
-        <title>Example: assuring complex table accessibility using <codeph>headers</codeph></title>
+      <table id="table_yrp_sbm_4n">
+        <title>Sample with fully manual accessibility control</title>
         <desc>Names are listed in the column c1. Points are listed in both data columns, with
           expected points in column c2 and actual points in column c3.</desc>
         <tgroup cols="3">
