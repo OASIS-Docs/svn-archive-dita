@@ -26,27 +26,16 @@
     <xsl:variable name="grammarIncludesResolved" as="document-node()">
       <xsl:document>
         <xsl:apply-templates mode="resolveIncludesNormalize">
+          <xsl:with-param name="doDebug" as="xs:boolean" tunnel="yes" select="$doDebug"/>
           <xsl:with-param name="origModule" as="document-node()" tunnel="yes" select="."/>
         </xsl:apply-templates>
       </xsl:document>
     </xsl:variable>
-    <xsl:if test="false() or $doDebug">
-    <xsl:message> + [DEBUG] normalize: Writing includesResolved module to "<xsl:value-of select="relpath:newFile($outdir, 'includesResolvedModule.rng')"/></xsl:message>
-      <xsl:result-document href="{relpath:newFile($outdir, 'includesResolvedModule.rng')}">
-        <xsl:sequence select="$grammarIncludesResolved"/>
-      </xsl:result-document>
-    </xsl:if>
     <xsl:variable name="expandedRefs" as="document-node()">
       <xsl:document>
         <xsl:apply-templates select="$grammarIncludesResolved" mode="expandRefs"/>
       </xsl:document>
     </xsl:variable>
-    <xsl:if test="false() or $doDebug">
-    <xsl:message> + [DEBUG] normalize: Writing normalized module to "<xsl:value-of select="relpath:newFile($outdir, 'expandedModule.rng')"/></xsl:message>
-      <xsl:result-document href="{relpath:newFile($outdir, 'expandedModule.rng')}">
-        <xsl:sequence select="$expandedRefs"/>
-      </xsl:result-document>
-    </xsl:if>
     <xsl:sequence select="$expandedRefs"/>
   </xsl:template>
   
@@ -70,7 +59,22 @@
   <xsl:template mode="resolveIncludesNormalize" match="rng:include">
     <xsl:param name="doDebug" as="xs:boolean" tunnel="yes" select="false()"/>
     <xsl:param name="origModule" as="document-node()" tunnel="yes" select="root(.)"/>
-    <xsl:variable name="rngModule" as="document-node()?" select="document(@href, $origModule)" />
+    
+    <xsl:variable name="origUri"
+      select="if ($origModule/*/@origURI) 
+      then $origModule/*/@origURI 
+      else string(document-uri($origModule))" as="xs:string"
+    />
+    <xsl:if test="$origUri">
+      <xsl:message> + [DEBUG] resolveIncludesNormalize: rng:include, origUri="<xsl:value-of select="$origUri"/>"</xsl:message>
+    </xsl:if>
+    <xsl:variable name="targetUri" as="xs:string"
+      select="string(resolve-uri(@href, $origUri))"
+    />
+    <xsl:if test="$doDebug">
+      <xsl:message> + [DEBUG] resolveIncludesNormalize: rng:include, targetUri="<xsl:value-of select="$targetUri"/>"</xsl:message>
+    </xsl:if>
+    <xsl:variable name="rngModule" as="document-node()?" select="document($targetUri)" />
     <xsl:choose>
       <xsl:when test="$rngModule">
         <xsl:apply-templates select="$rngModule/*/*" mode="#current">

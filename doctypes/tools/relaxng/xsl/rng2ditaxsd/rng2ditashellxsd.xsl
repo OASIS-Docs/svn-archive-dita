@@ -29,18 +29,6 @@
     <xsl:param name="schemaOutputDir" as="xs:string" tunnel="yes"/>
     <xsl:param name="modulesToProcess"  tunnel="yes" as="document-node()*" />
     
-    <!-- The base directory under which all output will be generated. This
-         implements the organizational structure of the OASIS-provided modules,
-         such that all generated files reflect the same relative locations
-         as for the RNG modules.
-      -->
-    <!-- For OASIS modules, any shell will be in rng/{package}/rng
-         The output needs to be in dtd/{package}/dtd
-      -->
-    <xsl:if test="$doDebug">
-      <xsl:message> + [DEBUG] Initial process: Found <xsl:sequence select="count($modulesToProcess)" /> modules.</xsl:message>
-    </xsl:if>
-    
     <xsl:variable name="rngShellUrl" as="xs:string"
       select="string(base-uri(root(.)))" />
     <xsl:variable name="packageName" as="xs:string" 
@@ -52,6 +40,10 @@
       select="relpath:newFile(relpath:newFile(relpath:newFile($schemaOutputDir, $packageName), 'xsd'), $shellFilename)" 
     />
     
+    <xsl:if test="$doDebug">
+      <xsl:message> + [DEBUG] processShell: / - Have <xsl:value-of select="count($modulesToProcess)"/> modules to process.</xsl:message>
+    </xsl:if>
+    
     <xsl:variable name="referencedModules" as="document-node()*">
       <xsl:apply-templates select="." mode="getReferencedModules">
         <xsl:with-param name="origModule" select="root(.)" as="document-node()" tunnel="yes"/>
@@ -61,6 +53,9 @@
         
       </xsl:apply-templates>
     </xsl:variable>
+    <xsl:if test="$doDebug">
+      <xsl:message> + [DEBUG] processShell: / - Have <xsl:value-of select="count($referencedModules)"/> referenced modules.</xsl:message>
+    </xsl:if>
     
     <shell>
       <inputDoc><xsl:sequence select="base-uri(root(.))"></xsl:sequence></inputDoc>
@@ -83,6 +78,7 @@
       </xsl:if>
       <xsl:result-document href="{$shellResultUrl}" format="xsd">
         <xsl:apply-templates mode="xsdFile">
+          <xsl:with-param name="doDebug" as="xs:boolean" tunnel="yes" select="$doDebug"/>
           <xsl:with-param name="xsdFilename" select="$shellFilename" tunnel="yes" as="xs:string" />
           <xsl:with-param name="xsdDir" select="$schemaOutputDir" tunnel="yes" as="xs:string" />
           <xsl:with-param name="modulesToProcess"  select="$referencedModules" tunnel="yes" as="document-node()*" />
@@ -100,6 +96,7 @@
     <xsl:param name="xsdDir" tunnel="yes" as="xs:string" />
     <xsl:param name="modulesToProcess" tunnel="yes" as="document-node()*" />
     
+    <xsl:variable name="doDebug" as="xs:boolean" select="false()"/>
     <xsl:variable name="rootElement" 
       select="substring-before(/*/rng:start/rng:ref/@name,'.element')" 
       as="xs:string" />
@@ -110,6 +107,10 @@
     
     <xsl:if test="$shellType != 'topicshell' and $shellType != 'mapshell'">
       <xsl:message terminate="yes"> - [ERROR] mode xsdFile: Expected module type 'topicshell' or 'mapshell', got "<xsl:sequence select="$shellType"/>".</xsl:message>
+    </xsl:if>
+    
+    <xsl:if test="$doDebug">
+      <xsl:message> + [DEBUG] xsdFile: rng:grammar: Have <xsl:value-of select="count($modulesToProcess)"/> modules to process.</xsl:message>
     </xsl:if>
     
     <!-- Generate the header comment -->
@@ -194,30 +195,15 @@
       </xsl:apply-templates>
   
   
-  <!-- FIXME: This hard-coded reference will work for all OASIS shells but not for non-OASIS shells -->
   <xsl:text>&#x0a;</xsl:text>
-  <xs:redefine>
-    <xsl:choose>
-      <xsl:when test="$doUseURNsInShell">
-        <xsl:attribute name="schemaLocation"
-          select="concat('urn:oasis:names:tc:dita:xsd:mapGrp.xsd:', $ditaVersion)"
-        />
-      </xsl:when>
-      <xsl:otherwise>
-        <xsl:attribute name="schemaLocation"
-          select="'../../base/xsd/commonElementGrp.xsd'"
-        />
-
-      </xsl:otherwise>
-    </xsl:choose>
-    <xsl:call-template name="generateRedefines">
-      <xsl:with-param name="modulesToProcess" select="$modulesToProcess" as="document-node()*"/>
-    </xsl:call-template>
-  </xs:redefine>
+  <xsl:call-template name="generateRedefines">
+    
+    <xsl:with-param name="modulesToProcess" select="$modulesToProcess" as="document-node()*"/>
+  </xsl:call-template>
   <xsl:text>&#x0a;</xsl:text>
   <xsl:text>&#x0a;</xsl:text>
   
-   <xsl:choose>
+  <xsl:choose>
     <xsl:when test="$shellType = 'topicshell'">
       
       <xsl:apply-templates 
@@ -266,7 +252,16 @@
        domain extension patterns from all of them then process
        that set to generate one redefine group for each unique
        element type being extended.
+       
+       FIXME: For each base element type, have to figure out which
+       base module declares that type so we can reference that 
+       module from the <xs:redefine> element.
+       
+       
     -->
+    <xsl:if test="$doDebug">
+      <xsl:message> + [DEBUG] generateRedefines(): Have <xsl:value-of select="count($modulesToProcess)"/> modules to process.</xsl:message>
+    </xsl:if>
         <xsl:message> + [INFO] Generating domain extension redefines... </xsl:message>
         <xsl:variable name="domainModules" as="element()*"
           select="$modulesToProcess[rngfunc:isElementDomain(.)]/*" 
@@ -304,6 +299,13 @@
 
   </xsl:template>
   
+  <xsl:template match="/" mode="generateIncludes">
+    <xsl:param name="doDebug" as="xs:boolean" tunnel="yes" select="false()"/>
+    <xsl:apply-templates mode="#current">
+      <xsl:with-param name="doDebug" as="xs:boolean" tunnel="yes" select="$doDebug"/>
+    </xsl:apply-templates>
+  </xsl:template>
+  
   <xsl:template match="rng:grammar" mode="generateIncludes">
     <xsl:param name="doDebug" as="xs:boolean" tunnel="yes" select="false()"/>
     <xsl:param 
@@ -316,6 +318,10 @@
     <xsl:param name="xsdDir" tunnel="yes" as="xs:string" />
     <xsl:param name="rngShellUrl" tunnel="yes" as="xs:string"/>
     
+    <xsl:if test="$doDebug">
+      <xsl:message> + [DEBUG] generateIncludes: rng:grammar "<xsl:value-of select="rngfunc:getModuleShortName(.)"/>"</xsl:message>
+    </xsl:if>
+
     <xsl:variable name="rngShellParent" as="xs:string"
       select="relpath:getParent($rngShellUrl)"
     />

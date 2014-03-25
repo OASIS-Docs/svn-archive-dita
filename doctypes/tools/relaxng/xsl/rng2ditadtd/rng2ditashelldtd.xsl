@@ -831,57 +831,6 @@
     <!-- Suppress comments in dtdFile mode -->
   </xsl:template>
   
-  <!-- =======================
-       Mode referencedModules
-       ======================= -->
-  
-  <xsl:template match="rng:grammar" mode="getReferencedModules">
-    <xsl:param name="doDebug" as="xs:boolean" tunnel="yes" select="false()"/>
-    <xsl:apply-templates select="rng:include | rng:div" mode="#current" />
-  </xsl:template>
-
-  <xsl:template match="rng:include" mode="getReferencedModules">
-    <xsl:param name="doDebug" as="xs:boolean" tunnel="yes" select="false()"/>
-    <xsl:param name="origModule" as="document-node()" tunnel="yes" select="root(.)"/>
-    <xsl:param name="modulesToProcess" as="document-node()*" tunnel="yes"/>
-    
-<!--    <xsl:message> + [DEBUG] getReferencedModules: origModule="<xsl:value-of select="document-uri($origModule)"/>"</xsl:message>-->
-<!--    <xsl:message> + [DEBUG] getReferencedModules: href="<xsl:value-of select="@href"/>"</xsl:message>-->
-
-    <xsl:variable name="rngModule" as="document-node()?" select="document(@href, $origModule)" />
-    <xsl:choose>
-      <xsl:when test="$rngModule">
-        <xsl:variable name="gatheredModule" 
-          select="$modulesToProcess[string(/*/@origURI) = string(document-uri($rngModule))]" as="document-node()?"
-        />
-        <xsl:choose>
-          <xsl:when test="$gatheredModule">
-            <xsl:if test="$doDebug">
-              <xsl:message> + [DEBUG] getReferencedModules: Found referenced module <xsl:value-of select="$gatheredModule/*/@origURI"/></xsl:message>
-            </xsl:if>
-            <xsl:sequence select="$gatheredModule"/>
-            <xsl:apply-templates select="$gatheredModule/*" mode="#current">
-              <xsl:with-param name="origModule" select="$rngModule" as="document-node()" tunnel="yes"/>
-            </xsl:apply-templates>
-          </xsl:when>
-          <xsl:otherwise>
-            <xsl:variable name="moduleUri" select="string(document-uri($rngModule))" as="xs:string"/>
-            <xsl:choose>
-              <xsl:when test="ends-with($moduleUri, 'Mod.rng')">
-                <xsl:message> - [ERROR] getReferencedModules: Failed to find gathered module for referenced module "<xsl:value-of select="$moduleUri"/>"</xsl:message>
-              </xsl:when>
-              <xsl:otherwise>
-                <!-- Not a DITA module, ignore it -->
-              </xsl:otherwise>
-            </xsl:choose>
-          </xsl:otherwise>
-        </xsl:choose>
-      </xsl:when>
-      <xsl:otherwise>
-        <xsl:message> - [WARN] getReferencedModules: Failed to resolve reference to module for href "<xsl:value-of select="@href"/> relative to URI "<xsl:value-of select="document-uri($origModule)"/>".</xsl:message>
-      </xsl:otherwise>
-    </xsl:choose>
-  </xsl:template>
 
 
 </xsl:stylesheet>

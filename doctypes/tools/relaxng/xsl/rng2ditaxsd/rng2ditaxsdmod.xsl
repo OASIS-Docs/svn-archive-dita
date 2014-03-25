@@ -83,15 +83,13 @@
         </xs:import>
         <xsl:text>&#x0a;</xsl:text>
         <xsl:text>&#x0a;</xsl:text>
-        <xsl:call-template name="ensureDitaArchXsd"/>
       </xsl:if>
       
       <xsl:if test="rngfunc:getModuleShortName(.) = 'commonElements'">
         <xsl:text>&#x0a;</xsl:text>
         	<xsl:comment>  Import the XML Schema that contains the definitions for xml:lang and xml:space attributes </xsl:comment>
         <xsl:text>&#x0a;</xsl:text>
-    <xs:import namespace="http://www.w3.org/XML/1998/namespace" schemaLocation="xml.xsd" />
-        <xsl:call-template name="ensureXmlXsd"/>
+        <xs:import namespace="http://www.w3.org/XML/1998/namespace" schemaLocation="xml.xsd" />        
       </xsl:if>
       
       <xs:annotation>
@@ -142,13 +140,13 @@
            This mode should produce all other groups and attribute groups
            that should result from rng:define elements.
         -->
-      <xsl:if test="$doDebug">
+<!--      <xsl:if test="$doDebug">
         <xsl:message> + [DEBUG] Applying templates to the following defines:
 <xsl:sequence select="for $def in (rng:define | rng:include) except 
                     (rng:define[.//rng:attribute[@name='class']]) return string($def/@name)"></xsl:sequence>      
         </xsl:message>
       </xsl:if>
-           
+-->           
       <xsl:apply-templates mode="handleDefinitionsForMod" 
         select="(rng:define | rng:include) except 
                     (rng:define[.//rng:attribute[@name='class']])"

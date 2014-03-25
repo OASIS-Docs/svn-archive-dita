@@ -52,6 +52,7 @@
   <xsl:include href="../lib/rng2gatherModules.xsl"/>
   <xsl:include href="../lib/rng2removeDivs.xsl"/>
   <xsl:include href="../lib/rng2normalize.xsl"/>
+  <xsl:include href="../lib/rng2getReferencedModules.xsl"/>
   <xsl:include href="rng2ditashelldtd.xsl"/>
   <xsl:include href="rng2ditaent.xsl" />
   <xsl:include href="rng2ditamod.xsl" />
