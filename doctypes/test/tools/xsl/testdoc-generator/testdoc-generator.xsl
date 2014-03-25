@@ -72,6 +72,8 @@
     </xsl:if>
     
     <xsl:variable name="dtdOutDir" as="xs:string" select="relpath:newFile($outdir, 'dtd')"/>
+    <xsl:variable name="rncUrlOutDir" as="xs:string" select="relpath:newFile($outdir, 'rncUrl')"/>
+    <xsl:variable name="rncUrnOutDir" as="xs:string" select="relpath:newFile($outdir, 'rncUrn')"/>
     <xsl:variable name="rngUrlOutDir" as="xs:string" select="relpath:newFile($outdir, 'rngUrl')"/>
     <xsl:variable name="rngUrnOutDir" as="xs:string" select="relpath:newFile($outdir, 'rngUrn')"/>
     <xsl:variable name="xsdUrlOutDir" as="xs:string" select="relpath:newFile($outdir, 'xsdUrl')"/>
@@ -107,7 +109,9 @@
        
        <xsl:apply-templates select="$docsToProcess" mode="generateTestFiles">
         <xsl:with-param name="dtdOutDir" select="$dtdOutDir" as="xs:string"/>
-        <xsl:with-param name="rngUrlOutDir" select="$rngUrlOutDir" as="xs:string"/>
+         <xsl:with-param name="rncUrlOutDir" select="$rncUrlOutDir" as="xs:string"/>
+         <xsl:with-param name="rncUrnOutDir" select="$rncUrnOutDir" as="xs:string"/>
+         <xsl:with-param name="rngUrlOutDir" select="$rngUrlOutDir" as="xs:string"/>
         <xsl:with-param name="rngUrnOutDir" select="$rngUrnOutDir" as="xs:string"/>
         <xsl:with-param name="xsdUrlOutDir" select="$xsdUrlOutDir" as="xs:string"/>
         <xsl:with-param name="xsdUrnOutDir" select="$xsdUrnOutDir" as="xs:string"/>       
@@ -120,6 +124,8 @@
          for a base test document.
       -->
     <xsl:param name="dtdOutDir" as="xs:string"/>
+    <xsl:param name="rncUrlOutDir" as="xs:string"/>
+    <xsl:param name="rncUrnOutDir" as="xs:string"/>
     <xsl:param name="rngUrlOutDir" as="xs:string"/>
     <xsl:param name="rngUrnOutDir" as="xs:string"/>
     <xsl:param name="xsdUrlOutDir" as="xs:string"/>
@@ -146,12 +152,18 @@
         <xsl:variable name="dtdResultUri" as="xs:string"
           select="relpath:newFile(relpath:newFile($dtdOutDir, $package), concat($baseName, '.dtd.', $ext))"
           />
+        <xsl:variable name="rncUrnResultUri" as="xs:string"
+          select="relpath:newFile(relpath:newFile($rncUrnOutDir, $package), concat($baseName, '.rncurn.', $ext))"
+          />
+        <xsl:variable name="rncUrlResultUri" as="xs:string"
+          select="relpath:newFile(relpath:newFile($rncUrlOutDir, $package), concat($baseName, '.rncurl.', $ext))"
+          />
         <xsl:variable name="rngUrnResultUri" as="xs:string"
           select="relpath:newFile(relpath:newFile($rngUrnOutDir, $package), concat($baseName, '.rngurn.', $ext))"
-          />
+        />
         <xsl:variable name="rngUrlResultUri" as="xs:string"
           select="relpath:newFile(relpath:newFile($rngUrlOutDir, $package), concat($baseName, '.rngurl.', $ext))"
-          />
+        />
         <xsl:variable name="xsdUrnResultUri" as="xs:string"
           select="relpath:newFile(relpath:newFile($xsdUrnOutDir, $package), concat($baseName, '.xsdurn.', $ext))"
           />
@@ -162,6 +174,14 @@
         <xsl:call-template name="generateTestDoc">
           <xsl:with-param name="resultUri" select="$dtdResultUri" as="xs:string"/>
           <xsl:with-param name="schemaType" select="'dtd'" as="xs:string"/>
+        </xsl:call-template>
+        <xsl:call-template name="generateTestDoc">
+          <xsl:with-param name="resultUri" select="$rncUrlResultUri" as="xs:string"/>
+          <xsl:with-param name="schemaType" select="'rncurl'" as="xs:string"/>
+        </xsl:call-template>
+        <xsl:call-template name="generateTestDoc">
+          <xsl:with-param name="resultUri" select="$rncUrnResultUri" as="xs:string"/>
+          <xsl:with-param name="schemaType" select="'rncurn'" as="xs:string"/>
         </xsl:call-template>
         <xsl:call-template name="generateTestDoc">
           <xsl:with-param name="resultUri" select="$rngUrlResultUri" as="xs:string"/>
@@ -235,8 +255,20 @@
       <xsl:when test="$schemaType = 'rngurn'">
         <xsl:text>&#x0a;</xsl:text><xsl:processing-instruction name="xml-model">
           <xsl:text>href="</xsl:text><xsl:value-of select="local:getRngUrn(root(.))"/><xsl:text>"
-      type="application/xml" 
+      type="application/relax-ng-compact-syntax" 
       schematypens="http://relaxng.org/ns/structure/1.0"</xsl:text>
+        </xsl:processing-instruction><xsl:text>&#x0a;</xsl:text>
+      </xsl:when>
+      <xsl:when test="$schemaType = 'rncurl'">
+        <xsl:text>&#x0a;</xsl:text><xsl:processing-instruction name="xml-model">
+          <xsl:text>href="</xsl:text><xsl:value-of select="local:getRncUrl(root(.))"/><xsl:text>"
+      type="application/relax-ng-compact-syntax"</xsl:text>
+        </xsl:processing-instruction><xsl:text>&#x0a;</xsl:text>
+      </xsl:when>
+      <xsl:when test="$schemaType = 'rncurn'">
+        <xsl:text>&#x0a;</xsl:text><xsl:processing-instruction name="xml-model">
+          <xsl:text>href="</xsl:text><xsl:value-of select="local:getRncUrn(root(.))"/><xsl:text>"
+      type="application/relax-ng-compact-syntax"</xsl:text>
         </xsl:processing-instruction><xsl:text>&#x0a;</xsl:text>
       </xsl:when>
       <xsl:otherwise><!-- Nothing to do --></xsl:otherwise>
@@ -379,6 +411,31 @@
     <xsl:sequence select="$result"/>
   </xsl:function>
   
+  <xsl:function name="local:getRncUrl" as="xs:string">
+    <xsl:param name="doc" as="document-node()"/>
+    <xsl:variable name="shellPackage" as="xs:string" select="$doc/*/@shellPackage"/>
+    <xsl:variable name="shellName" as="xs:string" select="$doc/*/@shellName"/>
+    <xsl:if test="$shellPackage = ''">
+      <xsl:message> - [WARN] local:getRncUrl: No value for @shellPackage attribute.</xsl:message>      
+    </xsl:if>
+    <xsl:if test="$shellName = ''">
+      <xsl:message> - [WARN] local:getRncUrl: No value for @shellName attribute.</xsl:message>      
+    </xsl:if>
+    <!-- NOTE: This code presumes/depends on consistent relative locations for the test
+         document and the generated RNCs. If that can't be dependedn on, will need to
+         pass in the root folder for the RNCs so we can construct absolute URLs and then
+         use relpath functions to construct a working relative URL from the test doc
+         to the RNC.
+      -->
+    <xsl:variable name="basePath" as="xs:string" select="'../../../../rnc/'"/>
+    <xsl:variable name="packageAndFile" as="xs:string" 
+      select="concat($shellPackage, '/rnc/', $shellName, '.rnc')"/>
+    <xsl:variable name="result" as="xs:string"
+      select="concat($basePath, $packageAndFile)"
+    />
+    <xsl:sequence select="$result"/>
+  </xsl:function>
+  
   <xsl:function name="local:getSchemaUrn" as="xs:string">
     <xsl:param name="doc" as="document-node()"/>
     <xsl:variable name="shellPackage" as="xs:string" select="$doc/*/@shellPackage"/>
@@ -430,6 +487,35 @@
     />
     <xsl:if test="$urn = ''">
       <xsl:message> - [WARN] local:getRngUrn: Failed to find an entry for key "<xsl:sequence select="$key"/>" in <xsl:value-of select="document-uri($shellMap)"/></xsl:message>
+    </xsl:if>
+    <xsl:variable name="result" as="xs:string"
+      select="$urn"
+    />
+    <xsl:sequence select="$result"/>
+  </xsl:function>
+  
+  <xsl:function name="local:getRncUrn" as="xs:string">
+    <xsl:param name="doc" as="document-node()"/>
+    <xsl:variable name="shellPackage" as="xs:string" select="$doc/*/@shellPackage"/>
+    <xsl:variable name="shellName" as="xs:string" select="$doc/*/@shellName"/>
+    <xsl:if test="$shellPackage = ''">
+      <xsl:message> - [WARN] local:getRncUrn: No value for @shellPackage attribute.</xsl:message>      
+    </xsl:if>
+    <xsl:if test="$shellName = ''">
+      <xsl:message> - [WARN] local:getRncUrn: No value for @shellName attribute.</xsl:message>      
+    </xsl:if>
+    <xsl:variable name="key" as="xs:string"
+      select="concat($shellPackage, '/', $shellName)"
+    />
+    <!--    <xsl:message> + [DEBUG] local:getRncUrn: key="<xsl:value-of select="$key"/>"</xsl:message>-->
+    <xsl:variable name="shellMap" as="document-node()"
+      select="document('shell2pubidMap.xml')"
+    />
+    <xsl:variable name="urn" as="xs:string?"
+      select="$shellMap/*/mapitem[@key = $key]/@rncUrn"
+    />
+    <xsl:if test="$urn = ''">
+      <xsl:message> - [WARN] local:getRncUrn: Failed to find an entry for key "<xsl:sequence select="$key"/>" in <xsl:value-of select="document-uri($shellMap)"/></xsl:message>
     </xsl:if>
     <xsl:variable name="result" as="xs:string"
       select="$urn"

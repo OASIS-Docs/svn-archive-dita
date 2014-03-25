@@ -444,8 +444,19 @@
     <!-- NOTE: This code exists because we need to generate RNC files in the same
                relative structure as the RNGs.
       -->
-    <xsl:variable name="newHref" select="replace($origHref, 'rng$', 'rnc')"/>
+    <xsl:variable name="newHref" select="replace(replace($origHref, 'rng$', 'rnc'), '/rng/', '/rnc/')"/>
     <xsl:text>&#x0a;include </xsl:text>
+    <xsl:text>"</xsl:text><xsl:value-of select="$newHref"/><xsl:text>"</xsl:text>
+  </xsl:template>
+  
+  <xsl:template match="rng:externalRef">
+    <xsl:param name="doDebug" as="xs:boolean" tunnel="yes" select="false()"/>
+    <xsl:if test="$doDebug">      
+      <xsl:message> + [DEBUG] default: rng:extenralRef</xsl:message>
+    </xsl:if>
+    <xsl:variable name="origHref" select="@href" as="xs:string"/>
+    <xsl:variable name="newHref" select="replace(replace($origHref, 'rng$', 'rnc'), '/rng/', '/rnc/')"/>
+    <xsl:text>&#x0a;external </xsl:text>    
     <xsl:text>"</xsl:text><xsl:value-of select="$newHref"/><xsl:text>"</xsl:text>
   </xsl:template>
   
