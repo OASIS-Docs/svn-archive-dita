@@ -10,12 +10,12 @@
             MAY be checked for validity during conref. Should be updated to explicitly set default
             as loose validation, with processor option to turn on strict, and make it clear that the
             rest of the topic only applies if strict validation is turned on."</draft-comment>
-<p>Each constraint integrated into a DITA document type <term outputclass="RFC-2119" rev="terminology">MUST</term> be
-            declared in the <xmlatt>domains</xmlatt> attribute for each structural type that is
-            integrated into the document type. </p>
+<p>Each constraint that is integrated into a DITA document type <term outputclass="RFC-2119"
+                rev="terminology">MUST</term> be declared in the <xmlatt>domains</xmlatt> attribute
+            for each structural type that is integrated into the document type. </p>
 <p>A constraint module can define any of the following types of constraint:</p>
 <dl><dlentry>
-<dt>Restriction of content model or attributes for an element</dt>
+<dt>Restriction of content model for an element</dt>
 <dd>Constraint modules can modify base content models by removing optional elements, making optional
                     elements required, or requiring unordered elements to occur in a specific
                     sequence. Constraint modules cannot make required elements optional or change
@@ -28,18 +28,21 @@
                             <xmlelement>prolog</xmlelement>, because the base content model for
                             <xmlelement>topic</xmlelement> declares <ph rev="DITA1.2-errata"
                                 ><xmlelement>shortdesc</xmlelement></ph> to precede
-                            <xmlelement>prolog</xmlelement>.</p><draft-comment
-                        author="Kristen Eberlein" time="16 February 2014">
-                        <p>The title mentioned attributes, but the text and example only covers
-                            elements. We either should remove the mention of attributes in the
-                                <xmlelement>title</xmlelement>, or we need to add text and examples
-                            for attributes.</p>
-                        <p>The title is not precise. Doesn't restricting the content model for an
-                            element imply that you might be restricting permissible attributes also?
-                            Consider changing to "Restricting the content model for an element".</p>
-                        <p>I also assumes that this only applies to structural constraints.</p>
-                    </draft-comment></dd>
-</dlentry><dlentry>
+                            <xmlelement>prolog</xmlelement>.</p></dd>
+</dlentry>
+            <dlentry>
+                <dt>Restriction of attributes for an elements</dt>
+                <dd>
+                    <p>Constraint modules can restrict the attributes that are available on an
+                        element. They also can limit the set of permissible values for an
+                        attribute.</p>
+                    <p outputclass="example">For example, a constraint for
+                            <xmlelement>note</xmlelement> could limit the set of allowed values for
+                        the <xmlatt>type</xmlatt> attribute to "note" and "tip". It also could omit
+                        the <xmlatt>othertype</xmlatt> attribute, since it is needed only when the
+                        value of the <xmlatt>type</xmlatt> attribute is "other".</p>
+                </dd>
+            </dlentry><dlentry>
 <dt>Restriction of extension elements from a domain</dt>
 <dd>Constraint modules for element domains can restrict the set of extension elements that are
                     provided by the element.<p outputclass="example">For example, a constraint on
@@ -51,15 +54,18 @@
 <dd>Constraint modules can replace base element types with domain-provided extension elements.<p>For
                         example, a constraint module could replace the <xmlelement>ph</xmlelement>
                         element with the domain-provided elements, making
-                            <xmlelement>ph</xmlelement> unavailable.</p><p>When a domain module is
-                        integrated into a document type shell, the base domain element can be
-                        omitted from the domain extension group or parameter entity. In such a case,
-                        there is no separate constraint declaration, because the content model is
-                        configured directly in the document type shell. However, the constraint
-                        should be declared in the <xmlatt>domains</xmlatt> attribute, and therefore
-                        there must be a domains module file that provides the constraint
-                        contribution to the <xmlatt>domains</xmlatt> attribute.</p></dd>
+                            <xmlelement>ph</xmlelement> unavailable.</p></dd>
 </dlentry></dl>
+        <p>When a domain module is integrated into a document type shell, the base domain element
+            can be omitted from the domain extension group or parameter entity. In such a case,
+            there is no separate constraint declaration, because the content model is configured
+            directly in the document type shell. However, the constraint should be declared in the
+                <xmlatt>domains</xmlatt> attribute. For DTDs, there must be a domains module file
+            that provides the constraint contribution to the <xmlatt>domains</xmlatt> attribute. For
+            XSDs and RELAX NG, the contribution to the <xmlatt>domains</xmlatt> attribute is
+            specified directly in the document type shell.</p>
+        <draft-comment author="Kristen Eberlein" time="26 March 2014">Eric Sirois, is the above
+            statement correct for XSDs?</draft-comment>
 <p>There <term outputclass="RFC-2119" rev="terminology">MAY</term> be at most one constraint module that defines the
             content model for a given element type that is included in a given
             <!--concrete -->document type. This means that constraints for the same element type
@@ -76,7 +82,7 @@
                     module included in a document type shell. </li>
 <li>The list of extension element types provided by a domain module can be constrained only by one
                     constraint module included in a document type shell. </li>
-<li>Each constraint module may constrain element types from only one vocabulary module. This rule
+<li>Each constraint module may only constrain element types from one vocabulary module. This rule
                     maintains granularity of reuse at the module level.</li>
 <li>Constraint modules that restrict different element types within the same vocabulary module can
                     be combined with one another or with a constraint module that selects a subset
@@ -112,8 +118,8 @@ type are guaranteed to be valid instances of the unconstrained
      <p>For example, a document type constrained to require the <xmlelement>shortdesc</xmlelement>
                 element allows a subset of the possible instances of the unconstrained document type
                 with an optional <xmlelement>shortdesc</xmlelement> element. Thus, the content
-                processing for topic still works when topic is constrained to require a short
-                description.</p>     </section>
+                processing for topic still works when <xmlelement>topic</xmlelement> is constrained
+                to require a short description.</p>     </section>
 <section>       <title>Content interoperability</title>       <p>A DITA document instance declares (by means of the <xmlatt>domains</xmlatt> attribute and
                 the <xmlatt>class</xmlatt> attribute for the topic or map elements) the vocabularies
                 that are available in its document type. A processor <term outputclass="RFC-2119" rev="terminology"

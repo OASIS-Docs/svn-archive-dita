@@ -30,16 +30,12 @@
         <dlentry>
           <dt>Names</dt>
           <dd>Structural constraint modules <term outputclass="RFC-2119" rev="terminology"
-              >SHOULD</term> be named using the following format:<codeblock><filepath><varname>qualifier</varname><varname>tagname</varname>Constraint.mod</filepath></codeblock>where:<ul>
+              >SHOULD</term> be named using the following format:<codeblock><filepath><varname>qualifier</varname><varname>Tagname</varname>Constraint.mod</filepath></codeblock>where:<ul>
               <li><varname>qualifier</varname> is a string that is specific to the constraints
                 module and characterizes it, for example, "strict" or "requiredTitle".</li>
-              <li><varname>tagname</varname> is the name of the element type to which the
-                constraints apply, for example, "topic", "p", or "myNewTopicType".</li>
-            </ul><draft-comment author="Kristen Eberlein" time="15 February 2014">Should the
-              definition of <varname>tagname</varname> be closer to that in the RNG constraints
-              topic? It reads "<varname>Tagname</varname> is the element type name with an initial
-              capital, for example, "Taskbody"." That would also match the
-            example.</draft-comment></dd>
+              <li><varname>Tagname</varname> is the element type name with an initial capital, for
+                example, "Taskbody."</li>
+            </ul></dd>
           <dd outputclass="example">For example, the file name for the constraint that is applied to
             the general task to create the strict task type is
               <filepath>strictTaskbodyConstraint.mod</filepath>.</dd>
@@ -51,8 +47,8 @@
             name:<codeblock>"<varname>tagname</varname>-constraints"</codeblock>where
               <varname>tagname</varname> is the name of the element type to which the constraints
             apply.</dd>
-          <dd>It also <term outputclass="RFC-2119" rev="terminology">MUST</term> contain the value
-            for entity in the following format:<codeblock>"(<varname>interitance-hierachy</varname> <varname>qualifier</varname><varname>Tagname</varname>-c)"</codeblock>where:<ul>
+          <dd>It also <term outputclass="RFC-2119" rev="terminology">MUST</term> contain the
+            replacement text for the entity in the following format:<codeblock>"(<varname>interitance-hierachy</varname> <varname>qualifier</varname><varname>Tagname</varname>-c)"</codeblock>where:<ul>
               <li><varname>interitance-hierachy</varname> is the specialization hierarchy, for
                 example, <codeph>topic task</codeph>.</li>
               <li><varname>qualifier</varname> is a string that is specific to the constraints
@@ -78,7 +74,6 @@
             model for <xmlelement>topic</xmlelement>, in which either the
               <xmlelement>abstract</xmlelement> or <xmlelement>shortdesc</xmlelement> element is
             required.<codeblock>&lt;!ENTITY  topic-constraints  "(topic strictTopic-c)">
-&lt;!ENTITY % topic.content 
 
 &lt;!ENTITY % title         "title">
 &lt;!ENTITY % titlealts      "titlealts">
@@ -86,6 +81,8 @@
 &lt;!ENTITY % abstract       "abstract">
 &lt;!ENTITY % prolog          "prolog">
 &lt;!ENTITY % body            "body">
+
+&lt;!ENTITY % topic.content 
 
   "((%title;), 
     (%titlealts;)?, 
@@ -104,18 +101,17 @@
       <dl>
         <dlentry>
           <dt>Names</dt>
-          <dd outputclass="example">Domain constraint modules <term outputclass="RFC-2119"
-              rev="terminology">SHOULD</term> be named using the following
-            format:<codeblock><filepath><varname>qualifier</varname><varname>domain</varname>DomainConstraints.mod</filepath></codeblock>where: <ul>
+          <dd>Domain constraint modules <term outputclass="RFC-2119" rev="terminology">SHOULD</term>
+            be named using the following
+            format:<codeblock><filepath><varname>qualifier</varname><varname>domain</varname>DomainConstraint.mod</filepath></codeblock>where: <ul>
               <li><varname>qualifier</varname> is a string that is specific to the constraints
                 module and characterizes it, for example, "noSyntaxDiagram".</li>
               <li><varname>domain</varname> is the name of the domain to which the constraints
-                apply, for example, "highlighting" or "programming".</li>
+                apply, for example, "Highlighting" or "Programming".</li>
             </ul></dd>
-          <dd outputclass="example">
-            <draft-comment author="Kristen Eberlein" time="14 February 2014">Example
-              needed.</draft-comment>
-          </dd>
+          <dd outputclass="example">For example, the file name for a constraint module that removes
+            the syntax diagram from the programming domain might be
+              <filepath>noSyntaxDiagramProgrammingDomainConstraint.mod</filepath>.</dd>
         </dlentry>
         <dlentry>
           <dt>General text-entity declaration</dt>
