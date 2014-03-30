@@ -3,8 +3,8 @@
 <!--                    HEADER                                     -->
 <!-- ============================================================= -->
 <!--  MODULE:    DITA Task                                         -->
-<!--  VERSION:   1.2                                               -->
-<!--  DATE:      November 2009                                     -->
+<!--  VERSION:   1.3                                               -->
+<!--  DATE:      March 2014                                        -->
 <!--                                                               -->
 <!-- ============================================================= -->
 <!-- ============================================================= -->
@@ -48,6 +48,7 @@
 <!--    2008.02.13 RDA: Create .content and .attributes entities   -->
 <!--    2008.05.06 RDA: Added sectiondiv to section specializations -->
 <!--    2008.12.02 RDA: Rename process to steps-informal           -->
+<!--    2014.04.16 WEK: Redefined as RNG                           -->
 <!-- ============================================================= -->
 
 <!-- ============================================================= -->
@@ -848,5 +849,5 @@
 <!ATTLIST  choption     %global-atts;  class CDATA "- topic/stentry task/choption ">
 <!ATTLIST  chdesc       %global-atts;  class CDATA "- topic/stentry task/chdesc ">
 
-<!-- ================== DITA Highlight Domain ==================== -->
+<!-- ================== DITA Task ==================== -->
  

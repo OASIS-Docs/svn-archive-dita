@@ -2,7 +2,7 @@
 <!-- ============================================================= -->
 <!--                    HEADER                                     -->
 <!-- ============================================================= -->
-<!--  MODULE:    DITA Troubleshooting                                         -->
+<!--  MODULE:    DITA Troubleshooting Domain                                       -->
 <!--  VERSION:   1.3                                               -->
 <!--  DATE:      March 2014                                        -->
 <!--                                                               -->
@@ -171,8 +171,8 @@
 <!--                    LONG NAME: Prerequisites                   -->
 <!ENTITY % remedy.content
                        "((%responsibleParty;)?,
-%steps; |
-                         %steps-unordered;)?"
+                         (%steps; |
+                          %steps-unordered;))?"
 >
 <!ENTITY % remedy.attributes
               "%univ-atts;
@@ -238,5 +238,5 @@
 <!ATTLIST  remedy       %global-atts;  class CDATA "- topic/section troubleshooting/remedy ">
 <!ATTLIST  responsibleParty %global-atts;  class CDATA "- topic/p troubleshooting/responsibleParty ">
 
-<!-- ================== DITA Highlight Domain ==================== -->
+<!-- ================== DITA Troubleshooting Domain ==================== -->
  

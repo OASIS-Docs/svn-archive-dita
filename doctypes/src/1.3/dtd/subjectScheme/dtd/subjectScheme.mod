@@ -3,8 +3,8 @@
 <!--                    HEADER                                     -->
 <!-- ============================================================= -->
 <!--  MODULE:    DITA Subject Scheme Map                           -->
-<!--  VERSION:   1.2                                               -->
-<!--  DATE:      November 2009                                     -->
+<!--  VERSION:   1.3                                               -->
+<!--  DATE:      March 2014                                        -->
 <!--                                                               -->
 <!-- ============================================================= -->
 <!-- ============================================================= -->
@@ -30,6 +30,7 @@
 <!--                                                               -->
 <!--  UPDATES:                                                     -->
 <!--    2008.02.13 RDA: Created file based upon prototype from IBM -->
+<!--    2014.04.16 WEK: Redefined as RNG                           -->
 <!-- ============================================================= -->
 
 <!-- ============================================================= -->
@@ -1414,5 +1415,5 @@
 <!ATTLIST  subjectRel   %global-atts;  class CDATA "- map/relrow subjectScheme/subjectRel ">
 <!ATTLIST  subjectRole  %global-atts;  class CDATA "- map/relcell subjectScheme/subjectRole ">
 
-<!-- ================== DITA Highlight Domain ==================== -->
+<!-- ================== DITA Subject Scheme Map Type ==================== -->
  

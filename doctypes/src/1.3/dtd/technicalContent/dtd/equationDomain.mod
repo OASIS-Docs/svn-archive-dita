@@ -107,5 +107,5 @@
 <!ATTLIST  equation-block %global-atts;  class CDATA "+ topic/p equation-d/equation-block ">
 <!ATTLIST  equation-figure %global-atts;  class CDATA "+ topic/fig equation-d/equation-figure ">
 
-<!-- ================== equationDomain ==================== -->
+<!-- ================== DITA Equation Domain ==================== -->
  

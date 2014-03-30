@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- =============================================================  -->
-<!-- MODULE:    DITA Learning Group Map - RNG                      -->
+<!-- MODULE:    DITA Learning Group Map                            -->
 <!-- VERSION:   1.3                                                 -->
 <!-- DATE:      June 2013                                          -->
 <!-- ============================================================= -->
@@ -125,5 +125,5 @@
   
 <!ATTLIST  learningGroupMap %global-atts;  class CDATA "- map/map learningGroupMap/learningGroupMap ">
 
-<!-- ==================  ==================== -->
+<!-- ================== DITA Learning Group Map Module ==================== -->
  

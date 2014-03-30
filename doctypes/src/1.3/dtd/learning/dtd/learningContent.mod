@@ -3,8 +3,8 @@
 <!--                    HEADER                                     -->
 <!-- ============================================================= -->
 <!--  MODULE:    DITA learningContent                              -->
-<!--  VERSION:   1.2                                               -->
-<!--  DATE:      November 2009                                     -->
+<!--  VERSION:   1.3                                               -->
+<!--  DATE:      March 2014                                        -->
 <!--                                                               -->
 <!-- ============================================================= -->
 <!-- ============================================================= -->
@@ -24,7 +24,7 @@
 <!-- ORIGINAL CREATION DATE:                                       -->
 <!--             May 2007                                          -->
 <!--                                                               -->
-<!--             (C) Copyright OASIS Open 2007, 2009.              -->
+<!--             (C) Copyright OASIS Open 2007, 2014.              -->
 <!--             All Rights Reserved.                              -->
 <!-- ============================================================= -->
 
@@ -102,5 +102,5 @@
 <!ATTLIST  learningContent %global-atts;  class CDATA "- topic/topic learningBase/learningBase learningContent/learningContent ">
 <!ATTLIST  learningContentbody %global-atts;  class CDATA "- topic/body  learningBase/learningBasebody learningContent/learningContentbody ">
 
-<!-- ================== DITA Highlight Domain ==================== -->
+<!-- ================== DITA learningContent Module ==================== -->
  

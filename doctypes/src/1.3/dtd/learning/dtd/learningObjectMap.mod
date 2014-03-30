@@ -125,5 +125,5 @@
   
 <!ATTLIST  learningObjectMap %global-atts;  class CDATA "- map/map learningObjectMap/learningObjectMap ">
 
-<!-- ==================  ==================== -->
+<!-- ================== DITA Learning Object Map Module ==================== -->
  

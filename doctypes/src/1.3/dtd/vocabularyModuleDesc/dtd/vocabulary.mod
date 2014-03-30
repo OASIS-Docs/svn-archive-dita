@@ -136,7 +136,9 @@
 <!ENTITY % moduleMetadata.content
                        "(%moduleType;,
                          %moduleShortName;,
-)"
+                         ((%modulePublicIds;,
+                           %domainsContribution;) |
+                          %shellPublicIds;))"
 >
 <!ELEMENT  dita:moduleMetadata %moduleMetadata.content;>
 

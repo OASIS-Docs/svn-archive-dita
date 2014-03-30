@@ -2,9 +2,9 @@
 <!-- =============================================================  -->
 <!--                     HEADER                                      -->
 <!--  =============================================================  -->
-<!--   MODULE:    DITA Markup Domain                               -->
+<!--   MODULE:    DITA Markup Name Mention Domain                              -->
 <!--   VERSION:   1.3                                                 -->
-<!--   DATE:      October 2012                                        -->
+<!--   DATE:      March 2014                                        -->
 <!--                                                                 -->
 <!--  =============================================================  -->
 <!--  =============================================================       -->
@@ -49,5 +49,5 @@
   
 <!ATTLIST  markupname   %global-atts;  class CDATA "+ topic/keyword markup-d/markupname ">
 
-<!-- ================== DITA XML Construct Domain ==================== -->
+<!-- ================== DITA Markup Name Mention Domain ==================== -->
  
