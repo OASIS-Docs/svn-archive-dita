@@ -628,7 +628,7 @@
 
 
   <!-- Choice within a define with exactly one rng child. This should be a content model 
-       contribution pattern like data.cnt. It cannot have parents around the whole
+       contribution pattern like data.cnt. It cannot have parens around the whole
        choice group.
     -->
   <xsl:template match="rng:define[not(ends-with(@name, '.content'))]/rng:choice[count(../rng:*) = 1]" mode="element-decls" priority="15">    
@@ -645,7 +645,7 @@
   <!-- Any choice child of rng:define that doesn't match the preceding template.
     -->
   <xsl:template mode="element-decls" priority="10"
-    match="rng:define/rng:choice"
+    match="rng:define//rng:choice"
     >
     <xsl:param name="doDebug" as="xs:boolean" tunnel="yes" select="false()"/>
     <xsl:param name="indent" as="xs:integer" tunnel="yes"/>
@@ -667,10 +667,16 @@
     </xsl:if>
   </xsl:template>
 
+  <!-- FIXME: This set of matches is a bit of a hack to handle
+       the case as for remedy in troubleshooting. The proper
+       fix is to have the parens generated not by the occurence
+       indicating element but by the group. Unfortunately, that's
+       a rather significant refactor.
+    -->
   <xsl:template mode="element-decls" priority="20"
-    match="rng:optional/rng:choice | 
-           rng:zeroOrMore/rng:choice | 
-           rng:oneOrMore/rng:choice
+    match="rng:optional/rng:choice[not(preceding-sibling::rng:*)] | 
+    rng:zeroOrMore/rng:choice[not(preceding-sibling::rng:*)] | 
+    rng:oneOrMore/rng:choice[not(preceding-sibling::rng:*)]
            "
     >
     <xsl:param name="doDebug" as="xs:boolean" tunnel="yes" select="false()"/>

@@ -514,7 +514,7 @@
     <xsl:variable name="urn" as="xs:string?"
       select="$shellMap/*/mapitem[@key = $key]/@rncUrn"
     />
-    <xsl:if test="$urn = ''">
+    <xsl:if test="not(boolean($urn)) or $urn = ''">
       <xsl:message> - [WARN] local:getRncUrn: Failed to find an entry for key "<xsl:sequence select="$key"/>" in <xsl:value-of select="document-uri($shellMap)"/></xsl:message>
     </xsl:if>
     <xsl:variable name="result" as="xs:string"

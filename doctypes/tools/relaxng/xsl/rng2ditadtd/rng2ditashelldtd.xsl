@@ -337,7 +337,7 @@
         </xsl:for-each-group>
 <xsl:text>"&#x0a;&gt;&#x0a;</xsl:text>
         
-
+<xsl:if test="rngfunc:getModuleType(.) = 'topicshell'">
 <xsl:text>
 &lt;!-- ============================================================= -->
 &lt;!--                    TOPIC NESTING OVERRIDE                     -->
@@ -401,7 +401,7 @@
             </xsl:otherwise>
           </xsl:choose>
         </xsl:for-each>
-
+</xsl:if>
         <!-- Only the ditabase doctype has a locally-defined containment
              section.
           -->
@@ -473,7 +473,7 @@
 &lt;!--                      MAP ELEMENT INTEGRATION                  -->
 &lt;!-- ============================================================= -->
 </xsl:text>
-        <!-- The reference to the topic.mod must always be first -->
+        <!-- The reference to the map.mod must always be first -->
          <xsl:apply-templates 
             select="$modulesToProcess[rngfunc:getModuleShortName(./*) = 'map']"
             mode="entityDeclaration"
@@ -514,11 +514,18 @@
 </xsl:text>
       </xsl:otherwise>
     </xsl:choose>
-
+          <!-- For now special case the learningGroupMap and learningObjectMap modules,
+               which depend on the learningMap domain and therefore
+               needs to be included after that domain. 
+               
+               Need a more general way to manage the output of map
+               and topic type modules that depend on domains.
+            -->
           <xsl:apply-templates 
             select="$modulesToProcess[
             rngfunc:getModuleType(*) = ('topic', 'map') and 
-            not(rngfunc:getModuleShortName(./*) = ('topic', 'map'))]"
+            not(rngfunc:getModuleShortName(./*) = ('topic', 'map')) and
+            not(rngfunc:getModuleShortName(./*) = ('learningGroupMap', 'learningObjectMap'))]"
             mode="entityDeclaration"
           >
             <xsl:with-param 
@@ -551,6 +558,30 @@
 
       </xsl:otherwise>
     </xsl:choose>
+    
+    <xsl:if test="rngfunc:getModuleShortName(.) = ('learningGroupMap', 'learningObjectMap')">
+      <xsl:text>
+&lt;!-- ============================================================= -->
+&lt;!--                        ELEMENT INTEGRATION                    -->
+&lt;!-- ============================================================= -->
+</xsl:text>
+      <!-- Special case for learningGroupMap. See above. -->
+      <xsl:apply-templates 
+        select="$modulesToProcess[
+        rngfunc:getModuleType(*) = ('topic', 'map') and 
+        not(rngfunc:getModuleShortName(./*) = ('topic', 'map')) and
+        (rngfunc:getModuleShortName(./*) = ('learningGroupMap', 'learningObjectMap'))]"
+        mode="entityDeclaration"
+        >
+        <xsl:with-param 
+          name="entityType" 
+          select="'type'" 
+          as="xs:string" 
+          tunnel="yes"
+        />
+      </xsl:apply-templates>
+    </xsl:if>
+    
     
     <xsl:text>
 &lt;!-- ================= End of </xsl:text>
