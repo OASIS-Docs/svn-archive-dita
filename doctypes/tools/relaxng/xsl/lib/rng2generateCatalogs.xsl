@@ -21,6 +21,11 @@
        modules themselves).
        ======================================================== -->
   
+  <xsl:param name="includeGenerationComment" as="xs:string" select="'no'"/>
+  
+  <xsl:variable name="doGenerationComment" as="xs:boolean" 
+    select="matches($includeGenerationComment, 'yes|true|on|1', 'i')"/>
+  
   <xsl:output name="xml-catalog"
     method="xml"
     indent="yes"
@@ -87,7 +92,9 @@
       <xsl:result-document href="{$uri}" 
         format="xml-catalog">
         <catalog>
-          <xsl:call-template name="makeGenerationComment"/>        
+          <xsl:if test="$doGenerationComment">
+            <xsl:call-template name="makeGenerationComment"/>        
+          </xsl:if>
           <xsl:for-each-group select="$rngDocs[/*/dita:moduleDesc]" group-by="rngfunc:getModulePackage(.)">
             <xsl:sort select="rngfunc:getModulePackage(.)"/>
             <xsl:if test="$doDebug">
@@ -162,7 +169,9 @@
     <xsl:message> + [INFO]   <xsl:value-of select="$catalogUri"/></xsl:message>
     <xsl:result-document href="{$catalogUri}" format="xml-catalog">
       <catalog>
-        <xsl:call-template name="makeGenerationComment"/>
+        <xsl:if test="$doGenerationComment">
+          <xsl:call-template name="makeGenerationComment"/>
+        </xsl:if>
         <xsl:text>&#x0a;</xsl:text>
         <xsl:comment> <xsl:value-of select="rngfunc:getModuleTitle(./*)"/> </xsl:comment>
         <xsl:text>&#x0a;</xsl:text>

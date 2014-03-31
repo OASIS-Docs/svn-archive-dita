@@ -1,0 +1,380 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- ============================================================= DITAVAL Reference-->
+<!--      Domain ============================================================= -->
+<xs:schema xmlns:ditaarch="http://dita.oasis-open.org/architecture/2005/"
+           xmlns:xs="http://www.w3.org/2001/XMLSchema">
+   <xs:annotation>
+      <xs:appinfo>
+         <dita:domainsModule xmlns:dita="http://dita.oasis-open.org/architecture/2005/">(topic ditavalref-d)</dita:domainsModule>
+      </xs:appinfo>
+   </xs:annotation>
+   <xs:group name="ditavalref">
+      <xs:sequence>
+         <xs:choice>
+            <xs:element ref="ditavalref"/>
+         </xs:choice>
+      </xs:sequence>
+   </xs:group>
+   <xs:group name="ditavalmeta">
+      <xs:sequence>
+         <xs:choice>
+            <xs:element ref="ditavalmeta"/>
+         </xs:choice>
+      </xs:sequence>
+   </xs:group>
+   <xs:group name="dvr-resourcePrefix">
+      <xs:sequence>
+         <xs:choice>
+            <xs:element ref="dvr-resourcePrefix"/>
+         </xs:choice>
+      </xs:sequence>
+   </xs:group>
+   <xs:group name="dvr-resourceSuffix">
+      <xs:sequence>
+         <xs:choice>
+            <xs:element ref="dvr-resourceSuffix"/>
+         </xs:choice>
+      </xs:sequence>
+   </xs:group>
+   <xs:group name="dvr-keyscopePrefix">
+      <xs:sequence>
+         <xs:choice>
+            <xs:element ref="dvr-keyscopePrefix"/>
+         </xs:choice>
+      </xs:sequence>
+   </xs:group>
+   <xs:group name="dvr-keyscopeSuffix">
+      <xs:sequence>
+         <xs:choice>
+            <xs:element ref="dvr-keyscopeSuffix"/>
+         </xs:choice>
+      </xs:sequence>
+   </xs:group>
+   <xs:group name="dvr-keynamePrefix">
+      <xs:sequence>
+         <xs:choice>
+            <xs:element ref="dvr-keynamePrefix"/>
+         </xs:choice>
+      </xs:sequence>
+   </xs:group>
+   <xs:group name="dvr-keynameSuffix">
+      <xs:sequence>
+         <xs:choice>
+            <xs:element ref="dvr-keynameSuffix"/>
+         </xs:choice>
+      </xs:sequence>
+   </xs:group>
+
+   <xs:group name="ditavalref-d-topicref">
+      <xs:choice>
+         <xs:element ref="ditavalref"/>
+      </xs:choice>
+   </xs:group>
+   <xs:element name="ditavalref">
+      <xs:annotation>
+         <xs:documentation/>
+      </xs:annotation>
+      <xs:complexType>
+         <xs:complexContent>
+            <xs:extension base="ditavalref.class">
+               <xs:attribute ref="class" default="+ map/topicref ditavalref-d/ditavalref "/>
+            </xs:extension>
+         </xs:complexContent>
+      </xs:complexType>
+   </xs:element>
+   <xs:complexType name="ditavalref.class">
+      <xs:sequence>
+         <xs:group ref="ditavalref.content"/>
+      </xs:sequence>
+      <xs:attributeGroup ref="ditavalref.attributes"/>
+   </xs:complexType>
+   <xs:group name="ditavalref.content">
+      <xs:sequence>
+         <xs:choice minOccurs="0" maxOccurs="unbounded">
+            <xs:group ref="ditavalmeta"/>
+         </xs:choice>
+      </xs:sequence>
+   </xs:group>
+   <xs:attributeGroup name="ditavalref.attributes">
+      <xs:attribute name="navtitle" type="xs:string"/>
+      <xs:attribute name="href" type="xs:string"/>
+      <xs:attribute name="keyref" type="xs:string"/>
+      <xs:attribute name="outputclass" type="xs:string"/>
+      <xs:attribute name="scope">
+         <xs:simpleType>
+            <xs:restriction base="xs:string">
+               <xs:enumeration value="external"/>
+               <xs:enumeration value="local"/>
+               <xs:enumeration value="peer"/>
+               <xs:enumeration value="-dita-use-conref-target"/>
+            </xs:restriction>
+         </xs:simpleType>
+      </xs:attribute>
+      <xs:attribute name="format" type="xs:string"/>
+      <xs:attribute name="processing-role" type="xs:string"/>
+      <xs:attributeGroup ref="univ-atts"/>
+      <xs:attributeGroup ref="global-atts"/>
+   </xs:attributeGroup>
+   <xs:element name="ditavalmeta">
+      <xs:annotation>
+         <xs:documentation/>
+      </xs:annotation>
+      <xs:complexType>
+         <xs:complexContent>
+            <xs:extension base="ditavalmeta.class">
+               <xs:attribute ref="class" default="+ map/topicmeta ditavalref-d/ditavalmeta "/>
+            </xs:extension>
+         </xs:complexContent>
+      </xs:complexType>
+   </xs:element>
+   <xs:complexType name="ditavalmeta.class">
+      <xs:sequence>
+         <xs:group ref="ditavalmeta.content"/>
+      </xs:sequence>
+      <xs:attributeGroup ref="ditavalmeta.attributes"/>
+   </xs:complexType>
+   <xs:group name="ditavalmeta.content">
+      <xs:sequence>
+         <xs:sequence>
+            <xs:group ref="navtitle" minOccurs="0"/>
+            <xs:sequence>
+               <xs:group ref="dvr-resourcePrefix" minOccurs="0"/>
+               <xs:group ref="dvr-resourceSuffix" minOccurs="0"/>
+               <xs:group ref="dvr-keyscopePrefix" minOccurs="0"/>
+               <xs:group ref="dvr-keyscopeSuffix" minOccurs="0"/>
+               <xs:group ref="dvr-keynamePrefix" minOccurs="0"/>
+               <xs:group ref="dvr-keynameSuffix" minOccurs="0"/>
+            </xs:sequence>
+         </xs:sequence>
+      </xs:sequence>
+   </xs:group>
+   <xs:attributeGroup name="ditavalmeta.attributes">
+      <xs:attribute name="lockmeta">
+         <xs:simpleType>
+            <xs:restriction base="xs:string">
+               <xs:enumeration value="no"/>
+               <xs:enumeration value="yes"/>
+               <xs:enumeration value="-dita-use-conref-target"/>
+            </xs:restriction>
+         </xs:simpleType>
+      </xs:attribute>
+      <xs:attributeGroup ref="univ-atts"/>
+      <xs:attributeGroup ref="global-atts"/>
+   </xs:attributeGroup>
+   <xs:element name="dvr-resourcePrefix">
+      <xs:annotation>
+         <xs:documentation/>
+      </xs:annotation>
+      <xs:complexType>
+         <xs:complexContent>
+            <xs:extension base="dvr-resourcePrefix.class">
+               <xs:attribute ref="class" default="+ topic/data ditavalref-d/dvr-resourcePrefix "/>
+            </xs:extension>
+         </xs:complexContent>
+      </xs:complexType>
+   </xs:element>
+   <xs:complexType name="dvr-resourcePrefix.class" mixed="true">
+      <xs:sequence>
+         <xs:group ref="dvr-resourcePrefix.content"/>
+      </xs:sequence>
+      <xs:attributeGroup ref="dvr-resourcePrefix.attributes"/>
+   </xs:complexType>
+   <xs:group name="dvr-resourcePrefix.content">
+      <xs:sequence>
+         <xs:choice minOccurs="0" maxOccurs="unbounded">
+            <xs:group ref="text"/>
+         </xs:choice>
+      </xs:sequence>
+   </xs:group>
+   <xs:attributeGroup name="dvr-resourcePrefix.attributes">
+      <xs:attribute name="name">
+         <xs:simpleType>
+            <xs:restriction base="xs:string">
+               <xs:enumeration value="dvr-resourcePrefix"/>
+            </xs:restriction>
+         </xs:simpleType>
+      </xs:attribute>
+      <xs:attributeGroup ref="univ-atts"/>
+      <xs:attributeGroup ref="global-atts"/>
+   </xs:attributeGroup>
+   <xs:element name="dvr-resourceSuffix">
+      <xs:annotation>
+         <xs:documentation/>
+      </xs:annotation>
+      <xs:complexType>
+         <xs:complexContent>
+            <xs:extension base="dvr-resourceSuffix.class">
+               <xs:attribute ref="class" default="+ topic/data ditavalref-d/dvr-resourceSuffix "/>
+            </xs:extension>
+         </xs:complexContent>
+      </xs:complexType>
+   </xs:element>
+   <xs:complexType name="dvr-resourceSuffix.class" mixed="true">
+      <xs:sequence>
+         <xs:group ref="dvr-resourceSuffix.content"/>
+      </xs:sequence>
+      <xs:attributeGroup ref="dvr-resourceSuffix.attributes"/>
+   </xs:complexType>
+   <xs:group name="dvr-resourceSuffix.content">
+      <xs:sequence>
+         <xs:choice minOccurs="0" maxOccurs="unbounded">
+            <xs:group ref="text"/>
+         </xs:choice>
+      </xs:sequence>
+   </xs:group>
+   <xs:attributeGroup name="dvr-resourceSuffix.attributes">
+      <xs:attribute name="name">
+         <xs:simpleType>
+            <xs:restriction base="xs:string">
+               <xs:enumeration value="dvr-resourceSuffix"/>
+            </xs:restriction>
+         </xs:simpleType>
+      </xs:attribute>
+      <xs:attributeGroup ref="univ-atts"/>
+      <xs:attributeGroup ref="global-atts"/>
+   </xs:attributeGroup>
+   <xs:element name="dvr-keyscopePrefix">
+      <xs:annotation>
+         <xs:documentation/>
+      </xs:annotation>
+      <xs:complexType>
+         <xs:complexContent>
+            <xs:extension base="dvr-keyscopePrefix.class">
+               <xs:attribute ref="class" default="+ topic/data ditavalref-d/dvr-keyscopePrefix "/>
+            </xs:extension>
+         </xs:complexContent>
+      </xs:complexType>
+   </xs:element>
+   <xs:complexType name="dvr-keyscopePrefix.class" mixed="true">
+      <xs:sequence>
+         <xs:group ref="dvr-keyscopePrefix.content"/>
+      </xs:sequence>
+      <xs:attributeGroup ref="dvr-keyscopePrefix.attributes"/>
+   </xs:complexType>
+   <xs:group name="dvr-keyscopePrefix.content">
+      <xs:sequence>
+         <xs:choice minOccurs="0" maxOccurs="unbounded">
+            <xs:group ref="text"/>
+         </xs:choice>
+      </xs:sequence>
+   </xs:group>
+   <xs:attributeGroup name="dvr-keyscopePrefix.attributes">
+      <xs:attribute name="name">
+         <xs:simpleType>
+            <xs:restriction base="xs:string">
+               <xs:enumeration value="dvr-keyscopePrefix"/>
+            </xs:restriction>
+         </xs:simpleType>
+      </xs:attribute>
+      <xs:attributeGroup ref="univ-atts"/>
+      <xs:attributeGroup ref="global-atts"/>
+   </xs:attributeGroup>
+   <xs:element name="dvr-keyscopeSuffix">
+      <xs:annotation>
+         <xs:documentation/>
+      </xs:annotation>
+      <xs:complexType>
+         <xs:complexContent>
+            <xs:extension base="dvr-keyscopeSuffix.class">
+               <xs:attribute ref="class" default="+ topic/data ditavalref-d/dvr-keyscopeSuffix "/>
+            </xs:extension>
+         </xs:complexContent>
+      </xs:complexType>
+   </xs:element>
+   <xs:complexType name="dvr-keyscopeSuffix.class" mixed="true">
+      <xs:sequence>
+         <xs:group ref="dvr-keyscopeSuffix.content"/>
+      </xs:sequence>
+      <xs:attributeGroup ref="dvr-keyscopeSuffix.attributes"/>
+   </xs:complexType>
+   <xs:group name="dvr-keyscopeSuffix.content">
+      <xs:sequence>
+         <xs:choice minOccurs="0" maxOccurs="unbounded">
+            <xs:group ref="text"/>
+         </xs:choice>
+      </xs:sequence>
+   </xs:group>
+   <xs:attributeGroup name="dvr-keyscopeSuffix.attributes">
+      <xs:attribute name="name">
+         <xs:simpleType>
+            <xs:restriction base="xs:string">
+               <xs:enumeration value="dvr-keyscopeSuffix"/>
+            </xs:restriction>
+         </xs:simpleType>
+      </xs:attribute>
+      <xs:attributeGroup ref="univ-atts"/>
+      <xs:attributeGroup ref="global-atts"/>
+   </xs:attributeGroup>
+   <xs:element name="dvr-keynamePrefix">
+      <xs:annotation>
+         <xs:documentation/>
+      </xs:annotation>
+      <xs:complexType>
+         <xs:complexContent>
+            <xs:extension base="dvr-keynamePrefix.class">
+               <xs:attribute ref="class" default="+ topic/data ditavalref-d/dvr-keynamePrefix "/>
+            </xs:extension>
+         </xs:complexContent>
+      </xs:complexType>
+   </xs:element>
+   <xs:complexType name="dvr-keynamePrefix.class" mixed="true">
+      <xs:sequence>
+         <xs:group ref="dvr-keynamePrefix.content"/>
+      </xs:sequence>
+      <xs:attributeGroup ref="dvr-keynamePrefix.attributes"/>
+   </xs:complexType>
+   <xs:group name="dvr-keynamePrefix.content">
+      <xs:sequence>
+         <xs:choice minOccurs="0" maxOccurs="unbounded">
+            <xs:group ref="text"/>
+         </xs:choice>
+      </xs:sequence>
+   </xs:group>
+   <xs:attributeGroup name="dvr-keynamePrefix.attributes">
+      <xs:attribute name="name">
+         <xs:simpleType>
+            <xs:restriction base="xs:string">
+               <xs:enumeration value="dvr-keynamePrefix"/>
+            </xs:restriction>
+         </xs:simpleType>
+      </xs:attribute>
+      <xs:attributeGroup ref="univ-atts"/>
+      <xs:attributeGroup ref="global-atts"/>
+   </xs:attributeGroup>
+   <xs:element name="dvr-keynameSuffix">
+      <xs:annotation>
+         <xs:documentation/>
+      </xs:annotation>
+      <xs:complexType>
+         <xs:complexContent>
+            <xs:extension base="dvr-keynameSuffix.class">
+               <xs:attribute ref="class" default="+ topic/data ditavalref-d/dvr-keynameSuffix "/>
+            </xs:extension>
+         </xs:complexContent>
+      </xs:complexType>
+   </xs:element>
+   <xs:complexType name="dvr-keynameSuffix.class" mixed="true">
+      <xs:sequence>
+         <xs:group ref="dvr-keynameSuffix.content"/>
+      </xs:sequence>
+      <xs:attributeGroup ref="dvr-keynameSuffix.attributes"/>
+   </xs:complexType>
+   <xs:group name="dvr-keynameSuffix.content">
+      <xs:sequence>
+         <xs:choice minOccurs="0" maxOccurs="unbounded">
+            <xs:group ref="text"/>
+         </xs:choice>
+      </xs:sequence>
+   </xs:group>
+   <xs:attributeGroup name="dvr-keynameSuffix.attributes">
+      <xs:attribute name="name">
+         <xs:simpleType>
+            <xs:restriction base="xs:string">
+               <xs:enumeration value="dvr-keynameSuffix"/>
+            </xs:restriction>
+         </xs:simpleType>
+      </xs:attribute>
+      <xs:attributeGroup ref="univ-atts"/>
+      <xs:attributeGroup ref="global-atts"/>
+   </xs:attributeGroup>
+</xs:schema>

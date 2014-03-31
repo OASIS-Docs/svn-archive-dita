@@ -83,7 +83,6 @@
                          (%change-started;)?,
                          (%change-completed;),
                          (%change-summary;)?,
-                         (%change-summary;)?,
                          (%data;)*)"
 >
 <!ENTITY % change-item.attributes

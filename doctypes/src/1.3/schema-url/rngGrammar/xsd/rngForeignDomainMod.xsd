@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--============================================================= -->
+<!--Define the Relax NG XML syntax as a DITA foreign vocabulary  -->
+<!--=============================================================      -->
+<xs:schema xmlns:ditaarch="http://dita.oasis-open.org/architecture/2005/"
+           xmlns:xs="http://www.w3.org/2001/XMLSchema">
+   <xs:annotation>
+      <xs:appinfo>
+         <dita:domainsModule xmlns:dita="http://dita.oasis-open.org/architecture/2005/">(topic rnggrammar-d)</dita:domainsModule>
+      </xs:appinfo>
+   </xs:annotation>
+   <xs:group name="rng_grammar">
+      <xs:sequence>
+         <xs:choice>
+            <xs:element ref="rng_grammar"/>
+         </xs:choice>
+      </xs:sequence>
+   </xs:group>
+
+   <xs:group name="rnggrammar-d-foreign">
+      <xs:choice><!-- Failed to find element declaration for reference "rng_grammar" --></xs:choice>
+   </xs:group>
+   <xs:element name="rng_grammar">
+      <xs:annotation>
+         <xs:documentation/>
+      </xs:annotation>
+      <xs:complexType>
+         <xs:complexContent>
+            <xs:extension base="rng_grammar.class">
+               <xs:attribute ref="class" default="+ topic/foreign rnggrammar-d/rng_grammar "/>
+            </xs:extension>
+         </xs:complexContent>
+      </xs:complexType>
+   </xs:element>
+   <xs:complexType name="rng_grammar.class">
+      <xs:sequence>
+         <xs:group ref="rng_grammar.content"/>
+      </xs:sequence>
+      <xs:attributeGroup ref="rng_grammar.attributes"/>
+   </xs:complexType>
+   <xs:group name="rng_grammar.content">
+      <xs:sequence>
+         <xs:choice minOccurs="0" maxOccurs="unbounded">
+            <xs:group ref="data"/>
+            <xs:group ref="data-about"/>
+         </xs:choice>
+      </xs:sequence>
+   </xs:group>
+   <xs:attributeGroup name="rng_grammar.attributes">
+      <xs:attributeGroup ref="univ-atts"/>
+      <xs:attribute name="outputclass" type="xs:string"/>
+      <xs:attributeGroup ref="global-atts"/>
+   </xs:attributeGroup>
+</xs:schema>

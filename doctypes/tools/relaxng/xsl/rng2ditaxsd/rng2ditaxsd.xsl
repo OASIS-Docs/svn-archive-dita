@@ -267,7 +267,7 @@
               select="$schemaOutputDir"
             />
             <xsl:with-param name="modulesToProcess" tunnel="yes" as="document-node()*"
-              select="$modulesToProcess"
+              select="$modulesNoDivs"
             />
           </xsl:apply-templates>
         </generatedModules>
@@ -437,13 +437,13 @@
     <!-- Step 1.5: Construct a version of the root grammar with all references
          and includes resolved.
       -->
-    
     <xsl:if test="$doDebug">
       <xsl:message> + [DEBUG] Constructing normalized grammar...</xsl:message>
     </xsl:if>
     <xsl:variable name="normalizedGrammar" as="document-node()">
       <xsl:apply-templates select="." mode="normalize">
         <xsl:with-param name="doDebug" as="xs:boolean" tunnel="yes" select="$doDebug"/>
+        <xsl:with-param name="modulesToProcess" as="document-node()*" tunnel="yes" select="$modulesToProcess"/>
       </xsl:apply-templates>
     </xsl:variable>
     <xsl:if test="$doDebug">

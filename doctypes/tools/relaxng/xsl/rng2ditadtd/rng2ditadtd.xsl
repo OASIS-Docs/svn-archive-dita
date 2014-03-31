@@ -164,7 +164,7 @@
       "
     />
     
-    <xsl:if test="true() or $doDebug">
+    <xsl:if test="$doDebug">
       <xsl:message> + [DEBUG] Shell documents to process:</xsl:message>
         <xsl:message> + [DEBUG]</xsl:message>
         <xsl:for-each select="$shellDocs">

@@ -451,17 +451,22 @@
       <xs:complexType>
         <xs:complexContent>
           <xs:extension base="{@name}.class">
-            <xs:attribute ref="class" default="{local:getElementClassValue($normalizedElement)}"/>
+            <xs:attribute ref="class" default="{local:getElementClassValue($normalizedElement, $doDebug)}"/>
           </xs:extension>
         </xs:complexContent>
       </xs:complexType>
     </xs:element>
     <xs:complexType name="{@name}.class">
-      <xsl:if test="$doDebug">
-        <xsl:message> + [DEBUG] rng:element: <xsl:value-of select="@name"/>: rngfunc:isMixedContent($normalizedElement)=<xsl:value-of select="rngfunc:isMixedContent($normalizedElement)"/></xsl:message>
-      </xsl:if>
+      <xsl:variable name="isMixed" as="xs:boolean"
+        select="rngfunc:isMixedContent($normalizedElement)"/>
 
-      <xsl:if test="rngfunc:isMixedContent($normalizedElement)">
+      <xsl:if test="$doDebug and $normalizedElement/@name = 'author' and not($isMixed)">
+        <xsl:message> + [DEBUG] rng:element: <xsl:value-of select="@name"/>: rngfunc:isMixedContent($normalizedElement)=<xsl:value-of select="$isMixed"/></xsl:message>
+        <xsl:message> + [DEBUG]   rng:element: <xsl:value-of select="@name"/>: $normalizedElement=
+          <xsl:sequence select="$normalizedElement"/>
+        </xsl:message>
+      </xsl:if>
+      <xsl:if test="$isMixed">
         <xsl:attribute name="mixed" select="'true'"/>
       </xsl:if>
       <xs:sequence>
@@ -952,14 +957,17 @@
 
   <xsl:function name="local:getElementClassValue" as="xs:string">
     <xsl:param name="elementElem" as="element(rng:element)"/>
+    <xsl:param name="doDebug" as="xs:boolean"/>
     <xsl:variable name="defineName" as="xs:string" 
       select="concat($elementElem/@name, '.attlist')"
     />
+    <xsl:if test="$doDebug">
+    </xsl:if>
     <xsl:variable name="classAtt" as="element(rng:attribute)?"
-      select="root($elementElem)//rng:define[@name = $defineName]//rng:attribute[@name = 'class']"
+      select="($elementElem//rng:attribute[@name = 'class'])[1]"
     />
     <xsl:choose>
-    <xsl:when test="not($classAtt) or $classAtt = ''">
+    <xsl:when test="not($classAtt)">
       <xsl:message> + [WARN] local:getElementClassValue(): Failed to find @class attribute declaration for element type "<xsl:value-of select="$elementElem/@name"/>"</xsl:message>
       <xsl:sequence select="'no class value'"></xsl:sequence>
     </xsl:when>

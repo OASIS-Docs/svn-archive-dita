@@ -20,6 +20,8 @@
 
   <xsl:template match="/" mode="normalize">
     <xsl:param name="doDebug" as="xs:boolean" tunnel="yes" select="false()"/>
+    <xsl:param name="modulesToProcess" as="document-node()*" tunnel="yes"/>
+    
     <xsl:if test="$doDebug">
       <xsl:message> + [DEBUG] normalize: Starting...</xsl:message>
     </xsl:if>
@@ -65,7 +67,7 @@
       then $origModule/*/@origURI 
       else string(document-uri($origModule))" as="xs:string"
     />
-    <xsl:if test="$origUri">
+    <xsl:if test="$doDebug">
       <xsl:message> + [DEBUG] resolveIncludesNormalize: rng:include, origUri="<xsl:value-of select="$origUri"/>"</xsl:message>
     </xsl:if>
     <xsl:variable name="targetUri" as="xs:string"
@@ -143,16 +145,28 @@
   
   <xsl:template mode="expandRefs" match="rng:define"/>
   
-  <xsl:template mode="expandRefs" match="rng:ref">
+  <xsl:template mode="expandRefs" match="rng:ref[not(@name = 'any')]">
+    <!-- Patterns with the name "any" are always defined in the shell and are never interesting -->
     <xsl:param name="doDebug" as="xs:boolean" tunnel="yes" select="false()"/>
+    <xsl:param name="modulesToProcess" as="document-node()*" tunnel="yes"/>
+
     <xsl:variable name="targetName" select="@name" as="xs:string"/>
-    <xsl:variable name="target" as="element()*"
-      select="//*[@name = $targetName][not(self::rng:ref)]"
+    <xsl:if test="$doDebug">
+      <xsl:message> + [DEBUG] expandRefs: rng:ref: targetName="<xsl:value-of select="$targetName"/>"</xsl:message>
+    </xsl:if>
+    <!--    <xsl:variable name="target" as="element()*"
+      select="$modulesToProcess//*[@name = $targetName][not(self::rng:ref)]"
     />
-    <!--<xsl:message> + [DEBUG] expandRefs: rng:ref: targetName="<xsl:value-of select="$targetName"/>"</xsl:message>-->
+-->   
+    <xsl:variable name="target" as="element()*"
+    >
+      <xsl:for-each select="$modulesToProcess">
+        <xsl:sequence select="key('definesByName', $targetName, .)"/>
+      </xsl:for-each>
+    </xsl:variable>
     <xsl:choose>
       <xsl:when test="not($target)">
-<!--        <xsl:message> - [WARN]   expandRefs: Failed to resolve reference to name "<xsl:value-of select="@name"/>"</xsl:message>-->
+        <xsl:message> - [WARN]   expandRefs: Failed to resolve reference to name "<xsl:value-of select="@name"/>"</xsl:message>
       </xsl:when>
       <xsl:otherwise>
         <xsl:choose>
@@ -162,11 +176,15 @@
             <xsl:sequence select="."/>
           </xsl:when>
           <xsl:when test="$target/rng:element">
-<!--            <xsl:message>+ [DEBUG]   expandRefs: rng:ref: Target is an element-defining define, copying ref.</xsl:message>-->
+            <xsl:if test="$doDebug">
+              <xsl:message>+ [DEBUG]   expandRefs: rng:ref: Target is an element-defining define, copying ref.</xsl:message>
+            </xsl:if>
             <xsl:sequence select="."/>
           </xsl:when>
           <xsl:when test="$targetName = 'any'">
-<!--            <xsl:message>+ [DEBUG]   expandRefs: rng:ref: Target is "any", copying ref.</xsl:message>-->
+            <xsl:if test="$doDebug">
+              <xsl:message>+ [DEBUG]   expandRefs: rng:ref: Target is "any", copying ref.</xsl:message>
+            </xsl:if>
             <xsl:sequence select="."/>
           </xsl:when>
           <xsl:otherwise>
@@ -174,11 +192,15 @@
             <xsl:choose>
               <xsl:when test="ends-with($targetName, '.attributes') or ends-with($targetName, 'attlist')">
                 <!-- No need to expand attribute definitions -->
-<!--                <xsl:message> + [DEBUG]   expandRefs: target is an attribute list defintion, copying its content</xsl:message>-->
+                <xsl:if test="$doDebug">
+                  <xsl:message> + [DEBUG]   expandRefs: target is an attribute list definition, copying its content</xsl:message>
+                </xsl:if>
                 <xsl:sequence select="$target/*"/>
               </xsl:when>
               <xsl:otherwise>
-<!--                <xsl:message> + [DEBUG]   expandRefs: processing children of defines "<xsl:value-of select="$targetName"/>"</xsl:message>-->
+                <xsl:if test="$doDebug">
+                  <xsl:message> + [DEBUG]   expandRefs: processing children of defines "<xsl:value-of select="$targetName"/>"</xsl:message>
+                </xsl:if>
                 <xsl:for-each select="$target[not(ends-with(./@name, '.element'))]">
                   <xsl:apply-templates select="./*" mode="#current"/>
                 </xsl:for-each>
