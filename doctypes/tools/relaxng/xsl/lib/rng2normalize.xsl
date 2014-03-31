@@ -152,7 +152,7 @@
     <!--<xsl:message> + [DEBUG] expandRefs: rng:ref: targetName="<xsl:value-of select="$targetName"/>"</xsl:message>-->
     <xsl:choose>
       <xsl:when test="not($target)">
-        <xsl:message> - [WARN]   expandRefs: Failed to resolve reference to name "<xsl:value-of select="@name"/>"</xsl:message>
+<!--        <xsl:message> - [WARN]   expandRefs: Failed to resolve reference to name "<xsl:value-of select="@name"/>"</xsl:message>-->
       </xsl:when>
       <xsl:otherwise>
         <xsl:choose>

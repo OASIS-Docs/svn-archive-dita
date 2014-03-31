@@ -67,7 +67,7 @@
     </xsl:apply-templates>
     <xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema">
       <xsl:namespace name="ditaarch">http://dita.oasis-open.org/architecture/2005/</xsl:namespace>
-      <xsl:if test="rngfunc:getModuleShortName(.) = 'topic' or rngfunc:getModuleShortName(.) = 'map'">
+      <xsl:if test="rngfunc:getModuleType(.) = ('map', 'topic')">
         <xsl:text>&#x0a;</xsl:text>
         <xsl:comment> ==================== Import Section ======================= </xsl:comment>
         <xsl:text>&#x0a;</xsl:text>
@@ -140,13 +140,13 @@
            This mode should produce all other groups and attribute groups
            that should result from rng:define elements.
         -->
-<!--      <xsl:if test="$doDebug">
+      <xsl:if test="$doDebug">
         <xsl:message> + [DEBUG] Applying templates to the following defines:
 <xsl:sequence select="for $def in (rng:define | rng:include) except 
                     (rng:define[.//rng:attribute[@name='class']]) return string($def/@name)"></xsl:sequence>      
         </xsl:message>
       </xsl:if>
--->           
+           
       <xsl:apply-templates mode="handleDefinitionsForMod" 
         select="(rng:define | rng:include) except 
                     (rng:define[.//rng:attribute[@name='class']])"
@@ -157,12 +157,18 @@
     </xs:schema>
   </xsl:template>
   
+  <xsl:template match="rng:*" priority="-1" mode="moduleFile">
+    <xsl:param name="doDebug" as="xs:boolean" tunnel="yes" select="false()"/>
+    <xsl:message> - [WARN] moduleFile: Unhandled RNG element <xsl:sequence select="concat(name(..), '/', name(.))" /></xsl:message>
+  </xsl:template>
+  
+  
   <!-- ====================
        Mode groupFile
        
        The groups are equivalent to the element-type-name 
        entities in the DTDs. There is one per unique element
-       types.
+       type.
        
    <xs:group name="tt">
       <xs:sequence>
@@ -180,6 +186,30 @@
     </xsl:apply-templates>
   </xsl:template>
 
+  <xsl:template mode="groupFile" match="rng:define[ends-with(@name, '-attribute-extensions')]" priority="10">
+    <xsl:param name="doDebug" as="xs:boolean" tunnel="yes" select="false()"/>
+    <xsl:if test="$doDebug">
+      <xsl:message> + [DEBUG] groupFile: Define that ends with -attribute-extensions.</xsl:message>
+    </xsl:if>
+    <xsl:if test="rngfunc:getModuleShortName(root(.)/*) = 'commonElements'">
+      <xs:attributeGroup name="{@name}">
+        <xsl:apply-templates mode="#current"/>
+      </xs:attributeGroup>
+    </xsl:if>
+  </xsl:template>
+
+  <xsl:template mode="groupFile" match="rng:define/rng:empty">
+    <xsl:param name="doDebug" as="xs:boolean" tunnel="yes" select="false()"/>
+    <!-- Nothing do do. For XSD an empty thing is just empty. -->
+  </xsl:template>  
+  
+  <xsl:template match="rng:define[string(@name) = ('props-attribute-extensions', 'base-attribute-extensions')]"  
+    mode="handleDefinitionsForMod" priority="30">
+    <xsl:param name="doDebug" as="xs:boolean" tunnel="yes" select="false()"/>
+    <!-- Suppressed in Mod.xsd file. Goes in the Grp.xsd file -->
+  </xsl:template>
+  
+  
   <xsl:template mode="groupFile" match="rng:element">
     <xsl:param name="doDebug" as="xs:boolean" tunnel="yes" select="false()"/>
     <xs:group name="{@name}">
@@ -259,9 +289,9 @@
   </xsl:template>
 
   <xsl:template match="rng:define[starts-with(@name, concat(rngfunc:getModuleShortName(root(.)/*), '-'))]" 
-                mode="handleDefinitionsForMod" priority="20">
+                mode="handleDefinitionsForMod" priority="30">
     <xsl:param name="doDebug" as="xs:boolean" tunnel="yes" select="false()"/>
-    <!-- Domain integration group. References to *.element groaups need to become references
+    <!-- Domain integration group. References to *.element groups need to become references
          to the elements themselves.
       -->
     <xs:group name="{@name}">
@@ -272,6 +302,13 @@
       </xs:choice>
     </xs:group>
     <xsl:text>&#x0a;</xsl:text>
+  </xsl:template>  
+  
+  <xsl:template match="rng:define[ends-with(@name, '-attribute')]"  
+    mode="handleDefinitionsForMod" priority="40">
+    <xsl:param name="doDebug" as="xs:boolean" tunnel="yes" select="false()"/>
+    <!-- Attribute specialization definition group -->
+    <xsl:apply-templates select="." mode="generate-group-decl-from-define"/>
   </xsl:template>  
   
   <xsl:template mode="refToTagname" match="text()">
@@ -414,7 +451,7 @@
       <xs:complexType>
         <xs:complexContent>
           <xs:extension base="{@name}.class">
-            <xs:attribute ref="class" default="{local:getElementClassValue(.)}"/>
+            <xs:attribute ref="class" default="{local:getElementClassValue($normalizedElement)}"/>
           </xs:extension>
         </xs:complexContent>
       </xs:complexType>
@@ -494,7 +531,21 @@
     <!-- Ignore -->
   </xsl:template>
   
+  <xsl:template mode="generateXsdContentModel" match="rng:define[rng:data]" priority="10">
+    <xsl:param name="doDebug" as="xs:boolean" tunnel="yes" select="false()"/>
+    <!-- Nothing to output in content model mode. -->
+  </xsl:template>
+  
   <xsl:template mode="generateXsdContentModel generateXsdAttributeDecls" match="rng:define">
+    <xsl:param name="doDebug" as="xs:boolean" tunnel="yes" select="false()"/>
+    <xs:sequence>
+      <xsl:apply-templates mode="#current">
+        <xsl:with-param name="doDebug" as="xs:boolean" tunnel="yes" select="$doDebug"/>
+      </xsl:apply-templates>
+    </xs:sequence>
+  </xsl:template>
+  
+  <xsl:template mode="generateXsdContentModel generateXsdAttributeDecls" match="rng:group">
     <xsl:param name="doDebug" as="xs:boolean" tunnel="yes" select="false()"/>
     <xs:sequence>
       <xsl:apply-templates mode="#current">
@@ -847,17 +898,12 @@
       select="relpath:newFile(relpath:newFile(relpath:newFile($xsdOutputDir, 'base'), 'xsd'), 'xml.xsd')"
       as="xs:string"
     />
-    <xsl:variable name="xmlModDoc" as="document-node()?"
-      select="document($xmlModUri)"
-    />
-    <xsl:if test="not($xmlModDoc)">
-      <xsl:variable name="xsdMod" as="document-node()"
-        select="document('static-schemas/xml.xsd')"
-      /> 
-      <xsl:result-document href="{$xmlModUri}">
-        <xsl:sequence select="$xsdMod/node()"/>
-      </xsl:result-document>
-    </xsl:if>
+    <xsl:variable name="xsdMod" as="document-node()"
+      select="document('static-schemas/xml.xsd')"
+    /> 
+    <xsl:result-document href="{$xmlModUri}">
+      <xsl:sequence select="$xsdMod/node()"/>
+    </xsl:result-document>
   </xsl:template>
   
   <xsl:template name="ensureDitaArchXsd">
@@ -868,10 +914,6 @@
       select="relpath:newFile(relpath:newFile(relpath:newFile($xsdOutputDir, 'base'), 'xsd'), 'ditaarch.xsd')"
       as="xs:string"
     />
-    <xsl:variable name="ditaarchModDoc" as="document-node()?"
-      select="document($ditaarchModUri)"
-    />
-    <xsl:if test="not($ditaarchModDoc)">
       <!-- NOTE: We have to generate this rather than simply copying it 
            because we need to set the DITA version in the default value
            for the @ditaarch:DITAArchVersion attribute.
@@ -882,8 +924,8 @@
 <xsl:comment> ============================================================= </xsl:comment><xsl:text>&#x0a;</xsl:text>
 <xsl:comment> ============================================================= </xsl:comment><xsl:text>&#x0a;</xsl:text>
 <xsl:comment>  MODULE:    DITA DITA Architecture Attribute                  </xsl:comment><xsl:text>&#x0a;</xsl:text>
-<xsl:comment>  VERSION:   1.2                                             </xsl:comment><xsl:text>&#x0a;</xsl:text>
-<xsl:comment>  DATE:      November 2009                                     </xsl:comment><xsl:text>&#x0a;</xsl:text>
+<xsl:comment>  VERSION:   <xsl:value-of select="$ditaVersion"/>                                             </xsl:comment><xsl:text>&#x0a;</xsl:text>
+<xsl:comment>  DATE:      March 2014                                        </xsl:comment><xsl:text>&#x0a;</xsl:text>
 <xsl:comment>                                                               </xsl:comment><xsl:text>&#x0a;</xsl:text>
 <xsl:comment> ============================================================= </xsl:comment><xsl:text>&#x0a;</xsl:text>
 
@@ -896,7 +938,7 @@
 <xsl:comment> ORIGINAL CREATION DATE:                                       </xsl:comment><xsl:text>&#x0a;</xsl:text>
 <xsl:comment>             March 2001                                        </xsl:comment><xsl:text>&#x0a;</xsl:text>
 <xsl:comment>                                                               </xsl:comment><xsl:text>&#x0a;</xsl:text>
-<xsl:comment>             (C) Copyright OASIS-Open.org 2005, 2009                </xsl:comment><xsl:text>&#x0a;</xsl:text>
+<xsl:comment>             (C) Copyright OASIS-Open.org 2005, 2014           </xsl:comment><xsl:text>&#x0a;</xsl:text>
 <xsl:comment>             (C) Copyright IBM Corporation 2001, 2004.         </xsl:comment><xsl:text>&#x0a;</xsl:text>
 <xsl:comment>             All Rights Reserved.                              </xsl:comment><xsl:text>&#x0a;</xsl:text>
 <xsl:comment> ============================================================= </xsl:comment><xsl:text>&#x0a;</xsl:text>
@@ -906,7 +948,6 @@
 
 </xs:schema>
       </xsl:result-document>
-    </xsl:if>
   </xsl:template>
 
   <xsl:function name="local:getElementClassValue" as="xs:string">
@@ -914,12 +955,20 @@
     <xsl:variable name="defineName" as="xs:string" 
       select="concat($elementElem/@name, '.attlist')"
     />
-    <xsl:variable name="classAtt" as="element(rng:attribute)"
+    <xsl:variable name="classAtt" as="element(rng:attribute)?"
       select="root($elementElem)//rng:define[@name = $defineName]//rng:attribute[@name = 'class']"
     />
+    <xsl:choose>
+    <xsl:when test="not($classAtt) or $classAtt = ''">
+      <xsl:message> + [WARN] local:getElementClassValue(): Failed to find @class attribute declaration for element type "<xsl:value-of select="$elementElem/@name"/>"</xsl:message>
+      <xsl:sequence select="'no class value'"></xsl:sequence>
+    </xsl:when>
+      <xsl:otherwise>
+        <xsl:variable name="classValue" as="xs:string" select="$classAtt/@a:defaultValue"/>
+        <xsl:sequence select="$classValue"/>
+      </xsl:otherwise>
+    </xsl:choose>
     
-    <xsl:variable name="classValue" as="xs:string" select="$classAtt/@a:defaultValue"/>
-    <xsl:sequence select="$classValue"/>
   </xsl:function>
   
 </xsl:stylesheet>

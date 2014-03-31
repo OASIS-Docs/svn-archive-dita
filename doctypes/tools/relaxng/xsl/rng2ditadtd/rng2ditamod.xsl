@@ -644,7 +644,7 @@
   
   <!-- Any choice child of rng:define that doesn't match the preceding template.
     -->
-  <xsl:template mode="element-decls" priority="10"
+  <xsl:template mode="element-decls" priority="10" name="choice-element-decls"
     match="rng:define//rng:choice"
     >
     <xsl:param name="doDebug" as="xs:boolean" tunnel="yes" select="false()"/>
@@ -665,6 +665,25 @@
     <xsl:if test="not(position()=last())">
       <xsl:text>,&#x0a;</xsl:text>
     </xsl:if>
+  </xsl:template>
+  
+  <xsl:template mode="element-decls" priority="10"
+    match="rng:interleave"
+    >   
+    <xsl:param name="doDebug" as="xs:boolean" tunnel="yes" select="false()"/>
+    <xsl:param name="indent" as="xs:integer" tunnel="yes"/>
+    <!-- RNG interleave is like SGML "and" connector: elements can occur in any
+         order but can only occur once.
+         
+         Without generating the factorial of the content model, the closest
+         analog in DTD is a repeating OR group, which will validate any
+         instance also valid against the RNG but will allow instances that are
+         not valid against the RNG.
+      -->
+    <xsl:for-each select=".">
+      <xsl:call-template name="choice-element-decls"/>
+    </xsl:for-each>
+    <xsl:text>*</xsl:text><!-- Make the choice a repeating group -->
   </xsl:template>
 
   <!-- FIXME: This set of matches is a bit of a hack to handle

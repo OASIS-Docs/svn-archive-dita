@@ -96,7 +96,8 @@
     <xsl:param name="xsdDir" tunnel="yes" as="xs:string" />
     <xsl:param name="modulesToProcess" tunnel="yes" as="document-node()*" />
     
-    <xsl:variable name="doDebug" as="xs:boolean" select="false()"/>
+    <!-- Generate an XSD shell for a map or topci type -->
+    
     <xsl:variable name="rootElement" 
       select="substring-before(/*/rng:start/rng:ref/@name,'.element')" 
       as="xs:string" />
@@ -108,7 +109,7 @@
     <xsl:if test="$shellType != 'topicshell' and $shellType != 'mapshell'">
       <xsl:message terminate="yes"> - [ERROR] mode xsdFile: Expected module type 'topicshell' or 'mapshell', got "<xsl:sequence select="$shellType"/>".</xsl:message>
     </xsl:if>
-    
+        
     <xsl:if test="$doDebug">
       <xsl:message> + [DEBUG] xsdFile: rng:grammar: Have <xsl:value-of select="count($modulesToProcess)"/> modules to process.</xsl:message>
     </xsl:if>
@@ -188,7 +189,7 @@
       <xsl:text>&#x0a;</xsl:text>
       <xsl:comment> ======= MetaData elements, plus keyword and indexterm ======= </xsl:comment>
       <xsl:text>&#x0a;</xsl:text>
-
+  
       <xsl:apply-templates select="$modulesToProcess[rngfunc:getModuleShortName(./*) = 'metaDecl']" mode="generateIncludes">
         <xsl:with-param name="doDebug" as="xs:boolean" tunnel="yes" select="$doDebug"/>
         <xsl:with-param name="fileType" select="'mod'" as="xs:string" tunnel="yes"/>
@@ -196,6 +197,7 @@
   
   
   <xsl:text>&#x0a;</xsl:text>
+      
   <xsl:call-template name="generateRedefines">
     
     <xsl:with-param name="modulesToProcess" select="$modulesToProcess" as="document-node()*"/>
@@ -229,7 +231,7 @@
       <xsl:text>&#x0a;</xsl:text>
     </xsl:when>
      <xsl:otherwise>
-        <!-- Already reported this problem -->
+        <!-- Not a map or topic shell -->
      </xsl:otherwise>
    </xsl:choose>
       
@@ -247,33 +249,149 @@
   <xsl:template name="generateRedefines">
     <xsl:param name="doDebug" as="xs:boolean" tunnel="yes" select="false()"/>
     <xsl:param name="modulesToProcess" as="document-node()*"/>
+    <xsl:param name="xsdDir" tunnel="yes" as="xs:string" />
+    <xsl:param name="rngShellUrl" tunnel="yes" as="xs:string"/>
     
   <!-- Get the set of element domain modules then get the set of 
        domain extension patterns from all of them then process
        that set to generate one redefine group for each unique
        element type being extended.
        
-       FIXME: For each base element type, have to figure out which
-       base module declares that type so we can reference that 
-       module from the <xs:redefine> element.
-       
-       
     -->
+        
     <xsl:if test="$doDebug">
       <xsl:message> + [DEBUG] generateRedefines(): Have <xsl:value-of select="count($modulesToProcess)"/> modules to process.</xsl:message>
     </xsl:if>
         <xsl:message> + [INFO] Generating domain extension redefines... </xsl:message>
         <xsl:variable name="domainModules" as="element()*"
-          select="$modulesToProcess[rngfunc:isElementDomain(.)]/*" 
+          select="$modulesToProcess[rngfunc:isElementDomain(.) or rngfunc:isAttributeDomain(.)]/*" 
         />
         <xsl:message> + [INFO] Domain modules to integrate: <xsl:sequence select="for $mod in $domainModules return rngfunc:getModuleShortName($mod)"/></xsl:message>
     
         <xsl:variable name="domainExtensionPatterns" as="element()*"
           select="$domainModules//rng:define[starts-with(@name, rngfunc:getModuleShortName(root(.)/*))]"
         />
-        
+    
+    <!-- Domain elements extend element types defined in one of the base modules (commmentElements, 
+         metaDecl, tblDecl) or the map or topic module (mapMod, topicMod).
+         
+         For each of these modules find the set of extension patterns from all the other modules.
+         If this set is not empty, generate a redefine for the module.
+         
+      -->
+    
+    <xsl:for-each 
+      select="$modulesToProcess[rngfunc:getModuleType(./*) = ('base') or
+              (rngfunc:getModuleShortName(./*) = ('topic', 'map') and
+               rngfunc:getModuleType(*/.) = ('topic', 'map'))
+      ]">
+      <xsl:if test="$doDebug">
+        <xsl:message> + [DEBUG] Constructing xs:redefine for module "<xsl:value-of select="rngfunc:getModuleShortName(./*)"/>"</xsl:message>
+      </xsl:if>
+      <xsl:variable name="moduleUri" as="xs:string">
+        <xsl:choose>
+          <xsl:when test="$doUseURNsInShell">
+            <xsl:variable name="pubidTagname" as="xs:string"
+              select="concat('xsd', 'Grp')"
+            />
+            <xsl:sequence  
+              select="rngfunc:getPublicId(./*, $pubidTagname)" 
+            />            
+          </xsl:when>
+          <xsl:otherwise>
+            <xsl:sequence select="local:getXsdUrlForRngModule(./*, 'grp', $xsdDir, $rngShellUrl)"/>
+          </xsl:otherwise>
+        </xsl:choose>
+      </xsl:variable>
+      
+      <xsl:variable name="rngModuleUrl" as="xs:string"
+        select="if (*/@origURI) then */@origURI else base-uri(.)"
+      />
+      <xsl:variable name="origModule" as="document-node()"
+        select="document($rngModuleUrl)"
+      />
+      
+      <!-- FIXME: This is a lot of nested for-eaches and whatnot. Probably better
+                  implemented as templates.
+        -->
+
+      <!-- Now get the list of element type pattern names defined in the base module: -->
+      <xsl:variable name="elementTypeNames" as="xs:string*">
+        <xsl:sequence 
+          select="for $elem in $origModule//rng:element
+                      return string($elem/@name)
+          "
+        />
+      </xsl:variable>
+      <xsl:variable name="attributeExtensionGroups" as="xs:string*">
+        <xsl:sequence 
+          select="for $elem in $origModule//rng:define[ends-with(@name, '-attribute-extensions')]
+          return string($elem/@name)
+          "
+        />
+      </xsl:variable>
+      <xsl:if test="$doDebug">
+        <xsl:message> + [DEBUG] generateRedefines: elementTypeNames=<xsl:sequence select="$elementTypeNames"/></xsl:message>
+      </xsl:if>
+      <xsl:variable name="elementExtensionDefines" as="node()*">
+        <xsl:for-each select="$modulesToProcess[rngfunc:getModuleType(./*) = ('elementdomain')]">
+          <xsl:variable name="groupNamePrefix" as="xs:string"
+            select="concat(rngfunc:getModuleShortName(./*), '-')"
+          />
+          <xsl:sequence 
+            select=".//rng:define[substring-after(@name, $groupNamePrefix) = $elementTypeNames]"/>
+        </xsl:for-each>
+      </xsl:variable>
+      <xsl:variable name="attributeExtensionDefines" as="node()*">
+        <xsl:for-each select="$modulesToProcess[rngfunc:getModuleType(./*) = ('attributedomain')]">
+          <xsl:sequence 
+            select=".//rng:define[string(@name) = $attributeExtensionGroups]"/>
+        </xsl:for-each>
+      </xsl:variable>
+      
+      <xsl:if test="$doDebug">
+        <xsl:message> + [DEBUG] generateRedefines: elementExtensionDefines=<xsl:sequence select="for $define in $elementExtensionDefines return string($define/@name)"/></xsl:message>
+        <xsl:message> + [DEBUG] generateRedefines: attributeExtensionDefines=<xsl:sequence select="for $define in $attributeExtensionDefines return string($define/@name)"/></xsl:message>
+      </xsl:if>
+      
+      <xsl:if test="count($elementExtensionDefines) > 0 or 
+                    count($attributeExtensionDefines) > 0"
+        >
+        <xsl:if test="$doDebug">
+          <xsl:message> + [DEBUG] generateRedefines: Constructing xs:redefine for <xsl:value-of select="$moduleUri"/></xsl:message>
+        </xsl:if>
+        <xs:redefine schemaLocation="{$moduleUri}">
+          <xsl:for-each select="$elementTypeNames">
+            <xsl:variable name="endsWithKey" as="xs:string" select="concat('-', .)"/>
+            <xsl:variable name="extensions" as="node()*"
+              select="$elementExtensionDefines[ends-with(@name, $endsWithKey)]"
+            />
+            <xsl:if test="count($extensions) > 0">
+              <xs:group name="{.}">
+                <xs:choice>
+                  <xs:group ref="{.}"/>
+                  <xsl:for-each select="$extensions">
+                    <xs:group ref="{./@name}"/>
+                  </xsl:for-each>
+                </xs:choice>
+              </xs:group>              
+            </xsl:if>
+          </xsl:for-each>
+          <xsl:for-each select="for $define in $attributeExtensionDefines return string($define/@name)">
+            <xs:attributeGroup name="{.}">
+              <xs:attributeGroup ref="{.}"/><!-- This is a bit of XSD mojo. See XSD document-type shell: Coding requirements in the Arch Spec -->
+              <xsl:for-each select="$attributeExtensionDefines/rng:ref">
+                <xs:attributeGroup ref="{@name}"/>
+              </xsl:for-each>
+            </xs:attributeGroup>
+          </xsl:for-each>
+        </xs:redefine>  
+      </xsl:if>
+    </xsl:for-each>
+
+<!--
         <xsl:for-each-group select="$domainExtensionPatterns" 
-          group-by="substring-after(@name, concat(rngfunc:getModuleShortName(root(.)/*), '-'))">
+          group-by="substring-after(@name, concat(rngfunc:getModuleShortName(root(.)/*), '-'))"> -->
 <!--
      <xs:group name="ph">
       <xs:choice>
@@ -282,7 +400,6 @@
       </xs:choice>
     </xs:group>
             
--->
           
             <xsl:variable name="groupName" as="xs:string"
               select="current-grouping-key()"
@@ -296,6 +413,7 @@
               </xs:choice>
             </xs:group>
         </xsl:for-each-group>
+-->
 
   </xsl:template>
   
@@ -322,44 +440,15 @@
       <xsl:message> + [DEBUG] generateIncludes: rng:grammar "<xsl:value-of select="rngfunc:getModuleShortName(.)"/>"</xsl:message>
     </xsl:if>
 
-    <xsl:variable name="rngShellParent" as="xs:string"
-      select="relpath:getParent($rngShellUrl)"
+    <xsl:variable name="moduleSystemID" as="xs:string"
+      select="local:getXsdUrlForRngModule(., $fileType, $xsdDir, $rngShellUrl)"
     />
     
-    <xsl:variable name="rngModuleUrl" as="xs:string"
-      select="rngfunc:getGrammarUri(.)"
-    />
-    <xsl:variable name="rngModuleName" as="xs:string"
-      select="relpath:getNamePart($rngModuleUrl)" />
-    <xsl:variable name="moduleBaseName" as="xs:string"
-      select="local:getModuleBaseFilename($rngModuleName)"
-    />
-    <xsl:variable name="targetFilename" as="xs:string"
-      select="
-      if ($fileType = 'grp') 
-        then concat($moduleBaseName, 'Grp.xsd') 
-        else concat($moduleBaseName, 'Mod.xsd')"
-    />
-    <xsl:variable name="moduleUrl" as="xs:string"
-      select="rngfunc:getGrammarUri(.)"
-    />
-    <xsl:variable name="relpathFromShell" as="xs:string"
-      select="relpath:getParent(relpath:getRelativePath($rngShellParent, $moduleUrl))"
-      />
     <xsl:variable name="pubidTagname" as="xs:string"
       select="concat('xsd', if ($fileType = 'gro') then 'Grp' else 'Mod')"
     />
     <xsl:variable name="publicId" 
       select="rngfunc:getPublicId(., $pubidTagname)" 
-    />
-    <!-- FIXME: The replace is a short-term hack to avoid figuring out how to
-                generalize the code for getting the result URI for a module
-                so we can construct the relative output path properly.
-                This hack will work for OASIS files but not necessarily 
-                any other organization pattern.
-      -->
-    <xsl:variable name="moduleSystemID" as="xs:string"
-      select="replace(relpath:newFile($relpathFromShell, $targetFilename), '/rng/', '/xsd/')"
     />
     <xs:include>
       <xsl:attribute name="schemaLocation">
@@ -375,5 +464,32 @@
     </xs:include>
     <xsl:text>&#x0a;</xsl:text>
   </xsl:template>
+  
+  <xsl:function name="local:getXsdUrlForRngModule" as="xs:string">
+    <xsl:param name="rngModule" as="element(rng:grammar)"/>
+    <xsl:param name="fileType" as="xs:string"/><!-- One of "mod" or "grp" -->  
+    <xsl:param name="xsdDir" as="xs:string" />
+    <xsl:param name="rngShellUrl" as="xs:string"/>
+    
+    <xsl:variable name="rngShellParent" as="xs:string" select="relpath:getParent($rngShellUrl)"/>
+
+    <xsl:variable name="rngModuleUrl" as="xs:string" select="rngfunc:getGrammarUri($rngModule)"/>
+    <xsl:variable name="rngModuleName" as="xs:string" select="relpath:getNamePart($rngModuleUrl)"/>
+    <xsl:variable name="moduleBaseName" as="xs:string" select="local:getModuleBaseFilename($rngModuleName)"/>
+    <xsl:variable name="targetFilename" as="xs:string" select="
+      if ($fileType = 'grp') 
+        then concat($moduleBaseName, 'Grp.xsd') 
+        else concat($moduleBaseName, 'Mod.xsd')"/>
+    <xsl:variable name="relpathFromShell" as="xs:string" select="relpath:getParent(relpath:getRelativePath($rngShellParent, $rngModuleUrl))"/>
+    <!-- FIXME: The replace is a short-term hack to avoid figuring out how to
+                generalize the code for getting the result URI for a module
+                so we can construct the relative output path properly.
+                This hack will work for OASIS files but not necessarily 
+                any other organization pattern.
+      -->
+    <xsl:variable name="moduleSystemID" as="xs:string" 
+      select="replace(relpath:newFile($relpathFromShell, $targetFilename), '/rng/', '/xsd/')"/>
+    <xsl:sequence select="$moduleSystemID"/>
+  </xsl:function>
 
 </xsl:stylesheet>

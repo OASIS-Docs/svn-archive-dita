@@ -632,16 +632,6 @@
     <xsl:param name="doDebug" as="xs:boolean" tunnel="yes" select="false()"/>
   </xsl:template>
 
-  <xsl:template match="rng:*" priority="-1" mode="groupFile">
-    <xsl:param name="doDebug" as="xs:boolean" tunnel="yes" select="false()"/>
-    <xsl:message> - [WARN] groupFile: Unhandled RNG element <xsl:sequence select="concat(name(..), '/', name(.))" /></xsl:message>
-  </xsl:template>
-  
-  <xsl:template match="rng:*" priority="-1" mode="moduleFile">
-    <xsl:param name="doDebug" as="xs:boolean" tunnel="yes" select="false()"/>
-    <xsl:message> - [WARN] moduleFile: Unhandled RNG element <xsl:sequence select="concat(name(..), '/', name(.))" /></xsl:message>
-  </xsl:template>
-  
   <xsl:template match="rng:div" mode="#all">
     <xsl:param name="doDebug" as="xs:boolean" tunnel="yes" select="false()"/>
     <!-- RNG div elements are "transparent" and have no special meaning
