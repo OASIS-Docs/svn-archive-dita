@@ -96,7 +96,7 @@
 <!--                    LONG NAME: MathML container                -->
 <!ENTITY % mathml.content
                        "(m:math |
-                         mathmlref |
+                         %mathmlref; |
                          %data; |
                          %data-about;)*"
 >

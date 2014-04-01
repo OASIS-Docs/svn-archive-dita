@@ -17,6 +17,8 @@
 <!--                                                             -->
 <xs:schema xmlns:ditaarch="http://dita.oasis-open.org/architecture/2005/"
            xmlns:xs="http://www.w3.org/2001/XMLSchema">
+   <xs:import schemaLocation="mathml/mathml3/mathml3.xsd"
+              namespace="http://www.w3.org/1998/Math/MathML"/>
    <xs:annotation>
       <xs:appinfo>
          <dita:domainsModule xmlns:dita="http://dita.oasis-open.org/architecture/2005/">(topic mathml-d)</dita:domainsModule>
@@ -156,7 +158,8 @@ elements
    <xs:group name="mathml.content">
       <xs:sequence>
          <xs:choice minOccurs="0" maxOccurs="unbounded">
-            <xs:group ref="mathmlref.element"/>
+            <xs:element xmlns:m="http://www.w3.org/1998/Math/MathML" ref="m:math"/>
+            <xs:group ref="mathmlref"/>
             <xs:group ref="data"/>
             <xs:group ref="data-about"/>
          </xs:choice>

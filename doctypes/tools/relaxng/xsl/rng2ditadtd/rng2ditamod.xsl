@@ -806,10 +806,10 @@
       <xsl:message> + [DEBUG] element-decls: elementTypeNames="<xsl:value-of select="$elementTypeNames"/>"</xsl:message>
     </xsl:if>
     <xsl:variable name="nsPrefix" as="xs:string?"
-      select="@dita:dtdNamespacePrefix"
+      select="@dita:namespacePrefix"
     />
     <xsl:if test="not($nsPrefix)">
-      <xsl:message> - [WARN] No @dita:dtdNamespacePrefix for rng:externalRef with href "<xsl:value-of select="@href"/>".</xsl:message>
+      <xsl:message> - [WARN] No @dita:namespacePrefix for rng:externalRef with href "<xsl:value-of select="@href"/>".</xsl:message>
       <xsl:message> - [WARN]    Foreign vocabularies must be in a namespace and must be prefixed to avoid collision with DITA-defined names.</xsl:message>
     </xsl:if>
     <xsl:variable name="nsPrefixString" as="xs:string" select="if ($nsPrefix) then concat($nsPrefix, ':') else 'ns1:'"/>

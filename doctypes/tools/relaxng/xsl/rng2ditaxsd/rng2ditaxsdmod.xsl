@@ -85,6 +85,8 @@
         <xsl:text>&#x0a;</xsl:text>
       </xsl:if>
       
+      <xsl:apply-templates select=".//rng:externalRef" mode="constructExternalRefImports"/>
+      
       <xsl:if test="rngfunc:getModuleShortName(.) = 'commonElements'">
         <xsl:text>&#x0a;</xsl:text>
         	<xsl:comment>  Import the XML Schema that contains the definitions for xml:lang and xml:space attributes </xsl:comment>
@@ -625,7 +627,7 @@
     <xs:sequence minOccurs="0" maxOccurs="unbounded">
 				<xs:any processContents="skip"/>
 			</xs:sequence>
-  </xsl:template>
+  </xsl:template>  
   
   <xsl:template mode="generateXsdContentModel" match="rng:optional/rng:ref">
     <xsl:param name="doDebug" as="xs:boolean" tunnel="yes" select="false()"/>
@@ -641,6 +643,88 @@
     <xsl:param name="doDebug" as="xs:boolean" tunnel="yes" select="false()"/>
     <xs:group ref="{@name}" minOccurs="1" maxOccurs="unbounded"/>
   </xsl:template>
+  
+  <xsl:template match="rng:externalRef" mode="constructExternalRefImports">
+    <xsl:param name="doDebug" as="xs:boolean" tunnel="yes" select="false()"/>
+    
+    <xsl:if test="$doDebug">
+      <xsl:message> + [DEBUG] constructExternalRefImports: handling rng:externalRef</xsl:message>
+    </xsl:if>
+    <xsl:variable name="targetUri" as="xs:string?"
+      select="@dita:xsdURI"
+    />
+    <xsl:choose>
+      <xsl:when test="not($targetUri)">
+        <xsl:message> - [WARN] No @dita:xsdURI attribute for rng:externalRef with href "<xsl:value-of select="@href"/>".</xsl:message>
+        <xsl:message> - [WARN]    Cannot construct import for the foreign vocabulary.</xsl:message>
+      </xsl:when>
+      <xsl:otherwise>
+        <xsl:variable name="targetNamespace" as="xs:string?"
+          select="@dita:xsdTargetNamespace"
+        />
+        <xsl:choose>
+          <xsl:when test="not($targetNamespace)">
+          <xsl:message> - [WARN] No @dita:xsdTargetNamespace for rng:externalRef with href "<xsl:value-of select="@href"/>".</xsl:message>
+          <xsl:message> - [WARN]    Foreign vocabularies must be in a namespace.</xsl:message>
+          </xsl:when>
+          <xsl:otherwise>
+            <xs:import schemaLocation="{$targetUri}" namespace="{$targetNamespace}"/>
+          </xsl:otherwise>
+        </xsl:choose>        
+      </xsl:otherwise>
+    </xsl:choose>
+    
+  </xsl:template>
+  
+  <xsl:template match="rng:externalRef" mode="generateXsdContentModel">
+    <xsl:param name="doDebug" as="xs:boolean" tunnel="yes" select="false()"/>
+    <xsl:param name="occurrence" as="xs:string?" select="()"/>
+    
+    <xsl:if test="$doDebug">
+      <xsl:message> + [DEBUG] generateXsdContentModel: rng:externalRef, href="<xsl:value-of select="@href"/>"</xsl:message>
+    </xsl:if>
+    
+    <!-- External refs are to grammars that are not merged, so we need to get
+         the list of allowed start elements and emit them here as
+         options in the current group.
+      -->
+    
+    <xsl:variable name="elementTypeNames" as="xs:string*"
+      select="rngfunc:getStartElementsForExternalRef(., $doDebug)"
+    />
+    <xsl:if test="$doDebug">
+      <xsl:message> + [DEBUG] generateXsdContentModel: externalRef - elementTypeNames != '' ="<xsl:value-of select="$elementTypeNames != ''"/>"</xsl:message>
+    </xsl:if>
+    <xsl:if test="$doDebug">
+      <xsl:message> + [DEBUG] generateXsdContentModel: externalRef - elementTypeNames="<xsl:value-of select="$elementTypeNames"/>"</xsl:message>
+    </xsl:if>
+
+    <xsl:variable name="namespacePrefix" as="xs:string?"
+      select="if (@dita:namespacePrefix) then @dita:namespacePrefix else 'ns1'"
+    />
+    <xsl:if test="not(@dita:namespacePrefix)">
+      <xsl:message> - [WARN] No @dita:namespacePrefix for rng:externalRef with href "<xsl:value-of select="@href"/>".</xsl:message>
+      <xsl:message> - [WARN]    Foreign vocabularies must be in a namespace.</xsl:message>
+    </xsl:if>
+
+    <xsl:variable name="targetNamespace" as="xs:string?"
+      select="@dita:xsdTargetNamespace"
+    />
+    <xsl:if test="not($targetNamespace)">
+      <xsl:message> - [WARN] No @dita:xsdTargetNamespace for rng:externalRef with href "<xsl:value-of select="@href"/>".</xsl:message>
+      <xsl:message> - [WARN]    Foreign vocabularies must be in a namespace.</xsl:message>
+    </xsl:if>
+    <xsl:for-each select="$elementTypeNames">
+      <xs:element ref="{$namespacePrefix}:{.}" >
+        <xsl:namespace name="{$namespacePrefix}"><xsl:value-of select="$targetNamespace"/></xsl:namespace>
+      </xs:element>
+    </xsl:for-each>
+    
+    <xsl:if test="not(position() = last())">
+      <xsl:text>&#x0a;</xsl:text>
+    </xsl:if>
+  </xsl:template>
+  
 
   <xsl:template mode="generateXsdContentModel" match="rng:text">
     <xsl:param name="doDebug" as="xs:boolean" tunnel="yes" select="false()"/>
