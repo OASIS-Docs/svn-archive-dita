@@ -1,0 +1,34 @@
+#  
+# ============================================================= 
+# DITA SVG Domain
+# 
+# 
+# ============================================================= 
+#     
+namespace a = "http://relaxng.org/ns/compatibility/annotations/1.0"
+namespace dita = "http://dita.oasis-open.org/architecture/2005/"
+
+svg-d-foreign = svg_container.element
+foreign |= svg-d-foreign
+svg_container = svg_container.element
+svgref = svgref.element
+svg_container.content = (
+external "svg/svg11/svg11.rnc" | svgref | data | data-about)*
+svg_container.attributes = univ-atts, 
+attribute outputclass { text}?
+svg_container.element = 
+element svg_container {svg_container.attlist, svg_container.content}
+svg_container.attlist &= svg_container.attributes
+svgref.content =  empty 
+svgref.attributes = 
+attribute href { text}?, 
+attribute keyref { text}?, 
+attribute format { text}?, univ-atts, 
+attribute outputclass { text}?
+svgref.element = 
+element svgref {svgref.attlist, svgref.content}
+svgref.attlist &= svgref.attributes
+svg_container.attlist &= global-atts, 
+attribute class { text}?
+svgref.attlist &= global-atts, 
+attribute class { text}?

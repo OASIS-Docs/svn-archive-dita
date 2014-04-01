@@ -1,0 +1,20 @@
+# 
+# ============================================================= 
+# Define the Relax NG XML syntax as a DITA foreign vocabulary
+# =============================================================      
+# 
+namespace a = "http://relaxng.org/ns/compatibility/annotations/1.0"
+namespace dita = "http://dita.oasis-open.org/architecture/2005/"
+
+rnggrammar-d-foreign = (rng_grammar)
+foreign |= rnggrammar-d-foreign
+rng_grammar = rng_grammar.element
+rng_grammar.content = (
+external "rngGrammarProxy.rnc" | data | data-about)*
+rng_grammar.attributes = univ-atts, 
+attribute outputclass { text}?
+rng_grammar.element = 
+element rng_grammar {rng_grammar.attlist, rng_grammar.content}
+rng_grammar.attlist &= rng_grammar.attributes
+rng_grammar.attlist &= global-atts, 
+attribute class { text}?

@@ -1,0 +1,85 @@
+#  ============================================================= DITAVAL Reference
+#       Domain ============================================================= 
+namespace a = "http://relaxng.org/ns/compatibility/annotations/1.0"
+namespace dita = "http://dita.oasis-open.org/architecture/2005/"
+
+ditavalref-d-topicref = (ditavalref.element)
+topicref |= ditavalref-d-topicref
+ditavalref = ditavalref.element
+ditavalmeta = ditavalmeta.element
+dvr-resourcePrefix = dvr-resourcePrefix.element
+dvr-resourceSuffix = dvr-resourceSuffix.element
+dvr-keyscopePrefix = dvr-keyscopePrefix.element
+dvr-keyscopeSuffix = dvr-keyscopeSuffix.element
+dvr-keynamePrefix = dvr-keynamePrefix.element
+dvr-keynameSuffix = dvr-keynameSuffix.element
+ditavalref.content = (ditavalmeta)*
+ditavalref.attributes = 
+attribute navtitle { text}?, 
+attribute href { text}?, 
+attribute keyref { text}?, 
+attribute outputclass { text}?, 
+attribute scope {("external" | "local" | "peer" | "-dita-use-conref-target")}?, 
+attribute format { text}?, 
+attribute processing-role { text}?, univ-atts
+ditavalref.element = 
+element ditavalref {ditavalref.attlist, ditavalref.content}
+ditavalref.attlist &= ditavalref.attributes
+ditavalmeta.content = (navtitle?, (dvr-resourcePrefix?, dvr-resourceSuffix?, dvr-keyscopePrefix?, dvr-keyscopeSuffix?, dvr-keynamePrefix?, dvr-keynameSuffix?))
+ditavalmeta.attributes = 
+attribute lockmeta {("no" | "yes" | "-dita-use-conref-target")}?, univ-atts
+ditavalmeta.element = 
+element ditavalmeta {ditavalmeta.attlist, ditavalmeta.content}
+ditavalmeta.attlist &= ditavalmeta.attributes
+dvr-resourcePrefix.content = ( text  | \text)*
+dvr-resourcePrefix.attributes = 
+attribute name {("dvr-resourcePrefix")}?, univ-atts
+dvr-resourcePrefix.element = 
+element dvr-resourcePrefix {dvr-resourcePrefix.attlist, dvr-resourcePrefix.content}
+dvr-resourcePrefix.attlist &= dvr-resourcePrefix.attributes
+dvr-resourceSuffix.content = ( text  | \text)*
+dvr-resourceSuffix.attributes = 
+attribute name {("dvr-resourceSuffix")}?, univ-atts
+dvr-resourceSuffix.element = 
+element dvr-resourceSuffix {dvr-resourceSuffix.attlist, dvr-resourceSuffix.content}
+dvr-resourceSuffix.attlist &= dvr-resourceSuffix.attributes
+dvr-keyscopePrefix.content = ( text  | \text)*
+dvr-keyscopePrefix.attributes = 
+attribute name {("dvr-keyscopePrefix")}?, univ-atts
+dvr-keyscopePrefix.element = 
+element dvr-keyscopePrefix {dvr-keyscopePrefix.attlist, dvr-keyscopePrefix.content}
+dvr-keyscopePrefix.attlist &= dvr-keyscopePrefix.attributes
+dvr-keyscopeSuffix.content = ( text  | \text)*
+dvr-keyscopeSuffix.attributes = 
+attribute name {("dvr-keyscopeSuffix")}?, univ-atts
+dvr-keyscopeSuffix.element = 
+element dvr-keyscopeSuffix {dvr-keyscopeSuffix.attlist, dvr-keyscopeSuffix.content}
+dvr-keyscopeSuffix.attlist &= dvr-keyscopeSuffix.attributes
+dvr-keynamePrefix.content = ( text  | \text)*
+dvr-keynamePrefix.attributes = 
+attribute name {("dvr-keynamePrefix")}?, univ-atts
+dvr-keynamePrefix.element = 
+element dvr-keynamePrefix {dvr-keynamePrefix.attlist, dvr-keynamePrefix.content}
+dvr-keynamePrefix.attlist &= dvr-keynamePrefix.attributes
+dvr-keynameSuffix.content = ( text  | \text)*
+dvr-keynameSuffix.attributes = 
+attribute name {("dvr-keynameSuffix")}?, univ-atts
+dvr-keynameSuffix.element = 
+element dvr-keynameSuffix {dvr-keynameSuffix.attlist, dvr-keynameSuffix.content}
+dvr-keynameSuffix.attlist &= dvr-keynameSuffix.attributes
+ditavalref.attlist &= global-atts, 
+attribute class { text}?
+ditavalmeta.attlist &= global-atts, 
+attribute class { text}?
+dvr-resourcePrefix.attlist &= global-atts, 
+attribute class { text}?
+dvr-resourceSuffix.attlist &= global-atts, 
+attribute class { text}?
+dvr-keyscopePrefix.attlist &= global-atts, 
+attribute class { text}?
+dvr-keyscopeSuffix.attlist &= global-atts, 
+attribute class { text}?
+dvr-keynamePrefix.attlist &= global-atts, 
+attribute class { text}?
+dvr-keynameSuffix.attlist &= global-atts, 
+attribute class { text}?

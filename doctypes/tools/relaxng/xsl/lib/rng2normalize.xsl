@@ -45,14 +45,22 @@
   
   <xsl:template mode="resolveIncludesNormalize" match="/*">
     <xsl:param name="doDebug" as="xs:boolean" tunnel="yes" select="false()"/>
+    <xsl:if test="$doDebug">
+      <xsl:message> + [DEBUG] resolveIncludesNormalize: /* Copying root element...</xsl:message>
+    </xsl:if>
     <xsl:copy>
       <xsl:attribute name="datatypeLibrary" select="'http://www.w3.org/2001/XMLSchema-datatypes'"/>
-      <xsl:apply-templates mode="#current" select="@*, node()"/>
+      <xsl:apply-templates mode="#current" select="@*, node()">
+        <xsl:with-param name="doDebug" as="xs:boolean" tunnel="yes" select="$doDebug"/>
+      </xsl:apply-templates>
     </xsl:copy>
   </xsl:template>
 
   <xsl:template mode="resolveIncludesNormalize" match="*" priority="-1">
     <xsl:param name="doDebug" as="xs:boolean" tunnel="yes" select="false()"/>
+    <xsl:if test="$doDebug">
+      <xsl:message> + [DEBUG] resolveIncludesNormalize: Copying element <xsl:value-of select="concat(name(..), '/', name(.))"/></xsl:message>
+    </xsl:if>
     <xsl:copy>
       <xsl:apply-templates mode="#current" select="@*, node()"/>
     </xsl:copy>
