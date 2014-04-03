@@ -12,17 +12,18 @@
         <indexterm>indexing domain<indexterm>indexterm</indexterm></indexterm></keywords>
 </metadata></prolog>
 <refbody>
-<section><p>An <xmlelement>indexterm</xmlelement> element (with no <xmlatt>start</xmlatt> or <xmlatt>end</xmlatt> attribute
-        specified) is interpreted as a point reference that will contribute the number of the
-        current page to an index entry whose contents is the content of the
-          <xmlelement>indexterm</xmlelement>. All <xmlelement>indexterm</xmlelement> elements with
-        the same content are "merged" to form a single index entry in the resulting index, and all
-        contributed page numbers are included in that index entry.</p><p>In the case of nested <xmlelement>indexterm</xmlelement> elements, each
+<section><p>An <xmlelement>indexterm</xmlelement> element without the <xmlatt>start</xmlatt> or
+          <xmlatt>end</xmlatt> attribute specified is interpreted as a point reference that
+        contributes the number of the current page to an index entry; the contents of the index
+        entry is the content of the <xmlelement>indexterm</xmlelement> element .. All
+          <xmlelement>indexterm</xmlelement> elements with the same content are "merged" to form a
+        single index entry in the resulting index, and all contributed page numbers are included in
+        that index entry.</p><p>In the case of nested <xmlelement>indexterm</xmlelement> elements, each
           <xmlelement>indexterm</xmlelement> with no <xmlelement>indexterm</xmlelement> children
-        (i.e., the "leaves") contributes a page number to the generated index; the ancestral
+        (the "leaves") contributes a page number to the generated index; the ancestral
           <xmlelement>indexterm</xmlelement> elements for each leaf
           <xmlelement>indexterm</xmlelement> provide the higher levels for the multilevel entry.</p><p>An <xmlelement>indexterm</xmlelement> that occurs in a topic <xmlelement>prolog</xmlelement> is
-        interpreted as a point reference to the title of the topic. Likewise, an
+        interpreted as a point reference to the title of the topic. Likewise, in a DITA map, an
           <xmlelement>indexterm</xmlelement> that occurs in <xmlelement>topicmeta</xmlelement>
         inside of a <xmlelement>topicref</xmlelement> is interpreted as a point reference to the
         title of the referenced topic.</p><p>It is an error if an <xmlelement>indexterm</xmlelement> containing no
@@ -31,9 +32,10 @@
           <xmlelement>index-see</xmlelement> and <xmlelement>index-see-also</xmlelement> elements
         within <xmlelement>indexterm</xmlelement> elements that do contain
           <xmlelement>indexterm</xmlelement> children are ignored.) In the case of this error
-        condition, an implementation may (but need not) give an error message, and may (but need
-        not) recover by treating all such <xmlelement>index-see</xmlelement> elements as
-          <xmlelement>index-see-also</xmlelement> elements.</p><note>The <xmlelement>index-see</xmlelement> and <xmlelement>index-see-also</xmlelement> elements
+        condition, an implementation <term outputclass="RFC-2119" rev="terminology">MAY</term> give
+        an error message, and may (but need not) recover by treating all such
+          <xmlelement>index-see</xmlelement> elements as <xmlelement>index-see-also</xmlelement>
+        elements.</p><note>The <xmlelement>index-see</xmlelement> and <xmlelement>index-see-also</xmlelement> elements
         are domain specializations of the <xmlelement>index-base</xmlelement> element, and are discussed in detail with
         the indexing domain.</note></section>
 <section><p>The <xmlatt>start</xmlatt> and <xmlatt>end</xmlatt> attribute on
@@ -49,7 +51,7 @@
         ancestors; however, an implementation should be able to handle an end-of-range
           <xmlelement>indexterm</xmlelement> that is nested within one or more
           <xmlelement>indexterm</xmlelement> elements.</p><p>The <xmlatt>start</xmlatt> and <xmlatt>end</xmlatt> attributes are defined as CDATA, though it is
-        recommended that the values should not contain any whitespace characters (e.g., space or
+        recommended that the values should not contain any whitespace characters (such as a space or
         tab) or control characters. Matching of <xmlatt>start</xmlatt> and <xmlatt>end</xmlatt>
         attributes is done as a character-by-character comparison with all characters significant
         and no case folding occurring. The <xmlatt>start</xmlatt> and <xmlatt>end</xmlatt>
@@ -254,16 +256,15 @@ expresses the relationship between mass and energy.</codeblock>
         <dlentry id="start">
           <dt><xmlatt>start</xmlatt></dt>
           <dd><!--<indexterm>start attribute</indexterm><indexterm>Attributes<indexterm>start</indexterm></indexterm>-->Specifies
-            that an index entry is positioned at the beginning of a range. See the description of
-              <xmlelement>indexterm</xmlelement> for more information.<?datatype CDATA?><?default #IMPLIED?>
-            <ph conref="../../common/conref-attribute.dita#conref-attribute/define-CDATA"/></dd>
+            that an index entry is positioned at the beginning of a range.
+              <?datatype CDATA?><?default #IMPLIED?><ph
+              conref="../../common/conref-attribute.dita#conref-attribute/define-CDATA"/></dd>
         </dlentry>
         <dlentry id="end">
           <dt><xmlatt>end</xmlatt></dt>
           <dd><!--<indexterm>end attribute</indexterm><indexterm>Attributes<indexterm>end</indexterm></indexterm>-->Specifies
             that an index entry is positioned at the end of a range; value matches the
-              <xmlatt>start</xmlatt> attribute on another <xmlelement>indexterm</xmlelement>. See
-            the description of <xmlelement>indexterm</xmlelement> for more information. <ph
+              <xmlatt>start</xmlatt> attribute on another <xmlelement>indexterm</xmlelement>. <ph
               conref="../../common/conref-attribute.dita#conref-attribute/define-CDATA"
             /><?datatype CDATA?><?default #IMPLIED?></dd>
         </dlentry>
