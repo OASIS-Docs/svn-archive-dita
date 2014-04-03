@@ -19,13 +19,15 @@
   </metadata>
  </prolog>
  <conbody>
-  <p>The following attributes and metadata elements cascade throughout the entire map:<ul>
-    <li>Attributes set on the <xmlelement>map</xmlelement> element</li>
-    <li>Metadata elements that are contained in the <xmlelement>topicmeta</xmlelement> element that
-          is a child of the <xmlelement>map</xmlelement> element</li>
-   </ul>Attribute values and metadata elements in relationship tables can be applied to entire
-   columns or rows as well as individual cells, a practice that is particularly useful for attribute
-   and metadata management.</p>
+  <p>The following attributes and metadata elements cascade throughout the entire map:</p>
+    <ul>
+      <li>Attributes set on the <xmlelement>map</xmlelement> element</li>
+      <li>Metadata elements that are contained in the <xmlelement>topicmeta</xmlelement> element
+        that is a child of the <xmlelement>map</xmlelement> element</li>
+    </ul>
+    <p>Attribute values and metadata elements in relationship tables can be applied to entire
+      columns or rows as well as individual cells, a practice that is particularly useful for
+      attribute and metadata management.</p>
   <section>
    <title>Attributes and metadata that cascade</title>
    <p>The following attributes and metadata elements cascade:<dl>
@@ -52,10 +54,10 @@
           </dlentry>
         </dl></p>
    <p><ph rev="DITA1.3 proposal-13059">Cascading is additive for attributes and metadata elements
-          that accept multiple values, except when the <xmlatt>cascade</xmlatt> attribute is
-          used.</ph> For attributes that take a single value, the closest value defined on a
-        containing element takes effect. In a relationship table, row-level metadata is considered
-        more specific than column-level metadata, as shown in the following containment
+          that accept multiple values, except when the <xmlatt>cascade</xmlatt> attribute is set to
+          avoid adding values.</ph> For attributes that take a single value, the closest value
+        defined on a containing element takes effect. In a relationship table, row-level metadata is
+        considered more specific than column-level metadata, as shown in the following containment
           hierarchy:<ul id="ul_eef359b5-be87-43ac-bd4b-63e59a57bc97">
           <li><xmlelement>map</xmlelement> (most general)<ul
               id="ul_6ed2888b-b77e-4bda-93bd-b5c3150a7ca1">
@@ -84,34 +86,15 @@
   </section>
     <section rev="DITA1.3 proposal-13059">
       <title>Merging of cascading attributes</title>
-      <p>The <xmlatt>cascade</xmlatt> attribute can be used to modify the default behavior of
-        cascading metadata attributes. The attribute has two predefined values: "merge" and
-        "nomerge".</p>
+      <p>The <xmlatt>cascade</xmlatt> attribute can be used to modify the additive nature of
+        attribute cascading (though it does turn off cascading altogether). The attribute has two
+        predefined values: "merge" and "nomerge".</p>
       <dl conref="../../common/conref_file.dita#reuse_file/cascade-values">
         <dlentry>
           <dt/>
           <dd/>
         </dlentry>
       </dl>
-      <p>For example, consider the following code examples:</p>
-      <fig>
-        <title>Map A</title>
-        <codeblock>&lt;map audience="a b" cascade="merge">
-     &lt;topicref href="topic.dita" audience="c"/>
-&lt;/map>
-</codeblock>
-      </fig>
-      <fig>
-        <title>Map B</title>
-        <codeblock>&lt;map audience="a b" cascade="nomerge">
-     &lt;topicref href="topic.dita" audience="c"/>
-&lt;/map>
-</codeblock>
-      </fig>
-      <p>For map A, the values for the attribute are merged, and the effective value of the
-          <xmlatt>audience</xmlatt> attribute for <filepath>topic.dita</filepath> is "a b c". For
-        map B, the values for the attribute are not additive, and the effective value of the
-          <xmlatt>audience</xmlatt> attribute for <filepath>topic.dita</filepath> is "c".</p>
       <p>Processors <term outputclass="RFC-2119" rev="terminology">MAY</term> define implementation-specific values
         for the <xmlatt>cascade</xmlatt> attribute. For example, a processor might define the token
         "APPTOKEN audience" in order to specify cascading and merging behaviors for <b>only</b> the
@@ -124,16 +107,54 @@
             followed by lower-case values, such as a list of attributes covered by the token.</li>
         </ul></p>
     </section>
-  <section>
-   <title>Rules for cascading in the map</title>
-   <p>When determining the value of an attribute, processors <term outputclass="RFC-2119" rev="terminology"
-          >MUST</term> evaluate each attribute on each individual element in a specific order; this
-        order is specified in the following list. Applications <term outputclass="RFC-2119" rev="terminology"
-          >MUST</term> continue through the list until a value is established or until the end of
-        the list is reached (at which point no value is established for the attribute). In essence,
-        the list provides instructions on how processors can construct a map where all attribute
-        values are set and all cascading is complete.</p>
-   <p>For example, in the case of <codeph rev="DITA1.2-errata">&lt;topicref toc="yes"></codeph>,
+    <example id="cascade-att-examples">
+      <title>Examples of the <xmlatt>cascade</xmlatt> attribute in use</title>
+      <p>Consider the following code examples:</p>
+      <fig id="mapA">
+        <title>Map A</title>
+        <codeblock>&lt;map audience="a b" cascade="merge">
+     &lt;topicref href="topic.dita" audience="c"/>
+&lt;/map>
+</codeblock>
+      </fig>
+      <fig id="mapB">
+        <title>Map B</title>
+        <codeblock>&lt;map audience="a b" cascade="nomerge">
+     &lt;topicref href="topic.dita" audience="c"/>
+&lt;/map>
+</codeblock>
+      </fig>
+      <p>For map A, the values for the attribute are merged, and the effective value of the
+          <xmlatt>audience</xmlatt> attribute for <filepath>topic.dita</filepath> is "a b c". For
+        map B, the values for the attribute are not additive, and the effective value of the
+          <xmlatt>audience</xmlatt> attribute for <filepath>topic.dita</filepath> is "c".</p>
+      <p>In the following example, merging is active at the map level but turned off below:</p>
+      <fig id="mapC">
+        <title>Map C</title>
+        <codeblock>&lt;map platform="a" product="x" cascade="merge">
+  &lt;topicref href="one.dita" platform="b" product="y">
+    &lt;topicref href="two.dita" cascade="nomerge" product="z"/>
+  &lt;/topicref>
+&lt;/map></codeblock>
+      </fig>
+      <p>In map C, the reference to <filepath>one.dita</filepath> has effective merged values of "a
+        b" for <xmlatt>platform</xmlatt> and "x y" for <xmlatt>product</xmlatt>.</p>
+      <p>The reference to <filepath>two.dita</filepath> turns off merging, so the explicit
+          <xmlatt>product</xmlatt> value of "z" is used (it does not merge with ancestor values).
+        The <xmlatt>platform</xmlatt> attribute is not present, so the already-merged value of "a b"
+        continues to cascade and the effective value of <xmlatt>platform</xmlatt> on this
+        reference.</p>
+    </example>
+  <section id="cascade-att-algorithm">
+      <title>Order for processing cascading attributes in a map</title>
+      <p>When determining the value of an attribute, processors <term outputclass="RFC-2119"
+          rev="terminology">MUST</term> evaluate each attribute on each individual element in a
+        specific order; this order is specified in the following list. Applications <term
+          outputclass="RFC-2119" rev="terminology">MUST</term> continue through the list until a
+        value is established or until the end of the list is reached (at which point no value is
+        established for the attribute). In essence, the list provides instructions on how processors
+        can construct a map where all attribute values are set and all cascading is complete.</p>
+      <p>For example, in the case of <codeph rev="DITA1.2-errata">&lt;topicref toc="yes"></codeph>,
         applications <term outputclass="RFC-2119" rev="terminology">MUST</term> stop at <xref
           href="#cascading-in-a-ditamap/explicit-values" format="dita"/> in the list; a value is
         specified for <xmlatt>toc</xmlatt> in the document instance, so <xmlatt>toc</xmlatt> values
@@ -142,8 +163,8 @@
         element will cascade to contained elements, provided those elements reach <xref
           href="#cascading-in-a-ditamap/attributes-cascade" format="dita"/> below when evaluating
         the <xmlatt>toc</xmlatt> attribute.</p>
-   <p>For attributes within a map, the following processing order <term outputclass="RFC-2119" rev="terminology"
-          >MUST</term> occur:<ol id="ol_6eb4fb9c-b56f-4471-bb2d-b183fef5980c">
+      <p>For attributes within a map, the following processing order <term outputclass="RFC-2119"
+          rev="terminology">MUST</term> occur:<ol id="ol_6eb4fb9c-b56f-4471-bb2d-b183fef5980c">
           <li id="common-start">The <xmlatt>conref</xmlatt> and <xmlatt>keyref</xmlatt> attributes
             are evaluated.</li>
           <li id="explicit-values">The explicit values specified in the document instance are
@@ -164,19 +185,17 @@
               <term outputclass="RFC-2119" rev="terminology">MUST</term> not override a value of
                 <codeph>toc="no"</codeph> that is set on a referenced map. If the
                 <codeph>toc="yes"</codeph> value is explicitly specified, is given as a default
-              through a DTD, XSD, or controlled values file, or cascades from a containing element
-              in the map, it <term outputclass="RFC-2119" rev="terminology">MUST</term> override a
-                <codeph>toc="no"</codeph> setting on the referenced map. See <xref
-                href="map-to-map-cascading-of-metadata.dita"/> for more details.<draft-comment
-                author="Kristen Eberlein" time="28 January 2014">Do we need to add a reference to
-                RelaxNG?</draft-comment></note></li>
+              through a DTD, XSD, RNG, or controlled values file, or cascades from a containing
+              element in the map, it <term outputclass="RFC-2119" rev="terminology">MUST</term>
+              override a <codeph>toc="no"</codeph> setting on the referenced map. See <xref
+                href="map-to-map-cascading-of-metadata.dita"/> for more details.</note></li>
           <li>Repeat steps <xref href="#cascading-in-a-ditamap/common-start" type="li"/> to <xref
               href="#cascading-in-a-ditamap/common-end" type="li"/> for each referenced map.</li>
           <li>The attributes cascade within each referenced map.</li>
           <li>The processing-supplied default values are applied within each referenced map.</li>
           <li>Repeat the process for maps referenced within the referenced maps.</li>
         </ol></p>
-  </section>
+    </section>
   <example>
    <title>Example of metadata elements cascading in a DITA map</title>
    <p>The following code sample illustrates how an information architect can apply certain metadata
