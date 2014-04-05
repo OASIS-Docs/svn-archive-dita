@@ -46,6 +46,23 @@
       </xsl:otherwise>
     </xsl:choose>
   </xsl:function>
+
+  <xsl:function name="rngfunc:getXsdModuleBaseFilename" as="xs:string">
+    <xsl:param name="rngModuleName" as="xs:string"/>
+    <xsl:variable name="moduleBaseName" as="xs:string"
+      select="if (ends-with($rngModuleName, 'Mod')) 
+      then substring-before($rngModuleName, 'Mod') 
+      else $rngModuleName"
+    />
+    <!-- The 1.2 XSDs use the name "commonElementMod", not "commonElementsMod" as they should.
+         Can't change the filename in the 1.x release, so have to handle the special case.
+      -->
+    <xsl:variable name="adjustedModuleBaseName" as="xs:string"
+      select="if ($moduleBaseName = 'commonElements') then 'commonElement' else $moduleBaseName"
+    />
+    <xsl:sequence select="$adjustedModuleBaseName"/>
+    
+  </xsl:function>
   
   <xsl:function name="rngfunc:getPublicId" as="xs:string">
     <!-- Returns the public ID of the specified type -->

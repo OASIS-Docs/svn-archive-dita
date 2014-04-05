@@ -101,8 +101,7 @@
   
   <xsl:variable name="doDebug" as="xs:boolean" select="$debug = 'true'" />
   
-  <xsl:key name="definesByName" match="rng:define" use="@name" />
-  
+
   <xsl:strip-space elements="*"/>
   
   
@@ -854,15 +853,12 @@
   
   <xsl:function name="local:getModuleBaseFilename" as="xs:string">
     <xsl:param name="rngModuleName" as="xs:string"/>
-        <xsl:variable name="moduleBaseName" as="xs:string"
+    <xsl:variable name="moduleBaseName" as="xs:string"
       select="if (ends-with($rngModuleName, 'Mod')) 
       then substring-before($rngModuleName, 'Mod') 
       else $rngModuleName"
     />
-    <xsl:variable name="adjustedModuleBaseName" as="xs:string"
-      select="if ($moduleBaseName = 'commonElements') then 'commonElement' else $moduleBaseName"
-    />
-    <xsl:sequence select="$adjustedModuleBaseName"/>
+    <xsl:sequence select="$moduleBaseName"/>
 
   </xsl:function>
 

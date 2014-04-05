@@ -184,19 +184,25 @@
             </xsl:apply-templates>
           </xsl:when>
           <xsl:otherwise>
-          <group>
+          <group><xsl:comment> System ID (URL) catalog entries </xsl:comment>
             <xsl:apply-templates select="$rngDocsSorted/*/dita:moduleDesc" mode="generate-catalogs">
               <xsl:with-param name="doDebug" as="xs:boolean" select="$doDebug" tunnel="yes"/>
               <xsl:with-param name="catalogType" as="xs:string" tunnel="yes" select="$schemaType"/>
               <xsl:with-param name="entryType" as="xs:string" tunnel="yes" select="'system'"/>
             </xsl:apply-templates>
           </group>
-          <group>
+            <group><xsl:comment> Public ID (URN) catalog entries </xsl:comment>
             <xsl:apply-templates select="$rngDocsSorted/*/dita:moduleDesc" mode="generate-catalogs">
               <xsl:with-param name="doDebug" as="xs:boolean" select="$doDebug" tunnel="yes"/>
               <xsl:with-param name="catalogType" as="xs:string" tunnel="yes" select="$schemaType"/>
-              <xsl:with-param name="entryType" as="xs:string" tunnel="yes" select="'uri'"/>
+              <xsl:with-param name="entryType" as="xs:string" tunnel="yes" select="'urn'"/>
             </xsl:apply-templates>
+            <xsl:call-template name="additionalEntries">
+              <xsl:with-param name="doDebug" as="xs:boolean" select="$doDebug" tunnel="yes"/>
+              <xsl:with-param name="catalogType" as="xs:string" tunnel="yes" select="$schemaType"/>
+              <xsl:with-param name="entryType" as="xs:string" tunnel="yes" select="'urn'"/>
+              <xsl:with-param name="packageName" as="xs:string" select="$packageName"/>
+            </xsl:call-template>
           </group>
           </xsl:otherwise>
         </xsl:choose>
@@ -204,6 +210,33 @@
       </catalog>
     </xsl:result-document>
   
+  </xsl:template>
+  
+  <xsl:template name="additionalEntries">
+    <xsl:param name="doDebug" as="xs:boolean" select="false()" tunnel="yes"/>
+    <xsl:param name="catalogType" as="xs:string" tunnel="yes"/>
+    <xsl:param name="entryType" as="xs:string" tunnel="yes"/>
+    <xsl:param name="packageName" as="xs:string"/>
+    <!-- Generate additional entries as required for specific catalog types
+         or catalogs.
+      -->
+    <xsl:choose>
+      <xsl:when test="$packageName = 'base' and $entryType = 'urn' and $catalogType = 'schema'">
+        <!-- For the schema URN catalog, need entries for the ditaarch.xsd and xml.xsd schemas,
+             which are not generated from anything in the RNG grammars.
+          -->
+        <system systemId="ditaarch.xsd" uri="xsd/ditaarch.xsd"/>
+        <system systemId="urn:oasis:names:tc:dita:xsd:ditaarch.xsd" uri="xsd/ditaarch.xsd"/>
+        <system systemId="urn:oasis:names:tc:dita:xsd:xml.xsd:1.x" uri="xsd/xml.xsd"/>
+        <system systemId="urn:oasis:names:tc:dita:xsd:ditaarch.xsd:{$ditaVersion}" uri="xsd/ditaarch.xsd"/>
+        
+        <system systemId="xml.xsd" uri="xsd/xml.xsd"/>
+        <system systemId="urn:oasis:names:tc:dita:xsd:xml.xsd" uri="xsd/xml.xsd"/>
+        <system systemId="urn:oasis:names:tc:dita:xsd:xml.xsd:1.x" uri="xsd/xml.xsd"/>
+        <system systemId="urn:oasis:names:tc:dita:xsd:xml.xsd:{$ditaVersion}" uri="xsd/xml.xsd"/>
+      </xsl:when>
+    </xsl:choose>
+    
   </xsl:template>
   
   <xsl:template name="makeGenerationComment">
@@ -302,7 +335,7 @@
            dita:xsdShell"
     >
     <xsl:param name="doDebug" as="xs:boolean" tunnel="yes" select="false()"/>
-    <xsl:call-template name="handleNonDtdEntries">
+    <xsl:call-template name="handleXsdEntries">
       <xsl:with-param name="doDebug" select="$doDebug" as="xs:boolean"/>
       <xsl:with-param name="ext" select="'xsd'" as="xs:string"/>
       <xsl:with-param name="dirName" select="'xsd'" as="xs:string"/>
@@ -314,7 +347,7 @@
            dita:rngShell"
     >
     <xsl:param name="doDebug" as="xs:boolean" tunnel="yes" select="false()"/>
-    <xsl:call-template name="handleNonDtdEntries">
+    <xsl:call-template name="handleRncRngEntries">
       <xsl:with-param name="doDebug" select="$doDebug" as="xs:boolean"/>
       <xsl:with-param name="ext" select="'rng'" as="xs:string"/>
       <xsl:with-param name="dirName" select="'rng'" as="xs:string"/>
@@ -326,19 +359,19 @@
            dita:rncShell"
     >
     <xsl:param name="doDebug" as="xs:boolean" tunnel="yes" select="false()"/>
-    <xsl:call-template name="handleNonDtdEntries">
+    <xsl:call-template name="handleRncRngEntries">
       <xsl:with-param name="doDebug" select="$doDebug" as="xs:boolean"/>
       <xsl:with-param name="ext" select="'rnc'" as="xs:string"/>
       <xsl:with-param name="dirName" select="'rnc'" as="xs:string"/>
     </xsl:call-template>
   </xsl:template>
 
-  <xsl:template name="handleNonDtdEntries">  
+  <xsl:template name="handleRncRngEntries">  
     <xsl:param name="doDebug" as="xs:boolean" tunnel="yes" select="false()"/>
     <xsl:param name="ext" as="xs:string"/>
     <xsl:param name="dirName" as="xs:string"/>
     <xsl:param name="entryType" as="xs:string" tunnel="yes">
-      <!-- Entry type is one of 'uri', 'system', or 'all' -->
+      <!-- Entry type is one of 'urn', 'system', or 'all' -->
     </xsl:param>
     <xsl:variable name="urnVars">
       <xsl:apply-templates mode="expand-variables">
@@ -369,10 +402,74 @@
         <system systemId="{$urnVars}" uri="{$systemId}"/>
         <system systemId="{$urnNoVars}" uri="{$systemId}"/>
       </xsl:if>
-      <xsl:if test="$entryType = ('uri', 'all')">
+      <xsl:if test="$entryType = ('urn', 'all')">
         <uri name="{$urnVars}" uri="{$systemId}"/>
         <uri name="{$urnNoVars}" uri="{$systemId}"/>
       </xsl:if>
+  </xsl:template>
+  
+  <xsl:template name="handleXsdEntries">  
+    <xsl:param name="doDebug" as="xs:boolean" tunnel="yes" select="false()"/>
+    <xsl:param name="ext" as="xs:string"/>
+    <xsl:param name="dirName" as="xs:string"/>
+    <xsl:param name="entryType" as="xs:string" tunnel="yes">
+      <!-- Entry type is one of 'urn', 'system', or 'all' -->
+    </xsl:param>
+    
+    <!-- For XSDs there may be both *Mod.xsd and *Grp.xsd files so we need
+         to handle both forms.
+         
+         The context element for this template will be either dita:xsdGrp or dita:xsdMod
+      -->
+    
+    <xsl:variable name="urnVars">
+      <xsl:apply-templates mode="expand-variables">
+        <xsl:with-param name="doDebug" as="xs:boolean" select="$doDebug" tunnel="yes"/>        
+      </xsl:apply-templates>
+    </xsl:variable>
+    <xsl:variable name="urnNoVars">
+      <xsl:apply-templates mode="ignore-variables">
+        <xsl:with-param name="doDebug" as="xs:boolean" select="$doDebug" tunnel="yes"/>        
+      </xsl:apply-templates>
+    </xsl:variable>
+    
+    <xsl:variable name="moduleName" as="xs:string"
+      select="relpath:getNamePart(document-uri(root(.)))"
+    />
+    <!-- NOTE: This function handles the special case of commonElement* XSD files. -->
+    <xsl:variable name="baseName" as="xs:string"
+      select="rngfunc:getXsdModuleBaseFilename($moduleName)"
+    />
+    <xsl:variable name="moduleType" as="xs:string"
+      select="rngfunc:getModuleType(ancestor::rng:grammar)"
+    />
+    <xsl:variable name="xsdModuleType" as="xs:string"
+      select="if (self::dita:xsdGrp) then 'Grp' 
+        else if ($moduleType = ('topicshell', 'mapshell')) then '' else 'Mod'"
+    />
+    <xsl:variable name="fileName" as="xs:string"
+      select="concat($baseName, $xsdModuleType) "
+    />
+    <xsl:variable name="systemId" as="xs:string"
+      select="concat($dirName, '/', $fileName, '.', $ext)"
+    />
+    
+    <!-- Because of bugs in the Apache parser, which incorrectly resolves
+         XSD schemalocations using the DTD external parsed entity code
+         path, we have to generate both system and uri entries in the catalog
+         so that all catalog processors will work.
+         
+         But in theory we should only need uri entries for things that 
+         aren't external parameter entities.
+      -->
+    <xsl:if test="$entryType = ('system', 'all')">        
+      <system systemId="{$urnVars}" uri="{$systemId}"/>
+      <system systemId="{$urnNoVars}" uri="{$systemId}"/>
+    </xsl:if>
+    <xsl:if test="$entryType = ('urn', 'all')">
+      <uri name="{$urnVars}" uri="{$systemId}"/>
+      <uri name="{$urnNoVars}" uri="{$systemId}"/>
+    </xsl:if>
   </xsl:template>
   
   <xsl:template mode="ignore-variables" match="dita:var">

@@ -438,6 +438,7 @@
     
     <xsl:if test="$doDebug">
       <xsl:message> + [DEBUG] generateIncludes: rng:grammar "<xsl:value-of select="rngfunc:getModuleShortName(.)"/>"</xsl:message>
+      <xsl:message> + [DEBUG] generateIncludes:   fileType="<xsl:value-of select="$fileType"/>"</xsl:message>
     </xsl:if>
 
     <xsl:variable name="moduleSystemID" as="xs:string"
@@ -445,7 +446,7 @@
     />
     
     <xsl:variable name="pubidTagname" as="xs:string"
-      select="concat('xsd', if ($fileType = 'gro') then 'Grp' else 'Mod')"
+      select="concat('xsd', if ($fileType = 'grp') then 'Grp' else 'Mod')"
     />
     <xsl:variable name="publicId" 
       select="rngfunc:getPublicId(., $pubidTagname)" 
@@ -475,7 +476,7 @@
 
     <xsl:variable name="rngModuleUrl" as="xs:string" select="rngfunc:getGrammarUri($rngModule)"/>
     <xsl:variable name="rngModuleName" as="xs:string" select="relpath:getNamePart($rngModuleUrl)"/>
-    <xsl:variable name="moduleBaseName" as="xs:string" select="local:getModuleBaseFilename($rngModuleName)"/>
+    <xsl:variable name="moduleBaseName" as="xs:string" select="rngfunc:getXsdModuleBaseFilename($rngModuleName)"/>
     <xsl:variable name="targetFilename" as="xs:string" select="
       if ($fileType = 'grp') 
         then concat($moduleBaseName, 'Grp.xsd') 

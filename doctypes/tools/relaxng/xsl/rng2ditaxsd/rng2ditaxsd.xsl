@@ -563,7 +563,7 @@
       select="relpath:getNamePart($rngModuleUrl)" />
    
     <xsl:variable name="moduleBaseName" as="xs:string"
-      select="local:getModuleBaseFilename($rngModuleName)"
+      select="rngfunc:getXsdModuleBaseFilename($rngModuleName)"
     />
     <xsl:variable name="grpFilename" as="xs:string"
       select="concat($moduleBaseName, 'Grp.xsd')"
@@ -646,18 +646,4 @@
     </xsl:apply-templates>
   </xsl:template>
   
-  <xsl:function name="local:getModuleBaseFilename" as="xs:string">
-    <xsl:param name="rngModuleName" as="xs:string"/>
-        <xsl:variable name="moduleBaseName" as="xs:string"
-      select="if (ends-with($rngModuleName, 'Mod')) 
-      then substring-before($rngModuleName, 'Mod') 
-      else $rngModuleName"
-    />
-    <xsl:variable name="adjustedModuleBaseName" as="xs:string"
-      select="if ($moduleBaseName = 'commonElements') then 'commonElement' else $moduleBaseName"
-    />
-    <xsl:sequence select="$adjustedModuleBaseName"/>
-
-  </xsl:function>
-
 </xsl:stylesheet>
