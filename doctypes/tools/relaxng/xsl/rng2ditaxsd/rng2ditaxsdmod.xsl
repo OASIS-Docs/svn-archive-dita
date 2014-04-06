@@ -87,13 +87,29 @@
       
       <xsl:apply-templates select=".//rng:externalRef" mode="constructExternalRefImports"/>
       
-      <xsl:if test="rngfunc:getModuleShortName(.) = 'commonElements'">
+      <xsl:if test="rngfunc:getModuleShortName(.) = 'commonElements' or .//rng:attribute[starts-with(@name, 'xml:')]">
         <xsl:text>&#x0a;</xsl:text>
-        	<xsl:comment>  Import the XML Schema that contains the definitions for xml:lang and xml:space attributes </xsl:comment>
+        <xsl:choose>
+          <xsl:when test=".//rng:attribute[starts-with(@name, 'xml:')]">
+            <xsl:comment> ==================== Import Section ======================= </xsl:comment>
+          </xsl:when>
+          <xsl:otherwise>
+            <xsl:comment>  Import the XML Schema that contains the definitions for xml:lang and xml:space attributes </xsl:comment>
+          </xsl:otherwise>
+        </xsl:choose>
         <xsl:text>&#x0a;</xsl:text>
-        <xs:import namespace="http://www.w3.org/XML/1998/namespace" schemaLocation="xml.xsd" />        
+        <xs:import namespace="http://www.w3.org/XML/1998/namespace">
+          <xsl:choose>
+            <xsl:when test="$doUseURNsInShell">
+              <xsl:attribute name="schemaLocation" select="concat('urn:oasis:names:tc:dita:xsd:xml.xsd:',$ditaVersion)"/>
+            </xsl:when>
+            <xsl:otherwise>
+              <xsl:attribute name="schemaLocation" select="'../../base/xsd/xml.xsd'"/>
+            </xsl:otherwise>
+          </xsl:choose>
+        </xs:import>
       </xsl:if>
-      
+            
       <xs:annotation>
         <xs:appinfo>
           <dita:domainsModule xmlns:dita="http://dita.oasis-open.org/architecture/2005/"
@@ -804,7 +820,7 @@
   <xsl:template mode="generateXsdAttributeDecls" match="rng:attribute[matches(@name,'^xml:.+')]"
     priority="100">
     <xsl:param name="doDebug" as="xs:boolean" tunnel="yes" select="false()"/>
-    <!-- XML namespace attributes are handled through the xml.xsd module -->
+    <xs:attribute ref="{@name}"/>      
   </xsl:template>
 
   <xsl:template mode="generateXsdAttributeDecls" match="rng:define/rng:attribute ">

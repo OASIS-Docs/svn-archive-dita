@@ -101,7 +101,8 @@
   
   <xsl:variable name="doDebug" as="xs:boolean" select="$debug = 'true'" />
   
-
+  <xsl:key name="definesByName" match="rng:define" use="@name" />
+  
   <xsl:strip-space elements="*"/>
   
   
