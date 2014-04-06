@@ -91,7 +91,6 @@
                        "((%title;)?,
                          (%topicmeta;)?,
                          (%topicref;)*,
-                         (%learningGroup;),
                          (%reltable;)*)"
 >
 <!ENTITY % learningGroupMap.attributes

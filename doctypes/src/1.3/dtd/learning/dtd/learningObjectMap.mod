@@ -91,7 +91,6 @@
                        "((%title;)?,
                          (%topicmeta;)?,
                          (%topicref;)*,
-                         (%learningObject;),
                          (%reltable;)*)"
 >
 <!ENTITY % learningObjectMap.attributes
