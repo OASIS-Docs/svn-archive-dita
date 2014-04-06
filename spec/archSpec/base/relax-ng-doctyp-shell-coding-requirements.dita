@@ -1,38 +1,44 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE concept PUBLIC "-//OASIS//DTD DITA Concept//EN" "concept.dtd">
 <concept id="concept_rrq_p45_dn" rev="DITA1.3 proposal-13112">
- <title>RELAX NG document-type shell: Coding requirements</title>
- <shortdesc>A document type shell integrates one or more topic type or map type modules, zero or
-  more domain modules, and zero or more constraint modules.</shortdesc>
- <conbody>
-  <p>RELAX NG document-type shells <term outputclass="RFC-2119" rev="terminology">MUST NOT</term>
+  <title>RELAX NG document-type shell: Coding requirements</title>
+  <shortdesc>A document type shell integrates one or more topic type or map type modules, zero or
+    more domain modules, and zero or more constraint modules.</shortdesc>
+  <conbody>
+    <p>RELAX NG document-type shells <term outputclass="RFC-2119" rev="terminology">MUST NOT</term>
       directly declare element types or attributes. A RELAX NG document-type shell <term
         outputclass="RFC-2119" rev="terminology">MUST</term> conform to the following coding
       requirements, as well as the requirements defined in <xref href="using-relax-ng.dita"/>.</p>
-  <p>RELAX NG modules are self-integrating, so that document type shells only need to include
-   vocabulary modules; there is no separate specification required in order to integrate domain and
-   nested topic elements into the base content models. Also, constraint modules simply override the
-   patterns that they constrain directly in the constraint module itself. However, the default value
-   for the <xmlatt>domains</xmlatt> attribute cannot automatically be constructed using RELAX NG
-   facilities. Thus, the <xmlatt>domains</xmlatt> attribute value has to be directly specified in
-   the document type shell. In addition, the names of element types that define <xmlatt>id</xmlatt>
-   attributes of type "ID" must be listed in the redefinition of the "any" pattern that is required
-   in each document type shell.</p>
-  <note>For modules that use the <xmlelement>moduleDesc</xmlelement> element, the
-    <xmlatt>domains</xmlatt> attribute contribution <term outputclass="RFC-2119" rev="terminology">SHOULD</term> be in
-   the <xmlelement>domainsContribution</xmlelement> element. This enables tools to automatically
-   construct the <xmlatt>domains</xmlatt> attribute value in document type shells as an aid to
-   authoring or automatically generating document type shells.<draft-comment
-    author="Kristen Eberlein" time="15 February 2014">Why is this a note?</draft-comment></note>
-  <p>Constraint modules are used by importing the constraint module rather than the module that the
-   constraint modifies. Constraint modules refer to the base module to be constrained and redefine
-   patterns as needed to implement the constraint. In addition, you can disallow base types extended
-   by domains by overriding the base type's pattern in the document type shell within the reference
-   to the domain module for the domain. In this case, the constraint represented by the pattern
-   redefinition <term outputclass="RFC-2119" rev="terminology">MUST</term> be declared in the <xmlatt>domains</xmlatt>
-   attribute. The <xmlatt>domains</xmlatt> contribution for the constraint can be documented using a
-    <xmlelement>domainsContribution</xmlelement> element from the DITA namespace. For
-    example:<codeblock>  ...
+    <p>RELAX NG modules are self-integrating, so that document type shells only need to include
+      vocabulary modules; there is no separate specification required in order to integrate domain
+      and nested topic elements into the base content models. Also, constraint modules simply
+      override the patterns that they constrain directly in the constraint module itself. However,
+      the default value for the <xmlatt>domains</xmlatt> attribute cannot automatically be
+      constructed using RELAX NG facilities. Thus, the <xmlatt>domains</xmlatt> attribute value has
+      to be directly specified in the document type shell. In addition, the names of element types
+      that define <xmlatt>id</xmlatt> attributes of type "ID" must be listed in the redefinition of
+      the "any" pattern that is required in each document type shell.</p>
+    <draft-comment author="Kristen Eberlein" time="5 April 2014">In review #1, Eliot Kimber
+      suggested adding the following: <note>The DITA Technical Committee maintains an XQuery utility
+        script for automatically updating the value of the @domains attribute in RELAX NG
+        shells.</note></draft-comment>
+    <note>For modules that use the <xmlelement>moduleDesc</xmlelement> element, the
+        <xmlatt>domains</xmlatt> attribute contribution <term outputclass="RFC-2119"
+        rev="terminology">SHOULD</term> be in the <xmlelement>domainsContribution</xmlelement>
+      element. This enables tools to automatically construct the <xmlatt>domains</xmlatt> attribute
+      value in document type shells as an aid to authoring or automatically generating document type
+        shells.<draft-comment author="Kristen Eberlein" time="15 February 2014">Why is this a
+        note?</draft-comment></note>
+    <p>Constraint modules are used by importing the constraint module rather than the module that
+      the constraint modifies. Constraint modules refer to the base module to be constrained and
+      redefine patterns as needed to implement the constraint. In addition, you can disallow base
+      types extended by domains by overriding the base type's pattern in the document type shell
+      within the reference to the domain module for the domain. In this case, the constraint
+      represented by the pattern redefinition <term outputclass="RFC-2119" rev="terminology"
+        >MUST</term> be declared in the <xmlatt>domains</xmlatt> attribute. The
+        <xmlatt>domains</xmlatt> contribution for the constraint can be documented using a
+        <xmlelement>domainsContribution</xmlelement> element from the DITA namespace. For
+        example:<codeblock>
   &lt;div>
     &lt;a:documentation>MODULE INCLUSIONS&lt;/a:documentation>
     &lt;include href="topicMod.rng"/>
@@ -47,46 +53,57 @@
     &lt;include href="indexingDomainMod.rng"/>
     &lt;include href="utilitiesDomainMod.rng"/>
   &lt;/div>
-  ...</codeblock><draft-comment
-    author="Kristen Eberlein" time="15 February 2014">Let's be clear about what the above codeblock
-    is illustrating. Is it a constraint module? A document type shell that integrates a contraint
-    module that removes <xmlelement>u</xmlelement> from the highlighting domain?</draft-comment></p>
-  <dl>
-   <dlentry>
-    <dt>Root element declaration</dt>
-    <dd>
-     <p>Document type shells <term outputclass="RFC-2119" rev="terminology">MUST</term> use the RELAX NG start
-      declaration to specify the root element of the document type. The start declaration <term
-       outputclass="RFC-2119" rev="terminology">MUST</term> specify exactly one allowed root element as a reference to
-      the <codeph><varname>tagname</varname>.element</codeph> pattern for the root element. The root
-      element declaration <term outputclass="RFC-2119" rev="terminology">SHOULD</term> start with the header "ROOT
-      ELEMENT DECLARATION".</p>
-     <p outputclass="example">For
-       example:<codeblock>&lt;div>
+</codeblock><draft-comment
+        author="Kristen Eberlein" time="15 February 2014">
+        <p>Let's be clear about what the above codeblock is illustrating. Is it a constraint module?
+          A document type shell that integrates a constraint module that removes
+            <xmlelement>u</xmlelement> from the highlighting domain?</p>
+        <p>[Eberlein, 5 April 2014: Eliot added the following comments in review #1:</p>
+        <p>"The example is exactly what the lead-in paragraph describes: a shell that integrates a
+          domain and imposes a constraint directly within the domain inclusion, declaring the
+          domains contribution within the include for the domain module being constrained."</p>
+        <p>Dick Hamilton added: "I agree, but I don't think it would hurt to introduce the example
+          with something like this: "The following example shows how to document the @domains
+          contribution in a constraint module that removes the &lt;u> element from the highlight
+          domain:"</p>
+        <p>Eliot then commented: "It is a shell that has an in-place constraint as described in the
+          immediately-preceding paragraph. It is demonstrating the use of the
+          @ditaarch:domainsContribution attribute to declare the constraint for use in
+          @domains."</p>
+      </draft-comment></p>
+    <dl>
+      <dlentry>
+        <dt>Root element declaration</dt>
+        <dd>
+          <p>Document type shells must use the RELAX NG start declaration to specify the root
+            element of the document type. The <xmlelement>start</xmlelement> element <term
+              outputclass="RFC-2119" rev="terminology">MUST</term> define exactly one root element,
+            and that element <term outputclass="RFC-2119" rev="terminology">MUST</term> be defined
+            using a reference to a <codeph><varname>tagname</varname>.element</codeph> pattern. The
+            root element declaration <term outputclass="RFC-2119" rev="terminology">SHOULD</term>
+            start with the header "ROOT ELEMENT DECLARATION".</p>
+          <p outputclass="example">For
+            example:<codeblock>&lt;div>
   &lt;a:documentation>ROOT ELEMENT DECLARATION&lt;/a:documentation>
   &lt;start combine="choice">
     &lt;ref name="topic.element"/>
   &lt;/start>
-&lt;/div></codeblock><draft-comment
-       author="Kristen Eberlein" time="15 February 2014">I think the following wording is unclear,
-       which is not good considering we are making a MUST statement: "specify exactly one allowed
-       root element as a reference to the <codeph><varname>tagname</varname>.element</codeph>
-       pattern for the root element."</draft-comment></p>
-    </dd>
-   </dlentry>
-   <dlentry>
-    <dt>Module inclusions</dt>
-    <dd>
-     <p>The document type shell must include at least the module for the map or topic type that the
-      shell is
-      configuring<?oxy_attributes rev="&lt;change type=&quot;inserted&quot; author=&quot;ekimber&quot; timestamp=&quot;20131215T103906-0600&quot; /&gt;"?>.
-      It also must include  the modules for any domain or additional structural modules. The
-      document type shell <term outputclass="RFC-2119" rev="terminology">MUST</term> include any domain or structural
-      modules that are named as dependencies in the <xmlatt>domains</xmlatt> attribute value. The
-      module inclusion section <term outputclass="RFC-2119" rev="terminology">SHOULD</term> start with the header
-      "MODULE INCLUSIONS".</p>
-     <p outputclass="example">For
-      example:<codeblock>&lt;div>
+&lt;/div></codeblock></p>
+        </dd>
+      </dlentry>
+      <dlentry>
+        <dt>Module inclusions</dt>
+        <dd>
+          <p>The document type shell must include at least the module for the map or topic type that
+            the shell is configuring. It also must include the modules for any domain or additional
+            structural modules. The document type shell
+              <?oxy_attributes rev="&lt;change type=&quot;inserted&quot; author=&quot;ekimber&quot; timestamp=&quot;20131215T103906-0600&quot; /&gt;"?><term
+              outputclass="RFC-2119" rev="terminology">MUST</term> include any domain or structural
+            modules that are named as dependencies in the <xmlatt>domains</xmlatt> attribute value.
+            The module inclusion section <term outputclass="RFC-2119" rev="terminology"
+              >SHOULD</term> start with the header "MODULE INCLUSIONS".</p>
+          <p outputclass="example">For
+            example:<codeblock>&lt;div>
   &lt;a:documentation>MODULE INCLUSIONS&lt;/a:documentation>
   &lt;include href="topicMod.rng"/>
   &lt;include href="highlightDomainMod.rng"/>
@@ -94,44 +111,43 @@
   &lt;include href="indexingDomainMod.rng"/>
   &lt;include href="hazardstatementDomainMod.rng"/>
 &lt;/div></codeblock></p>
-    </dd>
-   </dlentry>
-   <dlentry>
-    <dt>Override of "any" patterns</dt>
-    <dd>
-     <p>The "any" pattern is used as content for the <xmlelement>foreign</xmlelement>,
+        </dd>
+      </dlentry>
+      <dlentry>
+        <dt>Override of "any" patterns</dt>
+        <dd>
+          <p>The "any" pattern is used as content for the <xmlelement>foreign</xmlelement>,
               <xmlelement>unknown</xmlelement> and <xmlelement>required-cleanup</xmlelement>
             elements. The "any" pattern should accept any element with any content or attributes.
             The RELAX NG DTD compatibility processing rules require that any elements that match two
             or more patterns have consistent declarations for all attributes with respect to their
-            ID type. In DITA, <xmlelement>topic</xmlelement> and all specializations of
-              <xmlelement>topic</xmlelement>, <xmlelement>map</xmlelement> and all specializations
-            of <xmlelement>map</xmlelement>, <xmlelement>anchor</xmlelement> and all specializations
-            of <xmlelement>anchor</xmlelement> declare the <xmlatt>id</xmlatt> attribute as an XML
-            ID (datatype "ID"). This requires that shells override the "any" pattern to exclude
-            these element types from the pattern that matches any element name with any attributes
-            and any content, because this pattern will match the <xmlatt>id</xmlatt> attribute
-            without specifying that it is an XML ID, thus resulting in an ID type conflict. These
-            elements should be added explicitly to the choice group that defines the "any" pattern,
-            and this is done by contributing these elements to the "idElements" pattern. The set of
-            element types that have to be reflected in this pattern depends on the set of map or
-            topic types and domains integrated by the shell, but at a minimum, any topic types or
-            map types have to be listed. For maps, the <xmlelement>anchor</xmlelement> element and
-            any specializations of <xmlelement>anchor</xmlelement> have to be listed. In addition,
-            foreign vocabularies intregrated through specializations of
-              <xmlelement>foreign</xmlelement> may also define similar patterns that require the
-            same accommodation (see <xref href="foreigncontentspec.dita"/>).<draft-comment
-              author="Kristen Eberlein" time="15 February 2014">How do we want to markup a specific
-              pattern? <xmlelement>markupname</xmlelement> element with an
-                <xmlatt>outputclass</xmlatt> value?</draft-comment></p>
-     <p>The pattern "idElements" is defined in the <filepath>commonElementsMod.rng</filepath> module
-            as an empty pattern. Modules that define element types with <xmlatt>id</xmlatt>
+            ID type. In DITA, <xmlelement>topic</xmlelement>, <xmlelement>map</xmlelement>,
+              <xmlelement>anchor</xmlelement>, and all specializations of those element declare the
+              <xmlatt>id</xmlatt> attribute as an XML ID (datatype "ID"). This requires that shells
+            override the "any" pattern to exclude these element types from the pattern that matches
+            any element name with any attributes and any content, because this pattern will match
+            the <xmlatt>id</xmlatt> attribute without specifying that it is an XML ID, thus
+            resulting in an ID type conflict. These elements should be added explicitly to the
+            choice group that defines the "any" pattern, and this is done by contributing these
+            elements to the "idElements" pattern. The set of element types that have to be reflected
+            in this pattern depends on the set of map or topic types and domains integrated by the
+            shell, but at a minimum, any topic types or map types have to be listed. For maps, the
+              <xmlelement>anchor</xmlelement> element and any specializations of
+              <xmlelement>anchor</xmlelement> have to be listed. In addition, foreign vocabularies
+            intregrated through specializations of <xmlelement>foreign</xmlelement> may also define
+            similar patterns that require the same accommodation (see <xref
+              href="foreigncontentspec.dita"/>).<draft-comment author="Kristen Eberlein"
+              time="15 February 2014">How do we want to markup a specific pattern?
+                <xmlelement>markupname</xmlelement> element with an <xmlatt>outputclass</xmlatt>
+              value?</draft-comment></p>
+          <p>The pattern "idElements" is defined in the <filepath>commonElementsMod.rng</filepath>
+            module as an empty pattern. Modules that define element types with <xmlatt>id</xmlatt>
             attributes of type ID then contribute to this pattern (see <xref
               href="relax-ng-element-type-coding-requirements.dita"/>).</p>
-     <p>This section <term outputclass="RFC-2119" rev="terminology">SHOULD</term> start with the header "OVERRIDE OF
-      "any" PATTERNS".</p>
-     <p>The general structure of this pattern
-      is:<codeblock>&lt;div>
+          <p>This section <term outputclass="RFC-2119" rev="terminology">SHOULD</term> start with
+            the header "OVERRIDE OF "any" PATTERNS".</p>
+          <p>The general structure of this pattern
+            is:<codeblock>&lt;div>
   &lt;a:documentation>OVERRIDE OF "any" PATTERNS&lt;/a:documentation>
   &lt;define name="any">
     &lt;zeroOrMore>
@@ -155,17 +171,26 @@
     &lt;/zeroOrMore>
   &lt;/define>
 &lt;/div></codeblock></p>
-     <p>Where the <xmlelement>name</xmlelement> element within the <xmlelement>except</xmlelement>
-      element is repeated for each element type that is used from the document type shell that
-      defines the <xmlatt>id</xmlatt> attribute as type "ID".</p>
-    </dd>
-   </dlentry>
-  </dl>
-  <example>
-   <title>Example: Document type shell for a topic information type</title>
-   <p>The following example illustrates the RELAX NG markup used to construct a document type shell
-    for the strict task information type:</p>
-   <codeblock>&lt;?xml version="1.0" encoding="UTF-8"?>
+          <p>Where the <xmlelement>name</xmlelement> element within the
+              <xmlelement>except</xmlelement> element is repeated for each element type that is used
+            from the document type shell that defines the <xmlatt>id</xmlatt> attribute as type
+            "ID".</p>
+          <draft-comment author="Kristen Eberlein" time="6 April 2014">
+            <p>Comments from review #1: </p>
+            <p>"Eliot Kimber: "We may need to say something about providing for foreign domains,
+              which require you to include excusions for the namespaces used by those domains."</p>
+            <p>Rewrite suggested by Dick Hamilton: "Repeat the <xmlelement>name</xmlelement> element
+              within the <xmlelement>except</xmlelement> for each element type in the document type
+              shell that defines the @id attribute as type "ID".</p>
+          </draft-comment>
+        </dd>
+      </dlentry>
+    </dl>
+    <example>
+      <title>Example: Document type shell for a topic information type</title>
+      <p>The following example illustrates the RELAX NG markup used to construct a document type
+        shell for the strict task information type:</p>
+      <codeblock>&lt;?xml version="1.0" encoding="UTF-8"?>
 &lt;?xml-model href="../../../checkShell.sch" schematypens="http://purl.oclc.org/dsdl/schematron"?>
 &lt;!-- ============================================================= 
   MODULE:    DITA Task RNG
@@ -257,12 +282,12 @@
     &lt;/zeroOrMore>
   &lt;/define>
 &lt;/grammar></codeblock>
-  </example>
-  <example>
-   <title>Example: Document type shell for a map information type</title>
-   <p>The following example illustrates the RELAX NG markup used to construct a document type shell
-    for the base map information type:</p>
-   <codeblock>&lt;?xml version="1.0" encoding="UTF-8"?>
+    </example>
+    <example>
+      <title>Example: Document type shell for a map information type</title>
+      <p>The following example illustrates the RELAX NG markup used to construct a document type
+        shell for the base map information type:</p>
+      <codeblock>&lt;?xml version="1.0" encoding="UTF-8"?>
 &lt;?xml-model href="../../../checkShell.sch" schematypens="http://purl.oclc.org/dsdl/schematron"?>
 &lt;?xml-model href="../../vocabularyModuleDesc/rng/vocabularyModuleDesc.rng"
                          schematypens="http://relaxng.org/ns/structure/1.0"?>
@@ -385,6 +410,6 @@ ORIGINAL CREATION DATE:
   &lt;/div>
 &lt;/grammar>
           </codeblock>
-  </example>
- </conbody>
+    </example>
+  </conbody>
 </concept>
