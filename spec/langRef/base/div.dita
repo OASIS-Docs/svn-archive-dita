@@ -3,7 +3,7 @@
 <reference id="div" rev="DITA1.3 proposal-13023">
   <title><xmlelement>div</xmlelement></title>
   <shortdesc>The <xmlelement>div</xmlelement> element is used to organize subsets of content into
-    logical groups that are not intended or should not be contained as a topic. The
+    logical groups that are not intended to be or should not be contained as a topic. The
       <xmlelement>div</xmlelement> element is designed to be a grouping element; it does not imply
     any explicit semantics or contain an explicit title. This avoids enabling the creation of
     deeply-nested content that would otherwise be written as separate topics. Content that requires
@@ -26,29 +26,30 @@
     </section>
     <example id="example">
       <title>Example</title>
-      <p>In the following example, a <xmlelement>div</xmlelement> element is used to organize
-        several elements together so that they can be referenced by <xmlatt>conref</xmlatt> or
-          <xmlatt>conkeyref</xmlatt>:<codeblock>...
+      <fig id="fig_fcx_sbs_sn">
+        <title>Using <xmlelement>div</xmlelement> for grouping</title>
+        <p>In the following example, a <xmlelement>div</xmlelement> element is used to organize
+          several elements together so that they can be referenced by <xmlatt>conref</xmlatt> or
+            <xmlatt>conkeyref</xmlatt>:</p>
+        <codeblock>...
 &lt;div id="div-01">
  &lt;p>The first paragraph&lt;/p>
  &lt;p>The second paragraph&lt;/p>
  &lt;note>This is a note&lt;/note>
 &lt;/div>
-...</codeblock>Without
-        using a <xmlelement>div</xmlelement> element, the content could not be grouped for content
-        referencing since the start and end elements are of different types.</p>
-      <p>In the following example, <xmlelement>div</xmlelement> is used as the basis for
-        specializing a new element,
-        <xmlelement>pullquote</xmlelement>:<codeblock>&lt;!ENTITY % pullquote.content
+...</codeblock>
+        <p>Without using a <xmlelement>div</xmlelement> element, the content could not be grouped
+          for content referencing since the start and end elements are of different types.</p>
+      </fig>
+      <fig id="fig_svh_vbs_sn">
+        <title>Using <xmlelement>div</xmlelement> for specialization</title>
+        <p>In the following example, <xmlelement>div</xmlelement> is used as the basis for
+          specializing a new domain element, <xmlelement>pullquote</xmlelement>:</p>
+        <codeblock>&lt;!ENTITY % pullquote.content
   "(%div.cnt;)*"
 >
 &lt;!ENTITY % pullquote.attributes
-             "%id-atts;
-              %localization-atts;
-              base 
-                        CDATA 
-                                  #IMPLIED
-              %base-attribute-extensions;
+             "%univ-atts;
               outputclass 
                         CDATA 
                                   #IMPLIED"
@@ -56,10 +57,10 @@
 &lt;!ELEMENT pullquote    %pullquote.content;>
 &lt;!ATTLIST pullquote    %pullquote.attributes;>
 
-&lt;!ATTLIST pullquote      %global-atts;  class CDATA "+ topic/div d4p-pubcontent-d/pullquote "></codeblock></p>
-      <p>Instances of <xmlelement>pullquote</xmlelement> could then be used in both
-          <xmlelement>body</xmlelement> and <xmlelement>section</xmlelement>
-        contexts:<codeblock>&lt;article id="article-01">
+&lt;!ATTLIST pullquote      %global-atts;  class CDATA "+ topic/div pubcontent-d/pullquote "></codeblock>
+        <p>Instances of <xmlelement>pullquote</xmlelement> could then be used in both
+            <xmlelement>body</xmlelement> and <xmlelement>section</xmlelement> contexts:</p>
+        <codeblock>&lt;topic id="article-01">
   &lt;title>My Article&lt;/title>
   &lt;body>
     &lt;p>Something pithy someone said&lt;/p>
@@ -71,7 +72,8 @@
       &lt;!-- ... -->
     &lt;/section>
   &lt;/body>
-&lt;/article></codeblock></p>
+&lt;/topic></codeblock>
+      </fig>
     </example>
     <section id="attributes">
       <title>Attributes</title>
