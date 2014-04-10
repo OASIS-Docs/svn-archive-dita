@@ -50,12 +50,37 @@
             directly in the <xmlelement>navtitle</xmlelement> or <xmlelement>title</xmlelement>
             element within <xmlelement>topicmeta</xmlelement> or as a child of
               <xmlelement>topicmeta</xmlelement>.</li>
-          <li>For definition list items, the <xmlelement>sort-as</xmlelement> element should be
-            included in the <xmlelement>dt</xmlelement> element.</li>
+          <li>For definition list items, include the <xmlelement>sort-as</xmlelement> element in the
+              <xmlelement>dt</xmlelement> element.</li>
         </ul></p>
       <p>Processors <term outputclass="RFC-2119" rev="terminology">SHOULD</term> expect to encounter
           <xmlelement>sort-as</xmlelement> elements in the above locations and process them
         correctly, including the following considerations and precedence rules:</p>
+      <draft-comment author="robander" time="9 April 2014">Adding in some discussion from phase1
+        review, for potential consideration in later editing. Comments from Dick Hamilton:<lq>
+          <p id="w40aaa">It seems to me that processors MUST expect to encounter &lt;sort-as&gt;
+            elements. Maybe it's okay to say that processors SHOULD be able to process them
+            correctly, but given the statement after the list that "processors that sort the
+            containing element MUST construct ...," I'm not sure that's safe. </p>
+          <p id="w40aab2">Bottom line is that I don't see why processors shouldn't be required to
+            handle this element as specified.</p>
+        </lq><p>Comment from Kris Eberlein: "Point for TC to consider before changing the normative
+          language."</p><p>Comments from Robert Anderson: <lq>
+            <p id="w3aaa">I'm not sure this is a MUST. Odd reasoning: in general, compliant
+              processors must expect to encounter all elements, and that doesn't need to be said.
+              This is an element that will <i id="w3aaab1">very often</i> make both authors and
+              implementers say "why the heck is this available here?" If we say that they MUST
+              support in all of these locations, that would imply to me that processors MUST support
+              sorting of all of those elements, which may not make sense for a given processor. For
+              example, I don't think that a DITA editor or rendering tool MUST support sorting of
+              definition lists, which means we cannot say that processors MUST support the element
+              inside of definition lists according to the following rules. </p>
+            <p id="w3aab2">Similarly, the text you've quoted after the list has a major caveat in
+              the "processors that sort" phrase -- if you sort, you MUST use the sort order, but if
+              you don't, then this doesn't apply and you are still compliant. </p>
+            <p>This isn't to say the current (complete) wording is perfect, just that I don't think
+              this is a MUST.</p>
+          </lq></p></draft-comment>
       <ul>
         <li>A <xmlelement>sort-as</xmlelement> element that is specified in a title takes precedence
           over a <xmlelement>sort-as</xmlelement> element that is specified as a child of the topic
