@@ -2,7 +2,7 @@
 <!DOCTYPE concept PUBLIC "-//OASIS//DTD DITA Concept//EN"
  "concept.dtd">
 <concept id="domainsatt" xml:lang="en-us">
-<title>Domain usage declaration (the <xmlatt>domains</xmlatt> attribute)</title>
+<title><xmlatt>domains</xmlatt> attribute</title>
 <shortdesc rev="DITA1.3 proposal-13121">Structural types <term outputclass="RFC-2119"
       rev="terminology">MUST</term> declare the domain vocabulary modules and constraint modules
     that they use, as well as any dependencies that they have on elements from other (non-ancestor)
@@ -17,6 +17,16 @@
       >Each structural, element, and attribute domain defines its module ancestry as a parenthesized sequence of space-separated module names from root module to provided module. </p>
     <p
       >For element domains, the group syntax is:<codeblock> '(', <varname>modulename</varname>, (' ', <varname>modulename</varname>)+, ')'</codeblock></p>
+    <draft-comment author="Kristen Eberlein" time="8 April 2014">
+      <p>Jarno Elovirta made the following comment in review #1; neither Robert nor I knew what to
+        make of it:</p>
+      <p>This needs to contain reuse. If domain comes before structural reuse, then:</p>
+      <p>'(', modulename, (' ', modulename)+, ('+', domain-or-attribute-reuse-modulename)*('++',
+        structural-reuse-modulename)*,')'</p>
+      <p>If unordered, then:</p>
+      <p>'(', modulename, (' ', modulename)+, (('+', domain-or-attribute-reuse-modulename) | ('++',
+        structural-reuse-modulename))*,')'</p>
+    </draft-comment>
     <p>For attribute domains, the group syntax
       is:<codeblock> 'a(', <varname>attname</varname>, (' ', <varname>attname</varname>)+, ')'</codeblock>The
       module ancestry specifications are added to the effective value of the
