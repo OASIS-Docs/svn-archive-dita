@@ -12,7 +12,8 @@
             rest of the topic only applies if strict validation is turned on."</draft-comment>
 <p>Each constraint that is integrated into a DITA document type <term outputclass="RFC-2119"
                 rev="terminology">MUST</term> be declared in the <xmlatt>domains</xmlatt> attribute
-            for each structural type that is integrated into the document type. </p>
+            for each structural type that is integrated into the document type.
+            <!--[Eberlein: 16 April 2014]: The reason for this normative statement is that if the constraint is not part of the domains contribution, processors cannot recognize the constraint during conref processing.--></p>
 <p>A constraint module can define any of the following types of constraint:</p>
 <dl><dlentry>
 <dt>Restriction of content model for an element</dt>
@@ -66,18 +67,18 @@
             specified directly in the document type shell.</p>
         <draft-comment author="Kristen Eberlein" time="26 March 2014">Eric Sirois, is the above
             statement correct for XSDs?</draft-comment>
-<p>There <term outputclass="RFC-2119" rev="terminology">MAY</term> be at most one constraint module that defines the
-            content model for a given element type that is included in a given
-            <!--concrete -->document type. This means that constraints for the same element type
-            that is defined in two different constraint modules cannot be aggregated together. In
-            that case, a new constraint module must be created that reflects the aggregation of the
-            two original constraints.</p>
+<p>There can be at most one constraint module that defines the content model for a given element
+            type that is included in a given <!--concrete -->document type. This means that
+            constraints for the same element type that is defined in two different constraint
+            modules cannot be aggregated together. In that case, a new constraint module must be
+            created that reflects the aggregation of the two original constraints.</p>
+        <draft-comment author="Kristen Eberlein" time="16 April 2014">The above paragraph is
+            difficult to read. It can -- and should -- be simplified.</draft-comment>
 <section>       <title>Constraint rules</title>       <p>Constraint modules <term outputclass="RFC-2119" rev="terminology">MUST</term> conform to the following
                 requirements:</p> 
      <ul>
-<li>Designers <term outputclass="RFC-2119" rev="terminology">MUST</term> implement constrained content models for
-                    element types that are more restrictive than the unconstrained content models
-                    for the same element types.</li>
+<li>Designers must implement constrained content models for element types that are more restrictive
+                    than the unconstrained content models for the same element types.</li>
 <li>The content model and attributes of one element type can be constrained only by one constraint
                     module included in a document type shell. </li>
 <li>The list of extension element types provided by a domain module can be constrained only by one
