@@ -22,16 +22,17 @@ topicref?</draft-comment><draft-comment>Included the following response
 from Erik Hennum. I feel that this list of precedence rules could
 be located in a better spot - suggestions?</draft-comment><draft-comment>Moved
 here from defaultSubject topic</draft-comment>-->
-      <p>Default values in the scheme (specified by <xmlelement>defaultSubject</xmlelement>) apply
-        only if the XML DTD / schema or instance doesn't specify a value in some other way. The
-        precedence of the different methods of setting a value is:<ol>
-          <li>An explicit value in the element instance</li>
-          <li>A default value in the DTD or XML Schema</li>
-          <li>Cascaded values within the document</li>
-          <li>Cascades from a higher level document to this document</li>
-          <li>A default controlled value for a scheme</li>
-          <li>Values in processing rules</li>
-        </ol></p>
+      <p>Default values in the scheme (as specified by the <xmlelement>defaultSubject</xmlelement>
+        element) apply only if the XML grammar does not specify a value in another way. The
+        precedence of the different methods of setting a value is:</p>
+      <ol>
+        <li>An explicit value in the element instance</li>
+        <li>A default value in the XML grammar</li>
+        <li>Cascaded values within the document</li>
+        <li>Cascades from a higher level document to this document</li>
+        <li>A default controlled value for a scheme</li>
+        <li>Values in processing rules</li>
+      </ol>
     </section>
     <section conref="../../common/commonNavLibraryTable.dita#contentmodel-subjectScheme/contains"
       id="contains" otherprops="contains">
@@ -73,10 +74,14 @@ here from defaultSubject topic</draft-comment>-->
         scheme should give a warning. As a result, the values could be used in this way:
         <codeblock>&lt;p platform="linux">You must set up a cron job to ...&lt;/p>
 &lt;p platform="redhat">To set up the cron job, ...&lt;/p></codeblock></p>
-      <p>Processors should be aware of hierarchies of attributes defined in subject scheme maps, and
-        process them differently than they might if the attributes were not defined in a hierarchy.
-        Using the values "linux" and "redhat" from the scheme above, where the subject "linux" is a
-        container for the subject "redhat", filtering and flagging operate as follows:<table>
+      <draft-comment author="Kristen Eberlein" time="16 April 2014">The normative statement below
+        needs to be placed in the main body of the topic -- or in the architectural
+        spec.</draft-comment>
+      <p>Processors <term outputclass="RFC-2119">SHOULD</term> be aware of hierarchies of attributes
+        defined in subject scheme maps, and process them differently than they might if the
+        attributes were not defined in a hierarchy. Using the values "linux" and "redhat" from the
+        scheme above, where the subject "linux" is a container for the subject "redhat", filtering
+        and flagging operate as follows:<table>
           <title>How to evaluate subjects in a hierarchy</title>
           <tgroup cols="4">
             <colspec colname="col1"/>
@@ -211,7 +216,7 @@ content because RedHat is a special kind of Linux.</li>
         attribute</title>
       <p>The ability to have a hierarchy of types used for filtering and flagging is especially
         useful for the <xmlatt>deliveryTarget</xmlatt> attribute. A department producing EPUBs might
-        need to distinguish between many variants -- EPUB, EPUB2, EPUB3, Amazon Kindle format, EPUBs
+        need to distinguish between many variants -- EPUB, EPUB2, EPUB3, Kindle format, EPUBs
         optimized for specific readers, and more -- while a sister department producing more
         traditional, print-focused output might need to exclude content with an EPUB focus.</p>
       <p>The following subject scheme map provides a possible set of values for the
