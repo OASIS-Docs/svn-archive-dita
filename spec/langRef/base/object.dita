@@ -146,11 +146,11 @@ flash/swflash.cab#version=6,0,0,0"
    <dl>
                 <dlentry>
                     <dt><xmlatt>archive</xmlatt></dt>
-                    <dd>Specifies a space-separated list of URLs indicating resources needed by the
-                        object. These resources may include those URLs specified by the
+                    <dd>Specifies a space-separated list of URIs indicating resources needed by the
+                        object. These resources may include those URIs specified by the
                             <xmlatt>classid</xmlatt> and <xmlatt>data</xmlatt> attributes.
                         Preloading these resources usually results in faster loadtimes for objects.
-                        The URLs in the list should be relative to the URL specified in the
+                        The URIs in the list should be relative to the URI specified in the
                             <xmlatt>codebase</xmlatt> attribute. <ph
                             conref="../../common/conref-attribute.dita#conref-attribute/define-CDATA"
                         /></dd>
@@ -160,18 +160,15 @@ flash/swflash.cab#version=6,0,0,0"
      <dd>Key references to one or more archives, as for <xmlatt>archive</xmlatt>. The value is a
                         space-separated list of key names. Each resolvable key reference is treated
                         as a URI as though it had been specified on the <xmlatt>archive</xmlatt>
-                        attribute. If the <xmlatt>archivekeyrefs</xmlatt> attribute is specified and
-                        at least one key listed in the <xmlatt>archivekeyrefs</xmlatt> value is
-                        resolved to a URI, then the <xmlatt>archive</xmlatt> attribute is ignored,
-                        if specified. If none of the keys specified in
-                            <xmlatt>archivekeyrefs</xmlatt> can be resolved to a URI, then the value
-                        of <xmlatt>archive</xmlatt> is used, if present. <ph
+                        attribute. When specified, and at least one key name is resolvable, the
+                        key-provided archive list is used. If <xmlatt>archive</xmlatt> is specified,
+                        it is used as a fallback when no key names can be resolved to a URI.  <ph
                             conref="../../common/conref-attribute.dita#conref-attribute/define-CDATA"
                         /></dd>
     </dlentry>
                 <dlentry>
                     <dt><xmlatt>classid</xmlatt></dt>
-                    <dd>Contains a URL that specifies the location of an object&apos;s
+                    <dd>Contains a URI that specifies the location of an object&apos;s
                         implementation. It can be used together with the <xmlatt>data</xmlatt>
                         attribute which is specified relative to the value of the
                             <xmlatt>codebase</xmlatt> attribute. <ph
@@ -180,37 +177,38 @@ flash/swflash.cab#version=6,0,0,0"
                 </dlentry>
     <dlentry rev="DITA1.3 proposal-13104">
      <dt><xmlatt>classidkeyref</xmlatt></dt>
-     <dd>Key reference to the URI for the object's class, as for <xmlatt>classid</xmlatt>. When
-                        specified, and the key is resolvable, the key-provided class ID URI is used.
-                        If <xmlatt>classid</xmlatt> is specified, it is used as a fallback if the
-                        key cannot be resolved to a URI. <ph
+     <dd>Key reference to the URI that specifies the location of an object's implementation, as for
+                            <xmlatt>classid</xmlatt>. When specified, and the key is resolvable, the
+                        key-provided class ID URI is used. If <xmlatt>classid</xmlatt> is specified,
+                        it is used as a fallback when the key cannot be resolved to a URI. <ph
                             conref="../../common/conref-attribute.dita#conref-attribute/define-CDATA"
                         /></dd>
     </dlentry>
                 <dlentry>
                     <dt><xmlatt>codebase</xmlatt></dt>
-                    <dd>Specifies the base path (a URL) used for resolving the URL values given for
+                    <dd>Specifies the base URI used for resolving the relative URI values given for
                             <xmlatt>classid</xmlatt>, <xmlatt>data</xmlatt>, and
                             <xmlatt>archive</xmlatt> attributes. If <xmlatt>codebase</xmlatt> is not
-                        set, the default is the base URL of the current document. <ph
+                        set, the default is the base URI of the current element. <ph
                             conref="../../common/conref-attribute.dita#conref-attribute/define-CDATA"
                         /></dd>
                 </dlentry>
     <dlentry rev="DITA1.3 proposal-13104">
      <dt><xmlatt>codebasekeyref</xmlatt></dt>
-     <dd>Key reference to the code base URI, as for <xmlatt>codebase</xmlatt>. When specified, and
-                        the key is resolvable, the key-provided code base URI is used. If
-                            <xmlatt>codebase</xmlatt> is specified, it is used as a fallback if the
-                        key cannot be resolved to a URI. If no URI results from processing
-                            <xmlatt>codebasekeyref</xmlatt> and <xmlatt>codebase</xmlatt> is not
-                        specified, the default is the base URL of the current element. <ph
+     <dd>Key reference to the base URI used for resolving other attributes, as for
+                            <xmlatt>codebase</xmlatt>. When specified, and the key is resolvable,
+                        the key-provided code base URI is used. If <xmlatt>codebase</xmlatt> is
+                        specified, it is used as a fallback if the key cannot be resolved to a URI.
+                        If no URI results from processing <xmlatt>codebasekeyref</xmlatt> and
+                            <xmlatt>codebase</xmlatt> is not specified, the default is the base URL
+                        of the current element. <ph
                             conref="../../common/conref-attribute.dita#conref-attribute/define-CDATA"
                         /></dd>
     </dlentry>
                 <dlentry>
                     <dt><xmlatt>data</xmlatt></dt>
                     <dd>Contains a reference to the location of an object&apos;s data. If this
-                        attribute is a URL, it is specified relative to the value of the
+                        attribute is a relative URL, it is specified relative to the value of the
                             <xmlatt>codebase</xmlatt> attribute. If this attribute is set, the
                             <xmlatt>type</xmlatt> attribute should also be set. <ph
                             conref="../../common/conref-attribute.dita#conref-attribute/define-CDATA"
@@ -218,12 +216,21 @@ flash/swflash.cab#version=6,0,0,0"
                 </dlentry>
     <dlentry rev="DITA1.3 proposal-13104">
      <dt><xmlatt>datakeyref</xmlatt></dt>
-     <dd>Key reference to the data for the object, as for <xmlatt>data</xmlatt>. When specified and
-                        the key is resolvable, the key-provided URI is used. If
-                            <xmlatt>data</xmlatt> is specified, it is used as a fallback if the key
-                        cannot be resolved to a resource. A key that has no associated resource,
+     <dd>Key reference to the location of an object's data, as for <xmlatt>data</xmlatt>. When
+                        specified and the key is resolvable, the key-provided URI is used. If
+                            <xmlatt>data</xmlatt> is specified, it is used as a fallback when the
+                        key cannot be resolved to a resource. A key that has no associated resource,
                         only link text, is considered to be unresolved for the purpose of the
-                            <xmlatt>datakeyref</xmlatt> element. <ph
+                            <xmlatt>datakeyref</xmlatt> attribute. <draft-comment author="robander"
+                            time="17 April 2014">I'm not sure this is correct - original text was
+                            unclear (referred to @datakeyref element). Need Eliot to weigh in on
+                            which of these is correct when the key has link text and no URI:<ol>
+                                <li>Is that a way of setting an empty value -- meaning the *object
+                                    element* has no target? In other words, empty string overrides
+                                    anything on @data?</li>
+                                <li>Or was the intent that this *attribute* has no target, thus it's
+                                    not resolveable, thus @value is used?</li>
+                            </ol></draft-comment><ph
                             conref="../../common/conref-attribute.dita#conref-attribute/define-CDATA"
                         /></dd>
     </dlentry>
@@ -244,11 +251,8 @@ flash/swflash.cab#version=6,0,0,0"
                             conref="../../common/conref-attribute.dita#conref-attribute/nonstandard-type"/>
                         <ph rev="DITA1.3 proposal-13104">If <xmlatt>type</xmlatt> is not specified,
                             the effective type value for the key named by the
-                                <xmlatt>datakeyref</xmlatt> attribute is used as the data's type
-                                value.<draft-comment author="robander" time="12 February 2014"
-                                >Updating for XML domain, unsure if this should end with "...is used
-                                as the <xmlatt>data</xmlatt> attribute's type
-                                value."</draft-comment></ph></dd>
+                                <xmlatt>datakeyref</xmlatt> attribute is used as the this
+                            attribute's value.</ph></dd>
                 </dlentry>
                 <dlentry>
                     <dt><xmlatt>standby</xmlatt></dt>

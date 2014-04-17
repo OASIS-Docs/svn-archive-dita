@@ -97,10 +97,18 @@ topic/param </p></section>
               <li>When the key specified by <xmlatt>keyref</xmlatt> is resolvable and has an
                 associated URI, that URI is used as the value of this element (overriding
                   <xmlatt>value</xmlatt>, if that is specified).</li>
-              <li>When the key specified by <xmlatt>keyref</xmlatt> is resolvable and  has no
-                associated resource (only link text), the <xmlelement>param</xmlelement> element is
-                considered to have no target. If <xmlatt>value</xmlatt> is specified, it is
-                ignored.</li>
+              <li>When the key specified by <xmlatt>keyref</xmlatt> is resolvable and has no
+                associated resource (only link text), the <xmlelement>keyref</xmlelement> attribute
+                is considered to be unresolvable for this element. If <xmlatt>value</xmlatt> is
+                specified, it is used as fallback.<draft-comment author="robander"
+                  time="17 April 2014">I'm not sure this is correct - original text was unclear
+                  (said the @keyref element was unresolvable). Need Eliot to weigh in on which of
+                  these is correct when the key has link text and no URI:<ol>
+                    <li>Is that a way of setting an empty value -- meaning the *param element* has
+                      no target? In other words, empty string overrides anything on @value?</li>
+                    <li>Or was the intent that this *attribute* has no target, thus it's not
+                      resolveable, thus @value is used?</li>
+                  </ol></draft-comment></li>
               <li>When the key specified by <xmlatt>keyref</xmlatt> is not resolvable, the value of
                 the <xmlatt>value</xmlatt> attribute is used as a fallback target for the
                   <xmlelement>param</xmlelement> element.</li>
