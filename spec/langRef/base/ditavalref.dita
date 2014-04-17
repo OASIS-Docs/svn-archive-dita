@@ -3,8 +3,8 @@
 <!DOCTYPE reference PUBLIC "-//OASIS//DTD DITA Reference//EN" "reference.dtd">
 <reference id="ditavalref" xml:lang="en-us" rev="DITA1.3 proposal-13059a">
   <title><xmlelement>ditavalref</xmlelement></title>
-  <shortdesc>The <xmlelement>ditavalref</xmlelement> element references a DITAVAL document in order
-    to specify filter conditions that can be used to process a subset of the map content. Other
+  <shortdesc>The <xmlelement>ditavalref</xmlelement> element references a DITAVAL document that
+    specifies filter conditions that can be used to process a subset of the map content. Other
     DITAVAL-reference domain elements can be used to imply multiple copies of the map branch that
     contains them and so apply a different set of conditions to each copy.</shortdesc>
   <prolog>
@@ -25,7 +25,11 @@
         the referenced DITAVAL document are used to filter the elements in the branch. The branch
         includes the parent element that contains the <xmlelement>ditavalref</xmlelement> element,
         any child elements, and all resources that are referenced by the parent element or its
-        children. In the simple case, a map can use <xmlelement>ditavalref</xmlelement> as
+        children. While there is no technical restriction that forces
+          <xmlelement>ditavalref</xmlelement> to appear before peer topic references, placing them
+        first is considered a best practice and all examples in the specification will use this
+        convention.</p>
+      <p>In the simple case, a map can use <xmlelement>ditavalref</xmlelement> as
         follows:<codeblock>&lt;map>
   &lt;topicref href="sampleBranch.dita" audience="admin">
     &lt;topicmeta>
@@ -69,6 +73,12 @@
     &lt;!-- Other topicrefs -->
   &lt;/topicref>
 &lt;/topicref></codeblock></p>
+      <p>If a <xmlelement>ditavalref</xmlelement> element is used that does not specify the
+          <xmlatt>href</xmlatt> attribute, the element is still processed but no additional
+        filtering is applied. This can be used to create an unfiltered copy of a map branch
+        alongside other filtered copies; other aspects of the <xmlelement>ditavalref</xmlelement>
+        (such as any specified key scope or modified resource name) will still be applied to the
+        branch.</p>
     </section>
     <section id="limitations">
       <title>Limitations</title>
@@ -111,22 +121,21 @@
     <section id="attributes">
       <title>Attributes</title>
       <p>The following attributes are available on this element: <xref
-          href="../attributes/universalAttributes.dita"/>, <xref
-          href="../attributes/thekeysattribute.dita"><xmlatt>keys</xmlatt></xref>, <xref
-          href="../attributes/thekeyrefattribute.dita"><xmlatt>keyref</xmlatt></xref>, and the
-        attributes defined below.</p>
+          href="../attributes/universalAttributes.dita"/> and the attributes defined below.</p>
       <dl>
         <dlentry>
           <dt id="ditavalref-href"><xmlatt>href</xmlatt></dt>
-          <dd>Provides a reference to a DITAVAL document. See <xref
+          <dd>Provides a reference to a DITAVAL document. If the <xmlatt>href</xmlatt> attribute is
+            unspecified, this <xmlelement>ditavalref</xmlelement> will not result in any new
+            filtering behavior, but other aspects of the element are still evaluated. See <xref
               href="../attributes/thehrefattribute.dita"/> for general information on the format and
             processing implications of the <xmlatt>href</xmlatt> attribute.</dd>
         </dlentry>
         <dlentry>
           <dt id="ditavalref-format"><xmlatt>format</xmlatt></dt>
-          <dd>Format of the target document, which should be a DITAVAL document. The default value
-            for this element is "ditaval". See <xref href="../attributes/theformatattribute.dita"/>
-            for more information.</dd>
+          <dd>Format of the target document, which <term rev="terminology" outputclass="RFC-2119"
+              >MUST</term> be a DITAVAL document. The default value for this element is "ditaval".
+            See <xref href="../attributes/theformatattribute.dita"/> for more information.</dd>
         </dlentry>
         <dlentry>
           <dt id="ditavalref-processing-role"><xmlatt>processing-role</xmlatt></dt>
