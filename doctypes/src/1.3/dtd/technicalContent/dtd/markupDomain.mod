@@ -26,7 +26,7 @@
                           CDATA
                                     #IMPLIED"
 >
-<!--                    LONG NAME: Markupname                      -->
+<!--                    LONG NAME: Markup name                     -->
 <!ENTITY % markupname.content
                        "(#PCDATA |
                          %text; |

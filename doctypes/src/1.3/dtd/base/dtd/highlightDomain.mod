@@ -112,7 +112,7 @@
                           CDATA
                                     #IMPLIED"
 >
-<!--                    LONG NAME: Teletype (monospaced)           -->
+<!--                    LONG NAME: Line through                    -->
 <!ENTITY % line-through.content
                        "(#PCDATA |
                          %basic.ph; |
@@ -137,7 +137,7 @@
                           CDATA
                                     #IMPLIED"
 >
-<!--                    LONG NAME: Teletype (monospaced)           -->
+<!--                    LONG NAME: Overline                        -->
 <!ENTITY % overline.content
                        "(#PCDATA |
                          %basic.ph; |

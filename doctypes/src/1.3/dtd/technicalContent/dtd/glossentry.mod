@@ -358,7 +358,7 @@
 <!ENTITY % glossProperty.attributes
               "%data-element-atts;"
 >
-<!--                    LONG NAME: Glossary Status                 -->
+<!--                    LONG NAME: Glossary property               -->
 <!ENTITY % glossProperty.content
                        "(%data.cnt;)*"
 >

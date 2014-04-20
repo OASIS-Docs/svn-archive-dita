@@ -128,7 +128,7 @@
                           CDATA
                                     #IMPLIED"
 >
-<!--                    LONG NAME: Prerequisites                   -->
+<!--                    LONG NAME: Cause                           -->
 <!ENTITY % cause.content
                        "(%section.blocks.only.cnt;)?"
 >
@@ -148,7 +148,7 @@
                           CDATA
                                     #IMPLIED"
 >
-<!--                    LONG NAME: Prerequisites                   -->
+<!--                    LONG NAME: Condition                       -->
 <!ENTITY % condition.content
                        "(%section.blocks.only.cnt;)?"
 >
@@ -168,7 +168,7 @@
                           CDATA
                                     #IMPLIED"
 >
-<!--                    LONG NAME: Prerequisites                   -->
+<!--                    LONG NAME: Remedy                          -->
 <!ENTITY % remedy.content
                        "((%responsibleParty;)?,
                          (%steps; |
@@ -190,7 +190,7 @@
                           CDATA
                                     #IMPLIED"
 >
-<!--                    LONG NAME: Prerequisites                   -->
+<!--                    LONG NAME: Responsible Party               -->
 <!ENTITY % responsibleParty.content
                        "(%para.cnt;)*"
 >
@@ -210,7 +210,7 @@
                           CDATA
                                     #IMPLIED"
 >
-<!--                    LONG NAME: Prerequisites                   -->
+<!--                    LONG NAME: Trouble Solution                -->
 <!ENTITY % troubleSolution.content
                        "((%cause;)*,
                          (%remedy;)*)"

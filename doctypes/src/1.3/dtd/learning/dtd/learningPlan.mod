@@ -421,7 +421,7 @@
                           CDATA
                                     #IMPLIED"
 >
-<!--                    LONG NAME: Plan rerequisites               -->
+<!--                    LONG NAME: Plan prerequisites              -->
 <!ENTITY % lcPlanPrereqs.content
                        "((%title;)?,
                          (%fig.cnt;)*)"

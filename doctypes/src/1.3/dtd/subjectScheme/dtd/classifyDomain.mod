@@ -471,7 +471,7 @@
               "%univ-atts;
                %topicref-atts;"
 >
-<!--                    LONG NAME: SubjectCell                     -->
+<!--                    LONG NAME: Topic Subject Cell              -->
 <!ENTITY % subjectCell.content
                        "(%data.elements.incl; |
                          %subjectref; |

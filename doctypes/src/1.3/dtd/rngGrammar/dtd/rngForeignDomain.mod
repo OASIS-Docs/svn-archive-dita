@@ -23,7 +23,7 @@
                           CDATA
                                     #IMPLIED"
 >
-<!--                    LONG NAME: Bold                            -->
+<!--                    LONG NAME: RELAX NG grammar                -->
 <!ENTITY % rng_grammar.content
                        "(rng:element rng:attribute  |
                           rng:group  |

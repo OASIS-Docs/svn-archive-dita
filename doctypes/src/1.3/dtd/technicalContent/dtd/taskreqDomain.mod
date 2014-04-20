@@ -286,7 +286,7 @@
                           CDATA
                                     #IMPLIED"
 >
-<!--                    LONG NAME: Esttime                         -->
+<!--                    LONG NAME: Estimated Time                  -->
 <!ENTITY % esttime.content
                        "(%listitem.cnt;)*"
 >

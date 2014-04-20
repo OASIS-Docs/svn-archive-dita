@@ -264,7 +264,7 @@
                           CDATA
                                     #IMPLIED"
 >
-<!--                    LONG NAME: Unordered                       -->
+<!--                    LONG NAME: Unordered steps                 -->
 <!ENTITY % steps-unordered.content
                        "((%data; |
                           %data-about;)*,

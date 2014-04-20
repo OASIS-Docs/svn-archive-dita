@@ -379,7 +379,7 @@
                           CDATA
                                     #IMPLIED"
 >
-<!--                    LONG NAME: Delim                           -->
+<!--                    LONG NAME: Delimiter                       -->
 <!ENTITY % delim.content
                        "(%words.cnt;)*"
 >
@@ -875,7 +875,7 @@
                           CDATA
                                     #IMPLIED"
 >
-<!--                    LONG NAME: Repsep                          -->
+<!--                    LONG NAME: Repeat Separator                -->
 <!ENTITY % repsep.content
                        "(%words.cnt;)*"
 >
@@ -909,7 +909,7 @@
                           CDATA
                                     #IMPLIED"
 >
-<!--                    LONG NAME: Kwd                             -->
+<!--                    LONG NAME: Syntax Keyword                  -->
 <!ENTITY % kwd.content
                        "(#PCDATA |
                          %text;)*"

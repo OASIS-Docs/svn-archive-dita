@@ -137,7 +137,7 @@
 <!ENTITY % namedetails.attributes
               "%data-element-atts;"
 >
-<!--                    LONG NAME: Author Information              -->
+<!--                    LONG NAME: Name Details                    -->
 <!ENTITY % namedetails.content
                        "(%organizationnamedetails; |
                          %personname;)*"
