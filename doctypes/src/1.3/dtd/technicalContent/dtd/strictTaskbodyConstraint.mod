@@ -41,10 +41,6 @@
 <!-- ============================================================= -->
 
 
-<!ENTITY % topic-def
-  SYSTEM "topic.mod"
->%topic-def;
-
 <!ENTITY % task-def
   SYSTEM "task.mod"
 >%task-def;

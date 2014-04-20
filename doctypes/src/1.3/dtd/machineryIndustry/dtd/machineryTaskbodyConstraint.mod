@@ -45,10 +45,6 @@
   SYSTEM "task.mod"
 >%task-def;
 
-<!ENTITY % topic-def
-  SYSTEM "topic.mod"
->%topic-def;
-
 <!-- ============================================================= -->
 <!--             SPECIALIZATION ATTRIBUTE DECLARATIONS             -->
 <!-- ============================================================= -->

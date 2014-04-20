@@ -38,8 +38,7 @@
                        "(#PCDATA |
                          %draft-comment; |
                          %required-cleanup; |
-                         %text; |
-                         %tm;)*"
+                         %text;)*"
 >
 <!ENTITY % numcharref.attributes
               "%univ-atts;
@@ -62,8 +61,7 @@
                        "(#PCDATA |
                          %draft-comment; |
                          %required-cleanup; |
-                         %text; |
-                         %tm;)*"
+                         %text;)*"
 >
 <!ENTITY % parameterentity.attributes
               "%univ-atts;
@@ -86,8 +84,7 @@
                        "(#PCDATA |
                          %draft-comment; |
                          %required-cleanup; |
-                         %text; |
-                         %tm;)*"
+                         %text;)*"
 >
 <!ENTITY % textentity.attributes
               "%univ-atts;
@@ -110,8 +107,7 @@
                        "(#PCDATA |
                          %draft-comment; |
                          %required-cleanup; |
-                         %text; |
-                         %tm;)*"
+                         %text;)*"
 >
 <!ENTITY % xmlatt.attributes
               "%univ-atts;
@@ -134,8 +130,7 @@
                        "(#PCDATA |
                          %draft-comment; |
                          %required-cleanup; |
-                         %text; |
-                         %tm;)*"
+                         %text;)*"
 >
 <!ENTITY % xmlelement.attributes
               "%univ-atts;
@@ -158,8 +153,7 @@
                        "(#PCDATA |
                          %draft-comment; |
                          %required-cleanup; |
-                         %text; |
-                         %tm;)*"
+                         %text;)*"
 >
 <!ENTITY % xmlnsname.attributes
               "%univ-atts;
@@ -182,8 +176,7 @@
                        "(#PCDATA |
                          %draft-comment; |
                          %required-cleanup; |
-                         %text; |
-                         %tm;)*"
+                         %text;)*"
 >
 <!ENTITY % xmlpi.attributes
               "%univ-atts;

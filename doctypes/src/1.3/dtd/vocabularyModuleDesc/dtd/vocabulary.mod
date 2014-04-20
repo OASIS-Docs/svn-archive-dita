@@ -179,12 +179,12 @@
 >
 <!--                    LONG NAME: Module and Shell Public IDs     -->
 <!ENTITY % modulePublicIds.content
-                       "(%dtdMod; |
-                         (%dtdEnt;)? |
-                         %rncMod; |
-                         %rngMod; |
-                         %xsdMod; |
-                         (%xsdGrp;)?)*"
+                       "((%dtdMod;)+ |
+                         (%dtdEnt;)* |
+                         (%rncMod;)+ |
+                         (%rngMod;)+ |
+                         (%xsdMod;)+ |
+                         (%xsdGrp;)*)*"
 >
 <!ELEMENT  dita:modulePublicIds %modulePublicIds.content;>
 

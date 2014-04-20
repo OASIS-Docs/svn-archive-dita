@@ -17,6 +17,8 @@
                        "equation-inline"                             >
 <!ENTITY % equation-block
                        "equation-block"                              >
+<!ENTITY % equation-number
+                       "equation-number"                             >
 <!ENTITY % equation-figure
                        "equation-figure"                             >
 
@@ -55,7 +57,8 @@
 >
 <!--                    LONG NAME: Block equation                  -->
 <!ENTITY % equation-block.content
-                       "(%equation.cnt;)*"
+                       "(%equation.cnt; |
+                         %equation-number;)*"
 >
 <!ENTITY % equation-block.attributes
               "%univ-atts;
@@ -65,6 +68,28 @@
 >
 <!ELEMENT  equation-block %equation-block.content;>
 <!ATTLIST  equation-block %equation-block.attributes;>
+
+
+<!ENTITY % equation-number.attributes
+              "%univ-atts;
+               outputclass
+                          CDATA
+                                    #IMPLIED"
+>
+<!--                    LONG NAME: Equation number                 -->
+<!ENTITY % equation-number.content
+                       "(#PCDATA |
+                         %ph; |
+                         %text;)*"
+>
+<!ENTITY % equation-number.attributes
+              "%univ-atts;
+               outputclass
+                          CDATA
+                                    #IMPLIED"
+>
+<!ELEMENT  equation-number %equation-number.content;>
+<!ATTLIST  equation-number %equation-number.attributes;>
 
 
 <!ENTITY % equation-figure.attributes
@@ -104,7 +129,8 @@
 <!-- ============================================================= -->
   
 <!ATTLIST  equation-inline %global-atts;  class CDATA "+ topic/ph equation-d/equation-inline ">
-<!ATTLIST  equation-block %global-atts;  class CDATA "+ topic/p equation-d/equation-block ">
+<!ATTLIST  equation-block %global-atts;  class CDATA "+ topic/div equation-d/equation-block ">
+<!ATTLIST  equation-number %global-atts;  class CDATA "+ topic/ph equation-d/equation-number ">
 <!ATTLIST  equation-figure %global-atts;  class CDATA "+ topic/fig equation-d/equation-figure ">
 
 <!-- ================== DITA Equation Domain ==================== -->
