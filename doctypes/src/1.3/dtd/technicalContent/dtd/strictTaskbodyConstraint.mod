@@ -31,24 +31,28 @@
 <!-- ============================================================= -->
 <!--                                                               -->
 
-<!-- ============================================================= -->
-<!--                   ELEMENT NAME ENTITIES                       -->
-<!-- ============================================================= -->
+<!ENTITY strictTaskbody-c-att
+  "(topic task strictTaskbody-c)"
+>
+<!ENTITY % prereq                                          "prereq">
+<!ENTITY % context                                         "context">
+<!ENTITY % steps                                           "steps">
+<!ENTITY % steps-unordered                                 "steps-unordered">
+<!ENTITY % result                                          "result">
+<!ENTITY % tasktroubleshooting                             "tasktroubleshooting">
+<!ENTITY % example                                         "example">
+<!ENTITY % postreq                                         "postreq">
 
-
-<!-- ============================================================= -->
-<!--                    ELEMENT DECLARATIONS                       -->
-<!-- ============================================================= -->
-
-
-<!ENTITY % task-def
-  SYSTEM "task.mod"
->%task-def;
-
-<!-- ============================================================= -->
-<!--             SPECIALIZATION ATTRIBUTE DECLARATIONS             -->
-<!-- ============================================================= -->
-  
+<!ENTITY % taskbody.content
+              "((%prereq;)?,
+                (%context;)?,
+                (%steps; |
+                 %steps-unordered;)?,
+                (%result;)?,
+                (%tasktroubleshooting;)?,
+                (%example;)?,
+                (%postreq;)?)"
+>
 
 <!-- ================== DITA Strict Taskbody Constraint ==================== -->
  

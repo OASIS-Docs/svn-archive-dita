@@ -31,24 +31,30 @@
 <!-- ============================================================= -->
 <!--                                                               -->
 
-<!-- ============================================================= -->
-<!--                   ELEMENT NAME ENTITIES                       -->
-<!-- ============================================================= -->
+<!ENTITY machineryTaskbody-c-att
+  "(topic task+taskreq-d machineryTaskbody-c)"
+>
+<!ENTITY % prelreqs                                        "prelreqs">
+<!ENTITY % context                                         "context">
+<!ENTITY % section                                         "section">
+<!ENTITY % steps                                           "steps">
+<!ENTITY % steps-unordered                                 "steps-unordered">
+<!ENTITY % steps-informal                                  "steps-informal">
+<!ENTITY % result                                          "result">
+<!ENTITY % example                                         "example">
+<!ENTITY % closereqs                                       "closereqs">
 
-
-<!-- ============================================================= -->
-<!--                    ELEMENT DECLARATIONS                       -->
-<!-- ============================================================= -->
-
-
-<!ENTITY % task-def
-  SYSTEM "task.mod"
->%task-def;
-
-<!-- ============================================================= -->
-<!--             SPECIALIZATION ATTRIBUTE DECLARATIONS             -->
-<!-- ============================================================= -->
-  
+<!ENTITY % taskbody.content
+              "((%prelreqs; |
+                 %context; |
+                 %section;)*,
+                (%steps; |
+                 %steps-unordered; |
+                 %steps-informal;)?,
+                (%result;)?,
+                (%example;)*,
+                (%closereqs;)?)"
+>
 
 <!-- ================== DITA Machine Industry Taskbody Constraint ==================== -->
  

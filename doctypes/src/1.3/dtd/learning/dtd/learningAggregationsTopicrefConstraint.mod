@@ -14,24 +14,18 @@
 <!-- ============================================================= -->
 <!--                                                               -->
 
-<!-- ============================================================= -->
-<!--                   ELEMENT NAME ENTITIES                       -->
-<!-- ============================================================= -->
+<!ENTITY learningAggregationsTopicref-c-att
+  "(map learningAggregationsTopicref-c)"
+>
+<!ENTITY % keydef                                          "keydef">
+<!ENTITY % mapref                                          "mapref">
+<!ENTITY % topicgroup                                      "topicgroup">
 
-
-<!-- ============================================================= -->
-<!--                    ELEMENT DECLARATIONS                       -->
-<!-- ============================================================= -->
-
-
-<!ENTITY % map-def
-  SYSTEM "map.mod"
->%map-def;
-
-<!-- ============================================================= -->
-<!--             SPECIALIZATION ATTRIBUTE DECLARATIONS             -->
-<!-- ============================================================= -->
-  
+<!ENTITY % topicref
+              "(%keydef; |
+                %mapref; |
+                %topicgroup;)*"
+>
 
 <!-- ================== DITA Learning Simple Topicref Constraint ==================== -->
  

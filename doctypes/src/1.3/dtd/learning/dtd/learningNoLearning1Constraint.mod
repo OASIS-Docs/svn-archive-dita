@@ -21,27 +21,14 @@
 <!-- ============================================================= -->
 <!--                                                               -->
 
-<!-- ============================================================= -->
-<!--                   ELEMENT NAME ENTITIES                       -->
-<!-- ============================================================= -->
-
-
-<!-- ============================================================= -->
-<!--                    ELEMENT DECLARATIONS                       -->
-<!-- ============================================================= -->
-
-<!ENTITY % lcInteractionBase
-              ""
+<!ENTITY learningNoLearning1-c-att
+  "(topic lcInteraction learningNoLearning1-c)"
 >
+<!ENTITY % lcInteractionBase2                              "lcInteractionBase2">
 
-<!ENTITY % learningBase-def
-  SYSTEM "learningBase.mod"
->%learningBase-def;
-
-<!-- ============================================================= -->
-<!--             SPECIALIZATION ATTRIBUTE DECLARATIONS             -->
-<!-- ============================================================= -->
-  
+<!ENTITY % lcInteraction.content
+              "(%lcInteractionBase2;)*"
+>
 
 <!-- ================== DITA Learning no learning1 constraint ==================== -->
  
