@@ -38,7 +38,7 @@ Copyright (c) OASIS Open 2014
       <ref name="equation-inline.element"/>
     </define>
 
-    <define name="equation-d-p">
+    <define name="equation-d-div">
       <ref name="equation-block.element"/>
     </define>
 
@@ -50,8 +50,8 @@ Copyright (c) OASIS Open 2014
       <ref name="equation-d-ph"/>
     </define>
 
-    <define name="p" combine="choice">
-      <ref name="equation-d-p"/>
+    <define name="div" combine="choice">
+      <ref name="equation-d-div"/>
     </define>
 
     <define name="fig" combine="choice">
@@ -68,6 +68,9 @@ Copyright (c) OASIS Open 2014
     </define>
     <define name="equation-inline">
       <ref name="equation-inline.element"/>
+    </define>
+    <define name="equation-number">
+      <ref name="equation-number.element"/>
     </define>
   </div>
   <div>
@@ -96,8 +99,7 @@ Copyright (c) OASIS Open 2014
       <define name="equation-inline.element">
         <element name="equation-inline" dita:longName="Inline equation" dita:since="1.3">
           <a:documentation> The Inline Equation element (&lt;equation-inline&gt;) represents an
-            equation that is intended to be rendered inline with its surrounding content. Inline
-            equations may be rendered as inline or block and may or may not be numbered. The
+            equation that is intended to be rendered inline with its surrounding content. The
             equation content may be represented in any number of ways, including embedded MathML
             using the &lt;mathml&gt; specialization of &lt;foreign&gt;, a reference to an image,
             inline TeX markup, or any other way that an equation might be defined. The equation may
@@ -109,13 +111,13 @@ Copyright (c) OASIS Open 2014
       <define name="equation-inline.attlist" combine="interleave">
         <ref name="equation-inline.attributes"/>
       </define>
-    </div>
-    <div>
+    </div>    <div>
       <a:documentation>LONG NAME: Block equation</a:documentation>
       <define name="equation-block.content">
         <zeroOrMore>
           <choice>
             <ref name="equation.cnt"/>
+            <ref name="equation-number"/>
           </choice>
         </zeroOrMore>
       </define>
@@ -127,8 +129,8 @@ Copyright (c) OASIS Open 2014
       </define>
       <define name="equation-block.element">
         <element name="equation-block" dita:longName="Block equation" dita:since="1.3">
-          <a:documentation> The Block Equation element (&lt;equation-block&gt;) represents an
-            equation that occurs in a DITA block context. Block equations may be numbered. The
+          <a:documentation> The Block Equation element (&lt;equation-block&gt;) represents
+            an equation to be rendered as a block. Block equations may be numbered. The
             equation content may be represented in any number of ways, including embedded MathML
             using the &lt;mathml&gt; specialization of &lt;foreign&gt;, a reference to an image,
             inline TeX markup, or any other way that an equation might be defined. The equation may
@@ -139,6 +141,37 @@ Copyright (c) OASIS Open 2014
       </define>
       <define name="equation-block.attlist" combine="interleave">
         <ref name="equation-block.attributes"/>
+      </define>
+    </div>
+    <div>
+      <a:documentation>LONG NAME: Equation number</a:documentation>
+      <define name="equation-number.content">
+        <zeroOrMore>
+          <choice>
+            <text/>
+            <ref name="ph"/>
+            <ref name="text"/>
+          </choice>
+        </zeroOrMore>
+      </define>
+      <define name="equation-number.attributes">
+        <ref name="univ-atts"/>
+        <optional>
+          <attribute name="outputclass"/>
+        </optional>
+      </define>
+      <define name="equation-number.element">
+        <element name="equation-number" dita:longName="Equation number" dita:since="1.3">
+          <a:documentation> The Equation Number element (&lt;equation-number&gt;) indicates
+          that the equation should be numbered. If the &lt;equation-number&gt; element has empty or 
+          whitespace-only content, then the number should be generated. If the &lt;equation-number&gt;
+          element has content other than whitespace, the content should be used as the number.</a:documentation>
+          <ref name="equation-number.content"/>
+          <ref name="equation-number.attlist"/>
+        </element>
+      </define>
+      <define name="equation-number.attlist" combine="interleave">
+        <ref name="equation-number.attributes"/>
       </define>
     </div>
     <div>
@@ -204,7 +237,13 @@ Copyright (c) OASIS Open 2014
     <define name="equation-block.attlist" combine="interleave">
       <ref name="global-atts"/>
       <optional>
-        <attribute name="class" a:defaultValue="+ topic/p equation-d/equation-block "/>
+        <attribute name="class" a:defaultValue="+ topic/div equation-d/equation-block "/>
+      </optional>
+    </define>
+    <define name="equation-number.attlist" combine="interleave">
+      <ref name="global-atts"/>
+      <optional>
+        <attribute name="class" a:defaultValue="+ topic/ph equation-d/equation-number "/>
       </optional>
     </define>
     <define name="equation-figure.attlist" combine="interleave">
