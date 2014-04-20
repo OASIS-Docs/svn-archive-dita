@@ -310,8 +310,14 @@
         <xsl:with-param name="doDebug" as="xs:boolean" select="$doDebug" tunnel="yes"/>        
       </xsl:apply-templates>
     </xsl:variable>
-    <xsl:variable name="baseName" as="xs:string"
+    <xsl:variable name="initialBaseName" as="xs:string"
       select="relpath:getNamePart(document-uri(root(.)))"
+    />
+    <!-- DTD .mod and .ent files don't include the "Mod" ending that the RNG files have. -->
+    <xsl:variable name="baseName" as="xs:string"
+      select="if (ends-with($initialBaseName, 'Mod')) 
+       then substring-before($initialBaseName, 'Mod') 
+       else $initialBaseName"
     />
     <xsl:variable name="ext" as="xs:string"
       select="
