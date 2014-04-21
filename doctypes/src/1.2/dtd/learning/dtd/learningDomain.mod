@@ -7,16 +7,14 @@
 <!--  DATE:      November 2009                                     -->
 <!--                                                               -->
 <!-- ============================================================= -->
-
 <!-- ============================================================= -->
 <!--                    PUBLIC DOCUMENT TYPE DEFINITION            -->
 <!--                    TYPICAL INVOCATION                         -->
 <!--                                                               -->
-<!--  Refer to this file by the following public identfier or an 
-      appropriate system identifier 
-PUBLIC "-//OASIS//ELEMENTS DITA Learning Domain//EN"
-      Delivered as file "learningDomain.mod"                      -->
-
+<!--  Refer to this file by the following public identfier or an   -->
+<!--       appropriate system identifier                           -->
+<!-- PUBLIC "-//OASIS//ELEMENTS DITA Learning Domain//EN"          -->
+<!--       Delivered as file "learningDomain.mod"                      -->
 <!-- ============================================================= -->
 <!-- SYSTEM:     Darwin Information Typing Architecture (DITA)     -->
 <!--                                                               -->
@@ -33,77 +31,110 @@ PUBLIC "-//OASIS//ELEMENTS DITA Learning Domain//EN"
 <!--                                                               -->
 <!--    Sept 2009: WEK: added lcMatchingItemFeedback per           -->
 <!--    TC decision.                                               -->
+<!-- =============================================================   -->
+
+<!-- ============================================================= -->
+<!--                   ELEMENT NAME ENTITIES                       -->
 <!-- ============================================================= -->
 
- 
+<!ENTITY % lcInstructornote
+                       "lcInstructornote"                            >
+<!ENTITY % lcTrueFalse "lcTrueFalse"                                 >
+<!ENTITY % lcSingleSelect
+                       "lcSingleSelect"                              >
+<!ENTITY % lcMultipleSelect
+                       "lcMultipleSelect"                            >
+<!ENTITY % lcSequencing
+                       "lcSequencing"                                >
+<!ENTITY % lcMatching  "lcMatching"                                  >
+<!ENTITY % lcHotspot   "lcHotspot"                                   >
+<!ENTITY % lcOpenQuestion
+                       "lcOpenQuestion"                              >
+<!ENTITY % lcQuestion  "lcQuestion"                                  >
+<!ENTITY % lcOpenAnswer
+                       "lcOpenAnswer"                                >
+<!ENTITY % lcAnswerOptionGroup
+                       "lcAnswerOptionGroup"                         >
+<!ENTITY % lcSequenceOptionGroup
+                       "lcSequenceOptionGroup"                       >
+<!ENTITY % lcAsset     "lcAsset"                                     >
+<!ENTITY % lcSequenceOption
+                       "lcSequenceOption"                            >
+<!ENTITY % lcFeedback  "lcFeedback"                                  >
+<!ENTITY % lcFeedbackCorrect
+                       "lcFeedbackCorrect"                           >
+<!ENTITY % lcFeedbackIncorrect
+                       "lcFeedbackIncorrect"                         >
+<!ENTITY % lcAnswerOption
+                       "lcAnswerOption"                              >
+<!ENTITY % lcAnswerContent
+                       "lcAnswerContent"                             >
+<!ENTITY % lcMatchTable
+                       "lcMatchTable"                                >
+<!ENTITY % lcMatchingHeader
+                       "lcMatchingHeader"                            >
+<!ENTITY % lcMatchingPair
+                       "lcMatchingPair"                              >
+<!ENTITY % lcItem      "lcItem"                                      >
+<!ENTITY % lcMatchingItem
+                       "lcMatchingItem"                              >
+<!ENTITY % lcMatchingItemFeedback
+                       "lcMatchingItemFeedback"                      >
+<!ENTITY % lcHotspotMap
+                       "lcHotspotMap"                                >
+<!ENTITY % lcArea      "lcArea"                                      >
+<!ENTITY % lcAreaShape "lcAreaShape"                                 >
+<!ENTITY % lcAreaCoords
+                       "lcAreaCoords"                                >
+<!ENTITY % lcCorrectResponse
+                       "lcCorrectResponse"                           >
+<!ENTITY % lcSequence  "lcSequence"                                  >
 
-<!-- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
-   - Assessment interactions
-   - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -->
+<!-- ============================================================= -->
+<!--                    ELEMENT DECLARATIONS                       -->
+<!-- ============================================================= -->
 
-<!-- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
-   - ENTITY DECLARATIONS FOR DOMAIN SUBSTITUTION
-   - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -->
-
-<!ENTITY % lcInstructornote "lcInstructornote">
-<!ENTITY % lcTrueFalse              "lcTrueFalse">
-<!ENTITY % lcSingleSelect           "lcSingleSelect">
-<!ENTITY % lcMultipleSelect         "lcMultipleSelect">
-<!ENTITY % lcSequencing             "lcSequencing">
-<!ENTITY % lcMatching               "lcMatching">
-<!ENTITY % lcHotspot                "lcHotspot">
-<!ENTITY % lcOpenQuestion           "lcOpenQuestion">
-
-<!ENTITY % lcQuestion               "lcQuestion">
-<!ENTITY % lcOpenAnswer             "lcOpenAnswer">
-<!ENTITY % lcAnswerOptionGroup    "lcAnswerOptionGroup">
-<!ENTITY % lcAsset                  "lcAsset">
-<!ENTITY % lcFeedbackCorrect        "lcFeedbackCorrect">
-<!ENTITY % lcFeedbackIncorrect      "lcFeedbackIncorrect">
-<!ENTITY % lcAnswerOption         "lcAnswerOption">
-<!ENTITY % lcAnswerContent          "lcAnswerContent">
-<!ENTITY % lcSequenceOptionGroup    "lcSequenceOptionGroup">
-<!ENTITY % lcSequenceOption         "lcSequenceOption">
-<!ENTITY % lcSequence               "lcSequence">
-
-<!ENTITY % lcMatchTable             "lcMatchTable">
-<!ENTITY % lcMatchingHeader         "lcMatchingHeader">
-<!ENTITY % lcMatchingPair           "lcMatchingPair">
-<!ENTITY % lcItem                   "lcItem">
-<!ENTITY % lcMatchingItem           "lcMatchingItem">
-<!ENTITY % lcMatchingItemFeedback   "lcMatchingItemFeedback">
-
-<!ENTITY % lcHotspotMap             "lcHotspotMap">
-<!ENTITY % lcArea                   "lcArea">
-<!ENTITY % lcAreaShape              "lcAreaShape">
-<!ENTITY % lcAreaCoords             "lcAreaCoords">
-
-<!ENTITY % lcCorrectResponse        "lcCorrectResponse">
-<!ENTITY % lcFeedback               "lcFeedback">
-
-
+<!ENTITY % lcInstructornote.attributes
+              "spectitle
+                          CDATA
+                                    #IMPLIED
+               %univ-atts;
+               outputclass
+                          CDATA
+                                    #IMPLIED"
+>
+<!--                    LONG NAME: Instructor note                 -->
 <!ENTITY % lcInstructornote.content
-                       "(%note.cnt;)* "
+                       "(%note.cnt;)*"
 >
 <!ENTITY % lcInstructornote.attributes
-             "spectitle
-                        CDATA
-                                  #IMPLIED
-              %univ-atts;
-              outputclass 
-                        CDATA
-                                  #IMPLIED"
+              "spectitle
+                          CDATA
+                                    #IMPLIED
+               %univ-atts;
+               outputclass
+                          CDATA
+                                    #IMPLIED"
 >
-<!ELEMENT lcInstructornote    %lcInstructornote.content;>
-<!ATTLIST lcInstructornote    %lcInstructornote.attributes;>
+<!ELEMENT  lcInstructornote %lcInstructornote.content;>
+<!ATTLIST  lcInstructornote %lcInstructornote.attributes;>
 
 
-<!-- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
-   - INTERACTION DEFINITIONS
-   - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -->
+<!ENTITY % lcTrueFalse.attributes
+              "id
+                          NMTOKEN
+                                    #REQUIRED
+               %conref-atts;
+               %select-atts;
+               %localization-atts;
+               outputclass
+                          CDATA
+                                    #IMPLIED"
+>
+<!--                    LONG NAME: True or false interaction       -->
 <!ENTITY % lcTrueFalse.content
                        "((%title;)?,
-                         (%lcQuestion;), 
+                         (%lcQuestion;),
                          (%lcAsset;)?,
                          (%lcAnswerOptionGroup;),
                          (%lcFeedbackIncorrect;)?,
@@ -111,23 +142,35 @@ PUBLIC "-//OASIS//ELEMENTS DITA Learning Domain//EN"
                          (%data;)*)"
 >
 <!ENTITY % lcTrueFalse.attributes
-             "id
-                        NMTOKEN
-                                  #REQUIRED
-              %conref-atts;
-              %select-atts;
-              %localization-atts;
-              outputclass
-                        CDATA
-                                  #IMPLIED"
+              "id
+                          NMTOKEN
+                                    #REQUIRED
+               %conref-atts;
+               %select-atts;
+               %localization-atts;
+               outputclass
+                          CDATA
+                                    #IMPLIED"
 >
-<!ELEMENT lcTrueFalse    %lcTrueFalse.content;>
-<!ATTLIST lcTrueFalse    %lcTrueFalse.attributes;>
+<!ELEMENT  lcTrueFalse %lcTrueFalse.content;>
+<!ATTLIST  lcTrueFalse %lcTrueFalse.attributes;>
 
 
+<!ENTITY % lcSingleSelect.attributes
+              "id
+                          NMTOKEN
+                                    #REQUIRED
+               %conref-atts;
+               %select-atts;
+               %localization-atts;
+               outputclass
+                          CDATA
+                                    #IMPLIED"
+>
+<!--                    LONG NAME: Single selection interaction    -->
 <!ENTITY % lcSingleSelect.content
                        "((%title;)?,
-                         (%lcQuestion;), 
+                         (%lcQuestion;),
                          (%lcAsset;)?,
                          (%lcAnswerOptionGroup;),
                          (%lcFeedbackIncorrect;)?,
@@ -135,23 +178,35 @@ PUBLIC "-//OASIS//ELEMENTS DITA Learning Domain//EN"
                          (%data;)*)"
 >
 <!ENTITY % lcSingleSelect.attributes
-             "id
-                        NMTOKEN
-                                  #REQUIRED
-              %conref-atts;
-              %select-atts;
-              %localization-atts;
-              outputclass
-                        CDATA
-                                  #IMPLIED"
+              "id
+                          NMTOKEN
+                                    #REQUIRED
+               %conref-atts;
+               %select-atts;
+               %localization-atts;
+               outputclass
+                          CDATA
+                                    #IMPLIED"
 >
-<!ELEMENT lcSingleSelect    %lcSingleSelect.content;>
-<!ATTLIST lcSingleSelect    %lcSingleSelect.attributes;>
+<!ELEMENT  lcSingleSelect %lcSingleSelect.content;>
+<!ATTLIST  lcSingleSelect %lcSingleSelect.attributes;>
 
 
+<!ENTITY % lcMultipleSelect.attributes
+              "id
+                          NMTOKEN
+                                    #REQUIRED
+               %conref-atts;
+               %select-atts;
+               %localization-atts;
+               outputclass
+                          CDATA
+                                    #IMPLIED"
+>
+<!--                    LONG NAME: Multiple selection interaction  -->
 <!ENTITY % lcMultipleSelect.content
                        "((%title;)?,
-                         (%lcQuestion;), 
+                         (%lcQuestion;),
                          (%lcAsset;)?,
                          (%lcAnswerOptionGroup;),
                          (%lcFeedbackIncorrect;)?,
@@ -159,20 +214,32 @@ PUBLIC "-//OASIS//ELEMENTS DITA Learning Domain//EN"
                          (%data;)*)"
 >
 <!ENTITY % lcMultipleSelect.attributes
-             "id
-                        NMTOKEN
-                                  #REQUIRED
-              %conref-atts;
-              %select-atts;
-              %localization-atts;
-              outputclass
-                        CDATA
-                                  #IMPLIED"
+              "id
+                          NMTOKEN
+                                    #REQUIRED
+               %conref-atts;
+               %select-atts;
+               %localization-atts;
+               outputclass
+                          CDATA
+                                    #IMPLIED"
 >
-<!ELEMENT lcMultipleSelect    %lcMultipleSelect.content;>
-<!ATTLIST lcMultipleSelect    %lcMultipleSelect.attributes;>
+<!ELEMENT  lcMultipleSelect %lcMultipleSelect.content;>
+<!ATTLIST  lcMultipleSelect %lcMultipleSelect.attributes;>
 
 
+<!ENTITY % lcSequencing.attributes
+              "id
+                          NMTOKEN
+                                    #REQUIRED
+               %conref-atts;
+               %select-atts;
+               %localization-atts;
+               outputclass
+                          CDATA
+                                    #IMPLIED"
+>
+<!--                    LONG NAME: Sequencing interaction          -->
 <!ENTITY % lcSequencing.content
                        "((%title;)?,
                          (%lcQuestion;),
@@ -183,20 +250,32 @@ PUBLIC "-//OASIS//ELEMENTS DITA Learning Domain//EN"
                          (%data;)*)"
 >
 <!ENTITY % lcSequencing.attributes
-             "id
-                        NMTOKEN
-                                  #REQUIRED
-              %conref-atts;
-              %select-atts;
-              %localization-atts;
-              outputclass
-                        CDATA
-                                  #IMPLIED"
+              "id
+                          NMTOKEN
+                                    #REQUIRED
+               %conref-atts;
+               %select-atts;
+               %localization-atts;
+               outputclass
+                          CDATA
+                                    #IMPLIED"
 >
-<!ELEMENT lcSequencing    %lcSequencing.content;>
-<!ATTLIST lcSequencing    %lcSequencing.attributes;>
+<!ELEMENT  lcSequencing %lcSequencing.content;>
+<!ATTLIST  lcSequencing %lcSequencing.attributes;>
 
 
+<!ENTITY % lcMatching.attributes
+              "id
+                          NMTOKEN
+                                    #REQUIRED
+               %conref-atts;
+               %select-atts;
+               %localization-atts;
+               outputclass
+                          CDATA
+                                    #IMPLIED"
+>
+<!--                    LONG NAME: Matching interaction            -->
 <!ENTITY % lcMatching.content
                        "((%title;)?,
                          (%lcQuestion;),
@@ -207,20 +286,32 @@ PUBLIC "-//OASIS//ELEMENTS DITA Learning Domain//EN"
                          (%data;)*)"
 >
 <!ENTITY % lcMatching.attributes
-             "id
-                        NMTOKEN
-                                  #REQUIRED
-              %conref-atts;
-              %select-atts;
-              %localization-atts;
-              outputclass
-                        CDATA
-                                  #IMPLIED"
+              "id
+                          NMTOKEN
+                                    #REQUIRED
+               %conref-atts;
+               %select-atts;
+               %localization-atts;
+               outputclass
+                          CDATA
+                                    #IMPLIED"
 >
-<!ELEMENT lcMatching    %lcMatching.content;>
-<!ATTLIST lcMatching    %lcMatching.attributes;>
+<!ELEMENT  lcMatching %lcMatching.content;>
+<!ATTLIST  lcMatching %lcMatching.attributes;>
 
 
+<!ENTITY % lcHotspot.attributes
+              "id
+                          NMTOKEN
+                                    #REQUIRED
+               %conref-atts;
+               %select-atts;
+               %localization-atts;
+               outputclass
+                          CDATA
+                                    #IMPLIED"
+>
+<!--                    LONG NAME: Hotspot interaction             -->
 <!ENTITY % lcHotspot.content
                        "((%title;)?,
                          (%lcQuestion;),
@@ -230,23 +321,35 @@ PUBLIC "-//OASIS//ELEMENTS DITA Learning Domain//EN"
                          (%data;)*)"
 >
 <!ENTITY % lcHotspot.attributes
-             "id
-                        NMTOKEN
-                                  #REQUIRED
-              %conref-atts;
-              %select-atts;
-              %localization-atts;
-              outputclass
-                        CDATA
-                                  #IMPLIED"
+              "id
+                          NMTOKEN
+                                    #REQUIRED
+               %conref-atts;
+               %select-atts;
+               %localization-atts;
+               outputclass
+                          CDATA
+                                    #IMPLIED"
 >
-<!ELEMENT lcHotspot    %lcHotspot.content;>
-<!ATTLIST lcHotspot    %lcHotspot.attributes;>
+<!ELEMENT  lcHotspot %lcHotspot.content;>
+<!ATTLIST  lcHotspot %lcHotspot.attributes;>
 
 
+<!ENTITY % lcOpenQuestion.attributes
+              "id
+                          NMTOKEN
+                                    #REQUIRED
+               %conref-atts;
+               %select-atts;
+               %localization-atts;
+               outputclass
+                          CDATA
+                                    #IMPLIED"
+>
+<!--                    LONG NAME: Open-ended question interaction -->
 <!ENTITY % lcOpenQuestion.content
                        "((%title;)?,
-                         (%lcQuestion;), 
+                         (%lcQuestion;),
                          (%lcAsset;)?,
                          (%lcOpenAnswer;)?,
                          (%lcFeedbackIncorrect;)?,
@@ -254,427 +357,569 @@ PUBLIC "-//OASIS//ELEMENTS DITA Learning Domain//EN"
                          (%data;)*)"
 >
 <!ENTITY % lcOpenQuestion.attributes
-             "id
-                        NMTOKEN
-                                  #REQUIRED
-              %conref-atts;
-              %select-atts;
-              %localization-atts;
-              outputclass
-                        CDATA
-                                  #IMPLIED"
+              "id
+                          NMTOKEN
+                                    #REQUIRED
+               %conref-atts;
+               %select-atts;
+               %localization-atts;
+               outputclass
+                          CDATA
+                                    #IMPLIED"
 >
-<!ELEMENT lcOpenQuestion    %lcOpenQuestion.content;>
-<!ATTLIST lcOpenQuestion    %lcOpenQuestion.attributes;>
+<!ELEMENT  lcOpenQuestion %lcOpenQuestion.content;>
+<!ATTLIST  lcOpenQuestion %lcOpenQuestion.attributes;>
 
 
-<!-- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
-   - OPTION DEFINITIONS
-   - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -->
+<!ENTITY % lcQuestion.attributes
+              "%univ-atts;
+               outputclass
+                          CDATA
+                                    #IMPLIED"
+>
+<!--                    LONG NAME: Question (prompt)               -->
 <!ENTITY % lcQuestion.content
                        "(%ph.cnt;)*"
 >
 <!ENTITY % lcQuestion.attributes
-             "%univ-atts;
-              outputclass
-                        CDATA
-                                  #IMPLIED"
+              "%univ-atts;
+               outputclass
+                          CDATA
+                                    #IMPLIED"
 >
-<!ELEMENT lcQuestion    %lcQuestion.content;>
-<!ATTLIST lcQuestion    %lcQuestion.attributes;>
+<!ELEMENT  lcQuestion %lcQuestion.content;>
+<!ATTLIST  lcQuestion %lcQuestion.attributes;>
 
 
+<!ENTITY % lcOpenAnswer.attributes
+              "%univ-atts;
+               outputclass
+                          CDATA
+                                    #IMPLIED"
+>
+<!--                    LONG NAME: Open answer                     -->
 <!ENTITY % lcOpenAnswer.content
                        "(%ph.cnt;)*"
 >
 <!ENTITY % lcOpenAnswer.attributes
-             "%univ-atts;
-              outputclass
-                        CDATA
-                                  #IMPLIED"
+              "%univ-atts;
+               outputclass
+                          CDATA
+                                    #IMPLIED"
 >
-<!ELEMENT lcOpenAnswer    %lcOpenAnswer.content;>
-<!ATTLIST lcOpenAnswer    %lcOpenAnswer.attributes;>
+<!ELEMENT  lcOpenAnswer %lcOpenAnswer.content;>
+<!ATTLIST  lcOpenAnswer %lcOpenAnswer.attributes;>
 
 
+<!ENTITY % lcAnswerOptionGroup.attributes
+              "%univ-atts;
+               outputclass
+                          CDATA
+                                    #IMPLIED"
+>
+<!--                    LONG NAME: Answer option group             -->
 <!ENTITY % lcAnswerOptionGroup.content
-                       "((%lcAnswerOption;)+)"
+                       "(%lcAnswerOption;)+"
 >
 <!ENTITY % lcAnswerOptionGroup.attributes
-             "%univ-atts; 
-              outputclass
-                        CDATA
-                                  #IMPLIED"
+              "%univ-atts;
+               outputclass
+                          CDATA
+                                    #IMPLIED"
 >
-<!ELEMENT lcAnswerOptionGroup    %lcAnswerOptionGroup.content;>
-<!ATTLIST lcAnswerOptionGroup    %lcAnswerOptionGroup.attributes;>
+<!ELEMENT  lcAnswerOptionGroup %lcAnswerOptionGroup.content;>
+<!ATTLIST  lcAnswerOptionGroup %lcAnswerOptionGroup.attributes;>
 
 
+<!ENTITY % lcSequenceOptionGroup.attributes
+              "%univ-atts;
+               outputclass
+                          CDATA
+                                    #IMPLIED"
+>
+<!--                    LONG NAME: Sequence option group           -->
 <!ENTITY % lcSequenceOptionGroup.content
-                       "((%lcSequenceOption;)+)"
+                       "(%lcSequenceOption;)+"
 >
 <!ENTITY % lcSequenceOptionGroup.attributes
-             "%univ-atts; 
-              outputclass
-                        CDATA
-                                  #IMPLIED"
+              "%univ-atts;
+               outputclass
+                          CDATA
+                                    #IMPLIED"
 >
-<!ELEMENT lcSequenceOptionGroup    %lcSequenceOptionGroup.content;>
-<!ATTLIST lcSequenceOptionGroup    %lcSequenceOptionGroup.attributes;>
+<!ELEMENT  lcSequenceOptionGroup %lcSequenceOptionGroup.content;>
+<!ATTLIST  lcSequenceOptionGroup %lcSequenceOptionGroup.attributes;>
 
 
-									
+<!ENTITY % lcAsset.attributes
+              "%univ-atts;
+               outputclass
+                          CDATA
+                                    #IMPLIED"
+>
+<!--                    LONG NAME: Interaction asset               -->
 <!ENTITY % lcAsset.content
-                       "((%imagemap; | 
-                          %image; | 
-                          %object;)*)"
+                       "(%imagemap; |
+                         %image; |
+                         %object;)*"
 >
 <!ENTITY % lcAsset.attributes
-             "%univ-atts; 
-              outputclass
-                        CDATA
-                                  #IMPLIED"
+              "%univ-atts;
+               outputclass
+                          CDATA
+                                    #IMPLIED"
 >
-<!ELEMENT lcAsset    %lcAsset.content;>
-<!ATTLIST lcAsset    %lcAsset.attributes;>
+<!ELEMENT  lcAsset %lcAsset.content;>
+<!ATTLIST  lcAsset %lcAsset.attributes;>
 
 
+<!ENTITY % lcSequenceOption.attributes
+              "%univ-atts;
+               outputclass
+                          CDATA
+                                    #IMPLIED"
+>
+<!--                    LONG NAME: Sequence option                 -->
 <!ENTITY % lcSequenceOption.content
                        "((%lcAnswerContent;),
                          (%lcSequence;))"
 >
 <!ENTITY % lcSequenceOption.attributes
-             "%univ-atts;
-              outputclass
-                        CDATA
-                                  #IMPLIED"
+              "%univ-atts;
+               outputclass
+                          CDATA
+                                    #IMPLIED"
 >
-<!ELEMENT lcSequenceOption    %lcSequenceOption.content;>
-<!ATTLIST lcSequenceOption    %lcSequenceOption.attributes;>
+<!ELEMENT  lcSequenceOption %lcSequenceOption.content;>
+<!ATTLIST  lcSequenceOption %lcSequenceOption.attributes;>
 
 
+<!ENTITY % lcFeedback.attributes
+              "%univ-atts;
+               outputclass
+                          CDATA
+                                    #IMPLIED"
+>
+<!--                    LONG NAME: Feedback                        -->
 <!ENTITY % lcFeedback.content
                        "(%ph.cnt;)*"
 >
 <!ENTITY % lcFeedback.attributes
-             "%univ-atts;
-              outputclass
-                        CDATA
-                                  #IMPLIED"
+              "%univ-atts;
+               outputclass
+                          CDATA
+                                    #IMPLIED"
 >
-<!ELEMENT lcFeedback    %lcFeedback.content;>
-<!ATTLIST lcFeedback    %lcFeedback.attributes;>
+<!ELEMENT  lcFeedback %lcFeedback.content;>
+<!ATTLIST  lcFeedback %lcFeedback.attributes;>
 
 
+<!ENTITY % lcFeedbackCorrect.attributes
+              "%univ-atts;
+               outputclass
+                          CDATA
+                                    #IMPLIED"
+>
+<!--                    LONG NAME: Correct-response feedback       -->
 <!ENTITY % lcFeedbackCorrect.content
                        "(%ph.cnt;)*"
 >
 <!ENTITY % lcFeedbackCorrect.attributes
-             "%univ-atts;
-              outputclass
-                        CDATA
-                                  #IMPLIED"
+              "%univ-atts;
+               outputclass
+                          CDATA
+                                    #IMPLIED"
 >
-<!ELEMENT lcFeedbackCorrect    %lcFeedbackCorrect.content;>
-<!ATTLIST lcFeedbackCorrect    %lcFeedbackCorrect.attributes;>
+<!ELEMENT  lcFeedbackCorrect %lcFeedbackCorrect.content;>
+<!ATTLIST  lcFeedbackCorrect %lcFeedbackCorrect.attributes;>
 
 
+<!ENTITY % lcFeedbackIncorrect.attributes
+              "%univ-atts;
+               outputclass
+                          CDATA
+                                    #IMPLIED"
+>
+<!--                    LONG NAME: Incorrect-response feedback     -->
 <!ENTITY % lcFeedbackIncorrect.content
                        "(%ph.cnt;)*"
 >
 <!ENTITY % lcFeedbackIncorrect.attributes
-             "%univ-atts;
-              outputclass
-                        CDATA
-                                  #IMPLIED"
+              "%univ-atts;
+               outputclass
+                          CDATA
+                                    #IMPLIED"
 >
-<!ELEMENT lcFeedbackIncorrect    %lcFeedbackIncorrect.content;>
-<!ATTLIST lcFeedbackIncorrect    %lcFeedbackIncorrect.attributes;>
+<!ELEMENT  lcFeedbackIncorrect %lcFeedbackIncorrect.content;>
+<!ATTLIST  lcFeedbackIncorrect %lcFeedbackIncorrect.attributes;>
 
 
+<!ENTITY % lcAnswerOption.attributes
+              "%univ-atts;
+               outputclass
+                          CDATA
+                                    #IMPLIED"
+>
+<!--                    LONG NAME: Answer option                   -->
 <!ENTITY % lcAnswerOption.content
                        "((%lcAnswerContent;),
                          (%lcCorrectResponse;)?,
-                         (%lcFeedback;)? )"
+                         (%lcFeedback;)?)"
 >
 <!ENTITY % lcAnswerOption.attributes
-             "%univ-atts;
-              outputclass
-                        CDATA
-                                  #IMPLIED"
+              "%univ-atts;
+               outputclass
+                          CDATA
+                                    #IMPLIED"
 >
-<!ELEMENT lcAnswerOption    %lcAnswerOption.content;>
-<!ATTLIST lcAnswerOption    %lcAnswerOption.attributes;>
+<!ELEMENT  lcAnswerOption %lcAnswerOption.content;>
+<!ATTLIST  lcAnswerOption %lcAnswerOption.attributes;>
 
 
+<!ENTITY % lcAnswerContent.attributes
+              "%univ-atts;
+               outputclass
+                          CDATA
+                                    #IMPLIED"
+>
+<!--                    LONG NAME: Answer content                  -->
 <!ENTITY % lcAnswerContent.content
                        "(%ph.cnt;)*"
 >
 <!ENTITY % lcAnswerContent.attributes
-             "%univ-atts;
-              outputclass
-                        CDATA
-                                  #IMPLIED"
+              "%univ-atts;
+               outputclass
+                          CDATA
+                                    #IMPLIED"
 >
-<!ELEMENT lcAnswerContent    %lcAnswerContent.content;>
-<!ATTLIST lcAnswerContent    %lcAnswerContent.attributes;>
+<!ELEMENT  lcAnswerContent %lcAnswerContent.content;>
+<!ATTLIST  lcAnswerContent %lcAnswerContent.attributes;>
 
 
+<!ENTITY % lcMatchTable.attributes
+              "%univ-atts;
+               outputclass
+                          CDATA
+                                    #IMPLIED"
+>
+<!--                    LONG NAME: Matching table                  -->
 <!ENTITY % lcMatchTable.content
                        "((%lcMatchingHeader;)?,
                          (%lcMatchingPair;)+)"
 >
 <!ENTITY % lcMatchTable.attributes
-             "%univ-atts;
-              outputclass
-                        CDATA
-                                  #IMPLIED"
+              "%univ-atts;
+               outputclass
+                          CDATA
+                                    #IMPLIED"
 >
-<!ELEMENT lcMatchTable    %lcMatchTable.content;>
-<!ATTLIST lcMatchTable    %lcMatchTable.attributes;>
+<!ELEMENT  lcMatchTable %lcMatchTable.content;>
+<!ATTLIST  lcMatchTable %lcMatchTable.attributes;>
 
 
+<!ENTITY % lcMatchingHeader.attributes
+              "%univ-atts;
+               outputclass
+                          CDATA
+                                    #IMPLIED"
+>
+<!--                    LONG NAME: Matching table header           -->
 <!ENTITY % lcMatchingHeader.content
                        "((%lcItem;),
                          (%lcMatchingItem;))"
 >
 <!ENTITY % lcMatchingHeader.attributes
-             "%univ-atts;
-              outputclass
-                        CDATA
-                                  #IMPLIED"
+              "%univ-atts;
+               outputclass
+                          CDATA
+                                    #IMPLIED"
 >
-<!ELEMENT lcMatchingHeader    %lcMatchingHeader.content;>
-<!ATTLIST lcMatchingHeader    %lcMatchingHeader.attributes;>
+<!ELEMENT  lcMatchingHeader %lcMatchingHeader.content;>
+<!ATTLIST  lcMatchingHeader %lcMatchingHeader.attributes;>
 
 
+<!ENTITY % lcMatchingPair.attributes
+              "%univ-atts;
+               outputclass
+                          CDATA
+                                    #IMPLIED"
+>
+<!--                    LONG NAME: Matching assessment pair        -->
 <!ENTITY % lcMatchingPair.content
                        "((%lcItem;),
                          (%lcMatchingItem;),
-                         (%lcMatchingItemFeedback;)?)">
-<!ENTITY % lcMatchingPair.attributes
-             "%univ-atts;
-              outputclass
-                        CDATA
-                                  #IMPLIED"
+                         (%lcMatchingItemFeedback;)?)"
 >
-<!ELEMENT lcMatchingPair    %lcMatchingPair.content;>
-<!ATTLIST lcMatchingPair    %lcMatchingPair.attributes;>
+<!ENTITY % lcMatchingPair.attributes
+              "%univ-atts;
+               outputclass
+                          CDATA
+                                    #IMPLIED"
+>
+<!ELEMENT  lcMatchingPair %lcMatchingPair.content;>
+<!ATTLIST  lcMatchingPair %lcMatchingPair.attributes;>
 
 
+<!ENTITY % lcItem.attributes
+              "%univ-atts;
+               outputclass
+                          CDATA
+                                    #IMPLIED"
+>
+<!--                    LONG NAME: Item to be matched              -->
 <!ENTITY % lcItem.content
                        "(%ph.cnt;)*"
 >
 <!ENTITY % lcItem.attributes
-             "%univ-atts;
-              outputclass
-                        CDATA
-                                  #IMPLIED"
+              "%univ-atts;
+               outputclass
+                          CDATA
+                                    #IMPLIED"
 >
-<!ELEMENT lcItem    %lcItem.content;>
-<!ATTLIST lcItem    %lcItem.attributes;>
+<!ELEMENT  lcItem %lcItem.content;>
+<!ATTLIST  lcItem %lcItem.attributes;>
 
 
+<!ENTITY % lcMatchingItem.attributes
+              "%univ-atts;
+               outputclass
+                          CDATA
+                                    #IMPLIED"
+>
+<!--                    LONG NAME: Matching item                   -->
 <!ENTITY % lcMatchingItem.content
-                       "(%ph.cnt; )*"
+                       "(%ph.cnt;)*"
 >
 <!ENTITY % lcMatchingItem.attributes
-             "%univ-atts;
-              outputclass
-                        CDATA
-                                  #IMPLIED"
+              "%univ-atts;
+               outputclass
+                          CDATA
+                                    #IMPLIED"
 >
-<!ELEMENT lcMatchingItem    %lcMatchingItem.content;>
-<!ATTLIST lcMatchingItem    %lcMatchingItem.attributes;>
+<!ELEMENT  lcMatchingItem %lcMatchingItem.content;>
+<!ATTLIST  lcMatchingItem %lcMatchingItem.attributes;>
 
+
+<!ENTITY % lcMatchingItemFeedback.attributes
+              "%univ-atts;
+               outputclass
+                          CDATA
+                                    #IMPLIED"
+>
+<!--                    LONG NAME: Matching item feedback          -->
 <!ENTITY % lcMatchingItemFeedback.content
-                       "((%lcFeedback;) |
-                         (%lcFeedbackCorrect;) |
-                         (%lcFeedbackIncorrect;))*"
+                       "(%lcFeedback; |
+                         %lcFeedbackCorrect; |
+                         %lcFeedbackIncorrect;)*"
 >
 <!ENTITY % lcMatchingItemFeedback.attributes
-             "%univ-atts;
-              outputclass
-                        CDATA
-                                  #IMPLIED"
+              "%univ-atts;
+               outputclass
+                          CDATA
+                                    #IMPLIED"
 >
-<!ELEMENT lcMatchingItemFeedback    %lcMatchingItemFeedback.content;>
-<!ATTLIST lcMatchingItemFeedback    %lcMatchingItemFeedback.attributes;>
+<!ELEMENT  lcMatchingItemFeedback %lcMatchingItemFeedback.content;>
+<!ATTLIST  lcMatchingItemFeedback %lcMatchingItemFeedback.attributes;>
 
 
+<!ENTITY % lcHotspotMap.attributes
+              "%univ-atts;
+               outputclass
+                          CDATA
+                                    #IMPLIED"
+>
+<!--                    LONG NAME: Hot spot map interaction        -->
 <!ENTITY % lcHotspotMap.content
                        "((%image;),
                          (%lcArea;)+)"
 >
-<!ENTITY % lcHotspotMap.attributes 
-              "%univ-atts; 
-              outputclass 
-                        CDATA 
-                                  #IMPLIED" 
-> 
-<!ELEMENT lcHotspotMap    %lcHotspotMap.content;>
-<!ATTLIST lcHotspotMap    %lcHotspotMap.attributes;>
+<!ENTITY % lcHotspotMap.attributes
+              "%univ-atts;
+               outputclass
+                          CDATA
+                                    #IMPLIED"
+>
+<!ELEMENT  lcHotspotMap %lcHotspotMap.content;>
+<!ATTLIST  lcHotspotMap %lcHotspotMap.attributes;>
 
 
-<!ENTITY % lcArea.content 
-                       "((%lcAreaShape;), 
-                         (%lcAreaCoords;), 
-                         (%xref;)?, 
-                         (%lcCorrectResponse;)?, 
-                         (%lcFeedback;)?)" 
-> 
-<!ENTITY % lcArea.attributes 
-              "%univ-atts; 
-              outputclass 
-                        CDATA 
-                                  #IMPLIED" 
-> 
-<!ELEMENT lcArea    %lcArea.content;>
-<!ATTLIST lcArea    %lcArea.attributes;>
-
-<!--                    LONG NAME: Shape of the Hotspot            --> 
-<!ENTITY % lcAreaShape.content 
-                       "(#PCDATA | 
-                         %text;)* 
-"> 
-<!ENTITY % lcAreaShape.attributes 
-             "keyref 
-                        CDATA 
-                                  #IMPLIED 
-              %univ-atts-translate-no; 
-              outputclass 
-                        CDATA 
-                                  #IMPLIED" 
-> 
+<!ENTITY % lcArea.attributes
+              "%univ-atts;
+               outputclass
+                          CDATA
+                                    #IMPLIED"
+>
+<!--                    LONG NAME: Hotspot area                    -->
+<!ENTITY % lcArea.content
+                       "((%lcAreaShape;),
+                         (%lcAreaCoords;),
+                         (%xref;)?,
+                         (%lcCorrectResponse;)?,
+                         (%lcFeedback;)?)"
+>
+<!ENTITY % lcArea.attributes
+              "%univ-atts;
+               outputclass
+                          CDATA
+                                    #IMPLIED"
+>
+<!ELEMENT  lcArea %lcArea.content;>
+<!ATTLIST  lcArea %lcArea.attributes;>
 
 
-<!ELEMENT lcAreaShape    %lcAreaShape.content;> 
-<!ATTLIST lcAreaShape    %lcAreaShape.attributes;> 
+<!ENTITY % lcAreaShape.attributes
+              "keyref
+                          CDATA
+                                    #IMPLIED
+               %univ-atts-translate-no;
+               outputclass
+                          CDATA
+                                    #IMPLIED"
+>
+<!--                    LONG NAME: Hotspot area shape              -->
+<!ENTITY % lcAreaShape.content
+                       "(#PCDATA |
+                         %text;)*"
+>
+<!ENTITY % lcAreaShape.attributes
+              "keyref
+                          CDATA
+                                    #IMPLIED
+               %univ-atts-translate-no;
+               outputclass
+                          CDATA
+                                    #IMPLIED"
+>
+<!ELEMENT  lcAreaShape %lcAreaShape.content;>
+<!ATTLIST  lcAreaShape %lcAreaShape.attributes;>
 
 
+<!ENTITY % lcAreaCoords.attributes
+              "keyref
+                          CDATA
+                                    #IMPLIED
+               %univ-atts-translate-no;
+               outputclass
+                          CDATA
+                                    #IMPLIED"
+>
+<!--                    LONG NAME: Hotspot area coordinates        -->
+<!ENTITY % lcAreaCoords.content
+                       "(%words.cnt;)*"
+>
+<!ENTITY % lcAreaCoords.attributes
+              "keyref
+                          CDATA
+                                    #IMPLIED
+               %univ-atts-translate-no;
+               outputclass
+                          CDATA
+                                    #IMPLIED"
+>
+<!ELEMENT  lcAreaCoords %lcAreaCoords.content;>
+<!ATTLIST  lcAreaCoords %lcAreaCoords.attributes;>
 
-<!--                    LONG NAME: Coordinates of the Hotspot      --> 
-<!ENTITY % lcAreaCoords.content 
-                       "(%words.cnt;)*" 
-> 
-<!ENTITY % lcAreaCoords.attributes 
-             "keyref 
-                        CDATA 
-                                  #IMPLIED 
-              %univ-atts-translate-no; 
-              outputclass 
-                        CDATA 
-                                  #IMPLIED" 
-> 
-<!ELEMENT lcAreaCoords    %lcAreaCoords.content;> 
-<!ATTLIST lcAreaCoords    %lcAreaCoords.attributes;> 
 
-
-<!-- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
-   - CHOICE DEFINITIONS
-   - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -->
-<!ENTITY % lcCorrectResponse.content
-                       "EMPTY">
 <!ENTITY % lcCorrectResponse.attributes
-             "name
-                        CDATA
-                                  'lcCorrectResponse'
-              value
-                        CDATA
-                                  'lcCorrectResponse'
-              %univ-atts;
-              outputclass
-                        CDATA
-                                  #IMPLIED"
+              "name
+                          CDATA
+                                    'lcCorrectResponse'
+               value
+                          CDATA
+                                    'lcCorrectResponse'
+               %univ-atts;
+               outputclass
+                          CDATA
+                                    #IMPLIED"
 >
-<!ELEMENT lcCorrectResponse    %lcCorrectResponse.content;>
-<!ATTLIST lcCorrectResponse    %lcCorrectResponse.attributes;>
+<!--                    LONG NAME: Correct response                -->
+<!ENTITY % lcCorrectResponse.content
+                       "EMPTY"
+>
+<!ENTITY % lcCorrectResponse.attributes
+              "name
+                          CDATA
+                                    'lcCorrectResponse'
+               value
+                          CDATA
+                                    'lcCorrectResponse'
+               %univ-atts;
+               outputclass
+                          CDATA
+                                    #IMPLIED"
+>
+<!ELEMENT  lcCorrectResponse %lcCorrectResponse.content;>
+<!ATTLIST  lcCorrectResponse %lcCorrectResponse.attributes;>
 
 
-<!ENTITY % lcSequence.content
-                       "EMPTY">
 <!ENTITY % lcSequence.attributes
-             "name
-                       CDATA
-                                 'lcSequence'
-              value
-                        CDATA
-                                  #REQUIRED
-              %univ-atts;
-              outputclass
-                        CDATA
-                                  #IMPLIED"
+              "name
+                          CDATA
+                                    'lcSequence'
+               value
+                          CDATA
+                                    #REQUIRED
+               %univ-atts;
+               outputclass
+                          CDATA
+                                    #IMPLIED"
 >
-<!ELEMENT lcSequence    %lcSequence.content;>
-<!ATTLIST lcSequence    %lcSequence.attributes;>
+<!--                    LONG NAME: Sequence interaction            -->
+<!ENTITY % lcSequence.content
+                       "EMPTY"
+>
+<!ENTITY % lcSequence.attributes
+              "name
+                          CDATA
+                                    'lcSequence'
+               value
+                          CDATA
+                                    #REQUIRED
+               %univ-atts;
+               outputclass
+                          CDATA
+                                    #IMPLIED"
+>
+<!ELEMENT  lcSequence %lcSequence.content;>
+<!ATTLIST  lcSequence %lcSequence.attributes;>
 
 
-<!-- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
-   - CLASS ATTRIBUTES FOR ANCESTRY DECLARATION
-   - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -->
-<!ATTLIST lcInstructornote        %global-atts; 
-    class CDATA "+ topic/note learningInteractionBase-d/note learning-d/lcInstructornote ">
-<!ATTLIST lcTrueFalse %global-atts;
-    class CDATA "+ topic/fig learningInteractionBase-d/lcInteractionBase learning-d/lcTrueFalse ">
-<!ATTLIST lcSingleSelect %global-atts;
-    class CDATA "+ topic/fig learningInteractionBase-d/lcInteractionBase learning-d/lcSingleSelect ">
-<!ATTLIST lcMultipleSelect %global-atts;
-    class CDATA "+ topic/fig learningInteractionBase-d/lcInteractionBase learning-d/lcMultipleSelect ">
-<!ATTLIST lcSequencing %global-atts;
-    class CDATA "+ topic/fig learningInteractionBase-d/lcInteractionBase learning-d/lcSequencing ">
-<!ATTLIST lcMatching %global-atts;
-    class CDATA "+ topic/fig learningInteractionBase-d/lcInteractionBase learning-d/lcMatching ">
-<!ATTLIST lcHotspot %global-atts;
-    class CDATA "+ topic/fig learningInteractionBase-d/lcInteractionBase learning-d/lcHotspot ">
-<!ATTLIST lcOpenQuestion %global-atts;
-    class CDATA "+ topic/fig learningInteractionBase-d/lcInteractionBase learning-d/lcOpenQuestion ">
 
-<!ATTLIST lcQuestion %global-atts;
-    class CDATA "+ topic/p learningInteractionBase-d/lcQuestionBase learning-d/lcQuestion ">
-<!ATTLIST lcOpenAnswer %global-atts;
-    class CDATA "+ topic/p learningInteractionBase-d/p learning-d/lcOpenAnswer ">
-<!ATTLIST lcAsset %global-atts;
-    class CDATA "+ topic/p learningInteractionBase-d/p learning-d/lcAsset ">
-<!ATTLIST lcFeedback %global-atts;
-    class CDATA "+ topic/p learningInteractionBase-d/p learning-d/lcFeedback ">
-<!ATTLIST lcFeedbackCorrect %global-atts;
-    class CDATA "+ topic/p learningInteractionBase-d/p learning-d/lcFeedbackCorrect ">
-<!ATTLIST lcFeedbackIncorrect %global-atts;
-    class CDATA "+ topic/p learningInteractionBase-d/p learning-d/lcFeedbackIncorrect ">
-<!ATTLIST lcAnswerOption %global-atts;
-    class CDATA "+ topic/li learningInteractionBase-d/li learning-d/lcAnswerOption ">
-<!ATTLIST lcAnswerOptionGroup     %global-atts; 
-    class CDATA "+ topic/ul learningInteractionBase-d/ul learning-d/lcAnswerOptionGroup ">
-<!ATTLIST lcAnswerContent %global-atts;
-    class CDATA "+ topic/p learningInteractionBase-d/p learning-d/lcAnswerContent ">
-<!ATTLIST lcMatchTable %global-atts;
-    class CDATA "+ topic/simpletable learningInteractionBase-d/simpletable learning-d/lcMatchTable ">
-<!ATTLIST lcMatchingHeader %global-atts;
-    class CDATA "+ topic/sthead learningInteractionBase-d/sthead learning-d/lcMatchingHeader ">
-<!ATTLIST lcMatchingPair %global-atts;
-    class CDATA "+ topic/strow learningInteractionBase-d/strow learning-d/lcMatchingPair ">
-<!ATTLIST lcItem %global-atts;
-    class CDATA "+ topic/stentry learningInteractionBase-d/stentry learning-d/lcItem ">
-<!ATTLIST lcMatchingItem %global-atts;
-    class CDATA "+ topic/stentry learningInteractionBase-d/stentry learning-d/lcMatchingItem ">
-<!ATTLIST lcMatchingItemFeedback %global-atts;
-    class CDATA "+ topic/stentry learningInteractionBase-d/stentry learning-d/lcMatchingItemFeedback ">
-<!ATTLIST lcSequenceOptionGroup     %global-atts; 
-    class CDATA "+ topic/ol learningInteractionBase-d/ol learning-d/lcSequenceOptionGroup ">
-<!ATTLIST lcSequenceOption %global-atts;
-    class CDATA "+ topic/li learningInteractionBase-d/li learning-d/lcSequenceOption ">
-<!ATTLIST lcSequence %global-atts;
-    class CDATA "+ topic/data learningInteractionBase-d/data learning-d/lcSequence ">
-<!ATTLIST lcCorrectResponse %global-atts;
-    class CDATA "+ topic/data learningInteractionBase-d/data learning-d/lcCorrectResponse ">
+<!-- ============================================================= -->
+<!--             SPECIALIZATION ATTRIBUTE DECLARATIONS             -->
+<!-- ============================================================= -->
+  
+<!ATTLIST  lcInstructornote %global-atts;  class CDATA "+ topic/note learningInteractionBase-d/note learning-d/lcInstructornote ">
+<!ATTLIST  lcTrueFalse  %global-atts;  class CDATA "+ topic/fig learningInteractionBase-d/lcInteractionBase learning-d/lcTrueFalse ">
+<!ATTLIST  lcSingleSelect %global-atts;  class CDATA "+ topic/fig learningInteractionBase-d/lcInteractionBase learning-d/lcSingleSelect ">
+<!ATTLIST  lcMultipleSelect %global-atts;  class CDATA "+ topic/fig learningInteractionBase-d/lcInteractionBase learning-d/lcMultipleSelect ">
+<!ATTLIST  lcSequencing %global-atts;  class CDATA "+ topic/fig learningInteractionBase-d/lcInteractionBase learning-d/lcSequencing ">
+<!ATTLIST  lcMatching   %global-atts;  class CDATA "+ topic/fig learningInteractionBase-d/lcInteractionBase learning-d/lcMatching ">
+<!ATTLIST  lcHotspot    %global-atts;  class CDATA "+ topic/fig learningInteractionBase-d/lcInteractionBase learning-d/lcHotspot ">
+<!ATTLIST  lcOpenQuestion %global-atts;  class CDATA "+ topic/fig learningInteractionBase-d/lcInteractionBase learning-d/lcOpenQuestion ">
+<!ATTLIST  lcQuestion   %global-atts;  class CDATA "+ topic/p learningInteractionBase-d/lcQuestionBase learning-d/lcQuestion ">
+<!ATTLIST  lcOpenAnswer %global-atts;  class CDATA "+ topic/p learningInteractionBase-d/p learning-d/lcOpenAnswer ">
+<!ATTLIST  lcAsset      %global-atts;  class CDATA "+ topic/p learningInteractionBase-d/p learning-d/lcAsset ">
+<!ATTLIST  lcFeedback   %global-atts;  class CDATA "+ topic/p learningInteractionBase-d/p learning-d/lcFeedback ">
+<!ATTLIST  lcFeedbackCorrect %global-atts;  class CDATA "+ topic/p learningInteractionBase-d/p learning-d/lcFeedbackCorrect ">
+<!ATTLIST  lcFeedbackIncorrect %global-atts;  class CDATA "+ topic/p learningInteractionBase-d/p learning-d/lcFeedbackIncorrect ">
+<!ATTLIST  lcAnswerOption %global-atts;  class CDATA "+ topic/li learningInteractionBase-d/li learning-d/lcAnswerOption ">
+<!ATTLIST  lcAnswerOptionGroup %global-atts;  class CDATA "+ topic/ul learningInteractionBase-d/ul learning-d/lcAnswerOptionGroup ">
+<!ATTLIST  lcAnswerContent %global-atts;  class CDATA "+ topic/p learningInteractionBase-d/p learning-d/lcAnswerContent ">
+<!ATTLIST  lcMatchTable %global-atts;  class CDATA "+ topic/simpletable learningInteractionBase-d/simpletable learning-d/lcMatchTable ">
+<!ATTLIST  lcMatchingHeader %global-atts;  class CDATA "+ topic/sthead learningInteractionBase-d/sthead learning-d/lcMatchingHeader ">
+<!ATTLIST  lcMatchingPair %global-atts;  class CDATA "+ topic/strow learningInteractionBase-d/strow learning-d/lcMatchingPair ">
+<!ATTLIST  lcItem       %global-atts;  class CDATA "+ topic/stentry learningInteractionBase-d/stentry learning-d/lcItem ">
+<!ATTLIST  lcMatchingItem %global-atts;  class CDATA "+ topic/stentry learningInteractionBase-d/stentry learning-d/lcMatchingItem ">
+<!ATTLIST  lcMatchingItemFeedback %global-atts;  class CDATA "+ topic/stentry learningInteractionBase-d/stentry learning-d/lcMatchingItemFeedback ">
+<!ATTLIST  lcSequenceOptionGroup %global-atts;  class CDATA "+ topic/ol learningInteractionBase-d/ol learning-d/lcSequenceOptionGroup ">
+<!ATTLIST  lcSequenceOption %global-atts;  class CDATA "+ topic/li learningInteractionBase-d/li learning-d/lcSequenceOption ">
+<!ATTLIST  lcSequence   %global-atts;  class CDATA "+ topic/data learningInteractionBase-d/data learning-d/lcSequence ">
+<!ATTLIST  lcCorrectResponse %global-atts;  class CDATA "+ topic/data learningInteractionBase-d/data learning-d/lcCorrectResponse ">
+<!ATTLIST  lcHotspotMap %global-atts;  class CDATA "+ topic/fig learningInteractionBase-d/figgroup learning-d/lcHotspotMap ">
+<!ATTLIST  lcArea       %global-atts;  class CDATA "+ topic/figgroup learningInteractionBase-d/figgroup learning-d/lcArea ">
+<!ATTLIST  lcAreaShape  %global-atts;  class CDATA "+ topic/keyword learningInteractionBase-d/keyword learning-d/lcAreaShape ">
+<!ATTLIST  lcAreaCoords %global-atts;  class CDATA "+ topic/ph learningInteractionBase-d/ph learning-d/lcAreaCoords ">
 
-<!ATTLIST lcHotspotMap %global-atts; 
-   class CDATA "+ topic/fig learningInteractionBase-d/figgroup learning-d/lcHotspotMap " >
-<!ATTLIST lcArea       %global-atts; 
-   class CDATA "+ topic/figgroup learningInteractionBase-d/figgroup learning-d/lcArea ">
-<!ATTLIST lcAreaShape    %global-atts;  
-    class CDATA "+ topic/keyword learningInteractionBase-d/keyword learning-d/lcAreaShape "> 
-<!ATTLIST lcAreaCoords   %global-atts;  
-    class CDATA "+ topic/ph learningInteractionBase-d/ph learning-d/lcAreaCoords "    > 
-
-<!-- End of declaration set -->
+<!-- ================== DITA Learning Domain ==================== -->
+ 

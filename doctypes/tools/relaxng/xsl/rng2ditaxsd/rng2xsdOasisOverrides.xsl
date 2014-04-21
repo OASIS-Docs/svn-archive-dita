@@ -1,0 +1,125 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xsl:stylesheet xmlns:xsl="http://www.w3.org/1999/XSL/Transform"
+  xmlns:xs="http://www.w3.org/2001/XMLSchema"
+  xmlns:xd="http://www.oxygenxml.com/ns/doc/xsl"
+  xmlns:rng="http://relaxng.org/ns/structure/1.0"
+  xmlns:rnga="http://relaxng.org/ns/compatibility/annotations/1.0"
+  xmlns:rng2ditadtd="http://dita.org/rng2ditadtd"
+  xmlns:relpath="http://dita2indesign/functions/relpath"
+  xmlns:str="http://local/stringfunctions"
+  xmlns:ditaarch="http://dita.oasis-open.org/architecture/2005/"
+  xmlns:rngfunc="http://dita.oasis-open.org/dita/rngfunctions"
+  xmlns:local="http://local-functions"
+  exclude-result-prefixes="xs xd rng rnga relpath str rngfunc local rng2ditadtd"
+  version="2.0">
+  
+  <!-- ===========================================================
+       OASIS-specific overrides to the generic XSD generation 
+       process.
+       
+       These overrides handle special cases that cannot be handled
+       through generic algorithms.
+       
+       ============================================================ -->
+  
+  <!-- ==============================
+       taskbody constraint overrides
+       ============================== -->
+  
+  <xsl:template name="generate-taskbody-content"
+    >
+    <xsl:param name="doDebug" as="xs:boolean" tunnel="yes" select="false()"/>
+    <!-- The taskbody content for XSD has to be factored out into groups to
+         then allow for constraint.
+      -->
+    
+    <xs:group name="taskbody.content">
+      <xs:sequence>
+        <xs:group ref="taskPreStep"/>
+        <xs:group ref="taskStep"/>
+        <xs:group ref="taskPostStep"/>
+      </xs:sequence>
+    </xs:group>
+    
+    <xs:group name="taskPreStep">
+      <xs:sequence>
+        <xs:choice minOccurs="0" maxOccurs="unbounded">
+          <xs:group ref="context" minOccurs="0"/>
+          <xs:group ref="prereq"  minOccurs="0"/>
+          <xs:group ref="section" minOccurs="0"/>
+        </xs:choice>
+      </xs:sequence>
+    </xs:group>
+    
+    <xs:group name="taskPostStep">
+      <xs:sequence>
+        <xs:group ref="result"  minOccurs="0"/>
+        <xs:group ref="example"  minOccurs="0" maxOccurs="unbounded"/>
+        <xs:group ref="postreq"  minOccurs="0" maxOccurs="unbounded"/>  
+      </xs:sequence>
+    </xs:group>
+    
+    <xs:group name="taskStep">
+      <xs:sequence>
+        <xs:choice minOccurs="0" maxOccurs="1">
+          <xs:group ref="steps" />
+          <xs:group ref="steps-unordered" />
+          <xs:group ref="steps-informal" />
+        </xs:choice>
+      </xs:sequence>
+    </xs:group>
+    
+  </xsl:template>
+  
+  <xsl:template name="generate-taskbody-constraint">    
+    <xsl:param name="doDebug" as="xs:boolean" tunnel="yes" select="false()"/>
+    
+    <xsl:if test="$doDebug">
+      <xsl:message> + [DEBUG] generate-taskbody-constraint: taskbody.content override</xsl:message>
+    </xsl:if>
+    
+    <!-- These groups are the content of the xs:redefine generated from the corresponding
+         rng:include element.
+      -->
+    
+      <xs:group name="taskPreStep" xmlns:xs="http://www.w3.org/2001/XMLSchema">  
+        <xs:sequence>
+          <xs:choice> 
+            <xs:sequence>
+              <xs:group ref="prereq"  minOccurs="0"/>
+              <xs:group ref="context"  minOccurs="0"/>
+            </xs:sequence>
+          </xs:choice>
+        </xs:sequence>
+      </xs:group>
+      
+      <xs:group name="taskPostStep" xmlns:xs="http://www.w3.org/2001/XMLSchema">
+        <xs:sequence>
+          <xs:sequence>
+            <xs:group ref="result"  minOccurs="0"/>
+            <xs:group ref="example"  minOccurs="0"/>
+            <xs:group ref="postreq"  minOccurs="0"/>
+          </xs:sequence>
+        </xs:sequence>
+      </xs:group>  
+      
+      <xs:group name="taskStep">
+        <xs:sequence>
+          <xs:choice minOccurs="0" maxOccurs="1">
+            <xs:group ref="steps" />
+            <xs:group ref="steps-unordered" />
+          </xs:choice>
+        </xs:sequence>
+      </xs:group>
+      
+      <xs:group name="task-info-types">
+        <xs:choice>
+          <xs:group ref="task-info-types"/>
+        </xs:choice>
+      </xs:group>
+    
+  </xsl:template>
+  
+  
+  
+</xsl:stylesheet>

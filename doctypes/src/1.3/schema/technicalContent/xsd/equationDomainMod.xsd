@@ -29,6 +29,13 @@
          </xs:choice>
       </xs:sequence>
    </xs:group>
+   <xs:group name="equation-number">
+      <xs:sequence>
+         <xs:choice>
+            <xs:element ref="equation-number"/>
+         </xs:choice>
+      </xs:sequence>
+   </xs:group>
    <xs:group name="equation-figure">
       <xs:sequence>
          <xs:choice>
@@ -42,7 +49,7 @@
          <xs:element ref="equation-inline"/>
       </xs:choice>
    </xs:group>
-   <xs:group name="equation-d-p">
+   <xs:group name="equation-d-div">
       <xs:choice>
          <xs:element ref="equation-block"/>
       </xs:choice>
@@ -62,8 +69,7 @@
    <xs:element name="equation-inline">
       <xs:annotation>
          <xs:documentation> The Inline Equation element (&lt;equation-inline&gt;) represents an
-            equation that is intended to be rendered inline with its surrounding content. Inline
-            equations may be rendered as inline or block and may or may not be numbered. The
+            equation that is intended to be rendered inline with its surrounding content. The
             equation content may be represented in any number of ways, including embedded MathML
             using the &lt;mathml&gt; specialization of &lt;foreign&gt;, a reference to an image,
             inline TeX markup, or any other way that an equation might be defined. The equation may
@@ -95,8 +101,8 @@
    </xs:attributeGroup>
    <xs:element name="equation-block">
       <xs:annotation>
-         <xs:documentation> The Block Equation element (&lt;equation-block&gt;) represents an
-            equation that occurs in a DITA block context. Block equations may be numbered. The
+         <xs:documentation> The Block Equation element (&lt;equation-block&gt;) represents
+            an equation to be rendered as a block. Block equations may be numbered. The
             equation content may be represented in any number of ways, including embedded MathML
             using the &lt;mathml&gt; specialization of &lt;foreign&gt;, a reference to an image,
             inline TeX markup, or any other way that an equation might be defined. The equation may
@@ -105,7 +111,7 @@
       <xs:complexType>
          <xs:complexContent>
             <xs:extension base="equation-block.class">
-               <xs:attribute ref="class" default="+ topic/p equation-d/equation-block "/>
+               <xs:attribute ref="class" default="+ topic/div equation-d/equation-block "/>
             </xs:extension>
          </xs:complexContent>
       </xs:complexType>
@@ -120,10 +126,45 @@
       <xs:sequence>
          <xs:choice minOccurs="0" maxOccurs="unbounded">
             <xs:group ref="equation.cnt"/>
+            <xs:group ref="equation-number"/>
          </xs:choice>
       </xs:sequence>
    </xs:group>
    <xs:attributeGroup name="equation-block.attributes">
+      <xs:attributeGroup ref="univ-atts"/>
+      <xs:attribute name="outputclass" type="xs:string"/>
+      <xs:attributeGroup ref="global-atts"/>
+   </xs:attributeGroup>
+   <xs:element name="equation-number">
+      <xs:annotation>
+         <xs:documentation> The Equation Number element (&lt;equation-number&gt;) indicates
+          that the equation should be numbered. If the &lt;equation-number&gt; element has empty or 
+          whitespace-only content, then the number should be generated. If the &lt;equation-number&gt;
+          element has content other than whitespace, the content should be used as the number.</xs:documentation>
+      </xs:annotation>
+      <xs:complexType>
+         <xs:complexContent>
+            <xs:extension base="equation-number.class">
+               <xs:attribute ref="class" default="+ topic/ph equation-d/equation-number "/>
+            </xs:extension>
+         </xs:complexContent>
+      </xs:complexType>
+   </xs:element>
+   <xs:complexType name="equation-number.class" mixed="true">
+      <xs:sequence>
+         <xs:group ref="equation-number.content"/>
+      </xs:sequence>
+      <xs:attributeGroup ref="equation-number.attributes"/>
+   </xs:complexType>
+   <xs:group name="equation-number.content">
+      <xs:sequence>
+         <xs:choice minOccurs="0" maxOccurs="unbounded">
+            <xs:group ref="ph"/>
+            <xs:group ref="text"/>
+         </xs:choice>
+      </xs:sequence>
+   </xs:group>
+   <xs:attributeGroup name="equation-number.attributes">
       <xs:attributeGroup ref="univ-atts"/>
       <xs:attribute name="outputclass" type="xs:string"/>
       <xs:attributeGroup ref="global-atts"/>

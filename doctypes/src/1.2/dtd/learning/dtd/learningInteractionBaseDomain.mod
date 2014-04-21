@@ -7,16 +7,14 @@
 <!--  DATE:      Sept 2009                                         -->
 <!--                                                               -->
 <!-- ============================================================= -->
-
 <!-- ============================================================= -->
 <!--                    PUBLIC DOCUMENT TYPE DEFINITION            -->
 <!--                    TYPICAL INVOCATION                         -->
 <!--                                                               -->
-<!--  Refer to this file by the following public identfier or an 
-      appropriate system identifier 
-PUBLIC "-//OASIS//ELEMENTS DITA Learning Domain//EN"
-      Delivered as file "learningDomain.mod"                      -->
-
+<!--  Refer to this file by the following public identfier or an   -->
+<!--       appropriate system identifier                           -->
+<!-- PUBLIC "-//OASIS//ELEMENTS DITA Learning Interaction Base Domain//EN" -->
+<!--       Delivered as file "learningInteractionBaseDomain.mod"                      -->
 <!-- ============================================================= -->
 <!-- SYSTEM:     Darwin Information Typing Architecture (DITA)     -->
 <!--                                                               -->
@@ -30,56 +28,80 @@ PUBLIC "-//OASIS//ELEMENTS DITA Learning Domain//EN"
 <!--             All Rights Reserved.                              -->
 <!--                                                               -->
 <!-- ============================================================= -->
+<!--                                                               -->
 
- 
+<!-- ============================================================= -->
+<!--                   ELEMENT NAME ENTITIES                       -->
+<!-- ============================================================= -->
 
-<!-- =====================================================================
-     ENTITY DECLARATIONS FOR DOMAIN SUBSTITUTION
-     ===================================================================== -->
+<!ENTITY % lcInteractionBase
+                       "lcInteractionBase"                           >
+<!ENTITY % lcQuestionBase
+                       "lcQuestionBase"                              >
 
-<!ENTITY % lcInteractionBase        "lcInteractionBase">
-<!ENTITY % lcQuestionBase           "lcQuestionBase">
+<!-- ============================================================= -->
+<!--                    ELEMENT DECLARATIONS                       -->
+<!-- ============================================================= -->
 
-<!-- =====================================================================
-     INTERACTION BASE DEFINITIONS
-     ===================================================================== -->
+<!ENTITY % lcInteractionBase.attributes
+              "id
+                          NMTOKEN
+                                    #REQUIRED
+               %conref-atts;
+               %select-atts;
+               %localization-atts;
+               outputclass
+                          CDATA
+                                    #IMPLIED"
+>
+<!--                    LONG NAME: Learning interaction base       -->
 <!ENTITY % lcInteractionBase.content
                        "((%title;)?,
-                         (%lcQuestionBase;), 
+                         (%lcQuestionBase;),
                          (%fig.cnt;)*)"
 >
 <!ENTITY % lcInteractionBase.attributes
-             "id
-                        NMTOKEN
-                                  #REQUIRED
-              %conref-atts;
-              %select-atts;
-              %localization-atts;
-              outputclass
-                        CDATA
-                                  #IMPLIED"
+              "id
+                          NMTOKEN
+                                    #REQUIRED
+               %conref-atts;
+               %select-atts;
+               %localization-atts;
+               outputclass
+                          CDATA
+                                    #IMPLIED"
 >
-<!ELEMENT lcInteractionBase    %lcInteractionBase.content;>
-<!ATTLIST lcInteractionBase    %lcInteractionBase.attributes;>
+<!ELEMENT  lcInteractionBase %lcInteractionBase.content;>
+<!ATTLIST  lcInteractionBase %lcInteractionBase.attributes;>
 
+
+<!ENTITY % lcQuestionBase.attributes
+              "%univ-atts;
+               outputclass
+                          CDATA
+                                    #IMPLIED"
+>
+<!--                    LONG NAME: Learning interaction question base -->
 <!ENTITY % lcQuestionBase.content
                        "(%ph.cnt;)*"
 >
 <!ENTITY % lcQuestionBase.attributes
-             "%univ-atts;
-              outputclass
-                        CDATA
-                                  #IMPLIED"
+              "%univ-atts;
+               outputclass
+                          CDATA
+                                    #IMPLIED"
 >
-<!ELEMENT lcQuestionBase    %lcQuestionBase.content;>
-<!ATTLIST lcQuestionBase    %lcQuestionBase.attributes;>
+<!ELEMENT  lcQuestionBase %lcQuestionBase.content;>
+<!ATTLIST  lcQuestionBase %lcQuestionBase.attributes;>
 
-<!-- =====================================================================
-     CLASS ATTRIBUTES FOR ANCESTRY DECLARATION
-     ===================================================================== -->
-<!ATTLIST lcInteractionBase %global-atts;
-    class CDATA "+ topic/fig learningIteractionBase-d/lcInteractionBase ">
-<!ATTLIST lcQuestionBase %global-atts;
-    class CDATA "+ topic/p learningInteractionBase-d/lcQuestionBase ">
 
-<!--============ End of learning interaction base module ==================-->
+
+<!-- ============================================================= -->
+<!--             SPECIALIZATION ATTRIBUTE DECLARATIONS             -->
+<!-- ============================================================= -->
+  
+<!ATTLIST  lcInteractionBase %global-atts;  class CDATA "+ topic/fig learningInteractionBase-d/lcInteractionBase ">
+<!ATTLIST  lcQuestionBase %global-atts;  class CDATA "+ topic/p   learningInteractionBase-d/lcQuestionBase ">
+
+<!-- ================== DITA Learning Interaction Base Domain ==================== -->
+ 

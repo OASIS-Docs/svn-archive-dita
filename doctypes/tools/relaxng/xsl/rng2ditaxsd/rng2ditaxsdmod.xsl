@@ -40,7 +40,7 @@
   
   <xsl:template mode="moduleFile" match="rng:include">
     <xsl:param name="doDebug" as="xs:boolean" tunnel="yes" select="false()"/>
-    <!-- What to do ??? -->
+    <!-- Nothing to do -->    
   </xsl:template>
   
   <xsl:template mode="groupFile" match="rng:grammar">
@@ -378,12 +378,80 @@
   
   <xsl:template mode="handleDefinitionsForMod" match="rng:include">
     <xsl:param name="doDebug" as="xs:boolean" tunnel="yes" select="false()"/>
-    <!-- Suppress, at least in the topicMod.xsd -->
+    <xsl:if test="rngfunc:getModuleType(root(.)/*) = 'constraint'">
+      <xsl:message> + [DEBUG] handleDefinitionsForMod: rng:include</xsl:message>
+      <xsl:apply-templates mode="generateConstraintDeclarations" select=".">
+        <xsl:with-param name="doDebug" as="xs:boolean" tunnel="yes" select="$doDebug or true()"/>
+      </xsl:apply-templates>
+    </xsl:if>
   </xsl:template>
 
   <xsl:template mode="handleDefinitionsForMod" match="*" priority="-1">
     <xsl:param name="doDebug" as="xs:boolean" tunnel="yes" select="false()"/>
     <xsl:message> - [WARN] handleDefinitionsForMod: Unhandled element <xsl:value-of select="concat(name(..), '/', name(.))"/></xsl:message>
+  </xsl:template>
+  
+  <!-- ====================================
+       Mode generateConstraintDeclarations
+       ==================================== -->
+
+  <xsl:template mode="generateConstraintDeclarations" match="rng:include">
+    <xsl:param name="doDebug" as="xs:boolean" tunnel="yes" select="false()"/>
+    <xsl:param name="schemaOutputDir" as="xs:string" tunnel="yes"/>
+    <!-- Only constraint modules should have includes. These become redefines
+         in the generated XSD.
+      -->
+    <xsl:variable name="referencingRngModuleUrl" as="xs:string"
+      select="if (root(.)/*/@origURI) then root(.)/*/@origURI else base-uri(.)"
+    />
+    <xsl:variable name="targetUrl" as="xs:string"
+      select="relpath:newFile(relpath:getParent($referencingRngModuleUrl), string(@href))"
+    />
+    
+    <xsl:variable name="referencedRngModule" as="document-node()"
+      select="document($targetUrl)"
+    />
+    <!-- Special case for the taskbody constraint. -->
+    <xsl:variable name="moduleType" as="xs:string"
+      select="if (rng:define[@name = 'taskbody.content']) 
+                 then 'Mod' 
+                 else 'Grp'"
+    />
+    <xsl:variable name="moduleUri" as="xs:string"
+      select="local:getModuleUri(
+      $moduleType,
+      $referencedRngModule, 
+      $schemaOutputDir, 
+      $referencingRngModuleUrl)"
+    />      
+    <xs:redefine schemaLocation="{$moduleUri}">
+      <xsl:apply-templates mode="#current">
+        <xsl:with-param name="doDebug" as="xs:boolean" tunnel="yes" select="true()"/>
+      </xsl:apply-templates>
+    </xs:redefine>      
+    
+  </xsl:template>
+  
+  <xsl:template mode="generateConstraintDeclarations" match="rng:define[ends-with(@name, '-info-types')]" priority="10">
+    <xsl:param name="doDebug" as="xs:boolean" tunnel="yes" select="false()"/>
+    <!-- Handle info-types group declaration -->    
+  </xsl:template>
+  
+  <xsl:template mode="generateConstraintDeclarations" match="rng:define">
+    <xsl:param name="doDebug" as="xs:boolean" tunnel="yes" select="false()"/>
+    <xsl:message> + [DEBUG] generateConstraintDeclarations: rng:define, name="<xsl:value-of select="@name"/>"</xsl:message>
+    <xsl:choose>
+      <xsl:when test="@name = 'taskbody.content'">
+        <xsl:call-template name="generate-taskbody-constraint">
+          <xsl:with-param name="doDebug" as="xs:boolean" tunnel="yes" select="$doDebug"/>
+        </xsl:call-template>
+      </xsl:when>
+      <xsl:otherwise>
+        <xsl:apply-templates select="." mode="generate-group-decl-from-define">
+          <xsl:with-param name="doDebug" as="xs:boolean" tunnel="yes" select="$doDebug"/>
+        </xsl:apply-templates>
+      </xsl:otherwise>
+    </xsl:choose>
   </xsl:template>
   
   <!-- ====================================
@@ -417,7 +485,7 @@
     />
     
     <xsl:if test="$doDebug">
-      <xsl:message> + [DEBUG] generate-group-decl-from-define: name="<xsl:value-of select="@name"/>"</xsl:message>
+      <xsl:message> + [DEBUG] generate-group-decl-from-define (rng2ditaxsdmod.xsl): rng:define, name="<xsl:value-of select="@name"/>"</xsl:message>
     </xsl:if>
 
     <xsl:choose>
@@ -429,7 +497,7 @@
         </xs:attributeGroup>
       </xsl:when>
       <xsl:otherwise>
-        <xs:group name="{@name}">         
+        <xs:group name="{@name}">
           <xs:sequence>
             <xsl:apply-templates mode="generateXsdContentModel">
               <xsl:with-param name="doDebug" as="xs:boolean" tunnel="yes" select="$doDebug"/>
@@ -493,16 +561,25 @@
       <xs:attributeGroup ref="{@name}.attributes"/>
     </xs:complexType>
     
-    <xs:group name="{@name}.content">
-      <xsl:variable name="contentPatternName" as="xs:string"
-        select="concat(@name, '.content')"
-      />
-      <xsl:apply-templates 
-        select="rng:ref[@name = $contentPatternName]" 
-        mode="generateXsdContentModel">
-        <xsl:with-param name="doDebug" as="xs:boolean" tunnel="yes" select="$doDebug"/>
-      </xsl:apply-templates>
-    </xs:group>
+    <xsl:choose>
+      <xsl:when test="string(ancestor::rng:define[1]/@name) = 'taskbody.element'">
+        <xsl:call-template name="generate-taskbody-content">
+          <xsl:with-param name="doDebug" as="xs:boolean" tunnel="yes" select="$doDebug"/>
+        </xsl:call-template>
+      </xsl:when>
+      <xsl:otherwise>
+        <xs:group name="{@name}.content">
+          <xsl:variable name="contentPatternName" as="xs:string"
+            select="concat(@name, '.content')"
+          />
+          <xsl:apply-templates 
+            select="rng:ref[@name = $contentPatternName]" 
+            mode="generateXsdContentModel">
+            <xsl:with-param name="doDebug" as="xs:boolean" tunnel="yes" select="$doDebug"/>
+          </xsl:apply-templates>
+        </xs:group>
+      </xsl:otherwise>
+    </xsl:choose>
     
     <xs:attributeGroup name="{@name}.attributes">
       <xsl:variable name="attributesPatternName" as="xs:string"

@@ -7,16 +7,14 @@
 <!--  DATE:      November 2009                                     -->
 <!--                                                               -->
 <!-- ============================================================= -->
-
 <!-- ============================================================= -->
 <!--                    PUBLIC DOCUMENT TYPE DEFINITION            -->
 <!--                    TYPICAL INVOCATION                         -->
 <!--                                                               -->
-<!--  Refer to this file by the following public identfier or an 
-      appropriate system identifier 
-PUBLIC "-//OASIS//ELEMENTS DITA Learning Summary//EN"
-      Delivered as file "learningSummary.mod                      -->
-
+<!--  Refer to this file by the following public identfier or an   -->
+<!--       appropriate system identifier                           -->
+<!-- PUBLIC "-//OASIS//ELEMENTS DITA Learning Summary//EN"         -->
+<!--       Delivered as file "learningSummary.mod                      -->
 <!-- ============================================================= -->
 <!-- SYSTEM:     Darwin Information Typing Architecture (DITA)     -->
 <!--                                                               -->
@@ -30,72 +28,79 @@ PUBLIC "-//OASIS//ELEMENTS DITA Learning Summary//EN"
 <!--             All Rights Reserved.                              -->
 <!-- ============================================================= -->
 
+<!-- ============================================================= -->
+<!--                   ELEMENT NAME ENTITIES                       -->
+<!-- ============================================================= -->
+
+<!ENTITY % learningSummary
+                       "learningSummary"                             >
+<!ENTITY % learningSummarybody
+                       "learningSummarybody"                         >
 
 <!-- ============================================================= -->
-<!--                   SPECIALIZATION OF DECLARED ELEMENTS         -->
+<!--                    ELEMENT DECLARATIONS                       -->
 <!-- ============================================================= -->
 
-<!ENTITY % learningSummary "learningSummary">
-<!ENTITY % learningSummarybody "learningSummarybody">
-
-<!-- declare the structure and content models -->
-
-<!-- declare the class derivations -->
-
-<!ENTITY % learningSummary-info-types "no-topic-nesting">
-<!ENTITY included-domains        "" >
-
+<!ENTITY % learningSummary-info-types
+              "no-topic-nesting"
+>
+<!--                    LONG NAME: Learning summary                -->
 <!ENTITY % learningSummary.content
-                        "((%title;),
-                          (%titlealts;)?,
-                          (%shortdesc; | 
-                           %abstract;)?,
-                          (%prolog;)?,
-                          (%learningSummarybody;),
-                          (%related-links;)?,
-                          (%learningSummary-info-types;)* )"
+                       "((%title;),
+                         (%titlealts;)?,
+                         (%shortdesc; |
+                          %abstract;)?,
+                         (%prolog;)?,
+                         (%learningSummarybody;),
+                         (%related-links;)?,
+                         (%learningSummary-info-types;)*)"
 >
 <!ENTITY % learningSummary.attributes
-             "id
-                        ID 
-                                  #REQUIRED
-              conref
-                        CDATA
-                                  #IMPLIED
-              %select-atts;
-              %localization-atts;
-              outputclass
-                        CDATA
-                                  #IMPLIED"
+              "id
+                          ID
+                                    #REQUIRED
+               %conref-atts;
+               %select-atts;
+               %localization-atts;
+               outputclass
+                          CDATA
+                                    #IMPLIED"
 >
-<!ELEMENT learningSummary    %learningSummary.content;>
-<!ATTLIST learningSummary
-              %learningSummary.attributes;
-              %arch-atts;
-              domains 
+<!ELEMENT  learningSummary %learningSummary.content;>
+<!ATTLIST  learningSummary %learningSummary.attributes;
+                 %arch-atts;
+                 domains 
                         CDATA
                                   "&included-domains;"
 >
 
 
+<!--                    LONG NAME: Learning summary body           -->
 <!ENTITY % learningSummarybody.content
-                        "(((%lcSummary;) |
-                          (%lcObjectives;) |
-                          (%lcReview;) |
-                          (%lcNextSteps;) |
-                          (%lcResources;) |
-                          (%section;))*)"
+                       "(%lcSummary; |
+                         %lcObjectives; |
+                         %lcReview; |
+                         %lcNextSteps; |
+                         %lcResources; |
+                         %section;)*"
 >
 <!ENTITY % learningSummarybody.attributes
-             "%univ-atts;
-              outputclass
-                        CDATA
-                                  #IMPLIED"
+              "%univ-atts;
+               outputclass
+                          CDATA
+                                    #IMPLIED"
 >
-<!ELEMENT learningSummarybody     %learningSummarybody.content;>
-<!ATTLIST learningSummarybody     %learningSummarybody.attributes;>
+<!ELEMENT  learningSummarybody %learningSummarybody.content;>
+<!ATTLIST  learningSummarybody %learningSummarybody.attributes;>
 
-<!--specialization attributes-->
 
-<!ATTLIST learningSummary        %global-atts; class CDATA "- topic/topic learningBase/learningBase     learningSummary/learningSummary ">
-<!ATTLIST learningSummarybody    %global-atts; class CDATA "- topic/body  learningBase/learningBasebody learningSummary/learningSummarybody ">
+
+<!-- ============================================================= -->
+<!--             SPECIALIZATION ATTRIBUTE DECLARATIONS             -->
+<!-- ============================================================= -->
+  
+<!ATTLIST  learningSummary %global-atts;  class CDATA "- topic/topic learningBase/learningBase     learningSummary/learningSummary ">
+<!ATTLIST  learningSummarybody %global-atts;  class CDATA "- topic/body  learningBase/learningBasebody learningSummary/learningSummarybody ">
+
+<!-- ================== DITA learningOverview ==================== -->
+ 

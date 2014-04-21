@@ -12,6 +12,8 @@
   xmlns:local="http://local-functions"
   exclude-result-prefixes="xs xd rng rnga relpath str rngfunc local rng2ditadtd"
   version="2.0">
+  
+  <xsl:import href="rng2xsdOasisOverrides.xsl"/>
 
   <xd:doc scope="stylesheet">
     <xd:desc>
@@ -28,6 +30,7 @@
       </xd:p>
     </xd:desc>
   </xd:doc>
+  
 
   <xsl:include href="../lib/relpath_util.xsl" />
   <xsl:include href="../lib/rng2functions.xsl"/>

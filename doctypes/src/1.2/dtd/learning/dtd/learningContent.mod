@@ -7,16 +7,14 @@
 <!--  DATE:      November 2009                                     -->
 <!--                                                               -->
 <!-- ============================================================= -->
-
 <!-- ============================================================= -->
 <!--                    PUBLIC DOCUMENT TYPE DEFINITION            -->
 <!--                    TYPICAL INVOCATION                         -->
 <!--                                                               -->
-<!--  Refer to this file by the following public identfier or an 
-      appropriate system identifier 
-PUBLIC "-//OASIS//ELEMENTS DITA Learning Content//EN"
-      Delivered as file "learningContent.mod                       -->
-
+<!--  Refer to this file by the following public identfier or an   -->
+<!--       appropriate system identifier                           -->
+<!-- PUBLIC "-//OASIS//ELEMENTS DITA Learning Content//EN"         -->
+<!--       Delivered as file "learningContent.mod                       -->
 <!-- ============================================================= -->
 <!-- SYSTEM:     Darwin Information Typing Architecture (DITA)     -->
 <!--                                                               -->
@@ -30,74 +28,79 @@ PUBLIC "-//OASIS//ELEMENTS DITA Learning Content//EN"
 <!--             All Rights Reserved.                              -->
 <!-- ============================================================= -->
 
+<!-- ============================================================= -->
+<!--                   ELEMENT NAME ENTITIES                       -->
+<!-- ============================================================= -->
+
+<!ENTITY % learningContent
+                       "learningContent"                             >
+<!ENTITY % learningContentbody
+                       "learningContentbody"                         >
 
 <!-- ============================================================= -->
-<!--                   SPECIALIZATION OF DECLARED ELEMENTS         -->
+<!--                    ELEMENT DECLARATIONS                       -->
 <!-- ============================================================= -->
 
-<!-- ============ Specialization of declared elements ============ -->
-
-<!ENTITY % learningContent "learningContent">
-<!ENTITY % learningContentbody "learningContentbody">
-
-<!-- declare the structure and content models -->
-
-<!-- declare the class derivations -->
-
-<!ENTITY % learningContent-info-types "no-topic-nesting">
-<!ENTITY included-domains    "" >
-
+<!ENTITY % learningContent-info-types
+              "no-topic-nesting"
+>
+<!--                    LONG NAME: Learning content topic          -->
 <!ENTITY % learningContent.content
                        "((%title;),
                          (%titlealts;)?,
-                         (%shortdesc; | 
+                         (%shortdesc; |
                           %abstract;)?,
                          (%prolog;)?,
                          (%learningContentbody;),
                          (%related-links;)?,
-                         (%learningContent-info-types;)* )"
+                         (%learningContent-info-types;)*)"
 >
 <!ENTITY % learningContent.attributes
-             "id
-                        ID 
-                                  #REQUIRED
-              %conref-atts;
-              %select-atts;
-              %localization-atts;
-              outputclass
-                        CDATA
-                                  #IMPLIED"
+              "id
+                          ID
+                                    #REQUIRED
+               %conref-atts;
+               %select-atts;
+               %localization-atts;
+               outputclass
+                          CDATA
+                                    #IMPLIED"
 >
-<!ELEMENT learningContent    %learningContent.content;>
-<!ATTLIST learningContent
-              %learningContent.attributes;
-              %arch-atts;
-              domains 
+<!ELEMENT  learningContent %learningContent.content;>
+<!ATTLIST  learningContent %learningContent.attributes;
+                 %arch-atts;
+                 domains 
                         CDATA
                                   "&included-domains;"
 >
 
 
+<!--                    LONG NAME: Learning content body           -->
 <!ENTITY % learningContentbody.content
-                       "(((%lcIntro;) |
-                          (%lcDuration;) |
-                          (%lcObjectives;))*,
+                       "((%lcIntro; |
+                          %lcDuration; |
+                          %lcObjectives;)*,
                          (%lcChallenge;)?,
                          (%lcInstruction;)?,
-                         (%section;)*)  "
+                         (%section;)*)"
 >
 <!ENTITY % learningContentbody.attributes
-             "%univ-atts;
-              outputclass
-                        CDATA
-                                  #IMPLIED"
+              "%univ-atts;
+               outputclass
+                          CDATA
+                                    #IMPLIED"
 >
-<!ELEMENT learningContentbody    %learningContentbody.content;>
-<!ATTLIST learningContentbody    %learningContentbody.attributes;>
+<!ELEMENT  learningContentbody %learningContentbody.content;>
+<!ATTLIST  learningContentbody %learningContentbody.attributes;>
 
 
 
-<!--specialization attributes-->
+<!-- ============================================================= -->
+<!--             SPECIALIZATION ATTRIBUTE DECLARATIONS             -->
+<!-- ============================================================= -->
+  
+<!ATTLIST  learningContent %global-atts;  class CDATA "- topic/topic learningBase/learningBase learningContent/learningContent ">
+<!ATTLIST  learningContentbody %global-atts;  class CDATA "- topic/body  learningBase/learningBasebody learningContent/learningContentbody ">
 
-<!ATTLIST learningContent        %global-atts; class CDATA "- topic/topic learningBase/learningBase learningContent/learningContent ">
-<!ATTLIST learningContentbody    %global-atts; class CDATA "- topic/body  learningBase/learningBasebody learningContent/learningContentbody ">
+<!-- ================== DITA learningContent Module ==================== -->
+ 

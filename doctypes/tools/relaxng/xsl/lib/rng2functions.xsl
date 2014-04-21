@@ -169,7 +169,7 @@
   <xsl:function name="rngfunc:getGrammarUri" as="xs:string">
     <xsl:param name="rngGrammar" as="element(rng:grammar)"/>
     <xsl:variable name="result" select="if (document-uri(root($rngGrammar))) 
-              then relpath:getName(document-uri(root($rngGrammar)))
+              then document-uri(root($rngGrammar))
               else $rngGrammar/@origURI"/>
     <xsl:sequence select="$result"/>
   </xsl:function>
