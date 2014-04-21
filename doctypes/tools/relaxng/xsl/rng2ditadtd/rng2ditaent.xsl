@@ -168,10 +168,16 @@
   <xsl:template match="dita:domainsContribution" mode="domainAttContributeEntityDecl">
     <xsl:param name="doDebug" as="xs:boolean" tunnel="yes" select="false()"/>
     <xsl:param name="domainPrefix" as="xs:string"/>
+    
+    <xsl:variable name="suffix" as="xs:string"
+      select="if (rngfunc:getModuleType(root(.)/*) = ('constraint')) 
+                 then '-constraints' 
+                 else '-att'"
+    />
 
     <xsl:text>&#x0a;</xsl:text>
     <xsl:text>&lt;!ENTITY </xsl:text>
-    <xsl:sequence select="concat($domainPrefix, '-att')"/>
+    <xsl:sequence select="concat($domainPrefix, $suffix)"/>
     <xsl:text>&#x0a;</xsl:text>
     <xsl:text>  "</xsl:text><xsl:value-of select="."/><xsl:text>"&#x0a;</xsl:text>
     <xsl:text>&gt;&#x0a;</xsl:text>    

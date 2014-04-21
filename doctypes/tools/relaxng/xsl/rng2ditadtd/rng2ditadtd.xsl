@@ -406,12 +406,14 @@
       <xsl:if test="$doDebug">
         <xsl:message> + [DEBUG] processModules: Applying templates in mode entityFile to generate "<xsl:value-of select="$entResultUrl"/>"</xsl:message>
       </xsl:if>
-      <xsl:result-document href="{$entResultUrl}" format="dtd">
-        <xsl:apply-templates mode="entityFile"/>        
-      </xsl:result-document>
+      <xsl:if test="not($moduleType = ('constraint'))">
+        <xsl:result-document href="{$entResultUrl}" format="dtd">
+          <xsl:apply-templates mode="entityFile"/>        
+        </xsl:result-document>
+      </xsl:if>
     </xsl:if>
     <!-- Generate the .mod file: NOTE: Attribute modules only have .ent files -->
-    <xsl:if test="$moduleType != 'attributedomain'">
+    <xsl:if test="not($moduleType = ('attributedomain'))">
       <xsl:if test="$doDebug">
         <xsl:message> + [DEBUG] processModules: Applying templates in mode moduleFile to generate "<xsl:value-of select="$modResultUrl"/>"</xsl:message>
       </xsl:if>

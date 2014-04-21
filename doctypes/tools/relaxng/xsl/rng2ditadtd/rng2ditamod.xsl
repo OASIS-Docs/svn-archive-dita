@@ -190,7 +190,65 @@
 
 
 ]]></xsl:text>
-</xsl:template>  
+</xsl:template>
+  
+  <xsl:template match="rng:grammar[rngfunc:getModuleType(.) = 'constraint']" mode="moduleFile">
+    <xsl:param name="doDebug" as="xs:boolean" tunnel="yes" select="false()"/>
+    
+    <xsl:if test="$doDebug">
+      <xsl:message> + [DEBUG] moduleFile: (constraint) rng:grammar ...</xsl:message>
+    </xsl:if>
+    
+    <xsl:variable name="moduleTitle" 
+      select="rngfunc:getModuleTitle(.)" 
+      as="xs:string"/>
+    <xsl:variable name="moduleShortName" as="xs:string"
+      select="rngfunc:getModuleShortName(.)"
+    />
+    <xsl:variable name="domainPrefix" 
+      as="xs:string"
+      select="rngfunc:getModuleShortName(.)"
+    /> 
+    
+    <xsl:text>&lt;?xml version="1.0" encoding="UTF-8"?>&#x0a;</xsl:text>
+    
+    <xsl:apply-templates select="dita:moduleDesc" mode="header-comment"/>
+
+    <xsl:apply-templates mode="domainAttContributeEntityDecl"
+      select="dita:moduleDesc/dita:moduleMetadata/dita:domainsContribution"
+      >
+      <xsl:with-param name="domainPrefix" select="$domainPrefix" as="xs:string" />
+    </xsl:apply-templates>
+    
+    <!-- Handle contents of any constraints 
+        
+         Because of the way DTDs work, the module needs to declare
+         element-type-name parameter entities for each of the element
+         types referenced from any content models because the 
+         constraint is included before the base module that would otherwise
+         declare those parameter entities. These redundant declarations
+         are not required in the RNG.
+         
+    -->
+    <!-- FIXME: This may not be selective enough, but for the TC-defined
+         constraints it appears to be OK.
+      -->
+    <xsl:apply-templates select="rng:include/rng:define"
+      mode="make-element-type-name-parments"
+      >
+      <xsl:with-param name="doDebug" as="xs:boolean" tunnel="yes" select="$doDebug"/>  
+    </xsl:apply-templates>
+    
+    <xsl:text>&#x0a;</xsl:text>
+        
+    <xsl:apply-templates select="rng:include" mode="generate-parment-decl-from-define">
+      <xsl:with-param name="doDebug" as="xs:boolean" tunnel="yes" select="$doDebug"/>  
+    </xsl:apply-templates>
+    
+    <xsl:text>
+&lt;!-- ================== </xsl:text><xsl:value-of select="$moduleTitle"/><xsl:text> ==================== -->&#x0a; </xsl:text>    
+    
+  </xsl:template>  
   
  <xsl:template name="generateCommontElementsDeclsPart1">
       <xsl:text>
@@ -325,6 +383,27 @@
 
 ]]></xsl:text>
   </xsl:template> 
+  
+  <!--======================================
+      Mode make-element-type-name-parments
+      ====================================== -->
+  
+  <xsl:template mode="make-element-type-name-parments" match="rng:define">
+    <xsl:param name="doDebug" as="xs:boolean" tunnel="yes" select="false()"/>
+    <xsl:if test="$doDebug">
+      <xsl:message> + [DEBUG] make-element-type-name-parments: rng:define: name="<xsl:value-of select="@name"/>"</xsl:message>
+    </xsl:if>
+    
+    <xsl:apply-templates select=".//rng:ref" mode="make-element-type-name-parments">
+      <xsl:with-param name="doDebug" as="xs:boolean" tunnel="yes" select="$doDebug"/>
+    </xsl:apply-templates>
+  </xsl:template>
+  
+  <xsl:template mode="make-element-type-name-parments" match="rng:ref">
+    <xsl:text>&lt;!ENTITY % </xsl:text><xsl:value-of select="str:pad(@name, 48)"/>
+    <xsl:text>"</xsl:text><xsl:value-of select="@name"/><xsl:text>">&#x0a;</xsl:text>
+    
+  </xsl:template>
   
   <!--================================
       Mode element-name-entities

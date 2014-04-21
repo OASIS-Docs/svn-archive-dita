@@ -427,14 +427,22 @@
             <xsl:variable name="module" select="document(@href,.)"/>
             <xsl:if test="
                rngfunc:isElementDomain($module) or 
-               rngfunc:isAttributeDomain($module)  or 
+               rngfunc:isAttributeDomain($module)  or
                (rngfunc:isTypeModule($module) and 
                 not(rngfunc:getModuleShortName($module/*) = ('topic', 'map')))">
               <xsl:sequence select="$module/*"/>
             </xsl:if>              
           </xsl:for-each>
         </xsl:variable>
-
+        <xsl:variable name="constraintModules" as="element()*">
+          <xsl:for-each select=".//rng:include">
+            <xsl:variable name="module" select="document(@href,.)"/>
+            <xsl:if test="rngfunc:getModuleType($module/*) = ('constraint')">
+              <xsl:sequence select="$module/*"/>
+            </xsl:if>
+          </xsl:for-each>
+        </xsl:variable>
+        
         <xsl:text>&#x0a;&lt;!ENTITY included-domains&#x0a;</xsl:text>
         <xsl:value-of select="str:indent(26)"/>
         <xsl:text>"</xsl:text>
@@ -447,6 +455,12 @@
             </xsl:if>
             <xsl:value-of select="$attRef"/>
           </xsl:for-each>
+          <xsl:for-each select="$constraintModules">
+            <xsl:value-of
+              select="concat(str:indent(27), 
+              '&amp;', normalize-space(rngfunc:getModuleShortName(.)), '-constraints', ';', '&#x0a;')"
+            />                        
+          </xsl:for-each>
         <xsl:text>  "&#x0a;>&#x0a;</xsl:text>
 
 <xsl:text>
@@ -456,7 +470,7 @@
 </xsl:text>
         <xsl:apply-templates 
           select="$modulesToProcess[rngfunc:getModuleType(*) = 'constraint']" 
-          mode="attributeExtension" 
+          mode="entityDeclaration" 
         >
           <xsl:with-param 
             name="entityType" 
@@ -466,6 +480,7 @@
           />
         </xsl:apply-templates>
 
+        
     <xsl:choose>
       <xsl:when test="$shellType='mapshell'">
 <xsl:text>
