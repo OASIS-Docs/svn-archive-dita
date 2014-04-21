@@ -14,7 +14,7 @@
 <!-- ============================================================= -->
 <!--                                                               -->
 
-<!ENTITY learningAggregationsTopicref-c-att
+<!ENTITY topicref-constraints
   "(map learningAggregationsTopicref-c)"
 >
 <!ENTITY % keydef                                          "keydef">

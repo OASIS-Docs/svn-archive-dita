@@ -31,7 +31,7 @@
 <!-- ============================================================= -->
 <!--                                                               -->
 
-<!ENTITY machineryTaskbody-c-att
+<!ENTITY taskbody-constraints
   "(topic task+taskreq-d machineryTaskbody-c)"
 >
 <!ENTITY % prelreqs                                        "prelreqs">

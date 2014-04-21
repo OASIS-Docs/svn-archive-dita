@@ -21,7 +21,7 @@
 <!-- ============================================================= -->
 <!--                                                               -->
 
-<!ENTITY learningNoLearning1-c-att
+<!ENTITY lcInteraction-constraints
   "(topic lcInteraction learningNoLearning1-c)"
 >
 <!ENTITY % lcInteractionBase2                              "lcInteractionBase2">
