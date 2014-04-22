@@ -232,8 +232,8 @@
 >
 <!--                    LONG NAME: Trouble Solution                -->
 <!ENTITY % troubleSolution.content
-                       "(%cause;,
-                         (%remedy;)+)?"
+                       "(                         (%cause;)*,
+                         (%remedy;)*)"
 >
 <!ENTITY % troubleSolution.attributes
               "%univ-atts;
