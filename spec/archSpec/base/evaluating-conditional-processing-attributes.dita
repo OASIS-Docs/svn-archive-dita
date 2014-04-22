@@ -4,6 +4,9 @@
  <title>Evaluating conditional processing attributes</title>
  <shortdesc/>
  <conbody>
+    <draft-comment author="robander" time="21 April 2014">Would like to add a shortdesc. Also: Deb
+      Bissantz in review1 suggested we may want to rethink or define the term "evaluate", given that
+      it is not used much outside of the title.</draft-comment>
   <p>At processing time, a conditional processing profile can be used to specify values that you
       want to include, exclude, or flag. </p>
   <p>For example, a publisher might want to flag information that applies to administrators, and to
@@ -32,15 +35,16 @@
    empty group within an attribute is equivalent to an unspecified group. For example,
     <codeph>product="database()"</codeph> is equivalent to <codeph>product=""</codeph>, and
     <codeph>product="database() A"</codeph> is equivalent to <codeph>product="A"</codeph>.</p>
-  <p rev="DITA1.3 proposal-13056">If two groups of the same name exist on different attributes, each
-   group will evaluate the same way. Subject schemes can be used to define the same group name
-   differently for two different attributes, but for the purposes of DITAVAL filtering or flagging,
-   there is no way to distinguish. If there is a need to distinguish between a similarly named group
-   on different attributes, the best practice is to use more specific group names such as
-   platformGroupname and productGroupname. Alternatively, DITAVAL rules can be specified based on
-   the attribute name rather than the group name.<draft-comment author="Kristen Eberlein"
-    time="8 February 2014">We need to clarify the wording here. "each group will evaluate the same
-    way"? "there is no way to distinguish"? These phrases are unclear.</draft-comment></p>
+  <p rev="DITA1.3 proposal-13056">If two groups of the same name exist on different attributes, a
+      rule specified for that group will evaluate the same way on each attribute. For example, if
+      the group "sampleGroup" is specified within both <xmlatt>platform</xmlatt> and
+        <xmlatt>otherprops</xmlatt>, a DITAVAL rule for <codeph>sampleGroup="value"</codeph> will
+      evaluate the same in each attribute.
+      <!--Subject schemes can be used to define a group differently for two different attributes, but for the purposes of DITAVAL filtering or flagging, there is no way to distinguish.-->
+      If there is a need to distinguish between similarly named groups on different attributes, the
+      best practice is to use more specific group names such as platformGroupname and
+      productGroupname. Alternatively, DITAVAL rules can be specified based on the attribute name
+      rather than the group name.</p>
   <p rev="DITA1.3 proposal-13056">If the same group name is used in different attributes, a complex
    scenario could be created where different defaults are specified for different attributes, with
    no rule set for a group or individual value. In this case a value might end up evaluating
