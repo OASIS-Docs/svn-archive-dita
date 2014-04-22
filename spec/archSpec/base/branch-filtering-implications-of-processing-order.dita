@@ -3,10 +3,15 @@
 <concept id="branch-filtering-implications-of-processing-order">
  <title>Branch filtering: Implications of processing order</title>
  <shortdesc>Because the branch filtering process may result in new or renamed keys, key scopes, or
-    URIs, the full results of the branch filtering process <term outputclass="RFC-2119"
-      rev="terminology">MUST</term> be understood by processors before they can construct the
-    effective map and key space in use for a build.</shortdesc>
+    URIs, the full effects of the branch filtering process <term outputclass="RFC-2119"
+      rev="terminology">MUST</term> be calculated by processors before they can construct the
+    effective map and key scope structure.</shortdesc>
  <conbody>
+    <p>The <xmlatt>keyref</xmlatt> attribute and related attributes are explicitly disallowed on
+        <xmlelement>ditavalref</xmlelement> for the same reason; otherwise, usage of those
+      attributes on <xmlelement>ditavalref</xmlelement> would require that <xmlatt>keyref</xmlatt>
+      be resolved on all <xmlelement>ditavalref</xmlelement> elements before keys and key scopes
+      could be established for the map as a whole.</p>
     <draft-comment author="Kristen Eberlein" time="8 February 2014">Jarno Elvirta suggests that we
       simply state "branch filtering <term outputclass="RFC-2119" rev="terminology">MUST</term> be
       processed before the effective map and key space are constructed."<p>Jarno also suggests: "You
@@ -28,20 +33,18 @@
    attempts to set <codeph>audience="admin"</codeph> to "include".</p>
   <p>There is explicitly <i>no requirement</i> that global filters and filters specified with
     <xmlelement>ditavalref</xmlelement> be applied at the same time in a publishing process. </p>
-  <!--<p>It is <i>recommended</i> that processors create each independent copy of a branch
-                prior to determining map-based links.</p>-->
   <p>Processors should consider the following points when determining a processing order:<ul>
     <li>If links are generated based on the map hierarchy, those links should be created using the
      renamed keys and URIs that result from evaluating <xmlelement>ditavalref</xmlelement>, to
      ensure that the links are consistent within the modified branches.</li>
-    <li>If conref is resolved in topics before the <xmlelement>ditavalref</xmlelement> filter
-     conditions are evaluated, content that applies to multiple audiences can be brought in; it
-     later can be selectively filtered by branch. For example, if a set of installation steps is
-     pulled in with conref (from outside the branch), it might contain information that is later
-     filtered by platform during the <xmlelement>ditavalref</xmlelement> evaluation; this results in
-     a copy of the steps that specific to each operating system. If conref is processed after the
-      <xmlelement>ditavalref</xmlelement>, content might be pulled in that has not been
-     appropriately filtered for the new context.</li>
+    <li>If conrefs are resolved in topics before the <xmlelement>ditavalref</xmlelement> filter
+          conditions are evaluated, content that applies to multiple audiences can be brought in; it
+          later can be selectively filtered by branch. For example, if a set of installation steps
+          is pulled in with conref (from outside the branch), it might contain information that is
+          later filtered by platform during the <xmlelement>ditavalref</xmlelement> evaluation; this
+          results in a copy of the steps that specific to each operating system. If conref is
+          processed after the <xmlelement>ditavalref</xmlelement>, content might be pulled in that
+          has not been appropriately filtered for the new context.</li>
     <li>The same scenario applies to conref values that push content into the branch; pushing
      content prior to resolving the <xmlelement>ditavalref</xmlelement> conditions allows content
      for multiple conditions to be pushed into the branch, and then filtered by branch based on the
