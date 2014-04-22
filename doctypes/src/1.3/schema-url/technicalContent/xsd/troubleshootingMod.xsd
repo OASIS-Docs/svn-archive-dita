@@ -170,6 +170,7 @@
    </xs:group>
    <xs:attributeGroup name="cause.attributes">
       <xs:attributeGroup ref="univ-atts"/>
+      <xs:attribute name="spectitle" type="xs:string"/>
       <xs:attribute name="outputclass" type="xs:string"/>
       <xs:attributeGroup ref="global-atts"/>
    </xs:attributeGroup>
@@ -201,6 +202,7 @@
    </xs:group>
    <xs:attributeGroup name="condition.attributes">
       <xs:attributeGroup ref="univ-atts"/>
+      <xs:attribute name="spectitle" type="xs:string"/>
       <xs:attribute name="outputclass" type="xs:string"/>
       <xs:attributeGroup ref="global-atts"/>
    </xs:attributeGroup>
@@ -227,14 +229,17 @@
    </xs:complexType>
    <xs:group name="remedy.content">
       <xs:sequence>
+         <xs:group ref="title" minOccurs="0"/>
          <xs:group ref="responsibleParty" minOccurs="0"/>
-         <xs:choice minOccurs="0">
+         <xs:choice>
             <xs:group ref="steps"/>
             <xs:group ref="steps-unordered"/>
+            <xs:group ref="steps-informal"/>
          </xs:choice>
       </xs:sequence>
    </xs:group>
    <xs:attributeGroup name="remedy.attributes">
+      <xs:attribute name="spectitle" type="xs:string"/>
       <xs:attributeGroup ref="univ-atts"/>
       <xs:attribute name="outputclass" type="xs:string"/>
       <xs:attributeGroup ref="global-atts"/>
@@ -293,8 +298,8 @@
    </xs:complexType>
    <xs:group name="troubleSolution.content">
       <xs:sequence>
-         <xs:group ref="cause" minOccurs="0" maxOccurs="unbounded"/>
-         <xs:group ref="remedy" minOccurs="0" maxOccurs="unbounded"/>
+         <xs:group ref="cause" minOccurs="0"/>
+         <xs:group ref="remedy" minOccurs="1" maxOccurs="unbounded"/>
       </xs:sequence>
    </xs:group>
    <xs:attributeGroup name="troubleSolution.attributes">

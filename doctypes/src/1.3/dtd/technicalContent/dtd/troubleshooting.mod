@@ -124,6 +124,9 @@
 
 <!ENTITY % cause.attributes
               "%univ-atts;
+               spectitle
+                          CDATA
+                                    #IMPLIED
                outputclass
                           CDATA
                                     #IMPLIED"
@@ -134,6 +137,9 @@
 >
 <!ENTITY % cause.attributes
               "%univ-atts;
+               spectitle
+                          CDATA
+                                    #IMPLIED
                outputclass
                           CDATA
                                     #IMPLIED"
@@ -144,6 +150,9 @@
 
 <!ENTITY % condition.attributes
               "%univ-atts;
+               spectitle
+                          CDATA
+                                    #IMPLIED
                outputclass
                           CDATA
                                     #IMPLIED"
@@ -154,6 +163,9 @@
 >
 <!ENTITY % condition.attributes
               "%univ-atts;
+               spectitle
+                          CDATA
+                                    #IMPLIED
                outputclass
                           CDATA
                                     #IMPLIED"
@@ -163,19 +175,27 @@
 
 
 <!ENTITY % remedy.attributes
-              "%univ-atts;
+              "spectitle
+                          CDATA
+                                    #IMPLIED
+               %univ-atts;
                outputclass
                           CDATA
                                     #IMPLIED"
 >
 <!--                    LONG NAME: Remedy                          -->
 <!ENTITY % remedy.content
-                       "((%responsibleParty;)?,
+                       "((%title;)?,
+                         (%responsibleParty;)?,
                          (%steps; |
-                          %steps-unordered;))?"
+                          %steps-unordered; |
+                          %steps-informal;))"
 >
 <!ENTITY % remedy.attributes
-              "%univ-atts;
+              "spectitle
+                          CDATA
+                                    #IMPLIED
+               %univ-atts;
                outputclass
                           CDATA
                                     #IMPLIED"
@@ -212,8 +232,8 @@
 >
 <!--                    LONG NAME: Trouble Solution                -->
 <!ENTITY % troubleSolution.content
-                       "((%cause;)*,
-                         (%remedy;)*)"
+                       "(%cause;,
+                         (%remedy;)+)?"
 >
 <!ENTITY % troubleSolution.attributes
               "%univ-atts;
