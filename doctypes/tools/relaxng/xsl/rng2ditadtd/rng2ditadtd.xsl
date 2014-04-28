@@ -193,6 +193,9 @@
         <xsl:sequence select="."/><!-- Select first member of each group -->
       </xsl:for-each-group>
     </xsl:variable>
+    <xsl:if test="$doDebug or true()">
+      <xsl:message> + [DEBUG] getReferencedModules: $modulesToProcess="<xsl:value-of select="for $mod in $modulesToProcess return rngfunc:getModuleShortName($mod/*)"/>"</xsl:message>      
+    </xsl:if>
     
     <xsl:if test="count($modulesToProcess) = 0">
       <xsl:message terminate="yes"> - [ERROR] construction of modulesNoDivs failed. Count is <xsl:value-of select="count($modulesToProcess)"/>, should be greater than zero</xsl:message>
@@ -274,18 +277,22 @@
                  else relpath:getAbsolutePath($outdir)"
     />
 
-    <xsl:apply-templates mode="processShell" select=".">
-      <xsl:with-param name="doDebug" as="xs:boolean" tunnel="yes" select="$doDebug"/>
-      <xsl:with-param name="dtdOutputDir" as="xs:string" tunnel="yes"
-        select="$dtdOutputDir"
-      />
-    </xsl:apply-templates>
-    
     <xsl:variable name="modulesToProcess" as="document-node()*">
       <xsl:apply-templates mode="gatherModules" >
         <xsl:with-param name="origModule" select="root(.)"/>
         <xsl:with-param name="doDebug" as="xs:boolean" tunnel="yes" select="$doDebug"/>
       </xsl:apply-templates>
+    </xsl:variable>
+    
+    <xsl:message> + [INFO] Removing div elements from modules...</xsl:message>
+    
+    <!-- Now preprocess the modules to remove rng:div elements: -->
+    <xsl:variable name="modulesNoDivs" as="document-node()*">
+      <xsl:for-each select="$modulesToProcess">
+        <xsl:apply-templates mode="removeDivs" select=".">
+          <xsl:with-param name="doDebug" as="xs:boolean" tunnel="yes" select="$doDebug"/>
+        </xsl:apply-templates>
+      </xsl:for-each>
     </xsl:variable>
 
     <!-- NOTE: At this point, the modules have been preprocessed to remove
@@ -300,7 +307,16 @@
       processor="{'rng2ditadtd.xsl'}"
       >
       <generatedShells>
-        <xsl:apply-templates select="." mode="processShell"/>
+        <xsl:apply-templates select="." mode="processShell">
+          <xsl:with-param name="dtdOutputDir" as="xs:string" tunnel="yes"
+            select="$dtdOutputDir"
+          />
+          <xsl:with-param name="modulesToProcess" tunnel="yes" as="document-node()*"
+            select="$modulesNoDivs"
+          />
+          <xsl:with-param name="doDebug" as="xs:boolean" tunnel="yes" select="$doDebug"/>         
+        </xsl:apply-templates>
+        
       </generatedShells>
       <xsl:if test="$doGenerateModules">
         <generatedModules>

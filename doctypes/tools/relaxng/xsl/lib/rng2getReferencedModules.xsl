@@ -30,11 +30,6 @@
     <xsl:param name="origModule" as="document-node()" tunnel="yes" select="root(.)"/>
     <xsl:param name="modulesToProcess" as="document-node()*" tunnel="yes"/>
 
-    <xsl:if test="$doDebug">
-      <xsl:message> + [DEBUG] getReferencedModules: origModule="<xsl:value-of select="document-uri($origModule)"/>"</xsl:message>
-      <xsl:message> + [DEBUG] getReferencedModules: href="<xsl:value-of select="@href"/>"</xsl:message>
-    </xsl:if>
-
     <xsl:variable name="rngModule" as="document-node()?" select="document(@href, $origModule)" />
     <xsl:choose>
       <xsl:when test="$rngModule">
