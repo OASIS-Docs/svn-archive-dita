@@ -135,6 +135,9 @@
     />
   </xsl:variable>
 
+  <!-- Tagsmiths: The filter module is wrongly populating topicref/text(). This hack suppresses that text(). -03mar14 -->
+  <xsl:template match="*[contains(@class, ' map/topicref ')]/text()" mode="topicref-validation"/>
+
   <xsl:template name="insertChapterFirstpageStaticContent">
     <!-- Avoid the default large "Chapter [newline] #" style heading at the
          top of chapters and appendices. Only save the portion that creates
@@ -236,7 +239,9 @@
     <xsl:if
       test="not(@scope = 'external' or @format = 'html') and not($referenceTitle = '') and not($element[contains(@class, ' topic/fn ')])">
       <!-- SourceForge bug 1880097: should not include page number when xref includes author specified text -->
-      <xsl:if test="not(processing-instruction()[name()='ditaot'][.='usertext'])">
+      <!-- Tagsmiths: Suppress page number for xref to dlentry. 28may14 -->
+      <xsl:if test="not(processing-instruction()[name()='ditaot'][.='usertext']) and
+        not(contains($element/@class, ' topic/dlentry '))">
         <xsl:call-template name="insertPageNumberCitation">
           <xsl:with-param name="destination" select="$destination"/>
           <xsl:with-param name="element" select="$element"/>
