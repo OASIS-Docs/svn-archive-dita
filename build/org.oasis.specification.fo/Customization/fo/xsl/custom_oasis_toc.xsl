@@ -1,10 +1,13 @@
 ﻿<?xml version='1.0'?>
 
 <xsl:stylesheet xmlns:xsl="http://www.w3.org/1999/XSL/Transform"
-  xmlns:fo="http://www.w3.org/1999/XSL/Format" xmlns:exsl="http://exslt.org/common"
-  xmlns:opentopic="http://www.idiominc.com/opentopic" extension-element-prefixes="exsl"
-  exclude-result-prefixes="opentopic" version="1.1">
-
+  xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:fo="http://www.w3.org/1999/XSL/Format"
+  xmlns:exsl="http://exslt.org/common" xmlns:opentopic="http://www.idiominc.com/opentopic"
+  xmlns:exslf="http://exslt.org/functions"
+  xmlns:opentopic-func="http://www.idiominc.com/opentopic/exsl/function"
+  xmlns:ot-placeholder="http://suite-sol.com/namespaces/ot-placeholder"
+  extension-element-prefixes="exsl"
+  exclude-result-prefixes="xs exsl opentopic exslf opentopic-func ot-placeholder" version="2.0">
 
   <xsl:template
     match="*[(contains(@class, ' topic/topic ')) and not(contains(@class, ' bkinfo/bkinfo '))]"
@@ -26,12 +29,10 @@
       <xsl:variable name="topicType">
         <xsl:call-template name="determineTopicType"/>
       </xsl:variable>
-
       <xsl:variable name="parentTopicHead">
         <xsl:copy-of
           select="$map//*[@id = $id]/parent::*[contains(@class, ' mapgroup-d/topichead ')]"/>
       </xsl:variable>
-
       <xsl:if
         test="($mapTopic/*[position() = $topicNumber][@toc = 'yes' or not(@toc)]) or (not($mapTopic/*) and $include = 'true')">
         <fo:basic-link internal-destination="{concat('_OPENTOPIC_TOC_PROCESSING_', generate-id())}"
@@ -40,15 +41,13 @@
             <xsl:variable name="tocItemContent">
               <fo:inline xsl:use-attribute-sets="__toc__title" margin-right=".2in"
                 keep-together.within-line="always">
-                <!-- Tagsmiths: Prepend the paragraph number to the title. -03oct13-->
-                <xsl:choose>
-                  <xsl:when test="ancestor-or-self::*[@outputclass='appendix']">
-                    <xsl:call-template name="getAppendixNumber"/>
-                  </xsl:when>
-                  <xsl:otherwise>
-                    <xsl:call-template name="getTitleNumber"/>
-                  </xsl:otherwise>
-                </xsl:choose>
+                <!-- Tagsmiths: Retrieve numbering information from metadata assigned to the topic's
+                  corresponding topicref. -01jun14-->
+                <xsl:variable name="mapTopicref" select="key('map-id', @id)[1]"/>
+                <xsl:call-template name="getNumberForToc">
+                  <xsl:with-param name="correspondingTopicref" select="$mapTopicref"/>
+                </xsl:call-template>
+                <xsl:text> </xsl:text>
                 <xsl:value-of select="$topicTitle"/>
               </fo:inline>
               <fo:inline margin-left="-.2in" keep-together.within-line="always">
@@ -98,22 +97,17 @@
     </xsl:if>
   </xsl:template>
 
-  <!-- Tagsmiths: Override of bookmark template in bookmarks.xsl -03oct13-->
   <xsl:template match="*[contains(@class, ' topic/topic ')]" mode="bookmark">
     <xsl:variable name="mapTopicref" select="key('map-id', @id)[1]"/>
     <xsl:variable name="topicTitle">
-      <xsl:choose>
-        <xsl:when test="ancestor-or-self::*[contains(@outputclass, 'appendix')]">
-          <xsl:call-template name="getAppendixNumber"/>
-        </xsl:when>
-        <xsl:otherwise>
-          <xsl:call-template name="getTitleNumber"/>
-        </xsl:otherwise>
-      </xsl:choose>
+      <!-- Tagsmiths: Retrieve numbering information from metadata assigned to the topic's
+         corresponding topicref. -01jun14-->
+      <xsl:call-template name="getNumberForToc">
+        <xsl:with-param name="correspondingTopicref" select="$mapTopicref"/>
+      </xsl:call-template>
       <xsl:text> </xsl:text>
       <xsl:call-template name="getNavTitle"/>
     </xsl:variable>
-
     <xsl:choose>
       <xsl:when test="$mapTopicref[@toc = 'yes' or not(@toc)] or
         not($mapTopicref)">
@@ -134,6 +128,22 @@
         <xsl:apply-templates mode="bookmark"/>
       </xsl:otherwise>
     </xsl:choose>
+  </xsl:template>
+
+  <!-- Tagsmiths: Fetch numbering from topicref metadata. -01jun14-->
+  <xsl:template name="getNumberForToc">
+    <xsl:param name="correspondingTopicref" required="yes"/>
+    <xsl:variable name="rawNumber">
+      <xsl:value-of
+        select="$correspondingTopicref
+      /*[contains(@class,' map/topicmeta ')]
+      /*[contains(@class,' topic/data ')][@name='topicid']
+      /*[contains(@class,' topic/data ')][@name='number']
+      /@value"
+      />
+    </xsl:variable>
+    <!-- Get rid of the word "Appendix" -->
+    <xsl:value-of select="replace($rawNumber, '^Appendix ([A-Z])', '$1')"/>
   </xsl:template>
 
 </xsl:stylesheet>
