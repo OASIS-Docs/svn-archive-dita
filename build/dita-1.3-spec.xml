@@ -10,12 +10,15 @@
 
   <!-- Property declarations -->
   <property name="dita.dir" value="${basedir}"/>
+  <!-- The specification.dir property may be set in the build.properties file -->
   <property name="specification.dir" value="C:\dita\spec"/>
   <property name="ah.dir" value="C:\Program Files\Antenna House\AHFormatterV61"/>
   <property name="out.dir" value="${specification.dir}\out"/>
   <property name="base.map" value="${specification.dir}${file.separator}dita-1.3-specification-base.ditamap"/>
   <property name="technicalContent.map" value="${specification.dir}${file.separator}dita-1.3-specification-technicalContent.ditamap"/>
   <property name="learningTraining.map" value="${specification.dir}${file.separator}dita-1.3-specification-learningTraining.ditamap"/>
+  <property name="plugin-deploy_target" location="${dita.dir}/plugins"/>
+  
 
   
   <!-- Import files -->
@@ -230,5 +233,23 @@
       <property name="args.oasis.specification.zip" value="yes"/>
     </ant>
   </target>
+  
+  <target name="deploy-toolkit-plugins"
+    description="Deploy plugins to local DITA Open Toolkit">
+    <delete failonerror="true" includeemptydirs="true">
+      <fileset dir="${plugin-deploy_target}" 
+        includes="org.oasis.specification.*/**">
+      </fileset>
+    </delete>
+    <mkdir dir="${plugin-deploy_target}"/>
+    <copy todir="${plugin-deploy_target}">
+      <fileset dir="${specification.dir}/../build">
+        <include name="org.oasis.*/**"/>
+      </fileset>
+    </copy>
+    <!-- Integrate the deployed plugins: -->
+    <ant antfile="${dita.dir}/integrator.xml" />    
+  </target>
+  
 
 </project>
