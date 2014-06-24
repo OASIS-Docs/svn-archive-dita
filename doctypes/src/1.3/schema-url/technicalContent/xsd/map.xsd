@@ -46,6 +46,7 @@
 <xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema"
            elementFormDefault="qualified"
            attributeFormDefault="unqualified">
+   <xs:include schemaLocation="../../base/xsd/mapGroupDomainMod.xsd"/>
    <xs:include schemaLocation="abbreviateDomainMod.xsd"/>
    <xs:include schemaLocation="../../base/xsd/delayResolutionDomainMod.xsd"/>
    <xs:include schemaLocation="../../base/xsd/deliveryTargetAttDomainMod.xsd"/>
@@ -54,9 +55,10 @@
    <xs:include schemaLocation="../../base/xsd/hazardstatementDomainMod.xsd"/>
    <xs:include schemaLocation="../../base/xsd/highlightDomainMod.xsd"/>
    <xs:include schemaLocation="../../base/xsd/indexingDomainMod.xsd"/>
-   <xs:include schemaLocation="../../base/xsd/mapGroupDomainMod.xsd"/>
    <xs:include schemaLocation="programmingDomainMod.xsd"/>
    <xs:include schemaLocation="releaseManagementDomainMod.xsd"/>
+   <xs:include schemaLocation="softwareDomainMod.xsd"/>
+   <xs:include schemaLocation="uiDomainMod.xsd"/>
    <xs:include schemaLocation="../../base/xsd/utilitiesDomainMod.xsd"/>
 
    <!-- ================ GROUP DEFINITIONS ===================== -->
@@ -77,9 +79,9 @@
       <xs:group name="topicref">
          <xs:choice>
             <xs:group ref="topicref"/>
+            <xs:group ref="mapgroup-d-topicref"/>
             <xs:group ref="ditavalref-d-topicref"/>
             <xs:group ref="glossref-d-topicref"/>
-            <xs:group ref="mapgroup-d-topicref"/>
          </xs:choice>
       </xs:group>
    </xs:redefine>
@@ -113,12 +115,16 @@
          <xs:choice>
             <xs:group ref="pre"/>
             <xs:group ref="pr-d-pre"/>
+            <xs:group ref="sw-d-pre"/>
+            <xs:group ref="ui-d-pre"/>
          </xs:choice>
       </xs:group>
       <xs:group name="keyword">
          <xs:choice>
             <xs:group ref="keyword"/>
             <xs:group ref="pr-d-keyword"/>
+            <xs:group ref="sw-d-keyword"/>
+            <xs:group ref="ui-d-keyword"/>
          </xs:choice>
       </xs:group>
       <xs:group name="term">
@@ -132,6 +138,8 @@
             <xs:group ref="ph"/>
             <xs:group ref="hi-d-ph"/>
             <xs:group ref="pr-d-ph"/>
+            <xs:group ref="sw-d-ph"/>
+            <xs:group ref="ui-d-ph"/>
          </xs:choice>
       </xs:group>
       <xs:group name="index-base">
@@ -166,6 +174,6 @@
    <xs:attributeGroup name="domains-att">
       <xs:attribute name="domains"
                     type="xs:string"
-                    default="(map map) (topic abbrev-d) (topic delay-d) (topic ditavalref-d) (topic glossref-d) (topic hazard-d) (topic hi-d) (topic indexing-d) (topic mapgroup-d) (topic pr-d) (topic relmgmt-d) (topic ut-d) a(props deliveryTarget)"/>
+                    default="(map map) (topic abbrev-d) (topic delay-d) (topic ditavalref-d) (topic glossref-d) (topic hazard-d) (topic hi-d) (topic indexing-d) (topic mapgroup-d) (topic pr-d) (topic relmgmt-d) (topic sw-d) (topic ui-d) (topic ut-d) a(props deliveryTarget)"/>
    </xs:attributeGroup>
 </xs:schema>

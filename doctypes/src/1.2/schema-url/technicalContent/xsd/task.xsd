@@ -51,19 +51,81 @@
    <xs:include schemaLocation="../../base/xsd/utilitiesDomainMod.xsd"/>
 
    <!-- ================ GROUP DEFINITIONS ===================== -->
+   <xs:include schemaLocation="../../base/xsd/metaDeclGrp.xsd"/>
+   <xs:include schemaLocation="../../base/xsd/tblDeclGrp.xsd"/>
    <xs:include schemaLocation="taskGrp.xsd"/>
-   <xs:include schemaLocation="taskGrp.xsd"/>
+   <xs:include schemaLocation="../../base/xsd/topicGrp.xsd"/>
 
    <!-- =================  MODULE INCLUDE DEFINITION  ================== -->
+   <xs:include schemaLocation="../../base/xsd/commonElementMod.xsd"/>
 
    <!-- ======== Table elements ======== -->
+   <xs:include schemaLocation="../../base/xsd/tblDeclMod.xsd"/>
 
    <!-- ======= MetaData elements, plus keyword and indexterm ======= -->
+   <xs:include schemaLocation="../../base/xsd/metaDeclMod.xsd"/>
 
-
+   <xs:redefine schemaLocation="../../base/xsd/commonElementGrp.xsd">
+      <xs:group name="note">
+         <xs:choice>
+            <xs:group ref="note"/>
+            <xs:group ref="hazard-d-note"/>
+         </xs:choice>
+      </xs:group>
+      <xs:group name="dl">
+         <xs:choice>
+            <xs:group ref="dl"/>
+            <xs:group ref="pr-d-dl"/>
+         </xs:choice>
+      </xs:group>
+      <xs:group name="fig">
+         <xs:choice>
+            <xs:group ref="fig"/>
+            <xs:group ref="pr-d-fig"/>
+            <xs:group ref="ut-d-fig"/>
+         </xs:choice>
+      </xs:group>
+      <xs:group name="pre">
+         <xs:choice>
+            <xs:group ref="pre"/>
+            <xs:group ref="pr-d-pre"/>
+            <xs:group ref="sw-d-pre"/>
+            <xs:group ref="ui-d-pre"/>
+         </xs:choice>
+      </xs:group>
+      <xs:group name="keyword">
+         <xs:choice>
+            <xs:group ref="keyword"/>
+            <xs:group ref="pr-d-keyword"/>
+            <xs:group ref="sw-d-keyword"/>
+            <xs:group ref="ui-d-keyword"/>
+         </xs:choice>
+      </xs:group>
+      <xs:group name="term">
+         <xs:choice>
+            <xs:group ref="term"/>
+            <xs:group ref="abbrev-d-term"/>
+         </xs:choice>
+      </xs:group>
+      <xs:group name="ph">
+         <xs:choice>
+            <xs:group ref="ph"/>
+            <xs:group ref="hi-d-ph"/>
+            <xs:group ref="pr-d-ph"/>
+            <xs:group ref="sw-d-ph"/>
+            <xs:group ref="ui-d-ph"/>
+         </xs:choice>
+      </xs:group>
+      <xs:group name="index-base">
+         <xs:choice>
+            <xs:group ref="index-base"/>
+            <xs:group ref="indexing-d-index-base"/>
+         </xs:choice>
+      </xs:group>
+   </xs:redefine>
 
    <xs:include schemaLocation="strictTaskbodyConstraintMod.xsd"/>
-   <xs:include schemaLocation="strictTaskbodyConstraintMod.xsd"/>
+   <xs:include schemaLocation="../../base/xsd/topicMod.xsd"/>
 
 
    <!--  ================ INFO-TYPES DEFINITION =====================  -->
