@@ -4,13 +4,13 @@
   xmlns:xd="http://www.oxygenxml.com/ns/doc/xsl"
   xmlns:rng="http://relaxng.org/ns/structure/1.0"
   xmlns:rnga="http://relaxng.org/ns/compatibility/annotations/1.0"
-  xmlns:rng2ditadtd="http://dita.org/rng2ditadtd"
+  xmlns:rng2ditaxsd="http://dita.org/rng2ditadtd"
   xmlns:relpath="http://dita2indesign/functions/relpath"
   xmlns:str="http://local/stringfunctions"
   xmlns:ditaarch="http://dita.oasis-open.org/architecture/2005/"
   xmlns:rngfunc="http://dita.oasis-open.org/dita/rngfunctions"
   xmlns:local="http://local-functions"
-  exclude-result-prefixes="xs xd rng rnga relpath str rngfunc local rng2ditadtd"
+  exclude-result-prefixes="xs xd rng rnga relpath str rngfunc local rng2ditaxsd"
   version="2.0">
   
   <xsl:import href="rng2xsdOasisOverrides.xsl"/>
@@ -72,11 +72,18 @@
       -->
   </xsl:param>
   
+  <!-- Generate modules in addition shells. Default is to only generate
+       shells.
+       
+    -->
   <xsl:param name="generateModules" as="xs:string" select="'false'"/>
   <xsl:variable name="doGenerateModules" as="xs:boolean"
     select="matches($generateModules, 'true|yes|1|on', 'i')"
   />
 
+  <!-- The DITA version to generate the XSDs for. Values are 1.2 or 1.3.
+       Default is 1.3.
+    -->
   <xsl:param name="ditaVersion" as="xs:string"
     select="'1.3'"
   />
@@ -94,7 +101,7 @@
     indent="yes"
   />
 
-  <!-- Output method used to generate the DTD-syntax result files. -->
+  <!-- Output method used to generate the XSD-syntax result files. -->
   <xsl:output name="xsd"
     method="xml"
     indent="yes"
@@ -153,10 +160,9 @@
       else ()
       "
     />
-    <!-- FIXME: Implement rngfunc:isModuleGrammar() function -->
     <xsl:variable name="moduleDocs" as="document-node()*"
       select="for $doc in $rngDocs 
-      return if (matches(string(document-uri($doc)), '.+Mod.rng'))
+      return if (rngfunc:isModuleDoc($doc))
       then $doc
       else ()
       "
@@ -191,7 +197,7 @@
     </xsl:variable>
     
     <xsl:if test="count($modulesToProcess) = 0">
-      <xsl:message terminate="yes"> - [ERROR] construction of modulesNoDivs failed. Count is <xsl:value-of select="count($modulesToProcess)"/>, should be greater than zero</xsl:message>
+      <xsl:message terminate="yes"> - [ERROR] construction of $modulesToProcess failed. Count is <xsl:value-of select="count($modulesToProcess)"/>, should be greater than zero</xsl:message>
     </xsl:if>
     
     <xsl:message> + [INFO] Removing div elements from modules...</xsl:message>
@@ -206,7 +212,7 @@
     </xsl:variable>
     
     <xsl:if test="count($modulesNoDivs) lt count($modulesToProcess)">
-      <xsl:message terminate="yes"> - [ERROR] constructionof modulesNoDivs failed. Count is <xsl:value-of select="count($modulesNoDivs)"/>, should be <xsl:value-of select="count($modulesToProcess)"/></xsl:message>
+      <xsl:message terminate="yes"> - [ERROR] constructionof $modulesNoDivs failed. Count is <xsl:value-of select="count($modulesNoDivs)"/>, should be <xsl:value-of select="count($modulesToProcess)"/></xsl:message>
     </xsl:if>
     
     <xsl:if test="$doDebug">
@@ -232,9 +238,11 @@
     
     <xsl:message> + [INFO] Generating XSD files...</xsl:message>
     
-    <rng2ditadtd:conversionManifest xmlns="http://dita.org/rng2ditadtd"
+    <rng2ditaxsd:conversionManifest xmlns="http://dita.org/rng2ditadtd"
       timestamp="{current-dateTime()}"
-      processor="{'rng2ditadtd.xsl'}"
+      processor="{'rng2ditaxsd.xsl'}"
+      ditaVersion="{$ditaVersion}"
+      useURNsInShell="{$useURNsInShell}"      
       >
       <generatedShells>
         <xsl:message> + [INFO] Generating shell Schemas...</xsl:message>
@@ -275,7 +283,7 @@
           </xsl:apply-templates>
         </generatedModules>
       </xsl:if>
-    </rng2ditadtd:conversionManifest>
+    </rng2ditaxsd:conversionManifest>
     <xsl:message> + [INFO] Done.</xsl:message>
   </xsl:template>
   
@@ -418,6 +426,15 @@
          We have to do this because in XSLT you can't start a new
          result document while you're in the process of creating
          another result document.
+         
+         WEK: I subsequently realized/was shown that you can simplify
+         the process by holding each document in a variable while
+         processing it and its descendants and then immediately output
+         the variable to a document—no need to hold all the documents
+         in memory and then put them out. However, not going to apply
+         this new understanding to this process at this late date since
+         this approach works and doesn't present any particular memory
+         problems for the data sets that will be processed.
       -->
     <xsl:variable name="modulesToProcess" as="document-node()*">
       <xsl:apply-templates mode="gatherModules" >
@@ -458,7 +475,7 @@
     <xsl:variable name="rngShellUrl" as="xs:string"
       select="string(base-uri(root(.)))" />
 
-    <rng2ditadtd:conversionManifest xmlns="http://dita.org/rng2ditadtd">
+    <rng2ditaxsd:conversionManifest xmlns="http://dita.org/rng2ditadtd">
       <inputDoc><xsl:value-of select="base-uri(root(.))"></xsl:value-of></inputDoc>
       <xsl:choose>
         <xsl:when test="count(rng:grammar/*)=1 and rng:grammar/rng:include">
@@ -514,7 +531,7 @@
         />
       </xsl:apply-templates>
     </xsl:result-document>
-    </rng2ditadtd:conversionManifest>
+    </rng2ditaxsd:conversionManifest>
 
   </xsl:template>
   
@@ -535,7 +552,7 @@
         select="$rngModuleUrl"/>"</xsl:message>
     </xsl:if>
     <!-- Use the RNG module's grandparent directory name to construct output
-         dir so the DTD module organization mirrors the RNG organization.
+         dir so the XSD module organization mirrors the RNG organization.
          This should always do the right thing for the OASIS-provided 
          modules.
          
@@ -547,14 +564,14 @@
          e.g.:
          
          doctypes/base/rng/topicMod.rng
-         doctypes/base/xsd/topic.mod
+         doctypes/base/xsd/topicMod.xsd
          
       -->
     <xsl:variable name="packageName" as="xs:string"
       select="relpath:getName(relpath:getParent(relpath:getParent($rngModuleUrl)))"
     />
 
-    <!-- Put the DTD files in a directory named "xsd/" -->
+    <!-- Put the XSD files in a directory named "xsd/" -->
     <xsl:variable name="resultDir"
       select="relpath:newFile(relpath:newFile($xsdOutputDir, $packageName), 'xsd')"
     />
@@ -603,12 +620,12 @@
       </xsl:result-document>
     </xsl:if>
     <!-- Generate the Mod.xsd file:  -->
-      <xsl:result-document href="{$modResultUrl}" format="xsd">
-        <xsl:apply-templates mode="moduleFile" >
-          <xsl:with-param name="doDebug" as="xs:boolean" tunnel="yes" select="$doDebug"/>
-          <xsl:with-param name="thisFile" select="$modResultUrl" tunnel="yes" as="xs:string" />
-        </xsl:apply-templates>
-      </xsl:result-document>
+    <xsl:result-document href="{$modResultUrl}" format="xsd">
+      <xsl:apply-templates mode="moduleFile" >
+        <xsl:with-param name="doDebug" as="xs:boolean" tunnel="yes" select="$doDebug"/>
+        <xsl:with-param name="thisFile" select="$modResultUrl" tunnel="yes" as="xs:string" />
+      </xsl:apply-templates>
+    </xsl:result-document>
     
   </xsl:template>
   
@@ -638,7 +655,7 @@
   <xsl:template match="rng:div" mode="#all">
     <xsl:param name="doDebug" as="xs:boolean" tunnel="yes" select="false()"/>
     <!-- RNG div elements are "transparent" and have no special meaning
-         for DTD output (except possibly in a few special cases) 
+         for XSD output (except possibly in a few special cases) 
          
          Note that this is really here for safety since we filter out
          all the divs before doing any output processing once we have

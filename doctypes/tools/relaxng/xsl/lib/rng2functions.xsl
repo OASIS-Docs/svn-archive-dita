@@ -345,6 +345,17 @@
     <xsl:sequence select="$result"/>
   </xsl:function>
   
+  <xsl:function name="rngfunc:isModuleDoc" as="xs:boolean">
+    <xsl:param name="doc" as="document-node()"/>
+    <xsl:variable name="filename" as="xs:string"
+      select="relpath:getName(string(document-uri($doc)))"
+    />
+    <xsl:variable name="result" as="xs:boolean"
+      select="ends-with($filename, 'Mod.rng')
+              "
+    />
+    <xsl:sequence select="$result"/>
+  </xsl:function>
   
    <!-- ==========================================
         String formatting functions

@@ -331,8 +331,8 @@
     <xsl:variable name="systemId" as="xs:string"
       select="concat('dtd', '/', $baseName, '.', $ext)"
     />
-    <public publicId="{$publidIdVars}" uri="{$systemId}"/>
-    <public publicId="{$publidIdNoVars}" uri="{$systemId}"/>
+    <public publicId="{normalize-space($publidIdVars)}" uri="{normalize-space($systemId)}"/>
+    <public publicId="{normalize-space($publidIdNoVars)}" uri="{normalize-space($systemId)}"/>
   </xsl:template>
   
   <xsl:template mode="generate-catalogs"
@@ -405,12 +405,12 @@
          aren't external parameter entities.
       -->
       <xsl:if test="$entryType = ('system', 'all')">        
-        <system systemId="{$urnVars}" uri="{$systemId}"/>
-        <system systemId="{$urnNoVars}" uri="{$systemId}"/>
+        <system systemId="{normalize-space($urnVars)}" uri="{normalize-space($systemId)}"/>
+        <system systemId="{normalize-space($urnNoVars)}" uri="{normalize-space($systemId)}"/>
       </xsl:if>
       <xsl:if test="$entryType = ('urn', 'all')">
-        <uri name="{$urnVars}" uri="{$systemId}"/>
-        <uri name="{$urnNoVars}" uri="{$systemId}"/>
+        <uri name="{normalize-space($urnVars)}" uri="{normalize-space($systemId)}"/>
+        <uri name="{normalize-space($urnNoVars)}" uri="{normalize-space($systemId)}"/>
       </xsl:if>
   </xsl:template>
   
@@ -469,12 +469,12 @@
          aren't external parameter entities.
       -->
     <xsl:if test="$entryType = ('system', 'all')">        
-      <system systemId="{$urnVars}" uri="{$systemId}"/>
-      <system systemId="{$urnNoVars}" uri="{$systemId}"/>
+      <system systemId="{normalize-space($urnVars)}" uri="{normalize-space($systemId)}"/>
+      <system systemId="{normalize-space($urnNoVars)}" uri="{normalize-space($systemId)}"/>
     </xsl:if>
     <xsl:if test="$entryType = ('urn', 'all')">
-      <uri name="{$urnVars}" uri="{$systemId}"/>
-      <uri name="{$urnNoVars}" uri="{$systemId}"/>
+      <uri name="{normalize-space($urnVars)}" uri="{normalize-space($systemId)}"/>
+      <uri name="{normalize-space($urnNoVars)}" uri="{normalize-space($systemId)}"/>
     </xsl:if>
   </xsl:template>
   
