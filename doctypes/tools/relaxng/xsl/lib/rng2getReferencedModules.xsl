@@ -29,6 +29,7 @@
     <xsl:param name="doDebug" as="xs:boolean" tunnel="yes" select="false()"/>
     <xsl:param name="origModule" as="document-node()" tunnel="yes" select="root(.)"/>
     <xsl:param name="modulesToProcess" as="document-node()*" tunnel="yes"/>
+    <xsl:param name="isProcessNestedIncludes" as="xs:boolean" tunnel="yes" select="true()"/>
 
     <xsl:variable name="rngModule" as="document-node()?" select="document(@href, $origModule)" />
     <xsl:choose>
@@ -42,9 +43,11 @@
               <xsl:message> + [DEBUG] getReferencedModules: Found referenced module <xsl:value-of select="$gatheredModule/*/@origURI"/></xsl:message>
             </xsl:if>
             <xsl:sequence select="$gatheredModule"/>
-            <xsl:apply-templates select="$gatheredModule/*" mode="#current">
-              <xsl:with-param name="origModule" select="$rngModule" as="document-node()" tunnel="yes"/>
-            </xsl:apply-templates>
+            <xsl:if test="$isProcessNestedIncludes">           
+              <xsl:apply-templates select="$gatheredModule/*" mode="#current">
+                <xsl:with-param name="origModule" select="$rngModule" as="document-node()" tunnel="yes"/>
+              </xsl:apply-templates>
+            </xsl:if>
           </xsl:when>
           <xsl:otherwise>
             <xsl:variable name="moduleUri" select="string(document-uri($rngModule))" as="xs:string"/>

@@ -28,6 +28,9 @@
     <xsl:param name="doDebug" as="xs:boolean" tunnel="yes" select="false()"/>
     <xsl:param name="schemaOutputDir" as="xs:string" tunnel="yes"/>
     <xsl:param name="modulesToProcess"  tunnel="yes" as="document-node()*" />
+    <!-- NOTE: modulesToProcess is all the modules included by all the shells
+         being processed, not just the shell currently being processed.
+      -->
     
     <xsl:variable name="rngShellUrl" as="xs:string"
       select="string(base-uri(root(.)))" />
@@ -40,17 +43,25 @@
       select="relpath:newFile(relpath:newFile(relpath:newFile($schemaOutputDir, $packageName), 'xsd'), $shellFilename)" 
     />
     
+    <xsl:variable name="isDitabase" as="xs:boolean"
+      select="rngfunc:getModuleShortName(./*) = 'ditabase'"
+    />
+    
     <xsl:if test="$doDebug">
       <xsl:message> + [DEBUG] processShell: / - Have <xsl:value-of select="count($modulesToProcess)"/> modules to process.</xsl:message>
     </xsl:if>
     
+    <!-- For the Grp files we need to include all modules, top-level or nested.
+      
+         For the Mod files we need to only include the top-level inclusions.
+         
+      -->
     <xsl:variable name="referencedModules" as="document-node()*">
       <xsl:apply-templates select="." mode="getReferencedModules">
         <xsl:with-param name="origModule" select="root(.)" as="document-node()" tunnel="yes"/>
         <xsl:with-param name="modulesToProcess" as="document-node()*" tunnel="yes"
           select="$modulesToProcess" 
-        />
-        
+        />        
       </xsl:apply-templates>
     </xsl:variable>
     <xsl:if test="$doDebug">
@@ -83,10 +94,17 @@
           <xsl:with-param name="xsdDir" select="$schemaOutputDir" tunnel="yes" as="xs:string" />
           <xsl:with-param name="modulesToProcess"  select="$referencedModules" tunnel="yes" as="document-node()*" />
           <xsl:with-param name="rngShellUrl" select="$rngShellUrl" tunnel="yes" as="xs:string"/>
+          <xsl:with-param name="isDitabase" as="xs:boolean" tunnel="yes"
+            select="$isDitabase"
+          />
         </xsl:apply-templates>
       </xsl:result-document>
-      <xsl:if test="$doGenerateModules and rngfunc:getModuleShortName(./*) = 'ditabase'">
-        <!-- Generate ditabaseMod.xsd -->
+      <xsl:if test="$doGenerateModules and $isDitabase">
+        <!-- Generate ditabaseMod.xsd 
+             
+             Note that this separate ditabase module only exists for the XSD, there is 
+             not one for DTDs and thus not one for RELAX NG.
+         -->
         <xsl:call-template name="makeDitabaseMod">
           <xsl:with-param name="moduleUri" as="xs:string"
             select="relpath:newFile(relpath:newFile(relpath:newFile($schemaOutputDir, $packageName), 'xsd'),
@@ -105,6 +123,14 @@
     <xsl:param name="xsdFilename" tunnel="yes" as="xs:string" />
     <xsl:param name="xsdDir" tunnel="yes" as="xs:string" />
     <xsl:param name="modulesToProcess" tunnel="yes" as="document-node()*" />
+    <!-- NOTE: Here, modulesToProcess is the set of modules referenced by the current
+               shell, not the set of all modules being processed.
+      -->
+    <xsl:param name="isDitabase" tunnel="yes" as="xs:boolean" />
+    <xsl:message> + [DEBUG] xsdFile: rng:grammar: modulesToProcess:<xsl:sequence
+      select="for $doc in $modulesToProcess return concat('&#x0a;  - ', rngfunc:getModuleShortName($doc/*))"
+    />
+    </xsl:message>
     
     <!-- Generate an XSD shell for a map or topci type -->
     
@@ -133,8 +159,8 @@
       xmlns:xs="http://www.w3.org/2001/XMLSchema" 
       elementFormDefault="qualified" 
       attributeFormDefault="unqualified" 
-      xmlns:ditaarch="http://dita.oasis-open.org/architecture/2005/">
-      
+      >
+      <xsl:namespace name="ditaarch">http://dita.oasis-open.org/architecture/2005/</xsl:namespace>      
       <xsl:if test="rngfunc:getModuleType(.) = 'topicshell'">      
         <xsl:text>&#x0a;</xsl:text>
         <xsl:comment> ================ TOPIC DOMAINS ===================== </xsl:comment>
@@ -224,49 +250,82 @@
            as the RNG pattern in terms of how modules are referenced.
            
         -->
-      <xsl:variable name="constrainedModules" as="xs:string*">
-        <xsl:for-each select="$modulesToProcess[rngfunc:getModuleType(./*) = ('constraint')]">
-          <!-- We're taking advantage of the fact that module filenames have to be unique
-               by the file naming rules of DITA, so it is sufficient to compare the filenames
-               of the referenced modules.
-            -->
-          <xsl:sequence select="for $uri in .//rng:include/@href return relpath:getName(string($uri))"/>
-        </xsl:for-each>
-      </xsl:variable>
-      <xsl:if test="$doDebug">
-        <xsl:message> + [DEBUG] xsdFile: rng:grammar: constrainedModules = "<xsl:sequence select="$constrainedModules"/>"</xsl:message>
-      </xsl:if>
+      
+      <!-- Get the set of top-level included modules: -->
+      <xsl:variable name="topLevelModules" as="document-node()*">
+        <xsl:apply-templates select="." mode="getReferencedModules">
+          <xsl:with-param name="origModule" select="root(.)" as="document-node()" tunnel="yes"/>
+          <xsl:with-param name="modulesToProcess" as="document-node()*" tunnel="yes"
+            select="$modulesToProcess" 
+          />
+          <!-- For shells we only care about the modules directly referenced from the shell -->
+          <xsl:with-param name="isProcessNestedIncludes" as="xs:boolean" tunnel="yes" select="false()"/>          
+        </xsl:apply-templates>
+      </xsl:variable>      
   
   <xsl:choose>
     <xsl:when test="$shellType = 'topicshell'">
-      
-      <xsl:apply-templates 
-        select="$modulesToProcess[rngfunc:getModuleType(./*) = ('topic', 'constraint')]
-        [not(relpath:getName(./*/@origURI) = $constrainedModules)]"
-        mode="generateIncludes">
-        <xsl:with-param name="doDebug" as="xs:boolean" tunnel="yes" select="$doDebug"/>
-        <xsl:with-param name="fileType" select="'mod'" as="xs:string" tunnel="yes"/>
-      </xsl:apply-templates>
+            
       <xsl:text>&#x0a;</xsl:text>
+      
+      <xsl:if test="not($isDitabase)">
+        <xsl:apply-templates 
+          select="$topLevelModules[rngfunc:getModuleType(./*) = ('topic', 'constraint')]"
+          mode="generateIncludes">
+          <xsl:with-param name="doDebug" as="xs:boolean" tunnel="yes" select="$doDebug"/>
+          <xsl:with-param name="fileType" select="'mod'" as="xs:string" tunnel="yes"/>
+        </xsl:apply-templates>
+      </xsl:if>
             
       <xsl:text>&#x0a;</xsl:text>
       <xsl:comment>  ================ INFO-TYPES DEFINITION =====================  </xsl:comment>
       <xsl:text>&#x0a;</xsl:text>
       
-      <xsl:if test="rngfunc:getModuleShortName(.) = 'ditabase'">
-        <xsl:variable name="ditabaseModUri" as="xs:string"
-          select="
-          if ($doUseURNsInShell) 
-             then 'urn:oasis:names:tc:dita:xsd:ditabaseMod.xsd' 
-             else 'ditabaseMod.xsd'"
-        />
-        <xs:include schemaLocation="{$ditabaseModUri}"/>
-      </xsl:if>
-      
+      <xsl:choose>
+        <xsl:when test="$isDitabase">
+          
+          <!-- Challenge here is to distinguish unconstrained topic types from 
+               constrained topic types and only generate redefines for the 
+               constraining module when the topic type is constrained.
+               
+            -->
+          
+          <xsl:apply-templates mode="ditabase-topicmod-includes"
+            select="$topLevelModules[rngfunc:getModuleType(./*) = ('topic', 'constraint')]"
+            >
+            <xsl:with-param name="doDebug" as="xs:boolean" tunnel="yes" select="$doDebug"/>
+          </xsl:apply-templates>
+          
+          <xsl:variable name="ditabaseModUri" as="xs:string"
+            select="
+            if ($doUseURNsInShell) 
+               then 'urn:oasis:names:tc:dita:xsd:ditabaseMod.xsd' 
+               else 'ditabaseMod.xsd'"
+          />
+          <xs:include schemaLocation="{$ditabaseModUri}"/>
+          
+          <xs:group name="ditabase-info-types">
+            <xs:choice>
+              <xs:group ref="info-types"/>
+            </xs:choice>
+          </xs:group>
+          
+          <xs:group name="info-types">
+            <xs:choice>
+              <xsl:for-each select="$modulesToProcess[rngfunc:getModuleType(./*) = 'topic']">
+                <xs:element ref="{rngfunc:getModuleShortName(./*)}"/>
+              </xsl:for-each>
+            </xs:choice>
+          </xs:group>
+          
+        </xsl:when>
+        <xsl:otherwise>
+          <xs:group name="info-types">
+            <xs:sequence/>    
+          </xs:group>
+        </xsl:otherwise>
+      </xsl:choose>
 
-      <xs:group name="info-types">
-        <xs:sequence/>    
-      </xs:group>
       <xsl:text>&#x0a;</xsl:text>
     </xsl:when>
     <xsl:when test="$shellType = 'mapshell'">
@@ -282,7 +341,7 @@
         <!-- Not a map or topic shell -->
      </xsl:otherwise>
    </xsl:choose>
-      
+            
   <!-- Maps and topics both declare the @domains attribute: -->
       <xsl:text>&#x0a;</xsl:text>
       <xs:attributeGroup name="domains-att">
@@ -469,42 +528,76 @@
     -->
     <xsl:param name="xsdDir" tunnel="yes" as="xs:string" />
     <xsl:param name="rngShellUrl" tunnel="yes" as="xs:string"/>
+    <xsl:param name="isDitabase" tunnel="yes" as="xs:boolean" select="false()"/>
     
     <xsl:if test="$doDebug">
       <xsl:message> + [DEBUG] generateIncludes: rng:grammar "<xsl:value-of select="rngfunc:getModuleShortName(.)"/>"</xsl:message>
       <xsl:message> + [DEBUG] generateIncludes:   fileType="<xsl:value-of select="$fileType"/>"</xsl:message>
     </xsl:if>
 
-    <xsl:variable name="moduleSystemID" as="xs:string"
-      select="local:getXsdUrlForRngModule(., $fileType, $xsdDir, $rngShellUrl)"
-    />
+    <xsl:variable name="schemaLocation" as="xs:string"
+      select="local:constructModuleSchemaLocation(., $fileType, $xsdDir, $rngShellUrl)"
+      />
     
-    <xsl:variable name="pubidTagname" as="xs:string"
-      select="concat('xsd', if ($fileType = 'grp') then 'Grp' else 'Mod')"
-    />
-    <xsl:variable name="publicId" 
-      select="rngfunc:getPublicId(., $pubidTagname)" 
-    />
-    <xs:include>
-      <xsl:attribute name="schemaLocation">
-        <xsl:choose>
-          <xsl:when test="$doUseURNsInShell">
-            <xsl:value-of select="$publicId"/>
-          </xsl:when>
-          <xsl:otherwise>
-            <xsl:value-of select="$moduleSystemID"/>
-          </xsl:otherwise>
-        </xsl:choose>
-      </xsl:attribute>
-    </xs:include>
+    <xs:include schemaLocation="{$schemaLocation}"/>        
     <xsl:text>&#x0a;</xsl:text>
   </xsl:template>
   
+  <!-- ===============================
+       Mode ditabase-topicmod-includes
+       =============================== -->
+
+  <xsl:template mode="ditabase-topicmod-includes"
+    match="rng:grammar"
+    >
+    <xsl:param name="xsdDir" as="xs:string" tunnel="yes"/>
+    <xsl:param name="rngShellUrl" as="xs:string" tunnel="yes"/>
+
+    <xsl:variable name="schemaLocation" as="xs:string"
+      select="local:constructModuleSchemaLocation(., 'Mod', $xsdDir,$rngShellUrl)"
+    />
+    <!-- Default: just use info-types -->
+    
+    <xsl:variable name="shortName" as="xs:string"
+      select="local:constructInfoTypesName(.)"
+    />
+    <xs:redefine schemaLocation="{$schemaLocation}">      
+      <xs:group name="{$shortName}-info-types">
+        <xs:choice>
+          <xs:group ref="info-types"/>
+        </xs:choice>
+      </xs:group>
+    </xs:redefine>
+    
+  </xsl:template>
+  
+  <xsl:function name="local:constructInfoTypesName" as="xs:string">
+    <xsl:param name="context" as="element(rng:grammar)"/>
+    <!-- For constraint modules, use the @domains value to get the name
+         of the topic type being constrained.
+      -->
+    <xsl:variable name="result" as="xs:string" 
+      select="if (rngfunc:getModuleType($context) = 'constraint')
+      then tokenize(rngfunc:getDomainsContribution($context), ' ')[last() - 1]
+      else rngfunc:getModuleShortName($context)"
+    />
+    <xsl:sequence select="$result"/>
+  </xsl:function>
+
+  <!-- ===============================
+       End Mode ditabase-topicmod-includes
+       =============================== -->
+  
+  
   <xsl:template name="makeDitabaseMod">
+    <xsl:param name="doDebug" as="xs:boolean" tunnel="yes" select="false()"/>
     <xsl:param name="moduleUri" as="xs:string"/>
     
     <xsl:result-document href="{$moduleUri}">
-      <xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema" elementFormDefault="qualified" attributeFormDefault="unqualified" xmlns:ditaarch="http://dita.oasis-open.org/architecture/2005/">
+      <xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema" 
+        elementFormDefault="qualified"
+        attributeFormDefault="unqualified" >
+        <xsl:namespace name="ditaarch">http://dita.oasis-open.org/architecture/2005/</xsl:namespace>
         
         <xs:import namespace="http://www.w3.org/XML/1998/namespace"  />
         <xs:import namespace="http://dita.oasis-open.org/architecture/2005/" schemaLocation="urn:oasis:names:tc:dita:xsd:ditaarch.xsd:1.2"/>
@@ -545,6 +638,33 @@
       $rngShellUrl, 
       false())"/>
   </xsl:function>
+  
+  <xsl:function name="local:constructModuleSchemaLocation" as="xs:string">
+    <xsl:param name="context" as="element()"/>
+    <xsl:param name="fileType" as="xs:string"/>
+    <xsl:param name="xsdDir" as="xs:string"/>
+    <xsl:param name="rngShellUrl" as="xs:string"/>
+    
+    <xsl:variable name="moduleSystemID" as="xs:string"
+      select="local:getXsdUrlForRngModule($context, $fileType, $xsdDir, $rngShellUrl)"
+    />
+    
+    <xsl:variable name="pubidTagname" as="xs:string"
+      select="concat('xsd', if ($fileType = 'grp') then 'Grp' else 'Mod')"
+    />
+    <xsl:variable name="publicId" 
+      select="rngfunc:getPublicId($context, $pubidTagname)" 
+    />
+    
+    <xsl:variable name="schemaLocation" as="xs:string"
+      select="if ($doUseURNsInShell)
+      then $publicId
+      else $moduleSystemID
+      "
+    />
+    <xsl:sequence select="$schemaLocation"/>
+  </xsl:function>
+  
   
   <xsl:function name="local:getModuleUri" as="xs:string">
     <!-- Get the XSD URI for a module referenced from a shell or constraint module -->

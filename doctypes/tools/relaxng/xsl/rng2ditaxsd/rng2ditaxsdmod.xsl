@@ -305,6 +305,18 @@
     </xsl:if>
       <!-- reference to element name in another module, will be in group file -->
   </xsl:template>
+  
+  <xsl:template match="rng:define[ends-with(@name, '-info-types')]" 
+    mode="handleDefinitionsForMod" priority="40">
+    <!-- FIXME: This may need to be more dynamic, not sure. -->
+    <xs:group name="{rngfunc:getModuleShortName(/*)}-info-types">
+      <xs:choice>
+        <xs:group ref="{rngfunc:getModuleShortName(/*)}"/>
+        <xs:group ref="info-types" />
+      </xs:choice>
+    </xs:group>
+    
+  </xsl:template>
 
   <xsl:template match="rng:define[starts-with(@name, concat(rngfunc:getModuleShortName(root(.)/*), '-'))]" 
                 mode="handleDefinitionsForMod" priority="30">

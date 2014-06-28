@@ -222,8 +222,8 @@
       -->
     <xsl:choose>
       <xsl:when test="$packageName = 'base' and $entryType = 'urn' and $catalogType = 'schema'">
-        <!-- For the schema URN catalog, need entries for the ditaarch.xsd and xml.xsd schemas,
-             which are not generated from anything in the RNG grammars.
+        <!-- For the schema URN catalog, need entries for the ditaarch.xsd, xml.xsd schemas,
+             and ditabaseMod.xsd, which are not generated from anything in the RNG grammars.
           -->
         <system systemId="ditaarch.xsd" uri="xsd/ditaarch.xsd"/>
         <system systemId="urn:oasis:names:tc:dita:xsd:ditaarch.xsd" uri="xsd/ditaarch.xsd"/>
@@ -234,6 +234,14 @@
         <system systemId="urn:oasis:names:tc:dita:xsd:xml.xsd" uri="xsd/xml.xsd"/>
         <system systemId="urn:oasis:names:tc:dita:xsd:xml.xsd:1.x" uri="xsd/xml.xsd"/>
         <system systemId="urn:oasis:names:tc:dita:xsd:xml.xsd:{$ditaVersion}" uri="xsd/xml.xsd"/>
+        
+      </xsl:when>
+      <xsl:when test="$packageName = 'technicalContent' and $entryType = 'urn' and $catalogType = 'schema'">
+        <system systemId="ditabaseMod.xsd" uri="ditabaseMod.xsd" />
+        <system systemId="urn:oasis:names:tc:dita:xsd:ditabaseMod.xsd" uri="xsd/ditabaseMod.xsd" />
+        <system systemId="urn:oasis:names:tc:dita:xsd:ditabaseMod.xsd:1.x" uri="xsd/ditabaseMod.xsd" />
+        <system systemId="urn:oasis:names:tc:dita:xsd:ditabaseMod.xsd:1.2" uri="xsd/ditabaseMod.xsd" />
+        
       </xsl:when>
     </xsl:choose>
     
