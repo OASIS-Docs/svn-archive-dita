@@ -127,10 +127,6 @@
                shell, not the set of all modules being processed.
       -->
     <xsl:param name="isDitabase" tunnel="yes" as="xs:boolean" />
-    <xsl:message> + [DEBUG] xsdFile: rng:grammar: modulesToProcess:<xsl:sequence
-      select="for $doc in $modulesToProcess return concat('&#x0a;  - ', rngfunc:getModuleShortName($doc/*))"
-    />
-    </xsl:message>
     
     <!-- Generate an XSD shell for a map or topci type -->
     

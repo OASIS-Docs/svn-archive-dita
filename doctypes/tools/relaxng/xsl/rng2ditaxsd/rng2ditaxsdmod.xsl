@@ -438,7 +438,7 @@
     />      
     <xs:redefine schemaLocation="{$moduleUri}">
       <xsl:apply-templates mode="#current">
-        <xsl:with-param name="doDebug" as="xs:boolean" tunnel="yes" select="true()"/>
+        <xsl:with-param name="doDebug" as="xs:boolean" tunnel="yes" select="false()"/>
       </xsl:apply-templates>
     </xs:redefine>      
     
@@ -451,7 +451,6 @@
   
   <xsl:template mode="generateConstraintDeclarations" match="rng:define">
     <xsl:param name="doDebug" as="xs:boolean" tunnel="yes" select="false()"/>
-    <xsl:message> + [DEBUG] generateConstraintDeclarations: rng:define, name="<xsl:value-of select="@name"/>"</xsl:message>
     <xsl:choose>
       <xsl:when test="@name = 'taskbody.content'">
         <xsl:call-template name="generate-taskbody-constraint">
