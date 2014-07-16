@@ -309,6 +309,11 @@ submap-02.ditamap:
             <note>A processor should generate a warning message when a key reference on an empty
                 element cannot be resolved, resulting in the element effectively being
                 removed.</note>
+            <draft-comment author="jelovirta">
+                <p>The note about warnings messages should be moved to some other topic, as examples
+                    are non-normative and that would make the warning message generation prose
+                    non-normative also. </p>
+            </draft-comment>
         </section>
         <section>
             <title>Splitting or combining targets</title>
@@ -385,6 +390,12 @@ submap-02.ditamap:
         </section>
         <section rev="DITA1.3 proposal-13004">
             <title>Combination of standalone maps with their own key spaces</title>
+            <draft-comment author="jtivy">
+                <p>Combination of standalone maps each with their own keys.? Using the word key
+                    spaces does not help.? The term keyspace has not been defined. Is keyspace the
+                    set of all keys in all scopes for a given root map -meaning there is a single
+                    one in any particular processing case? </p>
+            </draft-comment>
             <codeblock>&lt;map xml:lang="en">
   &lt;title>Training Courses&lt;/title>
   &lt;mapref href="course-1.ditamap" keyscope="course-1"/>
@@ -396,6 +407,11 @@ submap-02.ditamap:
                     <xmlelement>mapref</xmlelement> elements is marked with a
                     <xmlatt>keyscope</xmlatt> attribute, meaning that the key definitions within the
                 referenced maps will be confined to those sub-structures.</p>
+            <draft-comment author="jtivy">
+                <p>Not sure what "sub-structures" means - are the keys confined to the submaps?
+                    Cannot they be referenced anywhere in the single keyspace for the publication
+                    using course_1.mykey. </p>
+            </draft-comment>
             <p>Since the <codeph>summary</codeph> key is defined in this map as part of the implicit
                 root scope, and keys defined in parent scopes override those in child scopes, its
                 definition overrides any conflicting definition of <codeph>summary</codeph> in any
@@ -451,6 +467,15 @@ submap-02.ditamap:
   &lt;topicref keyref="scope-2.key-1" />
 
 &lt;/map></codeblock>
+            <draft-comment author="jtivy">
+                <p>scope-1.key-1 examples - I would not say "inherited" from the root scope - it was
+                    "introduced" or comes from scope-1. I am now thinking that the original model
+                    proposed by Chris is the best given the behavoir. There is no real inheritance
+                    of scopes or multi spaces, just name qualified keys put into a single keyspace.
+                    When a keyref to resources it is resolved top down to inner most scope as
+                    explained elsewhere. Thus words like inherit are no longer of value. There are a
+                    number of places in this example where the word inherit is used. </p>
+            </draft-comment>
             <p>This example illustrates the way keys defined within a key scope can be addressed
                 from key references outside that scope.</p>
         </section>
