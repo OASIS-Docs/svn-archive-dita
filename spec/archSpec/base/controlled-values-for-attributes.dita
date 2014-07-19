@@ -1,0 +1,101 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE concept PUBLIC "-//OASIS//DTD DITA Concept//EN" "concept.dtd">
+<concept id="controlled-values-for-attributes">
+ <title>Controlled values for attributes</title>
+ <shortdesc>Subject scheme maps can define controlled values for DITA attributes.</shortdesc>
+ <conbody>
+  <p>Each controlled value is defined using a <xmlelement>subjectdef</xmlelement> element, which is
+   a specialization of the <xmlelement>topicref</xmlelement> element. The
+    <xmlelement>subjectdef</xmlelement> element is used to define both a category and a list of
+   controlled values. The top-level <xmlelement>subjectdef</xmlelement> element defines the
+   category, and the children <xmlelement>subjectdef</xmlelement> elements define the controlled
+   values.</p>
+        <p>The subject definitions can include additional information within a
+                <xmlelement>topicmeta</xmlelement> element to clarify the meaning of a value:<ul>
+                <li>The <xmlelement>navtitle</xmlelement> element can provide a more readable value
+                    name.</li>
+                <li>The <xmlelement>shortdesc</xmlelement> can provide a definition..</li>
+            </ul></p>
+        <p>In addition, the <xmlelement>subjectdef</xmlelement> element can use an
+                <xmlatt>href</xmlatt> attribute to refer to a more detailed definition of the
+            subject. </p>
+        <p>An editor <term outputclass="RFC-2119">MAY</term> support drilling down to the subject
+            definition topic for a detailed explanation of the subject. DITA output formatting <term
+                outputclass="RFC-2119">MAY</term> produce a help file, PDF, or other readable
+            catalog to hel[p authors better understand  the controlled values.</p>
+        <p>An enumeration of controlled values can be defined with hierarchical levels by nesting
+            subject definitions. This has an impact on how processors ...</p>
+  <example>
+   <title>Example: A list of controlled values for the <xmlatt>audience</xmlatt> attribute</title>
+   <p>The following example illustrates the use of the <xmlelement>subjectdef</xmlelement> element
+                to define controlled values for types of users. It also binds the controlled values
+                to the <xmlatt>audience</xmlatt> attribute:</p>
+   <codeblock>&lt;subjectScheme>
+&lt;!-- Define types of users -->
+    &lt;subjectdef keys="users">
+        &lt;subjectdef keys="therapist"/>
+        &lt;subjectdef keys="oncologist"/>
+        &lt;subjectdef keys="physicist"/>
+        &lt;subjectdef keys="radiologist"/>
+    &lt;/subjectdef>
+
+ &lt;!-- Bind the "users" subject to the @audience attribute.
+      This restricts the @audience attribute to the following
+      values: therapist, oncologist, physicist, radiologist -->
+     &lt;enumerationdef>
+         &lt;attributedef name="audience"/>
+         &lt;subjectdef keyref="users"/>
+     &lt;/enumerationdef>
+&lt;/subjectScheme></codeblock>
+            <p>Note that "users" is not a valid value for the <xmlatt>audience</xmlatt>
+                attribute.</p>
+  </example>
+        <example rev="DITA1.3">
+            <title>Example: Controlled values that provide additional information about the
+                subject</title>
+            <p>The following example illustrates how a subject definition can provide a richer level
+                of information about a controlled value:</p>
+            <codeblock>&lt;subjectdef keys="terminology" href="terminology.dita">
+    &lt;subjectdef keys="rf2119" href="rfc-2119.dita">
+        &lt;topicmeta>
+            &lt;navtitle>RFC-2119 terminology&lt;/navtitle>
+            &lt;shortdesc>The normative terminology that the DITA TC uses for the DITA specification&lt;/shortdesc>
+        &lt;/topicmeta>
+    &lt;/subjectdef>
+&lt;/subjectdef></codeblock>
+        </example>
+        <example>
+            <title>Example: A hierarchy of controlled values</title>
+            <p>The following example illustrates a set of controlled values that contains a
+                hierarchy. </p>
+            <codeblock>&lt;subjectScheme>
+    &lt;subjectdef keys="users">
+        &lt;subjectdef keys="therapist">
+            &lt;subjectdef keys="novice"/>
+            &lt;subjectdef keys="expert"/>
+        &lt;/subjectdef>
+        &lt;subjectdef keys="oncologist"/>
+        &lt;subjectdef keys="physicist"/>
+        &lt;subjectdef keys="radiologist"/>
+    &lt;/subjectdef>
+&lt;/subjectScheme></codeblock>
+            <p>If filtering or flagging excludes "therapist" and does not explicitly identify
+                "novice", processing <term outputclass="RFC-2119">SHOULD</term> apply filtering to
+                all subsets of therapist. If filtering includes "novice" but does not explicitly
+                exclude "therapist", processing <term outputclass="RFC-2119">SHOULD</term> include
+                the general therapist content because it applies to "novice". If flagging explicity
+                includes "therapist" but is not set explicitly for "novice", processing <term
+                    outputclass="RFC-2119">SHOULD</term> apply the "therapist" flag to the "novice"
+                content as a special type of therapist.</p>
+            <!-- Su-Laine: I've added _therapist to the values because if you also have
+     novice and expert subcategories for oncologists, physicists, and radiologists you will need to
+     provide unique values for each of them. Using a subject scheme map does not eliminate the need
+     to have a unique attribute value for each audience type. -->
+            <!-- Su-Laine: If the OT supports subject scheme maps, then it will do conditional processing
+     differently than if it does not support subject scheme maps. In the example above, say you want
+     to exclude audience="therapist". It the OT is aware of subject scheme maps, then it will also
+     exclude audience="novice." If it is not aware, then audience="novice" will be
+     included. -->
+        </example>
+ </conbody>
+</concept>
