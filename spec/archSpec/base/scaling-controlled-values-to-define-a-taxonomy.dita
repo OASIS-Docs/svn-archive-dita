@@ -2,27 +2,36 @@
 <!DOCTYPE concept PUBLIC "-//OASIS//DTD DITA Concept//EN" "concept.dtd">
 <concept id="concept_m1h_t3x_54">
  <title>Scaling a list of controlled values to define a taxonomy</title>
- <shortdesc></shortdesc>
+ <shortdesc>Optional classification elements make it possible to create a taxonomy from a list of
+        controlled values.</shortdesc>
  <conbody>
   <p>A taxonomy differs from a controlled values list primarily in the degree of precision with
-   which the metadata values are defined. A set of controlled values lists is sometimes regarded as
-   the simplest form of taxonomy. Regardless of whether the goal is a simple list of controlled
-   values or a taxonomy:</p>
+            which the metadata values are defined. A set of controlled values lists sometimes is
+            regarded as the simplest form of taxonomy. Regardless of whether the goal is a simple
+            list of controlled values or a taxonomy:</p>
   <ul>
    <li>The same core elements are used (<xmlelement>subjectScheme</xmlelement>,
-     <xmlelement>subjectdef</xmlelement>, and <xmlelement>subjectdef</xmlelement>).</li>
+                    <xmlelement>subjectdef</xmlelement>, and
+                <xmlelement>subjectref</xmlelement>).</li>
    <li>A category and its subjects can have a binding that enumerates the values of a metadata
     attribute.</li>
   </ul>
   <p>Beyond the core elements and the attribute binding elements, sophisticated taxonomies can take
-   advantage of some optional elements in the scheme. Most of these optional elements make it
-   possible to specify more precise relationships among subjects.</p>
-  <p>The <xmlelement>hasNarrower</xmlelement>, <xmlelement>hasPart</xmlelement>,
-    <xmlelement>hasKind</xmlelement>, <xmlelement>hasInstance</xmlelement>, and
-    <xmlelement>hasRelated</xmlelement> elements specify the kind of relationship in a hierarchy
-   between a container subject and its contained subjects. The following example defines San
-   Francisco as an instance of a city but a geographic part of
-   California.<codeblock>&lt;subjectScheme>
+            advantage of some optional elements. These optional elements make it possible to specify
+            more precise relationships among subjects. The <xmlelement>hasNarrower</xmlelement>,
+                <xmlelement>hasPart</xmlelement>, <xmlelement>hasKind</xmlelement>,
+                <xmlelement>hasInstance</xmlelement>, and <xmlelement>hasRelated</xmlelement>
+            elements specify the kind of relationship in a hierarchy between a container subject and
+            its contained subjects. </p>
+  <p>While users who have access to sophisticated processing tools benefit from defining taxonomies
+   with this level of precision, other users can safely ignore this advanced markup and define
+   taxonomies with hierarchies of subjectdef elements that aren't precise about the kind of
+   relationship between the subjects.</p>
+        <example>
+            <title>Example: X</title>
+            <p>The following example defines San Francisco as an instance of a city but a geographic
+                part of California.</p>
+            <codeblock>&lt;subjectScheme>
     &lt;hasInstance>
         &lt;subjectdef keys="city" navtitle="City">
             &lt;subjectdef keys="la" navtitle="Los Angeles"/>
@@ -45,17 +54,15 @@
             &lt;/subjectdef>
          &lt;/subjectdef>
     &lt;/hasPart>
-&lt;/subjectScheme></codeblock></p>
-  <p>Sophisticated tools can use this scheme to associate content about San Francisco with related
-   content about other California places or with related content about other cities (depending on
-   the interests of the current user).</p>
-  <p>The scheme can also define relationships between subjects that are not hierarchical. For
-   instance, cities sometimes have "sister city" relationships. The example scheme could add a
-    <xmlelement>subjectRelTable</xmlelement> element to define these associative relationships, with
-   a row for each sister-city pair and the two cities in different columns in the row.</p>
-  <p>While users who have access to sophisticated processing tools benefit from defining taxonomies
-   with this level of precision, other users can safely ignore this advanced markup and define
-   taxonomies with hierarchies of subjectdef elements that aren't precise about the kind of
-   relationship between the subjects.</p>
+&lt;/subjectScheme></codeblock>
+            <p>Sophisticated tools can use this scheme to associate content about San Francisco with
+                related content about other California places or with related content about other
+                cities (depending on the interests of the current user).</p>
+            <p>The scheme can also define relationships between subjects that are not hierarchical.
+                For instance, cities sometimes have "sister city" relationships. The example scheme
+                could add a <xmlelement>subjectRelTable</xmlelement> element to define these
+                associative relationships, with a row for each sister-city pair and the two cities
+                in different columns in the row.</p>
+        </example>
  </conbody>
 </concept>
