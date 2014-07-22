@@ -55,7 +55,6 @@
               "((%title;)?,
                 (%basic.block; |
                  %data.elements.incl; |
-                 %div; |
                  %foreign.unknown.incl; |
                  %sectiondiv; |
                  %txt.incl;)*)"
