@@ -7,11 +7,28 @@
     <conbody>
         <draft-comment author="randerson" time="17 July 2014">
             <p>Currently working on the overhaul of this topic. Organizing the content internally
-                before creating new topics, but I'm starting to think that this topic covers three
-                very distinct processes, which should likely each get a dedicated topic; for now,
-                I'll just try and reorganize them into sections, and if the content (plus new 1.3
-                info) is too big, we can split into topics.</p>
+                before creating new topics, but I'm expecting this to be split into several topics,
+                one per section below:<ol>
+                    <li>General key processing - the short section below, plus the special notes
+                        from other topics about conditional text and about reusing a topic in
+                        multiple key scopes</li>
+                    <li>Key processing to create a link</li>
+                    <li>Key processing to determine text (for linking or not)</li>
+                    <li>Key processing on &lt;topicref></li>
+                </ol></p>
         </draft-comment>
+        <section>
+            <title>General key processing</title>
+            <p>It is an error for an empty element to have a key reference with an undefined key and
+                have no <xmlatt>href</xmlatt> attribute for fallback. In this case, an
+                implementation <term outputclass="RFC-2119" rev="terminology">MAY</term> give an
+                error message, and <term outputclass="RFC-2119" rev="terminology">MAY</term> recover
+                from this error condition by leaving the key reference element empty.</p>
+            <p rev="DITA1.3 proposal-13041">For references to keys in peer root maps, if the peer
+                map is unavailable for processing or the key reference cannot otherwise be resolved,
+                the key reference is processed as though there was no key reference. If the peer map
+                is available, the key reference is processed normally.</p>
+        </section>
         <section id="keys-for-links">
             <title>Evaluating key references to determine link targets</title>
             <p>When a key definition is bound to a resource addressed by <xmlatt>href</xmlatt> or
@@ -30,10 +47,7 @@
                 processed as if there were no key reference, and the value of the
                     <xmlatt>href</xmlatt> attribute is used as the reference. If the
                     <xmlatt>href</xmlatt> attribute is not specified either, the element is not
-                treated as a navigation link. If it is an error for the element to be empty, an
-                implementation <term outputclass="RFC-2119" rev="terminology">MAY</term> give an
-                error message, and <term outputclass="RFC-2119" rev="terminology">MAY</term> recover
-                from this error condition by leaving the key reference element empty.</p>
+                treated as a navigation link.</p>
             <!--<p>For key references to undefined keys, if there is an @href attribute
 on         the referencing element, the value of the @href attribute
 is used as the         reference and the key reference element is
@@ -46,6 +60,133 @@ this error condition by leaving the key reference element empty. </p>-->
         </section>
         <section id="keys-for-text">
             <title>Evaluating key references for text or link text</title>
+            <p>Empty elements that include a key reference with a defined key may get their
+                effective content from the key definition. Empty elements are defined as elements
+                which:</p>
+            <ul>
+                <li>Have no text content</li>
+                <li>Have no sub-elements that contain text or result in text</li>
+                <li>Have no attributes that would be used as text content (such as
+                        <xmlatt>alt</xmlatt> on the <xmlelement>image</xmlelement> element)</li>
+            </ul>
+            <p>When a key definition has a child <xmlelement>topicmeta</xmlelement> element, content
+                from that <xmlelement>topicmeta</xmlelement> element is used to determine effective
+                content for the empty element with the key reference. Effective content is
+                equivalent to the same content located directly inside the element with
+                    <xmlatt>keyref</xmlatt>, with the following exceptions:<ul>
+                    <li>For empty <xmlelement>image</xmlelement> elements, effective content is used
+                        as alternate text, equivalent to creating an <xmlelement>alt</xmlelement>
+                        sub-element to hold that content.</li>
+                    <li>For empty <xmlelement>link</xmlelement> elements, effective content is used
+                        as link text, equivalent to creating an <xmlelement>linktext</xmlelement>
+                        sub-element to hold that content.</li>
+                    <li>The <xmlelement>longdescref</xmlelement> and
+                            <xmlelement>longquoteref</xmlelement> elements are empty elements with
+                        no effective content. Key definitions are not used to set effective text for
+                        these elements.</li>
+                    <li>The <xmlelement>indextermref</xmlelement> element is not completely defined,
+                        so determining effective content for this element is also left
+                        undefined.</li>
+                    <li product="technicalContent">The <xmlelement>abbreviated-form</xmlelement> is
+                        an empty element with special rules that determine effective content.</li>
+                </ul>
+            </p>
+            <p>Effective text content is determined using the following set of rules:</p>
+            <ol>
+                <li product="technicalContent">For the <xmlelement>abbreviated-form</xmlelement>
+                    element, see the rules described in <xref keyref="abbreviated-form"
+                            ><xmlelement>abbreviated-form</xmlelement></xref></li>
+                <li>If an element does not allow the <xmlatt>href</xmlatt> attribute, content is
+                    taken from the first <xmlelement>keyword</xmlelement> or
+                        <xmlelement>term</xmlelement> element inside of
+                        <xmlelement>keywords</xmlelement> inside of the
+                        <xmlelement>topicmeta</xmlelement>. For example, given the following key
+                    definition, empty <xmlelement>keyword</xmlelement>,
+                        <xmlelement>term</xmlelement>, and <xmlelement>dt</xmlelement> elements with
+                    the attribute <codeph>keyref="nohref"</codeph> would all result in the matching
+                    content
+                    "first":<codeblock>&lt;keydef keys="nohref">
+  &lt;topicmeta>
+    &lt;keywords>&lt;keyword>first&lt;/keyword>&lt;keyword>second&lt;/keyword>&lt;term>third&lt;/term>&lt;/keywords>
+  &lt;/topicmeta>
+&lt;/keydef></codeblock></li>
+                <li>For elements that do allow <xmlatt>href</xmlatt>, elements from within
+                        <xmlelement>topicmeta</xmlelement> that are legal within the element using
+                        <xmlatt>keyref</xmlatt> are considered matching text. For example, the
+                        <xmlelement>xref</xmlelement> element allows <xmlatt>href</xmlatt>, and also
+                    allows both <xmlelement>keyword</xmlelement> and <xmlelement>term</xmlelement>
+                    as children. Using the code sample from the previous item, an empty
+                        <xmlelement>xref</xmlelement> with <codeph>keyref="test"</codeph> would use
+                    all three of these elements as text content; after processing, the result would
+                    be equivalent
+                    to:<codeblock>&lt;xref keyref="test">&lt;keyword>first&lt;/keyword>&lt;keyword>second&lt;/keyword>&lt;term>third&lt;/term>&lt;/xref></codeblock></li>
+                <li>Otherwise, if <xmlelement>linktext</xmlelement> is specified inside of
+                        <xmlelement>topicmeta</xmlelement>, the contents of
+                        <xmlelement>linktext</xmlelement> are used as the effective content.
+                        <draft-comment author="robander" time="29 July 2014">I'd really like to add
+                        a note here to call out the fact that this might be the best way to specify
+                        your replacement text - it's the only way to ensure that all elements
+                        referencing this key pick up the same text, regardless of whether they have
+                        @href or become links. I'm not sure if that extra text is warranted or is
+                        really a "best practice" in the view of the TC.</draft-comment></li>
+                <li>Otherwise, if the element with the key reference results in a link, normal link
+                    text determination rules apply as they would for <xmlelement>xref</xmlelement>
+                    (for example, using the <xmlelement>navtitle</xmlelement> or falling back to the
+                    URI of the link target).</li>
+            </ol>
+            <draft-comment author="robander" time="July 29 2014">I think from close review that we
+                should have a rule in here that is specific to elements allowed inside of
+                &lt;topicmeta> -- that is, author, source, data, and data-about. If those exist as a
+                child of &lt;topicmeta> in the key definition, then they are used to provide the
+                content for the same elements with @keyref. I think (but am not sure) that this is
+                the correct interpretation of the following line in the DITA 1.2 spec: "When a key
+                definition has a &lt;topicmeta> subelement, elements that refer to that key and that
+                are empty may get their effective content from the first matching subelement of the
+                &lt;topicmeta> subelement of the key-defining topicref." I've left it out until
+                others confirm.</draft-comment>
+            <p>When the effective content for a key reference element results in invalid tagging,
+                that tagging should be generalized. For example, <xmlelement>linktext</xmlelement>
+                in the key definition may use a domain specialization of
+                    <xmlelement>keyword</xmlelement> that is not valid in the key reference context,
+                in which case the specialized element should be generalized to
+                    <xmlelement>keyword</xmlelement>. If the generalized content is also not valid,
+                a text equivalent should be used instead. For example,
+                    <xmlelement>linktext</xmlelement> may include <xmlelement>ph</xmlelement> or a
+                specialized <xmlelement>ph</xmlelement> in the key definition, but neither of those
+                are valid as the effective content for a <xmlelement>keyword</xmlelement>. In that
+                case, the text content of the <xmlelement>ph</xmlelement> should be
+                    used.<draft-comment author="robander" time="29 July 2014">This is a change from
+                    DITA 1.2, but one I believe is needed to avoid nonsensical results. The 1.2
+                    language was: "Elements within <xmlelement>linktext</xmlelement> that do not
+                    match the content model of the key reference directly or after generalization
+                    should be skipped. " In this case, the following key definition would give
+                    varying results:<codeblock>&lt;keydef keys="ph">
+  &lt;topicmeta>
+    &lt;linktext>This is &lt;b>IMPORTANT&lt;/b>&lt;/linktext>
+  &lt;/topicmeta>
+&lt;/keydef></codeblock><ul>
+                        <li>In contexts where &lt;b> is legal, the effective content would be "This
+                            is &lt;b>IMPORTANT&lt;/b>".</li>
+                        <li>In contexts where &lt;ph> is legal but there is no highlight domain, the
+                            effective content would be "This is &lt;ph>IMPORTANT&lt;/ph>"</li>
+                        <li>Problem: in contexts where &lt;ph> is not legal (such as when creating
+                            effective text for &lt;keyword>), a strict interpretation of the spec
+                            would drop the &lt;b> or &lt;ph> element, and mean the effective content
+                            is "This is "</li>
+                    </ul></draft-comment></p>
+            <p>If the key definition includes <xmlelement>shortdesc</xmlelement> inside of
+                    <xmlelement>topicmeta</xmlelement>, any <xmlelement>link</xmlelement> or
+                    <xmlelement>xref</xmlelement> elements that reference the key and do not already
+                specify <xmlelement>desc</xmlelement> should use that
+                    <xmlelement>shortdesc</xmlelement> to provide effective content for a
+                    <xmlelement>desc</xmlelement> sub-element.<draft-comment author="robander"
+                    time="29 July 2014">Original text for this paragraph was: "For
+                        <xmlelement>link</xmlelement> tags with a <xmlatt>keyref</xmlatt> attribute,
+                    the contents of the <xmlelement>shortdesc</xmlelement> tag in the key-defining
+                    element should provide the <xmlelement>desc</xmlelement> contents." This
+                    restatement expands that to &lt;xref> which I believe was the intent. It also
+                    tries to stay consistent by using the term "effective content". Hopefully it is
+                    as clear / clearer.</draft-comment></p>
             <p>When a key definition has a <xmlelement>topicmeta</xmlelement> subelement, elements
                 that refer to that key and that are empty may get their effective content from the
                 first matching subelement of the <xmlelement>topicmeta</xmlelement> subelement of
@@ -56,51 +197,10 @@ this error condition by leaving the key reference element empty. </p>-->
                 skipped. For <xmlelement>link</xmlelement> tags with a <xmlatt>keyref</xmlatt>
                 attribute, the contents of the <xmlelement>shortdesc</xmlelement> tag in the
                 key-defining element should provide the <xmlelement>desc</xmlelement> contents.</p>
-            <p>Matching element content for key references contained in <xmlatt>keyref</xmlatt>
-                attributes falls into one of two categories:<ol>
-                    <li>For elements on which no <xmlatt>href</xmlatt> attribute is available (such
-                        as <xmlelement>cite</xmlelement>, <xmlelement>dt</xmlelement>,
-                            <xmlelement>keyword</xmlelement>, <xmlelement>term</xmlelement>,
-                            <xmlelement>ph</xmlelement>, <xmlelement>indexterm</xmlelement>,
-                            <xmlelement>index-base</xmlelement>, and
-                            <xmlelement>indextermref</xmlelement>, and their specializations),
-                        matching content is taken from the <xmlelement>keyword</xmlelement> or
-                            <xmlelement>term</xmlelement> elements within
-                            <xmlelement>keywords</xmlelement> within
-                            <xmlelement>topicmeta</xmlelement>. If more than one
-                            <xmlelement>keyword</xmlelement> or <xmlelement>term</xmlelement> is
-                        present, the matching content is taken from the first of them.</li>
-                    <li>For elements that in addition to <xmlatt>keyref</xmlatt> or
-                            <xmlatt>conkeyref</xmlatt> do specify an <xmlatt>href</xmlatt> attribute
-                        (such as <xmlelement>author</xmlelement>, <xmlelement>data</xmlelement>,
-                            <xmlelement>data-about</xmlelement>, <xmlelement>image</xmlelement>,
-                            <xmlelement>link</xmlelement>, <xmlelement>lq</xmlelement>,
-                            <xmlelement>publisher</xmlelement>, <xmlelement>source</xmlelement>,
-                            <xmlelement>topicref</xmlelement>, <xmlelement>xref</xmlelement>, and
-                        their specializations), matching content includes all elements from within
-                        the key definition element that are in valid context within the key
-                        reference. Elements that are invalid within the key reference element
-                        directly or after generalization are not included or are filtered out.</li>
-                </ol></p>
-            <p>For key reference elements that become navigation links, if there is no matching
-                element in the key definition, normal link text determination rules apply as for
-                    <xmlelement>xref</xmlelement>.</p>
         </section>
         <section id="keys-in-maps">
-            <title>Evaluating key references in a map</title>
-            <draft-comment author="robander" time="17 July 2014">Working on the reorg of this topic.
-                I'm not sure if the following  paragraph belongs in this section or not. I think
-                it's a global statement that applies to all key references, whether used for links,
-                for text, or in a map, and whether used in a topic or a map? If so, it seems to
-                require a section of its own, or perhaps calls for a "general key processing"
-                section?</draft-comment>
-            <p rev="DITA1.3 proposal-13041">For references to keys in peer root maps, if the peer
-                map is unavailable for processing or the key reference cannot otherwise be resolved,
-                the key reference is processed as though there was no key reference. If the peer map
-                is available, the key reference is processed normally.</p>
-            <p>Key references on elements that also appear in topics, such as
-                    <xmlelement>keyword</xmlelement>, are evaluated using the same rules as in a
-                topic.</p>
+            <title>Evaluating key references on <xmlelement>topicref</xmlelement> based
+                elements</title>
             <p>For topic references that use the <xmlatt>keyref</xmlatt> attribute, the effective
                 value of the <xmlelement>topicref</xmlelement> element is determined in the
                 following way:<ul id="ul_CF2B3DB7B65B42CB825E4A77367C7759">
@@ -132,8 +232,6 @@ this error condition by leaving the key reference element empty. </p>-->
                             There is no special processing associated with either the
                                 <xmlatt>locktitle</xmlatt> or the <xmlatt>lockmeta</xmlatt>
                             attributes when attributes are combined.</p>
-                        <draft-comment author="WEK">Removed paragraph and list per public review 1
-                            comment C024.</draft-comment>
                     </li>
                     <li id="li_DFBE0534F51646B0B05BB73B9E9B9636">Content from a key reference
                         element and a key-defining element is combined following the rules for
@@ -145,6 +243,12 @@ this error condition by leaving the key reference element empty. </p>-->
                         controlled by existing rules for cascading, which are not affected by the
                         use of key references.</li>
                 </ul></p>
+            <p> If, in addition to the @keys attribute, a key definition specifies a @keyref
+                attribute that can be resolved after the key resolution context for the key
+                definition has been determined, the resources bound to the referenced key definition
+                take precedence.<draft-comment author="robander">NEEDS EXAMPLE OF THIS
+                    PARAGRAPH</draft-comment></p>
+            <!--<p>Key references on elements that also appear in topics, such as <xmlelement>keyword</xmlelement>, are evaluated using the same rules as in a topic.</p>-->
         </section>
     </conbody>
 </concept>
