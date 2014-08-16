@@ -194,7 +194,6 @@
   
   <xsl:template match="rng:grammar[rngfunc:getModuleType(.) = 'constraint']" mode="moduleFile">
     <xsl:param name="doDebug" as="xs:boolean" tunnel="yes" select="false()"/>
-    
     <xsl:if test="$doDebug">
       <xsl:message> + [DEBUG] moduleFile: (constraint) rng:grammar ...</xsl:message>
     </xsl:if>
@@ -241,7 +240,7 @@
     
     <xsl:text>&#x0a;</xsl:text>
         
-    <xsl:apply-templates select="rng:include" mode="generate-parment-decl-from-define">
+    <xsl:apply-templates select="rng:include | rng:define" mode="generate-parment-decl-from-define">
       <xsl:with-param name="doDebug" as="xs:boolean" tunnel="yes" select="$doDebug"/>  
     </xsl:apply-templates>
     
