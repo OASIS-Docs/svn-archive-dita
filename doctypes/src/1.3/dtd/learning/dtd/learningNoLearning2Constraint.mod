@@ -26,6 +26,9 @@
 >
 <!ENTITY % lcInteractionBase                               "lcInteractionBase">
 
+<!ENTITY % lcInteractionBase2
+              ""
+>
 <!ENTITY % lcInteraction.content
               "(%lcInteractionBase;)*"
 >
