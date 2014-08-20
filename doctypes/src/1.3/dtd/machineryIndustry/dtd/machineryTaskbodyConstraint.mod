@@ -55,6 +55,12 @@
                 (%example;)*,
                 (%closereqs;)?)"
 >
+<!ENTITY % prelreqs
+              "prelreqs"
+>
+<!ENTITY % closereqs
+              "closereqs"
+>
 
 <!-- ================== DITA Machine Industry Taskbody Constraint ==================== -->
  

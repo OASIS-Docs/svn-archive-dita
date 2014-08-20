@@ -165,13 +165,29 @@
         </xsl:message>
       </xsl:if>
            
-      <xsl:apply-templates mode="handleDefinitionsForMod" 
-        select="(rng:define | rng:include) except 
-                    (rng:define[.//rng:attribute[@name='class']])"
-        >
-        <xsl:with-param name="doDebug" as="xs:boolean" tunnel="yes" select="$doDebug"/>
-        <xsl:with-param name="domainPrefix" select="$domainPrefix" tunnel="yes" as="xs:string" />
-      </xsl:apply-templates>
+      <xsl:choose>
+        <xsl:when test="rngfunc:getModuleType(.) = ('constraint')">
+          <!-- For constraint modules, we need to process any includes before any defines
+               because XSD requires that xs:redefines precede any xs:group declarations.
+            -->
+          <xsl:apply-templates mode="handleDefinitionsForMod" 
+            select="(rng:include, rng:define) except 
+            (rng:define[.//rng:attribute[@name='class']])"
+            >
+            <xsl:with-param name="doDebug" as="xs:boolean" tunnel="yes" select="$doDebug"/>
+            <xsl:with-param name="domainPrefix" select="$domainPrefix" tunnel="yes" as="xs:string" />
+          </xsl:apply-templates>
+        </xsl:when>
+        <xsl:otherwise>
+          <xsl:apply-templates mode="handleDefinitionsForMod" 
+            select="(rng:define | rng:include) except 
+            (rng:define[.//rng:attribute[@name='class']])"
+            >
+            <xsl:with-param name="doDebug" as="xs:boolean" tunnel="yes" select="$doDebug"/>
+            <xsl:with-param name="domainPrefix" select="$domainPrefix" tunnel="yes" as="xs:string" />
+          </xsl:apply-templates>
+        </xsl:otherwise>
+      </xsl:choose>
     </xs:schema>
   </xsl:template>
   
@@ -391,10 +407,16 @@
   <xsl:template mode="handleDefinitionsForMod" match="rng:include">
     <xsl:param name="doDebug" as="xs:boolean" tunnel="yes" select="false()"/>
     <xsl:if test="rngfunc:getModuleType(root(.)/*) = 'constraint'">
-      <xsl:message> + [DEBUG] handleDefinitionsForMod: rng:include</xsl:message>
+      <xsl:variable name="doDebug" as="xs:boolean" select="true()"/>
+      <xsl:if test="$doDebug">
+        <xsl:message> + [DEBUG] handleDefinitionsForMod: rng:include: Module is a constraint, applying templates in generateConstraintDeclarations mode...</xsl:message>
+      </xsl:if>
       <xsl:apply-templates mode="generateConstraintDeclarations" select=".">
-        <xsl:with-param name="doDebug" as="xs:boolean" tunnel="yes" select="$doDebug or true()"/>
+        <xsl:with-param name="doDebug" as="xs:boolean" tunnel="yes" select="$doDebug"/>
       </xsl:apply-templates>
+      <xsl:if test="$doDebug">
+        <xsl:message> + [DEBUG] handleDefinitionsForMod: rng:include: Done generating constraint declarations.</xsl:message>
+      </xsl:if>
     </xsl:if>
   </xsl:template>
 
