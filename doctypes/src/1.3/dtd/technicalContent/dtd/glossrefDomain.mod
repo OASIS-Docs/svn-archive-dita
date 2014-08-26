@@ -47,7 +47,7 @@
                                     #IMPLIED
                href
                           CDATA
-                                    #REQUIRED
+                                    #IMPLIED
                keyref
                           CDATA
                                     #IMPLIED
@@ -125,7 +125,7 @@
                                     #IMPLIED
                href
                           CDATA
-                                    #REQUIRED
+                                    #IMPLIED
                keyref
                           CDATA
                                     #IMPLIED
