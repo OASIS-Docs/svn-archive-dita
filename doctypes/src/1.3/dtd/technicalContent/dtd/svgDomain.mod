@@ -9,8 +9,8 @@
 <!--                   ELEMENT NAME ENTITIES                       -->
 <!-- ============================================================= -->
 
-<!ENTITY % svg_container
-                       "svg_container"                               >
+<!ENTITY % svg-container
+                       "svg-container"                               >
 <!ENTITY % svgref      "svgref"                                      >
 
 <!ENTITY % svg11-ditadriver
@@ -21,27 +21,27 @@
 <!--                    ELEMENT DECLARATIONS                       -->
 <!-- ============================================================= -->
 
-<!ENTITY % svg_container.attributes
+<!ENTITY % svg-container.attributes
               "%univ-atts;
                outputclass
                           CDATA
                                     #IMPLIED"
 >
 <!--                    LONG NAME: SVG container                   -->
-<!ENTITY % svg_container.content
+<!ENTITY % svg-container.content
                        "(svg:svg |
                          %svgref; |
                          %data; |
                          %data-about;)*"
 >
-<!ENTITY % svg_container.attributes
+<!ENTITY % svg-container.attributes
               "%univ-atts;
                outputclass
                           CDATA
                                     #IMPLIED"
 >
-<!ELEMENT  svg_container %svg_container.content;>
-<!ATTLIST  svg_container %svg_container.attributes;>
+<!ELEMENT  svg-container %svg-container.content;>
+<!ATTLIST  svg-container %svg-container.attributes;>
 
 
 <!ENTITY % svgref.attributes
@@ -87,7 +87,7 @@
 <!--             SPECIALIZATION ATTRIBUTE DECLARATIONS             -->
 <!-- ============================================================= -->
   
-<!ATTLIST  svg_container %global-atts;  class CDATA "+ topic/foreign svg-d/svg_container ">
+<!ATTLIST  svg-container %global-atts;  class CDATA "+ topic/foreign svg-d/svg-container ">
 <!ATTLIST  svgref       %global-atts;  class CDATA "+ topic/xref svg-d/svgref ">
 
 <!-- ================== DITA SVG Domain ==================== -->
