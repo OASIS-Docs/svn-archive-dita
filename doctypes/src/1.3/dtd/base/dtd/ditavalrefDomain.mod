@@ -8,18 +8,14 @@
 
 <!ENTITY % ditavalref  "ditavalref"                                  >
 <!ENTITY % ditavalmeta "ditavalmeta"                                 >
-<!ENTITY % dvr-resourcePrefix
-                       "dvr-resourcePrefix"                          >
-<!ENTITY % dvr-resourceSuffix
-                       "dvr-resourceSuffix"                          >
-<!ENTITY % dvr-keyscopePrefix
-                       "dvr-keyscopePrefix"                          >
-<!ENTITY % dvr-keyscopeSuffix
-                       "dvr-keyscopeSuffix"                          >
-<!ENTITY % dvr-keynamePrefix
-                       "dvr-keynamePrefix"                           >
-<!ENTITY % dvr-keynameSuffix
-                       "dvr-keynameSuffix"                           >
+<!ENTITY % dvrResourcePrefix
+                       "dvrResourcePrefix"                           >
+<!ENTITY % dvrResourceSuffix
+                       "dvrResourceSuffix"                           >
+<!ENTITY % dvrKeyscopePrefix
+                       "dvrKeyscopePrefix"                           >
+<!ENTITY % dvrKeyscopeSuffix
+                       "dvrKeyscopeSuffix"                           >
 
 <!-- ============================================================= -->
 <!--                    ELEMENT DECLARATIONS                       -->
@@ -98,12 +94,10 @@
 <!--                    LONG NAME: Ditavalmeta                     -->
 <!ENTITY % ditavalmeta.content
                        "((%navtitle;)?,
-                         ((%dvr-resourcePrefix;)?,
-                          (%dvr-resourceSuffix;)?,
-                          (%dvr-keyscopePrefix;)?,
-                          (%dvr-keyscopeSuffix;)?,
-                          (%dvr-keynamePrefix;)?,
-                          (%dvr-keynameSuffix;)?))"
+                         ((%dvrResourcePrefix;)?,
+                          (%dvrResourceSuffix;)?,
+                          (%dvrKeyscopePrefix;)?,
+                          (%dvrKeyscopeSuffix;)?))"
 >
 <!ENTITY % ditavalmeta.attributes
               "lockmeta
@@ -117,130 +111,88 @@
 <!ATTLIST  ditavalmeta %ditavalmeta.attributes;>
 
 
-<!ENTITY % dvr-resourcePrefix.attributes
+<!ENTITY % dvrResourcePrefix.attributes
               "name
-                          (dvr-resourcePrefix)
-                                    'dvr-resourcePrefix'
+                          (dvrResourcePrefix)
+                                    'dvrResourcePrefix'
                %univ-atts;"
 >
-<!--                    LONG NAME: Dvr-resourcePrefix              -->
-<!ENTITY % dvr-resourcePrefix.content
+<!--                    LONG NAME: DvrResourcePrefix               -->
+<!ENTITY % dvrResourcePrefix.content
                        "(#PCDATA |
                          %text;)*"
 >
-<!ENTITY % dvr-resourcePrefix.attributes
+<!ENTITY % dvrResourcePrefix.attributes
               "name
-                          (dvr-resourcePrefix)
-                                    'dvr-resourcePrefix'
+                          (dvrResourcePrefix)
+                                    'dvrResourcePrefix'
                %univ-atts;"
 >
-<!ELEMENT  dvr-resourcePrefix %dvr-resourcePrefix.content;>
-<!ATTLIST  dvr-resourcePrefix %dvr-resourcePrefix.attributes;>
+<!ELEMENT  dvrResourcePrefix %dvrResourcePrefix.content;>
+<!ATTLIST  dvrResourcePrefix %dvrResourcePrefix.attributes;>
 
 
-<!ENTITY % dvr-resourceSuffix.attributes
+<!ENTITY % dvrResourceSuffix.attributes
               "name
-                          (dvr-resourceSuffix)
-                                    'dvr-resourceSuffix'
+                          (dvrResourceSuffix)
+                                    'dvrResourceSuffix'
                %univ-atts;"
 >
-<!--                    LONG NAME: Dvr-resourceSuffix              -->
-<!ENTITY % dvr-resourceSuffix.content
+<!--                    LONG NAME: DvrResourceSuffix               -->
+<!ENTITY % dvrResourceSuffix.content
                        "(#PCDATA |
                          %text;)*"
 >
-<!ENTITY % dvr-resourceSuffix.attributes
+<!ENTITY % dvrResourceSuffix.attributes
               "name
-                          (dvr-resourceSuffix)
-                                    'dvr-resourceSuffix'
+                          (dvrResourceSuffix)
+                                    'dvrResourceSuffix'
                %univ-atts;"
 >
-<!ELEMENT  dvr-resourceSuffix %dvr-resourceSuffix.content;>
-<!ATTLIST  dvr-resourceSuffix %dvr-resourceSuffix.attributes;>
+<!ELEMENT  dvrResourceSuffix %dvrResourceSuffix.content;>
+<!ATTLIST  dvrResourceSuffix %dvrResourceSuffix.attributes;>
 
 
-<!ENTITY % dvr-keyscopePrefix.attributes
+<!ENTITY % dvrKeyscopePrefix.attributes
               "name
-                          (dvr-keyscopePrefix)
-                                    'dvr-keyscopePrefix'
+                          (dvrKeyscopePrefix)
+                                    'dvrKeyscopePrefix'
                %univ-atts;"
 >
-<!--                    LONG NAME: Dvr-keyscopePrefix              -->
-<!ENTITY % dvr-keyscopePrefix.content
+<!--                    LONG NAME: DvrKeyscopePrefix               -->
+<!ENTITY % dvrKeyscopePrefix.content
                        "(#PCDATA |
                          %text;)*"
 >
-<!ENTITY % dvr-keyscopePrefix.attributes
+<!ENTITY % dvrKeyscopePrefix.attributes
               "name
-                          (dvr-keyscopePrefix)
-                                    'dvr-keyscopePrefix'
+                          (dvrKeyscopePrefix)
+                                    'dvrKeyscopePrefix'
                %univ-atts;"
 >
-<!ELEMENT  dvr-keyscopePrefix %dvr-keyscopePrefix.content;>
-<!ATTLIST  dvr-keyscopePrefix %dvr-keyscopePrefix.attributes;>
+<!ELEMENT  dvrKeyscopePrefix %dvrKeyscopePrefix.content;>
+<!ATTLIST  dvrKeyscopePrefix %dvrKeyscopePrefix.attributes;>
 
 
-<!ENTITY % dvr-keyscopeSuffix.attributes
+<!ENTITY % dvrKeyscopeSuffix.attributes
               "name
-                          (dvr-keyscopeSuffix)
-                                    'dvr-keyscopeSuffix'
+                          (dvrKeyscopeSuffix)
+                                    'dvrKeyscopeSuffix'
                %univ-atts;"
 >
-<!--                    LONG NAME: Dvr-keyscopeSuffix              -->
-<!ENTITY % dvr-keyscopeSuffix.content
+<!--                    LONG NAME: DvrKeyscopeSuffix               -->
+<!ENTITY % dvrKeyscopeSuffix.content
                        "(#PCDATA |
                          %text;)*"
 >
-<!ENTITY % dvr-keyscopeSuffix.attributes
+<!ENTITY % dvrKeyscopeSuffix.attributes
               "name
-                          (dvr-keyscopeSuffix)
-                                    'dvr-keyscopeSuffix'
+                          (dvrKeyscopeSuffix)
+                                    'dvrKeyscopeSuffix'
                %univ-atts;"
 >
-<!ELEMENT  dvr-keyscopeSuffix %dvr-keyscopeSuffix.content;>
-<!ATTLIST  dvr-keyscopeSuffix %dvr-keyscopeSuffix.attributes;>
-
-
-<!ENTITY % dvr-keynamePrefix.attributes
-              "name
-                          (dvr-keynamePrefix)
-                                    'dvr-keynamePrefix'
-               %univ-atts;"
->
-<!--                    LONG NAME: Dvr-keynamePrefix               -->
-<!ENTITY % dvr-keynamePrefix.content
-                       "(#PCDATA |
-                         %text;)*"
->
-<!ENTITY % dvr-keynamePrefix.attributes
-              "name
-                          (dvr-keynamePrefix)
-                                    'dvr-keynamePrefix'
-               %univ-atts;"
->
-<!ELEMENT  dvr-keynamePrefix %dvr-keynamePrefix.content;>
-<!ATTLIST  dvr-keynamePrefix %dvr-keynamePrefix.attributes;>
-
-
-<!ENTITY % dvr-keynameSuffix.attributes
-              "name
-                          (dvr-keynameSuffix)
-                                    'dvr-keynameSuffix'
-               %univ-atts;"
->
-<!--                    LONG NAME: Dvr-keynameSuffix               -->
-<!ENTITY % dvr-keynameSuffix.content
-                       "(#PCDATA |
-                         %text;)*"
->
-<!ENTITY % dvr-keynameSuffix.attributes
-              "name
-                          (dvr-keynameSuffix)
-                                    'dvr-keynameSuffix'
-               %univ-atts;"
->
-<!ELEMENT  dvr-keynameSuffix %dvr-keynameSuffix.content;>
-<!ATTLIST  dvr-keynameSuffix %dvr-keynameSuffix.attributes;>
+<!ELEMENT  dvrKeyscopeSuffix %dvrKeyscopeSuffix.content;>
+<!ATTLIST  dvrKeyscopeSuffix %dvrKeyscopeSuffix.attributes;>
 
 
 
@@ -250,12 +202,10 @@
   
 <!ATTLIST  ditavalref   %global-atts;  class CDATA "+ map/topicref ditavalref-d/ditavalref ">
 <!ATTLIST  ditavalmeta  %global-atts;  class CDATA "+ map/topicmeta ditavalref-d/ditavalmeta ">
-<!ATTLIST  dvr-resourcePrefix %global-atts;  class CDATA "+ topic/data ditavalref-d/dvr-resourcePrefix ">
-<!ATTLIST  dvr-resourceSuffix %global-atts;  class CDATA "+ topic/data ditavalref-d/dvr-resourceSuffix ">
-<!ATTLIST  dvr-keyscopePrefix %global-atts;  class CDATA "+ topic/data ditavalref-d/dvr-keyscopePrefix ">
-<!ATTLIST  dvr-keyscopeSuffix %global-atts;  class CDATA "+ topic/data ditavalref-d/dvr-keyscopeSuffix ">
-<!ATTLIST  dvr-keynamePrefix %global-atts;  class CDATA "+ topic/data ditavalref-d/dvr-keynamePrefix ">
-<!ATTLIST  dvr-keynameSuffix %global-atts;  class CDATA "+ topic/data ditavalref-d/dvr-keynameSuffix ">
+<!ATTLIST  dvrResourcePrefix %global-atts;  class CDATA "+ topic/data ditavalref-d/dvrResourcePrefix ">
+<!ATTLIST  dvrResourceSuffix %global-atts;  class CDATA "+ topic/data ditavalref-d/dvrResourceSuffix ">
+<!ATTLIST  dvrKeyscopePrefix %global-atts;  class CDATA "+ topic/data ditavalref-d/dvrKeyscopePrefix ">
+<!ATTLIST  dvrKeyscopeSuffix %global-atts;  class CDATA "+ topic/data ditavalref-d/dvrKeyscopeSuffix ">
 
 <!-- ================== DITAVAL Reference Domain ==================== -->
  
