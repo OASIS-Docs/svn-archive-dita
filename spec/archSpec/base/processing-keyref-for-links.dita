@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE concept PUBLIC "-//OASIS//DTD DITA Concept//EN" "concept.dtd">
+<concept id="processing_key_references">
+    <title>Processing key references to create or redirect links</title>
+    <shortdesc>Keys may be used to create or redirect links and cross references. This topic
+        explains how to evaluate key references on links and cross references to determine a link
+        target. </shortdesc>
+    <conbody>
+        <p>When a key definition is bound to a resource addressed by <xmlatt>href</xmlatt> or
+                <xmlatt>keyref</xmlatt> and does not specify "none" for the <xmlatt>linking</xmlatt>
+            attribute, all references to that key definition become navigation links to the bound
+            resource. When a key definition is not bound to a resource or specifies "none" for the
+                <xmlatt>linking</xmlatt> attribute, references to that key do not become navigation
+            links.</p>
+        <p>When a key definition has no <xmlatt>href</xmlatt> value and no <xmlatt>keyref</xmlatt>
+            value, references to that key will not result in a link, even if they do contain an
+                <xmlatt>href</xmlatt> attribute of their own. If the key definition also does not
+            contain a <xmlelement>topicmeta</xmlelement> subelement, empty elements that refer to
+            the key (such as <codeph>&lt;link keyref="a"/></codeph> or <codeph>&lt;xref keyref="a"
+                href="fallback.dita"/></codeph>) are removed.</p>
+        <p>If a referencing element specifies a key reference to an undefined key, it is processed
+            as if there were no key reference, and the value of the <xmlatt>href</xmlatt> attribute
+            is used as the reference. If the <xmlatt>href</xmlatt> attribute is not specified
+            either, the element is not treated as a navigation link.</p>
+        <!--<p>For key references to undefined keys, if there is an @href attribute
+on         the referencing element, the value of the @href attribute
+is used as the         reference and the key reference element is
+processed as if there were no key reference. If         the key reference
+element does not specify @href, the element is not
+        treated as a navigation link. It is an error for the element
+to be empty, and an         implementation <keyword>may</keyword> give
+an error message, and <keyword>may</keyword>         recover from
+this error condition by leaving the key reference element empty. </p>-->
+    </conbody>
+</concept>

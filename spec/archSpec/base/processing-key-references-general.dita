@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE concept PUBLIC "-//OASIS//DTD DITA Concept//EN" "concept.dtd">
+<concept id="processing_key_references">
+    <title>Processing key references</title>
+    <shortdesc>Key references may resolve as links, as text, or as both. Within a map, they may also
+        be used to create or supplement information on a topic reference. This topic covers
+        information that is common to all key processing, regardless of how the key is
+        used.</shortdesc>
+    <conbody>
+        <section id="keys-and-condproc">
+            <title>Keys and conditional processing</title>
+            <p>The effective key definitions for a key space might be affected by conditional
+                processing (filtering). Processors should perform conditional processing before
+                determining the effective definition for a key reference. However, processors may
+                determine key space contents before filtering. Consequently, different processors
+                might produce different effective bindings for the same map when there are key
+                definitions that might be filtered out based on their filtering attributes.</p>
+        </section>
+        <section id="reusing-topic-across-scopes">
+            <title>Reusing a topic in multiple key scopes</title>
+            <p>If a topic containing key references is reused in multiple key scopes within a given
+                root map such that its references resolve differently at each use context,
+                processors <term outputclass="RFC-2119" rev="terminology">MUST</term> produce
+                multiple copies of the source topic in resolved output for each distinct set of
+                effective key definitions referenced by the topic. In such cases, authors may use
+                the <xmlatt>copy-to</xmlatt> attribute to control output generation.</p>
+        </section>
+        <section id="keys-in-peer-root-maps">
+            <title>Keys in peer root maps</title>
+            <p rev="DITA1.3 proposal-13041">For references to keys in peer root maps, if the peer
+                map is unavailable for processing or the key reference cannot otherwise be resolved,
+                the key reference is processed as though there was no key reference. If the peer map
+                is available, the key reference is processed normally.</p>
+        </section>
+        <section id="error-conditions">
+            <title>Error conditions</title>
+            <p>It is an error for an empty element to have a key reference with an undefined key and
+                have no <xmlatt>href</xmlatt> attribute for fallback. In this case, an
+                implementation <term outputclass="RFC-2119" rev="terminology">MAY</term> give an
+                error message, and <term outputclass="RFC-2119" rev="terminology">MAY</term> recover
+                from this error condition by leaving the key reference element empty.</p>
+        </section>
+    </conbody>
+</concept>

@@ -1,0 +1,136 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE concept PUBLIC "-//OASIS//DTD DITA Concept//EN" "concept.dtd">
+<concept id="concept_igf_3c4_kn">
+ <title>Core concepts for working with keys</title>
+ <shortdesc> The concepts described below are critical for a full understanding of keys and key
+  processing.</shortdesc>
+ <conbody>
+  <section>
+   <title>Core definitions related to keys</title>
+   <dl>
+    <dlentry>
+     <dt>key</dt>
+     <dd>A name for a
+      resource.<!--<draft-comment author="chris.nitchie">Cover the characters below in key syntax.</draft-comment>--></dd>
+    </dlentry>
+    <dlentry>
+     <dt>key definition</dt>
+     <dd>A <xmlelement>topicref</xmlelement> element or specialization that binds one or more key
+      names to
+      resources.<!--<draft-comment author="chris.nitchie">Describe the markup mechanics elsewhere, as with legal characters in key names.</draft-comment>--></dd>
+    </dlentry>
+    <dlentry>
+     <dt>key reference</dt>
+     <dd>An attribute that references a key, such as <xmlatt>keyref</xmlatt> or
+       <xmlatt>conkeyref</xmlatt>.<draft-comment author="chris.nitchie">Look for places where we
+       talk about elements as key references to make sure we're being
+      consistent.</draft-comment></dd>
+    </dlentry>
+    <dlentry>
+     <dt>key space</dt>
+     <dd>A list of key definitions used to resolve key references.</dd>
+    </dlentry>
+    <dlentry>
+     <dt>effective key definition</dt>
+     <dd>The definition for a key within a key space that is used to resolve references to that key.
+      A key might have multiple definitions within a key space, but only one of those definitions is
+      effective.</dd>
+    </dlentry>
+    <dlentry>
+     <dt>key scope</dt>
+     <dd>A map or section of a map that defines its own key space and serves as the resolution
+      context for its key
+      references.<!--<draft-comment author="chris.nitchie">Move the information about the @keyscope attribute below, though it's mostly if not entirely there already.</draft-comment>--></dd>
+    </dlentry>
+   </dl>
+   <!--<draft-comment author="chris.nitchie">Maybe axe that last summary sentence entirely now that the whole definition list is, I think, much more clear and succinct.</draft-comment>-->
+  </section>
+  <section>
+   <title>Key definitions</title>
+   <p>A key definition binds the key to a number of resources:</p>
+   <ul id="ul_al4_5f4_kn">
+    <li>Any content referenced directly via the <xmlatt>href</xmlatt> attribute or indirectly via
+     the <xmlatt>keyref</xmlatt> attribute. References to the key definition will be considered
+     references to this content.</li>
+    <li>The contents of any <!--<draft-comment author="chris.nitchie">Dunno whether to keep or toss word "direct". May add clarity, but clunky and extraneous.</draft-comment>-->
+     <xmlelement>topicmeta</xmlelement> child element. Those contents may be used to populate the
+     content of  elements referencing the definition.</li>
+   </ul>
+   <p>If a key definition does not contain a <xmlelement>topicmeta</xmlelement> element, and does
+    not reference a resource via <xmlatt>href</xmlatt> or <xmlatt>keyref</xmlatt>,  it is
+    nonetheless a valid key definition. That is, references to the key definition are considered
+    resolvable, but no linking or content population occurs.</p>
+  </section>
+  <section>
+   <title>Key scopes</title>
+   <p>All key definitions and key references exist within a key scope. Within a map hierarchy,  key
+    scopes are bounded by</p>
+   <ul id="ul_nfz_hjp_kn">
+    <li>The root map.</li>
+    <li>The root element of submaps whose root elements specify the <xmlatt>keyscope</xmlatt>
+     attribute.</li>
+    <li>Any <xmlelement>topicref</xmlelement> elements or <xmlelement>topicref</xmlelement>
+     specializations that specify the <xmlatt>keyscope</xmlatt> attribute.</li>
+   </ul>
+   <p>The <xmlatt>keyscope</xmlatt> attribute declares a name or names for the scope. If
+     <xmlatt>keyscope</xmlatt> is specified both on the root element in a map and on a
+     <xmlelement>topicref</xmlelement> element that references that map, only one scope is
+    introduced; its names are the union of the names that are specified by both
+     <xmlatt>keyscope</xmlatt> attributes.</p>
+  </section>
+  <section>
+   <title>Key spaces</title>
+   <p>A key scope is associated with exactly one key space. That key space contains all key
+    definitions that are located directly within the scope, and may also contain definitions that
+    exist in other scopes. Specifically, a key scope's key space is comprised of the following key
+    definitions, in order of precedence:</p>
+   <ol id="ol_w41_rjp_kn">
+    <li>All key definitions from the parent key scope's key space, if any.</li>
+    <li>Key definitions within the scope-defining element, including those defined in
+     directly-addressed, locally-scoped sub-maps, but excluding those defined in child scopes.</li>
+    <li>The key definitions from child scopes, with each key prepended by the child scope's name
+     followed by a period. If a child scope has multiple names, the keys in that scope are
+     addressable from the parent scope using any of the scope's names as a prefix.</li>
+   </ol>
+   <note>Because of rules 1 and 3, a child scope's key space includes the scope-qualified copies of
+    its own keys inherited from the parent scope's key space, as well as those from other "sibling"
+    scopes.</note>
+   <p>The key space associated with a key scope is used to resolve all key references occurring
+    immediately within that scope. Key references in child scopes are resolved using the key spaces
+    associated with those child scopes.</p>
+  </section>
+  <section>
+   <title>Effective key definitions</title>
+   <p>A key space may contain many definitions for a given key, but only one effective definition
+    may be used when resolving key references.</p>
+   <p>When a key has an effective definition in a parent scope's key space, that definition is
+    considered the effective one. Otherwise, a key definition  is effective if it is first in a
+    breadth-first traversal of the locally-scoped submaps beneath the scope-defining element. Put
+    another way, a key definition is effective if it is the first definition in the shallowest map
+    for that key. This allows higher-level map authors to override keys defined in referenced
+    sub-maps.</p>
+   <note>A key definition that specifies more than one key name in its <xmlatt>keys</xmlatt>
+    attribute may be the effective definition for some of its keys but not for others.</note>
+   <p>Within a key scope, keys do not have to be defined before they are referenced. The key space
+    is effective for the entire scope, so the order of key definitions and key references relative
+    to one another is not significant. This means that all key spaces for a  root map must be
+    determined before any key reference processing can be performed, and that maps referenced solely
+    via key reference have no bearing on key space contents.</p>
+   <p>For purposes of key definition precedence, the scope-qualified key definitions from a child
+    scope are considered to occur at the location of the scope-defining element within the parent
+    scope.</p>
+   <draft-comment author="chris.nitchie" time="7/25/14">This is controversial and needs more
+    thought.
+     <codeblock>map
+   sub-map scope="scopeA"
+      sub-map scope="scopeB"
+         keydef="MYKEY"
+   sub-map scope="scopeA.scopeB"
+     keydef MYKEY
+
+key scopeA.scopeB.MYKEY=?</codeblock><p>Per
+     traditional rules, the snwer is the second definition; per this sentence, it's the first,
+     violating existing stuff.</p></draft-comment>
+  </section>
+ </conbody>
+</concept>
