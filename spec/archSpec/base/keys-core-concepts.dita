@@ -28,7 +28,9 @@
     </dlentry>
     <dlentry>
      <dt>key space</dt>
-     <dd>A list of key definitions used to resolve key references.</dd>
+     <dd>A list of key definitions
+      <?oxy_insert_start author="Kristen Eberlein" timestamp="20140917T112617-0400"?>that are
+      <?oxy_insert_end?>used to resolve key references.</dd>
     </dlentry>
     <dlentry>
      <dt>effective key definition</dt>
@@ -49,17 +51,27 @@
    <title>Key definitions</title>
    <p>A key definition binds the key to a number of resources:</p>
    <ul id="ul_al4_5f4_kn">
-    <li>Any content referenced directly via the <xmlatt>href</xmlatt> attribute or indirectly via
-     the <xmlatt>keyref</xmlatt> attribute. References to the key definition will be considered
-     references to this content.</li>
+    <li>Any content referenced directly
+     <?oxy_delete author="Kristen Eberlein" timestamp="20140917T112712-0400" content="via"?><?oxy_insert_start author="Kristen Eberlein" timestamp="20140917T112712-0400"?>by<?oxy_insert_end?>
+     the <xmlatt>href</xmlatt> attribute or indirectly
+     <?oxy_delete author="Kristen Eberlein" timestamp="20140917T112716-0400" content="via"?><?oxy_insert_start author="Kristen Eberlein" timestamp="20140917T112716-0400"?>by<?oxy_insert_end?>
+     the <xmlatt>keyref</xmlatt> attribute. References to the key definition
+     <?oxy_delete author="Kristen Eberlein" timestamp="20140917T112725-0400" content="will be"?><?oxy_insert_start author="Kristen Eberlein" timestamp="20140917T112725-0400"?>are<?oxy_insert_end?>
+     considered references to this content.</li>
     <li>The contents of any <!--<draft-comment author="chris.nitchie">Dunno whether to keep or toss word "direct". May add clarity, but clunky and extraneous.</draft-comment>-->
-     <xmlelement>topicmeta</xmlelement> child element. Those contents may be used to populate the
-     content of  elements referencing the definition.</li>
+     <xmlelement>topicmeta</xmlelement> child element. Those contents
+     <?oxy_delete author="Kristen Eberlein" timestamp="20140917T112756-0400" content="may"?><?oxy_insert_start author="Kristen Eberlein" timestamp="20140917T112756-0400"?>can<?oxy_insert_end?>
+     be used to populate the content of elements
+     <?oxy_insert_start author="Kristen Eberlein" timestamp="20140917T112803-0400"?>that
+     <?oxy_insert_end?>referenc<?oxy_delete author="Kristen Eberlein" timestamp="20140917T112807-0400" content="ing"?><?oxy_insert_start author="Kristen Eberlein" timestamp="20140917T112807-0400"?>e<?oxy_insert_end?>
+     the definition.</li>
    </ul>
    <p>If a key definition does not contain a <xmlelement>topicmeta</xmlelement> element, and does
-    not reference a resource via <xmlatt>href</xmlatt> or <xmlatt>keyref</xmlatt>,  it is
-    nonetheless a valid key definition. That is, references to the key definition are considered
-    resolvable, but no linking or content population occurs.</p>
+    not reference a resource <?oxy_delete author="Kristen Eberlein" timestamp="20140917T112822-0400" content="via"?><?oxy_insert_start author="Kristen Eberlein" timestamp="20140917T112822-0400"?>by<?oxy_insert_end?>
+    <xmlatt>href</xmlatt> or <xmlatt>keyref</xmlatt>, it is nonetheless a valid key definition.
+    <?oxy_delete author="Kristen Eberlein" timestamp="20140917T112842-0400" content="That is, r"?><?oxy_insert_start author="Kristen Eberlein" timestamp="20140917T112842-0400"?>R<?oxy_insert_end?>eferences
+    to the key definition are considered resolvable, but no linking or content population
+    occurs.</p>
   </section>
   <section>
    <title>Key scopes</title>
@@ -80,42 +92,75 @@
   </section>
   <section>
    <title>Key spaces</title>
+   <?oxy_insert_start author="Kristen Eberlein" timestamp="20140917T115534-0400"?>
+   <draft-comment author="Kristen Eberlein">
+    <p>I hate the following phrases:</p>
+    <ul>
+     <li>key scope's key space</li>
+     <li>parent scope's key space</li>
+    </ul>
+   </draft-comment>
+   <?oxy_insert_end?>
    <p>A key scope is associated with exactly one key space. That key space contains all key
-    definitions that are located directly within the scope, and may also contain definitions that
-    exist in other scopes. Specifically, a key scope's key space is comprised of the following key
-    definitions, in order of precedence:</p>
+    definitions that are located directly within the
+    scope<?oxy_delete author="Kristen Eberlein" timestamp="20140917T114626-0400" content=", and "?><?oxy_insert_start author="Kristen Eberlein" timestamp="20140917T114626-0400"?>;
+    it m<?oxy_insert_end?>ay also contain definitions that exist in other scopes. Specifically, a
+    key scope's key space is comprised of the following key definitions, in order of precedence:</p>
    <ol id="ol_w41_rjp_kn">
     <li>All key definitions from the parent key scope's key space, if any.</li>
     <li>Key definitions within the scope-defining element, including those defined in
-     directly-addressed, locally-scoped sub-maps, but excluding those defined in child scopes.</li>
-    <li>The key definitions from child scopes, with each key prepended by the child scope's name
-     followed by a period. If a child scope has multiple names, the keys in that scope are
-     addressable from the parent scope using any of the scope's names as a prefix.</li>
+     directly-addressed, locally-scoped
+     sub<?oxy_delete author="Kristen Eberlein" timestamp="20140917T113135-0400" content="-"?>maps,
+     but excluding those defined in child scopes.</li>
+    <li>The key definitions from child scopes, with each key prepended by the child
+     scope<?oxy_delete author="Kristen Eberlein" timestamp="20140917T113201-0400" content="&apos;s"?>
+     name followed by a period. If a child scope has multiple names, the keys in that scope are
+     addressable from the parent scope using any of the
+     scope<?oxy_delete author="Kristen Eberlein" timestamp="20140917T113225-0400" content="&apos;s"?>
+     names as a prefix.</li>
    </ol>
-   <note>Because of rules 1 and 3, a child scope's key space includes the scope-qualified copies of
-    its own keys inherited from the parent scope's key space, as well as those from other "sibling"
-    scopes.</note>
-   <p>The key space associated with a key scope is used to resolve all key references occurring
+   <note>Because of rules 1 and 3,
+    <?oxy_delete author="Kristen Eberlein" timestamp="20140917T114737-0400" content="a "?><?oxy_insert_start author="Kristen Eberlein" timestamp="20140917T114258-0400"?>the
+    key space associated with a <?oxy_insert_end?>child scope<?oxy_insert_start author="Kristen Eberlein" timestamp="20140917T114312-0400"?>
+    <?oxy_insert_end?><?oxy_delete author="Kristen Eberlein" timestamp="20140917T114311-0400" content="&apos;s key space "?>includes
+    the scope-qualified copies of its own
+    keys<?oxy_insert_start author="Kristen Eberlein" timestamp="20140917T114334-0400"?> that
+    are<?oxy_insert_end?> inherited from the parent scope's key space, as well as those from other
+    "sibling" scopes.</note>
+   <p>The key space associated with a key scope is used to resolve all key references
+    <?oxy_insert_start author="Kristen Eberlein" timestamp="20140917T114854-0400"?>that
+    <?oxy_insert_end?>occur<?oxy_delete author="Kristen Eberlein" timestamp="20140917T114857-0400" content="ring"?>
     immediately within that scope. Key references in child scopes are resolved using the key spaces
-    associated with those child scopes.</p>
+    <?oxy_insert_start author="Kristen Eberlein" timestamp="20140917T114910-0400"?>that are
+    <?oxy_insert_end?>associated with those child scopes.</p>
   </section>
   <section>
    <title>Effective key definitions</title>
-   <p>A key space may contain many definitions for a given key, but only one effective definition
-    may be used when resolving key references.</p>
-   <p>When a key has an effective definition in a parent scope's key space, that definition is
-    considered the effective one. Otherwise, a key definition  is effective if it is first in a
-    breadth-first traversal of the locally-scoped submaps beneath the scope-defining element. Put
-    another way, a key definition is effective if it is the first definition in the shallowest map
-    for that key. This allows higher-level map authors to override keys defined in referenced
-    sub-maps.</p>
+   <p>A key space
+    <?oxy_delete author="Kristen Eberlein" timestamp="20140917T115012-0400" content="may"?><?oxy_insert_start author="Kristen Eberlein" timestamp="20140917T115012-0400"?>can<?oxy_insert_end?>
+    contain many definitions for a given key, but only one
+    <?oxy_insert_start author="Kristen Eberlein" timestamp="20140917T115232-0400"?>definition is
+    <?oxy_insert_end?>effective
+    <?oxy_delete author="Kristen Eberlein" timestamp="20140917T115244-0400" content="definition may be used when"?><?oxy_insert_start author="Kristen Eberlein" timestamp="20140917T115244-0400"?>for
+    the purpose of<?oxy_insert_end?> resolving key references.</p>
+   <p>When a key has
+    <?oxy_insert_start author="Kristen Eberlein" timestamp="20140917T115150-0400"?>a
+    <?oxy_insert_end?><?oxy_delete author="Kristen Eberlein" timestamp="20140917T115148-0400" content="an effective"?>
+    definition in a parent scope's key space, that definition is
+    c<?oxy_delete author="Kristen Eberlein" timestamp="20140917T115159-0400" content="onsidered the effective one"?><?oxy_insert_start author="Kristen Eberlein" timestamp="20140917T115159-0400"?>effective<?oxy_insert_end?>.
+    Otherwise, a key definition is effective if it is first in a breadth-first traversal of the
+    locally-scoped submaps beneath the scope-defining element. Put another way, a key definition is
+    effective if it is the first definition in the shallowest map for that key. This allows
+    higher-level map authors to override keys defined in referenced
+    <?oxy_delete author="Kristen Eberlein" timestamp="20140917T115116-0400" content="sub-maps"?><?oxy_insert_start author="Kristen Eberlein" timestamp="20140917T115116-0400"?>submaps<?oxy_insert_end?>.</p>
    <note>A key definition that specifies more than one key name in its <xmlatt>keys</xmlatt>
     attribute may be the effective definition for some of its keys but not for others.</note>
    <p>Within a key scope, keys do not have to be defined before they are referenced. The key space
     is effective for the entire scope, so the order of key definitions and key references relative
-    to one another is not significant. This means that all key spaces for a  root map must be
+    to one another is not significant. This means that all key spaces for a root map must be
     determined before any key reference processing can be performed, and that maps referenced solely
-    via key reference have no bearing on key space contents.</p>
+    <?oxy_delete author="Kristen Eberlein" timestamp="20140917T115358-0400" content="via "?><?oxy_insert_start author="Kristen Eberlein" timestamp="20140917T115358-0400"?>by
+    <?oxy_insert_end?>key reference have no bearing on key space contents.</p>
    <p>For purposes of key definition precedence, the scope-qualified key definitions from a child
     scope are considered to occur at the location of the scope-defining element within the parent
     scope.</p>
@@ -134,3 +179,4 @@ key scopeA.scopeB.MYKEY=?</codeblock><p>Per
   </section>
  </conbody>
 </concept>
+<?oxy_options track_changes="on"?>
