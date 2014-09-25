@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE task PUBLIC "-//OASIS//DTD DITA Task//EN"
+ "task.dtd">
+<task id="content-models" xml:lang="en-us">
+<title>Generating content models in DITA</title>
+<shortdesc>This topic describes the process used to generate content models for the DITA 1.3
+specification, based on RNG versions of each document type. </shortdesc>
+<taskbody>
+<prereq>
+<p>In order to perform these tasks, you need to have the following software available:<ul>
+<li>An RNG version of your document type</li>
+<li>Ant to run a build</li>
+<li>An XSLT 2.0 processor (the instructions here were designed using Saxon). At some points early in
+testing, XSLT errors were reported, which appeared to be a result of older versions. </li>
+</ul></p>
+</prereq>
+<context>
+<p>The files in this directory are used to produce the containment tables that are actually shipped
+with the DITA 1.3 specification. Because of that, the build file is designed to run on systems that
+have a complete copy of the RNG grammar files directly from SVN; it is used to generate containment
+models based on the shipped DITA 1.3 packages.</p>
+<p>The Ant process is broken into two parts:<ol>
+<li>For each document type shell, generate an XML file that represents the content model (contains
+and contained-by) for every declared element.</li>
+<li>Generate DITA versions that consolidate the models. Groupings are based on the DITA 1.3 packages
+(base, technical content, and learning).</li>
+</ol></p>
+</context>
+<steps>
+<step>
+<cmd>Copy the Ant build file <filepath>ant-buildmodels.xml</filepath> to a new name. For the
+remainder of this task, I'll use the new name <filepath>ant-containment.xml</filepath></cmd>
+</step>
+<step>
+<cmd>Edit <filepath>ant-containment.xml</filepath> to set the <codeph>SVN.dir</codeph> parameter to
+your local copy of SVN.</cmd>
+</step>
+<step>
+<cmd>Run the command: <codeph>ant -f ant-containment.xml</codeph></cmd>
+<stepresult>The build will generate one XML file for each OASIS document type shell. These files are
+generated in the directory <filepath>[SVN]containment\output-xml\</filepath>, although this may be
+changed by editing the <codeph>CONTAINMENT.genxml.dir</codeph> parameter.</stepresult>
+</step>
+<step>
+<cmd>Verify that the process completed, generating many <filepath>.dita</filepath> and
+<filepath>.ditamap</filepath> files in the directory <filepath>output-dita</filepath>.</cmd>
+</step>
+<step>
+<cmd>Copy or move the generated file <filepath>output-dita/commonNavLibraryTable.dita</filepath>
+into the SVN directory <filepath>spec/common/</filepath></cmd>
+</step>
+<step>
+<cmd>Copy or move all other files into the SVN directory
+<filepath>spec/contentmodels/</filepath></cmd>
+</step>
+<step>
+<cmd>Rebuild the specification and verify your work.</cmd>
+</step>
+</steps>
+</taskbody>
+</task>

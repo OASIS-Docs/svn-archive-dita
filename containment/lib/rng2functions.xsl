@@ -1,0 +1,381 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xsl:stylesheet xmlns:xsl="http://www.w3.org/1999/XSL/Transform"
+  xmlns:xs="http://www.w3.org/2001/XMLSchema"
+  xmlns:xd="http://www.oxygenxml.com/ns/doc/xsl"
+  xmlns:rng="http://relaxng.org/ns/structure/1.0"
+  xmlns:rnga="http://relaxng.org/ns/compatibility/annotations/1.0"
+  xmlns:rng2ditadtd="http://dita.org/rng2ditadtd"
+  xmlns:relpath="http://dita2indesign/functions/relpath"
+  xmlns:a="http://relaxng.org/ns/compatibility/annotations/1.0"
+  xmlns:str="http://local/stringfunctions"
+  xmlns:ditaarch="http://dita.oasis-open.org/architecture/2005/"
+  xmlns:dita="http://dita.oasis-open.org/architecture/2005/"
+  xmlns:rngfunc="http://dita.oasis-open.org/dita/rngfunctions"
+  exclude-result-prefixes="xs xd rng rnga relpath a str ditaarch dita rngfunc rng2ditadtd"
+  version="2.0">
+  <xd:doc scope="stylesheet">
+    <xd:desc>
+      <xd:p><xd:b>Created on:</xd:b> Sep 21, 2013</xd:p>
+      <xd:p><xd:b>Author:</xd:b> ekimber</xd:p>
+      <xd:p>Defines utility functions for working with RNG-syntax DITA shells and modules.</xd:p>
+    </xd:desc>
+  </xd:doc>
+
+  <xsl:function name="rngfunc:getModuleType" as="xs:string">
+    <xsl:param name="rngGrammar" as="element(rng:grammar)"/>
+    <xsl:sequence select="rngfunc:getModuleType($rngGrammar, true())"/>
+  </xsl:function>  
+  
+  <xsl:function name="rngfunc:getModuleType" as="xs:string">
+    <!-- Returns the declared module type of the module -->
+    <xsl:param name="rngGrammar" as="element(rng:grammar)"/>
+    <xsl:param name="reportNoModuleDesc" as="xs:boolean"/>
+    <xsl:variable name="type" as="xs:string?"
+      select="$rngGrammar/dita:moduleDesc/dita:moduleMetadata/dita:moduleType"
+    />
+    <xsl:choose>
+      <xsl:when test="$type">
+        <xsl:sequence select="$type"/>
+      </xsl:when>
+      <xsl:when test="not($reportNoModuleDesc)">
+        <xsl:sequence select="'non-dita module'"/>
+      </xsl:when>
+      <xsl:otherwise>
+        <xsl:message> + [ERROR] No moduleType element in module description for module "<xsl:sequence select="rngfunc:getModuleTitle($rngGrammar)"/>"</xsl:message>
+        <xsl:sequence select="'no module type'"/>
+      </xsl:otherwise>
+    </xsl:choose>
+  </xsl:function>
+
+  <xsl:function name="rngfunc:getXsdModuleBaseFilename" as="xs:string">
+    <xsl:param name="rngModuleName" as="xs:string"/>
+    <xsl:variable name="moduleBaseName" as="xs:string"
+      select="if (ends-with($rngModuleName, 'Mod')) 
+      then substring-before($rngModuleName, 'Mod') 
+      else $rngModuleName"
+    />
+    <!-- The 1.2 XSDs use the name "commonElementMod", not "commonElementsMod" as they should.
+         Can't change the filename in the 1.x release, so have to handle the special case.
+      -->
+    <xsl:variable name="adjustedModuleBaseName" as="xs:string"
+      select="if ($moduleBaseName = 'commonElements') then 'commonElement' else $moduleBaseName"
+    />
+    <xsl:sequence select="$adjustedModuleBaseName"/>
+    
+  </xsl:function>
+  
+  <xsl:function name="rngfunc:getPublicId" as="xs:string">
+    <!-- Returns the public ID of the specified type -->
+    <xsl:param name="rngGrammar" as="element(rng:grammar)"/>
+    <xsl:param name="idType" as="xs:string"/>
+    <xsl:variable name="pubId" as="xs:string?"
+      select="$rngGrammar/dita:moduleDesc/dita:moduleMetadata/*/*[local-name(.) = $idType]"
+    />
+    <xsl:choose>
+      <xsl:when test="$pubId">
+        <xsl:sequence select="$pubId"/>
+      </xsl:when>
+      <xsl:otherwise>
+        <xsl:message> + [ERROR] No public ID element "<xsl:sequence select="$idType"/>" in module description for module "<xsl:sequence select="rngfunc:getModuleTitle($rngGrammar)"/>"</xsl:message>
+        <xsl:sequence select="concat('noPublicId type ', $idType)"/>
+      </xsl:otherwise>
+    </xsl:choose>
+  </xsl:function>
+  
+  <xsl:function name="rngfunc:getModuleShortName" as="xs:string">
+    <!-- Returns the short name of the specified type -->
+    <xsl:param name="rngGrammar" as="element(rng:grammar)"/>
+    <xsl:variable name="shortName" as="xs:string?"
+      select="$rngGrammar/dita:moduleDesc/dita:moduleMetadata/dita:moduleShortName"
+    />
+    <xsl:choose>
+      <xsl:when test="$shortName">
+        <xsl:sequence select="$shortName"/>
+      </xsl:when>
+      <xsl:otherwise>
+        <xsl:message> + [ERROR] No moduleShortName element in module description for module "<xsl:sequence select="rngfunc:getModuleTitle($rngGrammar)"/>"</xsl:message>
+        <xsl:sequence select="'noShortName'"/>
+      </xsl:otherwise>
+    </xsl:choose>
+  </xsl:function>
+  
+  <xsl:function name="rngfunc:getModuleTitle" as="xs:string">
+    <!-- Returns the title of the module -->
+    <xsl:param name="rngGrammar" as="element(rng:grammar)"/>
+    <xsl:variable name="title" as="xs:string"
+      select="if ($rngGrammar/dita:moduleDesc/dita:moduleTitle) 
+      then $rngGrammar/dita:moduleDesc/dita:moduleTitle 
+      else rngfunc:getGrammarUri($rngGrammar)"
+    />
+    <xsl:sequence select="$title"/>
+  </xsl:function>
+  
+  <xsl:function name="rngfunc:isElementDomain" as="xs:boolean">
+    <xsl:param name="grammarDoc" as="document-node()"/>
+    <xsl:variable name="moduleType" as="xs:string" 
+      select="rngfunc:getModuleType($grammarDoc/*)"/>
+    <xsl:variable name="result" 
+      as="xs:boolean"
+      select="$moduleType = 'elementdomain'" 
+    />
+    <xsl:sequence select="$result"/>
+  </xsl:function>
+  
+  <xsl:function name="rngfunc:isAttributeDomain" as="xs:boolean">
+    <xsl:param name="grammarDoc" as="document-node()"/>
+    <xsl:variable name="moduleType" as="xs:string" 
+      select="rngfunc:getModuleType($grammarDoc/*)"/>
+    <xsl:variable name="result" 
+      as="xs:boolean"
+      select="$moduleType = 'attributedomain'" 
+    />
+    <xsl:sequence select="$result"/>
+  </xsl:function>
+  
+  <xsl:function name="rngfunc:isTypeModule" as="xs:boolean">
+    <xsl:param name="grammarDoc" as="document-node()"/>
+    <xsl:variable name="moduleType" as="xs:string" 
+      select="rngfunc:getModuleType($grammarDoc/*)"/>
+    <xsl:variable name="result" 
+      as="xs:boolean"
+      select="$moduleType = ('topic', 'map')" 
+    />
+    <xsl:sequence select="$result"/>
+  </xsl:function>
+  
+  <xsl:function name="rngfunc:getEntityFilename" as="xs:string">
+    <xsl:param name="rngGrammar" as="element(rng:grammar)"/>
+    <xsl:param name="entityType" as="xs:string"/><!-- 'ent' or 'mod' -->
+    
+    <xsl:variable name="baseRngName" as="xs:string"
+      select="if ($entityType = 'ent' and 
+                 (rngfunc:getModuleType($rngGrammar) = 'topic' and rngfunc:getModuleShortName($rngGrammar) = 'topic'))
+      then 'topicDefn'
+      else relpath:getNamePart(rngfunc:getGrammarUri($rngGrammar))"
+    />
+    <xsl:variable name="entityNamePart" as="xs:string"
+         select="
+         if (ends-with($baseRngName, 'Mod')) 
+            then substring-before($baseRngName, 'Mod') 
+            else $baseRngName"
+     />
+    <xsl:variable name="entFilename" as="xs:string" 
+      select="
+      concat($entityNamePart, '.', $entityType)" 
+    />
+    <xsl:sequence select="$entFilename"/>
+  </xsl:function>
+  
+  <xsl:function name="rngfunc:getGrammarUri" as="xs:string">
+    <xsl:param name="rngGrammar" as="element(rng:grammar)"/>
+    <xsl:variable name="result" select="if (document-uri(root($rngGrammar))) 
+              then document-uri(root($rngGrammar))
+              else $rngGrammar/@origURI"/>
+    <xsl:sequence select="$result"/>
+  </xsl:function>
+  
+  <xsl:function name="rngfunc:getDomainsAttValue" as="xs:string?">
+    <xsl:param name="grammar" as="element(rng:grammar)"/>
+    <xsl:variable name="domainsAttValue" as="xs:string?"
+      select="$grammar//rng:attribute[@name = 'domains']/@a:defaultValue"
+    />
+    <xsl:if test="not($domainsAttValue)">
+      <xsl:message> - [WARN] rngfunc:getDomainsAttValue(): Did not find an attribute declaration for an attribute named "domains".</xsl:message>
+    </xsl:if>
+    <xsl:sequence select="$domainsAttValue"/>
+  </xsl:function>
+  
+  <xsl:function name="rngfunc:getDomainsContribution" as="xs:string">
+    <xsl:param name="grammar" as="element(rng:grammar)"/>
+    <xsl:variable name="domainValue" as="xs:string?" 
+      select="$grammar/dita:moduleDesc/dita:moduleMetadata/dita:domainsContribution"/>
+    <xsl:sequence select="$domainValue"/>
+  </xsl:function>
+  
+  <xsl:function name="rngfunc:isMixedContent" as="xs:boolean">
+    <!-- The element parameter is the normalized element with all
+         references expanded.
+      -->
+    <xsl:param name="element" as="element(rng:element)"/>
+    <xsl:variable name="result" as="xs:boolean" 
+      select="boolean($element//rng:text) or boolean($element//rng:ref[@name = 'any'])"/>
+    <xsl:sequence select="$result"/>
+  </xsl:function>
+  
+  <xsl:function name="rngfunc:getStartElementsForExternalRef" as="xs:string*">
+    <xsl:param name="externalRef" as="element(rng:externalRef)"/>
+    <xsl:sequence select="rngfunc:getStartElementsForExternalRef($externalRef, false())"/>
+  </xsl:function>
+  
+  <xsl:function name="rngfunc:getStartElementsForExternalRef" as="xs:string*">
+    <xsl:param name="externalRef" as="element(rng:externalRef)"/>
+    <xsl:param name="doDebug" as="xs:boolean" required="no"/>
+    
+    <xsl:variable name="moduleUri" as="xs:string" 
+      select="$externalRef/ancestor-or-self::*[@origURI != ''][1]/@origURI"
+    />
+    
+    <xsl:variable name="moduleResolvedUri" select="resolve-uri($externalRef/@href, $moduleUri)"/>
+    <xsl:if test="$doDebug">
+      <xsl:message> + [DEBUG] getStartElementsForExternalRef(): moduleResolvedUri="<xsl:value-of select="$moduleResolvedUri"/>"</xsl:message>
+    </xsl:if>
+    
+    <xsl:variable name="targetGrammar" as="document-node()?"
+      select="document($moduleResolvedUri)"
+    />
+    <xsl:if test="not($targetGrammar)">
+      <xsl:message> - [ERROR] getStartElementsForExternalRef(): Failed to resolve reference to external grammar usin g URI "<xsl:value-of select="$externalRef/@href"/>" against base URI "<xsl:value-of select="base-uri($externalRef)"/>"</xsl:message>
+    </xsl:if>
+    <xsl:if test="$doDebug">
+      <xsl:message> + [DEBUG] getStartElementsForExternalRef(): Applying templates in mode getStartElements  to target grammar...</xsl:message>
+    </xsl:if>
+    <xsl:variable name="result" as="xs:string*">
+      <xsl:apply-templates select="$targetGrammar" mode="getStartElements">
+        <xsl:with-param name="doDebug" as="xs:boolean" tunnel="yes" select="$doDebug"/>
+      </xsl:apply-templates>
+    </xsl:variable>
+    <xsl:if test="$doDebug">
+      <xsl:message> + [DEBUG] getStartElementsForExternalRef(): result="<xsl:sequence select="$result"/>"</xsl:message>
+    </xsl:if>
+    
+    <xsl:sequence select="$result"/>
+    
+  </xsl:function>
+  
+  <!-- =======================================
+       Mode getStartElements 
+       ======================================= -->
+  
+  <xsl:template mode="getStartElements" match="/">
+    <!-- FIXME: Apply the merge process to the root grammar and then analyze that -->
+    <xsl:param name="doDebug" as="xs:boolean" tunnel="yes" select="false()"/>
+    
+    <xsl:if test="$doDebug">
+      <xsl:message> + [DEBUG] getStartElements: Matched on "/"</xsl:message>
+    </xsl:if>
+    <xsl:apply-templates select="//rng:start | //rng:include" mode="#current"/>
+  </xsl:template>
+  
+  <xsl:template mode="getStartElements" match="rng:include">
+    <xsl:param name="doDebug" as="xs:boolean" tunnel="yes" select="false()"/>
+    <xsl:if test="$doDebug">
+      <xsl:message> + [DEBUG] getStartElements: rng:include, href="<xsl:value-of select="@href"/>"</xsl:message>
+    </xsl:if>
+    <xsl:variable name="targetGrammar" as="document-node()?"
+      select="document(string(@href), .)"
+    />
+    <xsl:if test="not($targetGrammar)">
+      <xsl:message> - [ERROR] getStartElements: Failed to resolve reference to external grammar usin g URI "<xsl:value-of select="./@href"/>" against base URI "<xsl:value-of select="base-uri(.)"/>"</xsl:message>
+    </xsl:if>
+    
+    <xsl:apply-templates mode="#current" select="$targetGrammar"/>
+    
+  </xsl:template>
+  
+  <xsl:template mode="getStartElements" match="rng:start">
+    <xsl:param name="doDebug" as="xs:boolean" tunnel="yes" select="false()"/>
+    <xsl:if test="$doDebug">
+      <xsl:message> + [DEBUG] getStartElements: rng:start: <xsl:sequence select="."/></xsl:message>
+    </xsl:if>
+    <xsl:apply-templates mode="#current"/>
+  </xsl:template>
+  
+  <xsl:template mode="getStartElements" match="rng:ref" >
+    <xsl:param name="doDebug" as="xs:boolean" tunnel="yes" select="false()"/>
+    <xsl:variable name="targetName" as="xs:string" select="@name"/>
+    <xsl:if test="$doDebug">
+      <xsl:message> + [DEBUG] getStartElements: rng:ref: targetName="<xsl:sequence select="$targetName"/>"</xsl:message>
+      <xsl:message> + [DEBUG]   count(//rng:define[@name = $targetName][.//rng:element])=<xsl:sequence select="count(//rng:define[@name = $targetName][.//rng:element])"/>"</xsl:message>
+    </xsl:if>
+    <xsl:apply-templates select="//rng:define[@name = $targetName][.//rng:element]" mode="#current"/>
+  </xsl:template>
+  
+  <xsl:template mode="getStartElements" match="rng:define">
+    <xsl:param name="doDebug" as="xs:boolean" tunnel="yes" select="false()"/>
+    <xsl:if test="$doDebug">
+      <xsl:message> + [DEBUG] getStartElements: rng:define: name="<xsl:sequence select="@name"/>"</xsl:message>
+    </xsl:if>
+    <xsl:apply-templates mode="#current" select=".//rng:element"/>
+  </xsl:template>
+  
+  <xsl:template mode="getStartElements" match="rng:element">
+    <xsl:param name="doDebug" as="xs:boolean" tunnel="yes" select="false()"/>
+    <xsl:variable name="tagName" as="xs:string"
+      select="if (@name) then @name else string(name)"
+    />
+    <xsl:if test="$doDebug">
+      <xsl:message> + [DEBUG] getStartElements: rng:element: tagName="<xsl:sequence select="$tagName"/>"</xsl:message>
+    </xsl:if>
+    <xsl:sequence select="$tagName"/>
+  </xsl:template>
+  
+  <xsl:template mode="getStartElements" match="node()" priority="-1">
+    
+  </xsl:template>
+  
+  <xsl:function name="rngfunc:getModulePackage" as="xs:string">
+    <!-- Given a grammar module document, determines the package it belongs to. -->
+    <xsl:param name="grammarDoc" as="document-node()"/>
+    <!-- The OASIS file organization scheme is package/rng/foo.rng
+         so the package is the grandparent directory name.
+      -->
+    <xsl:variable name="pathTokens" as="xs:string*"
+      select="tokenize(document-uri($grammarDoc), '/')"
+    />
+    <xsl:variable name="result" as="xs:string"
+      select="$pathTokens[last() - 2]"
+    />
+    <xsl:sequence select="$result"/>
+  </xsl:function>
+  
+  <xsl:function name="rngfunc:isShellGrammar" as="xs:boolean">
+    <xsl:param name="doc" as="document-node()"/>
+    
+    <!-- NOTE: For now ignoring ditaval.rng as it is a special case.
+         Will need to handle it specially at some point. Or not.
+      -->
+    <xsl:variable name="isShell" as="xs:boolean"
+      select="rngfunc:getModuleType($doc/*, false()) = ('topicshell', 'mapshell')"
+    />
+    <xsl:variable name="result" as="xs:boolean"
+      select="
+      $isShell
+      "
+    />
+    <xsl:sequence select="$result"/>
+  </xsl:function>
+  
+  
+   <!-- ==========================================
+        String formatting functions
+        ========================================== -->
+  
+   <!-- See http://markmail.org/message/fhbwfe67amcjoelm?q=xslt+printf+list:com%2Emulberrytech%2Elists%2Exsl-list&page=1 -->
+  
+ <xsl:function name="str:pad" as="xs:string">
+   <!-- Pad a string with len trailing characters -->
+   <xsl:param    name="str" as="xs:string"/>
+   <xsl:param    name="len" as="xs:integer"/>
+   <xsl:variable name="lstr" select="string-length($str)" as="xs:integer"/>
+   <xsl:choose>
+     <xsl:when test="$lstr lt $len">
+       <xsl:variable name="pad"
+                     select="string-join((for $i in 1 to $len - $lstr return ' '),'')"/>
+       <xsl:sequence select="concat($str,$pad)"/>  
+     </xsl:when>
+     <xsl:otherwise>
+       <xsl:sequence select="$str"/>
+     </xsl:otherwise>
+   </xsl:choose>
+ </xsl:function>
+
+ <xsl:function name="str:indent" as="xs:string">
+   <!-- Generate a sequence of blanks of the specified length -->
+   <xsl:param    name="len" as="xs:integer"/>
+   <xsl:variable name="indent"
+                 select="string-join((for $i in 1 to $len return ' '),'')"/>
+   <xsl:sequence select="$indent"/>  
+ </xsl:function>
+
+
+</xsl:stylesheet>
