@@ -12,44 +12,55 @@
 <keywords><indexterm>abbreviated-form</indexterm></keywords>
 </metadata></prolog>
 <refbody>
-<section><title>Rendering <xmlelement>abbreviated-form</xmlelement> references to
-          <xmlelement>glossentry</xmlelement> topics</title><p>When the writer provides a <xmlatt>keyref</xmlatt> to a <xmlelement>glossentry</xmlelement> topic
-        that contains a <xmlelement>glossSurfaceForm</xmlelement> element, a process should emit the surface form in
-        introductory contexts where the term might be unfamiliar to the reader or in other contexts
-        where a precise term is appropriate. In other contexts a process should substitute the
-        abbreviated form of the term. Note that the definition of an introductory context will
-        differ for every deliverable format.</p><p>For instance, a process composing a book deliverable may emit the surface form of a term on the
-        first reference to the <xmlelement>glossentry</xmlelement> topic within the book or for
+    <section>
+      <title>Rendering the <xmlelement>abbreviated-form</xmlelement> element</title>
+      <p>The <xmlelement>abbreviated-form</xmlelement> element is intended to reference a
+          <xmlelement>glossentry</xmlelement> topic that contains both a term and an abbreviated
+        form of that term. The topic may also provide a surface form that differs from the original
+        term. The full term or surface form should be rendered in introductory contexts where the
+        term might be unfamiliar to a reader or in other contexts where a precise term is
+        appropriate. In other contexts a process should substitute the abbreviated form of the term.
+        Note that the definition of an introductory context will differ for every deliverable
+        format.</p>
+      <p>For instance, a process composing a book deliverable may emit the surface form of a term on
+        the first reference to the <xmlelement>glossentry</xmlelement> topic within the book or for
         every reference within a copyright or a warranty-related warning. A process generating an
-        online page may emit the surface form as a hover tooltip on every instance of the term.</p><p>Renderers should follow these rules when displaying an <xmlelement>abbreviated-form</xmlelement>
-        element that refers to a <xmlelement>glossentry</xmlelement> topic:<ol>
-          <li>In an introductory context, processors SHOULD render the surface form of the term by
-            displaying the contents of the <xmlelement>glossSurfaceForm</xmlelement> element from
-            the referenced <xmlelement>glossentry</xmlelement> topic.</li>
-          <li>If the <xmlelement>glossentry</xmlelement> topic does not contain a
-              <xmlelement>glossSurfaceForm</xmlelement> element or the
-              <xmlelement>glossSurfaceForm</xmlelement> element is empty, processors SHOULD render
-            the contents of the <xmlelement>glossterm</xmlelement> element in introductory
-            contexts.</li>
-          <li>In non-introductory contexts, processors SHOULD render the abbreviated form of the
-            term by displaying the contents of the <xmlelement>glossAcronym</xmlelement> element from the referenced
+        online page may emit the surface form as a hover tooltip on every instance of the term.</p>
+      <p>Renderers should follow these rules in order to determine how to render an
+          <xmlelement>abbreviated-form</xmlelement> element. As described, the definition of
+        "introductory context" will vary based on the rendered format and processor.<ol>
+          <li>If the referenced topic is not a <xmlelement>glossentry</xmlelement> topic (or a
+            specialization of <xmlelement>glossentry</xmlelement>), the title of the topic <term outputclass="RFC-2119" rev="terminology">SHOULD</term> be
+            displayed.</li>
+          <li>Otherwise, if <xmlelement>abbreviated-form</xmlelement> is located in an introductory
+            context, and the referenced topic contains a non-empty
+              <xmlelement>glossSurfaceForm</xmlelement> element, processors <term
+              outputclass="RFC-2119" rev="terminology">SHOULD</term> render the contents of the
+              <xmlelement>glossSurfaceForm</xmlelement> element from the referenced
               <xmlelement>glossentry</xmlelement> topic.</li>
-          <li>If the <xmlelement>glossentry</xmlelement> topic does not contain a
-              <xmlelement>glossAcronym</xmlelement> element or the
-              <xmlelement>glossAcronym</xmlelement> element is empty, processors SHOULD render the
-            contents of the <xmlelement>glossterm</xmlelement> element in non-introductory
-            contexts.</li>
-        </ol></p><p>For instance, if an <xmlelement>abbreviated-form</xmlelement> element with the attribute
+          <li>Otherwise, if <xmlelement>abbreviated-form</xmlelement> is located in an introductory
+            context, processors <term outputclass="RFC-2119" rev="terminology">SHOULD</term> render
+            the contents of the <xmlelement>glossterm</xmlelement> element from the referenced
+              <xmlelement>glossentry</xmlelement> topic.</li>
+          <li>Otherwise (in non-introductory contexts), if the referenced
+              <xmlelement>glossentry</xmlelement> topic contains a non-empty
+              <xmlelement>glossAcronym</xmlelement> element, processors <term outputclass="RFC-2119"
+              rev="terminology">SHOULD</term> render the abbreviated form of the term by displaying
+            the contents of the <xmlelement>glossAcronym</xmlelement> element from the referenced
+              <xmlelement>glossentry</xmlelement> topic.</li>
+          <li>Otherwise, processors <term outputclass="RFC-2119" rev="terminology">SHOULD</term>
+            render the contents of the <xmlelement>glossterm</xmlelement> element from the
+            referenced <xmlelement>glossentry</xmlelement> topic.</li>
+        </ol></p>
+      <p>For instance, if an <xmlelement>abbreviated-form</xmlelement> element with the attribute
           <codeph>keyref="abs"</codeph> provided the first occurrence of the ABS term within a book,
-        the sentence could be rendered as follows: </p><lq>"The Anti-lock Brake
-System (ABS) will prevent the car from skidding in adverse weather
-conditions."</lq><p>If the ABS term had appeared previously within
-the book, the same sentence could instead be rendered as follows:
- </p><lq>"The ABS will prevent the car from skidding in adverse weather
-conditions."</lq></section>
-<section><title>Rendering <xmlelement>abbreviated-form</xmlelement> references to other topics</title><p>Typically the <xmlelement>abbreviated-form</xmlelement> element is used to refer to a
-          <xmlelement>glossentry</xmlelement> topic. In situations where it refers to another topic
-        type, renderers should display the content of the referenced topic's title.</p></section>
+        the sentence could be rendered as follows: </p>
+      <lq>"The Anti-lock Brake System (ABS) will prevent the car from skidding in adverse weather
+        conditions."</lq>
+      <p>If the ABS term had appeared previously within the book, the same sentence could instead be
+        rendered as follows: </p>
+      <lq>"The ABS will prevent the car from skidding in adverse weather conditions."</lq>
+    </section>
 <section id="contains" conref="../../common/commonNavLibraryTable.dita#contentmodel-abbreviated-form/contains" otherprops="contains"><title>Contains</title><p>The
 content model of this element may differ based on where it is used.
 Content model information is located here: <xref
