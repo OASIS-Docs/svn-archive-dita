@@ -199,18 +199,21 @@
           
           <p>For example, if a troubleshooting specialization is specialized from topic but includes
             elements from task, then the task structural model <term outputclass="RFC-2119"
-              rev="terminology">MUST</term> be included in the document shell as well as it's
-            structrual dependency on the domains attribute. See <xref format="dita"
+              rev="terminology">MUST</term> be included in the document shell as well as its
+            structural dependency on the <xmlatt>domains</xmlatt> attribute. See <xref format="dita"
               href="domainsatt.dita#domainsatt"/> for details.</p>
           <codeblock>&lt;xs:include schemaLocation="urn:oasis:names:tc:dita:xsd:taskMod.xsd:1.2" /></codeblock>
-          <note>When getting the <xmlatt>domains</xmlatt> attribute value from the <xmlelement>dita:domainsModule</xmlelement> from
-            the <filepath>*Mod.xsd</filepath> files you will need to add the element type hierarchy
-            information for the structural definition to the base value.  For instance in the
-            troubleshooting specialization case you would need to add the following to the domains
-            attribute (topic troubleshooting+task) (topic
-            task):<codeblock>&lt;xs:attributeGroup name="domains-att">
+          <draft-comment author="robander" time="October 6 2014">Following sentence needs to be
+            fixed, not sure of intent - 'When getting the domains attribute value from the [element]
+            from the [file] files ..."</draft-comment>
+          <note>When getting the <xmlatt>domains</xmlatt> attribute value from the
+              <xmlelement>dita:domainsModule</xmlelement> from the <filepath>*Mod.xsd</filepath>
+            files you will need to add the element type hierarchy information for the structural
+            definition to the base value. For instance in the troubleshooting specialization case
+            you would need to add the following to the <xmlatt>domains</xmlatt>
+            attribute:<codeblock>&lt;xs:attributeGroup name="domains-att">
   &lt;xs:attribute name="domains" type="xs:string"
-     default="(topic troubleshooting+task) (topic task) 
+     default="<b>(topic troubleshooting+task) (topic task) </b>
               etc... 
              "
   />
@@ -219,13 +222,13 @@
       </dlentry>
       <dlentry>
         <dt>Domains attribute declaration</dt>
-        <dd>The <xmlatt>domains</xmlatt> attribute declaration section contains the declaration of the domains
-          attribute for the shell. This section <term outputclass="RFC-2119" rev="terminology"
-            >SHOULD</term> use the
+        <dd>The <xmlatt>domains</xmlatt> attribute declaration section contains the declaration of
+          the <xmlatt>domains</xmlatt> attribute for the shell. This section <term
+            outputclass="RFC-2119" rev="terminology">SHOULD</term> use the
             comment:<codeblock>&lt;!-- =================  DOMAINS ATTRIBUTE DECLARATION  ==================  --></codeblock><p>The
-            shell must declare the <xmlatt>domains</xmlatt> attribute such that the <xmlatt>domains</xmlatt> attribute value
-            reflects each vocabulary module and constraint module integrated by the shell. The
-            declaration has the
+            shell must declare the <xmlatt>domains</xmlatt> attribute such that the
+              <xmlatt>domains</xmlatt> attribute value reflects each vocabulary module and
+            constraint module integrated by the shell. The declaration has the
             form:<codeblock>&lt;xs:attributeGroup name="domains-att">
    &lt;xs:attribute name="domains" type="xs:string"
         default="<i>domain usage declarations</i>"
