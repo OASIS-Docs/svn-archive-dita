@@ -24,34 +24,12 @@
                 outputclass="RFC-2119">MAY</term> produce a help file, PDF, or other readable
             catalog to help authors better understand the controlled values.</p>
         <p>An enumeration of controlled values can be defined with hierarchical levels by nesting
-            subject definitions. This has an impact on how processors ...</p>
-        <p>Processors <term outputclass="RFC-2119">SHOULD</term> ...</p>
-        <example>
-            <title>Example: A list of controlled values for the <xmlatt>audience</xmlatt>
-                attribute</title>
-            <p>The following example illustrates the use of the <xmlelement>subjectdef</xmlelement>
-                element to define controlled values for types of users. It also binds the controlled
-                values to the <xmlatt>audience</xmlatt> attribute:</p>
-            <codeblock>&lt;subjectScheme>
-&lt;!-- Define types of users -->
-    &lt;subjectdef keys="users">
-        &lt;subjectdef keys="therapist"/>
-        &lt;subjectdef keys="oncologist"/>
-        &lt;subjectdef keys="physicist"/>
-        &lt;subjectdef keys="radiologist"/>
-    &lt;/subjectdef>
-
- &lt;!-- Bind the "users" subject to the @audience attribute.
-      This restricts the @audience attribute to the following
-      values: therapist, oncologist, physicist, radiologist -->
-     &lt;enumerationdef>
-         &lt;attributedef name="audience"/>
-         &lt;subjectdef keyref="users"/>
-     &lt;/enumerationdef>
-&lt;/subjectScheme></codeblock>
-            <p>Note that "users" is not a valid value for the <xmlatt>audience</xmlatt>
-                attribute.</p>
-        </example>
+            subject definitions. This has an impact on how processors perform filtering and
+            flagging. Processors <term outputclass="RFC-2119">SHOULD</term> be aware of the
+            hierarchy defined by nesting and process accordingly.</p>
+        <draft-comment author="Kristen Eberlein" time="7 October 2014">
+            <p>Need more precise working for above normative statement.</p>
+        </draft-comment>
         <example rev="DITA1.3">
             <title>Example: Controlled values that provide additional information about the
                 subject</title>
