@@ -396,7 +396,9 @@
 <!ENTITY % data.cnt
               "#PCDATA |
                %basic.ph; |
+               %data.elements.incl; |
                %draft-comment; |
+               %foreign.unknown.incl; |
                %image; |
                %object; |
                %required-cleanup; |
