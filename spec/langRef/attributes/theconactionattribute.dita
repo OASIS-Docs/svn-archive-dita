@@ -6,7 +6,8 @@
 <shortdesc>The <xmlatt>conaction</xmlatt> attribute allows users to push content from one topic into
     another. It causes the <xmlatt>conref</xmlatt> attribute to work in reverse, so that the content
     is pushed from the current topic into another, rather than pulled from another topic into the
-    current one.</shortdesc>
+    current one. Allowable values for <xmlatt>conaction</xmlatt> are: pushafter, pushbefore,
+    pushreplace, mark, and -dita-use-conref-target.</shortdesc>
 <refbody>
 <section><note>In the descriptions below, the word <i>target</i> always refers to the element referenced by a
           <xmlatt>conref</xmlatt> attribute.</note><p>There are three possible functions using the <xmlatt>conaction</xmlatt> attribute: replacing an
@@ -70,7 +71,6 @@
     &lt;/steps>
   &lt;/taskbody>
 &lt;/task></codeblock></p>
-      <!--<draft-comment>Need to review normal conref processing to ensure consistency.</draft-comment>-->
       <p>When resolving a conref push action, attributes are resolved using the same precedence as
         for normal <xmlatt>conref</xmlatt>, with one exception. Attributes on the element with the
           <xmlatt>conref</xmlatt> attribute (in this case, the source doing the push) will take
@@ -127,10 +127,6 @@
           <codeph>conaction="mark"</codeph> attribute. In order to push content from a topic without
         actually rendering that topic on its own, the topic should be referenced from the map with
         the <xmlatt>processing-role</xmlatt> attribute set to "resource-only".</p>
-      <!--<draft-comment>Need a statement about how to render the source topic
-- as with pushreplace, is the source element kept? What about the
-empty element with conaction="mark"?</draft-comment><draft-comment>Delete
-the empty one</draft-comment>-->
     </section>
 <example id="example-pushbefore">
       <title>Example: pushing an element before the target</title>
@@ -179,10 +175,9 @@ the empty one</draft-comment>-->
 <section id="combining-conref-actions">
       <title>Combining <xmlatt>conaction</xmlatt> with <xmlatt>conkeyref</xmlatt> or
           <xmlatt>conrefend</xmlatt></title>
-      <!--<draft-comment>The following were added in response to spec comment
+      <!--The following were added in response to spec comment
 asking how conkeyref and conrefend interact with conaction; the situation
-was not addressed in the original proposal and needs review by the
-proposers.</draft-comment>-->
+was not addressed in the original proposal.-->
       <p>The <xmlatt>conkeyref</xmlatt> attribute may be used as an indirect way to specify a
           <xmlatt>conref</xmlatt> target. If the <xmlatt>conkeyref</xmlatt> attribute is specified
         on an element that also uses the <xmlatt>conaction</xmlatt> attribute, the
