@@ -413,8 +413,23 @@
 </xsl:text>
           <!-- WEK: For now just hard-coding this because it is invariant. -->
           <xsl:text><![CDATA[
-<!ELEMENT dita          (%info-types;)+                              >            
-            ]]></xsl:text>
+<!ELEMENT dita          (%info-types;)+                              >  
+<!ATTLIST dita 
+   xml:lang
+      CDATA 
+               #IMPLIED
+   dir
+      (lro |
+       ltr |
+       rlo |
+       rtl)
+               #IMPLIED
+   translate
+      (yes |
+       no)
+               #IMPLIED
+>
+]]></xsl:text>
         </xsl:if>
 
 <xsl:text>
