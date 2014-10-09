@@ -649,11 +649,11 @@
   
 <!ATTLIST  prelreqs     %global-atts;  class CDATA "+ topic/section task/prereq taskreq-d/prelreqs ">
 <!ATTLIST  closereqs    %global-atts;  class CDATA "+ topic/section task/postreq taskreq-d/closereqs ">
-<!ATTLIST  reqconds     %global-atts;  class CDATA "+ topic/ol task/ol taskreq-d/reqconds ">
+<!ATTLIST  reqconds     %global-atts;  class CDATA "+ topic/ul task/ul taskreq-d/reqconds ">
 <!ATTLIST  noconds      %global-atts;  class CDATA "+ topic/li task/li taskreq-d/noconds ">
 <!ATTLIST  reqcond      %global-atts;  class CDATA "+ topic/li task/li taskreq-d/reqcond ">
 <!ATTLIST  reqcontp     %global-atts;  class CDATA "+ topic/li task/li taskreq-d/reqcontp ">
-<!ATTLIST  reqpers      %global-atts;  class CDATA "+ topic/ol task/ol taskreq-d/reqpers ">
+<!ATTLIST  reqpers      %global-atts;  class CDATA "+ topic/ul task/ul taskreq-d/reqpers ">
 <!ATTLIST  personnel    %global-atts;  class CDATA "+ topic/li task/li taskreq-d/personnel ">
 <!ATTLIST  perscat      %global-atts;  class CDATA "+ topic/li task/li taskreq-d/perscat ">
 <!ATTLIST  perskill     %global-atts;  class CDATA "+ topic/li task/li taskreq-d/perskill ">

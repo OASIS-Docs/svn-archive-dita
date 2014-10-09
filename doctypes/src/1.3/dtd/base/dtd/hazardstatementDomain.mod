@@ -129,7 +129,7 @@
 <!ENTITY % hazardsymbol.attributes
               "href
                           CDATA
-                                    #REQUIRED
+                                    #IMPLIED
                scope
                           (external |
                            local |
@@ -177,7 +177,7 @@
 <!ENTITY % hazardsymbol.attributes
               "href
                           CDATA
-                                    #REQUIRED
+                                    #IMPLIED
                scope
                           (external |
                            local |

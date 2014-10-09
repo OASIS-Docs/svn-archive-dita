@@ -145,7 +145,7 @@
               "%learningDomain-topicref-atts-no-chunk;
                format
                           CDATA
-                                    'ditamap'"
+                                    #IMPLIED"
 >
 <!ENTITY % learningObjectComponent-topicref-atts
               "%learningDomain-topicref-atts-no-chunk;
@@ -252,10 +252,10 @@
               "%learningObjectComponent-topicref-atts;
                type
                           CDATA
-                                    'learningPlan'
+                                    #IMPLIED
                format
                           CDATA
-                                    'dita'"
+                                    #IMPLIED"
 >
 <!--                    LONG NAME: Learning plan reference         -->
 <!ENTITY % learningPlanRef.content
@@ -265,10 +265,10 @@
               "%learningObjectComponent-topicref-atts;
                type
                           CDATA
-                                    'learningPlan'
+                                    #IMPLIED
                format
                           CDATA
-                                    'dita'"
+                                    #IMPLIED"
 >
 <!ELEMENT  learningPlanRef %learningPlanRef.content;>
 <!ATTLIST  learningPlanRef %learningPlanRef.attributes;>
@@ -278,10 +278,10 @@
               "%learningObjectComponent-topicref-atts;
                type
                           CDATA
-                                    'learningOverview'
+                                    #IMPLIED
                format
                           CDATA
-                                    'dita'"
+                                    #IMPLIED"
 >
 <!--                    LONG NAME: Learning overview reference     -->
 <!ENTITY % learningOverviewRef.content
@@ -291,10 +291,10 @@
               "%learningObjectComponent-topicref-atts;
                type
                           CDATA
-                                    'learningOverview'
+                                    #IMPLIED
                format
                           CDATA
-                                    'dita'"
+                                    #IMPLIED"
 >
 <!ELEMENT  learningOverviewRef %learningOverviewRef.content;>
 <!ATTLIST  learningOverviewRef %learningOverviewRef.attributes;>
@@ -304,10 +304,10 @@
               "%learningObjectComponent-topicref-atts;
                type
                           CDATA
-                                    'learningSummary'
+                                    #IMPLIED
                format
                           CDATA
-                                    'dita'"
+                                    #IMPLIED"
 >
 <!--                    LONG NAME: Learning summary reference      -->
 <!ENTITY % learningSummaryRef.content
@@ -317,10 +317,10 @@
               "%learningObjectComponent-topicref-atts;
                type
                           CDATA
-                                    'learningSummary'
+                                    #IMPLIED
                format
                           CDATA
-                                    'dita'"
+                                    #IMPLIED"
 >
 <!ELEMENT  learningSummaryRef %learningSummaryRef.content;>
 <!ATTLIST  learningSummaryRef %learningSummaryRef.attributes;>
@@ -333,7 +333,7 @@
                                     #IMPLIED
                format
                           CDATA
-                                    'dita'
+                                    #IMPLIED
                chunk
                           CDATA
                                     'to-content'"
@@ -350,7 +350,7 @@
                                     #IMPLIED
                format
                           CDATA
-                                    'dita'
+                                    #IMPLIED
                chunk
                           CDATA
                                     'to-content'"
@@ -366,7 +366,7 @@
                                     #IMPLIED
                format
                           CDATA
-                                    'dita'"
+                                    #IMPLIED"
 >
 <!--                    LONG NAME: Learning content component reference -->
 <!ENTITY % learningContentComponentRef.content
@@ -380,7 +380,7 @@
                                     #IMPLIED
                format
                           CDATA
-                                    'dita'"
+                                    #IMPLIED"
 >
 <!ELEMENT  learningContentComponentRef %learningContentComponentRef.content;>
 <!ATTLIST  learningContentComponentRef %learningContentComponentRef.attributes;>
@@ -390,10 +390,10 @@
               "%learningObjectComponent-topicref-atts;
                type
                           CDATA
-                                    'learningAssessment'
+                                    #IMPLIED
                format
                           CDATA
-                                    'dita'"
+                                    #IMPLIED"
 >
 <!--                    LONG NAME: Learning pre-assessment reference -->
 <!ENTITY % learningPreAssessmentRef.content
@@ -403,10 +403,10 @@
               "%learningObjectComponent-topicref-atts;
                type
                           CDATA
-                                    'learningAssessment'
+                                    #IMPLIED
                format
                           CDATA
-                                    'dita'"
+                                    #IMPLIED"
 >
 <!ELEMENT  learningPreAssessmentRef %learningPreAssessmentRef.content;>
 <!ATTLIST  learningPreAssessmentRef %learningPreAssessmentRef.attributes;>
@@ -416,10 +416,10 @@
               "%learningObjectComponent-topicref-atts;
                type
                           CDATA
-                                    'learningAssessment'
+                                    #IMPLIED
                format
                           CDATA
-                                    'dita'"
+                                    #IMPLIED"
 >
 <!--                    LONG NAME: Learning post-assessment reference -->
 <!ENTITY % learningPostAssessmentRef.content
@@ -429,10 +429,10 @@
               "%learningObjectComponent-topicref-atts;
                type
                           CDATA
-                                    'learningAssessment'
+                                    #IMPLIED
                format
                           CDATA
-                                    'dita'"
+                                    #IMPLIED"
 >
 <!ELEMENT  learningPostAssessmentRef %learningPostAssessmentRef.content;>
 <!ATTLIST  learningPostAssessmentRef %learningPostAssessmentRef.attributes;>
@@ -442,7 +442,7 @@
               "%learningDomain-mapref-atts;
                type
                           CDATA
-                                    'learningGroupMap'"
+                                    #IMPLIED"
 >
 <!--                    LONG NAME: Learning group map reference    -->
 <!ENTITY % learningGroupMapRef.content
@@ -452,7 +452,7 @@
               "%learningDomain-mapref-atts;
                type
                           CDATA
-                                    'learningGroupMap'"
+                                    #IMPLIED"
 >
 <!ELEMENT  learningGroupMapRef %learningGroupMapRef.content;>
 <!ATTLIST  learningGroupMapRef %learningGroupMapRef.attributes;>
@@ -462,7 +462,7 @@
               "%learningDomain-mapref-atts;
                type
                           CDATA
-                                    'learningObjectMap'"
+                                    #IMPLIED"
 >
 <!--                    LONG NAME: Learning object map reference   -->
 <!ENTITY % learningObjectMapRef.content
@@ -472,7 +472,7 @@
               "%learningDomain-mapref-atts;
                type
                           CDATA
-                                    'learningObjectMap'"
+                                    #IMPLIED"
 >
 <!ELEMENT  learningObjectMapRef %learningObjectMapRef.content;>
 <!ATTLIST  learningObjectMapRef %learningObjectMapRef.attributes;>

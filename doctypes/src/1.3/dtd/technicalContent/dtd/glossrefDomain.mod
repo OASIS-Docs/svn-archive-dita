@@ -113,6 +113,11 @@
                chunk
                           CDATA
                                     #IMPLIED
+               processing-role
+                          (normal |
+                           resource-only |
+                           -dita-use-conref-target)
+                                    #IMPLIED
                %univ-atts;"
 >
 <!--                    LONG NAME: Glossary Reference              -->
@@ -190,6 +195,11 @@
                                     'no'
                chunk
                           CDATA
+                                    #IMPLIED
+               processing-role
+                          (normal |
+                           resource-only |
+                           -dita-use-conref-target)
                                     #IMPLIED
                %univ-atts;"
 >

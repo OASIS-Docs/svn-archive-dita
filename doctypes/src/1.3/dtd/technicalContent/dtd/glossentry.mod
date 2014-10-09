@@ -508,7 +508,7 @@
 <!ENTITY % glossSymbol.attributes
               "href
                           CDATA
-                                    #REQUIRED
+                                    #IMPLIED
                scope
                           (external |
                            local |
@@ -556,7 +556,7 @@
 <!ENTITY % glossSymbol.attributes
               "href
                           CDATA
-                                    #REQUIRED
+                                    #IMPLIED
                scope
                           (external |
                            local |

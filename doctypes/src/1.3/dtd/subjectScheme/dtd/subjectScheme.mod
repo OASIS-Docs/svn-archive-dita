@@ -210,6 +210,9 @@
                            peer |
                            -dita-use-conref-target)
                                     #IMPLIED
+               outputclass
+                          CDATA
+                                    #IMPLIED
                %univ-atts;"
 >
 <!--                    LONG NAME: Scheme reference                -->
@@ -253,6 +256,9 @@
                            peer |
                            -dita-use-conref-target)
                                     #IMPLIED
+               outputclass
+                          CDATA
+                                    #IMPLIED
                %univ-atts;"
 >
 <!ELEMENT  schemeref %schemeref.content;>
@@ -290,6 +296,9 @@
                           CDATA
                                     #IMPLIED
                cascade
+                          CDATA
+                                    #IMPLIED
+               outputclass
                           CDATA
                                     #IMPLIED
                %univ-atts;"
@@ -335,6 +344,9 @@
                cascade
                           CDATA
                                     #IMPLIED
+               outputclass
+                          CDATA
+                                    #IMPLIED
                %univ-atts;"
 >
 <!ELEMENT  hasNarrower %hasNarrower.content;>
@@ -372,6 +384,9 @@
                           CDATA
                                     #IMPLIED
                cascade
+                          CDATA
+                                    #IMPLIED
+               outputclass
                           CDATA
                                     #IMPLIED
                %univ-atts;"
@@ -417,6 +432,9 @@
                cascade
                           CDATA
                                     #IMPLIED
+               outputclass
+                          CDATA
+                                    #IMPLIED
                %univ-atts;"
 >
 <!ELEMENT  hasKind %hasKind.content;>
@@ -454,6 +472,9 @@
                           CDATA
                                     #IMPLIED
                cascade
+                          CDATA
+                                    #IMPLIED
+               outputclass
                           CDATA
                                     #IMPLIED
                %univ-atts;"
@@ -499,6 +520,9 @@
                cascade
                           CDATA
                                     #IMPLIED
+               outputclass
+                          CDATA
+                                    #IMPLIED
                %univ-atts;"
 >
 <!ELEMENT  hasPart %hasPart.content;>
@@ -536,6 +560,9 @@
                           CDATA
                                     #IMPLIED
                cascade
+                          CDATA
+                                    #IMPLIED
+               outputclass
                           CDATA
                                     #IMPLIED
                %univ-atts;"
@@ -581,6 +608,9 @@
                cascade
                           CDATA
                                     #IMPLIED
+               outputclass
+                          CDATA
+                                    #IMPLIED
                %univ-atts;"
 >
 <!ELEMENT  hasInstance %hasInstance.content;>
@@ -624,6 +654,9 @@
                           CDATA
                                     #IMPLIED
                cascade
+                          CDATA
+                                    #IMPLIED
+               outputclass
                           CDATA
                                     #IMPLIED
                %univ-atts;"
@@ -673,6 +706,9 @@
                           CDATA
                                     #IMPLIED
                cascade
+                          CDATA
+                                    #IMPLIED
+               outputclass
                           CDATA
                                     #IMPLIED
                %univ-atts;"
@@ -746,6 +782,9 @@
                           (no |
                            yes |
                            -dita-use-conref-target)
+                                    #IMPLIED
+               outputclass
+                          CDATA
                                     #IMPLIED
                %univ-atts;"
 >
@@ -828,6 +867,9 @@
                            yes |
                            -dita-use-conref-target)
                                     #IMPLIED
+               outputclass
+                          CDATA
+                                    #IMPLIED
                %univ-atts;"
 >
 <!ELEMENT  subjectdef %subjectdef.content;>
@@ -855,6 +897,9 @@
                           (no |
                            yes |
                            -dita-use-conref-target)
+                                    #IMPLIED
+               outputclass
+                          CDATA
                                     #IMPLIED
                %univ-atts;"
 >
@@ -887,6 +932,9 @@
                           (no |
                            yes |
                            -dita-use-conref-target)
+                                    #IMPLIED
+               outputclass
+                          CDATA
                                     #IMPLIED
                %univ-atts;"
 >
@@ -1140,6 +1188,9 @@
                            yes |
                            -dita-use-conref-target)
                                     #IMPLIED
+               outputclass
+                          CDATA
+                                    #IMPLIED
                %univ-atts;"
 >
 <!--                    LONG NAME: Default Subject                 -->
@@ -1205,6 +1256,9 @@
                            yes |
                            -dita-use-conref-target)
                                     #IMPLIED
+               outputclass
+                          CDATA
+                                    #IMPLIED
                %univ-atts;"
 >
 <!ELEMENT  defaultSubject %defaultSubject.content;>
@@ -1261,6 +1315,9 @@
                            targetonly |
                            -dita-use-conref-target)
                                     'normal'
+               outputclass
+                          CDATA
+                                    #IMPLIED
                %univ-atts;"
 >
 <!--                    LONG NAME: Related Subjects                -->
@@ -1319,6 +1376,9 @@
                            targetonly |
                            -dita-use-conref-target)
                                     'normal'
+               outputclass
+                          CDATA
+                                    #IMPLIED
                %univ-atts;"
 >
 <!ELEMENT  relatedSubjects %relatedSubjects.content;>
@@ -1327,6 +1387,9 @@
 
 <!ENTITY % subjectRelTable.attributes
               "%topicref-atts-no-toc;
+               outputclass
+                          CDATA
+                                    #IMPLIED
                %univ-atts;"
 >
 <!--                    LONG NAME: Subject Relationship Table      -->
@@ -1338,6 +1401,9 @@
 >
 <!ENTITY % subjectRelTable.attributes
               "%topicref-atts-no-toc;
+               outputclass
+                          CDATA
+                                    #IMPLIED
                %univ-atts;"
 >
 <!ELEMENT  subjectRelTable %subjectRelTable.content;>

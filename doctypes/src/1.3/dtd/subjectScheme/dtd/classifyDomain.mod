@@ -97,6 +97,9 @@
                            yes |
                            -dita-use-conref-target)
                                     'no'
+               outputclass
+                          CDATA
+                                    #IMPLIED
                %univ-atts;"
 >
 <!--                    LONG NAME: Topic Subject                   -->
@@ -147,6 +150,9 @@
                            yes |
                            -dita-use-conref-target)
                                     'no'
+               outputclass
+                          CDATA
+                                    #IMPLIED
                %univ-atts;"
 >
 <!ELEMENT  topicsubject %topicsubject.content;>
@@ -208,6 +214,9 @@
                            yes |
                            -dita-use-conref-target)
                                     'no'
+               outputclass
+                          CDATA
+                                    #IMPLIED
                %univ-atts;"
 >
 <!--                    LONG NAME: Topic Apply                     -->
@@ -272,6 +281,9 @@
                            yes |
                            -dita-use-conref-target)
                                     'no'
+               outputclass
+                          CDATA
+                                    #IMPLIED
                %univ-atts;"
 >
 <!ELEMENT  topicapply %topicapply.content;>
@@ -333,6 +345,9 @@
                            yes |
                            -dita-use-conref-target)
                                     'no'
+               outputclass
+                          CDATA
+                                    #IMPLIED
                %univ-atts;"
 >
 <!--                    LONG NAME: Subject Reference               -->
@@ -395,6 +410,9 @@
                            yes |
                            -dita-use-conref-target)
                                     'no'
+               outputclass
+                          CDATA
+                                    #IMPLIED
                %univ-atts;"
 >
 <!ELEMENT  subjectref %subjectref.content;>
@@ -403,17 +421,23 @@
 
 <!ENTITY % topicSubjectTable.attributes
               "%topicref-atts-no-toc;
+               outputclass
+                          CDATA
+                                    #IMPLIED
                %univ-atts;"
 >
 <!--                    LONG NAME: Topic Subject Relationship Table -->
 <!ENTITY % topicSubjectTable.content
-                       "((%title;),
+                       "((%title;)?,
                          (%topicmeta;)?,
                          (%topicSubjectHeader;)?,
                          (%topicSubjectRow;)+)"
 >
 <!ENTITY % topicSubjectTable.attributes
               "%topicref-atts-no-toc;
+               outputclass
+                          CDATA
+                                    #IMPLIED
                %univ-atts;"
 >
 <!ELEMENT  topicSubjectTable %topicSubjectTable.content;>

@@ -309,7 +309,10 @@
 
 
 <!ENTITY % searchtitle.attributes
-              "%univ-atts;"
+              "outputclass
+                          CDATA
+                                    #IMPLIED
+               %univ-atts;"
 >
 <!--                    LONG NAME: Search Title                    -->
 <!ENTITY % searchtitle.content
@@ -317,7 +320,10 @@
                          %ph;)*"
 >
 <!ENTITY % searchtitle.attributes
-              "%univ-atts;"
+              "outputclass
+                          CDATA
+                                    #IMPLIED
+               %univ-atts;"
 >
 <!ELEMENT  searchtitle %searchtitle.content;>
 <!ATTLIST  searchtitle %searchtitle.attributes;>

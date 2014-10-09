@@ -138,7 +138,7 @@
                           (normal |
                            resource-only |
                            -dita-use-conref-target)
-                                    #IMPLIED
+                                    'resource-only'
                scope
                           (external |
                            local |

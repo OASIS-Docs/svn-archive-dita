@@ -90,7 +90,8 @@
 >
 <!--                    LONG NAME: Message Block                   -->
 <!ENTITY % msgblock.content
-                       "(%words.cnt;)*"
+                       "(%words.cnt; |
+                         %msgph;)*"
 >
 <!ENTITY % msgblock.attributes
               "%display-atts;

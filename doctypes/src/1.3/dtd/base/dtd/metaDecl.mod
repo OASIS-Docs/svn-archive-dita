@@ -476,7 +476,7 @@
 <!--                    LONG NAME: Product Information             -->
 <!ENTITY % prodinfo.content
                        "((%prodname;),
-                         (%vrmlist;),
+                         (%vrmlist;)?,
                          (%brand; |
                           %component; |
                           %featnum; |
