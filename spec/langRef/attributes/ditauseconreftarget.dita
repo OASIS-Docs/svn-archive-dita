@@ -22,20 +22,24 @@ element that may not be appropriate in the referencing context. -->This
           attribute while still allowing the conref resolution process to use the matching attribute
           from the referenced element. The value has the same result when the attribute is not
           required.</ph></p></section>
-<example><!--RDA: Removed the following paragraph with DITA 1.2, 
+<example id="example">
+      <!--RDA: Removed the following paragraph with DITA 1.2, 
 because navtitle is no longer required on topichead.
 <p>For example, the topichead element requires the navtitle attribute.
 Because the attribute is required, any topichead that uses conref
 must also specify a navtitle attribute. Standard DITA processing rules
 would cause this locally specified value to override the navtitle
 attribute on the referenced element, even though the referenced element&apos;s
-navtitle attribute is probably desired. </p>--><p>This example shows a map where the <xmlelement>topichead</xmlelement> element uses conref. It
-        specifies the <xmlatt>navtitle</xmlatt> attribute as well as the <xmlatt>toc</xmlatt>
+navtitle attribute is probably desired. </p>-->
+      <p>This example shows a map where the <xmlelement>topichead</xmlelement> element uses conref.
+        It specifies the <xmlatt>navtitle</xmlatt> attribute as well as the <xmlatt>toc</xmlatt>
         attribute. In the resolved element, <xmlatt>navtitle</xmlatt> is not preserved because it
         uses -dita-use-conref-target; the <xmlatt>toc</xmlatt> attribute overrides the
           <xmlatt>toc</xmlatt> attribute on the referenced element using normal conref resolution
-        rules.</p><fig><title>Pre-resolution</title>
-<codeblock>&lt;map>&lt;title>Conref demonstration&lt;/title>
+        rules.</p>
+      <fig id="example-fig1">
+        <title>Pre-resolution</title>
+        <codeblock>&lt;map>&lt;title>Conref demonstration&lt;/title>
   &lt;topichead id="heading"
              navtitle="This is a heading"
              toc="yes"
@@ -48,8 +52,10 @@ navtitle attribute is probably desired. </p>--><p>This example shows a map where
              toc="no">
   &lt;/topichead>
 &lt;/map></codeblock>
-</fig><fig><title>Effective result post-resolution</title>
-<codeblock>&lt;map>&lt;title>Conref demonstration&lt;/title>
+      </fig>
+      <fig id="example-fig2">
+        <title>Effective result post-resolution</title>
+        <codeblock>&lt;map>&lt;title>Conref demonstration&lt;/title>
   &lt;topichead id="heading"
              navtitle="This is a heading"
              toc="yes"
@@ -64,7 +70,8 @@ navtitle attribute is probably desired. </p>--><p>This example shows a map where
   &lt;/topichead>
 &lt;/map>
 </codeblock>
-</fig></example>
+      </fig>
+    </example>
 </refbody>
 </reference>
 
