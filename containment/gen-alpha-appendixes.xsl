@@ -353,7 +353,6 @@
                 <p>See <xref
                     keyref="cm{$firstletter}/{@name}" type="reference">appendix<desc/></xref> for information about this element in OASIS document type shells.</p>
               </section>
-              <section id="containedby"/> <!-- Remains here so conref doesn't break -->
             </refbody>
           </reference>
         </xsl:for-each>
