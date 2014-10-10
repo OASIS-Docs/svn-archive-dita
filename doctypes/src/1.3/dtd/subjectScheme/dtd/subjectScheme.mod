@@ -631,11 +631,12 @@
                           CDATA
                                     #IMPLIED
                collection-type
-                          (choice |
+                                                     (choice |
+                           family |
                            sequence |
                            unordered |
                            -dita-use-conref-target)
-                                    'choice'
+                                    #REQUIRED
                processing-role
                           (normal |
                            resource-only |
@@ -683,11 +684,12 @@
                           CDATA
                                     #IMPLIED
                collection-type
-                          (choice |
+                                                     (choice |
+                           family |
                            sequence |
                            unordered |
                            -dita-use-conref-target)
-                                    'choice'
+                                    #REQUIRED
                processing-role
                           (normal |
                            resource-only |

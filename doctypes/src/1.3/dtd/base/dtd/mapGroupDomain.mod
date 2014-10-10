@@ -206,7 +206,7 @@
                                     #IMPLIED
                chunk
                           CDATA
-                                    'to-navigation'
+                                    #IMPLIED
                %univ-atts;"
 >
 <!--                    LONG NAME: Anchorref                       -->
@@ -294,7 +294,7 @@
                                     #IMPLIED
                chunk
                           CDATA
-                                    'to-navigation'
+                                    #IMPLIED
                %univ-atts;"
 >
 <!ELEMENT  anchorref %anchorref.content;>
@@ -445,7 +445,7 @@
                                     #IMPLIED
                chunk
                           CDATA
-                                    'to-navigation'
+                                    #IMPLIED
                id
                           NMTOKEN
                                     #REQUIRED
@@ -540,7 +540,7 @@
                                     #IMPLIED
                chunk
                           CDATA
-                                    'to-navigation'
+                                    #IMPLIED
                id
                           NMTOKEN
                                     #REQUIRED
