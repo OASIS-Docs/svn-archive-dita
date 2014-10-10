@@ -15,23 +15,24 @@
             following criteria:</p>
         <ul>
             <li>Have no text content</li>
-            <li>Have no sub-elements<draft-comment author="robander" time="September 16 2014">There
-                    is a recognized edge case that could confuse processors. What if my
-                    specialization has a required kid. For validity, I must include that kid. (Same
-                    issue tends to come up with conref on something like &lt;step> or &lt;table>).
-                    For example, if I have an image with required &lt;alt> child, to be valid it
-                    must be: &lt;myImage keyref="a">&lt;alt/>&lt;/myImage>. This can never be empty,
-                    thus can never pull the alt-text along with @href. <p>Not sure what the
-                        alternative is though. Originally considered text: "Have no sub-elements
-                        that contain text or result in text". But as Chris pointed out this is
-                        troublesome - how can a processor know if a child element will result in
-                        text? Will &lt;myData/> result in text? What if it results in text for PDF
-                        but not HTML - then does my effective content get pulled from the key for
-                        one and not the other? What if you have &lt;keyword> child with @conref, but
-                        @conref doesn't resolve or pulls nothing? In that case again we have
-                        something that may be empty now but resolve later. So, for now using the
-                        much simpler "no sub-elements" rule, while recognizing that the edge case
-                        exists.</p></draft-comment></li>
+            <li>Have no
+                    sub-elements<?oxy_attributes disposition="&lt;change type=&quot;inserted&quot; author=&quot;Kristen Eberlein&quot; timestamp=&quot;20141010T104034-0400&quot; /&gt;"?><draft-comment
+                    author="robander" time="September 16 2014" disposition="open">There is a
+                    recognized edge case that could confuse processors. What if my specialization
+                    has a required kid. For validity, I must include that kid. (Same issue tends to
+                    come up with conref on something like &lt;step> or &lt;table>). For example, if
+                    I have an image with required &lt;alt> child, to be valid it must be:
+                    &lt;myImage keyref="a">&lt;alt/>&lt;/myImage>. This can never be empty, thus can
+                    never pull the alt-text along with @href. <p>Not sure what the alternative is
+                        though. Originally considered text: "Have no sub-elements that contain text
+                        or result in text". But as Chris pointed out this is troublesome - how can a
+                        processor know if a child element will result in text? Will &lt;myData/>
+                        result in text? What if it results in text for PDF but not HTML - then does
+                        my effective content get pulled from the key for one and not the other? What
+                        if you have &lt;keyword> child with @conref, but @conref doesn't resolve or
+                        pulls nothing? In that case again we have something that may be empty now
+                        but resolve later. So, for now using the much simpler "no sub-elements"
+                        rule, while recognizing that the edge case exists.</p></draft-comment></li>
             <li>Have no attributes that would be used as text content (such as <xmlatt>alt</xmlatt>
                 on the <xmlelement>image</xmlelement> element)</li>
         </ul>
@@ -114,11 +115,12 @@
                 example, using the <xmlelement>navtitle</xmlelement> or falling back to the URI of
                 the link target).</li>
         </ol>
-        <draft-comment author="robander" time="July 29 2014">I think from close review that we
-            should have a rule in here that is specific to elements allowed inside of &lt;topicmeta>
-            -- that is, author, source, data, and data-about. If those exist as a child of
-            &lt;topicmeta> in the key definition, then they are used to provide the content for the
-            same elements with @keyref. I think (but am not sure) that this is the correct
+        <?oxy_attributes disposition="&lt;change type=&quot;inserted&quot; author=&quot;Kristen Eberlein&quot; timestamp=&quot;20141010T104108-0400&quot; /&gt;"?>
+        <draft-comment author="robander" time="July 29 2014" disposition="open">I think from close
+            review that we should have a rule in here that is specific to elements allowed inside of
+            &lt;topicmeta> -- that is, author, source, data, and data-about. If those exist as a
+            child of &lt;topicmeta> in the key definition, then they are used to provide the content
+            for the same elements with @keyref. I think (but am not sure) that this is the correct
             interpretation of the following line in the DITA 1.2 spec: "When a key definition has a
             &lt;topicmeta> subelement, elements that refer to that key and that are empty may get
             their effective content from the first matching subelement of the &lt;topicmeta>
@@ -133,12 +135,13 @@
                 <xmlelement>linktext</xmlelement> may include <xmlelement>ph</xmlelement> or a
             specialized <xmlelement>ph</xmlelement> in the key definition, but neither of those are
             valid as the effective content for a <xmlelement>keyword</xmlelement>. In that case, the
-            text content of the <xmlelement>ph</xmlelement> should be used.<draft-comment
-                author="robander" time="29 July 2014">This is a change from DITA 1.2, but one that
-                is needed to avoid nonsensical results. The 1.2 language was: "Elements within
-                    <xmlelement>linktext</xmlelement> that do not match the content model of the key
-                reference directly or after generalization should be skipped. " In this case, the
-                following key definition would give varying results:<codeblock>&lt;keydef keys="ph">
+            text content of the <xmlelement>ph</xmlelement> should be
+                used.<?oxy_attributes disposition="&lt;change type=&quot;inserted&quot; author=&quot;Kristen Eberlein&quot; timestamp=&quot;20141010T104125-0400&quot; /&gt;"?><draft-comment
+                author="robander" time="29 July 2014" disposition="open">This is a change from DITA
+                1.2, but one that is needed to avoid nonsensical results. The 1.2 language was:
+                "Elements within <xmlelement>linktext</xmlelement> that do not match the content
+                model of the key reference directly or after generalization should be skipped. " In
+                this case, the following key definition would give varying results:<codeblock>&lt;keydef keys="ph">
   &lt;topicmeta>
     &lt;linktext>This is &lt;b>IMPORTANT&lt;/b>&lt;/linktext>
   &lt;/topicmeta>
