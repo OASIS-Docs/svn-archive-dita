@@ -72,29 +72,21 @@
 <!--             DOMAIN ENTITY DECLARATIONS                        -->
 <!-- ============================================================= -->
 
-<!ENTITY % hi-d-dec
-  SYSTEM "../../base/dtd/highlightDomain.ent"
->%hi-d-dec;
-
-<!ENTITY % ut-d-dec
-  SYSTEM "../../base/dtd/utilitiesDomain.ent"
->%ut-d-dec;
-
-<!ENTITY % indexing-d-dec
-  SYSTEM "../../base/dtd/indexingDomain.ent"
->%indexing-d-dec;
+<!ENTITY % abbrev-d-dec
+  SYSTEM "abbreviateDomain.ent"
+>%abbrev-d-dec;
 
 <!ENTITY % hazard-d-dec
   SYSTEM "../../base/dtd/hazardstatementDomain.ent"
 >%hazard-d-dec;
 
-<!ENTITY % abbrev-d-dec
-  SYSTEM "abbreviateDomain.ent"
->%abbrev-d-dec;
+<!ENTITY % hi-d-dec
+  SYSTEM "../../base/dtd/highlightDomain.ent"
+>%hi-d-dec;
 
-<!ENTITY % ui-d-dec
-  SYSTEM "uiDomain.ent"
->%ui-d-dec;
+<!ENTITY % indexing-d-dec
+  SYSTEM "../../base/dtd/indexingDomain.ent"
+>%indexing-d-dec;
 
 <!ENTITY % pr-d-dec
   SYSTEM "programmingDomain.ent"
@@ -103,6 +95,14 @@
 <!ENTITY % sw-d-dec
   SYSTEM "softwareDomain.ent"
 >%sw-d-dec;
+
+<!ENTITY % ui-d-dec
+  SYSTEM "uiDomain.ent"
+>%ui-d-dec;
+
+<!ENTITY % ut-d-dec
+  SYSTEM "../../base/dtd/utilitiesDomain.ent"
+>%ut-d-dec;
 
 <!-- ============================================================= -->
 <!--             DOMAIN ATTRIBUTES DECLARATIONS                    -->
@@ -185,8 +185,23 @@
 <!--                    LOCALLY DEFINED CONTAINMENT                -->
 <!-- ============================================================= -->
 
-<!ELEMENT dita          (%info-types;)+                              >            
-            
+<!ELEMENT dita          (%info-types;)+                              >  
+<!ATTLIST dita 
+   xml:lang
+      CDATA 
+               #IMPLIED
+   dir
+      (lro |
+       ltr |
+       rlo |
+       rtl)
+               #IMPLIED
+   translate
+      (yes |
+       no)
+               #IMPLIED
+>
+
 <!-- ============================================================= -->
 <!--                    DOMAINS ATTRIBUTE OVERRIDE                 -->
 <!-- ============================================================= -->
@@ -196,15 +211,15 @@
                            &reference-att;
                            &glossentry-att;
                            &glossgroup-att;
-                           &hi-d-att;
-                           &ut-d-att;
-                           &indexing-d-att;
-                           &hazard-d-att;
                            &abbrev-d-att;
-                           &ui-d-att;
+                           &hazard-d-att;
+                           &hi-d-att;
+                           &indexing-d-att;
                            &pr-d-att;
                            &sw-d-att;
-                           &taskbody-constraints;
+                           &ui-d-att;
+                           &ut-d-att;
+                           &strictTaskbody-constraints;
   "
 >
 
@@ -212,9 +227,9 @@
 <!--                    CONTENT CONSTRAINT INTEGRATION             -->
 <!-- ============================================================= -->
 
-<!ENTITY % taskbody-def
+<!ENTITY % strictTaskbody-def
   SYSTEM "strictTaskbodyConstraint.mod"
->%taskbody-def;
+>%strictTaskbody-def;
 
 <!-- ============================================================= -->
 <!--                    TOPIC ELEMENT INTEGRATION                  -->
@@ -248,29 +263,21 @@
 <!--                    DOMAIN ELEMENT INTEGRATION                 -->
 <!-- ============================================================= -->
 
-<!ENTITY % hi-d-def
-  SYSTEM "../../base/dtd/highlightDomain.mod"
->%hi-d-def;
-
-<!ENTITY % ut-d-def
-  SYSTEM "../../base/dtd/utilitiesDomain.mod"
->%ut-d-def;
-
-<!ENTITY % indexing-d-def
-  SYSTEM "../../base/dtd/indexingDomain.mod"
->%indexing-d-def;
+<!ENTITY % abbrev-d-def
+  SYSTEM "abbreviateDomain.mod"
+>%abbrev-d-def;
 
 <!ENTITY % hazard-d-def
   SYSTEM "../../base/dtd/hazardstatementDomain.mod"
 >%hazard-d-def;
 
-<!ENTITY % abbrev-d-def
-  SYSTEM "abbreviateDomain.mod"
->%abbrev-d-def;
+<!ENTITY % hi-d-def
+  SYSTEM "../../base/dtd/highlightDomain.mod"
+>%hi-d-def;
 
-<!ENTITY % ui-d-def
-  SYSTEM "uiDomain.mod"
->%ui-d-def;
+<!ENTITY % indexing-d-def
+  SYSTEM "../../base/dtd/indexingDomain.mod"
+>%indexing-d-def;
 
 <!ENTITY % pr-d-def
   SYSTEM "programmingDomain.mod"
@@ -279,5 +286,13 @@
 <!ENTITY % sw-d-def
   SYSTEM "softwareDomain.mod"
 >%sw-d-def;
+
+<!ENTITY % ui-d-def
+  SYSTEM "uiDomain.mod"
+>%ui-d-def;
+
+<!ENTITY % ut-d-def
+  SYSTEM "../../base/dtd/utilitiesDomain.mod"
+>%ut-d-def;
 
 <!-- ================= End of DITA BASE ================= -->

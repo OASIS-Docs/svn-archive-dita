@@ -43,18 +43,19 @@
 <!--   2009.11.10 RDA: Added glossgroup                          -->
 <!--=============================================================-->
 <!--                                                             -->
-<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema"
+<xs:schema xmlns:ditaarch="http://dita.oasis-open.org/architecture/2005/"
+           xmlns:xs="http://www.w3.org/2001/XMLSchema"
            elementFormDefault="qualified"
            attributeFormDefault="unqualified">
 <!-- ================ TOPIC DOMAINS ===================== -->
-   <xs:include schemaLocation="../../base/xsd/highlightDomainMod.xsd"/>
-   <xs:include schemaLocation="../../base/xsd/utilitiesDomainMod.xsd"/>
-   <xs:include schemaLocation="../../base/xsd/indexingDomainMod.xsd"/>
-   <xs:include schemaLocation="../../base/xsd/hazardstatementDomainMod.xsd"/>
    <xs:include schemaLocation="abbreviateDomainMod.xsd"/>
-   <xs:include schemaLocation="uiDomainMod.xsd"/>
+   <xs:include schemaLocation="../../base/xsd/hazardstatementDomainMod.xsd"/>
+   <xs:include schemaLocation="../../base/xsd/highlightDomainMod.xsd"/>
+   <xs:include schemaLocation="../../base/xsd/indexingDomainMod.xsd"/>
    <xs:include schemaLocation="programmingDomainMod.xsd"/>
    <xs:include schemaLocation="softwareDomainMod.xsd"/>
+   <xs:include schemaLocation="uiDomainMod.xsd"/>
+   <xs:include schemaLocation="../../base/xsd/utilitiesDomainMod.xsd"/>
 
    <!-- ================ GROUP DEFINITIONS ===================== -->
    <xs:include schemaLocation="../../base/xsd/metaDeclGrp.xsd"/>
@@ -91,24 +92,24 @@
       <xs:group name="fig">
          <xs:choice>
             <xs:group ref="fig"/>
-            <xs:group ref="ut-d-fig"/>
             <xs:group ref="pr-d-fig"/>
+            <xs:group ref="ut-d-fig"/>
          </xs:choice>
       </xs:group>
       <xs:group name="pre">
          <xs:choice>
             <xs:group ref="pre"/>
-            <xs:group ref="ui-d-pre"/>
             <xs:group ref="pr-d-pre"/>
             <xs:group ref="sw-d-pre"/>
+            <xs:group ref="ui-d-pre"/>
          </xs:choice>
       </xs:group>
       <xs:group name="keyword">
          <xs:choice>
             <xs:group ref="keyword"/>
-            <xs:group ref="ui-d-keyword"/>
             <xs:group ref="pr-d-keyword"/>
             <xs:group ref="sw-d-keyword"/>
+            <xs:group ref="ui-d-keyword"/>
          </xs:choice>
       </xs:group>
       <xs:group name="term">
@@ -121,9 +122,9 @@
          <xs:choice>
             <xs:group ref="ph"/>
             <xs:group ref="hi-d-ph"/>
-            <xs:group ref="ui-d-ph"/>
             <xs:group ref="pr-d-ph"/>
             <xs:group ref="sw-d-ph"/>
+            <xs:group ref="ui-d-ph"/>
          </xs:choice>
       </xs:group>
       <xs:group name="index-base">
@@ -134,18 +135,66 @@
       </xs:group>
    </xs:redefine>
 
-   <xs:include schemaLocation="strictTaskbodyConstraintMod.xsd"/>
-   <xs:include schemaLocation="../../base/xsd/topicMod.xsd"/>
-   <xs:include schemaLocation="conceptMod.xsd"/>
-   <xs:include schemaLocation="referenceMod.xsd"/>
-   <xs:include schemaLocation="glossentryMod.xsd"/>
-   <xs:include schemaLocation="glossgroupMod.xsd"/>
 
 
    <!--  ================ INFO-TYPES DEFINITION =====================  -->
+   <xs:redefine schemaLocation="strictTaskbodyConstraintMod.xsd">
+      <xs:group name="task-info-types">
+         <xs:choice>
+            <xs:group ref="info-types"/>
+         </xs:choice>
+      </xs:group>
+   </xs:redefine>
+   <xs:redefine schemaLocation="../../base/xsd/topicMod.xsd">
+      <xs:group name="topic-info-types">
+         <xs:choice>
+            <xs:group ref="info-types"/>
+         </xs:choice>
+      </xs:group>
+   </xs:redefine>
+   <xs:redefine schemaLocation="conceptMod.xsd">
+      <xs:group name="concept-info-types">
+         <xs:choice>
+            <xs:group ref="info-types"/>
+         </xs:choice>
+      </xs:group>
+   </xs:redefine>
+   <xs:redefine schemaLocation="referenceMod.xsd">
+      <xs:group name="reference-info-types">
+         <xs:choice>
+            <xs:group ref="info-types"/>
+         </xs:choice>
+      </xs:group>
+   </xs:redefine>
+   <xs:redefine schemaLocation="glossentryMod.xsd">
+      <xs:group name="glossentry-info-types">
+         <xs:choice>
+            <xs:group ref="info-types"/>
+         </xs:choice>
+      </xs:group>
+   </xs:redefine>
+   <xs:redefine schemaLocation="glossgroupMod.xsd">
+      <xs:group name="glossgroup-info-types">
+         <xs:choice>
+            <xs:group ref="info-types"/>
+         </xs:choice>
+      </xs:group>
+   </xs:redefine>
    <xs:include schemaLocation="ditabaseMod.xsd"/>
+   <xs:group name="ditabase-info-types">
+      <xs:choice>
+         <xs:group ref="info-types"/>
+      </xs:choice>
+   </xs:group>
    <xs:group name="info-types">
-      <xs:sequence/>
+      <xs:choice>
+         <xs:element ref="task"/>
+         <xs:element ref="topic"/>
+         <xs:element ref="concept"/>
+         <xs:element ref="reference"/>
+         <xs:element ref="glossentry"/>
+         <xs:element ref="glossgroup"/>
+      </xs:choice>
    </xs:group>
 
    <xs:attributeGroup name="domains-att">
