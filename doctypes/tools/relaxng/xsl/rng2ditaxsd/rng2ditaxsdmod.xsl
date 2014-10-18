@@ -67,6 +67,7 @@
     </xsl:apply-templates>
     <xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema">
       <xsl:namespace name="ditaarch">http://dita.oasis-open.org/architecture/2005/</xsl:namespace>
+
       <xsl:if test="rngfunc:getModuleType(.) = ('map', 'topic')">
         <xsl:text>&#x0a;</xsl:text>
         <xsl:comment> ==================== Import Section ======================= </xsl:comment>
@@ -1164,7 +1165,7 @@
 </xs:schema>
       </xsl:result-document>
   </xsl:template>
-
+  
   <xsl:function name="local:getElementClassValue" as="xs:string">
     <xsl:param name="elementElem" as="element(rng:element)"/>
     <xsl:param name="doDebug" as="xs:boolean"/>

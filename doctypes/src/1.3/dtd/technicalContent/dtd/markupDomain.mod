@@ -29,8 +29,9 @@
 <!--                    LONG NAME: Markup name                     -->
 <!ENTITY % markupname.content
                        "(#PCDATA |
-                         %text; |
-                         %tm;)*"
+                         %draft-comment; |
+                         %required-cleanup; |
+                         %text;)*"
 >
 <!ENTITY % markupname.attributes
               "%univ-atts;

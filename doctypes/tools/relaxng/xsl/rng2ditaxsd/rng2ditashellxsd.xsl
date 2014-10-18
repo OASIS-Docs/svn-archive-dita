@@ -151,6 +151,8 @@
       <xsl:with-param name="doDebug" as="xs:boolean" tunnel="yes" select="$doDebug"/>
     </xsl:apply-templates>
     
+<!--    <xsl:variable name="doDebug" as="xs:boolean" select="true()"/>-->
+    
     <xs:schema 
       xmlns:xs="http://www.w3.org/2001/XMLSchema" 
       elementFormDefault="qualified" 
@@ -164,7 +166,8 @@
       </xsl:if>      
       <xsl:apply-templates 
         mode="generateIncludes"
-        select="$modulesToProcess[rngfunc:isAttributeDomain(.) or rngfunc:isElementDomain(.)]"
+        select="$modulesToProcess[rngfunc:isAttributeDomain(.) or rngfunc:isElementDomain(.) and
+                                  not(rngfunc:isExtendedModule(., ($modulesToProcess except .)))]"
         >
         <xsl:with-param name="doDebug" as="xs:boolean" tunnel="yes" select="$doDebug"/>
         <xsl:with-param name="fileType" select="'mod'" as="xs:string" tunnel="yes"/>
@@ -374,7 +377,8 @@
         />
     
     <!-- Domain elements extend element types defined in one of the base modules (commmentElements, 
-         metaDecl, tblDecl) or the map or topic module (mapMod, topicMod).
+         metaDecl, tblDecl) or the map or topic module (mapMod, topicMod) or in other domains (e.g.,
+         learningInteractionBase2 is extended by the learningDomain2).
          
          For each of these modules find the set of extension patterns from all the other modules.
          If this set is not empty, generate a redefine for the module.
@@ -383,14 +387,20 @@
     
     <xsl:for-each 
       select="$modulesToProcess[rngfunc:getModuleType(./*) = ('base') or
-              (rngfunc:getModuleShortName(./*) = ('topic', 'map') and
-               rngfunc:getModuleType(*/.) = ('topic', 'map'))
+               (rngfunc:getModuleType(*/.) = ('topic', 'map', 'elementdomain') and
+                rngfunc:isExtendedModule(., ($modulesToProcess except .)))
       ]">
       <xsl:if test="$doDebug">
         <xsl:message> + [DEBUG] Constructing xs:redefine for module "<xsl:value-of select="rngfunc:getModuleShortName(./*)"/>"</xsl:message>
       </xsl:if>
+      <!-- Element domains do not have Grp modules. -->
       <xsl:variable name="moduleUri" as="xs:string"
-        select="local:getModuleUri('Grp', ., $xsdDir, $rngShellUrl)"
+        select="local:getModuleUri(
+                                    if (rngfunc:getModuleType(*/.) = 'elementdomain') 
+                                       then 'Mod' 
+                                       else 'Grp', 
+                                    ., 
+                                    $xsdDir, $rngShellUrl)"
       />      
       
       <xsl:variable name="rngModuleUrl" as="xs:string"

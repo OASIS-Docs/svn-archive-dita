@@ -60,6 +60,20 @@
    <!-- ======= MetaData elements, plus keyword and indexterm ======= -->
    <xs:include schemaLocation="../../base/xsd/metaDeclMod.xsd"/>
 
+   <xs:redefine schemaLocation="../../technicalContent/xsd/taskGrp.xsd">
+      <xs:group name="prereq">
+         <xs:choice>
+            <xs:group ref="prereq"/>
+            <xs:group ref="taskreq-d-prereq"/>
+         </xs:choice>
+      </xs:group>
+      <xs:group name="postreq">
+         <xs:choice>
+            <xs:group ref="postreq"/>
+            <xs:group ref="taskreq-d-postreq"/>
+         </xs:choice>
+      </xs:group>
+   </xs:redefine>
    <xs:redefine schemaLocation="../../base/xsd/commonElementGrp.xsd">
       <xs:group name="data">
          <xs:choice>
