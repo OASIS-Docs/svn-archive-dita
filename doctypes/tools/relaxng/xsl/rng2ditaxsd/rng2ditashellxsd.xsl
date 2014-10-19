@@ -167,7 +167,9 @@
       <xsl:apply-templates 
         mode="generateIncludes"
         select="$modulesToProcess[rngfunc:isAttributeDomain(.) or rngfunc:isElementDomain(.) and
-                                  not(rngfunc:isExtendedModule(., ($modulesToProcess except .)))]"
+                                  not(rngfunc:isExtendedModule(., ($modulesToProcess except .))) and
+                                  not(rngfunc:isConstrainedModule(.,
+                                      ($modulesToProcess[rngfunc:isConstraintModule(.)])))]"
         >
         <xsl:with-param name="doDebug" as="xs:boolean" tunnel="yes" select="$doDebug"/>
         <xsl:with-param name="fileType" select="'mod'" as="xs:string" tunnel="yes"/>

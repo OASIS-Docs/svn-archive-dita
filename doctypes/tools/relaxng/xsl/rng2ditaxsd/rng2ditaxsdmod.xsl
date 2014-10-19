@@ -167,7 +167,7 @@
       </xsl:if>
            
       <xsl:choose>
-        <xsl:when test="rngfunc:getModuleType(.) = ('constraint')">
+        <xsl:when test="rngfunc:isConstraintModule(root(.))">
           <!-- For constraint modules, we need to process any includes before any defines
                because XSD requires that xs:redefines precede any xs:group declarations.
             -->
@@ -407,8 +407,8 @@
   
   <xsl:template mode="handleDefinitionsForMod" match="rng:include">
     <xsl:param name="doDebug" as="xs:boolean" tunnel="yes" select="false()"/>
-    <xsl:if test="rngfunc:getModuleType(root(.)/*) = 'constraint'">
-      <xsl:variable name="doDebug" as="xs:boolean" select="true()"/>
+    <xsl:if test="rngfunc:isConstraintModule(root(.))">
+<!--      <xsl:variable name="doDebug" as="xs:boolean" select="true()"/>-->
       <xsl:if test="$doDebug">
         <xsl:message> + [DEBUG] handleDefinitionsForMod: rng:include: Module is a constraint, applying templates in generateConstraintDeclarations mode...</xsl:message>
       </xsl:if>

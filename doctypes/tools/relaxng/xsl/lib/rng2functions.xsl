@@ -132,6 +132,7 @@
     <xsl:sequence select="$result"/>
   </xsl:function>
   
+  <!-- Return true if the module is a map or topic structural type module. -->
   <xsl:function name="rngfunc:isTypeModule" as="xs:boolean">
     <xsl:param name="grammarDoc" as="document-node()"/>
     <xsl:variable name="moduleType" as="xs:string" 
@@ -142,6 +143,16 @@
     />
     <xsl:sequence select="$result"/>
   </xsl:function>
+
+  <!-- Return true if the module document is a constraint module. -->
+  <xsl:function name="rngfunc:isConstraintModule" as="xs:boolean">
+    <xsl:param name="moduleDoc" as="document-node()"/>
+    <xsl:variable name="result" as="xs:boolean"
+      select="rngfunc:getModuleType($moduleDoc/*) = 'constraint'"
+    />
+    <xsl:sequence select="$result"/>
+  </xsl:function>
+  
   
   <xsl:function name="rngfunc:getEntityFilename" as="xs:string">
     <xsl:param name="rngGrammar" as="element(rng:grammar)"/>
@@ -368,7 +379,7 @@
       <!-- The candidate module. -->
     </xsl:param>
     <xsl:param name="domainModules" as="document-node()*">
-      <!-- The domain modules that may may extend types in the candidate module.
+      <!-- The domain modules that may extend types in the candidate module.
            This list should not include the candidate module itself.
       -->
     </xsl:param>
@@ -393,7 +404,34 @@
     
   </xsl:function>
   
-   <!-- ==========================================
+  <xsl:function name="rngfunc:isConstrainedModule" as="xs:boolean">
+    <!-- Returns true if the candidate module is constrained by any
+         constraint modules.
+      -->
+    <xsl:param name="candModule" as="document-node()">
+      <!-- The candidate module. -->
+    </xsl:param>
+    <xsl:param name="constraintModules" as="document-node()*">
+      <!-- The constraint modules that may constrain the candidate
+           module.
+      -->
+    </xsl:param>
+    
+    <xsl:variable name="constrainedModuleNames" as="xs:string*"
+      select="for $grammar in $constraintModules[rngfunc:isConstraintModule(.)]/* 
+                  return for $include in $grammar//rng:include 
+                         return relpath:getName(string($include/@href))"
+    />
+    <xsl:variable name="thisModuleName" as="xs:string"
+      select="relpath:getName(rngfunc:getGrammarUri($candModule/*))"
+    />
+    <xsl:variable name="result" as="xs:boolean" 
+      select="$thisModuleName = $constrainedModuleNames"/>
+    <xsl:sequence select="$result"/>
+    
+  </xsl:function>
+  
+  <!-- ==========================================
         String formatting functions
         ========================================== -->
   
