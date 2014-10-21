@@ -3,8 +3,8 @@
  "concept.dtd">
 <concept id="constraintsDomainDesignPattern-dtd" xml:lang="en-us" rev="DITA1.3">
   <title>DTD: Coding requirements for constraint modules</title>
-  <shortdesc>A structural constraint module defines the constraints for a map or topic element type.
-    A domain constraint module defines the constraints for a domain module.</shortdesc>
+  <shortdesc>A structural constraint module defines the constraints for a single element. A domain
+    constraint module defines the constraints for a domain module.</shortdesc>
   <conbody>
     <section>
       <title>Structural constraint modules</title>
@@ -12,27 +12,36 @@
       <dl>
         <dlentry>
           <dt>File names</dt>
-          <dd>Structural constraint modules <term outputclass="RFC-2119" rev="terminology"
-              >SHOULD</term> be named using the following format:<codeblock><filepath><varname>qualifier</varname><varname>Tagname</varname>Constraint.mod</filepath></codeblock>where:<ul>
+          <dd>
+            <p>Structural constraint modules <term outputclass="RFC-2119" rev="terminology"
+                >SHOULD</term> be named using the following format:</p>
+            <codeblock><filepath><varname>qualifier</varname><varname>Tagname</varname>Constraint.mod</filepath></codeblock>
+            <p>where:</p>
+            <ul>
               <li><varname>qualifier</varname> is a string that is specific to the constraints
                 module and characterizes it, for example, "strict" or "requiredTitle" or
                 "myCompany-".</li>
               <li><varname>Tagname</varname> is the element type name with an initial capital, for
                 example, "Taskbody."</li>
-            </ul></dd>
-          <dd outputclass="example">For example, the file name for the constraint that is applied to
-            the general task to create the strict task type is
-              <filepath>strictTaskbodyConstraint.mod</filepath>.</dd>
+            </ul>
+            <p outputclass="example">For example, the file name for the constraint that is applied
+              to the general task to create the strict task is
+                <filepath>strictTaskbodyConstraint.mod</filepath>.</p>
+          </dd>
         </dlentry>
         <dlentry>
-          <dt>Parameter entity name and value</dt>
-          <dd>The constraint module <term outputclass="RFC-2119" rev="terminology">MUST</term>
-            contain a declaration for a general text entity with the following
-            name:<codeblock>"<varname>tagname</varname>-constraints"</codeblock>where
-              <varname>tagname</varname> is the name of the element type to which the constraints
-            apply.</dd>
-          <dd>It also <term outputclass="RFC-2119" rev="terminology">MUST</term> contain the
-            replacement text for the entity in the following format:<codeblock>"(<varname>inheritance-hierachy</varname> <varname>qualifier</varname><varname>Tagname</varname>-c)"</codeblock>where:<ul>
+          <dt>Entity name and value</dt>
+          <dd>
+            <p>The constraint module <term outputclass="RFC-2119" rev="terminology">MUST</term>
+              contain a declaration for a text entity with the following name:</p>
+            <codeblock>"<varname>tagname</varname>-constraints"</codeblock>
+            <p>where <varname>tagname</varname> is the name of the element type to the constraints
+              apply.</p>
+            <p>The value of the text entity <term outputclass="RFC-2119" rev="terminology"
+                >MUST</term> use the following format:</p>
+            <codeblock>"(<varname>inheritance-hierachy</varname> <varname>qualifier</varname><varname>Tagname</varname>-c)"</codeblock>
+            <p>where:</p>
+            <ul>
               <li><varname>inheritance-hierachy</varname> is the specialization hierarchy, for
                 example, <codeph>topic task</codeph>.</li>
               <li><varname>qualifier</varname> is a string that is specific to the constraints
@@ -41,24 +50,24 @@
               <li><varname>Tagname</varname> is the element type name with an initial capital, for
                 example, "Taskbody"."</li>
               <li>The literal "-c" indicates that the name is the name of a constraint.</li>
-            </ul></dd>
-          <dd>For example, the following code provides the declaration for the strict task
-            constraint that is shipped with the DITA
-            standard.<codeblock>&lt;!ENTITY taskbody-constraints     
+            </ul>
+            <p outputclass="example">For example, the following code provides the declaration for
+              the strict task constraint that is shipped with the DITA
+              standard.<codeblock>&lt;!ENTITY taskbody-constraints     
   "(topic task strictTaskbody-c)"
-></codeblock></dd>
+></codeblock></p>
+          </dd>
         </dlentry>
         <dlentry>
-          <dt>Declaration of the
-              <parameterentity>tagname.content</parameterentity> parameter
-            entity</dt>
-          <dd>There also <term outputclass="RFC-2119" rev="terminology">MUST</term> be a declaration
-            of the <parameterentity>tagname.content</parameterentity> parameter
-            entity that defines the constrained content model.</dd>
-          <dd outputclass="example">The following parameter entity defines a more restricted content
-            model for <xmlelement>topic</xmlelement>, in which either the
-              <xmlelement>abstract</xmlelement> or <xmlelement>shortdesc</xmlelement> element is
-            required.<codeblock>&lt;!ENTITY  topic-constraints  "(topic strictTopic-c)">
+          <dt>The <parameterentity>tagname.content</parameterentity> parameter entity</dt>
+          <dd>
+            <p>There also <term outputclass="RFC-2119" rev="terminology">MUST</term> be a
+              declaration of the <parameterentity>tagname.content</parameterentity> parameter entity
+              that defines the constrained content model.</p>
+            <p outputclass="example">The following parameter entity defines a more restricted
+              content model for <xmlelement>topic</xmlelement>, in which either the
+                <xmlelement>abstract</xmlelement> or <xmlelement>shortdesc</xmlelement> element is
+              required.<codeblock>&lt;!ENTITY  topic-constraints  "(topic strictTopic-c)">
 
 &lt;!ENTITY % title         "title">
 &lt;!ENTITY % titlealts      "titlealts">
@@ -76,7 +85,8 @@
     (%prolog;)?, 
     (%body;)?, 
     (%topic-info-types;)*)"
-></codeblock></dd>
+></codeblock></p>
+          </dd>
         </dlentry>
       </dl>
     </section>
@@ -86,29 +96,38 @@
       <dl>
         <dlentry>
           <dt>File names</dt>
-          <dd>Domain constraint modules <term outputclass="RFC-2119" rev="terminology">SHOULD</term>
-            be named using the following
-            format:<codeblock><filepath><varname>qualifier</varname><varname>domain</varname>DomainConstraint.mod</filepath></codeblock>where: <ul>
+          <dd>
+            <p>Domain constraint modules <term outputclass="RFC-2119" rev="terminology"
+                >SHOULD</term> be named using the following format:</p>
+            <codeblock><filepath><varname>qualifier</varname><varname>domain</varname>DomainConstraint.mod</filepath></codeblock>
+            <p>where: </p>
+            <ul>
               <li><varname>qualifier</varname> is a string that is specific to the constraints
                 module and characterizes it, for example, "noSyntaxDiagram" or "myCompany-".</li>
               <li><varname>domain</varname> is the name of the domain to which the constraints
                 apply, for example, "Highlighting" or "Programming".</li>
-            </ul><draft-comment author="Kristen Eberlein" time="20 October 2014">
+            </ul>
+            <p outputclass="example">For example, the file name for a constraint module that removes
+              the syntax diagram from the programming domain might be
+                <filepath>noSyntaxDiagramProgrammingDomainConstraint.mod</filepath>.</p>
+            <draft-comment author="Kristen Eberlein" time="20 October 2014">
               <p>Why .mod? I'd use a .ent file to restrict the elements used in a domain.</p>
-            </draft-comment></dd>
-          <dd outputclass="example">For example, the file name for a constraint module that removes
-            the syntax diagram from the programming domain might be
-              <filepath>noSyntaxDiagramProgrammingDomainConstraint.mod</filepath>.</dd>
+            </draft-comment>
+          </dd>
         </dlentry>
         <dlentry>
-          <dt>Parameter entity name and value</dt>
-          <dd>The constraint module <term outputclass="RFC-2119" rev="terminology">MUST</term>
-            contain a declaration for a general text entity with the following
-            name:<codeblock> "<varname>Domain</varname>Domain-constraints"</codeblock>where
-              <varname>domain</varname> is the name of the domain to which the constraints apply,
-            for example "Highlighting" or "Programming".</dd>
-          <dd>It also <term outputclass="RFC-2119" rev="terminology">MUST</term> contain the
-            replacement text for the entity in the following format:<codeblock>"(<varname>inheritance-hierachy</varname> <varname>qualifier</varname><varname>domain</varname>Domain-c)"</codeblock>where:<ul>
+          <dt>Entity name and value</dt>
+          <dd>
+            <p>The constraint module <term outputclass="RFC-2119" rev="terminology">MUST</term>
+              contain a declaration for a text entity with the following name:</p>
+            <codeblock> "<varname>Domain</varname>Domain-constraints"</codeblock>
+            <p>where <varname>domain</varname> is the name of the domain to which the constraints
+              apply, for example "Highlighting" or "Programming".</p>
+            <p>The value of the text entity <term outputclass="RFC-2119" rev="terminology"
+                >MUST</term> use the following format:</p>
+            <codeblock>"(<varname>inheritance-hierachy</varname> <varname>qualifier</varname><varname>domain</varname>Domain-c)"</codeblock>
+            <p>where:</p>
+            <ul>
               <li><varname>inheritance-hierachy</varname> is the specialization hierarchy, for
                 example, <codeph>topic hi-d</codeph>.</li>
               <li><varname>qualifier</varname> is a string that is specific to the constraints
@@ -116,22 +135,15 @@
               <li><varname>domain</varname> is the name of the domain to which the constraints
                 apply, for example, "Highlighting" or "Programming".</li>
               <li>The literal "-c" indicates that the name is the name of a constraint.</li>
-            </ul></dd>
+            </ul>
+          </dd>
         </dlentry>
         <dlentry>
-          <dt>Declaration of the
-              <parameterentity>tagname.content</parameterentity> parameter
-            entity</dt>
+          <dt>Constraint entity</dt>
           <dd>There also <term outputclass="RFC-2119" rev="terminology">MUST</term> be a declaration
-            of the <parameterentity>tagname.content</parameterentity> parameter
-            entity that defines the constrained content model.</dd>
+            of the constraint entity that defines the constrained content model.</dd>
         </dlentry>
       </dl>
-    </section>
-    <section>
-      <title>Requirements for document type shells</title>
-      <p>Information on how to integrate a constraint module into a DTD-based, document-type shell
-        can be found in <xref href="shell-dtd-coding-reqs.dita"/>.</p>
     </section>
   </conbody>
 </concept>
