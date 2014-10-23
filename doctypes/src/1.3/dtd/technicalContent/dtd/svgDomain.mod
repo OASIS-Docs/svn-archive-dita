@@ -14,7 +14,8 @@
 <!ENTITY % svgref      "svgref"                                      >
 
 <!ENTITY % svg11-ditadriver
-   SYSTEM "svg/svg11-ditadriver.dtd"
+   PUBLIC "-//OASIS//ELEMENTS DITA 1.3 SVG 1.1 Driver//EN"
+          "svg/svg11-ditadriver.dtd"
 >%svg11-ditadriver;
 
 <!-- ============================================================= -->

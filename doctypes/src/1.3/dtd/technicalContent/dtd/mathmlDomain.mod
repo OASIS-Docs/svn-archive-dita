@@ -24,7 +24,8 @@
 <!ENTITY % mathml      "mathml"                                      >
 
 <!ENTITY % mathml3-ditadriver
-   SYSTEM "mathml/mathml3-ditadriver.dtd"
+   PUBLIC "-//OASIS//ELEMENTS DITA 1.3 Mathml3 Driver//EN"
+          "mathml/mathml3-ditadriver.dtd"
 >%mathml3-ditadriver;
 
 <!-- ============================================================= -->

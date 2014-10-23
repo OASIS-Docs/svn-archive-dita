@@ -269,9 +269,28 @@
       <xsl:when test="$ditaVersion = '1.3' and 
                       $packageName = 'technicalContent' and 
                       $catalogType = 'dtd'">
+        <!-- This entry reflects the value used in the mathmlDomainMod.rng file.
+             FIXME: Should be possible to generate these entries from the
+             rng:externalref elements in modules.
+          -->
+        <public publicId="-//OASIS//ELEMENTS DITA 1.3 Mathml3 Driver//EN"
+          uri="dtd/mathml/mathml3-ditadriver.dtd"
+        />
+        <!-- This public ID is statically defined in the mathml3-ditadriver.dtd file: -->
         <public publicId="-//OASIS//ELEMENTS DITA 1.3 MathML 3//EN" 
           uri="dtd/mathml/mathml3/mathml3.dtd"
-        />        
+        />   
+        <!-- This entry reflects the value used in the svgDomainMod.rng file.
+             FIXME: Should be possible to generate these entries from the
+             rng:externalref elements in modules.
+          -->
+        <public publicId="-//OASIS//ELEMENTS DITA 1.3 SVG 1.1 Driver//EN"
+          uri="dtd/svg/svg11-ditadriver.dtd"
+        />
+        <!-- This public ID is statically defined in the svg11-ditadriver.dtd file: -->
+        <public publicId="-//OASIS//ELEMENTS DITA 1.3 SVG 1.1//EN" 
+          uri="dtd/svg/svg11/svg11-flat-20110816.dtd"
+        />   
       </xsl:when>
     </xsl:choose>
     
