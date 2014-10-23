@@ -88,9 +88,6 @@
 <!ENTITY % moduleDesc-info-types
               "no-topic-nesting"
 >
-<!ENTITY % moduleDesc.attributes
-              ""
->
 <!--                    LONG NAME: Module Description              -->
 <!ENTITY % moduleDesc.content
                        "(%moduleTitle;,
@@ -107,9 +104,6 @@
                           CDATA
                                     '(topic moduleDesc)'"
 >
-<!ENTITY % moduleTitle.attributes
-              ""
->
 <!--                    LONG NAME: Module Title                    -->
 <!ENTITY % moduleTitle.content
                        "#PCDATA"
@@ -117,11 +111,6 @@
 <!ELEMENT  dita:moduleTitle %moduleTitle.content;>
 
 
-<!ENTITY % headerComment.attributes
-              "xml:space
-                          CDATA
-                                    'preserve'"
->
 <!--                    LONG NAME: Header Comment                  -->
 <!ENTITY % headerComment.content
                        "#PCDATA"
@@ -129,9 +118,6 @@
 <!ELEMENT  dita:headerComment %headerComment.content;>
 
 
-<!ENTITY % moduleMetadata.attributes
-              ""
->
 <!--                    LONG NAME: Module Metadata                 -->
 <!ENTITY % moduleMetadata.content
                        "(%moduleType;,
@@ -143,11 +129,6 @@
 <!ELEMENT  dita:moduleMetadata %moduleMetadata.content;>
 
 
-<!ENTITY % moduleType.attributes
-              "name
-                          CDATA
-                                    'moduleType'"
->
 <!--                    LONG NAME: Module type indicator           -->
 <!ENTITY % moduleType.content
                        "(attributedomain |
@@ -162,11 +143,6 @@
 <!ELEMENT  dita:moduleType %moduleType.content;>
 
 
-<!ENTITY % moduleShortName.attributes
-              "name
-                          CDATA
-                                    'moduleShortName'"
->
 <!--                    LONG NAME: Module Short Name               -->
 <!ENTITY % moduleShortName.content
                        "#PCDATA"
@@ -174,9 +150,6 @@
 <!ELEMENT  dita:moduleShortName %moduleShortName.content;>
 
 
-<!ENTITY % modulePublicIds.attributes
-              ""
->
 <!--                    LONG NAME: Module and Shell Public IDs     -->
 <!ENTITY % modulePublicIds.content
                        "((%dtdMod;)+ |
@@ -189,9 +162,6 @@
 <!ELEMENT  dita:modulePublicIds %modulePublicIds.content;>
 
 
-<!ENTITY % shellPublicIds.attributes
-              ""
->
 <!--                    LONG NAME: Shell Public IDs                -->
 <!ENTITY % shellPublicIds.content
                        "(%dtdShell; |
@@ -202,9 +172,6 @@
 <!ELEMENT  dita:shellPublicIds %shellPublicIds.content;>
 
 
-<!ENTITY % domainsContribution.attributes
-              ""
->
 <!--                    LONG NAME: Domains attribute contribution  -->
 <!ENTITY % domainsContribution.content
                        "#PCDATA"
@@ -212,9 +179,6 @@
 <!ELEMENT  dita:domainsContribution %domainsContribution.content;>
 
 
-<!ENTITY % dtdMod.attributes
-              ""
->
 <!--                    LONG NAME: DTD module file public ID       -->
 <!ENTITY % dtdMod.content
                        "#PCDATA"
@@ -222,9 +186,6 @@
 <!ELEMENT  dita:dtdMod %dtdMod.content;>
 
 
-<!ENTITY % dtdEnt.attributes
-              ""
->
 <!--                    LONG NAME: DTD entity file public ID       -->
 <!ENTITY % dtdEnt.content
                        "#PCDATA"
@@ -232,9 +193,6 @@
 <!ELEMENT  dita:dtdEnt %dtdEnt.content;>
 
 
-<!ENTITY % dtdShell.attributes
-              ""
->
 <!--                    LONG NAME: DTD shell public ID             -->
 <!ENTITY % dtdShell.content
                        "#PCDATA"
@@ -242,9 +200,6 @@
 <!ELEMENT  dita:dtdShell %dtdShell.content;>
 
 
-<!ENTITY % rncMod.attributes
-              ""
->
 <!--                    LONG NAME: RNC module public ID            -->
 <!ENTITY % rncMod.content
                        "#PCDATA"
@@ -252,9 +207,6 @@
 <!ELEMENT  dita:rncMod %rncMod.content;>
 
 
-<!ENTITY % rncShell.attributes
-              ""
->
 <!--                    LONG NAME: RNC shell public ID             -->
 <!ENTITY % rncShell.content
                        "#PCDATA"
@@ -262,9 +214,6 @@
 <!ELEMENT  dita:rncShell %rncShell.content;>
 
 
-<!ENTITY % rngMod.attributes
-              ""
->
 <!--                    LONG NAME: RNG module public ID            -->
 <!ENTITY % rngMod.content
                        "#PCDATA"
@@ -272,9 +221,6 @@
 <!ELEMENT  dita:rngMod %rngMod.content;>
 
 
-<!ENTITY % rngShell.attributes
-              ""
->
 <!--                    LONG NAME: RNG shell public ID             -->
 <!ENTITY % rngShell.content
                        "#PCDATA"
@@ -282,9 +228,6 @@
 <!ELEMENT  dita:rngShell %rngShell.content;>
 
 
-<!ENTITY % xsdMod.attributes
-              ""
->
 <!--                    LONG NAME: XSD module public ID            -->
 <!ENTITY % xsdMod.content
                        "#PCDATA"
@@ -292,9 +235,6 @@
 <!ELEMENT  dita:xsdMod %xsdMod.content;>
 
 
-<!ENTITY % xsdGrp.attributes
-              ""
->
 <!--                    LONG NAME: XSD group public ID             -->
 <!ENTITY % xsdGrp.content
                        "#PCDATA"
@@ -302,9 +242,6 @@
 <!ELEMENT  dita:xsdGrp %xsdGrp.content;>
 
 
-<!ENTITY % xsdShell.attributes
-              ""
->
 <!--                    LONG NAME: XSD shell public ID             -->
 <!ENTITY % xsdShell.content
                        "#PCDATA"

@@ -21,12 +21,6 @@
 <!--                    ELEMENT DECLARATIONS                       -->
 <!-- ============================================================= -->
 
-<!ENTITY % svg-container.attributes
-              "%univ-atts;
-               outputclass
-                          CDATA
-                                    #IMPLIED"
->
 <!--                    LONG NAME: SVG container                   -->
 <!ENTITY % svg-container.content
                        "(svg:svg |
@@ -44,21 +38,6 @@
 <!ATTLIST  svg-container %svg-container.attributes;>
 
 
-<!ENTITY % svgref.attributes
-              "href
-                          CDATA
-                                    #IMPLIED
-               keyref
-                          CDATA
-                                    #IMPLIED
-               format
-                          CDATA
-                                    'svg'
-               %univ-atts;
-               outputclass
-                          CDATA
-                                    #IMPLIED"
->
 <!--                    LONG NAME: SVG element reference           -->
 <!ENTITY % svgref.content
                        "EMPTY"

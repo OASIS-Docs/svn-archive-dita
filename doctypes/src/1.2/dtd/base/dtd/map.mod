@@ -44,17 +44,34 @@
 <!ENTITY % linktext    "linktext"                                    >
 <!ENTITY % searchtitle "searchtitle"                                 >
 
+  
+<!-- ============================================================= -->
+<!--                    MODULES CALLS                              -->
+<!-- ============================================================= -->
+  
+<!-- FIXME: common elements and metaDecl entity references should go here. -->  
+  
+<!-- ============================================================= -->
+<!--                    DOMAINS ATTRIBUTE OVERRIDE                 -->
+<!-- ============================================================= -->
+
+<!ENTITY included-domains 
+  "" 
+> 
+
 <!-- ============================================================= -->
 <!--                    ELEMENT DECLARATIONS                       -->
 <!-- ============================================================= -->
 
 
 <!ENTITY % commonElements-def
-  SYSTEM "commonElements.mod"
+  PUBLIC "-//OASIS//ELEMENTS DITA Common Elements//EN"
+         "commonElements.mod"
 >%commonElements-def;
 
 <!ENTITY % metaDecl-def
-  SYSTEM "metaDecl.mod"
+  PUBLIC "-//OASIS//ELEMENTS DITA Metadata//EN"
+         "metaDecl.mod"
 >%metaDecl-def;
 <!ENTITY % topicref-atts
               "collection-type
@@ -261,18 +278,6 @@
 >
 
 
-<!ENTITY % navref.attributes
-              "%univ-atts;
-               keyref
-                          CDATA
-                                    #IMPLIED
-               mapref
-                          CDATA
-                                    #IMPLIED
-               outputclass
-                          CDATA
-                                    #IMPLIED"
->
 <!--                    LONG NAME: Navigation Reference            -->
 <!ENTITY % navref.content
                        "EMPTY"
@@ -293,31 +298,6 @@
 <!ATTLIST  navref %navref.attributes;>
 
 
-<!ENTITY % topicref.attributes
-              "navtitle
-                          CDATA
-                                    #IMPLIED
-               href
-                          CDATA
-                                    #IMPLIED
-               keyref
-                          CDATA
-                                    #IMPLIED
-               keys
-                          CDATA
-                                    #IMPLIED
-               query
-                          CDATA
-                                    #IMPLIED
-               copy-to
-                          CDATA
-                                    #IMPLIED
-               outputclass
-                          CDATA
-                                    #IMPLIED
-               %topicref-atts;
-               %univ-atts;"
->
 <!--                    LONG NAME: Topic Reference                 -->
 <!ENTITY % topicref.content
                        "((%topicmeta;)?,
@@ -355,17 +335,6 @@
 <!ATTLIST  topicref %topicref.attributes;>
 
 
-<!ENTITY % anchor.attributes
-              "outputclass
-                          CDATA
-                                    #IMPLIED
-               %localization-atts;
-               id
-                          ID
-                                    #REQUIRED
-               %conref-atts;
-               %select-atts;"
->
 <!--                    LONG NAME: Anchor                          -->
 <!ENTITY % anchor.content
                        "EMPTY"
@@ -385,16 +354,6 @@
 <!ATTLIST  anchor %anchor.attributes;>
 
 
-<!ENTITY % reltable.attributes
-              "title
-                          CDATA
-                                    #IMPLIED
-               outputclass
-                          CDATA
-                                    #IMPLIED
-               %topicref-atts-no-toc;
-               %univ-atts;"
->
 <!--                    LONG NAME: Relationship Table              -->
 <!ENTITY % reltable.content
                        "((%title;)?,
@@ -416,9 +375,6 @@
 <!ATTLIST  reltable %reltable.attributes;>
 
 
-<!ENTITY % relheader.attributes
-              "%univ-atts;"
->
 <!--                    LONG NAME: Relationship Header             -->
 <!ENTITY % relheader.content
                        "(%relcolspec;)+"
@@ -430,13 +386,6 @@
 <!ATTLIST  relheader %relheader.attributes;>
 
 
-<!ENTITY % relcolspec.attributes
-              "outputclass
-                          CDATA
-                                    #IMPLIED
-               %topicref-atts;
-               %univ-atts;"
->
 <!--                    LONG NAME: Relationship Column Specification -->
 <!ENTITY % relcolspec.content
                        "((%title;)?,
@@ -454,12 +403,6 @@
 <!ATTLIST  relcolspec %relcolspec.attributes;>
 
 
-<!ENTITY % relrow.attributes
-              "outputclass
-                          CDATA
-                                    #IMPLIED
-               %univ-atts;"
->
 <!--                    LONG NAME: Relationship Table Row          -->
 <!ENTITY % relrow.content
                        "(%relcell;)*"
@@ -474,13 +417,6 @@
 <!ATTLIST  relrow %relrow.attributes;>
 
 
-<!ENTITY % relcell.attributes
-              "outputclass
-                          CDATA
-                                    #IMPLIED
-               %topicref-atts;
-               %univ-atts;"
->
 <!--                    LONG NAME: Relationship Table Cell         -->
 <!ENTITY % relcell.content
                        "(%topicref; |
@@ -497,14 +433,6 @@
 <!ATTLIST  relcell %relcell.attributes;>
 
 
-<!ENTITY % topicmeta.attributes
-              "lockmeta
-                          (no |
-                           yes |
-                           -dita-use-conref-target)
-                                    #IMPLIED
-               %univ-atts;"
->
 <!--                    LONG NAME: Topic Metadata                  -->
 <!ENTITY % topicmeta.content
                        "((%navtitle;)?,
@@ -539,12 +467,6 @@
 <!ATTLIST  topicmeta %topicmeta.attributes;>
 
 
-<!ENTITY % shortdesc.attributes
-              "%univ-atts;
-               outputclass
-                          CDATA
-                                    #IMPLIED"
->
 <!--                    LONG NAME: Short Description               -->
 <!ENTITY % shortdesc.content
                        "(%title.cnt; |
@@ -560,12 +482,6 @@
 <!ATTLIST  shortdesc %shortdesc.attributes;>
 
 
-<!ENTITY % linktext.attributes
-              "outputclass
-                          CDATA
-                                    #IMPLIED
-               %univ-atts;"
->
 <!--                    LONG NAME: Link Text                       -->
 <!ENTITY % linktext.content
                        "(%words.cnt; |
@@ -581,12 +497,6 @@
 <!ATTLIST  linktext %linktext.attributes;>
 
 
-<!ENTITY % searchtitle.attributes
-              "outputclass
-                          CDATA
-                                    #IMPLIED
-               %univ-atts;"
->
 <!--                    LONG NAME: Search Title                    -->
 <!ENTITY % searchtitle.content
                        "(%words.cnt;)*"

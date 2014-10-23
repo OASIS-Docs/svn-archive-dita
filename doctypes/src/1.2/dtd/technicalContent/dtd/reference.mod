@@ -98,17 +98,6 @@
 >
 
 
-<!ENTITY % refbody.attributes
-              "%id-atts;
-               %localization-atts;
-               base
-                          CDATA
-                                    #IMPLIED
-               %base-attribute-extensions;
-               outputclass
-                          CDATA
-                                    #IMPLIED"
->
 <!--                    LONG NAME: Reference Body                  -->
 <!ENTITY % refbody.content
                        "(%data.elements.incl; |
@@ -136,12 +125,6 @@
 <!ATTLIST  refbody %refbody.attributes;>
 
 
-<!ENTITY % refbodydiv.attributes
-              "%univ-atts;
-               outputclass
-                          CDATA
-                                    #IMPLIED"
->
 <!--                    LONG NAME: Reference Body division         -->
 <!ENTITY % refbodydiv.content
                        "(%data.elements.incl; |
@@ -164,15 +147,6 @@
 <!ATTLIST  refbodydiv %refbodydiv.attributes;>
 
 
-<!ENTITY % refsyn.attributes
-              "spectitle
-                          CDATA
-                                    #IMPLIED
-               %univ-atts;
-               outputclass
-                          CDATA
-                                    #IMPLIED"
->
 <!--                    LONG NAME: Reference Syntax                -->
 <!ENTITY % refsyn.content
                        "(%section.cnt;)*"
@@ -190,25 +164,6 @@
 <!ATTLIST  refsyn %refsyn.attributes;>
 
 
-<!ENTITY % properties.attributes
-              "relcolwidth
-                          CDATA
-                                    #IMPLIED
-               keycol
-                          NMTOKEN
-                                    #IMPLIED
-               refcols
-                          NMTOKENS
-                                    #IMPLIED
-               spectitle
-                          CDATA
-                                    #IMPLIED
-               %display-atts;
-               %univ-atts;
-               outputclass
-                          CDATA
-                                    #IMPLIED"
->
 <!--                    LONG NAME: Properties                      -->
 <!ENTITY % properties.content
                        "((%prophead;)?,
@@ -237,12 +192,6 @@
 <!ATTLIST  properties %properties.attributes;>
 
 
-<!ENTITY % prophead.attributes
-              "%univ-atts;
-               outputclass
-                          CDATA
-                                    #IMPLIED"
->
 <!--                    LONG NAME: Property Head                   -->
 <!ENTITY % prophead.content
                        "((%proptypehd;)?,
@@ -259,15 +208,6 @@
 <!ATTLIST  prophead %prophead.attributes;>
 
 
-<!ENTITY % proptypehd.attributes
-              "specentry
-                          CDATA
-                                    #IMPLIED
-               %univ-atts;
-               outputclass
-                          CDATA
-                                    #IMPLIED"
->
 <!--                    LONG NAME: Property Type Head              -->
 <!ENTITY % proptypehd.content
                        "(%tblcell.cnt;)*"
@@ -285,15 +225,6 @@
 <!ATTLIST  proptypehd %proptypehd.attributes;>
 
 
-<!ENTITY % propvaluehd.attributes
-              "specentry
-                          CDATA
-                                    #IMPLIED
-               %univ-atts;
-               outputclass
-                          CDATA
-                                    #IMPLIED"
->
 <!--                    LONG NAME: Property Value Head             -->
 <!ENTITY % propvaluehd.content
                        "(%tblcell.cnt;)*"
@@ -311,15 +242,6 @@
 <!ATTLIST  propvaluehd %propvaluehd.attributes;>
 
 
-<!ENTITY % propdeschd.attributes
-              "specentry
-                          CDATA
-                                    #IMPLIED
-               %univ-atts;
-               outputclass
-                          CDATA
-                                    #IMPLIED"
->
 <!--                    LONG NAME: Property Description Head       -->
 <!ENTITY % propdeschd.content
                        "(%tblcell.cnt;)*"
@@ -337,12 +259,6 @@
 <!ATTLIST  propdeschd %propdeschd.attributes;>
 
 
-<!ENTITY % property.attributes
-              "%univ-atts;
-               outputclass
-                          CDATA
-                                    #IMPLIED"
->
 <!--                    LONG NAME: Property                        -->
 <!ENTITY % property.content
                        "((%proptype;)?,
@@ -359,15 +275,6 @@
 <!ATTLIST  property %property.attributes;>
 
 
-<!ENTITY % proptype.attributes
-              "specentry
-                          CDATA
-                                    #IMPLIED
-               %univ-atts;
-               outputclass
-                          CDATA
-                                    #IMPLIED"
->
 <!--                    LONG NAME: Property Type                   -->
 <!ENTITY % proptype.content
                        "(%ph.cnt;)*"
@@ -385,15 +292,6 @@
 <!ATTLIST  proptype %proptype.attributes;>
 
 
-<!ENTITY % propvalue.attributes
-              "specentry
-                          CDATA
-                                    #IMPLIED
-               %univ-atts;
-               outputclass
-                          CDATA
-                                    #IMPLIED"
->
 <!--                    LONG NAME: Property Value                  -->
 <!ENTITY % propvalue.content
                        "(%ph.cnt;)*"
@@ -411,15 +309,6 @@
 <!ATTLIST  propvalue %propvalue.attributes;>
 
 
-<!ENTITY % propdesc.attributes
-              "specentry
-                          CDATA
-                                    #IMPLIED
-               %univ-atts;
-               outputclass
-                          CDATA
-                                    #IMPLIED"
->
 <!--                    LONG NAME: Property Description            -->
 <!ENTITY % propdesc.content
                        "(%desc.cnt;)*"

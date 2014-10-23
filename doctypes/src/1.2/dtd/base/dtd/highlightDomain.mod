@@ -28,12 +28,6 @@
 <!--                    ELEMENT DECLARATIONS                       -->
 <!-- ============================================================= -->
 
-<!ENTITY % b.attributes
-              "%univ-atts;
-               outputclass
-                          CDATA
-                                    #IMPLIED"
->
 <!--                    LONG NAME: Bold                            -->
 <!ENTITY % b.content
                        "(#PCDATA |
@@ -51,12 +45,6 @@
 <!ATTLIST  b %b.attributes;>
 
 
-<!ENTITY % u.attributes
-              "%univ-atts;
-               outputclass
-                          CDATA
-                                    #IMPLIED"
->
 <!--                    LONG NAME: Underlined                      -->
 <!ENTITY % u.content
                        "(#PCDATA |
@@ -74,12 +62,6 @@
 <!ATTLIST  u %u.attributes;>
 
 
-<!ENTITY % i.attributes
-              "%univ-atts;
-               outputclass
-                          CDATA
-                                    #IMPLIED"
->
 <!--                    LONG NAME: Italic                          -->
 <!ENTITY % i.content
                        "(#PCDATA |
@@ -97,12 +79,6 @@
 <!ATTLIST  i %i.attributes;>
 
 
-<!ENTITY % tt.attributes
-              "%univ-atts;
-               outputclass
-                          CDATA
-                                    #IMPLIED"
->
 <!--                    LONG NAME: Teletype (monospaced)           -->
 <!ENTITY % tt.content
                        "(#PCDATA |
@@ -120,12 +96,6 @@
 <!ATTLIST  tt %tt.attributes;>
 
 
-<!ENTITY % sup.attributes
-              "%univ-atts;
-               outputclass
-                          CDATA
-                                    #IMPLIED"
->
 <!--                    LONG NAME: Superscript                     -->
 <!ENTITY % sup.content
                        "(#PCDATA |
@@ -143,12 +113,6 @@
 <!ATTLIST  sup %sup.attributes;>
 
 
-<!ENTITY % sub.attributes
-              "%univ-atts;
-               outputclass
-                          CDATA
-                                    #IMPLIED"
->
 <!--                    LONG NAME: Subscript                       -->
 <!ENTITY % sub.content
                        "(#PCDATA |

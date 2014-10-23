@@ -80,8 +80,14 @@
 <!ENTITY % yesorno
               "NMTOKEN"
 >
+<!ENTITY % titles
+              "(%title;)?"
+>
 <!ENTITY % paracon
               "%tblcell.cnt;"
+>
+<!ENTITY % tbl.table.name
+              "table"
 >
 <!ENTITY % tbl.table-titles.mdl
               "((%title;)?,
@@ -98,6 +104,9 @@
               "pgwide
                           %yesorno;
                                     #IMPLIED"
+>
+<!ENTITY % bodyatt
+              ""
 >
 <!ENTITY % tbl.tgroup.mdl
               "((%colspec;)*,
@@ -198,25 +207,6 @@
               "%id-atts;
                %localization-atts;"
 >
-<!ENTITY % table.attributes
-              "frame
-                          (top |
-                           bottom |
-                           topbot |
-                           all |
-                           sides |
-                           none |
-                           -dita-use-conref-target)
-                                    #IMPLIED
-               colsep
-                          %yesorno;
-                                    #IMPLIED
-               rowsep
-                          %yesorno;
-                                    #IMPLIED
-               %tbl.table.att;
-               %dita.table.attributes;"
->
 <!--                    LONG NAME: Table                           -->
 <!ENTITY % table.content
                        "(%tbl.table.mdl;)"
@@ -238,33 +228,13 @@
                           %yesorno;
                                     #IMPLIED
                %tbl.table.att;
+               %bodyatt;
                %dita.table.attributes;"
 >
 <!ELEMENT  table %table.content;>
 <!ATTLIST  table %table.attributes;>
 
 
-<!ENTITY % tgroup.attributes
-              "cols
-                          NMTOKEN
-                                    #REQUIRED
-               colsep
-                          %yesorno;
-                                    #IMPLIED
-               rowsep
-                          %yesorno;
-                                    #IMPLIED
-               align
-                          (left |
-                           right |
-                           center |
-                           justify |
-                           char |
-                           -dita-use-conref-target)
-                                    #IMPLIED
-               %tbl.tgroup.att;
-               %dita.tgroup.attributes;"
->
 <!--                    LONG NAME: Table Group                     -->
 <!ENTITY % tgroup.content
                        "(%tbl.tgroup.mdl;)"
@@ -294,39 +264,6 @@
 <!ATTLIST  tgroup %tgroup.attributes;>
 
 
-<!ENTITY % colspec.attributes
-              "colnum
-                          NMTOKEN
-                                    #IMPLIED
-               colname
-                          NMTOKEN
-                                    #IMPLIED
-               colwidth
-                          CDATA
-                                    #IMPLIED
-               colsep
-                          %yesorno;
-                                    #IMPLIED
-               rowsep
-                          %yesorno;
-                                    #IMPLIED
-               align
-                          (left |
-                           right |
-                           center |
-                           justify |
-                           char |
-                           -dita-use-conref-target)
-                                    #IMPLIED
-               char
-                          CDATA
-                                    #IMPLIED
-               charoff
-                          NMTOKEN
-                                    #IMPLIED
-               %tbl.colspec.att;
-               %dita.colspec.attributes;"
->
 <!--                    LONG NAME: Column Specification            -->
 <!ENTITY % colspec.content
                        "EMPTY"
@@ -368,16 +305,6 @@
 <!ATTLIST  colspec %colspec.attributes;>
 
 
-<!ENTITY % thead.attributes
-              "valign
-                          (top |
-                           middle |
-                           bottom |
-                           -dita-use-conref-target)
-                                    #IMPLIED
-               %tbl.thead.att;
-               %dita.thead.attributes;"
->
 <!--                    LONG NAME: Table Header                    -->
 <!ENTITY % thead.content
                        "(%row;)+"
@@ -396,16 +323,6 @@
 <!ATTLIST  thead %thead.attributes;>
 
 
-<!ENTITY % tbody.attributes
-              "valign
-                          (top |
-                           middle |
-                           bottom |
-                           -dita-use-conref-target)
-                                    #IMPLIED
-               %tbl.tbody.att;
-               %dita.tbody.attributes;"
->
 <!--                    LONG NAME: Table Body                      -->
 <!ENTITY % tbody.content
                        "(%row;)+"
@@ -424,19 +341,6 @@
 <!ATTLIST  tbody %tbody.attributes;>
 
 
-<!ENTITY % row.attributes
-              "rowsep
-                          %yesorno;
-                                    #IMPLIED
-               valign
-                          (top |
-                           middle |
-                           bottom |
-                           -dita-use-conref-target)
-                                    #IMPLIED
-               %tbl.row.att;
-               %dita.row.attributes;"
->
 <!--                    LONG NAME: Table Row                       -->
 <!ENTITY % row.content
                        "(%tbl.row.mdl;)"
@@ -458,48 +362,6 @@
 <!ATTLIST  row %row.attributes;>
 
 
-<!ENTITY % entry.attributes
-              "colname
-                          NMTOKEN
-                                    #IMPLIED
-               namest
-                          NMTOKEN
-                                    #IMPLIED
-               nameend
-                          NMTOKEN
-                                    #IMPLIED
-               morerows
-                          NMTOKEN
-                                    #IMPLIED
-               colsep
-                          %yesorno;
-                                    #IMPLIED
-               rowsep
-                          %yesorno;
-                                    #IMPLIED
-               align
-                          (left |
-                           right |
-                           center |
-                           justify |
-                           char |
-                           -dita-use-conref-target)
-                                    #IMPLIED
-               char
-                          CDATA
-                                    #IMPLIED
-               charoff
-                          NMTOKEN
-                                    #IMPLIED
-               valign
-                          (top |
-                           middle |
-                           bottom |
-                           -dita-use-conref-target)
-                                    #IMPLIED
-               %tbl.entry.att;
-               %dita.entry.attributes;"
->
 <!--                    LONG NAME: Table Row Entry                 -->
 <!ENTITY % entry.content
                        "%tbl.entry.mdl;"

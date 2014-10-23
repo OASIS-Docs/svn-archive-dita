@@ -83,27 +83,6 @@
 <!--                    ELEMENT DECLARATIONS                       -->
 <!-- ============================================================= -->
 
-<!ENTITY % authorinformation.attributes
-              "%univ-atts;
-               href
-                          CDATA
-                                    #IMPLIED
-               format
-                          CDATA
-                                    #IMPLIED
-               type
-                          CDATA
-                                    #IMPLIED
-               scope
-                          (external |
-                           local |
-                           peer |
-                           -dita-use-conref-target)
-                                    #IMPLIED
-               keyref
-                          CDATA
-                                    #IMPLIED"
->
 <!--                    LONG NAME: Author Information              -->
 <!ENTITY % authorinformation.content
                        "(%organizationinfo; |
@@ -134,9 +113,6 @@
 <!ATTLIST  authorinformation %authorinformation.attributes;>
 
 
-<!ENTITY % namedetails.attributes
-              "%data-element-atts;"
->
 <!--                    LONG NAME: Name Details                    -->
 <!ENTITY % namedetails.content
                        "(%organizationnamedetails; |
@@ -149,15 +125,6 @@
 <!ATTLIST  namedetails %namedetails.attributes;>
 
 
-<!ENTITY % organizationnamedetails.attributes
-              "keyref
-                          CDATA
-                                    #IMPLIED
-               %univ-atts;
-               outputclass
-                          CDATA
-                                    #IMPLIED"
->
 <!--                    LONG NAME: Organization Details            -->
 <!ENTITY % organizationnamedetails.content
                        "((%organizationname;)?,
@@ -176,15 +143,6 @@
 <!ATTLIST  organizationnamedetails %organizationnamedetails.attributes;>
 
 
-<!ENTITY % organizationname.attributes
-              "keyref
-                          CDATA
-                                    #IMPLIED
-               %univ-atts;
-               outputclass
-                          CDATA
-                                    #IMPLIED"
->
 <!--                    LONG NAME: Organization Name               -->
 <!ENTITY % organizationname.content
                        "(%ph.cnt;)*"
@@ -202,9 +160,6 @@
 <!ATTLIST  organizationname %organizationname.attributes;>
 
 
-<!ENTITY % personname.attributes
-              "%data-element-atts;"
->
 <!--                    LONG NAME: Person Name                     -->
 <!ENTITY % personname.content
                        "((%honorific;)?,
@@ -221,9 +176,6 @@
 <!ATTLIST  personname %personname.attributes;>
 
 
-<!ENTITY % honorific.attributes
-              "%data-element-atts;"
->
 <!--                    LONG NAME: Honorific                       -->
 <!ENTITY % honorific.content
                        "(#PCDATA |
@@ -236,9 +188,6 @@
 <!ATTLIST  honorific %honorific.attributes;>
 
 
-<!ENTITY % firstname.attributes
-              "%data-element-atts;"
->
 <!--                    LONG NAME: First Name                      -->
 <!ENTITY % firstname.content
                        "(#PCDATA |
@@ -251,9 +200,6 @@
 <!ATTLIST  firstname %firstname.attributes;>
 
 
-<!ENTITY % middlename.attributes
-              "%data-element-atts;"
->
 <!--                    LONG NAME: Middle Name                     -->
 <!ENTITY % middlename.content
                        "(#PCDATA |
@@ -266,9 +212,6 @@
 <!ATTLIST  middlename %middlename.attributes;>
 
 
-<!ENTITY % lastname.attributes
-              "%data-element-atts;"
->
 <!--                    LONG NAME: Last Name                       -->
 <!ENTITY % lastname.content
                        "(#PCDATA |
@@ -281,9 +224,6 @@
 <!ATTLIST  lastname %lastname.attributes;>
 
 
-<!ENTITY % generationidentifier.attributes
-              "%data-element-atts;"
->
 <!--                    LONG NAME: Generation Identifier           -->
 <!ENTITY % generationidentifier.content
                        "(#PCDATA |
@@ -296,9 +236,6 @@
 <!ATTLIST  generationidentifier %generationidentifier.attributes;>
 
 
-<!ENTITY % otherinfo.attributes
-              "%data-element-atts;"
->
 <!--                    LONG NAME: Other Information               -->
 <!ENTITY % otherinfo.content
                        "(%words.cnt;)*"
@@ -310,15 +247,6 @@
 <!ATTLIST  otherinfo %otherinfo.attributes;>
 
 
-<!ENTITY % addressdetails.attributes
-              "keyref
-                          CDATA
-                                    #IMPLIED
-               %univ-atts;
-               outputclass
-                          CDATA
-                                    #IMPLIED"
->
 <!--                    LONG NAME: Address Details                 -->
 <!ENTITY % addressdetails.content
                        "(%words.cnt; |
@@ -340,15 +268,6 @@
 <!ATTLIST  addressdetails %addressdetails.attributes;>
 
 
-<!ENTITY % locality.attributes
-              "keyref
-                          CDATA
-                                    #IMPLIED
-               %univ-atts;
-               outputclass
-                          CDATA
-                                    #IMPLIED"
->
 <!--                    LONG NAME: Locality                        -->
 <!ENTITY % locality.content
                        "(%words.cnt; |
@@ -368,15 +287,6 @@
 <!ATTLIST  locality %locality.attributes;>
 
 
-<!ENTITY % localityname.attributes
-              "keyref
-                          CDATA
-                                    #IMPLIED
-               %univ-atts;
-               outputclass
-                          CDATA
-                                    #IMPLIED"
->
 <!--                    LONG NAME: Locality Name                   -->
 <!ENTITY % localityname.content
                        "(%words.cnt;)*"
@@ -394,15 +304,6 @@
 <!ATTLIST  localityname %localityname.attributes;>
 
 
-<!ENTITY % administrativearea.attributes
-              "keyref
-                          CDATA
-                                    #IMPLIED
-               %univ-atts;
-               outputclass
-                          CDATA
-                                    #IMPLIED"
->
 <!--                    LONG NAME: Administrative Area             -->
 <!ENTITY % administrativearea.content
                        "(%words.cnt;)*"
@@ -420,15 +321,6 @@
 <!ATTLIST  administrativearea %administrativearea.attributes;>
 
 
-<!ENTITY % thoroughfare.attributes
-              "keyref
-                          CDATA
-                                    #IMPLIED
-               %univ-atts;
-               outputclass
-                          CDATA
-                                    #IMPLIED"
->
 <!--                    LONG NAME: Thoroughfare                    -->
 <!ENTITY % thoroughfare.content
                        "(%words.cnt;)*"
@@ -446,15 +338,6 @@
 <!ATTLIST  thoroughfare %thoroughfare.attributes;>
 
 
-<!ENTITY % postalcode.attributes
-              "keyref
-                          CDATA
-                                    #IMPLIED
-               %univ-atts;
-               outputclass
-                          CDATA
-                                    #IMPLIED"
->
 <!--                    LONG NAME: Postal Code                     -->
 <!ENTITY % postalcode.content
                        "(#PCDATA |
@@ -473,15 +356,6 @@
 <!ATTLIST  postalcode %postalcode.attributes;>
 
 
-<!ENTITY % country.attributes
-              "keyref
-                          CDATA
-                                    #IMPLIED
-               %univ-atts;
-               outputclass
-                          CDATA
-                                    #IMPLIED"
->
 <!--                    LONG NAME: Country                         -->
 <!ENTITY % country.content
                        "(#PCDATA |
@@ -500,9 +374,6 @@
 <!ATTLIST  country %country.attributes;>
 
 
-<!ENTITY % personinfo.attributes
-              "%data-element-atts;"
->
 <!--                    LONG NAME: Person Information              -->
 <!ENTITY % personinfo.content
                        "((%namedetails;)?,
@@ -517,9 +388,6 @@
 <!ATTLIST  personinfo %personinfo.attributes;>
 
 
-<!ENTITY % organizationinfo.attributes
-              "%data-element-atts;"
->
 <!--                    LONG NAME: Organization Information        -->
 <!ENTITY % organizationinfo.content
                        "((%namedetails;)?,
@@ -535,9 +403,6 @@
 <!ATTLIST  organizationinfo %organizationinfo.attributes;>
 
 
-<!ENTITY % contactnumbers.attributes
-              "%data-element-atts;"
->
 <!--                    LONG NAME: Contact Numbers                 -->
 <!ENTITY % contactnumbers.content
                        "(%contactnumber;)*"
@@ -549,9 +414,6 @@
 <!ATTLIST  contactnumbers %contactnumbers.attributes;>
 
 
-<!ENTITY % contactnumber.attributes
-              "%data-element-atts;"
->
 <!--                    LONG NAME: Contact Number                  -->
 <!ENTITY % contactnumber.content
                        "(#PCDATA |
@@ -564,9 +426,6 @@
 <!ATTLIST  contactnumber %contactnumber.attributes;>
 
 
-<!ENTITY % emailaddresses.attributes
-              "%data-element-atts;"
->
 <!--                    LONG NAME: Email Addresses                 -->
 <!ENTITY % emailaddresses.content
                        "(%emailaddress;)*"
@@ -578,9 +437,6 @@
 <!ATTLIST  emailaddresses %emailaddresses.attributes;>
 
 
-<!ENTITY % emailaddress.attributes
-              "%data-element-atts;"
->
 <!--                    LONG NAME: Email Address                   -->
 <!ENTITY % emailaddress.content
                        "(%words.cnt;)*"
@@ -592,9 +448,6 @@
 <!ATTLIST  emailaddress %emailaddress.attributes;>
 
 
-<!ENTITY % urls.attributes
-              "%data-element-atts;"
->
 <!--                    LONG NAME: URLs                            -->
 <!ENTITY % urls.content
                        "(%url;)*"
@@ -606,9 +459,6 @@
 <!ATTLIST  urls %urls.attributes;>
 
 
-<!ENTITY % url.attributes
-              "%data-element-atts;"
->
 <!--                    LONG NAME: URL                             -->
 <!ENTITY % url.content
                        "(%words.cnt;)*"

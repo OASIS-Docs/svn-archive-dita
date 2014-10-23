@@ -174,15 +174,6 @@
 <!ATTLIST  learningPlanbody %learningPlanbody.attributes;>
 
 
-<!ENTITY % lcProject.attributes
-              "%univ-atts;
-               spectitle
-                          CDATA
-                                    #IMPLIED
-               outputclass
-                          CDATA
-                                    #IMPLIED"
->
 <!--                    LONG NAME: Project plan description        -->
 <!ENTITY % lcProject.content
                        "((%title;)?,
@@ -208,16 +199,6 @@
 <!ATTLIST  lcProject %lcProject.attributes;>
 
 
-<!ENTITY % lcClient.attributes
-              "%display-atts;
-               spectitle
-                          CDATA
-                                    #IMPLIED
-               %univ-atts;
-               outputclass
-                          CDATA
-                                    #IMPLIED"
->
 <!--                    LONG NAME: Learning Client                 -->
 <!ENTITY % lcClient.content
                        "((%title;)?,
@@ -237,16 +218,6 @@
 <!ATTLIST  lcClient %lcClient.attributes;>
 
 
-<!ENTITY % lcPlanTitle.attributes
-              "%display-atts;
-               spectitle
-                          CDATA
-                                    #IMPLIED
-               %univ-atts;
-               outputclass
-                          CDATA
-                                    #IMPLIED"
->
 <!--                    LONG NAME: Plan title                      -->
 <!ENTITY % lcPlanTitle.content
                        "((%title;)?,
@@ -266,16 +237,6 @@
 <!ATTLIST  lcPlanTitle %lcPlanTitle.attributes;>
 
 
-<!ENTITY % lcCIN.attributes
-              "%display-atts;
-               spectitle
-                          CDATA
-                                    #IMPLIED
-               %univ-atts;
-               outputclass
-                          CDATA
-                                    #IMPLIED"
->
 <!--                    LONG NAME: Project alternate identifier    -->
 <!ENTITY % lcCIN.content
                        "((%title;)?,
@@ -295,16 +256,6 @@
 <!ATTLIST  lcCIN %lcCIN.attributes;>
 
 
-<!ENTITY % lcModDate.attributes
-              "%display-atts;
-               spectitle
-                          CDATA
-                                    #IMPLIED
-               %univ-atts;
-               outputclass
-                          CDATA
-                                    #IMPLIED"
->
 <!--                    LONG NAME: Project modification date       -->
 <!ENTITY % lcModDate.content
                        "((%title;)?,
@@ -324,16 +275,6 @@
 <!ATTLIST  lcModDate %lcModDate.attributes;>
 
 
-<!ENTITY % lcDelivDate.attributes
-              "%display-atts;
-               spectitle
-                          CDATA
-                                    #IMPLIED
-               %univ-atts;
-               outputclass
-                          CDATA
-                                    #IMPLIED"
->
 <!--                    LONG NAME: Project delivery date           -->
 <!ENTITY % lcDelivDate.content
                        "((%title;)?,
@@ -353,16 +294,6 @@
 <!ATTLIST  lcDelivDate %lcDelivDate.attributes;>
 
 
-<!ENTITY % lcPlanSubject.attributes
-              "%display-atts;
-               spectitle
-                          CDATA
-                                    #IMPLIED
-               %univ-atts;
-               outputclass
-                          CDATA
-                                    #IMPLIED"
->
 <!--                    LONG NAME: Plan subject                    -->
 <!ENTITY % lcPlanSubject.content
                        "((%title;)?,
@@ -382,16 +313,6 @@
 <!ATTLIST  lcPlanSubject %lcPlanSubject.attributes;>
 
 
-<!ENTITY % lcPlanDescrip.attributes
-              "%display-atts;
-               spectitle
-                          CDATA
-                                    #IMPLIED
-               %univ-atts;
-               outputclass
-                          CDATA
-                                    #IMPLIED"
->
 <!--                    LONG NAME: Plan description                -->
 <!ENTITY % lcPlanDescrip.content
                        "((%title;)?,
@@ -411,16 +332,6 @@
 <!ATTLIST  lcPlanDescrip %lcPlanDescrip.attributes;>
 
 
-<!ENTITY % lcPlanPrereqs.attributes
-              "%display-atts;
-               spectitle
-                          CDATA
-                                    #IMPLIED
-               %univ-atts;
-               outputclass
-                          CDATA
-                                    #IMPLIED"
->
 <!--                    LONG NAME: Plan prerequisites              -->
 <!ENTITY % lcPlanPrereqs.content
                        "((%title;)?,
@@ -440,15 +351,6 @@
 <!ATTLIST  lcPlanPrereqs %lcPlanPrereqs.attributes;>
 
 
-<!ENTITY % lcNeedsAnalysis.attributes
-              "%univ-atts;
-               spectitle
-                          CDATA
-                                    #IMPLIED
-               outputclass
-                          CDATA
-                                    #IMPLIED"
->
 <!--                    LONG NAME: Needs analysis                  -->
 <!ENTITY % lcNeedsAnalysis.content
                        "((%title;)?,
@@ -470,16 +372,6 @@
 <!ATTLIST  lcNeedsAnalysis %lcNeedsAnalysis.attributes;>
 
 
-<!ENTITY % lcOrganizational.attributes
-              "%display-atts;
-               spectitle
-                          CDATA
-                                    #IMPLIED
-               %univ-atts;
-               outputclass
-                          CDATA
-                                    #IMPLIED"
->
 <!--                    LONG NAME: Organization's learning requirements -->
 <!ENTITY % lcOrganizational.content
                        "((%title;)?,
@@ -503,12 +395,6 @@
 <!ATTLIST  lcOrganizational %lcOrganizational.attributes;>
 
 
-<!ENTITY % lcGeneralDescription.attributes
-              "%univ-atts;
-               outputclass
-                          CDATA
-                                    #IMPLIED"
->
 <!--                    LONG NAME: General description             -->
 <!ENTITY % lcGeneralDescription.content
                        "(%para.cnt;)*"
@@ -523,12 +409,6 @@
 <!ATTLIST  lcGeneralDescription %lcGeneralDescription.attributes;>
 
 
-<!ENTITY % lcGoals.attributes
-              "%univ-atts;
-               outputclass
-                          CDATA
-                                    #IMPLIED"
->
 <!--                    LONG NAME: Learning goals                  -->
 <!ENTITY % lcGoals.content
                        "(%para.cnt;)*"
@@ -543,12 +423,6 @@
 <!ATTLIST  lcGoals %lcGoals.attributes;>
 
 
-<!ENTITY % lcNeeds.attributes
-              "%univ-atts;
-               outputclass
-                          CDATA
-                                    #IMPLIED"
->
 <!--                    LONG NAME: Learning needs                  -->
 <!ENTITY % lcNeeds.content
                        "(%para.cnt;)*"
@@ -563,12 +437,6 @@
 <!ATTLIST  lcNeeds %lcNeeds.attributes;>
 
 
-<!ENTITY % lcValues.attributes
-              "%univ-atts;
-               outputclass
-                          CDATA
-                                    #IMPLIED"
->
 <!--                    LONG NAME: Values                          -->
 <!ENTITY % lcValues.content
                        "(%para.cnt;)*"
@@ -583,12 +451,6 @@
 <!ATTLIST  lcValues %lcValues.attributes;>
 
 
-<!ENTITY % lcOrgConstraints.attributes
-              "%univ-atts;
-               outputclass
-                          CDATA
-                                    #IMPLIED"
->
 <!--                    LONG NAME: Organizational constraints      -->
 <!ENTITY % lcOrgConstraints.content
                        "(%para.cnt;)*"
@@ -603,16 +465,6 @@
 <!ATTLIST  lcOrgConstraints %lcOrgConstraints.attributes;>
 
 
-<!ENTITY % lcPlanAudience.attributes
-              "%display-atts;
-               spectitle
-                          CDATA
-                                    #IMPLIED
-               %univ-atts;
-               outputclass
-                          CDATA
-                                    #IMPLIED"
->
 <!--                    LONG NAME: Audience                        -->
 <!ENTITY % lcPlanAudience.content
                        "((%title;)?,
@@ -639,12 +491,6 @@
 <!ATTLIST  lcPlanAudience %lcPlanAudience.attributes;>
 
 
-<!ENTITY % lcEdLevel.attributes
-              "%univ-atts;
-               outputclass
-                          CDATA
-                                    #IMPLIED"
->
 <!--                    LONG NAME: Education level                 -->
 <!ENTITY % lcEdLevel.content
                        "(%para.cnt;)*"
@@ -659,12 +505,6 @@
 <!ATTLIST  lcEdLevel %lcEdLevel.attributes;>
 
 
-<!ENTITY % lcAge.attributes
-              "%univ-atts;
-               outputclass
-                          CDATA
-                                    #IMPLIED"
->
 <!--                    LONG NAME: Age range                       -->
 <!ENTITY % lcAge.content
                        "(%para.cnt;)*"
@@ -679,12 +519,6 @@
 <!ATTLIST  lcAge %lcAge.attributes;>
 
 
-<!ENTITY % lcBackground.attributes
-              "%univ-atts;
-               outputclass
-                          CDATA
-                                    #IMPLIED"
->
 <!--                    LONG NAME: Professional background         -->
 <!ENTITY % lcBackground.content
                        "(%para.cnt;)*"
@@ -699,12 +533,6 @@
 <!ATTLIST  lcBackground %lcBackground.attributes;>
 
 
-<!ENTITY % lcSkills.attributes
-              "%univ-atts;
-               outputclass
-                          CDATA
-                                    #IMPLIED"
->
 <!--                    LONG NAME: Skills                          -->
 <!ENTITY % lcSkills.content
                        "(%para.cnt;)*"
@@ -719,12 +547,6 @@
 <!ATTLIST  lcSkills %lcSkills.attributes;>
 
 
-<!ENTITY % lcKnowledge.attributes
-              "%univ-atts;
-               outputclass
-                          CDATA
-                                    #IMPLIED"
->
 <!--                    LONG NAME: Knowledge                       -->
 <!ENTITY % lcKnowledge.content
                        "(%para.cnt;)*"
@@ -739,12 +561,6 @@
 <!ATTLIST  lcKnowledge %lcKnowledge.attributes;>
 
 
-<!ENTITY % lcMotivation.attributes
-              "%univ-atts;
-               outputclass
-                          CDATA
-                                    #IMPLIED"
->
 <!--                    LONG NAME: Motivation                      -->
 <!ENTITY % lcMotivation.content
                        "(%para.cnt;)*"
@@ -759,12 +575,6 @@
 <!ATTLIST  lcMotivation %lcMotivation.attributes;>
 
 
-<!ENTITY % lcSpecChars.attributes
-              "%univ-atts;
-               outputclass
-                          CDATA
-                                    #IMPLIED"
->
 <!--                    LONG NAME: Special characteristics         -->
 <!ENTITY % lcSpecChars.content
                        "(%para.cnt;)*"
@@ -779,16 +589,6 @@
 <!ATTLIST  lcSpecChars %lcSpecChars.attributes;>
 
 
-<!ENTITY % lcWorkEnv.attributes
-              "%display-atts;
-               spectitle
-                          CDATA
-                                    #IMPLIED
-               %univ-atts;
-               outputclass
-                          CDATA
-                                    #IMPLIED"
->
 <!--                    LONG NAME: Work environment                -->
 <!ENTITY % lcWorkEnv.content
                        "((%title;)?,
@@ -810,12 +610,6 @@
 <!ATTLIST  lcWorkEnv %lcWorkEnv.attributes;>
 
 
-<!ENTITY % lcWorkEnvDescription.attributes
-              "%univ-atts;
-               outputclass
-                          CDATA
-                                    #IMPLIED"
->
 <!--                    LONG NAME: Work environment description    -->
 <!ENTITY % lcWorkEnvDescription.content
                        "(%para.cnt;)*"
@@ -830,12 +624,6 @@
 <!ATTLIST  lcWorkEnvDescription %lcWorkEnvDescription.attributes;>
 
 
-<!ENTITY % lcPlanResources.attributes
-              "%univ-atts;
-               outputclass
-                          CDATA
-                                    #IMPLIED"
->
 <!--                    LONG NAME: Resource requirements           -->
 <!ENTITY % lcPlanResources.content
                        "(%para.cnt;)*"
@@ -850,12 +638,6 @@
 <!ATTLIST  lcPlanResources %lcPlanResources.attributes;>
 
 
-<!ENTITY % lcProcesses.attributes
-              "%univ-atts;
-               outputclass
-                          CDATA
-                                    #IMPLIED"
->
 <!--                    LONG NAME: Processes                       -->
 <!ENTITY % lcProcesses.content
                        "(%para.cnt;)*"
@@ -870,16 +652,6 @@
 <!ATTLIST  lcProcesses %lcProcesses.attributes;>
 
 
-<!ENTITY % lcTask.attributes
-              "%display-atts;
-               spectitle
-                          CDATA
-                                    #IMPLIED
-               %univ-atts;
-               outputclass
-                          CDATA
-                                    #IMPLIED"
->
 <!--                    LONG NAME: Task                            -->
 <!ENTITY % lcTask.content
                        "((%title;)?,
@@ -902,12 +674,6 @@
 <!ATTLIST  lcTask %lcTask.attributes;>
 
 
-<!ENTITY % lcTaskItem.attributes
-              "%univ-atts;
-               outputclass
-                          CDATA
-                                    #IMPLIED"
->
 <!--                    LONG NAME: Task item                       -->
 <!ENTITY % lcTaskItem.content
                        "(%para.cnt;)*"
@@ -922,12 +688,6 @@
 <!ATTLIST  lcTaskItem %lcTaskItem.attributes;>
 
 
-<!ENTITY % lcAttitude.attributes
-              "%univ-atts;
-               outputclass
-                          CDATA
-                                    #IMPLIED"
->
 <!--                    LONG NAME: Mental attitude                 -->
 <!ENTITY % lcAttitude.content
                        "(%para.cnt;)*"
@@ -942,15 +702,6 @@
 <!ATTLIST  lcAttitude %lcAttitude.attributes;>
 
 
-<!ENTITY % lcGapAnalysis.attributes
-              "%univ-atts;
-               spectitle
-                          CDATA
-                                    #IMPLIED
-               outputclass
-                          CDATA
-                                    #IMPLIED"
->
 <!--                    LONG NAME: Gap analysis                    -->
 <!ENTITY % lcGapAnalysis.content
                        "((%title;)?,
@@ -969,16 +720,6 @@
 <!ATTLIST  lcGapAnalysis %lcGapAnalysis.attributes;>
 
 
-<!ENTITY % lcGapItem.attributes
-              "%display-atts;
-               spectitle
-                          CDATA
-                                    #IMPLIED
-               %univ-atts;
-               outputclass
-                          CDATA
-                                    #IMPLIED"
->
 <!--                    LONG NAME: Gap item                        -->
 <!ENTITY % lcGapItem.content
                        "((%title;)?,
@@ -1000,12 +741,6 @@
 <!ATTLIST  lcGapItem %lcGapItem.attributes;>
 
 
-<!ENTITY % lcPlanObjective.attributes
-              "%univ-atts;
-               outputclass
-                          CDATA
-                                    #IMPLIED"
->
 <!--                    LONG NAME: Plan objective                  -->
 <!ENTITY % lcPlanObjective.content
                        "(%para.cnt;)*"
@@ -1020,12 +755,6 @@
 <!ATTLIST  lcPlanObjective %lcPlanObjective.attributes;>
 
 
-<!ENTITY % lcJtaItem.attributes
-              "%univ-atts;
-               outputclass
-                          CDATA
-                                    #IMPLIED"
->
 <!--                    LONG NAME: Job task analysis item          -->
 <!ENTITY % lcJtaItem.content
                        "(%para.cnt;)*"
@@ -1040,12 +769,6 @@
 <!ATTLIST  lcJtaItem %lcJtaItem.attributes;>
 
 
-<!ENTITY % lcGapItemDelta.attributes
-              "%univ-atts;
-               outputclass
-                          CDATA
-                                    #IMPLIED"
->
 <!--                    LONG NAME: Gap item delta                  -->
 <!ENTITY % lcGapItemDelta.content
                        "(%para.cnt;)*"
@@ -1060,15 +783,6 @@
 <!ATTLIST  lcGapItemDelta %lcGapItemDelta.attributes;>
 
 
-<!ENTITY % lcIntervention.attributes
-              "%univ-atts;
-               spectitle
-                          CDATA
-                                    #IMPLIED
-               outputclass
-                          CDATA
-                                    #IMPLIED"
->
 <!--                    LONG NAME: Intervention                    -->
 <!ENTITY % lcIntervention.content
                        "((%title;)?,
@@ -1087,16 +801,6 @@
 <!ATTLIST  lcIntervention %lcIntervention.attributes;>
 
 
-<!ENTITY % lcInterventionItem.attributes
-              "%display-atts;
-               spectitle
-                          CDATA
-                                    #IMPLIED
-               %univ-atts;
-               outputclass
-                          CDATA
-                                    #IMPLIED"
->
 <!--                    LONG NAME: Intervention item               -->
 <!ENTITY % lcInterventionItem.content
                        "((%title;)?,
@@ -1119,12 +823,6 @@
 <!ATTLIST  lcInterventionItem %lcInterventionItem.attributes;>
 
 
-<!ENTITY % lcLearnStrat.attributes
-              "%univ-atts;
-               outputclass
-                          CDATA
-                                    #IMPLIED"
->
 <!--                    LONG NAME: Learning strategy               -->
 <!ENTITY % lcLearnStrat.content
                        "(%para.cnt;)*"
@@ -1139,12 +837,6 @@
 <!ATTLIST  lcLearnStrat %lcLearnStrat.attributes;>
 
 
-<!ENTITY % lcAssessment.attributes
-              "%univ-atts;
-               outputclass
-                          CDATA
-                                    #IMPLIED"
->
 <!--                    LONG NAME: Assessment plans                -->
 <!ENTITY % lcAssessment.content
                        "(%para.cnt;)*"
@@ -1159,12 +851,6 @@
 <!ATTLIST  lcAssessment %lcAssessment.attributes;>
 
 
-<!ENTITY % lcDelivery.attributes
-              "%univ-atts;
-               outputclass
-                          CDATA
-                                    #IMPLIED"
->
 <!--                    LONG NAME: Delivery method description     -->
 <!ENTITY % lcDelivery.content
                        "(%para.cnt;)*"
@@ -1179,15 +865,6 @@
 <!ATTLIST  lcDelivery %lcDelivery.attributes;>
 
 
-<!ENTITY % lcTechnical.attributes
-              "%univ-atts;
-               spectitle
-                          CDATA
-                                    #IMPLIED
-               outputclass
-                          CDATA
-                                    #IMPLIED"
->
 <!--                    LONG NAME: Technical requirements          -->
 <!ENTITY % lcTechnical.content
                        "((%title;)?,
@@ -1219,16 +896,6 @@
 <!ATTLIST  lcTechnical %lcTechnical.attributes;>
 
 
-<!ENTITY % lcLMS.attributes
-              "%display-atts;
-               spectitle
-                          CDATA
-                                    #IMPLIED
-               %univ-atts;
-               outputclass
-                          CDATA
-                                    #IMPLIED"
->
 <!--                    LONG NAME: Learning management system      -->
 <!ENTITY % lcLMS.content
                        "((%title;)?,
@@ -1248,16 +915,6 @@
 <!ATTLIST  lcLMS %lcLMS.attributes;>
 
 
-<!ENTITY % lcNoLMS.attributes
-              "%display-atts;
-               spectitle
-                          CDATA
-                                    #IMPLIED
-               %univ-atts;
-               outputclass
-                          CDATA
-                                    #IMPLIED"
->
 <!--                    LONG NAME: No Learning management system   -->
 <!ENTITY % lcNoLMS.content
                        "((%title;)?,
@@ -1277,16 +934,6 @@
 <!ATTLIST  lcNoLMS %lcNoLMS.attributes;>
 
 
-<!ENTITY % lcHandouts.attributes
-              "%display-atts;
-               spectitle
-                          CDATA
-                                    #IMPLIED
-               %univ-atts;
-               outputclass
-                          CDATA
-                                    #IMPLIED"
->
 <!--                    LONG NAME: Handouts                        -->
 <!ENTITY % lcHandouts.content
                        "((%title;)?,
@@ -1306,16 +953,6 @@
 <!ATTLIST  lcHandouts %lcHandouts.attributes;>
 
 
-<!ENTITY % lcClassroom.attributes
-              "%display-atts;
-               spectitle
-                          CDATA
-                                    #IMPLIED
-               %univ-atts;
-               outputclass
-                          CDATA
-                                    #IMPLIED"
->
 <!--                    LONG NAME: Classroom environment           -->
 <!ENTITY % lcClassroom.content
                        "((%title;)?,
@@ -1335,16 +972,6 @@
 <!ATTLIST  lcClassroom %lcClassroom.attributes;>
 
 
-<!ENTITY % lcOJT.attributes
-              "%display-atts;
-               spectitle
-                          CDATA
-                                    #IMPLIED
-               %univ-atts;
-               outputclass
-                          CDATA
-                                    #IMPLIED"
->
 <!--                    LONG NAME: On the job training             -->
 <!ENTITY % lcOJT.content
                        "((%title;)?,
@@ -1364,16 +991,6 @@
 <!ATTLIST  lcOJT %lcOJT.attributes;>
 
 
-<!ENTITY % lcConstraints.attributes
-              "%display-atts;
-               spectitle
-                          CDATA
-                                    #IMPLIED
-               %univ-atts;
-               outputclass
-                          CDATA
-                                    #IMPLIED"
->
 <!--                    LONG NAME: Constraints                     -->
 <!ENTITY % lcConstraints.content
                        "((%title;)?,
@@ -1393,16 +1010,6 @@
 <!ATTLIST  lcConstraints %lcConstraints.attributes;>
 
 
-<!ENTITY % lcW3C.attributes
-              "%display-atts;
-               spectitle
-                          CDATA
-                                    #IMPLIED
-               %univ-atts;
-               outputclass
-                          CDATA
-                                    #IMPLIED"
->
 <!--                    LONG NAME: Web standards requirements      -->
 <!ENTITY % lcW3C.content
                        "((%title;)?,
@@ -1422,16 +1029,6 @@
 <!ATTLIST  lcW3C %lcW3C.attributes;>
 
 
-<!ENTITY % lcPlayers.attributes
-              "%display-atts;
-               spectitle
-                          CDATA
-                                    #IMPLIED
-               %univ-atts;
-               outputclass
-                          CDATA
-                                    #IMPLIED"
->
 <!--                    LONG NAME: Players required                -->
 <!ENTITY % lcPlayers.content
                        "((%title;)?,
@@ -1451,16 +1048,6 @@
 <!ATTLIST  lcPlayers %lcPlayers.attributes;>
 
 
-<!ENTITY % lcGraphics.attributes
-              "%display-atts;
-               spectitle
-                          CDATA
-                                    #IMPLIED
-               %univ-atts;
-               outputclass
-                          CDATA
-                                    #IMPLIED"
->
 <!--                    LONG NAME: Graphics standards              -->
 <!ENTITY % lcGraphics.content
                        "((%title;)?,
@@ -1480,16 +1067,6 @@
 <!ATTLIST  lcGraphics %lcGraphics.attributes;>
 
 
-<!ENTITY % lcViewers.attributes
-              "%display-atts;
-               spectitle
-                          CDATA
-                                    #IMPLIED
-               %univ-atts;
-               outputclass
-                          CDATA
-                                    #IMPLIED"
->
 <!--                    LONG NAME: Viewers required                -->
 <!ENTITY % lcViewers.content
                        "((%title;)?,
@@ -1509,16 +1086,6 @@
 <!ATTLIST  lcViewers %lcViewers.attributes;>
 
 
-<!ENTITY % lcResolution.attributes
-              "%display-atts;
-               spectitle
-                          CDATA
-                                    #IMPLIED
-               %univ-atts;
-               outputclass
-                          CDATA
-                                    #IMPLIED"
->
 <!--                    LONG NAME: Screen resolution               -->
 <!ENTITY % lcResolution.content
                        "((%title;)?,
@@ -1538,16 +1105,6 @@
 <!ATTLIST  lcResolution %lcResolution.attributes;>
 
 
-<!ENTITY % lcFileSizeLimitations.attributes
-              "%display-atts;
-               spectitle
-                          CDATA
-                                    #IMPLIED
-               %univ-atts;
-               outputclass
-                          CDATA
-                                    #IMPLIED"
->
 <!--                    LONG NAME: File size limitations           -->
 <!ENTITY % lcFileSizeLimitations.content
                        "((%title;)?,
@@ -1567,16 +1124,6 @@
 <!ATTLIST  lcFileSizeLimitations %lcFileSizeLimitations.attributes;>
 
 
-<!ENTITY % lcDownloadTime.attributes
-              "%display-atts;
-               spectitle
-                          CDATA
-                                    #IMPLIED
-               %univ-atts;
-               outputclass
-                          CDATA
-                                    #IMPLIED"
->
 <!--                    LONG NAME: Maximum download time           -->
 <!ENTITY % lcDownloadTime.content
                        "((%title;)?,
@@ -1596,16 +1143,6 @@
 <!ATTLIST  lcDownloadTime %lcDownloadTime.attributes;>
 
 
-<!ENTITY % lcSecurity.attributes
-              "%display-atts;
-               spectitle
-                          CDATA
-                                    #IMPLIED
-               %univ-atts;
-               outputclass
-                          CDATA
-                                    #IMPLIED"
->
 <!--                    LONG NAME: Security requirements           -->
 <!ENTITY % lcSecurity.content
                        "((%title;)?,

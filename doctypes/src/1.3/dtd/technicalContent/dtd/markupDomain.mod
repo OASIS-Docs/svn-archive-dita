@@ -20,12 +20,6 @@
 <!--                    ELEMENT DECLARATIONS                       -->
 <!-- ============================================================= -->
 
-<!ENTITY % markupname.attributes
-              "%univ-atts;
-               outputclass
-                          CDATA
-                                    #IMPLIED"
->
 <!--                    LONG NAME: Markup name                     -->
 <!ENTITY % markupname.content
                        "(#PCDATA |

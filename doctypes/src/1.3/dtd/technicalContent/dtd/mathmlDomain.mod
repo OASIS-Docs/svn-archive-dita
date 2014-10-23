@@ -31,30 +31,6 @@
 <!--                    ELEMENT DECLARATIONS                       -->
 <!-- ============================================================= -->
 
-<!ENTITY % mathmlref.attributes
-              "href
-                          CDATA
-                                    #IMPLIED
-               keyref
-                          CDATA
-                                    #IMPLIED
-               type
-                          CDATA
-                                    #IMPLIED
-               format
-                          CDATA
-                                    'mml'
-               scope
-                          (external |
-                           local |
-                           peer |
-                           -dita-use-conref-target)
-                                    #IMPLIED
-               %univ-atts;
-               outputclass
-                          CDATA
-                                    #IMPLIED"
->
 <!--                    LONG NAME: MathML reference                -->
 <!ENTITY % mathmlref.content
                        "EMPTY"
@@ -87,12 +63,6 @@
 <!ATTLIST  mathmlref %mathmlref.attributes;>
 
 
-<!ENTITY % mathml.attributes
-              "%univ-atts;
-               outputclass
-                          CDATA
-                                    #IMPLIED"
->
 <!--                    LONG NAME: MathML container                -->
 <!ENTITY % mathml.content
                        "(m:math |

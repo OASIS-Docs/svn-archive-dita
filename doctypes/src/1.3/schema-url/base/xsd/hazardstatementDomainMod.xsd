@@ -98,6 +98,15 @@
          <xs:element ref="hazardstatement"/>
       </xs:choice>
    </xs:group>
+   <xs:group name="hazard.cnt">
+      <xs:sequence>
+         <xs:choice>
+            <xs:group ref="basic.ph"/>
+            <xs:group ref="sl"/>
+            <xs:group ref="simpletable"/>
+         </xs:choice>
+      </xs:sequence>
+   </xs:group>
    <xs:element name="hazardstatement">
       <xs:annotation>
          <xs:documentation>The &lt;hazardstatement&gt; element contains hazard warning information. It is based on the regulations of the ANSI Z535 and the ISO 3864 standards. It gives the author the
@@ -337,11 +346,7 @@
    </xs:complexType>
    <xs:group name="howtoavoid.content">
       <xs:sequence>
-         <xs:choice minOccurs="0" maxOccurs="unbounded">
-            <xs:group ref="basic.ph"/>
-            <xs:group ref="sl"/>
-            <xs:group ref="simpletable"/>
-         </xs:choice>
+         <xs:group ref="hazard.cnt" minOccurs="0" maxOccurs="unbounded"/>
       </xs:sequence>
    </xs:group>
    <xs:attributeGroup name="howtoavoid.attributes">

@@ -63,32 +63,11 @@
 <!--                    ELEMENT DECLARATIONS                       -->
 <!-- ============================================================= -->
 
-<!ENTITY % hazardstatement.attributes
-              "type
-                          (attention |
-                           caution |
-                           danger |
-                           fastpath |
-                           important |
-                           note |
-                           notice |
-                           other |
-                           remember |
-                           restriction |
-                           tip |
-                           warning |
-                           -dita-use-conref-target)
-                                    #IMPLIED
-               spectitle
-                          CDATA
-                                    #IMPLIED
-               othertype
-                          CDATA
-                                    #IMPLIED
-               %univ-atts;
-               outputclass
-                          CDATA
-                                    #IMPLIED"
+<!ENTITY % hazard.cnt
+              "#PCDATA |
+               %basic.ph; |
+               %sl; |
+               %simpletable;"
 >
 <!--                    LONG NAME: Hazard Statement                -->
 <!ENTITY % hazardstatement.content
@@ -126,49 +105,6 @@
 <!ATTLIST  hazardstatement %hazardstatement.attributes;>
 
 
-<!ENTITY % hazardsymbol.attributes
-              "href
-                          CDATA
-                                    #IMPLIED
-               scope
-                          (external |
-                           local |
-                           peer |
-                           -dita-use-conref-target)
-                                    #IMPLIED
-               keyref
-                          CDATA
-                                    #IMPLIED
-               longdescref
-                          CDATA
-                                    #IMPLIED
-               height
-                          NMTOKEN
-                                    #IMPLIED
-               width
-                          NMTOKEN
-                                    #IMPLIED
-               align
-                          CDATA
-                                    #IMPLIED
-               scale
-                          NMTOKEN
-                                    #IMPLIED
-               scalefit
-                          (yes |
-                           no |
-                           -dita-use-conref-target)
-                                    #IMPLIED
-               placement
-                          (break |
-                           inline |
-                           -dita-use-conref-target)
-                                    'inline'
-               %univ-atts;
-               outputclass
-                          CDATA
-                                    #IMPLIED"
->
 <!--                    LONG NAME: Hazard Symbol                   -->
 <!ENTITY % hazardsymbol.content
                        "((%alt;)?,
@@ -221,15 +157,6 @@
 <!ATTLIST  hazardsymbol %hazardsymbol.attributes;>
 
 
-<!ENTITY % messagepanel.attributes
-              "spectitle
-                          CDATA
-                                    #IMPLIED
-               %univ-atts;
-               outputclass
-                          CDATA
-                                    #IMPLIED"
->
 <!--                    LONG NAME: Hazard Message panel            -->
 <!ENTITY % messagepanel.content
                        "((%data; |
@@ -251,12 +178,6 @@
 <!ATTLIST  messagepanel %messagepanel.attributes;>
 
 
-<!ENTITY % typeofhazard.attributes
-              "%univ-atts;
-               outputclass
-                          CDATA
-                                    #IMPLIED"
->
 <!--                    LONG NAME: The Type of Hazard              -->
 <!ENTITY % typeofhazard.content
                        "(%words.cnt; |
@@ -273,12 +194,6 @@
 <!ATTLIST  typeofhazard %typeofhazard.attributes;>
 
 
-<!ENTITY % consequence.attributes
-              "%univ-atts;
-               outputclass
-                          CDATA
-                                    #IMPLIED"
->
 <!--                    LONG NAME: Consequences of not Avoiding the Hazard -->
 <!ENTITY % consequence.content
                        "(%words.cnt; |
@@ -295,18 +210,9 @@
 <!ATTLIST  consequence %consequence.attributes;>
 
 
-<!ENTITY % howtoavoid.attributes
-              "%univ-atts;
-               outputclass
-                          CDATA
-                                    #IMPLIED"
->
 <!--                    LONG NAME: How to Avoid the Hazard         -->
 <!ENTITY % howtoavoid.content
-                       "(#PCDATA |
-                         %basic.ph; |
-                         %sl; |
-                         %simpletable;)*"
+                       "(%hazard.cnt;)*"
 >
 <!ENTITY % howtoavoid.attributes
               "%univ-atts;

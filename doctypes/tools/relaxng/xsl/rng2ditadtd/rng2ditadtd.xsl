@@ -12,7 +12,7 @@
   xmlns:local="http://local-functions"
   exclude-result-prefixes="xs xd rng rnga relpath str ditaarch rngfunc local rng2ditadtd"
   version="2.0">
-
+  
   <xd:doc scope="stylesheet">
     <xd:desc>
       <xd:p>RNG to DITA DTD Converter</xd:p>
@@ -46,7 +46,7 @@
       rootDir to URI of the directory to process.</xd:p>
     </xd:desc>
   </xd:doc>
-
+  
   <xsl:include href="../lib/relpath_util.xsl" />
   <xsl:include href="../lib/rng2functions.xsl"/>
   <xsl:include href="../lib/rng2gatherModules.xsl"/>
@@ -56,7 +56,8 @@
   <xsl:include href="rng2ditashelldtd.xsl"/>
   <xsl:include href="rng2ditaent.xsl" />
   <xsl:include href="rng2ditamod.xsl" />
- 
+  <xsl:include href="rng2dtdOasisOverrides.xsl"/>  
+  
   <!-- When true, turn on generation of modules, otherwise, only generate
        shells.
     -->
@@ -439,6 +440,11 @@
       </xsl:result-document>
     </xsl:if>
     
+  </xsl:template>
+  
+  <xsl:template mode="#all" match="rng:define[@name = 'idElements']" priority="100">
+    <!-- This pattern is only relevant to RNG and RNC grammars. Suppress it in the DTDs
+      -->
   </xsl:template>
 
   <!-- ==============================

@@ -98,12 +98,6 @@
                            -dita-use-conref-target)
                                     #IMPLIED"
 >
-<!ENTITY % codeph.attributes
-              "%univ-atts;
-               outputclass
-                          CDATA
-                                    #IMPLIED"
->
 <!--                    LONG NAME: Code Phrase                     -->
 <!ENTITY % codeph.content
                        "(#PCDATA |
@@ -121,20 +115,6 @@
 <!ATTLIST  codeph %codeph.attributes;>
 
 
-<!ENTITY % codeblock.attributes
-              "%display-atts;
-               spectitle
-                          CDATA
-                                    #IMPLIED
-               xml:space
-                          (preserve)
-                                    #FIXED 
-                                    'preserve'
-               %univ-atts;
-               outputclass
-                          CDATA
-                                    #IMPLIED"
->
 <!--                    LONG NAME: Code Block                      -->
 <!ENTITY % codeblock.content
                        "(#PCDATA |
@@ -162,30 +142,6 @@
 <!ATTLIST  codeblock %codeblock.attributes;>
 
 
-<!ENTITY % coderef.attributes
-              "href
-                          CDATA
-                                    #IMPLIED
-               keyref
-                          CDATA
-                                    #IMPLIED
-               type
-                          CDATA
-                                    #IMPLIED
-               format
-                          CDATA
-                                    #IMPLIED
-               scope
-                          (external |
-                           local |
-                           peer |
-                           -dita-use-conref-target)
-                                    #IMPLIED
-               %univ-atts;
-               outputclass
-                          CDATA
-                                    #IMPLIED"
->
 <!--                    LONG NAME: Literal code reference          -->
 <!ENTITY % coderef.content
                        "EMPTY"
@@ -218,15 +174,6 @@
 <!ATTLIST  coderef %coderef.attributes;>
 
 
-<!ENTITY % option.attributes
-              "keyref
-                          CDATA
-                                    #IMPLIED
-               %univ-atts;
-               outputclass
-                          CDATA
-                                    #IMPLIED"
->
 <!--                    LONG NAME: Option                          -->
 <!ENTITY % option.content
                        "(#PCDATA |
@@ -245,18 +192,6 @@
 <!ATTLIST  option %option.attributes;>
 
 
-<!ENTITY % var.attributes
-              "importance
-                          (default |
-                           optional |
-                           required |
-                           -dita-use-conref-target)
-                                    #IMPLIED
-               %univ-atts-no-importance;
-               outputclass
-                          CDATA
-                                    #IMPLIED"
->
 <!--                    LONG NAME: Variable                        -->
 <!ENTITY % var.content
                        "(%words.cnt;)*"
@@ -277,15 +212,6 @@
 <!ATTLIST  var %var.attributes;>
 
 
-<!ENTITY % parmname.attributes
-              "keyref
-                          CDATA
-                                    #IMPLIED
-               %univ-atts;
-               outputclass
-                          CDATA
-                                    #IMPLIED"
->
 <!--                    LONG NAME: Parameter Name                  -->
 <!ENTITY % parmname.content
                        "(#PCDATA |
@@ -304,12 +230,6 @@
 <!ATTLIST  parmname %parmname.attributes;>
 
 
-<!ENTITY % synph.attributes
-              "%univ-atts;
-               outputclass
-                          CDATA
-                                    #IMPLIED"
->
 <!--                    LONG NAME: Syntax Phrase                   -->
 <!ENTITY % synph.content
                        "(#PCDATA |
@@ -334,18 +254,6 @@
 <!ATTLIST  synph %synph.attributes;>
 
 
-<!ENTITY % oper.attributes
-              "importance
-                          (default |
-                           optional |
-                           required |
-                           -dita-use-conref-target)
-                                    #IMPLIED
-               %univ-atts-no-importance;
-               outputclass
-                          CDATA
-                                    #IMPLIED"
->
 <!--                    LONG NAME: Operator                        -->
 <!ENTITY % oper.content
                        "(%words.cnt;)*"
@@ -366,17 +274,6 @@
 <!ATTLIST  oper %oper.attributes;>
 
 
-<!ENTITY % delim.attributes
-              "importance
-                          (optional |
-                           required |
-                           -dita-use-conref-target)
-                                    #IMPLIED
-               %univ-atts-no-importance;
-               outputclass
-                          CDATA
-                                    #IMPLIED"
->
 <!--                    LONG NAME: Delimiter                       -->
 <!ENTITY % delim.content
                        "(%words.cnt;)*"
@@ -396,17 +293,6 @@
 <!ATTLIST  delim %delim.attributes;>
 
 
-<!ENTITY % sep.attributes
-              "importance
-                          (optional |
-                           required |
-                           -dita-use-conref-target)
-                                    #IMPLIED
-               %univ-atts-no-importance;
-               outputclass
-                          CDATA
-                                    #IMPLIED"
->
 <!--                    LONG NAME: Separator                       -->
 <!ENTITY % sep.content
                        "(%words.cnt;)*"
@@ -426,15 +312,6 @@
 <!ATTLIST  sep %sep.attributes;>
 
 
-<!ENTITY % apiname.attributes
-              "keyref
-                          CDATA
-                                    #IMPLIED
-               %univ-atts;
-               outputclass
-                          CDATA
-                                    #IMPLIED"
->
 <!--                    LONG NAME: API Name                        -->
 <!ENTITY % apiname.content
                        "(#PCDATA |
@@ -453,20 +330,6 @@
 <!ATTLIST  apiname %apiname.attributes;>
 
 
-<!ENTITY % parml.attributes
-              "compact
-                          (yes |
-                           no |
-                           -dita-use-conref-target)
-                                    #IMPLIED
-               spectitle
-                          CDATA
-                                    #IMPLIED
-               %univ-atts;
-               outputclass
-                          CDATA
-                                    #IMPLIED"
->
 <!--                    LONG NAME: Parameter List                  -->
 <!ENTITY % parml.content
                        "(%plentry;)+"
@@ -489,12 +352,6 @@
 <!ATTLIST  parml %parml.attributes;>
 
 
-<!ENTITY % plentry.attributes
-              "%univ-atts;
-               outputclass
-                          CDATA
-                                    #IMPLIED"
->
 <!--                    LONG NAME: Parameter List Entry            -->
 <!ENTITY % plentry.content
                        "((%pt;)+,
@@ -510,15 +367,6 @@
 <!ATTLIST  plentry %plentry.attributes;>
 
 
-<!ENTITY % pt.attributes
-              "keyref
-                          CDATA
-                                    #IMPLIED
-               %univ-atts;
-               outputclass
-                          CDATA
-                                    #IMPLIED"
->
 <!--                    LONG NAME: Parameter Term                  -->
 <!ENTITY % pt.content
                        "(%term.cnt;)*"
@@ -536,12 +384,6 @@
 <!ATTLIST  pt %pt.attributes;>
 
 
-<!ENTITY % pd.attributes
-              "%univ-atts;
-               outputclass
-                          CDATA
-                                    #IMPLIED"
->
 <!--                    LONG NAME: Parameter Description           -->
 <!ENTITY % pd.content
                        "(%defn.cnt;)*"
@@ -556,13 +398,6 @@
 <!ATTLIST  pd %pd.attributes;>
 
 
-<!ENTITY % syntaxdiagram.attributes
-              "%display-atts;
-               %univ-atts;
-               outputclass
-                          CDATA
-                                    #IMPLIED"
->
 <!--                    LONG NAME: Syntax Diagram                  -->
 <!ENTITY % syntaxdiagram.content
                        "((%title;)?,
@@ -586,12 +421,6 @@
 <!ATTLIST  syntaxdiagram %syntaxdiagram.attributes;>
 
 
-<!ENTITY % synblk.attributes
-              "%univ-atts;
-               outputclass
-                          CDATA
-                                    #IMPLIED"
->
 <!--                    LONG NAME: Syntax Block                    -->
 <!ENTITY % synblk.content
                        "((%title;)?,
@@ -613,18 +442,6 @@
 <!ATTLIST  synblk %synblk.attributes;>
 
 
-<!ENTITY % groupseq.attributes
-              "importance
-                          (default |
-                           required |
-                           optional |
-                           -dita-use-conref-target)
-                                    #IMPLIED
-               %univ-atts-no-importance;
-               outputclass
-                          CDATA
-                                    #IMPLIED"
->
 <!--                    LONG NAME: Sequence Group                  -->
 <!ENTITY % groupseq.content
                        "((%title;)?,
@@ -657,18 +474,6 @@
 <!ATTLIST  groupseq %groupseq.attributes;>
 
 
-<!ENTITY % groupchoice.attributes
-              "importance
-                          (default |
-                           required |
-                           optional |
-                           -dita-use-conref-target)
-                                    #IMPLIED
-               %univ-atts-no-importance;
-               outputclass
-                          CDATA
-                                    #IMPLIED"
->
 <!--                    LONG NAME: Choice Group                    -->
 <!ENTITY % groupchoice.content
                        "((%title;)?,
@@ -701,18 +506,6 @@
 <!ATTLIST  groupchoice %groupchoice.attributes;>
 
 
-<!ENTITY % groupcomp.attributes
-              "importance
-                          (default |
-                           required |
-                           optional |
-                           -dita-use-conref-target)
-                                    #IMPLIED
-               %univ-atts-no-importance;
-               outputclass
-                          CDATA
-                                    #IMPLIED"
->
 <!--                    LONG NAME: Composite group                 -->
 <!ENTITY % groupcomp.content
                        "((%title;)?,
@@ -745,12 +538,6 @@
 <!ATTLIST  groupcomp %groupcomp.attributes;>
 
 
-<!ENTITY % fragment.attributes
-              "%univ-atts;
-               outputclass
-                          CDATA
-                                    #IMPLIED"
->
 <!--                    LONG NAME: Fragment                        -->
 <!ENTITY % fragment.content
                        "((%title;)?,
@@ -771,20 +558,6 @@
 <!ATTLIST  fragment %fragment.attributes;>
 
 
-<!ENTITY % fragref.attributes
-              "href
-                          CDATA
-                                    #IMPLIED
-               importance
-                          (optional |
-                           required |
-                           -dita-use-conref-target)
-                                    #IMPLIED
-               %univ-atts-no-importance;
-               outputclass
-                          CDATA
-                                    #IMPLIED"
->
 <!--                    LONG NAME: Fragment Reference              -->
 <!ENTITY % fragref.content
                        "(%xrefph.cnt;)*"
@@ -807,15 +580,6 @@
 <!ATTLIST  fragref %fragref.attributes;>
 
 
-<!ENTITY % synnote.attributes
-              "callout
-                          CDATA
-                                    #IMPLIED
-               %univ-atts;
-               outputclass
-                          CDATA
-                                    #IMPLIED"
->
 <!--                    LONG NAME: Syntax Diagram Note             -->
 <!ENTITY % synnote.content
                        "(#PCDATA |
@@ -834,15 +598,6 @@
 <!ATTLIST  synnote %synnote.attributes;>
 
 
-<!ENTITY % synnoteref.attributes
-              "href
-                          CDATA
-                                    #IMPLIED
-               %univ-atts;
-               outputclass
-                          CDATA
-                                    #IMPLIED"
->
 <!--                    LONG NAME: Syntax Note Reference           -->
 <!ENTITY % synnoteref.content
                        "EMPTY"
@@ -860,17 +615,6 @@
 <!ATTLIST  synnoteref %synnoteref.attributes;>
 
 
-<!ENTITY % repsep.attributes
-              "importance
-                          (optional |
-                           required |
-                           -dita-use-conref-target)
-                                    #IMPLIED
-               %univ-atts-no-importance;
-               outputclass
-                          CDATA
-                                    #IMPLIED"
->
 <!--                    LONG NAME: Repeat Separator                -->
 <!ENTITY % repsep.content
                        "(%words.cnt;)*"
@@ -890,21 +634,6 @@
 <!ATTLIST  repsep %repsep.attributes;>
 
 
-<!ENTITY % kwd.attributes
-              "keyref
-                          CDATA
-                                    #IMPLIED
-               importance
-                          (default |
-                           required |
-                           optional |
-                           -dita-use-conref-target)
-                                    #IMPLIED
-               %univ-atts-no-importance;
-               outputclass
-                          CDATA
-                                    #IMPLIED"
->
 <!--                    LONG NAME: Syntax Keyword                  -->
 <!ENTITY % kwd.content
                        "(#PCDATA |

@@ -27,12 +27,6 @@
 <!--                    ELEMENT DECLARATIONS                       -->
 <!-- ============================================================= -->
 
-<!ENTITY % numcharref.attributes
-              "%univ-atts;
-               outputclass
-                          CDATA
-                                    #IMPLIED"
->
 <!--                    LONG NAME: Numeric character reference (&#10;, &#x0a;) -->
 <!ENTITY % numcharref.content
                        "(#PCDATA |
@@ -50,12 +44,6 @@
 <!ATTLIST  numcharref %numcharref.attributes;>
 
 
-<!ENTITY % parameterentity.attributes
-              "%univ-atts;
-               outputclass
-                          CDATA
-                                    #IMPLIED"
->
 <!--                    LONG NAME: Parameter entity reference (%p.content;) -->
 <!ENTITY % parameterentity.content
                        "(#PCDATA |
@@ -73,12 +61,6 @@
 <!ATTLIST  parameterentity %parameterentity.attributes;>
 
 
-<!ENTITY % textentity.attributes
-              "%univ-atts;
-               outputclass
-                          CDATA
-                                    #IMPLIED"
->
 <!--                    LONG NAME: Text entity (&prodname;)        -->
 <!ENTITY % textentity.content
                        "(#PCDATA |
@@ -96,12 +78,6 @@
 <!ATTLIST  textentity %textentity.attributes;>
 
 
-<!ENTITY % xmlatt.attributes
-              "%univ-atts;
-               outputclass
-                          CDATA
-                                    #IMPLIED"
->
 <!--                    LONG NAME: XML attribute                   -->
 <!ENTITY % xmlatt.content
                        "(#PCDATA |
@@ -119,12 +95,6 @@
 <!ATTLIST  xmlatt %xmlatt.attributes;>
 
 
-<!ENTITY % xmlelement.attributes
-              "%univ-atts;
-               outputclass
-                          CDATA
-                                    #IMPLIED"
->
 <!--                    LONG NAME: XML element                     -->
 <!ENTITY % xmlelement.content
                        "(#PCDATA |
@@ -142,12 +112,6 @@
 <!ATTLIST  xmlelement %xmlelement.attributes;>
 
 
-<!ENTITY % xmlnsname.attributes
-              "%univ-atts;
-               outputclass
-                          CDATA
-                                    #IMPLIED"
->
 <!--                    LONG NAME: XML namespace name (aka "namespace URI") -->
 <!ENTITY % xmlnsname.content
                        "(#PCDATA |
@@ -165,12 +129,6 @@
 <!ATTLIST  xmlnsname %xmlnsname.attributes;>
 
 
-<!ENTITY % xmlpi.attributes
-              "%univ-atts;
-               outputclass
-                          CDATA
-                                    #IMPLIED"
->
 <!--                    LONG NAME: XML processing instruction (PI) -->
 <!ENTITY % xmlpi.content
                        "(#PCDATA |

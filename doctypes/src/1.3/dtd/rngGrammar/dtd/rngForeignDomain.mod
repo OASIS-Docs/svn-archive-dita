@@ -17,12 +17,6 @@
 <!--                    ELEMENT DECLARATIONS                       -->
 <!-- ============================================================= -->
 
-<!ENTITY % rng_grammar.attributes
-              "%univ-atts;
-               outputclass
-                          CDATA
-                                    #IMPLIED"
->
 <!--                    LONG NAME: RELAX NG grammar                -->
 <!ENTITY % rng_grammar.content
                        "(rng:element rng:attribute  |

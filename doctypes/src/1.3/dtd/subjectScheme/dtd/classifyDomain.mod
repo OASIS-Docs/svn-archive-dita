@@ -56,52 +56,6 @@
 <!--                    ELEMENT DECLARATIONS                       -->
 <!-- ============================================================= -->
 
-<!ENTITY % topicsubject.attributes
-              "navtitle
-                          CDATA
-                                    #IMPLIED
-               href
-                          CDATA
-                                    #IMPLIED
-               keyref
-                          CDATA
-                                    #IMPLIED
-               keys
-                          CDATA
-                                    #IMPLIED
-               query
-                          CDATA
-                                    #IMPLIED
-               type
-                          CDATA
-                                    #IMPLIED
-               cascade
-                          CDATA
-                                    #IMPLIED
-               processing-role
-                          (normal |
-                           resource-only |
-                           -dita-use-conref-target)
-                                    'resource-only'
-               scope
-                          (external |
-                           local |
-                           peer |
-                           -dita-use-conref-target)
-                                    #IMPLIED
-               format
-                          CDATA
-                                    #IMPLIED
-               toc
-                          (no |
-                           yes |
-                           -dita-use-conref-target)
-                                    'no'
-               outputclass
-                          CDATA
-                                    #IMPLIED
-               %univ-atts;"
->
 <!--                    LONG NAME: Topic Subject                   -->
 <!ENTITY % topicsubject.content
                        "((%topicmeta;)?,
@@ -159,66 +113,6 @@
 <!ATTLIST  topicsubject %topicsubject.attributes;>
 
 
-<!ENTITY % topicapply.attributes
-              "navtitle
-                          CDATA
-                                    #IMPLIED
-               href
-                          CDATA
-                                    #IMPLIED
-               keyref
-                          CDATA
-                                    #IMPLIED
-               keys
-                          CDATA
-                                    #IMPLIED
-               query
-                          CDATA
-                                    #IMPLIED
-               collection-type
-                          (choice |
-                           family |
-                           sequence |
-                           unordered |
-                           -dita-use-conref-target)
-                                    #IMPLIED
-               type
-                          CDATA
-                                    #IMPLIED
-               cascade
-                          CDATA
-                                    #IMPLIED
-               processing-role
-                          (normal |
-                           resource-only |
-                           -dita-use-conref-target)
-                                    'resource-only'
-               scope
-                          (external |
-                           local |
-                           peer |
-                           -dita-use-conref-target)
-                                    #IMPLIED
-               format
-                          CDATA
-                                    #IMPLIED
-               linking
-                          (none |
-                           normal |
-                           sourceonly |
-                           targetonly |
-                           -dita-use-conref-target)
-                                    #IMPLIED
-               toc
-                          (no |
-                           yes |
-                           -dita-use-conref-target)
-                                    'no'
-               outputclass
-                          CDATA
-                                    #IMPLIED
-               %univ-atts;"
->
 <!--                    LONG NAME: Topic Apply                     -->
 <!ENTITY % topicapply.content
                        "((%topicmeta;)?,
@@ -290,66 +184,6 @@
 <!ATTLIST  topicapply %topicapply.attributes;>
 
 
-<!ENTITY % subjectref.attributes
-              "navtitle
-                          CDATA
-                                    #IMPLIED
-               href
-                          CDATA
-                                    #IMPLIED
-               keyref
-                          CDATA
-                                    #IMPLIED
-               keys
-                          CDATA
-                                    #IMPLIED
-               query
-                          CDATA
-                                    #IMPLIED
-               collection-type
-                          (choice |
-                           family |
-                           sequence |
-                           unordered |
-                           -dita-use-conref-target)
-                                    #IMPLIED
-               type
-                          CDATA
-                                    #IMPLIED
-               cascade
-                          CDATA
-                                    #IMPLIED
-               processing-role
-                          (normal |
-                           resource-only |
-                           -dita-use-conref-target)
-                                    'resource-only'
-               scope
-                          (external |
-                           local |
-                           peer |
-                           -dita-use-conref-target)
-                                    #IMPLIED
-               format
-                          CDATA
-                                    #IMPLIED
-               linking
-                          (none |
-                           normal |
-                           sourceonly |
-                           targetonly |
-                           -dita-use-conref-target)
-                                    #IMPLIED
-               toc
-                          (no |
-                           yes |
-                           -dita-use-conref-target)
-                                    'no'
-               outputclass
-                          CDATA
-                                    #IMPLIED
-               %univ-atts;"
->
 <!--                    LONG NAME: Subject Reference               -->
 <!ENTITY % subjectref.content
                        "((%topicmeta;)?,
@@ -419,13 +253,6 @@
 <!ATTLIST  subjectref %subjectref.attributes;>
 
 
-<!ENTITY % topicSubjectTable.attributes
-              "%topicref-atts-no-toc;
-               outputclass
-                          CDATA
-                                    #IMPLIED
-               %univ-atts;"
->
 <!--                    LONG NAME: Topic Subject Relationship Table -->
 <!ENTITY % topicSubjectTable.content
                        "((%title;)?,
@@ -444,9 +271,6 @@
 <!ATTLIST  topicSubjectTable %topicSubjectTable.attributes;>
 
 
-<!ENTITY % topicSubjectHeader.attributes
-              "%univ-atts;"
->
 <!--                    LONG NAME: Topic Subject Table Header      -->
 <!ENTITY % topicSubjectHeader.content
                        "((%topicCell;),
@@ -459,9 +283,6 @@
 <!ATTLIST  topicSubjectHeader %topicSubjectHeader.attributes;>
 
 
-<!ENTITY % topicSubjectRow.attributes
-              "%univ-atts;"
->
 <!--                    LONG NAME: Topic Subject Table Row         -->
 <!ENTITY % topicSubjectRow.content
                        "((%topicCell;),
@@ -474,10 +295,6 @@
 <!ATTLIST  topicSubjectRow %topicSubjectRow.attributes;>
 
 
-<!ENTITY % topicCell.attributes
-              "%univ-atts;
-               %topicref-atts;"
->
 <!--                    LONG NAME: Topic Subject Table Cell        -->
 <!ENTITY % topicCell.content
                        "(%data.elements.incl; |
@@ -491,10 +308,6 @@
 <!ATTLIST  topicCell %topicCell.attributes;>
 
 
-<!ENTITY % subjectCell.attributes
-              "%univ-atts;
-               %topicref-atts;"
->
 <!--                    LONG NAME: Topic Subject Cell              -->
 <!ENTITY % subjectCell.content
                        "(%data.elements.incl; |

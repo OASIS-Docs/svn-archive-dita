@@ -57,22 +57,6 @@
 <!--                    ELEMENT DECLARATIONS                       -->
 <!-- ============================================================= -->
 
-<!ENTITY % topichead.attributes
-              "navtitle
-                          CDATA
-                                    #IMPLIED
-               outputclass
-                          CDATA
-                                    #IMPLIED
-               keys
-                          CDATA
-                                    #IMPLIED
-               copy-to
-                          CDATA
-                                    #IMPLIED
-               %topicref-atts;
-               %univ-atts;"
->
 <!--                    LONG NAME: Topichead                       -->
 <!ENTITY % topichead.content
                        "((%topicmeta;)?,
@@ -101,13 +85,6 @@
 <!ATTLIST  topichead %topichead.attributes;>
 
 
-<!ENTITY % topicgroup.attributes
-              "outputclass
-                          CDATA
-                                    #IMPLIED
-               %topicref-atts;
-               %univ-atts;"
->
 <!--                    LONG NAME: Topicgroup                      -->
 <!ENTITY % topicgroup.content
                        "((%topicmeta;)?,
@@ -127,85 +104,6 @@
 <!ATTLIST  topicgroup %topicgroup.attributes;>
 
 
-<!ENTITY % anchorref.attributes
-              "navtitle
-                          CDATA
-                                    #IMPLIED
-               href
-                          CDATA
-                                    #IMPLIED
-               keyref
-                          CDATA
-                                    #IMPLIED
-               keys
-                          CDATA
-                                    #IMPLIED
-               query
-                          CDATA
-                                    #IMPLIED
-               copy-to
-                          CDATA
-                                    #IMPLIED
-               outputclass
-                          CDATA
-                                    #IMPLIED
-               collection-type
-                          (choice |
-                           family |
-                           sequence |
-                           unordered |
-                           -dita-use-conref-target)
-                                    #IMPLIED
-               processing-role
-                          (normal |
-                           resource-only |
-                           -dita-use-conref-target)
-                                    #IMPLIED
-               type
-                          CDATA
-                                    'anchor'
-               scope
-                          (external |
-                           local |
-                           peer |
-                           -dita-use-conref-target)
-                                    #IMPLIED
-               locktitle
-                          (no |
-                           yes |
-                           -dita-use-conref-target)
-                                    #IMPLIED
-               format
-                          CDATA
-                                    'ditamap'
-               linking
-                          (none |
-                           normal |
-                           sourceonly |
-                           targetonly |
-                           -dita-use-conref-target)
-                                    #IMPLIED
-               toc
-                          (no |
-                           yes |
-                           -dita-use-conref-target)
-                                    #IMPLIED
-               print
-                          (no |
-                           printonly |
-                           yes |
-                           -dita-use-conref-target)
-                                    #IMPLIED
-               search
-                          (no |
-                           yes |
-                           -dita-use-conref-target)
-                                    #IMPLIED
-               chunk
-                          CDATA
-                                    'to-navigation'
-               %univ-atts;"
->
 <!--                    LONG NAME: Anchorref                       -->
 <!ENTITY % anchorref.content
                        "((%topicmeta;)?,
@@ -295,34 +193,6 @@
 <!ATTLIST  anchorref %anchorref.attributes;>
 
 
-<!ENTITY % mapref.attributes
-              "navtitle
-                          CDATA
-                                    #IMPLIED
-               href
-                          CDATA
-                                    #IMPLIED
-               keyref
-                          CDATA
-                                    #IMPLIED
-               keys
-                          CDATA
-                                    #IMPLIED
-               query
-                          CDATA
-                                    #IMPLIED
-               copy-to
-                          CDATA
-                                    #IMPLIED
-               outputclass
-                          CDATA
-                                    #IMPLIED
-               format
-                          CDATA
-                                    'ditamap'
-               %topicref-atts-without-format;
-               %univ-atts;"
->
 <!--                    LONG NAME: Map reference                   -->
 <!ENTITY % mapref.content
                        "((%topicmeta;)?,
@@ -360,90 +230,6 @@
 <!ATTLIST  mapref %mapref.attributes;>
 
 
-<!ENTITY % topicset.attributes
-              "navtitle
-                          CDATA
-                                    #IMPLIED
-               href
-                          CDATA
-                                    #IMPLIED
-               keyref
-                          CDATA
-                                    #IMPLIED
-               keys
-                          CDATA
-                                    #IMPLIED
-               query
-                          CDATA
-                                    #IMPLIED
-               copy-to
-                          CDATA
-                                    #IMPLIED
-               outputclass
-                          CDATA
-                                    #IMPLIED
-               collection-type
-                          (choice |
-                           family |
-                           sequence |
-                           unordered |
-                           -dita-use-conref-target)
-                                    #IMPLIED
-               processing-role
-                          (normal |
-                           resource-only |
-                           -dita-use-conref-target)
-                                    #IMPLIED
-               type
-                          CDATA
-                                    #IMPLIED
-               scope
-                          (external |
-                           local |
-                           peer |
-                           -dita-use-conref-target)
-                                    #IMPLIED
-               locktitle
-                          (no |
-                           yes |
-                           -dita-use-conref-target)
-                                    #IMPLIED
-               format
-                          CDATA
-                                    #IMPLIED
-               linking
-                          (none |
-                           normal |
-                           sourceonly |
-                           targetonly |
-                           -dita-use-conref-target)
-                                    #IMPLIED
-               toc
-                          (no |
-                           yes |
-                           -dita-use-conref-target)
-                                    #IMPLIED
-               print
-                          (no |
-                           printonly |
-                           yes |
-                           -dita-use-conref-target)
-                                    #IMPLIED
-               search
-                          (no |
-                           yes |
-                           -dita-use-conref-target)
-                                    #IMPLIED
-               chunk
-                          CDATA
-                                    'to-navigation'
-               id
-                          NMTOKEN
-                                    #REQUIRED
-               %conref-atts;
-               %select-atts;
-               %localization-atts;"
->
 <!--                    LONG NAME: Topicset                        -->
 <!ENTITY % topicset.content
                        "((%topicmeta;)?,
@@ -540,85 +326,6 @@
 <!ATTLIST  topicset %topicset.attributes;>
 
 
-<!ENTITY % topicsetref.attributes
-              "navtitle
-                          CDATA
-                                    #IMPLIED
-               href
-                          CDATA
-                                    #IMPLIED
-               keyref
-                          CDATA
-                                    #IMPLIED
-               keys
-                          CDATA
-                                    #IMPLIED
-               query
-                          CDATA
-                                    #IMPLIED
-               copy-to
-                          CDATA
-                                    #IMPLIED
-               outputclass
-                          CDATA
-                                    #IMPLIED
-               collection-type
-                          (choice |
-                           family |
-                           sequence |
-                           unordered |
-                           -dita-use-conref-target)
-                                    #IMPLIED
-               processing-role
-                          (normal |
-                           resource-only |
-                           -dita-use-conref-target)
-                                    #IMPLIED
-               type
-                          CDATA
-                                    'topicset'
-               scope
-                          (external |
-                           local |
-                           peer |
-                           -dita-use-conref-target)
-                                    #IMPLIED
-               locktitle
-                          (no |
-                           yes |
-                           -dita-use-conref-target)
-                                    #IMPLIED
-               format
-                          CDATA
-                                    'ditamap'
-               linking
-                          (none |
-                           normal |
-                           sourceonly |
-                           targetonly |
-                           -dita-use-conref-target)
-                                    #IMPLIED
-               toc
-                          (no |
-                           yes |
-                           -dita-use-conref-target)
-                                    #IMPLIED
-               print
-                          (no |
-                           printonly |
-                           yes |
-                           -dita-use-conref-target)
-                                    #IMPLIED
-               search
-                          (no |
-                           yes |
-                           -dita-use-conref-target)
-                                    #IMPLIED
-               chunk
-                          CDATA
-                                    #IMPLIED
-               %univ-atts;"
->
 <!--                    LONG NAME: Topicsetref                     -->
 <!ENTITY % topicsetref.content
                        "((%topicmeta;)?,
@@ -708,85 +415,6 @@
 <!ATTLIST  topicsetref %topicsetref.attributes;>
 
 
-<!ENTITY % keydef.attributes
-              "navtitle
-                          CDATA
-                                    #IMPLIED
-               href
-                          CDATA
-                                    #IMPLIED
-               keyref
-                          CDATA
-                                    #IMPLIED
-               keys
-                          CDATA
-                                    #REQUIRED
-               query
-                          CDATA
-                                    #IMPLIED
-               copy-to
-                          CDATA
-                                    #IMPLIED
-               outputclass
-                          CDATA
-                                    #IMPLIED
-               collection-type
-                          (choice |
-                           family |
-                           sequence |
-                           unordered |
-                           -dita-use-conref-target)
-                                    #IMPLIED
-               processing-role
-                          (normal |
-                           resource-only |
-                           -dita-use-conref-target)
-                                    'resource-only'
-               type
-                          CDATA
-                                    #IMPLIED
-               scope
-                          (external |
-                           local |
-                           peer |
-                           -dita-use-conref-target)
-                                    #IMPLIED
-               locktitle
-                          (no |
-                           yes |
-                           -dita-use-conref-target)
-                                    #IMPLIED
-               format
-                          CDATA
-                                    #IMPLIED
-               linking
-                          (none |
-                           normal |
-                           sourceonly |
-                           targetonly |
-                           -dita-use-conref-target)
-                                    #IMPLIED
-               toc
-                          (no |
-                           yes |
-                           -dita-use-conref-target)
-                                    #IMPLIED
-               print
-                          (no |
-                           printonly |
-                           yes |
-                           -dita-use-conref-target)
-                                    #IMPLIED
-               search
-                          (no |
-                           yes |
-                           -dita-use-conref-target)
-                                    #IMPLIED
-               chunk
-                          CDATA
-                                    #IMPLIED
-               %univ-atts;"
->
 <!--                    LONG NAME: Keydef                          -->
 <!ENTITY % keydef.content
                        "((%topicmeta;)?,

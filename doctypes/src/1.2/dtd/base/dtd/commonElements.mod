@@ -63,7 +63,7 @@
 
 
 <!ENTITY % commonDefns
-  SYSTEM          "commonElements.ent" 
+  PUBLIC "-//OASIS//ENTITIES DITA 1.2 Common Elements//EN"          "commonElements.ent" 
 >%commonDefns;
 
 <!-- ============================================================= -->
@@ -369,9 +369,6 @@
                %ph; |
                %title;"
 >
-<!ENTITY % idElements
-              ""
->
 <!ENTITY % display-atts
               "scale
                           (50 |
@@ -535,30 +532,6 @@
                           CDATA
                                     #IMPLIED"
 >
-<!ENTITY % data-about.attributes
-              "%univ-atts;
-               href
-                          CDATA
-                                    #IMPLIED
-               keyref
-                          CDATA
-                                    #IMPLIED
-               format
-                          CDATA
-                                    #IMPLIED
-               type
-                          CDATA
-                                    #IMPLIED
-               scope
-                          (external |
-                           local |
-                           peer |
-                           -dita-use-conref-target)
-                                    #IMPLIED
-               outputclass
-                          CDATA
-                                    #IMPLIED"
->
 <!--                    LONG NAME: Data About                      -->
 <!ENTITY % data-about.content
                        "((%data;),
@@ -626,9 +599,6 @@
                           CDATA
                                     #IMPLIED"
 >
-<!ENTITY % data.attributes
-              "%data-element-atts;"
->
 <!--                    LONG NAME: Data                            -->
 <!ENTITY % data.content
                        "(%data.cnt;)*"
@@ -640,12 +610,6 @@
 <!ATTLIST  data %data.attributes;>
 
 
-<!ENTITY % unknown.attributes
-              "%univ-atts;
-               outputclass
-                          CDATA
-                                    #IMPLIED"
->
 <!--                    LONG NAME: Unknown                         -->
 <!ENTITY % unknown.content
                        "ANY "
@@ -660,12 +624,6 @@
 <!ATTLIST  unknown %unknown.attributes;>
 
 
-<!ENTITY % foreign.attributes
-              "%univ-atts;
-               outputclass
-                          CDATA
-                                    #IMPLIED"
->
 <!--                    LONG NAME: Foreign                         -->
 <!ENTITY % foreign.content
                        "ANY "
@@ -680,17 +638,6 @@
 <!ATTLIST  foreign %foreign.attributes;>
 
 
-<!ENTITY % title.attributes
-              "%id-atts;
-               %localization-atts;
-               base
-                          CDATA
-                                    #IMPLIED
-               %base-attribute-extensions;
-               outputclass
-                          CDATA
-                                    #IMPLIED"
->
 <!--                    LONG NAME: Title                           -->
 <!ENTITY % title.content
                        "(%title.cnt;)*"
@@ -710,9 +657,6 @@
 <!ATTLIST  title %title.attributes;>
 
 
-<!ENTITY % navtitle.attributes
-              "%univ-atts;"
->
 <!--                    LONG NAME: Navigation Title                -->
 <!ENTITY % navtitle.content
                        "(%words.cnt; |
@@ -725,12 +669,6 @@
 <!ATTLIST  navtitle %navtitle.attributes;>
 
 
-<!ENTITY % desc.attributes
-              "%univ-atts;
-               outputclass
-                          CDATA
-                                    #IMPLIED"
->
 <!--                    LONG NAME: Description                     -->
 <!ENTITY % desc.content
                        "(%desc.cnt;)*"
@@ -745,12 +683,6 @@
 <!ATTLIST  desc %desc.attributes;>
 
 
-<!ENTITY % p.attributes
-              "%univ-atts;
-               outputclass
-                          CDATA
-                                    #IMPLIED"
->
 <!--                    LONG NAME: Paragraph                       -->
 <!ENTITY % p.content
                        "(%para.cnt;)*"
@@ -765,33 +697,6 @@
 <!ATTLIST  p %p.attributes;>
 
 
-<!ENTITY % note.attributes
-              "type
-                          (attention |
-                           caution |
-                           danger |
-                           fastpath |
-                           important |
-                           note |
-                           notice |
-                           other |
-                           remember |
-                           restriction |
-                           tip |
-                           warning |
-                           -dita-use-conref-target)
-                                    #IMPLIED
-               spectitle
-                          CDATA
-                                    #IMPLIED
-               othertype
-                          CDATA
-                                    #IMPLIED
-               %univ-atts;
-               outputclass
-                          CDATA
-                                    #IMPLIED"
->
 <!--                    LONG NAME: Note                            -->
 <!ENTITY % note.content
                        "(%note.cnt;)*"
@@ -827,30 +732,6 @@
 <!ATTLIST  note %note.attributes;>
 
 
-<!ENTITY % longquoteref.attributes
-              "href
-                          CDATA
-                                    #IMPLIED
-               keyref
-                          CDATA
-                                    #IMPLIED
-               type
-                          CDATA
-                                    #IMPLIED
-               format
-                          CDATA
-                                    #IMPLIED
-               scope
-                          (external |
-                           local |
-                           peer |
-                           -dita-use-conref-target)
-                                    #IMPLIED
-               %univ-atts;
-               outputclass
-                          CDATA
-                                    #IMPLIED"
->
 <!--                    LONG NAME: Long Quote Reference            -->
 <!ENTITY % longquoteref.content
                        "EMPTY"
@@ -883,33 +764,6 @@
 <!ATTLIST  longquoteref %longquoteref.attributes;>
 
 
-<!ENTITY % lq.attributes
-              "href
-                          CDATA
-                                    #IMPLIED
-               keyref
-                          CDATA
-                                    #IMPLIED
-               format
-                          CDATA
-                                    #IMPLIED
-               type
-                          CDATA
-                                    #IMPLIED
-               scope
-                          (external |
-                           local |
-                           peer |
-                           -dita-use-conref-target)
-                                    #IMPLIED
-               reftitle
-                          CDATA
-                                    #IMPLIED
-               %univ-atts;
-               outputclass
-                          CDATA
-                                    #IMPLIED"
->
 <!--                    LONG NAME: Long Quote                      -->
 <!ENTITY % lq.content
                        "(%longquote.cnt;)*"
@@ -945,12 +799,6 @@
 <!ATTLIST  lq %lq.attributes;>
 
 
-<!ENTITY % q.attributes
-              "%univ-atts;
-               outputclass
-                          CDATA
-                                    #IMPLIED"
->
 <!--                    LONG NAME: Quote                           -->
 <!ENTITY % q.content
                        "(%shortquote.cnt;)*"
@@ -965,20 +813,6 @@
 <!ATTLIST  q %q.attributes;>
 
 
-<!ENTITY % sl.attributes
-              "compact
-                          (no |
-                           yes |
-                           -dita-use-conref-target)
-                                    #IMPLIED
-               spectitle
-                          CDATA
-                                    #IMPLIED
-               %univ-atts;
-               outputclass
-                          CDATA
-                                    #IMPLIED"
->
 <!--                    LONG NAME: Simple List                     -->
 <!ENTITY % sl.content
                        "(%sli;)+"
@@ -1001,12 +835,6 @@
 <!ATTLIST  sl %sl.attributes;>
 
 
-<!ENTITY % sli.attributes
-              "%univ-atts;
-               outputclass
-                          CDATA
-                                    #IMPLIED"
->
 <!--                    LONG NAME: Simple List Item                -->
 <!ENTITY % sli.content
                        "(%ph.cnt;)*"
@@ -1021,20 +849,6 @@
 <!ATTLIST  sli %sli.attributes;>
 
 
-<!ENTITY % ul.attributes
-              "compact
-                          (no |
-                           yes |
-                           -dita-use-conref-target)
-                                    #IMPLIED
-               spectitle
-                          CDATA
-                                    #IMPLIED
-               %univ-atts;
-               outputclass
-                          CDATA
-                                    #IMPLIED"
->
 <!--                    LONG NAME: Unordered List                  -->
 <!ENTITY % ul.content
                        "(%li;)+"
@@ -1057,20 +871,6 @@
 <!ATTLIST  ul %ul.attributes;>
 
 
-<!ENTITY % ol.attributes
-              "compact
-                          (no |
-                           yes |
-                           -dita-use-conref-target)
-                                    #IMPLIED
-               spectitle
-                          CDATA
-                                    #IMPLIED
-               %univ-atts;
-               outputclass
-                          CDATA
-                                    #IMPLIED"
->
 <!--                    LONG NAME: Ordered List                    -->
 <!ENTITY % ol.content
                        "(%li;)+"
@@ -1093,12 +893,6 @@
 <!ATTLIST  ol %ol.attributes;>
 
 
-<!ENTITY % li.attributes
-              "%univ-atts;
-               outputclass
-                          CDATA
-                                    #IMPLIED"
->
 <!--                    LONG NAME: List Item                       -->
 <!ENTITY % li.content
                        "(%listitem.cnt;)*"
@@ -1113,12 +907,6 @@
 <!ATTLIST  li %li.attributes;>
 
 
-<!ENTITY % itemgroup.attributes
-              "%univ-atts;
-               outputclass
-                          CDATA
-                                    #IMPLIED"
->
 <!--                    LONG NAME: Item Group                      -->
 <!ENTITY % itemgroup.content
                        "(%itemgroup.cnt;)*"
@@ -1133,20 +921,6 @@
 <!ATTLIST  itemgroup %itemgroup.attributes;>
 
 
-<!ENTITY % dl.attributes
-              "compact
-                          (no |
-                           yes |
-                           -dita-use-conref-target)
-                                    #IMPLIED
-               spectitle
-                          CDATA
-                                    #IMPLIED
-               %univ-atts;
-               outputclass
-                          CDATA
-                                    #IMPLIED"
->
 <!--                    LONG NAME: Definition List                 -->
 <!ENTITY % dl.content
                        "((%dlhead;)?,
@@ -1170,12 +944,6 @@
 <!ATTLIST  dl %dl.attributes;>
 
 
-<!ENTITY % dlhead.attributes
-              "%univ-atts;
-               outputclass
-                          CDATA
-                                    #IMPLIED"
->
 <!--                    LONG NAME: Definition List Head            -->
 <!ENTITY % dlhead.content
                        "((%dthd;)?,
@@ -1191,12 +959,6 @@
 <!ATTLIST  dlhead %dlhead.attributes;>
 
 
-<!ENTITY % dthd.attributes
-              "%univ-atts;
-               outputclass
-                          CDATA
-                                    #IMPLIED"
->
 <!--                    LONG NAME: Term Header                     -->
 <!ENTITY % dthd.content
                        "(%title.cnt;)*"
@@ -1211,12 +973,6 @@
 <!ATTLIST  dthd %dthd.attributes;>
 
 
-<!ENTITY % ddhd.attributes
-              "%univ-atts;
-               outputclass
-                          CDATA
-                                    #IMPLIED"
->
 <!--                    LONG NAME: Definition Header               -->
 <!ENTITY % ddhd.content
                        "(%title.cnt;)*"
@@ -1231,12 +987,6 @@
 <!ATTLIST  ddhd %ddhd.attributes;>
 
 
-<!ENTITY % dlentry.attributes
-              "%univ-atts;
-               outputclass
-                          CDATA
-                                    #IMPLIED"
->
 <!--                    LONG NAME: Definition List Entry           -->
 <!ENTITY % dlentry.content
                        "((%dt;)+,
@@ -1252,15 +1002,6 @@
 <!ATTLIST  dlentry %dlentry.attributes;>
 
 
-<!ENTITY % dt.attributes
-              "keyref
-                          CDATA
-                                    #IMPLIED
-               %univ-atts;
-               outputclass
-                          CDATA
-                                    #IMPLIED"
->
 <!--                    LONG NAME: Definition Term                 -->
 <!ENTITY % dt.content
                        "(%term.cnt;)*"
@@ -1278,12 +1019,6 @@
 <!ATTLIST  dt %dt.attributes;>
 
 
-<!ENTITY % dd.attributes
-              "%univ-atts;
-               outputclass
-                          CDATA
-                                    #IMPLIED"
->
 <!--                    LONG NAME: Definition Description          -->
 <!ENTITY % dd.content
                        "(%defn.cnt;)*"
@@ -1298,16 +1033,6 @@
 <!ATTLIST  dd %dd.attributes;>
 
 
-<!ENTITY % fig.attributes
-              "%display-atts;
-               spectitle
-                          CDATA
-                                    #IMPLIED
-               %univ-atts;
-               outputclass
-                          CDATA
-                                    #IMPLIED"
->
 <!--                    LONG NAME: Figure                          -->
 <!ENTITY % fig.content
                        "((%title;)?,
@@ -1329,12 +1054,6 @@
 <!ATTLIST  fig %fig.attributes;>
 
 
-<!ENTITY % figgroup.attributes
-              "%univ-atts;
-               outputclass
-                          CDATA
-                                    #IMPLIED"
->
 <!--                    LONG NAME: Figure Group                    -->
 <!ENTITY % figgroup.content
                        "((%title;)?,
@@ -1351,20 +1070,6 @@
 <!ATTLIST  figgroup %figgroup.attributes;>
 
 
-<!ENTITY % pre.attributes
-              "%display-atts;
-               spectitle
-                          CDATA
-                                    #IMPLIED
-               xml:space
-                          (preserve)
-                                    #FIXED 
-                                    'preserve'
-               %univ-atts;
-               outputclass
-                          CDATA
-                                    #IMPLIED"
->
 <!--                    LONG NAME: Preformatted Text               -->
 <!ENTITY % pre.content
                        "(%pre.cnt;)*"
@@ -1387,20 +1092,6 @@
 <!ATTLIST  pre %pre.attributes;>
 
 
-<!ENTITY % lines.attributes
-              "%display-atts;
-               spectitle
-                          CDATA
-                                    #IMPLIED
-               xml:space
-                          (preserve)
-                                    #FIXED 
-                                    'preserve'
-               %univ-atts;
-               outputclass
-                          CDATA
-                                    #IMPLIED"
->
 <!--                    LONG NAME: Line Respecting Text            -->
 <!ENTITY % lines.content
                        "(%pre.cnt;)*"
@@ -1423,9 +1114,6 @@
 <!ATTLIST  lines %lines.attributes;>
 
 
-<!ENTITY % text.attributes
-              "%univ-atts;"
->
 <!--                    LONG NAME: Text                            -->
 <!ENTITY % text.content
                        "(#PCDATA |
@@ -1438,15 +1126,6 @@
 <!ATTLIST  text %text.attributes;>
 
 
-<!ENTITY % keyword.attributes
-              "keyref
-                          CDATA
-                                    #IMPLIED
-               %univ-atts;
-               outputclass
-                          CDATA
-                                    #IMPLIED"
->
 <!--                    LONG NAME: Keyword                         -->
 <!ENTITY % keyword.content
                        "(#PCDATA |
@@ -1466,15 +1145,6 @@
 <!ATTLIST  keyword %keyword.attributes;>
 
 
-<!ENTITY % term.attributes
-              "keyref
-                          CDATA
-                                    #IMPLIED
-               %univ-atts;
-               outputclass
-                          CDATA
-                                    #IMPLIED"
->
 <!--                    LONG NAME: Term                            -->
 <!ENTITY % term.content
                        "(#PCDATA |
@@ -1494,15 +1164,6 @@
 <!ATTLIST  term %term.attributes;>
 
 
-<!ENTITY % ph.attributes
-              "keyref
-                          CDATA
-                                    #IMPLIED
-               %univ-atts;
-               outputclass
-                          CDATA
-                                    #IMPLIED"
->
 <!--                    LONG NAME: Phrase                          -->
 <!ENTITY % ph.content
                        "(%ph.cnt; |
@@ -1521,24 +1182,6 @@
 <!ATTLIST  ph %ph.attributes;>
 
 
-<!ENTITY % tm.attributes
-              "trademark
-                          CDATA
-                                    #IMPLIED
-               tmowner
-                          CDATA
-                                    #IMPLIED
-               tmtype
-                                                     (reg |
-                           service |
-                           tm |
-                           -dita-use-conref-target)
-                                    #REQUIRED
-               tmclass
-                          CDATA
-                                    #IMPLIED
-               %univ-atts;"
->
 <!--                    LONG NAME: Trade Mark                      -->
 <!ENTITY % tm.content
                        "(#PCDATA |
@@ -1567,17 +1210,6 @@
 <!ATTLIST  tm %tm.attributes;>
 
 
-<!ENTITY % boolean.attributes
-              "state
-                          (no |
-                           yes |
-                           -dita-use-conref-target)
-                                    #REQUIRED
-               %univ-atts;
-               outputclass
-                          CDATA
-                                    #IMPLIED"
->
 <!--                    LONG NAME: Boolean  (deprecated)           -->
 <!ENTITY % boolean.content
                        "EMPTY"
@@ -1597,18 +1229,6 @@
 <!ATTLIST  boolean %boolean.attributes;>
 
 
-<!ENTITY % state.attributes
-              "name
-                          CDATA
-                                    #REQUIRED
-               value
-                          CDATA
-                                    #REQUIRED
-               %univ-atts;
-               outputclass
-                          CDATA
-                                    #IMPLIED"
->
 <!--                    LONG NAME: State                           -->
 <!ENTITY % state.content
                        "EMPTY"
@@ -1629,52 +1249,6 @@
 <!ATTLIST  state %state.attributes;>
 
 
-<!ENTITY % image.attributes
-              "href
-                          CDATA
-                                    #IMPLIED
-               scope
-                          (external |
-                           local |
-                           peer |
-                           -dita-use-conref-target)
-                                    #IMPLIED
-               keyref
-                          CDATA
-                                    #IMPLIED
-               alt
-                          CDATA
-                                    #IMPLIED
-               longdescref
-                          CDATA
-                                    #IMPLIED
-               height
-                          NMTOKEN
-                                    #IMPLIED
-               width
-                          NMTOKEN
-                                    #IMPLIED
-               align
-                          CDATA
-                                    #IMPLIED
-               scale
-                          NMTOKEN
-                                    #IMPLIED
-               scalefit
-                          (yes |
-                           no |
-                           -dita-use-conref-target)
-                                    #IMPLIED
-               placement
-                          (break |
-                           inline |
-                           -dita-use-conref-target)
-                                    'inline'
-               %univ-atts;
-               outputclass
-                          CDATA
-                                    #IMPLIED"
->
 <!--                    LONG NAME: Image Data                      -->
 <!ENTITY % image.content
                        "((%alt;)?,
@@ -1730,12 +1304,6 @@
 <!ATTLIST  image %image.attributes;>
 
 
-<!ENTITY % alt.attributes
-              "%univ-atts;
-               outputclass
-                          CDATA
-                                    #IMPLIED"
->
 <!--                    LONG NAME: Alternate text                  -->
 <!ENTITY % alt.content
                        "(%words.cnt; |
@@ -1751,30 +1319,6 @@
 <!ATTLIST  alt %alt.attributes;>
 
 
-<!ENTITY % longdescref.attributes
-              "href
-                          CDATA
-                                    #IMPLIED
-               keyref
-                          CDATA
-                                    #IMPLIED
-               type
-                          CDATA
-                                    #IMPLIED
-               format
-                          CDATA
-                                    #IMPLIED
-               scope
-                          (external |
-                           local |
-                           peer |
-                           -dita-use-conref-target)
-                                    #IMPLIED
-               %univ-atts;
-               outputclass
-                          CDATA
-                                    #IMPLIED"
->
 <!--                    LONG NAME: Long description reference      -->
 <!ENTITY % longdescref.content
                        "EMPTY"
@@ -1807,57 +1351,6 @@
 <!ATTLIST  longdescref %longdescref.attributes;>
 
 
-<!ENTITY % object.attributes
-              "declare
-                          (declare)
-                                    #IMPLIED
-               classid
-                          CDATA
-                                    #IMPLIED
-               codebase
-                          CDATA
-                                    #IMPLIED
-               data
-                          CDATA
-                                    #IMPLIED
-               type
-                          CDATA
-                                    #IMPLIED
-               codetype
-                          CDATA
-                                    #IMPLIED
-               archive
-                          CDATA
-                                    #IMPLIED
-               standby
-                          CDATA
-                                    #IMPLIED
-               height
-                          NMTOKEN
-                                    #IMPLIED
-               width
-                          NMTOKEN
-                                    #IMPLIED
-               usemap
-                          CDATA
-                                    #IMPLIED
-               name
-                          CDATA
-                                    #IMPLIED
-               tabindex
-                          NMTOKEN
-                                    #IMPLIED
-               longdescref
-                          CDATA
-                                    #IMPLIED
-               %univ-atts;
-               outputclass
-                          CDATA
-                                    #IMPLIED
-               longdescre
-                          CDATA
-                                    #IMPLIED"
->
 <!--                    LONG NAME: Object (Streaming/Executable Data) -->
 <!ENTITY % object.content
                        "((%desc;)?,
@@ -1920,24 +1413,6 @@
 <!ATTLIST  object %object.attributes;>
 
 
-<!ENTITY % param.attributes
-              "%univ-atts;
-               name
-                          CDATA
-                                    #REQUIRED
-               value
-                          CDATA
-                                    #IMPLIED
-               valuetype
-                          (data |
-                           object |
-                           ref |
-                           -dita-use-conref-target)
-                                    #IMPLIED
-               type
-                          CDATA
-                                    #IMPLIED"
->
 <!--                    LONG NAME: Parameter                       -->
 <!ENTITY % param.content
                        "EMPTY"
@@ -1964,25 +1439,6 @@
 <!ATTLIST  param %param.attributes;>
 
 
-<!ENTITY % simpletable.attributes
-              "relcolwidth
-                          CDATA
-                                    #IMPLIED
-               keycol
-                          NMTOKEN
-                                    #IMPLIED
-               refcols
-                          NMTOKENS
-                                    #IMPLIED
-               %display-atts;
-               spectitle
-                          CDATA
-                                    #IMPLIED
-               %univ-atts;
-               outputclass
-                          CDATA
-                                    #IMPLIED"
->
 <!--                    LONG NAME: Simple Table                    -->
 <!ENTITY % simpletable.content
                        "((%sthead;)?,
@@ -2011,12 +1467,6 @@
 <!ATTLIST  simpletable %simpletable.attributes;>
 
 
-<!ENTITY % sthead.attributes
-              "%univ-atts;
-               outputclass
-                          CDATA
-                                    #IMPLIED"
->
 <!--                    LONG NAME: Simple Table Head               -->
 <!ENTITY % sthead.content
                        "(%stentry;)+"
@@ -2031,12 +1481,6 @@
 <!ATTLIST  sthead %sthead.attributes;>
 
 
-<!ENTITY % strow.attributes
-              "%univ-atts;
-               outputclass
-                          CDATA
-                                    #IMPLIED"
->
 <!--                    LONG NAME: Simple Table Row                -->
 <!ENTITY % strow.content
                        "(%stentry;)*"
@@ -2051,15 +1495,6 @@
 <!ATTLIST  strow %strow.attributes;>
 
 
-<!ENTITY % stentry.attributes
-              "specentry
-                          CDATA
-                                    #IMPLIED
-               %univ-atts;
-               outputclass
-                          CDATA
-                                    #IMPLIED"
->
 <!--                    LONG NAME: Simple Table Cell (entry)       -->
 <!ENTITY % stentry.content
                        "(%tblcell.cnt;)*"
@@ -2077,21 +1512,6 @@
 <!ATTLIST  stentry %stentry.attributes;>
 
 
-<!ENTITY % draft-comment.attributes
-              "author
-                          CDATA
-                                    #IMPLIED
-               time
-                          CDATA
-                                    #IMPLIED
-               disposition
-                          CDATA
-                                    #IMPLIED
-               %univ-atts-translate-no;
-               outputclass
-                          CDATA
-                                    #IMPLIED"
->
 <!--                    LONG NAME: Review Comments Block           -->
 <!ENTITY % draft-comment.content
                        "(#PCDATA |
@@ -2118,15 +1538,6 @@
 <!ATTLIST  draft-comment %draft-comment.attributes;>
 
 
-<!ENTITY % required-cleanup.attributes
-              "remap
-                          CDATA
-                                    #IMPLIED
-               %univ-atts-translate-no;
-               outputclass
-                          CDATA
-                                    #IMPLIED"
->
 <!--                    LONG NAME: Required Cleanup Block          -->
 <!ENTITY % required-cleanup.content
                        "ANY "
@@ -2144,15 +1555,6 @@
 <!ATTLIST  required-cleanup %required-cleanup.attributes;>
 
 
-<!ENTITY % fn.attributes
-              "callout
-                          CDATA
-                                    #IMPLIED
-               %univ-atts;
-               outputclass
-                          CDATA
-                                    #IMPLIED"
->
 <!--                    LONG NAME: Footnote                        -->
 <!ENTITY % fn.content
                        "(%fn.cnt;)*"
@@ -2170,18 +1572,6 @@
 <!ATTLIST  fn %fn.attributes;>
 
 
-<!ENTITY % indexterm.attributes
-              "keyref
-                          CDATA
-                                    #IMPLIED
-               start
-                          CDATA
-                                    #IMPLIED
-               end
-                          CDATA
-                                    #IMPLIED
-               %univ-atts;"
->
 <!--                    LONG NAME: Index Term                      -->
 <!ENTITY % indexterm.content
                        "(%words.cnt; |
@@ -2204,12 +1594,6 @@
 <!ATTLIST  indexterm %indexterm.attributes;>
 
 
-<!ENTITY % index-base.attributes
-              "keyref
-                          CDATA
-                                    #IMPLIED
-               %univ-atts;"
->
 <!--                    LONG NAME: Index Base                      -->
 <!ENTITY % index-base.content
                        "(%words.cnt; |
@@ -2225,12 +1609,6 @@
 <!ATTLIST  index-base %index-base.attributes;>
 
 
-<!ENTITY % indextermref.attributes
-              "keyref
-                          CDATA
-                                    #REQUIRED
-               %univ-atts;"
->
 <!--                    LONG NAME: Index term reference            -->
 <!ENTITY % indextermref.content
                        "EMPTY"
@@ -2245,15 +1623,6 @@
 <!ATTLIST  indextermref %indextermref.attributes;>
 
 
-<!ENTITY % cite.attributes
-              "keyref
-                          CDATA
-                                    #IMPLIED
-               %univ-atts;
-               outputclass
-                          CDATA
-                                    #IMPLIED"
->
 <!--                    LONG NAME: Citation (bibliographic source) -->
 <!ENTITY % cite.content
                        "(%xrefph.cnt;)*"
@@ -2271,30 +1640,6 @@
 <!ATTLIST  cite %cite.attributes;>
 
 
-<!ENTITY % xref.attributes
-              "href
-                          CDATA
-                                    #IMPLIED
-               keyref
-                          CDATA
-                                    #IMPLIED
-               type
-                          CDATA
-                                    #IMPLIED
-               format
-                          CDATA
-                                    #IMPLIED
-               scope
-                          (external |
-                           local |
-                           peer |
-                           -dita-use-conref-target)
-                                    #IMPLIED
-               %univ-atts;
-               outputclass
-                          CDATA
-                                    #IMPLIED"
->
 <!--                    LONG NAME: Cross Reference/Link            -->
 <!ENTITY % xref.content
                        "(%xreftext.cnt; |
@@ -2330,7 +1675,8 @@
 
 
 <!ENTITY % tblDecl-def
-  SYSTEM "tblDecl.mod"
+  PUBLIC "-//OASIS//ELEMENTS DITA Exchange Table Model//EN"
+         "tblDecl.mod"
 >%tblDecl-def;
 
 <!-- ============================================================= -->

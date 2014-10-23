@@ -90,17 +90,6 @@
 >
 
 
-<!ENTITY % troublebody.attributes
-              "%id-atts;
-               %localization-atts;
-               base
-                          CDATA
-                                    #IMPLIED
-               %base-attribute-extensions;
-               outputclass
-                          CDATA
-                                    #IMPLIED"
->
 <!--                    LONG NAME: Troubleshooting Body            -->
 <!ENTITY % troublebody.content
                        "((%condition;)?,
@@ -121,15 +110,6 @@
 <!ATTLIST  troublebody %troublebody.attributes;>
 
 
-<!ENTITY % cause.attributes
-              "%univ-atts;
-               spectitle
-                          CDATA
-                                    #IMPLIED
-               outputclass
-                          CDATA
-                                    #IMPLIED"
->
 <!--                    LONG NAME: Cause                           -->
 <!ENTITY % cause.content
                        "(%section.blocks.only.cnt;)?"
@@ -147,15 +127,6 @@
 <!ATTLIST  cause %cause.attributes;>
 
 
-<!ENTITY % condition.attributes
-              "%univ-atts;
-               spectitle
-                          CDATA
-                                    #IMPLIED
-               outputclass
-                          CDATA
-                                    #IMPLIED"
->
 <!--                    LONG NAME: Condition                       -->
 <!ENTITY % condition.content
                        "(%section.blocks.only.cnt;)?"
@@ -173,15 +144,6 @@
 <!ATTLIST  condition %condition.attributes;>
 
 
-<!ENTITY % remedy.attributes
-              "spectitle
-                          CDATA
-                                    #IMPLIED
-               %univ-atts;
-               outputclass
-                          CDATA
-                                    #IMPLIED"
->
 <!--                    LONG NAME: Remedy                          -->
 <!ENTITY % remedy.content
                        "((%title;)?,
@@ -203,12 +165,6 @@
 <!ATTLIST  remedy %remedy.attributes;>
 
 
-<!ENTITY % responsibleParty.attributes
-              "%univ-atts;
-               outputclass
-                          CDATA
-                                    #IMPLIED"
->
 <!--                    LONG NAME: Responsible Party               -->
 <!ENTITY % responsibleParty.content
                        "(%para.cnt;)*"
@@ -223,12 +179,6 @@
 <!ATTLIST  responsibleParty %responsibleParty.attributes;>
 
 
-<!ENTITY % troubleSolution.attributes
-              "%univ-atts;
-               outputclass
-                          CDATA
-                                    #IMPLIED"
->
 <!--                    LONG NAME: Trouble Solution                -->
 <!ENTITY % troubleSolution.content
                        "(                         (%cause;)*,

@@ -127,15 +127,6 @@
 <!ATTLIST  learningBasebody %learningBasebody.attributes;>
 
 
-<!ENTITY % lcIntro.attributes
-              "%univ-atts;
-               spectitle
-                          CDATA
-                                    #IMPLIED
-               outputclass
-                          CDATA
-                                    #IMPLIED"
->
 <!--                    LONG NAME: Learning intro section          -->
 <!ENTITY % lcIntro.content
                        "(%section.cnt;)*"
@@ -153,15 +144,6 @@
 <!ATTLIST  lcIntro %lcIntro.attributes;>
 
 
-<!ENTITY % lcObjectives.attributes
-              "%univ-atts;
-               spectitle
-                          CDATA
-                                    #IMPLIED
-               outputclass
-                          CDATA
-                                    #IMPLIED"
->
 <!--                    LONG NAME: Learning objectives section     -->
 <!ENTITY % lcObjectives.content
                        "((%title;)?,
@@ -181,12 +163,6 @@
 <!ATTLIST  lcObjectives %lcObjectives.attributes;>
 
 
-<!ENTITY % lcObjectivesStem.attributes
-              "%univ-atts;
-               outputclass
-                          CDATA
-                                    #IMPLIED"
->
 <!--                    LONG NAME: Learning objectives stem        -->
 <!ENTITY % lcObjectivesStem.content
                        "(%ph.cnt;)*"
@@ -201,12 +177,6 @@
 <!ATTLIST  lcObjectivesStem %lcObjectivesStem.attributes;>
 
 
-<!ENTITY % lcObjectivesGroup.attributes
-              "%univ-atts;
-               outputclass
-                          CDATA
-                                    #IMPLIED"
->
 <!--                    LONG NAME: Learning objectives group       -->
 <!ENTITY % lcObjectivesGroup.content
                        "(%lcObjective;)+"
@@ -221,12 +191,6 @@
 <!ATTLIST  lcObjectivesGroup %lcObjectivesGroup.attributes;>
 
 
-<!ENTITY % lcObjective.attributes
-              "%univ-atts;
-               outputclass
-                          CDATA
-                                    #IMPLIED"
->
 <!--                    LONG NAME: Learning objective              -->
 <!ENTITY % lcObjective.content
                        "(%ph.cnt;)*"
@@ -241,15 +205,6 @@
 <!ATTLIST  lcObjective %lcObjective.attributes;>
 
 
-<!ENTITY % lcAudience.attributes
-              "%univ-atts;
-               spectitle
-                          CDATA
-                                    #IMPLIED
-               outputclass
-                          CDATA
-                                    #IMPLIED"
->
 <!--                    LONG NAME: Audience                        -->
 <!ENTITY % lcAudience.content
                        "(%section.cnt;)*"
@@ -267,15 +222,6 @@
 <!ATTLIST  lcAudience %lcAudience.attributes;>
 
 
-<!ENTITY % lcDuration.attributes
-              "%univ-atts;
-               spectitle
-                          CDATA
-                                    #IMPLIED
-               outputclass
-                          CDATA
-                                    #IMPLIED"
->
 <!--                    LONG NAME: Duration                        -->
 <!ENTITY % lcDuration.content
                        "((%title;)?,
@@ -294,21 +240,6 @@
 <!ATTLIST  lcDuration %lcDuration.attributes;>
 
 
-<!ENTITY % lcTime.attributes
-              "name
-                          CDATA
-                                    'lcTime'
-               datatype
-                          CDATA
-                                    'TimeValue'
-               value
-                          CDATA
-                                    #REQUIRED
-               %univ-atts;
-               outputclass
-                          CDATA
-                                    #IMPLIED"
->
 <!--                    LONG NAME: Time to complete                -->
 <!ENTITY % lcTime.content
                        "(%ph.cnt;)*"
@@ -332,15 +263,6 @@
 <!ATTLIST  lcTime %lcTime.attributes;>
 
 
-<!ENTITY % lcPrereqs.attributes
-              "spectitle
-                          CDATA
-                                    #IMPLIED
-               %univ-atts;
-               outputclass
-                          CDATA
-                                    #IMPLIED"
->
 <!--                    LONG NAME: Prerequisites                   -->
 <!ENTITY % lcPrereqs.content
                        "(%section.cnt;)*"
@@ -358,15 +280,6 @@
 <!ATTLIST  lcPrereqs %lcPrereqs.attributes;>
 
 
-<!ENTITY % lcSummary.attributes
-              "spectitle
-                          CDATA
-                                    #IMPLIED
-               %univ-atts;
-               outputclass
-                          CDATA
-                                    #IMPLIED"
->
 <!--                    LONG NAME: Summary section                 -->
 <!ENTITY % lcSummary.content
                        "(%section.cnt;)*"
@@ -384,15 +297,6 @@
 <!ATTLIST  lcSummary %lcSummary.attributes;>
 
 
-<!ENTITY % lcNextSteps.attributes
-              "spectitle
-                          CDATA
-                                    #IMPLIED
-               %univ-atts;
-               outputclass
-                          CDATA
-                                    #IMPLIED"
->
 <!--                    LONG NAME: Next steps section              -->
 <!ENTITY % lcNextSteps.content
                        "(%section.cnt;)*"
@@ -410,15 +314,6 @@
 <!ATTLIST  lcNextSteps %lcNextSteps.attributes;>
 
 
-<!ENTITY % lcReview.attributes
-              "spectitle
-                          CDATA
-                                    #IMPLIED
-               %univ-atts;
-               outputclass
-                          CDATA
-                                    #IMPLIED"
->
 <!--                    LONG NAME: Review sections                 -->
 <!ENTITY % lcReview.content
                        "(%section.cnt;)*"
@@ -436,15 +331,6 @@
 <!ATTLIST  lcReview %lcReview.attributes;>
 
 
-<!ENTITY % lcResources.attributes
-              "spectitle
-                          CDATA
-                                    #IMPLIED
-               %univ-atts;
-               outputclass
-                          CDATA
-                                    #IMPLIED"
->
 <!--                    LONG NAME: Related resources               -->
 <!ENTITY % lcResources.content
                        "(%section.cnt;)*"
@@ -462,15 +348,6 @@
 <!ATTLIST  lcResources %lcResources.attributes;>
 
 
-<!ENTITY % lcChallenge.attributes
-              "spectitle
-                          CDATA
-                                    #IMPLIED
-               %univ-atts;
-               outputclass
-                          CDATA
-                                    #IMPLIED"
->
 <!--                    LONG NAME: Learning challenge              -->
 <!ENTITY % lcChallenge.content
                        "(%section.cnt;)*"
@@ -488,15 +365,6 @@
 <!ATTLIST  lcChallenge %lcChallenge.attributes;>
 
 
-<!ENTITY % lcInstruction.attributes
-              "spectitle
-                          CDATA
-                                    #IMPLIED
-               %univ-atts;
-               outputclass
-                          CDATA
-                                    #IMPLIED"
->
 <!--                    LONG NAME: Learning instruction section    -->
 <!ENTITY % lcInstruction.content
                        "(%section.cnt;)*"
@@ -514,15 +382,6 @@
 <!ATTLIST  lcInstruction %lcInstruction.attributes;>
 
 
-<!ENTITY % lcInteraction.attributes
-              "spectitle
-                          CDATA
-                                    #IMPLIED
-               %univ-atts;
-               outputclass
-                          CDATA
-                                    #IMPLIED"
->
 <!--                    LONG NAME: Interactions                    -->
 <!ENTITY % lcInteraction.content
                        "(%lcInteractionBase;)*"

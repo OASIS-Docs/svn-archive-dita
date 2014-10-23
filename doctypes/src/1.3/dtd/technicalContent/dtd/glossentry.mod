@@ -103,17 +103,6 @@
 >
 
 
-<!ENTITY % glossterm.attributes
-              "%id-atts;
-               %localization-atts;
-               base
-                          CDATA
-                                    #IMPLIED
-               %base-attribute-extensions;
-               outputclass
-                          CDATA
-                                    #IMPLIED"
->
 <!--                    LONG NAME: Glossary Term                   -->
 <!ENTITY % glossterm.content
                        "(%title.cnt;)*"
@@ -133,12 +122,6 @@
 <!ATTLIST  glossterm %glossterm.attributes;>
 
 
-<!ENTITY % glossdef.attributes
-              "%univ-atts;
-               outputclass
-                          CDATA
-                                    #IMPLIED"
->
 <!--                    LONG NAME: Glossary Definition             -->
 <!ENTITY % glossdef.content
                        "(%abstract.cnt;)*"
@@ -153,17 +136,6 @@
 <!ATTLIST  glossdef %glossdef.attributes;>
 
 
-<!ENTITY % glossBody.attributes
-              "%id-atts;
-               %localization-atts;
-               base
-                          CDATA
-                                    #IMPLIED
-               %base-attribute-extensions;
-               outputclass
-                          CDATA
-                                    #IMPLIED"
->
 <!--                    LONG NAME: Glossary Body                   -->
 <!ENTITY % glossBody.content
                        "((%glossPartOfSpeech;)?,
@@ -191,17 +163,6 @@
 <!ATTLIST  glossBody %glossBody.attributes;>
 
 
-<!ENTITY % glossAbbreviation.attributes
-              "%id-atts;
-               %localization-atts;
-               base
-                          CDATA
-                                    #IMPLIED
-               %base-attribute-extensions;
-               outputclass
-                          CDATA
-                                    #IMPLIED"
->
 <!--                    LONG NAME: Glossary Abbreviation           -->
 <!ENTITY % glossAbbreviation.content
                        "(#PCDATA |
@@ -225,17 +186,6 @@
 <!ATTLIST  glossAbbreviation %glossAbbreviation.attributes;>
 
 
-<!ENTITY % glossAcronym.attributes
-              "%id-atts;
-               %localization-atts;
-               base
-                          CDATA
-                                    #IMPLIED
-               %base-attribute-extensions;
-               outputclass
-                          CDATA
-                                    #IMPLIED"
->
 <!--                    LONG NAME: Glossary Acronym                -->
 <!ENTITY % glossAcronym.content
                        "(#PCDATA |
@@ -259,17 +209,6 @@
 <!ATTLIST  glossAcronym %glossAcronym.attributes;>
 
 
-<!ENTITY % glossShortForm.attributes
-              "%id-atts;
-               %localization-atts;
-               base
-                          CDATA
-                                    #IMPLIED
-               %base-attribute-extensions;
-               outputclass
-                          CDATA
-                                    #IMPLIED"
->
 <!--                    LONG NAME: Glossary Short Form             -->
 <!ENTITY % glossShortForm.content
                        "(#PCDATA |
@@ -293,17 +232,6 @@
 <!ATTLIST  glossShortForm %glossShortForm.attributes;>
 
 
-<!ENTITY % glossSynonym.attributes
-              "%id-atts;
-               %localization-atts;
-               base
-                          CDATA
-                                    #IMPLIED
-               %base-attribute-extensions;
-               outputclass
-                          CDATA
-                                    #IMPLIED"
->
 <!--                    LONG NAME: Glossary Synonym                -->
 <!ENTITY % glossSynonym.content
                        "(#PCDATA |
@@ -327,9 +255,6 @@
 <!ATTLIST  glossSynonym %glossSynonym.attributes;>
 
 
-<!ENTITY % glossPartOfSpeech.attributes
-              "%data-element-atts;"
->
 <!--                    LONG NAME: Part of Speech                  -->
 <!ENTITY % glossPartOfSpeech.content
                        "EMPTY"
@@ -341,9 +266,6 @@
 <!ATTLIST  glossPartOfSpeech %glossPartOfSpeech.attributes;>
 
 
-<!ENTITY % glossStatus.attributes
-              "%data-element-atts;"
->
 <!--                    LONG NAME: Glossary Status                 -->
 <!ENTITY % glossStatus.content
                        "EMPTY"
@@ -355,9 +277,6 @@
 <!ATTLIST  glossStatus %glossStatus.attributes;>
 
 
-<!ENTITY % glossProperty.attributes
-              "%data-element-atts;"
->
 <!--                    LONG NAME: Glossary property               -->
 <!ENTITY % glossProperty.content
                        "(%data.cnt;)*"
@@ -369,12 +288,6 @@
 <!ATTLIST  glossProperty %glossProperty.attributes;>
 
 
-<!ENTITY % glossSurfaceForm.attributes
-              "%univ-atts;
-               outputclass
-                          CDATA
-                                    #IMPLIED"
->
 <!--                    LONG NAME: Glossary Surface Form           -->
 <!ENTITY % glossSurfaceForm.content
                        "(#PCDATA |
@@ -393,30 +306,6 @@
 <!ATTLIST  glossSurfaceForm %glossSurfaceForm.attributes;>
 
 
-<!ENTITY % glossUsage.attributes
-              "type
-                          (attention |
-                           caution |
-                           danger |
-                           fastpath |
-                           important |
-                           note |
-                           notice |
-                           other |
-                           remember |
-                           restriction |
-                           tip |
-                           warning |
-                           -dita-use-conref-target)
-                                    #IMPLIED
-               othertype
-                          CDATA
-                                    #IMPLIED
-               %univ-atts;
-               outputclass
-                          CDATA
-                                    #IMPLIED"
->
 <!--                    LONG NAME: Glossary Usage                  -->
 <!ENTITY % glossUsage.content
                        "(%note.cnt;)*"
@@ -449,30 +338,6 @@
 <!ATTLIST  glossUsage %glossUsage.attributes;>
 
 
-<!ENTITY % glossScopeNote.attributes
-              "type
-                          (attention |
-                           caution |
-                           danger |
-                           fastpath |
-                           important |
-                           note |
-                           notice |
-                           other |
-                           remember |
-                           restriction |
-                           tip |
-                           warning |
-                           -dita-use-conref-target)
-                                    #IMPLIED
-               othertype
-                          CDATA
-                                    #IMPLIED
-               %univ-atts;
-               outputclass
-                          CDATA
-                                    #IMPLIED"
->
 <!--                    LONG NAME: Glossary Scope Note             -->
 <!ENTITY % glossScopeNote.content
                        "(%note.cnt;)*"
@@ -505,49 +370,6 @@
 <!ATTLIST  glossScopeNote %glossScopeNote.attributes;>
 
 
-<!ENTITY % glossSymbol.attributes
-              "href
-                          CDATA
-                                    #IMPLIED
-               scope
-                          (external |
-                           local |
-                           peer |
-                           -dita-use-conref-target)
-                                    #IMPLIED
-               keyref
-                          CDATA
-                                    #IMPLIED
-               longdescref
-                          CDATA
-                                    #IMPLIED
-               height
-                          NMTOKEN
-                                    #IMPLIED
-               width
-                          NMTOKEN
-                                    #IMPLIED
-               align
-                          CDATA
-                                    #IMPLIED
-               scale
-                          NMTOKEN
-                                    #IMPLIED
-               scalefit
-                          (yes |
-                           no |
-                           -dita-use-conref-target)
-                                    #IMPLIED
-               placement
-                          (break |
-                           inline |
-                           -dita-use-conref-target)
-                                    'inline'
-               %univ-atts;
-               outputclass
-                          CDATA
-                                    #IMPLIED"
->
 <!--                    LONG NAME: Glossary Symbol                 -->
 <!ENTITY % glossSymbol.content
                        "((%alt;)?,
@@ -600,12 +422,6 @@
 <!ATTLIST  glossSymbol %glossSymbol.attributes;>
 
 
-<!ENTITY % glossAlt.attributes
-              "%univ-atts;
-               outputclass
-                          CDATA
-                                    #IMPLIED"
->
 <!--                    LONG NAME: Glossary Alternate Form         -->
 <!ENTITY % glossAlt.content
                        "((%glossAbbreviation; |
@@ -628,30 +444,6 @@
 <!ATTLIST  glossAlt %glossAlt.attributes;>
 
 
-<!ENTITY % glossAlternateFor.attributes
-              "href
-                          CDATA
-                                    #IMPLIED
-               keyref
-                          CDATA
-                                    #IMPLIED
-               type
-                          CDATA
-                                    #IMPLIED
-               format
-                          CDATA
-                                    #IMPLIED
-               scope
-                          (external |
-                           local |
-                           peer |
-                           -dita-use-conref-target)
-                                    #IMPLIED
-               %univ-atts;
-               outputclass
-                          CDATA
-                                    #IMPLIED"
->
 <!--                    LONG NAME: Glossary - Alternate For        -->
 <!ENTITY % glossAlternateFor.content
                        "EMPTY"

@@ -13,7 +13,16 @@
   exclude-result-prefixes="xs xd rng rnga relpath str rngfunc local rng2ditaxsd"
   version="2.0">
   
-  <xsl:import href="rng2xsdOasisOverrides.xsl"/>
+  <xsl:include href="../lib/relpath_util.xsl" />
+  <xsl:include href="../lib/rng2functions.xsl"/>
+  <xsl:include href="../lib/rng2gatherModules.xsl"/>
+  <xsl:include href="../lib/rng2generateCatalogs.xsl"/>
+  <xsl:include href="../lib/rng2removeDivs.xsl"/>
+  <xsl:include href="../lib/rng2normalize.xsl"/>
+  <xsl:include href="../lib/rng2getReferencedModules.xsl"/>
+  <xsl:include href="rng2ditashellxsd.xsl"/>
+  <xsl:include href="rng2ditaxsdmod.xsl"/>
+  <xsl:include href="rng2xsdOasisOverrides.xsl"/>
 
   <xd:doc scope="stylesheet">
     <xd:desc>
@@ -32,15 +41,6 @@
   </xd:doc>
   
 
-  <xsl:include href="../lib/relpath_util.xsl" />
-  <xsl:include href="../lib/rng2functions.xsl"/>
-  <xsl:include href="../lib/rng2gatherModules.xsl"/>
-  <xsl:include href="../lib/rng2generateCatalogs.xsl"/>
-  <xsl:include href="../lib/rng2removeDivs.xsl"/>
-  <xsl:include href="../lib/rng2normalize.xsl"/>
-  <xsl:include href="../lib/rng2getReferencedModules.xsl"/>
-  <xsl:include href="rng2ditashellxsd.xsl"/>
-  <xsl:include href="rng2ditaxsdmod.xsl"/>
  
   <!-- Output directory to put the generated XSD shell files in. 
       
@@ -642,6 +642,11 @@
       
     </xsl:message>        
     
+  </xsl:template>
+
+  <xsl:template mode="#all" match="rng:define[@name = 'idElements']" priority="100">
+    <!-- This pattern is only relevant to RNG and RNC grammars. Suppress it in the DTDs
+      -->
   </xsl:template>
 
   <!-- ==============================

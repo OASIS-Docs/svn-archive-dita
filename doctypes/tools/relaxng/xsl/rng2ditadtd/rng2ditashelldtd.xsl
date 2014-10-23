@@ -471,10 +471,7 @@
             <xsl:value-of select="$attRef"/>
           </xsl:for-each>
           <xsl:for-each select="$constraintModules">
-            <xsl:value-of
-              select="concat(str:indent(27), 
-              '&amp;', normalize-space(rngfunc:getModuleShortName(.)), '-constraints', ';', '&#x0a;')"
-            />                        
+            <xsl:apply-templates select="." mode="generateDomainsContributionEntityReference"/>
           </xsl:for-each>
         <xsl:text>  "&#x0a;>&#x0a;</xsl:text>
 
@@ -620,6 +617,13 @@
     
     <xsl:message> + [INFO] === DTD shell <xsl:value-of select="$dtdFilename" /> generated.</xsl:message>
 
+  </xsl:template>
+  
+  <xsl:template mode="generateDomainsContributionEntityReference" match="rng:grammar">
+    <xsl:value-of
+      select="concat(str:indent(27), 
+      '&amp;', normalize-space(rngfunc:getModuleShortName(.)), '-constraints', ';', '&#x0a;')"
+    />                            
   </xsl:template>
 
   <xsl:template match="rng:include" mode="dtdRedirect">

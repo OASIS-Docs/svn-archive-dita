@@ -46,12 +46,6 @@
 <!--                    ELEMENT DECLARATIONS                       -->
 <!-- ============================================================= -->
 
-<!ENTITY % index-see.attributes
-              "keyref
-                          CDATA
-                                    #IMPLIED
-               %univ-atts;"
->
 <!--                    LONG NAME: Index See                       -->
 <!ENTITY % index-see.content
                        "(%words.cnt; |
@@ -67,12 +61,6 @@
 <!ATTLIST  index-see %index-see.attributes;>
 
 
-<!ENTITY % index-see-also.attributes
-              "keyref
-                          CDATA
-                                    #IMPLIED
-               %univ-atts;"
->
 <!--                    LONG NAME: Index See Also                  -->
 <!ENTITY % index-see-also.content
                        "(%words.cnt; |
@@ -88,12 +76,6 @@
 <!ATTLIST  index-see-also %index-see-also.attributes;>
 
 
-<!ENTITY % index-sort-as.attributes
-              "keyref
-                          CDATA
-                                    #IMPLIED
-               %univ-atts;"
->
 <!--                    LONG NAME: Index Sort As                   -->
 <!ENTITY % index-sort-as.content
                        "(%words.cnt;)*"

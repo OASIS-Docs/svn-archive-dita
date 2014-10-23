@@ -29,12 +29,6 @@
 <!ENTITY % equation.cnt
               "%ph.cnt;"
 >
-<!ENTITY % equation-inline.attributes
-              "%univ-atts;
-               outputclass
-                          CDATA
-                                    #IMPLIED"
->
 <!--                    LONG NAME: Inline equation                 -->
 <!ENTITY % equation-inline.content
                        "(%equation.cnt;)*"
@@ -49,12 +43,6 @@
 <!ATTLIST  equation-inline %equation-inline.attributes;>
 
 
-<!ENTITY % equation-block.attributes
-              "%univ-atts;
-               outputclass
-                          CDATA
-                                    #IMPLIED"
->
 <!--                    LONG NAME: Block equation                  -->
 <!ENTITY % equation-block.content
                        "(%equation.cnt; |
@@ -70,12 +58,6 @@
 <!ATTLIST  equation-block %equation-block.attributes;>
 
 
-<!ENTITY % equation-number.attributes
-              "%univ-atts;
-               outputclass
-                          CDATA
-                                    #IMPLIED"
->
 <!--                    LONG NAME: Equation number                 -->
 <!ENTITY % equation-number.content
                        "(#PCDATA |
@@ -92,16 +74,6 @@
 <!ATTLIST  equation-number %equation-number.attributes;>
 
 
-<!ENTITY % equation-figure.attributes
-              "%display-atts;
-               spectitle
-                          CDATA
-                                    #IMPLIED
-               %univ-atts;
-               outputclass
-                          CDATA
-                                    #IMPLIED"
->
 <!--                    LONG NAME: Equation figure                 -->
 <!ENTITY % equation-figure.content
                        "((%title;)?,

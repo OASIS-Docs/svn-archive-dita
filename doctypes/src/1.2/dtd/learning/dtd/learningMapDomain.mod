@@ -137,22 +137,6 @@
                           CDATA
                                     'to-content'"
 >
-<!ENTITY % learningGroup.attributes
-              "%learningDomain-topicref-atts;
-               collection-type
-                          (choice |
-                           unordered |
-                           sequence |
-                           family |
-                           -dita-use-conref-target)
-                                    #IMPLIED
-               type
-                          CDATA
-                                    #IMPLIED
-               format
-                          CDATA
-                                    #IMPLIED"
->
 <!--                    LONG NAME: Learning group                  -->
 <!ENTITY % learningGroup.content
                        "((%topicmeta;)?,
@@ -184,22 +168,6 @@
 <!ATTLIST  learningGroup %learningGroup.attributes;>
 
 
-<!ENTITY % learningObject.attributes
-              "%learningDomain-topicref-atts;
-               collection-type
-                          (choice |
-                           unordered |
-                           sequence |
-                           family |
-                           -dita-use-conref-target)
-                                    #IMPLIED
-               type
-                          CDATA
-                                    #IMPLIED
-               format
-                          CDATA
-                                    #IMPLIED"
->
 <!--                    LONG NAME: Learning object                 -->
 <!ENTITY % learningObject.content
                        "((%topicmeta;)?,
@@ -230,15 +198,6 @@
 <!ATTLIST  learningObject %learningObject.attributes;>
 
 
-<!ENTITY % learningPlanRef.attributes
-              "%learningObjectComponent-topicref-atts;
-               type
-                          CDATA
-                                    'learningPlan'
-               format
-                          CDATA
-                                    'dita'"
->
 <!--                    LONG NAME: Learning plan reference         -->
 <!ENTITY % learningPlanRef.content
                        "(%topicmeta;)?"
@@ -256,15 +215,6 @@
 <!ATTLIST  learningPlanRef %learningPlanRef.attributes;>
 
 
-<!ENTITY % learningOverviewRef.attributes
-              "%learningObjectComponent-topicref-atts;
-               type
-                          CDATA
-                                    'learningOverview'
-               format
-                          CDATA
-                                    'dita'"
->
 <!--                    LONG NAME: Learning overview reference     -->
 <!ENTITY % learningOverviewRef.content
                        "(%topicmeta;)?"
@@ -282,15 +232,6 @@
 <!ATTLIST  learningOverviewRef %learningOverviewRef.attributes;>
 
 
-<!ENTITY % learningSummaryRef.attributes
-              "%learningObjectComponent-topicref-atts;
-               type
-                          CDATA
-                                    'learningSummary'
-               format
-                          CDATA
-                                    'dita'"
->
 <!--                    LONG NAME: Learning summary reference      -->
 <!ENTITY % learningSummaryRef.content
                        "(%topicmeta;)?"
@@ -308,18 +249,6 @@
 <!ATTLIST  learningSummaryRef %learningSummaryRef.attributes;>
 
 
-<!ENTITY % learningContentRef.attributes
-              "%learningDomain-topicref-atts-no-chunk;
-               type
-                          CDATA
-                                    #IMPLIED
-               format
-                          CDATA
-                                    'dita'
-               chunk
-                          CDATA
-                                    'to-content'"
->
 <!--                    LONG NAME: Learning content reference      -->
 <!ENTITY % learningContentRef.content
                        "((%topicmeta;)?,
@@ -341,15 +270,6 @@
 <!ATTLIST  learningContentRef %learningContentRef.attributes;>
 
 
-<!ENTITY % learningContentComponentRef.attributes
-              "%learningDomain-topicref-atts;
-               type
-                          CDATA
-                                    #IMPLIED
-               format
-                          CDATA
-                                    'dita'"
->
 <!--                    LONG NAME: Learning content component reference -->
 <!ENTITY % learningContentComponentRef.content
                        "((%topicmeta;)?,
@@ -368,15 +288,6 @@
 <!ATTLIST  learningContentComponentRef %learningContentComponentRef.attributes;>
 
 
-<!ENTITY % learningPreAssessmentRef.attributes
-              "%learningObjectComponent-topicref-atts;
-               type
-                          CDATA
-                                    'learningAssessment'
-               format
-                          CDATA
-                                    'dita'"
->
 <!--                    LONG NAME: Learning pre-assessment reference -->
 <!ENTITY % learningPreAssessmentRef.content
                        "(%topicmeta;)?"
@@ -394,15 +305,6 @@
 <!ATTLIST  learningPreAssessmentRef %learningPreAssessmentRef.attributes;>
 
 
-<!ENTITY % learningPostAssessmentRef.attributes
-              "%learningObjectComponent-topicref-atts;
-               type
-                          CDATA
-                                    'learningAssessment'
-               format
-                          CDATA
-                                    'dita'"
->
 <!--                    LONG NAME: Learning post-assessment reference -->
 <!ENTITY % learningPostAssessmentRef.content
                        "(%topicmeta;)?"

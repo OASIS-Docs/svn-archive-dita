@@ -120,6 +120,19 @@
     
   </xsl:template>
   
+  <xsl:template mode="#all" match="rng:define[@name = 'bodyatt']" priority="10">
+    <!-- Suppress. Not included in the 1.2 XSDs -->
+    <xsl:message> + [DEBUG] generate-group-decl-from-define: override for bodyatt </xsl:message>
+  </xsl:template>
   
+  <xsl:template mode="#all" match="rng:ref[@name = 'bodyatt']" priority="10">
+    <!-- Suppress. Not included in the 1.2 XSDs -->
+    <xsl:message> + [DEBUG] generateXsdAttributeDecls: override for rng:ref, @name=bodyatt </xsl:message>
+  </xsl:template>
+
+  <xsl:template mode="generateXsdAttributeDecls" match="rng:*[@name = 'bodyatt']">
+    <!-- Suppress. Not included in the 1.2 XSDs -->
+    <xsl:message> + [DEBUG] generateXsdAttributeDecls: override for rng:*, @name=bodyatt </xsl:message>
+  </xsl:template>
   
 </xsl:stylesheet>

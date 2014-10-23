@@ -83,12 +83,15 @@ namespace a = "http://relaxng.org/ns/compatibility/annotations/1.0"
 namespace dita = "http://dita.oasis-open.org/architecture/2005/"
 
 yesorno =  xsd:NMTOKEN
+titles = title?
 paracon = tblcell.cnt
+tbl.table.name = "table"
 tbl.table-titles.mdl = title?, desc?
 tbl.table-main.mdl = tgroup+
 tbl.table.mdl = tbl.table-titles.mdl, tbl.table-main.mdl
 tbl.table.att = 
 attribute pgwide {yesorno}?
+bodyatt =  empty 
 tbl.tgroup.mdl = colspec*, thead?, tbody
 tbl.tgroup.att =  empty 
 tbl.thead.att =  empty 
@@ -124,7 +127,7 @@ table.content = tbl.table.mdl
 table.attributes = 
 attribute frame {("top" | "bottom" | "topbot" | "all" | "sides" | "none" | "-dita-use-conref-target")}?, 
 attribute colsep {yesorno}?, 
-attribute rowsep {yesorno}?, tbl.table.att, dita.table.attributes
+attribute rowsep {yesorno}?, tbl.table.att, bodyatt, dita.table.attributes
 table.element = 
 element table {table.attlist, table.content}
 table.attlist &= table.attributes

@@ -44,17 +44,6 @@
 <!--                    ELEMENT DECLARATIONS                       -->
 <!-- ============================================================= -->
 
-<!ENTITY % lcInteractionBase2.attributes
-              "id
-                          NMTOKEN
-                                    #REQUIRED
-               %conref-atts;
-               %select-atts;
-               %localization-atts;
-               outputclass
-                          CDATA
-                                    #IMPLIED"
->
 <!--                    LONG NAME: Learning interaction base 2     -->
 <!ENTITY % lcInteractionBase2.content
                        "((%lcInteractionLabel2;)?,
@@ -80,12 +69,6 @@
 <!ATTLIST  lcInteractionBase2 %lcInteractionBase2.attributes;>
 
 
-<!ENTITY % lcInteractionLabel2.attributes
-              "%univ-atts;
-               outputclass
-                          CDATA
-                                    #IMPLIED"
->
 <!--                    LONG NAME: Learning interaction question base -->
 <!ENTITY % lcInteractionLabel2.content
                        "(%title.cnt;)*"
@@ -100,12 +83,6 @@
 <!ATTLIST  lcInteractionLabel2 %lcInteractionLabel2.attributes;>
 
 
-<!ENTITY % lcQuestionBase2.attributes
-              "%univ-atts;
-               outputclass
-                          CDATA
-                                    #IMPLIED"
->
 <!--                    LONG NAME: Learning interaction question base 2 -->
 <!ENTITY % lcQuestionBase2.content
                        "(%div.cnt;)*"

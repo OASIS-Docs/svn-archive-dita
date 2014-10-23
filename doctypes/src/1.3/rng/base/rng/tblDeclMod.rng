@@ -104,9 +104,20 @@ For <entry>, add:
     <data type="NMTOKEN"/>
   </define>
   
+  <define name="titles">
+    <a:documentation>NOTE: This pattern is never referenced. Retained for backward compatibility.</a:documentation>
+    <optional>
+      <ref name="title"/>
+    </optional>
+  </define>
   <!-- no if zero(s), yes if any other value -->
   <define name="paracon">
     <ref name="tblcell.cnt"/>
+  </define>
+  
+  <define name="tbl.table.name">
+    <value type="Name" datatypeLibrary="http://www.w3.org/2001/XMLSchema-datatypes"      
+    >table</value>
   </define>
   
   <!-- default for use in entry content -->
@@ -133,6 +144,9 @@ For <entry>, add:
         <ref name="yesorno"/>
       </attribute>
     </optional>
+  </define>
+  <define name="bodyatt">
+    <empty/>
   </define>
   <define name="tbl.tgroup.mdl">
     <zeroOrMore>
@@ -315,6 +329,7 @@ For <entry>, add:
       </attribute>
     </optional>
     <ref name="tbl.table.att"/>
+    <ref name="bodyatt"/>
     <ref name="dita.table.attributes"/>
   </define>
   <define name="table.element">
@@ -422,7 +437,7 @@ For <entry>, add:
       </attribute>
     </optional>
     <optional>
-      <attribute name="rowheader"
+      <attribute name="rowheader" dita:since="1.3"
         a:defaultValue="headers">
         <choice>
           <value>firstcol</value>

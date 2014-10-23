@@ -42,15 +42,6 @@
 <!--                    ELEMENT DECLARATIONS                       -->
 <!-- ============================================================= -->
 
-<!ENTITY % abbreviated-form.attributes
-              "keyref
-                          CDATA
-                                    #REQUIRED
-               %univ-atts;
-               outputclass
-                          CDATA
-                                    #IMPLIED"
->
 <!--                    LONG NAME: Abbreviated Form                -->
 <!ENTITY % abbreviated-form.content
                        "EMPTY"

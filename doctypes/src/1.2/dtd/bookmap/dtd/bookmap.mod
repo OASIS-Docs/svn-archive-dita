@@ -181,14 +181,6 @@
 >
 
 
-<!ENTITY % bookmeta.attributes
-              "lockmeta
-                          (no |
-                           yes |
-                           -dita-use-conref-target)
-                                    #IMPLIED
-               %univ-atts;"
->
 <!--                    LONG NAME: Book Metadata                   -->
 <!ENTITY % bookmeta.content
                        "((%linktext;)?,
@@ -223,19 +215,6 @@
 <!ATTLIST  bookmeta %bookmeta.attributes;>
 
 
-<!ENTITY % frontmatter.attributes
-              "keyref
-                          CDATA
-                                    #IMPLIED
-               query
-                          CDATA
-                                    #IMPLIED
-               outputclass
-                          CDATA
-                                    #IMPLIED
-               %topicref-atts;
-               %univ-atts;"
->
 <!--                    LONG NAME: Front Matter                    -->
 <!ENTITY % frontmatter.content
                        "(%bookabstract; |
@@ -264,19 +243,6 @@
 <!ATTLIST  frontmatter %frontmatter.attributes;>
 
 
-<!ENTITY % backmatter.attributes
-              "keyref
-                          CDATA
-                                    #IMPLIED
-               query
-                          CDATA
-                                    #IMPLIED
-               outputclass
-                          CDATA
-                                    #IMPLIED
-               %topicref-atts;
-               %univ-atts;"
->
 <!--                    LONG NAME: Back Matter                     -->
 <!ENTITY % backmatter.content
                        "(%amendments; |
@@ -303,27 +269,6 @@
 <!ATTLIST  backmatter %backmatter.attributes;>
 
 
-<!ENTITY % publisherinformation.attributes
-              "href
-                          CDATA
-                                    #IMPLIED
-               format
-                          CDATA
-                                    #IMPLIED
-               type
-                          CDATA
-                                    #IMPLIED
-               scope
-                          (external |
-                           local |
-                           peer |
-                           -dita-use-conref-target)
-                                    #IMPLIED
-               keyref
-                          CDATA
-                                    #IMPLIED
-               %univ-atts;"
->
 <!--                    LONG NAME: Publisher Information           -->
 <!ENTITY % publisherinformation.content
                        "((%person; |
@@ -357,9 +302,6 @@
 <!ATTLIST  publisherinformation %publisherinformation.attributes;>
 
 
-<!ENTITY % person.attributes
-              "%data-element-atts;"
->
 <!--                    LONG NAME: Person                          -->
 <!ENTITY % person.content
                        "(%words.cnt;)*"
@@ -371,9 +313,6 @@
 <!ATTLIST  person %person.attributes;>
 
 
-<!ENTITY % organization.attributes
-              "%data-element-atts;"
->
 <!--                    LONG NAME: Organization                    -->
 <!ENTITY % organization.content
                        "(%words.cnt;)*"
@@ -385,9 +324,6 @@
 <!ATTLIST  organization %organization.attributes;>
 
 
-<!ENTITY % bookchangehistory.attributes
-              "%data-element-atts;"
->
 <!--                    LONG NAME: Book Change History             -->
 <!ENTITY % bookchangehistory.content
                        "((%reviewed;)*,
@@ -403,9 +339,6 @@
 <!ATTLIST  bookchangehistory %bookchangehistory.attributes;>
 
 
-<!ENTITY % bookid.attributes
-              "%data-element-atts;"
->
 <!--                    LONG NAME: Book ID                         -->
 <!ENTITY % bookid.content
                        "((%bookpartno;)*,
@@ -422,15 +355,6 @@
 <!ATTLIST  bookid %bookid.attributes;>
 
 
-<!ENTITY % summary.attributes
-              "keyref
-                          CDATA
-                                    #IMPLIED
-               %univ-atts;
-               outputclass
-                          CDATA
-                                    #IMPLIED"
->
 <!--                    LONG NAME: Summary                         -->
 <!ENTITY % summary.content
                        "(%words.cnt;)*"
@@ -448,9 +372,6 @@
 <!ATTLIST  summary %summary.attributes;>
 
 
-<!ENTITY % printlocation.attributes
-              "%data-element-atts;"
->
 <!--                    LONG NAME: Print Location                  -->
 <!ENTITY % printlocation.content
                        "(%words.cnt;)*"
@@ -462,9 +383,6 @@
 <!ATTLIST  printlocation %printlocation.attributes;>
 
 
-<!ENTITY % published.attributes
-              "%data-element-atts;"
->
 <!--                    LONG NAME: Published                       -->
 <!ENTITY % published.content
                        "((%person; |
@@ -483,39 +401,6 @@
 <!ATTLIST  published %published.attributes;>
 
 
-<!ENTITY % publishtype.attributes
-              "%univ-atts;
-               name
-                          CDATA
-                                    #IMPLIED
-               datatype
-                          CDATA
-                                    #IMPLIED
-               href
-                          CDATA
-                                    #IMPLIED
-               keyref
-                          CDATA
-                                    #IMPLIED
-               format
-                          CDATA
-                                    #IMPLIED
-               type
-                          CDATA
-                                    #IMPLIED
-               scope
-                          (external |
-                           local |
-                           peer |
-                           -dita-use-conref-target)
-                                    #IMPLIED
-               outputclass
-                          CDATA
-                                    #IMPLIED
-               value
-                          CDATA
-                                    #REQUIRED"
->
 <!--                    LONG NAME: Publish Type                    -->
 <!ENTITY % publishtype.content
                        "EMPTY"
@@ -557,15 +442,6 @@
 <!ATTLIST  publishtype %publishtype.attributes;>
 
 
-<!ENTITY % revisionid.attributes
-              "keyref
-                          CDATA
-                                    #IMPLIED
-               %univ-atts;
-               outputclass
-                          CDATA
-                                    #IMPLIED"
->
 <!--                    LONG NAME: Revision ID                     -->
 <!ENTITY % revisionid.content
                        "(#PCDATA |
@@ -584,15 +460,6 @@
 <!ATTLIST  revisionid %revisionid.attributes;>
 
 
-<!ENTITY % started.attributes
-              "keyref
-                          CDATA
-                                    #IMPLIED
-               %univ-atts;
-               outputclass
-                          CDATA
-                                    #IMPLIED"
->
 <!--                    LONG NAME: Start Date                      -->
 <!ENTITY % started.content
                        "((%year;,
@@ -618,15 +485,6 @@
 <!ATTLIST  started %started.attributes;>
 
 
-<!ENTITY % completed.attributes
-              "keyref
-                          CDATA
-                                    #IMPLIED
-               %univ-atts;
-               outputclass
-                          CDATA
-                                    #IMPLIED"
->
 <!--                    LONG NAME: Completion Date                 -->
 <!ENTITY % completed.content
                        "((%year;,
@@ -652,15 +510,6 @@
 <!ATTLIST  completed %completed.attributes;>
 
 
-<!ENTITY % year.attributes
-              "keyref
-                          CDATA
-                                    #IMPLIED
-               %univ-atts;
-               outputclass
-                          CDATA
-                                    #IMPLIED"
->
 <!--                    LONG NAME: Year                            -->
 <!ENTITY % year.content
                        "(#PCDATA |
@@ -679,15 +528,6 @@
 <!ATTLIST  year %year.attributes;>
 
 
-<!ENTITY % month.attributes
-              "keyref
-                          CDATA
-                                    #IMPLIED
-               %univ-atts;
-               outputclass
-                          CDATA
-                                    #IMPLIED"
->
 <!--                    LONG NAME: Month                           -->
 <!ENTITY % month.content
                        "(#PCDATA |
@@ -706,15 +546,6 @@
 <!ATTLIST  month %month.attributes;>
 
 
-<!ENTITY % day.attributes
-              "keyref
-                          CDATA
-                                    #IMPLIED
-               %univ-atts;
-               outputclass
-                          CDATA
-                                    #IMPLIED"
->
 <!--                    LONG NAME: Day                             -->
 <!ENTITY % day.content
                        "(#PCDATA |
@@ -733,9 +564,6 @@
 <!ATTLIST  day %day.attributes;>
 
 
-<!ENTITY % reviewed.attributes
-              "%data-element-atts;"
->
 <!--                    LONG NAME: Reviewed                        -->
 <!ENTITY % reviewed.content
                        "((%organization; |
@@ -753,9 +581,6 @@
 <!ATTLIST  reviewed %reviewed.attributes;>
 
 
-<!ENTITY % edited.attributes
-              "%data-element-atts;"
->
 <!--                    LONG NAME: Edited                          -->
 <!ENTITY % edited.content
                        "((%organization; |
@@ -773,9 +598,6 @@
 <!ATTLIST  edited %edited.attributes;>
 
 
-<!ENTITY % tested.attributes
-              "%data-element-atts;"
->
 <!--                    LONG NAME: Tested                          -->
 <!ENTITY % tested.content
                        "((%organization; |
@@ -793,9 +615,6 @@
 <!ATTLIST  tested %tested.attributes;>
 
 
-<!ENTITY % approved.attributes
-              "%data-element-atts;"
->
 <!--                    LONG NAME: Approved                        -->
 <!ENTITY % approved.content
                        "((%organization; |
@@ -813,9 +632,6 @@
 <!ATTLIST  approved %approved.attributes;>
 
 
-<!ENTITY % bookevent.attributes
-              "%data-element-atts;"
->
 <!--                    LONG NAME: Book Event                      -->
 <!ENTITY % bookevent.content
                        "((%bookeventtype;)?,
@@ -834,39 +650,6 @@
 <!ATTLIST  bookevent %bookevent.attributes;>
 
 
-<!ENTITY % bookeventtype.attributes
-              "name
-                          CDATA
-                                    #REQUIRED
-               datatype
-                          CDATA
-                                    #IMPLIED
-               value
-                          CDATA
-                                    #IMPLIED
-               href
-                          CDATA
-                                    #IMPLIED
-               keyref
-                          CDATA
-                                    #IMPLIED
-               format
-                          CDATA
-                                    #IMPLIED
-               type
-                          CDATA
-                                    #IMPLIED
-               scope
-                          (external |
-                           local |
-                           peer |
-                           -dita-use-conref-target)
-                                    #IMPLIED
-               %univ-atts;
-               outputclass
-                          CDATA
-                                    #IMPLIED"
->
 <!--                    LONG NAME: Book Event Type                 -->
 <!ENTITY % bookeventtype.content
                        "EMPTY"
@@ -908,9 +691,6 @@
 <!ATTLIST  bookeventtype %bookeventtype.attributes;>
 
 
-<!ENTITY % bookpartno.attributes
-              "%data-element-atts;"
->
 <!--                    LONG NAME: Book Part Number                -->
 <!ENTITY % bookpartno.content
                        "(%words.cnt;)*"
@@ -922,9 +702,6 @@
 <!ATTLIST  bookpartno %bookpartno.attributes;>
 
 
-<!ENTITY % edition.attributes
-              "%data-element-atts;"
->
 <!--                    LONG NAME: Edition                         -->
 <!ENTITY % edition.content
                        "(#PCDATA |
@@ -937,9 +714,6 @@
 <!ATTLIST  edition %edition.attributes;>
 
 
-<!ENTITY % isbn.attributes
-              "%data-element-atts;"
->
 <!--                    LONG NAME: ISBN Number                     -->
 <!ENTITY % isbn.content
                        "(#PCDATA |
@@ -952,9 +726,6 @@
 <!ATTLIST  isbn %isbn.attributes;>
 
 
-<!ENTITY % booknumber.attributes
-              "%data-element-atts;"
->
 <!--                    LONG NAME: Book Number                     -->
 <!ENTITY % booknumber.content
                        "(%words.cnt;)*"
@@ -966,9 +737,6 @@
 <!ATTLIST  booknumber %booknumber.attributes;>
 
 
-<!ENTITY % volume.attributes
-              "%data-element-atts;"
->
 <!--                    LONG NAME: Volume                          -->
 <!ENTITY % volume.content
                        "(#PCDATA |
@@ -981,9 +749,6 @@
 <!ATTLIST  volume %volume.attributes;>
 
 
-<!ENTITY % maintainer.attributes
-              "%data-element-atts;"
->
 <!--                    LONG NAME: Maintainer                      -->
 <!ENTITY % maintainer.content
                        "((%person; |
@@ -997,9 +762,6 @@
 <!ATTLIST  maintainer %maintainer.attributes;>
 
 
-<!ENTITY % bookrights.attributes
-              "%data-element-atts;"
->
 <!--                    LONG NAME: Book Rights                     -->
 <!ENTITY % bookrights.content
                        "((%copyrfirst;)?,
@@ -1015,9 +777,6 @@
 <!ATTLIST  bookrights %bookrights.attributes;>
 
 
-<!ENTITY % copyrfirst.attributes
-              "%data-element-atts;"
->
 <!--                    LONG NAME: First Copyright                 -->
 <!ENTITY % copyrfirst.content
                        "(%year;)"
@@ -1029,9 +788,6 @@
 <!ATTLIST  copyrfirst %copyrfirst.attributes;>
 
 
-<!ENTITY % copyrlast.attributes
-              "%data-element-atts;"
->
 <!--                    LONG NAME: Last Copyright                  -->
 <!ENTITY % copyrlast.content
                        "(%year;)"
@@ -1043,9 +799,6 @@
 <!ATTLIST  copyrlast %copyrlast.attributes;>
 
 
-<!ENTITY % bookowner.attributes
-              "%data-element-atts;"
->
 <!--                    LONG NAME: Book Owner                      -->
 <!ENTITY % bookowner.content
                        "(%organization; |
@@ -1058,39 +811,6 @@
 <!ATTLIST  bookowner %bookowner.attributes;>
 
 
-<!ENTITY % bookrestriction.attributes
-              "%univ-atts;
-               name
-                          CDATA
-                                    #IMPLIED
-               datatype
-                          CDATA
-                                    #IMPLIED
-               href
-                          CDATA
-                                    #IMPLIED
-               keyref
-                          CDATA
-                                    #IMPLIED
-               format
-                          CDATA
-                                    #IMPLIED
-               type
-                          CDATA
-                                    #IMPLIED
-               scope
-                          (external |
-                           local |
-                           peer |
-                           -dita-use-conref-target)
-                                    #IMPLIED
-               outputclass
-                          CDATA
-                                    #IMPLIED
-               value
-                          CDATA
-                                    #REQUIRED"
->
 <!--                    LONG NAME: Book Restriction                -->
 <!ENTITY % bookrestriction.content
                        "EMPTY"
@@ -1132,17 +852,6 @@
 <!ATTLIST  bookrestriction %bookrestriction.attributes;>
 
 
-<!ENTITY % booktitle.attributes
-              "%id-atts;
-               %localization-atts;
-               base
-                          CDATA
-                                    #IMPLIED
-               %base-attribute-extensions;
-               outputclass
-                          CDATA
-                                    #IMPLIED"
->
 <!--                    LONG NAME: Book Title                      -->
 <!ENTITY % booktitle.content
                        "((%booklibrary;)?,
@@ -1164,15 +873,6 @@
 <!ATTLIST  booktitle %booktitle.attributes;>
 
 
-<!ENTITY % booklibrary.attributes
-              "keyref
-                          CDATA
-                                    #IMPLIED
-               %univ-atts;
-               outputclass
-                          CDATA
-                                    #IMPLIED"
->
 <!--                    LONG NAME: Library Title                   -->
 <!ENTITY % booklibrary.content
                        "(#PCDATA |
@@ -1192,15 +892,6 @@
 <!ATTLIST  booklibrary %booklibrary.attributes;>
 
 
-<!ENTITY % mainbooktitle.attributes
-              "keyref
-                          CDATA
-                                    #IMPLIED
-               %univ-atts;
-               outputclass
-                          CDATA
-                                    #IMPLIED"
->
 <!--                    LONG NAME: Main Book Title                 -->
 <!ENTITY % mainbooktitle.content
                        "(#PCDATA |
@@ -1220,15 +911,6 @@
 <!ATTLIST  mainbooktitle %mainbooktitle.attributes;>
 
 
-<!ENTITY % booktitlealt.attributes
-              "keyref
-                          CDATA
-                                    #IMPLIED
-               %univ-atts;
-               outputclass
-                          CDATA
-                                    #IMPLIED"
->
 <!--                    LONG NAME: Alternate Book Title            -->
 <!ENTITY % booktitlealt.content
                        "(#PCDATA |
@@ -1248,9 +930,6 @@
 <!ATTLIST  booktitlealt %booktitlealt.attributes;>
 
 
-<!ENTITY % draftintro.attributes
-              "%chapter-atts;"
->
 <!--                    LONG NAME: Draft Introduction              -->
 <!ENTITY % draftintro.content
                        "((%topicmeta;)?,
@@ -1263,9 +942,6 @@
 <!ATTLIST  draftintro %draftintro.attributes;>
 
 
-<!ENTITY % bookabstract.attributes
-              "%chapter-atts;"
->
 <!--                    LONG NAME: Book Abstract                   -->
 <!ENTITY % bookabstract.content
                        "EMPTY"
@@ -1277,9 +953,6 @@
 <!ATTLIST  bookabstract %bookabstract.attributes;>
 
 
-<!ENTITY % dedication.attributes
-              "%chapter-atts;"
->
 <!--                    LONG NAME: Dedication                      -->
 <!ENTITY % dedication.content
                        "EMPTY"
@@ -1291,9 +964,6 @@
 <!ATTLIST  dedication %dedication.attributes;>
 
 
-<!ENTITY % preface.attributes
-              "%chapter-atts;"
->
 <!--                    LONG NAME: Preface                         -->
 <!ENTITY % preface.content
                        "((%topicmeta;)?,
@@ -1306,9 +976,6 @@
 <!ATTLIST  preface %preface.attributes;>
 
 
-<!ENTITY % chapter.attributes
-              "%chapter-atts;"
->
 <!--                    LONG NAME: Chapter                         -->
 <!ENTITY % chapter.content
                        "((%topicmeta;)?,
@@ -1321,9 +988,6 @@
 <!ATTLIST  chapter %chapter.attributes;>
 
 
-<!ENTITY % part.attributes
-              "%chapter-atts;"
->
 <!--                    LONG NAME: Part                            -->
 <!ENTITY % part.content
                        "((%topicmeta;)?,
@@ -1337,9 +1001,6 @@
 <!ATTLIST  part %part.attributes;>
 
 
-<!ENTITY % appendix.attributes
-              "%chapter-atts;"
->
 <!--                    LONG NAME: Appendix                        -->
 <!ENTITY % appendix.content
                        "((%topicmeta;)?,
@@ -1352,9 +1013,6 @@
 <!ATTLIST  appendix %appendix.attributes;>
 
 
-<!ENTITY % appendices.attributes
-              "%chapter-atts;"
->
 <!--                    LONG NAME: Appendices                      -->
 <!ENTITY % appendices.content
                        "((%topicmeta;)?,
@@ -1367,9 +1025,6 @@
 <!ATTLIST  appendices %appendices.attributes;>
 
 
-<!ENTITY % notices.attributes
-              "%chapter-atts;"
->
 <!--                    LONG NAME: Notices                         -->
 <!ENTITY % notices.content
                        "((%topicmeta;)?,
@@ -1382,9 +1037,6 @@
 <!ATTLIST  notices %notices.attributes;>
 
 
-<!ENTITY % amendments.attributes
-              "%chapter-atts;"
->
 <!--                    LONG NAME: Amendments                      -->
 <!ENTITY % amendments.content
                        "EMPTY"
@@ -1396,9 +1048,6 @@
 <!ATTLIST  amendments %amendments.attributes;>
 
 
-<!ENTITY % colophon.attributes
-              "%chapter-atts;"
->
 <!--                    LONG NAME: Colophon                        -->
 <!ENTITY % colophon.content
                        "EMPTY"
@@ -1410,15 +1059,6 @@
 <!ATTLIST  colophon %colophon.attributes;>
 
 
-<!ENTITY % booklists.attributes
-              "keyref
-                          CDATA
-                                    #IMPLIED
-               %topicref-atts;
-               %id-atts;
-               %select-atts;
-               %localization-atts;"
->
 <!--                    LONG NAME: Book Lists                      -->
 <!ENTITY % booklists.content
                        "(%abbrevlist; |
@@ -1444,9 +1084,6 @@
 <!ATTLIST  booklists %booklists.attributes;>
 
 
-<!ENTITY % toc.attributes
-              "%chapter-atts;"
->
 <!--                    LONG NAME: Table of Contents               -->
 <!ENTITY % toc.content
                        "EMPTY"
@@ -1458,9 +1095,6 @@
 <!ATTLIST  toc %toc.attributes;>
 
 
-<!ENTITY % figurelist.attributes
-              "%chapter-atts;"
->
 <!--                    LONG NAME: Figure List                     -->
 <!ENTITY % figurelist.content
                        "EMPTY"
@@ -1472,9 +1106,6 @@
 <!ATTLIST  figurelist %figurelist.attributes;>
 
 
-<!ENTITY % tablelist.attributes
-              "%chapter-atts;"
->
 <!--                    LONG NAME: Table List                      -->
 <!ENTITY % tablelist.content
                        "EMPTY"
@@ -1486,9 +1117,6 @@
 <!ATTLIST  tablelist %tablelist.attributes;>
 
 
-<!ENTITY % abbrevlist.attributes
-              "%chapter-atts;"
->
 <!--                    LONG NAME: Abbreviation List               -->
 <!ENTITY % abbrevlist.content
                        "EMPTY"
@@ -1500,9 +1128,6 @@
 <!ATTLIST  abbrevlist %abbrevlist.attributes;>
 
 
-<!ENTITY % trademarklist.attributes
-              "%chapter-atts;"
->
 <!--                    LONG NAME: Trademark List                  -->
 <!ENTITY % trademarklist.content
                        "EMPTY"
@@ -1514,9 +1139,6 @@
 <!ATTLIST  trademarklist %trademarklist.attributes;>
 
 
-<!ENTITY % bibliolist.attributes
-              "%chapter-atts;"
->
 <!--                    LONG NAME: Bibliography List               -->
 <!ENTITY % bibliolist.content
                        "EMPTY"
@@ -1528,9 +1150,6 @@
 <!ATTLIST  bibliolist %bibliolist.attributes;>
 
 
-<!ENTITY % glossarylist.attributes
-              "%chapter-atts;"
->
 <!--                    LONG NAME: Glossary List                   -->
 <!ENTITY % glossarylist.content
                        "((%topicmeta;)?,
@@ -1543,9 +1162,6 @@
 <!ATTLIST  glossarylist %glossarylist.attributes;>
 
 
-<!ENTITY % indexlist.attributes
-              "%chapter-atts;"
->
 <!--                    LONG NAME: Index List                      -->
 <!ENTITY % indexlist.content
                        "EMPTY"
@@ -1557,9 +1173,6 @@
 <!ATTLIST  indexlist %indexlist.attributes;>
 
 
-<!ENTITY % booklist.attributes
-              "%chapter-atts;"
->
 <!--                    LONG NAME: Book List                       -->
 <!ENTITY % booklist.content
                        "EMPTY"

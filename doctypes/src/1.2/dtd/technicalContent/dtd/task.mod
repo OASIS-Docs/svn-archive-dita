@@ -169,12 +169,6 @@
 <!ATTLIST  taskbody %taskbody.attributes;>
 
 
-<!ENTITY % prereq.attributes
-              "%univ-atts;
-               outputclass
-                          CDATA
-                                    #IMPLIED"
->
 <!--                    LONG NAME: Prerequisites                   -->
 <!ENTITY % prereq.content
                        "(%section.notitle.cnt;)*"
@@ -189,12 +183,6 @@
 <!ATTLIST  prereq %prereq.attributes;>
 
 
-<!ENTITY % context.attributes
-              "%univ-atts;
-               outputclass
-                          CDATA
-                                    #IMPLIED"
->
 <!--                    LONG NAME: Context                         -->
 <!ENTITY % context.content
                        "(%section.notitle.cnt;)*"
@@ -209,12 +197,6 @@
 <!ATTLIST  context %context.attributes;>
 
 
-<!ENTITY % steps-informal.attributes
-              "%univ-atts;
-               outputclass
-                          CDATA
-                                    #IMPLIED"
->
 <!--                    LONG NAME: Informal Steps                  -->
 <!ENTITY % steps-informal.content
                        "(%section.notitle.cnt;)*"
@@ -229,16 +211,10 @@
 <!ATTLIST  steps-informal %steps-informal.attributes;>
 
 
-<!ENTITY % steps.attributes
-              "%univ-atts;
-               outputclass
-                          CDATA
-                                    #IMPLIED"
->
 <!--                    LONG NAME: Steps                           -->
 <!ENTITY % steps.content
                        "((%stepsection;)?,
-                         %step;)+"
+                         (%step;))+"
 >
 <!ENTITY % steps.attributes
               "%univ-atts;
@@ -250,16 +226,10 @@
 <!ATTLIST  steps %steps.attributes;>
 
 
-<!ENTITY % steps-unordered.attributes
-              "%univ-atts;
-               outputclass
-                          CDATA
-                                    #IMPLIED"
->
 <!--                    LONG NAME: Unordered steps                 -->
 <!ENTITY % steps-unordered.content
                        "((%stepsection;)?,
-                         %step;)+"
+                         (%step;))+"
 >
 <!ENTITY % steps-unordered.attributes
               "%univ-atts;
@@ -271,12 +241,6 @@
 <!ATTLIST  steps-unordered %steps-unordered.attributes;>
 
 
-<!ENTITY % stepsection.attributes
-              "%univ-atts;
-               outputclass
-                          CDATA
-                                    #IMPLIED"
->
 <!--                    LONG NAME: Step section                    -->
 <!ENTITY % stepsection.content
                        "(%listitem.cnt;)*"
@@ -291,17 +255,6 @@
 <!ATTLIST  stepsection %stepsection.attributes;>
 
 
-<!ENTITY % step.attributes
-              "importance
-                          (optional |
-                           required |
-                           -dita-use-conref-target)
-                                    #IMPLIED
-               %univ-atts-no-importance-task;
-               outputclass
-                          CDATA
-                                    #IMPLIED"
->
 <!--                    LONG NAME: Step                            -->
 <!ENTITY % step.content
                        "((%note;)*,
@@ -330,15 +283,6 @@
 <!ATTLIST  step %step.attributes;>
 
 
-<!ENTITY % cmd.attributes
-              "keyref
-                          CDATA
-                                    #IMPLIED
-               %univ-atts;
-               outputclass
-                          CDATA
-                                    #IMPLIED"
->
 <!--                    LONG NAME: Command                         -->
 <!ENTITY % cmd.content
                        "(%ph.cnt;)*"
@@ -356,12 +300,6 @@
 <!ATTLIST  cmd %cmd.attributes;>
 
 
-<!ENTITY % info.attributes
-              "%univ-atts;
-               outputclass
-                          CDATA
-                                    #IMPLIED"
->
 <!--                    LONG NAME: Information                     -->
 <!ENTITY % info.content
                        "(%itemgroup.cnt;)*"
@@ -376,12 +314,6 @@
 <!ATTLIST  info %info.attributes;>
 
 
-<!ENTITY % substeps.attributes
-              "%univ-atts;
-               outputclass
-                          CDATA
-                                    #IMPLIED"
->
 <!--                    LONG NAME: Sub-steps                       -->
 <!ENTITY % substeps.content
                        "(%substep;)+"
@@ -396,17 +328,6 @@
 <!ATTLIST  substeps %substeps.attributes;>
 
 
-<!ENTITY % substep.attributes
-              "importance
-                          (optional |
-                           required |
-                           -dita-use-conref-target)
-                                    #IMPLIED
-               %univ-atts-no-importance-task;
-               outputclass
-                          CDATA
-                                    #IMPLIED"
->
 <!--                    LONG NAME: Sub-step                        -->
 <!ENTITY % substep.content
                        "((%note;)*,
@@ -432,12 +353,6 @@
 <!ATTLIST  substep %substep.attributes;>
 
 
-<!ENTITY % tutorialinfo.attributes
-              "%univ-atts;
-               outputclass
-                          CDATA
-                                    #IMPLIED"
->
 <!--                    LONG NAME: Tutorial Information            -->
 <!ENTITY % tutorialinfo.content
                        "(%itemgroup.cnt;)*"
@@ -452,12 +367,6 @@
 <!ATTLIST  tutorialinfo %tutorialinfo.attributes;>
 
 
-<!ENTITY % stepxmp.attributes
-              "%univ-atts;
-               outputclass
-                          CDATA
-                                    #IMPLIED"
->
 <!--                    LONG NAME: Step Example                    -->
 <!ENTITY % stepxmp.content
                        "(%itemgroup.cnt;)*"
@@ -472,12 +381,6 @@
 <!ATTLIST  stepxmp %stepxmp.attributes;>
 
 
-<!ENTITY % choices.attributes
-              "%univ-atts;
-               outputclass
-                          CDATA
-                                    #IMPLIED"
->
 <!--                    LONG NAME: Choices                         -->
 <!ENTITY % choices.content
                        "(%choice;)+"
@@ -492,12 +395,6 @@
 <!ATTLIST  choices %choices.attributes;>
 
 
-<!ENTITY % choice.attributes
-              "%univ-atts;
-               outputclass
-                          CDATA
-                                    #IMPLIED"
->
 <!--                    LONG NAME: Choice                          -->
 <!ENTITY % choice.content
                        "(%listitem.cnt;)*"
@@ -512,25 +409,6 @@
 <!ATTLIST  choice %choice.attributes;>
 
 
-<!ENTITY % choicetable.attributes
-              "relcolwidth
-                          CDATA
-                                    #IMPLIED
-               keycol
-                          NMTOKEN
-                                    '1'
-               refcols
-                          NMTOKENS
-                                    #IMPLIED
-               spectitle
-                          CDATA
-                                    #IMPLIED
-               %display-atts;
-               %univ-atts;
-               outputclass
-                          CDATA
-                                    #IMPLIED"
->
 <!--                    LONG NAME: Choice Table                    -->
 <!ENTITY % choicetable.content
                        "((%chhead;)?,
@@ -559,12 +437,6 @@
 <!ATTLIST  choicetable %choicetable.attributes;>
 
 
-<!ENTITY % chhead.attributes
-              "%univ-atts;
-               outputclass
-                          CDATA
-                                    #IMPLIED"
->
 <!--                    LONG NAME: Choice Head                     -->
 <!ENTITY % chhead.content
                        "((%choptionhd;),
@@ -580,15 +452,6 @@
 <!ATTLIST  chhead %chhead.attributes;>
 
 
-<!ENTITY % choptionhd.attributes
-              "specentry
-                          CDATA
-                                    #IMPLIED
-               %univ-atts;
-               outputclass
-                          CDATA
-                                    #IMPLIED"
->
 <!--                    LONG NAME: Choice Option Head              -->
 <!ENTITY % choptionhd.content
                        "(%tblcell.cnt;)*"
@@ -606,15 +469,6 @@
 <!ATTLIST  choptionhd %choptionhd.attributes;>
 
 
-<!ENTITY % chdeschd.attributes
-              "specentry
-                          CDATA
-                                    #IMPLIED
-               %univ-atts;
-               outputclass
-                          CDATA
-                                    #IMPLIED"
->
 <!--                    LONG NAME: Choice Description Head         -->
 <!ENTITY % chdeschd.content
                        "(%tblcell.cnt;)*"
@@ -632,12 +486,6 @@
 <!ATTLIST  chdeschd %chdeschd.attributes;>
 
 
-<!ENTITY % chrow.attributes
-              "%univ-atts;
-               outputclass
-                          CDATA
-                                    #IMPLIED"
->
 <!--                    LONG NAME: Choice Row                      -->
 <!ENTITY % chrow.content
                        "((%choption;),
@@ -653,15 +501,6 @@
 <!ATTLIST  chrow %chrow.attributes;>
 
 
-<!ENTITY % choption.attributes
-              "specentry
-                          CDATA
-                                    #IMPLIED
-               %univ-atts;
-               outputclass
-                          CDATA
-                                    #IMPLIED"
->
 <!--                    LONG NAME: Choice Option                   -->
 <!ENTITY % choption.content
                        "(%tblcell.cnt;)*"
@@ -679,15 +518,6 @@
 <!ATTLIST  choption %choption.attributes;>
 
 
-<!ENTITY % chdesc.attributes
-              "specentry
-                          CDATA
-                                    #IMPLIED
-               %univ-atts;
-               outputclass
-                          CDATA
-                                    #IMPLIED"
->
 <!--                    LONG NAME: Choice Description              -->
 <!ENTITY % chdesc.content
                        "(%tblcell.cnt;)*"
@@ -705,12 +535,6 @@
 <!ATTLIST  chdesc %chdesc.attributes;>
 
 
-<!ENTITY % stepresult.attributes
-              "%univ-atts;
-               outputclass
-                          CDATA
-                                    #IMPLIED"
->
 <!--                    LONG NAME: Step Result                     -->
 <!ENTITY % stepresult.content
                        "(%itemgroup.cnt;)*"
@@ -725,12 +549,6 @@
 <!ATTLIST  stepresult %stepresult.attributes;>
 
 
-<!ENTITY % result.attributes
-              "%univ-atts;
-               outputclass
-                          CDATA
-                                    #IMPLIED"
->
 <!--                    LONG NAME: Result                          -->
 <!ENTITY % result.content
                        "(%section.notitle.cnt;)*"
@@ -745,12 +563,6 @@
 <!ATTLIST  result %result.attributes;>
 
 
-<!ENTITY % postreq.attributes
-              "%univ-atts;
-               outputclass
-                          CDATA
-                                    #IMPLIED"
->
 <!--                    LONG NAME: Post Requirements               -->
 <!ENTITY % postreq.content
                        "(%section.notitle.cnt;)*"

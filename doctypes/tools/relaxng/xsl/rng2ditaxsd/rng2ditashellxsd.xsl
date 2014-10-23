@@ -754,7 +754,12 @@
     </xsl:if>
     <xsl:variable name="moduleSystemID" as="xs:string" 
       select="replace(relpath:newFile($relpathFromShell, $targetFilename), '/rng/', '/xsd/')"/>
-    <xsl:sequence select="$moduleSystemID"/>
+    <xsl:variable name="finalSystemID" as="xs:string"
+      select="if (not(contains($moduleSystemID, '/'))) 
+                 then concat('./', $moduleSystemID) 
+                 else $moduleSystemID"
+    />
+    <xsl:sequence select="$finalSystemID"/>
   </xsl:function>
 
 </xsl:stylesheet>

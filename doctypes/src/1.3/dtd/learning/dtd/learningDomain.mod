@@ -94,15 +94,6 @@
 <!--                    ELEMENT DECLARATIONS                       -->
 <!-- ============================================================= -->
 
-<!ENTITY % lcInstructornote.attributes
-              "spectitle
-                          CDATA
-                                    #IMPLIED
-               %univ-atts;
-               outputclass
-                          CDATA
-                                    #IMPLIED"
->
 <!--                    LONG NAME: Instructor note                 -->
 <!ENTITY % lcInstructornote.content
                        "(%note.cnt;)*"
@@ -120,17 +111,6 @@
 <!ATTLIST  lcInstructornote %lcInstructornote.attributes;>
 
 
-<!ENTITY % lcTrueFalse.attributes
-              "id
-                          NMTOKEN
-                                    #REQUIRED
-               %conref-atts;
-               %select-atts;
-               %localization-atts;
-               outputclass
-                          CDATA
-                                    #IMPLIED"
->
 <!--                    LONG NAME: True or false interaction       -->
 <!ENTITY % lcTrueFalse.content
                        "((%title;)?,
@@ -156,17 +136,6 @@
 <!ATTLIST  lcTrueFalse %lcTrueFalse.attributes;>
 
 
-<!ENTITY % lcSingleSelect.attributes
-              "id
-                          NMTOKEN
-                                    #REQUIRED
-               %conref-atts;
-               %select-atts;
-               %localization-atts;
-               outputclass
-                          CDATA
-                                    #IMPLIED"
->
 <!--                    LONG NAME: Single selection interaction    -->
 <!ENTITY % lcSingleSelect.content
                        "((%title;)?,
@@ -192,17 +161,6 @@
 <!ATTLIST  lcSingleSelect %lcSingleSelect.attributes;>
 
 
-<!ENTITY % lcMultipleSelect.attributes
-              "id
-                          NMTOKEN
-                                    #REQUIRED
-               %conref-atts;
-               %select-atts;
-               %localization-atts;
-               outputclass
-                          CDATA
-                                    #IMPLIED"
->
 <!--                    LONG NAME: Multiple selection interaction  -->
 <!ENTITY % lcMultipleSelect.content
                        "((%title;)?,
@@ -228,17 +186,6 @@
 <!ATTLIST  lcMultipleSelect %lcMultipleSelect.attributes;>
 
 
-<!ENTITY % lcSequencing.attributes
-              "id
-                          NMTOKEN
-                                    #REQUIRED
-               %conref-atts;
-               %select-atts;
-               %localization-atts;
-               outputclass
-                          CDATA
-                                    #IMPLIED"
->
 <!--                    LONG NAME: Sequencing interaction          -->
 <!ENTITY % lcSequencing.content
                        "((%title;)?,
@@ -264,17 +211,6 @@
 <!ATTLIST  lcSequencing %lcSequencing.attributes;>
 
 
-<!ENTITY % lcMatching.attributes
-              "id
-                          NMTOKEN
-                                    #REQUIRED
-               %conref-atts;
-               %select-atts;
-               %localization-atts;
-               outputclass
-                          CDATA
-                                    #IMPLIED"
->
 <!--                    LONG NAME: Matching interaction            -->
 <!ENTITY % lcMatching.content
                        "((%title;)?,
@@ -300,17 +236,6 @@
 <!ATTLIST  lcMatching %lcMatching.attributes;>
 
 
-<!ENTITY % lcHotspot.attributes
-              "id
-                          NMTOKEN
-                                    #REQUIRED
-               %conref-atts;
-               %select-atts;
-               %localization-atts;
-               outputclass
-                          CDATA
-                                    #IMPLIED"
->
 <!--                    LONG NAME: Hotspot interaction             -->
 <!ENTITY % lcHotspot.content
                        "((%title;)?,
@@ -335,17 +260,6 @@
 <!ATTLIST  lcHotspot %lcHotspot.attributes;>
 
 
-<!ENTITY % lcOpenQuestion.attributes
-              "id
-                          NMTOKEN
-                                    #REQUIRED
-               %conref-atts;
-               %select-atts;
-               %localization-atts;
-               outputclass
-                          CDATA
-                                    #IMPLIED"
->
 <!--                    LONG NAME: Open-ended question interaction -->
 <!ENTITY % lcOpenQuestion.content
                        "((%title;)?,
@@ -371,12 +285,6 @@
 <!ATTLIST  lcOpenQuestion %lcOpenQuestion.attributes;>
 
 
-<!ENTITY % lcQuestion.attributes
-              "%univ-atts;
-               outputclass
-                          CDATA
-                                    #IMPLIED"
->
 <!--                    LONG NAME: Question (prompt)               -->
 <!ENTITY % lcQuestion.content
                        "(%ph.cnt;)*"
@@ -391,12 +299,6 @@
 <!ATTLIST  lcQuestion %lcQuestion.attributes;>
 
 
-<!ENTITY % lcOpenAnswer.attributes
-              "%univ-atts;
-               outputclass
-                          CDATA
-                                    #IMPLIED"
->
 <!--                    LONG NAME: Open answer                     -->
 <!ENTITY % lcOpenAnswer.content
                        "(%ph.cnt;)*"
@@ -411,12 +313,6 @@
 <!ATTLIST  lcOpenAnswer %lcOpenAnswer.attributes;>
 
 
-<!ENTITY % lcAnswerOptionGroup.attributes
-              "%univ-atts;
-               outputclass
-                          CDATA
-                                    #IMPLIED"
->
 <!--                    LONG NAME: Answer option group             -->
 <!ENTITY % lcAnswerOptionGroup.content
                        "((%data; |
@@ -433,12 +329,6 @@
 <!ATTLIST  lcAnswerOptionGroup %lcAnswerOptionGroup.attributes;>
 
 
-<!ENTITY % lcSequenceOptionGroup.attributes
-              "%univ-atts;
-               outputclass
-                          CDATA
-                                    #IMPLIED"
->
 <!--                    LONG NAME: Sequence option group           -->
 <!ENTITY % lcSequenceOptionGroup.content
                        "((%data; |
@@ -455,12 +345,6 @@
 <!ATTLIST  lcSequenceOptionGroup %lcSequenceOptionGroup.attributes;>
 
 
-<!ENTITY % lcAsset.attributes
-              "%univ-atts;
-               outputclass
-                          CDATA
-                                    #IMPLIED"
->
 <!--                    LONG NAME: Interaction asset               -->
 <!ENTITY % lcAsset.content
                        "(%imagemap; |
@@ -477,12 +361,6 @@
 <!ATTLIST  lcAsset %lcAsset.attributes;>
 
 
-<!ENTITY % lcSequenceOption.attributes
-              "%univ-atts;
-               outputclass
-                          CDATA
-                                    #IMPLIED"
->
 <!--                    LONG NAME: Sequence option                 -->
 <!ENTITY % lcSequenceOption.content
                        "((%lcAnswerContent;),
@@ -498,12 +376,6 @@
 <!ATTLIST  lcSequenceOption %lcSequenceOption.attributes;>
 
 
-<!ENTITY % lcFeedback.attributes
-              "%univ-atts;
-               outputclass
-                          CDATA
-                                    #IMPLIED"
->
 <!--                    LONG NAME: Feedback                        -->
 <!ENTITY % lcFeedback.content
                        "(%ph.cnt;)*"
@@ -518,12 +390,6 @@
 <!ATTLIST  lcFeedback %lcFeedback.attributes;>
 
 
-<!ENTITY % lcFeedbackCorrect.attributes
-              "%univ-atts;
-               outputclass
-                          CDATA
-                                    #IMPLIED"
->
 <!--                    LONG NAME: Correct-response feedback       -->
 <!ENTITY % lcFeedbackCorrect.content
                        "(%ph.cnt;)*"
@@ -538,12 +404,6 @@
 <!ATTLIST  lcFeedbackCorrect %lcFeedbackCorrect.attributes;>
 
 
-<!ENTITY % lcFeedbackIncorrect.attributes
-              "%univ-atts;
-               outputclass
-                          CDATA
-                                    #IMPLIED"
->
 <!--                    LONG NAME: Incorrect-response feedback     -->
 <!ENTITY % lcFeedbackIncorrect.content
                        "(%ph.cnt;)*"
@@ -558,12 +418,6 @@
 <!ATTLIST  lcFeedbackIncorrect %lcFeedbackIncorrect.attributes;>
 
 
-<!ENTITY % lcAnswerOption.attributes
-              "%univ-atts;
-               outputclass
-                          CDATA
-                                    #IMPLIED"
->
 <!--                    LONG NAME: Answer option                   -->
 <!ENTITY % lcAnswerOption.content
                        "((%lcAnswerContent;),
@@ -580,12 +434,6 @@
 <!ATTLIST  lcAnswerOption %lcAnswerOption.attributes;>
 
 
-<!ENTITY % lcAnswerContent.attributes
-              "%univ-atts;
-               outputclass
-                          CDATA
-                                    #IMPLIED"
->
 <!--                    LONG NAME: Answer content                  -->
 <!ENTITY % lcAnswerContent.content
                        "(%ph.cnt;)*"
@@ -600,12 +448,6 @@
 <!ATTLIST  lcAnswerContent %lcAnswerContent.attributes;>
 
 
-<!ENTITY % lcMatchTable.attributes
-              "%univ-atts;
-               outputclass
-                          CDATA
-                                    #IMPLIED"
->
 <!--                    LONG NAME: Matching table                  -->
 <!ENTITY % lcMatchTable.content
                        "((%lcMatchingHeader;)?,
@@ -621,12 +463,6 @@
 <!ATTLIST  lcMatchTable %lcMatchTable.attributes;>
 
 
-<!ENTITY % lcMatchingHeader.attributes
-              "%univ-atts;
-               outputclass
-                          CDATA
-                                    #IMPLIED"
->
 <!--                    LONG NAME: Matching table header           -->
 <!ENTITY % lcMatchingHeader.content
                        "((%lcItem;),
@@ -642,12 +478,6 @@
 <!ATTLIST  lcMatchingHeader %lcMatchingHeader.attributes;>
 
 
-<!ENTITY % lcMatchingPair.attributes
-              "%univ-atts;
-               outputclass
-                          CDATA
-                                    #IMPLIED"
->
 <!--                    LONG NAME: Matching assessment pair        -->
 <!ENTITY % lcMatchingPair.content
                        "((%lcItem;),
@@ -664,12 +494,6 @@
 <!ATTLIST  lcMatchingPair %lcMatchingPair.attributes;>
 
 
-<!ENTITY % lcItem.attributes
-              "%univ-atts;
-               outputclass
-                          CDATA
-                                    #IMPLIED"
->
 <!--                    LONG NAME: Item to be matched              -->
 <!ENTITY % lcItem.content
                        "(%ph.cnt;)*"
@@ -684,12 +508,6 @@
 <!ATTLIST  lcItem %lcItem.attributes;>
 
 
-<!ENTITY % lcMatchingItem.attributes
-              "%univ-atts;
-               outputclass
-                          CDATA
-                                    #IMPLIED"
->
 <!--                    LONG NAME: Matching item                   -->
 <!ENTITY % lcMatchingItem.content
                        "(%ph.cnt;)*"
@@ -704,12 +522,6 @@
 <!ATTLIST  lcMatchingItem %lcMatchingItem.attributes;>
 
 
-<!ENTITY % lcMatchingItemFeedback.attributes
-              "%univ-atts;
-               outputclass
-                          CDATA
-                                    #IMPLIED"
->
 <!--                    LONG NAME: Matching item feedback          -->
 <!ENTITY % lcMatchingItemFeedback.content
                        "(%lcFeedback; |
@@ -726,12 +538,6 @@
 <!ATTLIST  lcMatchingItemFeedback %lcMatchingItemFeedback.attributes;>
 
 
-<!ENTITY % lcHotspotMap.attributes
-              "%univ-atts;
-               outputclass
-                          CDATA
-                                    #IMPLIED"
->
 <!--                    LONG NAME: Hot spot map interaction        -->
 <!ENTITY % lcHotspotMap.content
                        "((%image;),
@@ -747,12 +553,6 @@
 <!ATTLIST  lcHotspotMap %lcHotspotMap.attributes;>
 
 
-<!ENTITY % lcArea.attributes
-              "%univ-atts;
-               outputclass
-                          CDATA
-                                    #IMPLIED"
->
 <!--                    LONG NAME: Hotspot area                    -->
 <!ENTITY % lcArea.content
                        "((%lcAreaShape;),
@@ -771,15 +571,6 @@
 <!ATTLIST  lcArea %lcArea.attributes;>
 
 
-<!ENTITY % lcAreaShape.attributes
-              "keyref
-                          CDATA
-                                    #IMPLIED
-               %univ-atts-translate-no;
-               outputclass
-                          CDATA
-                                    #IMPLIED"
->
 <!--                    LONG NAME: Hotspot area shape              -->
 <!ENTITY % lcAreaShape.content
                        "(#PCDATA |
@@ -798,15 +589,6 @@
 <!ATTLIST  lcAreaShape %lcAreaShape.attributes;>
 
 
-<!ENTITY % lcAreaCoords.attributes
-              "keyref
-                          CDATA
-                                    #IMPLIED
-               %univ-atts-translate-no;
-               outputclass
-                          CDATA
-                                    #IMPLIED"
->
 <!--                    LONG NAME: Hotspot area coordinates        -->
 <!ENTITY % lcAreaCoords.content
                        "(%words.cnt;)*"
@@ -824,18 +606,6 @@
 <!ATTLIST  lcAreaCoords %lcAreaCoords.attributes;>
 
 
-<!ENTITY % lcCorrectResponse.attributes
-              "name
-                          CDATA
-                                    'lcCorrectResponse'
-               value
-                          CDATA
-                                    'lcCorrectResponse'
-               %univ-atts;
-               outputclass
-                          CDATA
-                                    #IMPLIED"
->
 <!--                    LONG NAME: Correct response                -->
 <!ENTITY % lcCorrectResponse.content
                        "EMPTY"
@@ -856,18 +626,6 @@
 <!ATTLIST  lcCorrectResponse %lcCorrectResponse.attributes;>
 
 
-<!ENTITY % lcSequence.attributes
-              "name
-                          CDATA
-                                    'lcSequence'
-               value
-                          CDATA
-                                    #REQUIRED
-               %univ-atts;
-               outputclass
-                          CDATA
-                                    #IMPLIED"
->
 <!--                    LONG NAME: Sequence interaction            -->
 <!ENTITY % lcSequence.content
                        "EMPTY"

@@ -70,12 +70,6 @@
 <!--                    ELEMENT DECLARATIONS                       -->
 <!-- ============================================================= -->
 
-<!ENTITY % lcLom.attributes
-              "%univ-atts;
-               mapkeyref
-                          CDATA
-                                    #IMPLIED"
->
 <!--                    LONG NAME: LcLom                           -->
 <!ENTITY % lcLom.content
                        "(((%lomStructure;)?,
@@ -105,23 +99,6 @@
 <!ATTLIST  lcLom %lcLom.attributes;>
 
 
-<!ENTITY % lomStructure.attributes
-              "name
-                          CDATA
-                                    'lomStructure'
-               datatype
-                          CDATA
-                                    ''
-               %univ-atts;
-               value
-                                                     (atomic |
-                           collection |
-                           networked |
-                           hierarchical |
-                           linear |
-                           -dita-use-conref-target)
-                                    #REQUIRED"
->
 <!--                    LONG NAME: LomStructure                    -->
 <!ENTITY % lomStructure.content
                        "(#PCDATA)*"
@@ -147,18 +124,6 @@
 <!ATTLIST  lomStructure %lomStructure.attributes;>
 
 
-<!ENTITY % lomCoverage.attributes
-              "name
-                          CDATA
-                                    'lomCoverage'
-               datatype
-                          CDATA
-                                    ''
-               %univ-atts;
-               value
-                          CDATA
-                                    ''"
->
 <!--                    LONG NAME: LomCoverage                     -->
 <!ENTITY % lomCoverage.content
                        "(#PCDATA)*"
@@ -179,25 +144,6 @@
 <!ATTLIST  lomCoverage %lomCoverage.attributes;>
 
 
-<!ENTITY % lomAggregationLevel.attributes
-              "name
-                          CDATA
-                                    'lomAggregationLevel'
-               datatype
-                          CDATA
-                                    ''
-               %univ-atts;
-               outputclass
-                          CDATA
-                                    #IMPLIED
-               value
-                                                     (1 |
-                           2 |
-                           3 |
-                           4 |
-                           -dita-use-conref-target)
-                                    #REQUIRED"
->
 <!--                    LONG NAME: LomAggregationLevel             -->
 <!ENTITY % lomAggregationLevel.content
                        "(#PCDATA)*"
@@ -225,32 +171,6 @@
 <!ATTLIST  lomAggregationLevel %lomAggregationLevel.attributes;>
 
 
-<!ENTITY % lomTechRequirement.attributes
-              "name
-                          CDATA
-                                    'lomTechRequirement'
-               datatype
-                          CDATA
-                                    ''
-               %univ-atts;
-               outputclass
-                          CDATA
-                                    #IMPLIED
-               value
-                                                     (pc-dos |
-                           ms-windows |
-                           macos |
-                           unix |
-                           multi-os |
-                           none |
-                           any |
-                           netscapecommunicator |
-                           ms-internetexplorer |
-                           opera |
-                           amaya |
-                           -dita-use-conref-target)
-                                    #REQUIRED"
->
 <!--                    LONG NAME: LomTechRequirement              -->
 <!ENTITY % lomTechRequirement.content
                        "(#PCDATA)*"
@@ -285,18 +205,6 @@
 <!ATTLIST  lomTechRequirement %lomTechRequirement.attributes;>
 
 
-<!ENTITY % lomInstallationRemarks.attributes
-              "name
-                          CDATA
-                                    'lomInstallationRemarks'
-               datatype
-                          CDATA
-                                    ''
-               %univ-atts;
-               value
-                          CDATA
-                                    ''"
->
 <!--                    LONG NAME: LomInstallationRemarks          -->
 <!ENTITY % lomInstallationRemarks.content
                        "(#PCDATA)*"
@@ -317,18 +225,6 @@
 <!ATTLIST  lomInstallationRemarks %lomInstallationRemarks.attributes;>
 
 
-<!ENTITY % lomOtherPlatformRequirements.attributes
-              "name
-                          CDATA
-                                    'lomOtherPlatformRequirements'
-               datatype
-                          CDATA
-                                    ''
-               %univ-atts;
-               value
-                          CDATA
-                                    ''"
->
 <!--                    LONG NAME: LomOtherPlatformRequirements    -->
 <!ENTITY % lomOtherPlatformRequirements.content
                        "(#PCDATA)*"
@@ -349,21 +245,6 @@
 <!ATTLIST  lomOtherPlatformRequirements %lomOtherPlatformRequirements.attributes;>
 
 
-<!ENTITY % lomInteractivityType.attributes
-              "name
-                          CDATA
-                                    'lomInteractivityType'
-               datatype
-                          CDATA
-                                    ''
-               %univ-atts;
-               value
-                                                     (active |
-                           expositive |
-                           mixed |
-                           -dita-use-conref-target)
-                                    #REQUIRED"
->
 <!--                    LONG NAME: LomInteractivityType            -->
 <!ENTITY % lomInteractivityType.content
                        "(#PCDATA)*"
@@ -387,33 +268,6 @@
 <!ATTLIST  lomInteractivityType %lomInteractivityType.attributes;>
 
 
-<!ENTITY % lomLearningResourceType.attributes
-              "name
-                          CDATA
-                                    'lomLearningResourceType'
-               datatype
-                          CDATA
-                                    ''
-               %univ-atts;
-               value
-                                                     (exercise |
-                           simulation |
-                           questionnaire |
-                           diagram |
-                           figure |
-                           graph |
-                           index |
-                           slide |
-                           table |
-                           narrativetext |
-                           exam |
-                           experiment |
-                           problemstatement |
-                           selfassessment |
-                           lecture |
-                           -dita-use-conref-target)
-                                    #REQUIRED"
->
 <!--                    LONG NAME: LomLearningResourceType         -->
 <!ENTITY % lomLearningResourceType.content
                        "(#PCDATA)*"
@@ -449,23 +303,6 @@
 <!ATTLIST  lomLearningResourceType %lomLearningResourceType.attributes;>
 
 
-<!ENTITY % lomInteractivityLevel.attributes
-              "name
-                          CDATA
-                                    'lomInteractivityLevel'
-               datatype
-                          CDATA
-                                    ''
-               %univ-atts;
-               value
-                                                     (verylow |
-                           low |
-                           medium |
-                           high |
-                           veryhigh |
-                           -dita-use-conref-target)
-                                    #REQUIRED"
->
 <!--                    LONG NAME: LomInteractivityLevel           -->
 <!ENTITY % lomInteractivityLevel.content
                        "(#PCDATA)*"
@@ -491,23 +328,6 @@
 <!ATTLIST  lomInteractivityLevel %lomInteractivityLevel.attributes;>
 
 
-<!ENTITY % lomSemanticDensity.attributes
-              "name
-                          CDATA
-                                    'lomSemanticDensity'
-               datatype
-                          CDATA
-                                    ''
-               %univ-atts;
-               value
-                                                     (verylow |
-                           low |
-                           medium |
-                           high |
-                           veryhigh |
-                           -dita-use-conref-target)
-                                    #REQUIRED"
->
 <!--                    LONG NAME: LomSemanticDensity              -->
 <!ENTITY % lomSemanticDensity.content
                        "(#PCDATA)*"
@@ -533,22 +353,6 @@
 <!ATTLIST  lomSemanticDensity %lomSemanticDensity.attributes;>
 
 
-<!ENTITY % lomIntendedUserRole.attributes
-              "name
-                          CDATA
-                                    'lomIntendedUserRole'
-               datatype
-                          CDATA
-                                    ''
-               %univ-atts;
-               value
-                                                     (teacher |
-                           author |
-                           learner |
-                           manager |
-                           -dita-use-conref-target)
-                                    #REQUIRED"
->
 <!--                    LONG NAME: LomIntendedUserRole             -->
 <!ENTITY % lomIntendedUserRole.content
                        "(#PCDATA)*"
@@ -573,22 +377,6 @@
 <!ATTLIST  lomIntendedUserRole %lomIntendedUserRole.attributes;>
 
 
-<!ENTITY % lomContext.attributes
-              "name
-                          CDATA
-                                    'lomContext'
-               datatype
-                          CDATA
-                                    ''
-               %univ-atts;
-               value
-                                                     (school |
-                           highereducation |
-                           training |
-                           other |
-                           -dita-use-conref-target)
-                                    #REQUIRED"
->
 <!--                    LONG NAME: LomContext                      -->
 <!ENTITY % lomContext.content
                        "(#PCDATA)*"
@@ -613,18 +401,6 @@
 <!ATTLIST  lomContext %lomContext.attributes;>
 
 
-<!ENTITY % lomTypicalAgeRange.attributes
-              "name
-                          CDATA
-                                    'lomTypicalAgeRange'
-               datatype
-                          CDATA
-                                    ''
-               %univ-atts;
-               value
-                          CDATA
-                                    #REQUIRED"
->
 <!--                    LONG NAME: LomTypicalAgeRange              -->
 <!ENTITY % lomTypicalAgeRange.content
                        "(#PCDATA)*"
@@ -645,23 +421,6 @@
 <!ATTLIST  lomTypicalAgeRange %lomTypicalAgeRange.attributes;>
 
 
-<!ENTITY % lomDifficulty.attributes
-              "name
-                          CDATA
-                                    'lomDifficulty'
-               datatype
-                          CDATA
-                                    ''
-               %univ-atts;
-               value
-                                                     (veryeasy |
-                           easy |
-                           medium |
-                           difficult |
-                           verydifficult |
-                           -dita-use-conref-target)
-                                    #REQUIRED"
->
 <!--                    LONG NAME: LomDifficulty                   -->
 <!ENTITY % lomDifficulty.content
                        "(#PCDATA)*"
@@ -687,18 +446,6 @@
 <!ATTLIST  lomDifficulty %lomDifficulty.attributes;>
 
 
-<!ENTITY % lomTypicalLearningTime.attributes
-              "name
-                          CDATA
-                                    'lomTypicalLearningTime'
-               datatype
-                          CDATA
-                                    ''
-               %univ-atts;
-               value
-                          CDATA
-                                    ''"
->
 <!--                    LONG NAME: LomTypicalLearningTime          -->
 <!ENTITY % lomTypicalLearningTime.content
                        "(#PCDATA)*"

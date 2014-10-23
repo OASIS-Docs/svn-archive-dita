@@ -104,6 +104,25 @@
       -->
     
     <xsl:apply-templates select="//rng:externalRef" mode="externalRef"/>
+    
+    <xsl:if test="$moduleShortName = 'map'">
+<xsl:text>
+  
+&lt;!-- ============================================================= -->
+&lt;!--                    MODULES CALLS                              -->
+&lt;!-- ============================================================= -->
+  
+&lt;!-- FIXME: common elements and metaDecl entity references should go here. -->  
+  
+&lt;!-- ============================================================= -->
+&lt;!--                    DOMAINS ATTRIBUTE OVERRIDE                 -->
+&lt;!-- ============================================================= -->
+
+&lt;!ENTITY included-domains 
+  "" 
+> 
+</xsl:text>      
+    </xsl:if>
 
     <xsl:text>
 &lt;!-- ============================================================= -->
@@ -467,15 +486,19 @@
   <xsl:template match="rng:define[ends-with(@name, '.content') or ends-with(@name, '.attributes')]" 
     mode="element-decls" priority="15">
     <xsl:param name="doDebug" as="xs:boolean" tunnel="yes" select="false()"/>
-    <xsl:param name="tagname" tunnel="yes" as="xs:string" select="'unset'"/>
       <!-- content and attlist declarations are handled from within the rng:element processing 
       
       -->
     
     <xsl:if test="ends-with(@name, '.attributes')">
-      <xsl:variable name="attsDefName" as="xs:string" select="concat($tagname, '.attributes')"/>
-      <xsl:if test="@name != $attsDefName">
-        <xsl:next-match/><!-- Handle cases like "dita.table.attributes" -->
+      <!-- WEK: This is a bit of a hack to handle a case that only occurs within 
+                the tblDecl.mod file in the OASIS-provided modules. The case
+                could occur in non-OASIS modules but should not, because you shouldn't
+                use ".attributes" for anything other than the main attributes declaration
+                entity.
+        -->
+      <xsl:if test="starts-with(@name, 'dita.')">
+        <xsl:next-match/><!-- Handle dita.*.attributes from tblDecl.mod" -->
       </xsl:if>
     </xsl:if>
   </xsl:template>
@@ -590,7 +613,8 @@
         as="xs:integer" 
         tunnel="yes"
       />
-      <xsl:with-param name="isAttSet" as="xs:boolean" select="$isAttSet" tunnel="yes"/>      
+      <xsl:with-param name="isAttSet" as="xs:boolean" select="$isAttSet" tunnel="yes"/>
+      <xsl:with-param name="tagname" tunnel="yes" as="xs:string"   select="@name"/>     
     </xsl:apply-templates>
     <xsl:if test="$addparen">
       <xsl:text>)</xsl:text>

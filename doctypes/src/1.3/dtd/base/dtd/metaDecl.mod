@@ -60,27 +60,6 @@
 <!ENTITY % date-format
               "CDATA"
 >
-<!ENTITY % author.attributes
-              "%univ-atts;
-               href
-                          CDATA
-                                    #IMPLIED
-               format
-                          CDATA
-                                    #IMPLIED
-               scope
-                          (external |
-                           local |
-                           peer |
-                           -dita-use-conref-target)
-                                    #IMPLIED
-               keyref
-                          CDATA
-                                    #IMPLIED
-               type
-                          CDATA
-                                    #IMPLIED"
->
 <!--                    LONG NAME: Author                          -->
 <!ENTITY % author.content
                        "(%words.cnt;)*"
@@ -110,27 +89,6 @@
 <!ATTLIST  author %author.attributes;>
 
 
-<!ENTITY % source.attributes
-              "%univ-atts;
-               href
-                          CDATA
-                                    #IMPLIED
-               format
-                          CDATA
-                                    #IMPLIED
-               type
-                          CDATA
-                                    #IMPLIED
-               scope
-                          (external |
-                           local |
-                           peer |
-                           -dita-use-conref-target)
-                                    #IMPLIED
-               keyref
-                          CDATA
-                                    #IMPLIED"
->
 <!--                    LONG NAME: Source                          -->
 <!ENTITY % source.content
                        "(%words.cnt; |
@@ -161,27 +119,6 @@
 <!ATTLIST  source %source.attributes;>
 
 
-<!ENTITY % publisher.attributes
-              "href
-                          CDATA
-                                    #IMPLIED
-               format
-                          CDATA
-                                    #IMPLIED
-               type
-                          CDATA
-                                    #IMPLIED
-               scope
-                          (external |
-                           local |
-                           peer |
-                           -dita-use-conref-target)
-                                    #IMPLIED
-               keyref
-                          CDATA
-                                    #IMPLIED
-               %univ-atts;"
->
 <!--                    LONG NAME: Publisher                       -->
 <!ENTITY % publisher.content
                        "(%words.cnt;)*"
@@ -211,12 +148,6 @@
 <!ATTLIST  publisher %publisher.attributes;>
 
 
-<!ENTITY % copyright.attributes
-              "%univ-atts;
-               type
-                          CDATA
-                                    #IMPLIED"
->
 <!--                    LONG NAME: Copyright                       -->
 <!ENTITY % copyright.content
                        "((%copyryear;)+,
@@ -232,12 +163,6 @@
 <!ATTLIST  copyright %copyright.attributes;>
 
 
-<!ENTITY % copyryear.attributes
-              "year
-                          %date-format;
-                                    #REQUIRED
-               %univ-atts;"
->
 <!--                    LONG NAME: Copyright Year                  -->
 <!ENTITY % copyryear.content
                        "EMPTY"
@@ -252,9 +177,6 @@
 <!ATTLIST  copyryear %copyryear.attributes;>
 
 
-<!ENTITY % copyrholder.attributes
-              "%univ-atts;"
->
 <!--                    LONG NAME: Copyright Holder                -->
 <!ENTITY % copyrholder.content
                        "(%words.cnt;)*"
@@ -266,9 +188,6 @@
 <!ATTLIST  copyrholder %copyrholder.attributes;>
 
 
-<!ENTITY % critdates.attributes
-              "%univ-atts;"
->
 <!--                    LONG NAME: Critical Dates                  -->
 <!ENTITY % critdates.content
                        "((%created;)?,
@@ -281,18 +200,6 @@
 <!ATTLIST  critdates %critdates.attributes;>
 
 
-<!ENTITY % created.attributes
-              "date
-                          %date-format;
-                                    #REQUIRED
-               golive
-                          %date-format;
-                                    #IMPLIED
-               expiry
-                          %date-format;
-                                    #IMPLIED
-               %univ-atts;"
->
 <!--                    LONG NAME: Created Date                    -->
 <!ENTITY % created.content
                        "EMPTY"
@@ -313,18 +220,6 @@
 <!ATTLIST  created %created.attributes;>
 
 
-<!ENTITY % revised.attributes
-              "modified
-                          %date-format;
-                                    #REQUIRED
-               golive
-                          %date-format;
-                                    #IMPLIED
-               expiry
-                          %date-format;
-                                    #IMPLIED
-               %univ-atts;"
->
 <!--                    LONG NAME: Revised Date                    -->
 <!ENTITY % revised.content
                        "EMPTY"
@@ -345,12 +240,6 @@
 <!ATTLIST  revised %revised.attributes;>
 
 
-<!ENTITY % permissions.attributes
-              "%univ-atts;
-               view
-                          CDATA
-                                    #REQUIRED"
->
 <!--                    LONG NAME: Permissions                     -->
 <!ENTITY % permissions.content
                        "EMPTY"
@@ -365,9 +254,6 @@
 <!ATTLIST  permissions %permissions.attributes;>
 
 
-<!ENTITY % category.attributes
-              "%univ-atts;"
->
 <!--                    LONG NAME: Category                        -->
 <!ENTITY % category.content
                        "(%words.cnt;)*"
@@ -379,12 +265,6 @@
 <!ATTLIST  category %category.attributes;>
 
 
-<!ENTITY % metadata.attributes
-              "%univ-atts;
-               mapkeyref
-                          CDATA
-                                    #IMPLIED"
->
 <!--                    LONG NAME: Metadata                        -->
 <!ENTITY % metadata.content
                        "((%audience;)*,
@@ -405,27 +285,6 @@
 <!ATTLIST  metadata %metadata.attributes;>
 
 
-<!ENTITY % audience.attributes
-              "type
-                          CDATA
-                                    #IMPLIED
-               othertype
-                          CDATA
-                                    #IMPLIED
-               job
-                          CDATA
-                                    #IMPLIED
-               otherjob
-                          CDATA
-                                    #IMPLIED
-               experiencelevel
-                          CDATA
-                                    #IMPLIED
-               name
-                          NMTOKEN
-                                    #IMPLIED
-               %univ-atts;"
->
 <!--                    LONG NAME: Audience                        -->
 <!ENTITY % audience.content
                        "EMPTY"
@@ -455,9 +314,6 @@
 <!ATTLIST  audience %audience.attributes;>
 
 
-<!ENTITY % keywords.attributes
-              "%univ-atts;"
->
 <!--                    LONG NAME: Keywords                        -->
 <!ENTITY % keywords.content
                        "(%indexterm; |
@@ -470,9 +326,6 @@
 <!ATTLIST  keywords %keywords.attributes;>
 
 
-<!ENTITY % prodinfo.attributes
-              "%univ-atts;"
->
 <!--                    LONG NAME: Product Information             -->
 <!ENTITY % prodinfo.content
                        "((%prodname;),
@@ -491,9 +344,6 @@
 <!ATTLIST  prodinfo %prodinfo.attributes;>
 
 
-<!ENTITY % prodname.attributes
-              "%univ-atts;"
->
 <!--                    LONG NAME: Product Name                    -->
 <!ENTITY % prodname.content
                        "(%words.cnt;)*"
@@ -505,9 +355,6 @@
 <!ATTLIST  prodname %prodname.attributes;>
 
 
-<!ENTITY % vrmlist.attributes
-              "%univ-atts;"
->
 <!--                    LONG NAME: Version Release and Modification List -->
 <!ENTITY % vrmlist.content
                        "(%vrm;)+"
@@ -519,18 +366,6 @@
 <!ATTLIST  vrmlist %vrmlist.attributes;>
 
 
-<!ENTITY % vrm.attributes
-              "version
-                          CDATA
-                                    #REQUIRED
-               release
-                          CDATA
-                                    #IMPLIED
-               modification
-                          CDATA
-                                    #IMPLIED
-               %univ-atts;"
->
 <!--                    LONG NAME: Version Release and Modification -->
 <!ENTITY % vrm.content
                        "EMPTY"
@@ -551,9 +386,6 @@
 <!ATTLIST  vrm %vrm.attributes;>
 
 
-<!ENTITY % brand.attributes
-              "%univ-atts;"
->
 <!--                    LONG NAME: Brand                           -->
 <!ENTITY % brand.content
                        "(%words.cnt;)*"
@@ -565,9 +397,6 @@
 <!ATTLIST  brand %brand.attributes;>
 
 
-<!ENTITY % series.attributes
-              "%univ-atts;"
->
 <!--                    LONG NAME: Series                          -->
 <!ENTITY % series.content
                        "(%words.cnt;)*"
@@ -579,9 +408,6 @@
 <!ATTLIST  series %series.attributes;>
 
 
-<!ENTITY % platform.attributes
-              "%univ-atts;"
->
 <!--                    LONG NAME: Platform                        -->
 <!ENTITY % platform.content
                        "(%words.cnt;)*"
@@ -593,9 +419,6 @@
 <!ATTLIST  platform %platform.attributes;>
 
 
-<!ENTITY % prognum.attributes
-              "%univ-atts;"
->
 <!--                    LONG NAME: Program Number                  -->
 <!ENTITY % prognum.content
                        "(%words.cnt;)*"
@@ -607,9 +430,6 @@
 <!ATTLIST  prognum %prognum.attributes;>
 
 
-<!ENTITY % featnum.attributes
-              "%univ-atts;"
->
 <!--                    LONG NAME: Feature Number                  -->
 <!ENTITY % featnum.content
                        "(%words.cnt;)*"
@@ -621,9 +441,6 @@
 <!ATTLIST  featnum %featnum.attributes;>
 
 
-<!ENTITY % component.attributes
-              "%univ-atts;"
->
 <!--                    LONG NAME: Component                       -->
 <!ENTITY % component.content
                        "(%words.cnt;)*"
@@ -635,20 +452,6 @@
 <!ATTLIST  component %component.attributes;>
 
 
-<!ENTITY % othermeta.attributes
-              "name
-                          CDATA
-                                    #REQUIRED
-               content
-                          CDATA
-                                    #REQUIRED
-               translate-content
-                          (no |
-                           yes |
-                           -dita-use-conref-target)
-                                    #IMPLIED
-               %univ-atts;"
->
 <!--                    LONG NAME: Other Metadata                  -->
 <!ENTITY % othermeta.content
                        "EMPTY"
@@ -671,34 +474,6 @@
 <!ATTLIST  othermeta %othermeta.attributes;>
 
 
-<!ENTITY % resourceid.attributes
-              "%select-atts;
-               %localization-atts;
-               id
-                          CDATA
-                                    #IMPLIED
-               %conref-atts;
-               appname
-                          CDATA
-                                    #IMPLIED
-               appid
-                          CDATA
-                                    #IMPLIED
-               ux-context-string
-                          CDATA
-                                    #IMPLIED
-               ux-source-priority
-                          (topic-and-map |
-                           topic-only |
-                           map-only |
-                           map-takes-priority |
-                           topic-takes-priority |
-                           -dita-use-conref-target)
-                                    'topic-and-map'
-               ux-windowref
-                          CDATA
-                                    #IMPLIED"
->
 <!--                    LONG NAME: Resource Identifier             -->
 <!ENTITY % resourceid.content
                        "(%data.elements.incl;)*"

@@ -66,12 +66,6 @@
 <!--                    ELEMENT DECLARATIONS                       -->
 <!-- ============================================================= -->
 
-<!ENTITY % prelreqs.attributes
-              "%univ-atts;
-               outputclass
-                          CDATA
-                                    #IMPLIED"
->
 <!--                    LONG NAME: Preliminary Requirements        -->
 <!ENTITY % prelreqs.content
                        "((%reqconds;)?,
@@ -91,12 +85,6 @@
 <!ATTLIST  prelreqs %prelreqs.attributes;>
 
 
-<!ENTITY % closereqs.attributes
-              "%univ-atts;
-               outputclass
-                          CDATA
-                                    #IMPLIED"
->
 <!--                    LONG NAME: Closing Requirements            -->
 <!ENTITY % closereqs.content
                        "(%reqconds;)"
@@ -111,12 +99,6 @@
 <!ATTLIST  closereqs %closereqs.attributes;>
 
 
-<!ENTITY % reqconds.attributes
-              "%univ-atts;
-               outputclass
-                          CDATA
-                                    #IMPLIED"
->
 <!--                    LONG NAME: Required Conditions             -->
 <!ENTITY % reqconds.content
                        "((%data; |
@@ -135,12 +117,6 @@
 <!ATTLIST  reqconds %reqconds.attributes;>
 
 
-<!ENTITY % noconds.attributes
-              "%univ-atts;
-               outputclass
-                          CDATA
-                                    #IMPLIED"
->
 <!--                    LONG NAME: No Required Conditions          -->
 <!ENTITY % noconds.content
                        "EMPTY"
@@ -155,12 +131,6 @@
 <!ATTLIST  noconds %noconds.attributes;>
 
 
-<!ENTITY % reqcond.attributes
-              "%univ-atts;
-               outputclass
-                          CDATA
-                                    #IMPLIED"
->
 <!--                    LONG NAME: Required Condition              -->
 <!ENTITY % reqcond.content
                        "(%listitem.cnt;)*"
@@ -175,12 +145,6 @@
 <!ATTLIST  reqcond %reqcond.attributes;>
 
 
-<!ENTITY % reqcontp.attributes
-              "%univ-atts;
-               outputclass
-                          CDATA
-                                    #IMPLIED"
->
 <!--                    LONG NAME: Required Condition Technical Publication -->
 <!ENTITY % reqcontp.content
                        "(%listitem.cnt;)*"
@@ -195,12 +159,6 @@
 <!ATTLIST  reqcontp %reqcontp.attributes;>
 
 
-<!ENTITY % reqpers.attributes
-              "%univ-atts;
-               outputclass
-                          CDATA
-                                    #IMPLIED"
->
 <!--                    LONG NAME: Required Persons                -->
 <!ENTITY % reqpers.content
                        "((%data; |
@@ -220,12 +178,6 @@
 <!ATTLIST  reqpers %reqpers.attributes;>
 
 
-<!ENTITY % personnel.attributes
-              "%univ-atts;
-               outputclass
-                          CDATA
-                                    #IMPLIED"
->
 <!--                    LONG NAME: Personnel                       -->
 <!ENTITY % personnel.content
                        "(%listitem.cnt;)*"
@@ -240,12 +192,6 @@
 <!ATTLIST  personnel %personnel.attributes;>
 
 
-<!ENTITY % perscat.attributes
-              "%univ-atts;
-               outputclass
-                          CDATA
-                                    #IMPLIED"
->
 <!--                    LONG NAME: Personnel Category              -->
 <!ENTITY % perscat.content
                        "(%listitem.cnt;)*"
@@ -260,12 +206,6 @@
 <!ATTLIST  perscat %perscat.attributes;>
 
 
-<!ENTITY % perskill.attributes
-              "%univ-atts;
-               outputclass
-                          CDATA
-                                    #IMPLIED"
->
 <!--                    LONG NAME: Personnel Skill Level           -->
 <!ENTITY % perskill.content
                        "(%listitem.cnt;)*"
@@ -280,12 +220,6 @@
 <!ATTLIST  perskill %perskill.attributes;>
 
 
-<!ENTITY % esttime.attributes
-              "%univ-atts;
-               outputclass
-                          CDATA
-                                    #IMPLIED"
->
 <!--                    LONG NAME: Estimated Time                  -->
 <!ENTITY % esttime.content
                        "(%listitem.cnt;)*"
@@ -300,12 +234,6 @@
 <!ATTLIST  esttime %esttime.attributes;>
 
 
-<!ENTITY % supequip.attributes
-              "%univ-atts;
-               outputclass
-                          CDATA
-                                    #IMPLIED"
->
 <!--                    LONG NAME: Support Equipment               -->
 <!ENTITY % supequip.content
                        "(%nosupeq; |
@@ -321,9 +249,6 @@
 <!ATTLIST  supequip %supequip.attributes;>
 
 
-<!ENTITY % nosupeq.attributes
-              "%data-element-atts;"
->
 <!--                    LONG NAME: No Support Equipment            -->
 <!ENTITY % nosupeq.content
                        "EMPTY"
@@ -335,20 +260,6 @@
 <!ATTLIST  nosupeq %nosupeq.attributes;>
 
 
-<!ENTITY % supeqli.attributes
-              "compact
-                          (yes |
-                           no |
-                           -dita-use-conref-target)
-                                    #IMPLIED
-               spectitle
-                          CDATA
-                                    #IMPLIED
-               %univ-atts;
-               outputclass
-                          CDATA
-                                    #IMPLIED"
->
 <!--                    LONG NAME: Support Equipment List          -->
 <!ENTITY % supeqli.content
                        "((%data; |
@@ -373,12 +284,6 @@
 <!ATTLIST  supeqli %supeqli.attributes;>
 
 
-<!ENTITY % supequi.attributes
-              "%univ-atts;
-               outputclass
-                          CDATA
-                                    #IMPLIED"
->
 <!--                    LONG NAME: Support Equipment Item          -->
 <!ENTITY % supequi.content
                        "(%listitem.cnt;)*"
@@ -393,12 +298,6 @@
 <!ATTLIST  supequi %supequi.attributes;>
 
 
-<!ENTITY % supplies.attributes
-              "%univ-atts;
-               outputclass
-                          CDATA
-                                    #IMPLIED"
->
 <!--                    LONG NAME: Supplies                        -->
 <!ENTITY % supplies.content
                        "(%nosupply; |
@@ -414,9 +313,6 @@
 <!ATTLIST  supplies %supplies.attributes;>
 
 
-<!ENTITY % nosupply.attributes
-              "%data-element-atts;"
->
 <!--                    LONG NAME: No Supplies                     -->
 <!ENTITY % nosupply.content
                        "EMPTY"
@@ -428,20 +324,6 @@
 <!ATTLIST  nosupply %nosupply.attributes;>
 
 
-<!ENTITY % supplyli.attributes
-              "compact
-                          (yes |
-                           no |
-                           -dita-use-conref-target)
-                                    #IMPLIED
-               spectitle
-                          CDATA
-                                    #IMPLIED
-               %univ-atts;
-               outputclass
-                          CDATA
-                                    #IMPLIED"
->
 <!--                    LONG NAME: Supply List                     -->
 <!ENTITY % supplyli.content
                        "((%data; |
@@ -466,12 +348,6 @@
 <!ATTLIST  supplyli %supplyli.attributes;>
 
 
-<!ENTITY % supply.attributes
-              "%univ-atts;
-               outputclass
-                          CDATA
-                                    #IMPLIED"
->
 <!--                    LONG NAME: Supply Item                     -->
 <!ENTITY % supply.content
                        "(%listitem.cnt;)*"
@@ -486,12 +362,6 @@
 <!ATTLIST  supply %supply.attributes;>
 
 
-<!ENTITY % spares.attributes
-              "%univ-atts;
-               outputclass
-                          CDATA
-                                    #IMPLIED"
->
 <!--                    LONG NAME: Spares                          -->
 <!ENTITY % spares.content
                        "(%nospares; |
@@ -507,9 +377,6 @@
 <!ATTLIST  spares %spares.attributes;>
 
 
-<!ENTITY % nospares.attributes
-              "%data-element-atts;"
->
 <!--                    LONG NAME: No Spares                       -->
 <!ENTITY % nospares.content
                        "EMPTY"
@@ -521,20 +388,6 @@
 <!ATTLIST  nospares %nospares.attributes;>
 
 
-<!ENTITY % sparesli.attributes
-              "compact
-                          (yes |
-                           no |
-                           -dita-use-conref-target)
-                                    #IMPLIED
-               spectitle
-                          CDATA
-                                    #IMPLIED
-               %univ-atts;
-               outputclass
-                          CDATA
-                                    #IMPLIED"
->
 <!--                    LONG NAME: Spare List                      -->
 <!ENTITY % sparesli.content
                        "((%data; |
@@ -559,12 +412,6 @@
 <!ATTLIST  sparesli %sparesli.attributes;>
 
 
-<!ENTITY % spare.attributes
-              "%univ-atts;
-               outputclass
-                          CDATA
-                                    #IMPLIED"
->
 <!--                    LONG NAME: Spare Item                      -->
 <!ENTITY % spare.content
                        "(%listitem.cnt;)*"
@@ -579,12 +426,6 @@
 <!ATTLIST  spare %spare.attributes;>
 
 
-<!ENTITY % safety.attributes
-              "%univ-atts;
-               outputclass
-                          CDATA
-                                    #IMPLIED"
->
 <!--                    LONG NAME: Safety Conditions               -->
 <!ENTITY % safety.content
                        "((%data; |
@@ -602,12 +443,6 @@
 <!ATTLIST  safety %safety.attributes;>
 
 
-<!ENTITY % nosafety.attributes
-              "%univ-atts;
-               outputclass
-                          CDATA
-                                    #IMPLIED"
->
 <!--                    LONG NAME: No Safety Conditions            -->
 <!ENTITY % nosafety.content
                        "EMPTY"
@@ -622,12 +457,6 @@
 <!ATTLIST  nosafety %nosafety.attributes;>
 
 
-<!ENTITY % safecond.attributes
-              "%univ-atts;
-               outputclass
-                          CDATA
-                                    #IMPLIED"
->
 <!--                    LONG NAME: Safety Condition                -->
 <!ENTITY % safecond.content
                        "(%listitem.cnt;)*"

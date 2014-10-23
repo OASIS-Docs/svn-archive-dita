@@ -90,21 +90,19 @@
 
 <!--                    Definitions of declared elements           -->
 <!ENTITY % topicDefns
-    SYSTEM "topicDefn.ent" 
+    PUBLIC "-//OASIS//ENTITIES DITA 1.2 Topic Definitions//EN" "topicDefn.ent" 
 >%topicDefns;
 
 <!--                      Content elements common to map and topic -->
 <!ENTITY % commonElements
 
-  SYSTEM
-
+  PUBLIC "-//OASIS//ELEMENTS DITA 1.2 Common Elements//EN"
          "commonElements.mod" 
 >%commonElements;
 
 <!--                       MetaData Elements, plus indexterm       -->
 <!ENTITY % metaXML 
-
-    SYSTEM
+  PUBLIC "-//OASIS//ELEMENTS DITA 1.2 Metadata//EN"
          "metaDecl.mod" 
 >%metaXML;
 
@@ -259,6 +257,29 @@
                           CDATA
                                     #IMPLIED"
 >
+<!ENTITY % rel-atts
+              "type
+                          CDATA
+                                    #IMPLIED
+               role
+                          (ancestor |
+                           child |
+                           cousin |
+                           descendant |
+                           external |
+                           friend |
+                           next |
+                           other |
+                           parent |
+                           previous |
+                           sample |
+                           sibling |
+                           -dita-use-conref-target)
+                                    #IMPLIED
+               otherrole
+                          CDATA
+                                    #IMPLIED"
+>
 <!--                    LONG NAME: Topic                           -->
 <!ENTITY % topic.content
                        "((%title;),
@@ -290,9 +311,6 @@
 >
 
 
-<!ENTITY % titlealts.attributes
-              "%univ-atts;"
->
 <!--                    LONG NAME: Title Alternatives              -->
 <!ENTITY % titlealts.content
                        "((%navtitle;)?,
@@ -305,9 +323,6 @@
 <!ATTLIST  titlealts %titlealts.attributes;>
 
 
-<!ENTITY % searchtitle.attributes
-              "%univ-atts;"
->
 <!--                    LONG NAME: Search Title                    -->
 <!ENTITY % searchtitle.content
                        "(%words.cnt; |
@@ -320,12 +335,6 @@
 <!ATTLIST  searchtitle %searchtitle.attributes;>
 
 
-<!ENTITY % shortdesc.attributes
-              "%univ-atts;
-               outputclass
-                          CDATA
-                                    #IMPLIED"
->
 <!--                    LONG NAME: Short Description               -->
 <!ENTITY % shortdesc.content
                        "(%title.cnt; |
@@ -341,12 +350,6 @@
 <!ATTLIST  shortdesc %shortdesc.attributes;>
 
 
-<!ENTITY % abstract.attributes
-              "%univ-atts;
-               outputclass
-                          CDATA
-                                    #IMPLIED"
->
 <!--                    LONG NAME: Abstract                        -->
 <!ENTITY % abstract.content
                        "(%abstract.cnt;)*"
@@ -361,12 +364,6 @@
 <!ATTLIST  abstract %abstract.attributes;>
 
 
-<!ENTITY % body.attributes
-              "%univ-atts;
-               outputclass
-                          CDATA
-                                    #IMPLIED"
->
 <!--                    LONG NAME: Body                            -->
 <!ENTITY % body.content
                        "(%body.cnt; |
@@ -384,12 +381,6 @@
 <!ATTLIST  body %body.attributes;>
 
 
-<!ENTITY % bodydiv.attributes
-              "%univ-atts;
-               outputclass
-                          CDATA
-                                    #IMPLIED"
->
 <!--                    LONG NAME: Body division                   -->
 <!ENTITY % bodydiv.content
                        "(%bodydiv.cnt; |
@@ -406,9 +397,6 @@
 <!ATTLIST  bodydiv %bodydiv.attributes;>
 
 
-<!ENTITY % no-topic-nesting.attributes
-              ""
->
 <!--                    LONG NAME: No Topic nesting                -->
 <!ENTITY % no-topic-nesting.content
                        "EMPTY"
@@ -420,15 +408,6 @@
 <!ATTLIST  no-topic-nesting %no-topic-nesting.attributes;>
 
 
-<!ENTITY % section.attributes
-              "spectitle
-                          CDATA
-                                    #IMPLIED
-               %univ-atts;
-               outputclass
-                          CDATA
-                                    #IMPLIED"
->
 <!--                    LONG NAME: Section                         -->
 <!ENTITY % section.content
                        "(%section.cnt;)*"
@@ -446,12 +425,6 @@
 <!ATTLIST  section %section.attributes;>
 
 
-<!ENTITY % sectiondiv.attributes
-              "%univ-atts;
-               outputclass
-                          CDATA
-                                    #IMPLIED"
->
 <!--                    LONG NAME: Section division                -->
 <!ENTITY % sectiondiv.content
                        "(%sectiondiv.cnt; |
@@ -467,15 +440,6 @@
 <!ATTLIST  sectiondiv %sectiondiv.attributes;>
 
 
-<!ENTITY % example.attributes
-              "spectitle
-                          CDATA
-                                    #IMPLIED
-               %univ-atts;
-               outputclass
-                          CDATA
-                                    #IMPLIED"
->
 <!--                    LONG NAME: Example                         -->
 <!ENTITY % example.content
                        "(%example.cnt;)*"
@@ -493,9 +457,6 @@
 <!ATTLIST  example %example.attributes;>
 
 
-<!ENTITY % prolog.attributes
-              "%univ-atts;"
->
 <!--                    LONG NAME: prolog                          -->
 <!ENTITY % prolog.content
                        "((%author;)*,
@@ -516,13 +477,6 @@
 <!ATTLIST  prolog %prolog.attributes;>
 
 
-<!ENTITY % related-links.attributes
-              "%relational-atts;
-               %univ-atts;
-               outputclass
-                          CDATA
-                                    #IMPLIED"
->
 <!--                    LONG NAME: related-links                   -->
 <!ENTITY % related-links.content
                        "(%link; |
@@ -540,22 +494,6 @@
 <!ATTLIST  related-links %related-links.attributes;>
 
 
-<!ENTITY % link.attributes
-              "href
-                          CDATA
-                                    #IMPLIED
-               keyref
-                          CDATA
-                                    #IMPLIED
-               query
-                          CDATA
-                                    #IMPLIED
-               %relational-atts;
-               %univ-atts;
-               outputclass
-                          CDATA
-                                    #IMPLIED"
->
 <!--                    LONG NAME: link                            -->
 <!ENTITY % link.content
                        "((%linktext;)?,
@@ -581,9 +519,6 @@
 <!ATTLIST  link %link.attributes;>
 
 
-<!ENTITY % linktext.attributes
-              "%univ-atts;"
->
 <!--                    LONG NAME: linktext                        -->
 <!ENTITY % linktext.content
                        "(%words.cnt; |
@@ -596,32 +531,6 @@
 <!ATTLIST  linktext %linktext.attributes;>
 
 
-<!ENTITY % linklist.attributes
-              "collection-type
-                          (choice |
-                           family |
-                           sequence |
-                           tree |
-                           unordered |
-                           -dita-use-conref-target)
-                                    #IMPLIED
-               duplicates
-                          (no |
-                           yes |
-                           -dita-use-conref-target)
-                                    #IMPLIED
-               mapkeyref
-                          CDATA
-                                    #IMPLIED
-               %relational-atts;
-               %univ-atts;
-               spectitle
-                          CDATA
-                                    #IMPLIED
-               outputclass
-                          CDATA
-                                    #IMPLIED"
->
 <!--                    LONG NAME: linklist                        -->
 <!ENTITY % linklist.content
                        "((%title;)?,
@@ -660,9 +569,6 @@
 <!ATTLIST  linklist %linklist.attributes;>
 
 
-<!ENTITY % linkinfo.attributes
-              "%univ-atts;"
->
 <!--                    LONG NAME: linkinfo                        -->
 <!ENTITY % linkinfo.content
                        "(%desc.cnt;)*"
@@ -674,29 +580,6 @@
 <!ATTLIST  linkinfo %linkinfo.attributes;>
 
 
-<!ENTITY % linkpool.attributes
-              "collection-type
-                          (choice |
-                           family |
-                           sequence |
-                           tree |
-                           unordered |
-                           -dita-use-conref-target)
-                                    #IMPLIED
-               duplicates
-                          (no |
-                           yes |
-                           -dita-use-conref-target)
-                                    #IMPLIED
-               mapkeyref
-                          CDATA
-                                    #IMPLIED
-               %relational-atts;
-               %univ-atts;
-               outputclass
-                          CDATA
-                                    #IMPLIED"
->
 <!--                    LONG NAME: linkpool                        -->
 <!ENTITY % linkpool.content
                        "(%linkpool; |

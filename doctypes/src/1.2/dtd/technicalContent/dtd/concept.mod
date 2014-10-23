@@ -86,17 +86,6 @@
 >
 
 
-<!ENTITY % conbody.attributes
-              "%id-atts;
-               %localization-atts;
-               base
-                          CDATA
-                                    #IMPLIED
-               %base-attribute-extensions;
-               outputclass
-                          CDATA
-                                    #IMPLIED"
->
 <!--                    LONG NAME: Concept Body                    -->
 <!ENTITY % conbody.content
                        "((%body.cnt;)*,
@@ -119,12 +108,6 @@
 <!ATTLIST  conbody %conbody.attributes;>
 
 
-<!ENTITY % conbodydiv.attributes
-              "%univ-atts;
-               outputclass
-                          CDATA
-                                    #IMPLIED"
->
 <!--                    LONG NAME: Concept Body division           -->
 <!ENTITY % conbodydiv.content
                        "(%example; |

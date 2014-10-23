@@ -53,16 +53,6 @@
 <!--                    ELEMENT DECLARATIONS                       -->
 <!-- ============================================================= -->
 
-<!ENTITY % imagemap.attributes
-              "%display-atts;
-               spectitle
-                          CDATA
-                                    #IMPLIED
-               %univ-atts;
-               outputclass
-                          CDATA
-                                    #IMPLIED"
->
 <!--                    LONG NAME: Imagemap                        -->
 <!ENTITY % imagemap.content
                        "((%image;),
@@ -82,12 +72,6 @@
 <!ATTLIST  imagemap %imagemap.attributes;>
 
 
-<!ENTITY % area.attributes
-              "%univ-atts;
-               outputclass
-                          CDATA
-                                    #IMPLIED"
->
 <!--                    LONG NAME: Hotspot Area Description        -->
 <!ENTITY % area.content
                        "((%shape;),
@@ -104,15 +88,6 @@
 <!ATTLIST  area %area.attributes;>
 
 
-<!ENTITY % shape.attributes
-              "keyref
-                          CDATA
-                                    #IMPLIED
-               %univ-atts-translate-no;
-               outputclass
-                          CDATA
-                                    #IMPLIED"
->
 <!--                    LONG NAME: Shape of the Hotspot            -->
 <!ENTITY % shape.content
                        "(#PCDATA |
@@ -131,15 +106,6 @@
 <!ATTLIST  shape %shape.attributes;>
 
 
-<!ENTITY % coords.attributes
-              "keyref
-                          CDATA
-                                    #IMPLIED
-               %univ-atts-translate-no;
-               outputclass
-                          CDATA
-                                    #IMPLIED"
->
 <!--                    LONG NAME: Coordinates of the Hotspot      -->
 <!ENTITY % coords.content
                        "(%words.cnt;)*"

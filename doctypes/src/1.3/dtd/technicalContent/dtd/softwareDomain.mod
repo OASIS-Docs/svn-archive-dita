@@ -54,12 +54,6 @@
 <!--                    ELEMENT DECLARATIONS                       -->
 <!-- ============================================================= -->
 
-<!ENTITY % msgph.attributes
-              "%univ-atts;
-               outputclass
-                          CDATA
-                                    #IMPLIED"
->
 <!--                    LONG NAME: Message Phrase                  -->
 <!ENTITY % msgph.content
                        "(%words.cnt;)*"
@@ -74,20 +68,6 @@
 <!ATTLIST  msgph %msgph.attributes;>
 
 
-<!ENTITY % msgblock.attributes
-              "%display-atts;
-               spectitle
-                          CDATA
-                                    #IMPLIED
-               %univ-atts;
-               outputclass
-                          CDATA
-                                    #IMPLIED
-               xml:space
-                          (preserve)
-                                    #FIXED 
-                                    'preserve'"
->
 <!--                    LONG NAME: Message Block                   -->
 <!ENTITY % msgblock.content
                        "(%words.cnt; |
@@ -111,15 +91,6 @@
 <!ATTLIST  msgblock %msgblock.attributes;>
 
 
-<!ENTITY % msgnum.attributes
-              "keyref
-                          CDATA
-                                    #IMPLIED
-               %univ-atts;
-               outputclass
-                          CDATA
-                                    #IMPLIED"
->
 <!--                    LONG NAME: Message Number                  -->
 <!ENTITY % msgnum.content
                        "(#PCDATA |
@@ -138,15 +109,6 @@
 <!ATTLIST  msgnum %msgnum.attributes;>
 
 
-<!ENTITY % cmdname.attributes
-              "keyref
-                          CDATA
-                                    #IMPLIED
-               %univ-atts;
-               outputclass
-                          CDATA
-                                    #IMPLIED"
->
 <!--                    LONG NAME: Command Name                    -->
 <!ENTITY % cmdname.content
                        "(#PCDATA |
@@ -165,15 +127,6 @@
 <!ATTLIST  cmdname %cmdname.attributes;>
 
 
-<!ENTITY % varname.attributes
-              "keyref
-                          CDATA
-                                    #IMPLIED
-               %univ-atts;
-               outputclass
-                          CDATA
-                                    #IMPLIED"
->
 <!--                    LONG NAME: Variable Name                   -->
 <!ENTITY % varname.content
                        "(#PCDATA |
@@ -192,12 +145,6 @@
 <!ATTLIST  varname %varname.attributes;>
 
 
-<!ENTITY % filepath.attributes
-              "%univ-atts;
-               outputclass
-                          CDATA
-                                    #IMPLIED"
->
 <!--                    LONG NAME: File Path                       -->
 <!ENTITY % filepath.content
                        "(%words.cnt;)*"
@@ -212,12 +159,6 @@
 <!ATTLIST  filepath %filepath.attributes;>
 
 
-<!ENTITY % userinput.attributes
-              "%univ-atts;
-               outputclass
-                          CDATA
-                                    #IMPLIED"
->
 <!--                    LONG NAME: User Input                      -->
 <!ENTITY % userinput.content
                        "(%words.cnt;)*"
@@ -232,12 +173,6 @@
 <!ATTLIST  userinput %userinput.attributes;>
 
 
-<!ENTITY % systemoutput.attributes
-              "%univ-atts;
-               outputclass
-                          CDATA
-                                    #IMPLIED"
->
 <!--                    LONG NAME: System Output                   -->
 <!ENTITY % systemoutput.content
                        "(%words.cnt;)*"

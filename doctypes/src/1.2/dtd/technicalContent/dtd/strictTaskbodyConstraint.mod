@@ -31,7 +31,7 @@
 <!-- ============================================================= -->
 <!--                                                               -->
 
-<!ENTITY strictTaskbody-constraints
+<!ENTITY taskbody-constraints
   "(topic task strictTaskbody-c)"
 >
 <!ENTITY % prereq                                          "prereq">

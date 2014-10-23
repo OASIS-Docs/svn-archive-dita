@@ -35,9 +35,6 @@
 <!--                    ELEMENT DECLARATIONS                       -->
 <!-- ============================================================= -->
 
-<!ENTITY % exportanchors.attributes
-              "%univ-atts;"
->
 <!--                    LONG NAME: Export Anchor List              -->
 <!ENTITY % exportanchors.content
                        "(%anchorid; |
@@ -50,20 +47,6 @@
 <!ATTLIST  exportanchors %exportanchors.attributes;>
 
 
-<!ENTITY % anchorid.attributes
-              "keyref
-                          CDATA
-                                    #IMPLIED
-               id
-                          NMTOKEN
-                                    #REQUIRED
-               %conref-atts;
-               %select-atts;
-               %localization-atts;
-               outputclass
-                          CDATA
-                                    #IMPLIED"
->
 <!--                    LONG NAME: Anchor ID                       -->
 <!ENTITY % anchorid.content
                        "EMPTY"
@@ -86,15 +69,6 @@
 <!ATTLIST  anchorid %anchorid.attributes;>
 
 
-<!ENTITY % anchorkey.attributes
-              "keyref
-                          CDATA
-                                    #REQUIRED
-               %univ-atts;
-               outputclass
-                          CDATA
-                                    #IMPLIED"
->
 <!--                    LONG NAME: Anchor Key                      -->
 <!ENTITY % anchorkey.content
                        "EMPTY"

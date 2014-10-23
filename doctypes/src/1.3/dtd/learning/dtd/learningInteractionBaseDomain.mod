@@ -43,17 +43,6 @@
 <!--                    ELEMENT DECLARATIONS                       -->
 <!-- ============================================================= -->
 
-<!ENTITY % lcInteractionBase.attributes
-              "id
-                          NMTOKEN
-                                    #REQUIRED
-               %conref-atts;
-               %select-atts;
-               %localization-atts;
-               outputclass
-                          CDATA
-                                    #IMPLIED"
->
 <!--                    LONG NAME: Learning interaction base       -->
 <!ENTITY % lcInteractionBase.content
                        "((%title;)?,
@@ -75,12 +64,6 @@
 <!ATTLIST  lcInteractionBase %lcInteractionBase.attributes;>
 
 
-<!ENTITY % lcQuestionBase.attributes
-              "%univ-atts;
-               outputclass
-                          CDATA
-                                    #IMPLIED"
->
 <!--                    LONG NAME: Learning interaction question base -->
 <!ENTITY % lcQuestionBase.content
                        "(%ph.cnt;)*"

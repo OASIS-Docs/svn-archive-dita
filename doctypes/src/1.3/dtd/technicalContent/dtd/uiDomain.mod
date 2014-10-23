@@ -50,15 +50,6 @@
 <!--                    ELEMENT DECLARATIONS                       -->
 <!-- ============================================================= -->
 
-<!ENTITY % uicontrol.attributes
-              "keyref
-                          CDATA
-                                    #IMPLIED
-               %univ-atts;
-               outputclass
-                          CDATA
-                                    #IMPLIED"
->
 <!--                    LONG NAME: User Interface Control          -->
 <!ENTITY % uicontrol.content
                        "(%words.cnt; |
@@ -78,15 +69,6 @@
 <!ATTLIST  uicontrol %uicontrol.attributes;>
 
 
-<!ENTITY % wintitle.attributes
-              "keyref
-                          CDATA
-                                    #IMPLIED
-               %univ-atts;
-               outputclass
-                          CDATA
-                                    #IMPLIED"
->
 <!--                    LONG NAME: Window Title                    -->
 <!ENTITY % wintitle.content
                        "(#PCDATA |
@@ -105,15 +87,6 @@
 <!ATTLIST  wintitle %wintitle.attributes;>
 
 
-<!ENTITY % menucascade.attributes
-              "keyref
-                          CDATA
-                                    #IMPLIED
-               %univ-atts;
-               outputclass
-                          CDATA
-                                    #IMPLIED"
->
 <!--                    LONG NAME: Menu Cascade                    -->
 <!ENTITY % menucascade.content
                        "(%uicontrol;)+"
@@ -131,15 +104,6 @@
 <!ATTLIST  menucascade %menucascade.attributes;>
 
 
-<!ENTITY % shortcut.attributes
-              "keyref
-                          CDATA
-                                    #IMPLIED
-               %univ-atts;
-               outputclass
-                          CDATA
-                                    #IMPLIED"
->
 <!--                    LONG NAME: Short Cut                       -->
 <!ENTITY % shortcut.content
                        "(#PCDATA |
@@ -158,20 +122,6 @@
 <!ATTLIST  shortcut %shortcut.attributes;>
 
 
-<!ENTITY % screen.attributes
-              "%display-atts;
-               spectitle
-                          CDATA
-                                    #IMPLIED
-               xml:space
-                          (preserve)
-                                    #FIXED 
-                                    'preserve'
-               %univ-atts;
-               outputclass
-                          CDATA
-                                    #IMPLIED"
->
 <!--                    LONG NAME: Text Screen Capture             -->
 <!ENTITY % screen.content
                        "(#PCDATA |

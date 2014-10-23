@@ -54,9 +54,6 @@
                           CDATA
                                     #IMPLIED"
 >
-<!ENTITY % change-historylist.attributes
-              "%changehistory.data.atts;"
->
 <!--                    LONG NAME: Change History List             -->
 <!ENTITY % change-historylist.content
                        "(%change-item;)*"
@@ -68,12 +65,6 @@
 <!ATTLIST  change-historylist %change-historylist.attributes;>
 
 
-<!ENTITY % change-item.attributes
-              "%changehistory.data.atts;
-               name
-                          CDATA
-                                    'change-item'"
->
 <!--                    LONG NAME: Change History List Item        -->
 <!ENTITY % change-item.content
                        "((%change-person; |
@@ -95,12 +86,6 @@
 <!ATTLIST  change-item %change-item.attributes;>
 
 
-<!ENTITY % change-person.attributes
-              "%changehistory.data.atts;
-               name
-                          CDATA
-                                    'change-person'"
->
 <!--                    LONG NAME: Change Person                   -->
 <!ENTITY % change-person.content
                        "(#PCDATA |
@@ -116,12 +101,6 @@
 <!ATTLIST  change-person %change-person.attributes;>
 
 
-<!ENTITY % change-organization.attributes
-              "%changehistory.data.atts;
-               name
-                          CDATA
-                                    'change-organization'"
->
 <!--                    LONG NAME: Change Organization             -->
 <!ENTITY % change-organization.content
                        "(#PCDATA |
@@ -137,12 +116,6 @@
 <!ATTLIST  change-organization %change-organization.attributes;>
 
 
-<!ENTITY % change-revisionid.attributes
-              "%changehistory.data.atts;
-               name
-                          CDATA
-                                    'change-revisionid'"
->
 <!--                    LONG NAME: Change Revision ID              -->
 <!ENTITY % change-revisionid.content
                        "(%data.cnt;)*"
@@ -157,12 +130,6 @@
 <!ATTLIST  change-revisionid %change-revisionid.attributes;>
 
 
-<!ENTITY % change-request-reference.attributes
-              "%changehistory.data.atts;
-               name
-                          CDATA
-                                    'change-request-reference'"
->
 <!--                    LONG NAME: Change Request Reference        -->
 <!ENTITY % change-request-reference.content
                        "((%change-request-system;)?,
@@ -178,12 +145,6 @@
 <!ATTLIST  change-request-reference %change-request-reference.attributes;>
 
 
-<!ENTITY % change-request-system.attributes
-              "%changehistory.data.atts;
-               name
-                          CDATA
-                                    'change-request-system'"
->
 <!--                    LONG NAME: Change Request System           -->
 <!ENTITY % change-request-system.content
                        "(%data.cnt;)*"
@@ -198,12 +159,6 @@
 <!ATTLIST  change-request-system %change-request-system.attributes;>
 
 
-<!ENTITY % change-request-id.attributes
-              "%changehistory.data.atts;
-               name
-                          CDATA
-                                    'change-request-id'"
->
 <!--                    LONG NAME: Change Request ID               -->
 <!ENTITY % change-request-id.content
                        "(%data.cnt;)*"
@@ -218,12 +173,6 @@
 <!ATTLIST  change-request-id %change-request-id.attributes;>
 
 
-<!ENTITY % change-started.attributes
-              "%changehistory.data.atts;
-               name
-                          CDATA
-                                    'change-started'"
->
 <!--                    LONG NAME: Change started date             -->
 <!ENTITY % change-started.content
                        "(#PCDATA |
@@ -239,12 +188,6 @@
 <!ATTLIST  change-started %change-started.attributes;>
 
 
-<!ENTITY % change-completed.attributes
-              "%changehistory.data.atts;
-               name
-                          CDATA
-                                    'change-completed'"
->
 <!--                    LONG NAME: Change completed date           -->
 <!ENTITY % change-completed.content
                        "(#PCDATA |
@@ -260,12 +203,6 @@
 <!ATTLIST  change-completed %change-completed.attributes;>
 
 
-<!ENTITY % change-summary.attributes
-              "%changehistory.data.atts;
-               name
-                          CDATA
-                                    'change-summary'"
->
 <!--                    LONG NAME: Change Summary                  -->
 <!ENTITY % change-summary.content
                        "(%data.cnt;)*"

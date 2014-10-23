@@ -523,6 +523,9 @@
     </xsl:if>
 
     <xsl:choose>
+      <xsl:when test="@name = 'bodyatt'">
+        <!-- Suppress in XSDs. Was not included in original XSDs -->
+      </xsl:when>
       <xsl:when test="$isAttSet">
         <xs:attributeGroup name="{@name}">
           <xsl:apply-templates mode="generateXsdAttributeDecls">
@@ -890,6 +893,9 @@
 
   <xsl:template mode="generateXsdAttributeDecls" match="rng:ref">
     <xsl:param name="doDebug" as="xs:boolean" tunnel="yes" select="false()"/>
+    <xsl:if test="@name = 'bodyatt'">
+      <xsl:message> **** [DEBUG] rng:ref name="bodyatt"</xsl:message>
+    </xsl:if>
     <xs:attributeGroup ref="{@name}"/>
   </xsl:template>
 
