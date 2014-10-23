@@ -125,8 +125,7 @@
     <xsl:param name="schemaTypeDir" as="xs:string">
       <!-- The directory for the current schema type -->
     </xsl:param>
-    
-    
+        
     <xsl:for-each-group select="$rngDocs[/*/dita:moduleDesc]" group-by="rngfunc:getModulePackage(.)">
       <xsl:sort select="rngfunc:getModulePackage(.)"/>
       <xsl:if test="$doDebug">
@@ -151,6 +150,11 @@
       <!-- The directory for the current schema type -->
     </xsl:param>
     <xsl:param name="packageName" as="xs:string"/>
+    
+    <xsl:if test="$doDebug">
+      <xsl:message> + [DEBUG] makePackageCatalog: packageName="<xsl:value-of select="$packageName"/>"</xsl:message>
+      <xsl:message> + [DEBUG]   makePackageCatalog: schemaType="<xsl:value-of select="$schemaType"/>"</xsl:message>
+    </xsl:if>
     
     <xsl:variable name="rngDocsSorted" as="document-node()*">
       <xsl:for-each select="$rngDocs">
@@ -178,27 +182,40 @@
         <xsl:text>&#x0a;</xsl:text>
         <xsl:choose>
           <xsl:when test="$schemaType = 'dtd'">
-            <xsl:apply-templates select="$rngDocsSorted/*/dita:moduleDesc" mode="generate-catalogs">
-              <xsl:with-param name="doDebug" as="xs:boolean" select="$doDebug" tunnel="yes"/>
+            <xsl:apply-templates mode="generate-catalogs"
+              select="$rngDocsSorted/*/dita:moduleDesc"
+              >
+              <xsl:with-param name="doDebug" as="xs:boolean" tunnel="yes" select="$doDebug"/>
               <xsl:with-param name="catalogType" as="xs:string" tunnel="yes" select="$schemaType"/>
+              <xsl:with-param name="entryType" as="xs:string" tunnel="yes" select="'public'"/>
             </xsl:apply-templates>
+            <xsl:call-template name="additionalEntries">
+              <xsl:with-param name="doDebug" as="xs:boolean" tunnel="yes" select="$doDebug"/>
+              <xsl:with-param name="catalogType" as="xs:string" tunnel="yes" select="$schemaType"/>
+              <xsl:with-param name="entryType" as="xs:string" tunnel="yes" select="'urn'"/>
+              <xsl:with-param name="packageName" as="xs:string" select="$packageName"/>
+            </xsl:call-template>
           </xsl:when>
           <xsl:otherwise>
           <group><xsl:comment> System ID (URL) catalog entries </xsl:comment>
-            <xsl:apply-templates select="$rngDocsSorted/*/dita:moduleDesc" mode="generate-catalogs">
-              <xsl:with-param name="doDebug" as="xs:boolean" select="$doDebug" tunnel="yes"/>
+            <xsl:apply-templates mode="generate-catalogs"
+              select="$rngDocsSorted/*/dita:moduleDesc" 
+              >
+              <xsl:with-param name="doDebug" as="xs:boolean" tunnel="yes" select="$doDebug"/>
               <xsl:with-param name="catalogType" as="xs:string" tunnel="yes" select="$schemaType"/>
               <xsl:with-param name="entryType" as="xs:string" tunnel="yes" select="'system'"/>
             </xsl:apply-templates>
           </group>
             <group><xsl:comment> Public ID (URN) catalog entries </xsl:comment>
-            <xsl:apply-templates select="$rngDocsSorted/*/dita:moduleDesc" mode="generate-catalogs">
-              <xsl:with-param name="doDebug" as="xs:boolean" select="$doDebug" tunnel="yes"/>
-              <xsl:with-param name="catalogType" as="xs:string" tunnel="yes" select="$schemaType"/>
+              <xsl:apply-templates mode="generate-catalogs"
+                select="$rngDocsSorted/*/dita:moduleDesc"
+                >
+                <xsl:with-param name="doDebug" as="xs:boolean" tunnel="yes" select="$doDebug"/>
+                <xsl:with-param name="catalogType" as="xs:string" tunnel="yes" select="$schemaType"/>
               <xsl:with-param name="entryType" as="xs:string" tunnel="yes" select="'urn'"/>
             </xsl:apply-templates>
             <xsl:call-template name="additionalEntries">
-              <xsl:with-param name="doDebug" as="xs:boolean" select="$doDebug" tunnel="yes"/>
+              <xsl:with-param name="doDebug" as="xs:boolean" tunnel="yes" select="$doDebug"/>
               <xsl:with-param name="catalogType" as="xs:string" tunnel="yes" select="$schemaType"/>
               <xsl:with-param name="entryType" as="xs:string" tunnel="yes" select="'urn'"/>
               <xsl:with-param name="packageName" as="xs:string" select="$packageName"/>
@@ -220,6 +237,12 @@
     <!-- Generate additional entries as required for specific catalog types
          or catalogs.
       -->
+
+    <xsl:if test="$doDebug">
+      <xsl:message> + [DEBUG] additionalEntries: packageName="<xsl:value-of select="$packageName"/>"</xsl:message>
+      <xsl:message> + [DEBUG] additionalEntries:   catalogType="<xsl:value-of select="$catalogType"/>"</xsl:message>
+      <xsl:message> + [DEBUG] additionalEntries:   entryType="<xsl:value-of select="$entryType"/>"</xsl:message>
+    </xsl:if>
     <xsl:choose>
       <xsl:when test="$packageName = 'base' and $entryType = 'urn' and $catalogType = 'schema'">
         <!-- For the schema URN catalog, need entries for the ditaarch.xsd, xml.xsd schemas,
@@ -242,6 +265,13 @@
         <system systemId="urn:oasis:names:tc:dita:xsd:ditabaseMod.xsd:1.x" uri="xsd/ditabaseMod.xsd" />
         <system systemId="urn:oasis:names:tc:dita:xsd:ditabaseMod.xsd:1.2" uri="xsd/ditabaseMod.xsd" />
         
+      </xsl:when>
+      <xsl:when test="$ditaVersion = '1.3' and 
+                      $packageName = 'technicalContent' and 
+                      $catalogType = 'dtd'">
+        <public publicId="-//OASIS//ELEMENTS DITA 1.3 MathML 3//EN" 
+          uri="dtd/mathml/mathml3/mathml3.dtd"
+        />        
       </xsl:when>
     </xsl:choose>
     

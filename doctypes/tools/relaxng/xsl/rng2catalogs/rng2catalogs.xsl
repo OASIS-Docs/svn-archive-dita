@@ -83,7 +83,7 @@
       select="collection(iri-to-uri($collectionUri))"
     />
     
-    <xsl:if test="true() or $doDebug">
+    <xsl:if test="$doDebug">
       <xsl:message> + [DEBUG] Documents to process:</xsl:message>
       <xsl:message> + [DEBUG]</xsl:message>
       <xsl:for-each select="$rngDocs">
