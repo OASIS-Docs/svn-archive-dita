@@ -24,7 +24,7 @@
       non-conforming documents, custom document types should minimize the extent to which they
       diverge from the DITA standard.</p>
     <p>Typical reasons for considering custom document types include the following:<ul>
-        <li>Optimizing markup for authoring by excluding unwanted element types and attributes that
+        <li>Optimizing markup for authoring by excluding unwanted elements and attributes that
           are included in the OASIS-provided vocabulary modules</li>
         <li>Supporting legacy markup structures that are not consistent with DITA structural rules,
           for example, footnotes within titles or nested sections within topic bodies</li>
@@ -40,7 +40,7 @@
     <section>
       <title>Optimizing document types for authoring</title>
       <p>The base DITA element types provide relaxed content models in order to avoid imposing
-        unnecessary constraints on specializers. However, these open content models are often
+        unnecessary constraints on specializers. However, these relaxed content models are often
         inappropriately open for authoring purposes, where authors are better served by more
         restrictive content models. To address this requirement, DITA provides two configuration
         mechanisms for defining and configuring document types: document type shells and constraint
@@ -85,19 +85,18 @@
       </ul>
       <p>Specializing from more generic base elements, such as defining a list using specializations
         of <xmlelement>ph</xmlelement> or <xmlelement>p</xmlelement>, while technically conforming,
-        might still impede interchange of such documents because generic DITA processors will have
-        no way of knowing that what they see as a sequence of phrases or paragraphs or whatever is
-        really a list and should be rendered in a listy way. However, your documents will be
+        might still impede interchange of such documents. Generic DITA processors will have
+        no way of knowing that what they see as a sequence of phrases or paragraphs is
+        really a list and should be rendered in a manner similar to standard DITA lists. However, your documents will be
         reliably interchangeable with conforming DITA systems.</p>
       <p>Defining non-conforming markup structures means that the documents that use those
         structures cannot be conforming DITA documents as authored and therefore cannot be reliably
         processed by generic DITA-aware processors or interchanged with other DITA systems. However,
         as long as the documents can be transformed into conforming DITA documents without undue
-        effort interchange and interoperation requirements can be satisfied as needed. This approach
-        will often be needed when using content management systems to manage what is nominally DITA
-        content where the content management system imposes requirements onto the content for
-        whatever reason, such as to add its own markup for management metadata or because of
-        implementation limitations.</p>
+        effort, interchange and interoperation requirements can be satisfied as needed. This approach
+        might be needed when using content management systems to manage what is nominally DITA
+        content where the content management system imposes requirements onto the content,
+        such as to add its own markup for management metadata.</p>
       <p>In addition, non-conforming document types can use the basic specialization mechanism used
         by the DITA document types, with the same re-use and interoperation benefits, only
         restricted to the specific domain within which the new document types apply. Such document
@@ -223,7 +222,7 @@
         change <xmlelement>p</xmlelement> to <xmlelement>paragraph</xmlelement> for authoring
         purposes. Such documents then could be preprocessed to rename
           <xmlelement>paragraph</xmlelement> back to <xmlelement>p</xmlelement> before then are fed
-        into a standard publishing process.</p>
+        into a standard DITA publishing process.</p>
       <p>The structural modules should not be edited to create a customized document type. Instead,
         a customized document-type shell can provide new definitions of DITA entities, including
         entities for attributes and content models. The new definitions override the entity
