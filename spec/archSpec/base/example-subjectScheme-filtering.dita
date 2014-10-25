@@ -1,0 +1,159 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE concept PUBLIC "-//OASIS//DTD DITA Concept//EN" "concept.dtd">
+<concept id="concept_hxl_2sz_vp">
+ <title>Example: How hierarchies defined in a subject scheme map affect filtering</title>
+ <shortdesc></shortdesc>
+ <conbody>
+  <p>In the following sample, there are subcategories within the general "os" category.</p>
+  <codeblock>&lt;subjectScheme>
+  &lt;subjectdef keys="os" navtitle="Operating system">
+    &lt;subjectdef keys="linux" navtitle="Linux">
+      &lt;subjectdef keys="redhat" navtitle="RedHat Linux"/>
+      &lt;subjectdef keys="suse"   navtitle="SuSE Linux"/>
+    &lt;/subjectdef>
+    &lt;subjectdef keys="mswin" navtitle="Windows"/>
+    &lt;subjectdef keys="zos"   navtitle="z/OS"/>
+  &lt;/subjectdef>
+  &lt;enumerationdef>
+    &lt;attributedef name="platform"/>
+    &lt;subjectdef keyref="os"/>
+  &lt;/enumerationdef>
+&lt;/subjectScheme></codeblock>
+  <p>The following values are valid on the <xmlatt>platform</xmlatt> attribute: linux, redhat, suse,
+   mswin, zos. If any other values are encountered, processors validating against the scheme <term
+    outputclass="RFC-2119">SHOULD</term> give a warning. As a result, the values could be used in
+   this way:
+   <codeblock>&lt;p platform="linux">You must set up a cron job to ...&lt;/p>
+&lt;p platform="redhat">To set up the cron job, ...&lt;/p></codeblock></p>
+  <p>Using the values "linux" and "redhat" from the scheme above, where the subject "linux" is a
+   container for the subject "redhat", filtering and flagging operate as follows:<table>
+    <title>How to evaluate subjects in a hierarchy</title>
+    <tgroup cols="4">
+     <colspec colname="col1"/>
+     <colspec colname="col2"/>
+     <colspec colname="col3"/>
+     <colspec colname="COLSPEC0" colwidth="1*"/>
+     <thead>
+      <row valign="bottom">
+       <entry colname="col1">Behavior of "linux"</entry>
+       <entry colname="col2">Behavior of "redhat"</entry>
+       <entry colname="col3">How to evaluate platform="redhat"</entry>
+       <entry colname="COLSPEC0">How to evaluate platform="linux"</entry>
+      </row>
+     </thead>
+     <tbody>
+      <row>
+       <entry colname="col1" morerows="2">set to "exclude"</entry>
+       <entry colname="col2">set to "exclude"</entry>
+       <entry colname="col3">Excluded</entry>
+       <entry colname="COLSPEC0">Excluded</entry>
+      </row>
+      <row>
+       <entry colname="col2">set to "include" or "flag"</entry>
+       <entry colname="col3">Excluded. This is an error condition, because if all linux content is
+        excluded, redhat is also excluded. Applications may recover by generating an error
+        message.</entry>
+       <entry colname="COLSPEC0">Excluded</entry>
+      </row>
+      <row>
+       <entry colname="col2">unspecified</entry>
+       <entry char="." colname="col3">Excluded, because "redhat" is a special kind of "linux", and
+        linux is excluded.</entry>
+       <entry char="." colname="COLSPEC0">Excluded</entry>
+      </row>
+      <row>
+       <entry colname="col1" morerows="3">set to "include"</entry>
+       <entry colname="col2">set to "exclude"</entry>
+       <entry colname="col3">Excluded, because all redhat content is excluded</entry>
+       <entry colname="COLSPEC0">Included</entry>
+      </row>
+      <row>
+       <entry colname="col2">set to "include"</entry>
+       <entry colname="col3">Included</entry>
+       <entry colname="COLSPEC0">Included</entry>
+      </row>
+      <row>
+       <entry colname="col2">set to "flag"</entry>
+       <entry colname="col3">Included and flagged with the "redhat" flag</entry>
+       <entry colname="COLSPEC0">Included</entry>
+      </row>
+      <row>
+       <entry colname="col2">unspecified</entry>
+       <entry colname="col3">Included, because all Linux content is included</entry>
+       <entry colname="COLSPEC0">Included</entry>
+      </row>
+      <row>
+       <entry colname="col1" morerows="3">set to "flag"</entry>
+       <entry colname="col2">set to "exclude"</entry>
+       <entry colname="col3">Excluded, because all redhat content is excluded</entry>
+       <entry colname="COLSPEC0">Included and flagged with the "linux" flag</entry>
+      </row>
+      <row>
+       <entry colname="col2">set to "include"</entry>
+       <entry colname="col3">Included and flagged with the "linux" flag, because linux is flagged
+        and redhat is a type of linux</entry>
+       <entry colname="COLSPEC0">Included and flagged with the "linux" flag</entry>
+      </row>
+      <row>
+       <entry colname="col2">set to "flag"</entry>
+       <entry colname="col3">Included and flagged with the "redhat" flag, because a flag is
+        available that is specifically for redhat</entry>
+       <entry colname="COLSPEC0">Included and flagged with the "linux" flag</entry>
+      </row>
+      <row>
+       <entry colname="col2">unspecified</entry>
+       <entry colname="col3">Included and flagged with the "linux" flag, because linux is flagged
+        and redhat is a type of linux</entry>
+       <entry colname="COLSPEC0">Included and flagged with the "linux" flag</entry>
+      </row>
+      <row>
+       <entry colname="col1" morerows="3">unspecified</entry>
+       <entry colname="col2">set to "exclude"</entry>
+       <entry colname="col3">Excluded, because all redhat content is excluded</entry>
+       <entry colname="COLSPEC0">If the default for <xmlatt>platform</xmlatt> values is "include",
+        this is included. If the default for <xmlatt>platform</xmlatt> values is "exclude", this is
+        excluded.</entry>
+      </row>
+      <row>
+       <entry colname="col2">set to "include"</entry>
+       <entry colname="col3">Included</entry>
+       <entry colname="COLSPEC0">Included, because all "redhat" content is included, and general
+        Linux content also applies to RedHat</entry>
+      </row>
+      <row>
+       <entry colname="col2">set to "flag"</entry>
+       <entry colname="col3">Included and flagged with the "redhat" flag</entry>
+       <entry colname="COLSPEC0">Included, because all "redhat" content is included, and general
+        Linux content also applies to RedHat</entry>
+      </row>
+      <row>
+       <entry colname="col2">unspecified</entry>
+       <entry colname="col3">If the default for <xmlatt>platform</xmlatt> values is "include", this
+        is included. If the default for <xmlatt>platform</xmlatt> values is "exclude", this is
+        excluded.</entry>
+       <entry colname="COLSPEC0">If the default for <xmlatt>platform</xmlatt> values is "include",
+        this is included. If the default for <xmlatt>platform</xmlatt> values is "exclude", this is
+        excluded.</entry>
+      </row>
+     </tbody>
+    </tgroup>
+   </table></p>
+  <!--<p>This hierarchical enumeration affects filtering and flagging as
+follows:<ul>
+<li>    When filtering includes or excludes Linux explicitly and doesn't
+identify RedHat explicitly, processes should also apply the filtering
+operation to the RedHat content because RedHat is a special kind of
+Linux.</li>
+<li>When filtering includes RedHat explicitly and doesn't explicitly
+exclude Linux, processes should include the general Linux content
+because the general Linux content applies to RedHat Linux.</li>
+<li>When filtering excludes RedHat explicitly and doesn't explicitly
+include or exclude Linux, processes should include the general Linux
+content because the exclusion doesn't necessarily apply to other kinds
+of Linux.</li>
+<li>When flagging is set explicitly for Linux but isn't set explicitly
+for RedHat, processes should also apply the Linux flag to the RedHat
+content because RedHat is a special kind of Linux.</li>
+</ul></p>-->
+ </conbody>
+</concept>

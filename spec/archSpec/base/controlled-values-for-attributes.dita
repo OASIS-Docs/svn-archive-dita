@@ -23,13 +23,6 @@
             definition topic for a detailed explanation of the subject. Tools <term
                 outputclass="RFC-2119">MAY</term> produce a help file, PDF, or other readable
             catalog to help authors better understand the controlled values.</p>
-        <p>An enumeration of controlled values can be defined with hierarchical levels by nesting
-            subject definitions. This has an impact on how processors perform filtering and
-            flagging. Processors <term outputclass="RFC-2119">SHOULD</term> be aware of the
-            hierarchy defined by nesting and process accordingly.</p>
-        <draft-comment author="Kristen Eberlein" time="7 October 2014" disposition="open">
-            <p>Need more precise working for above normative statement.</p>
-        </draft-comment>
         <example rev="DITA1.3">
             <title>Example: Controlled values that provide additional information about the
                 subject</title>
@@ -43,43 +36,6 @@
         &lt;/topicmeta>
     &lt;/subjectdef>
 &lt;/subjectdef></codeblock>
-        </example>
-        <example>
-            <title>Example: A hierarchy of controlled values and conditional processing</title>
-            <p>The following example illustrates a set of controlled values that contains a
-                hierarchy. </p>
-            <codeblock>&lt;subjectScheme>
-    &lt;subjectdef keys="users">
-        &lt;subjectdef keys="therapist">
-            &lt;subjectdef keys="novice"/>
-            &lt;subjectdef keys="expert"/>
-        &lt;/subjectdef>
-        &lt;subjectdef keys="oncologist"/>
-        &lt;subjectdef keys="physicist"/>
-        &lt;subjectdef keys="radiologist"/>
-    &lt;/subjectdef>
-&lt;/subjectScheme></codeblock>
-            <p>Processors that are aware of the hierarchy that is defined in the subject scheme will
-                handle filtering and flagging in the following ways:</p>
-            <ul>
-                <li>If  "therapist" is excluded and neither "novice" and "expert" are explicitly
-                    included, processors automatically should exclude both "novice" and
-                    "expert."</li>
-                <li>If "novice" is included and "therapist" is not explicitly excluded, processors
-                    automatically should include "therapist" since it applies to "novice".</li>
-                <li>If "therapist" is flagged and "novice" is not explicitly flagged, processors
-                    automatically should flag "novice" since it is a type of therapist.</li>
-            </ul>
-            <!--<p><term outputclass="RFC-2119">SHOULD</term> apply filtering to all subsets of therapist. If filtering includes "novice" but does not explicitly exclude "therapist", processing <term outputclass="RFC-2119">SHOULD</term> include the general therapist content because it applies to "novice". If flagging explicity includes "therapist" but is not set explicitly for "novice", processing <term outputclass="RFC-2119">SHOULD</term> apply the "therapist" flag to the "novice" content as a special type of therapist.</p>-->
-            <!-- Su-Laine: I've added _therapist to the values because if you also have
-     novice and expert subcategories for oncologists, physicists, and radiologists you will need to
-     provide unique values for each of them. Using a subject scheme map does not eliminate the need
-     to have a unique attribute value for each audience type. -->
-            <!-- Su-Laine: If the OT supports subject scheme maps, then it will do conditional processing
-     differently than if it does not support subject scheme maps. In the example above, say you want
-     to exclude audience="therapist". It the OT is aware of subject scheme maps, then it will also
-     exclude audience="novice." If it is not aware, then audience="novice" will be
-     included. -->
         </example>
     </conbody>
 </concept>

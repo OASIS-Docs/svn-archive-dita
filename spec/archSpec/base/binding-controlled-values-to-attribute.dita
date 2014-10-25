@@ -6,24 +6,26 @@
         an element and attribute pair. This has an impact on the expected behavior for processors
         and authoring tools.</shortdesc>
  <conbody>
-        <p>If a subject scheme is used and an enumeration is bound, tools <term
-                outputclass="RFC-2119">SHOULD</term> validate controlled values for attributes
-            against the subject scheme map. For authoring tools, this prevents users from entering
-            misspelled or undefined values. For processors, processors <term outputclass="RFC-2119"
-                >SHOULD</term> check that all values listed for an attribute in a DITAVAL file are
-            bound to the attribute by the scheme before filtering or flagging. </p>
-        <draft-comment author="Kristen Eberlein" time="7 October 2014" disposition="open">
-            <p>The above paragraph originally contained the injunction "As with all key definitions
-                and references, the reference must appear in the highest map that makes use of the
-                controlled values." </p>
-        </draft-comment>
         <p>The <xmlelement>enumerationdef</xmlelement> element binds the set of controlled values to
             an attribute. An enumeration can specify an empty category without children. In this
             case, no value is valid for the attribute. An enumeration also can specify an optional
-            default value by using the <xmlelement>defaultSubject</xmlelement>.</p>
-        <draft-comment author="Kristen Eberlein" time="7 October 2014" disposition="open">
-            <p>Is the above information covered in the <cite>Language Reference</cite>?</p>
-        </draft-comment>
+            default value by using the <xmlelement>defaultSubject</xmlelement> element.</p>
+        <p>If a subject scheme is used and an enumeration is bound, tools <term
+                outputclass="RFC-2119">SHOULD</term> validate controlled values for attributes
+            against the subject scheme map. For authoring tools, this prevents users from entering
+            misspelled or undefined values. </p>
+        <p>Default attribute values specified in a subject apply only if a value is not otherwise
+            specified in the DITA source or as a default value by the XML grammar. The following
+            precedence rules apply:</p>
+        <ol>
+            <li>An explicit value in the element instance</li>
+            <li>A default value in the XML grammar</li>
+            <li>Cascaded value within the document</li>
+            <li>Cascaded value from a higher level document to the document</li>
+            <li>A default controlled value, as specified in the
+                    <xmlelement>defaultSubject</xmlelement> element </li>
+            <li>Value set by processing rules</li>
+        </ol>
         <!--<section><title>Binding multiple categories to a single attribute</title><p>Multiple categories can be bound to single attribute, such as @otherprops to allow for additional sets of controlled values beyond those allowed by the standard conditional processing attributes.<codeblock>&lt;subjectScheme>
     &lt;subjectdef keys="users">
         &lt;subjectdef keys="therapist">
