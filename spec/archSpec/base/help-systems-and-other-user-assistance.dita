@@ -1,72 +1,77 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE concept PUBLIC "-//OASIS//DTD DITA Concept//EN" "concept.dtd">
 <concept id="help-systems-and-other-user-assistance" rev="DITA1.3 proposal-13061">
- <title>Context hooks for help systems and other user assistance</title>
- <shortdesc>Including context hook information in the <xmlelement>resourceid</xmlelement> element in
+ <title>Context hooks and window metadata for user assistance</title>
+ <shortdesc>Context hook information specified in the <xmlelement>resourceid</xmlelement> element in
     the DITA map or in a DITA topic enables processors to generate the header, map, alias and other
     types of support files that are required to integrate the user assistance with the application.
     Some user assistance topics might need to be displayed in a specific window or viewport, and
     this windowing metadata can be defined in the DITA map within the
       <xmlelement>ux-window</xmlelement> element.</shortdesc>
  <conbody>
-    <p>Context hook and windowing information is ignored if the processor (the software producing
-      the help or user assistance files) does not support this metadata.<draft-comment
-        author="Kristen Eberlein" time="8 February 2014" disposition="open">I'd like to move forward
-        with a standard definition of processor. In the above sentence, are we referring to all
-        processors (for example, DITA-OT, DITA2Go, Ditac, RoboHelp) or are we referring to
-        processors specifically oriented towards generating online help, such as RoboHelp? BTW, I
-        use RoboHelp as an example because it is the online help application that I know can
-        generate output from DITA topics.</draft-comment></p>
+    <p>Context hook and windowing information is ignored if the processor does not support this
+      metadata.</p>
   <p>User interfaces for software application often are linked to user assistance (such as help
-      systems and tool tips) through <term>context hooks</term>. Context hooks are simply
-      identifiers that associate a part of the user interface with the location of a help topic.
-      Context hooks can be direct links to URIs, but more they are indirect links that use numeric
-      context identifiers and context strings, in conjunction with an intermediary mapping file, to
-      associate the context hook with the location of the help topic. A similar mapping file is used
-      in the software application to associate the user interface controls with the context hook. A
-      help API typically is used to simplify the process for both the software developer and help
-      author. The mapping files that are used to associate user interface controls and context
-      hooks, and context hooks and help topics, are known as header files, map files, or alias
-      files, depending upon the help API.</p>
-  <p>Context hooks can define either one-to-one or one-to-many relationships with user interface
-      controls and topics.</p>
+      systems and tool tips) through <term>context hooks</term>. Context hooks are  identifiers that
+      associate a part of the user interface with the location of a help topic. Context hooks can be
+      direct links to URIs, but more they are indirect links (numeric context identifiers and
+      context strings) that can be processed into external resource files. Context hooks can be
+      direct links to URIs, but more often they are indirect links (numeric context identifiers and
+      context strings) that can processed into external resource files. These external resource and
+      mapping files are then used directly by context-sensitive help systems and other downstream
+      tream applications.</p>
+  <p>Context hooks can define either one-to-one or one-to-many relationships between user interface
+      controls and target help content.</p>
+    <p>The metadata that is available in <xmlelement>resourceid</xmlelement> and
+        <xmlelement>ux-window</xmlelement> provides flexibility for content developers: </p>
+    <ul>
+      <li>You can overload maps and topics with all the metadata needed to support multiple target
+        help systems. This supports single-sourcing of help content and help metadata.</li>
+      <li>You can choose whether to add <xmlelement>resourceid</xmlelement> metadata to
+          <xmlelement>topicref</xmlelement> elements, <xmlelement>prolog</xmlelement> elements, or
+        both. Context-dependent metadata might be best be kept with maps, while persistent,
+        context-independent metadata might best stay with topics in <xmlelement>prolog</xmlelement>
+        elements</li>
+    </ul>
     <p>Context hook information is defined within DITA topics and DITA maps through attributes of
       the <xmlelement>resourceid</xmlelement> element:</p>
     <dl>
       <dlentry>
         <dt><xmlatt>appid</xmlatt></dt>
-        <dd>An ID that is used by an application to identify the topic.</dd>
+        <dd>Specifies an identifier that is used by an application to identify the topic.</dd>
       </dlentry>
       <dlentry>
         <dt><xmlatt>ux-context-string</xmlatt></dt>
-        <dd>Contains the value of a user-assistance context-string that is used to identify the
+        <dd>Contains the value of a user-assistance context string that is used to identify the
           topic.</dd>
       </dlentry>
-      <dlentry>
+      <dlentry rev="review-2">
         <dt><xmlatt>ux-source-priority</xmlatt></dt>
-        <dd>Contains a value that indicates the precedence of context hooks in the map and context
-          hooks in the topic. This makes it possible to avoid problems where context hooks defined
-          in the DITA map potentially conflict with those defined in the topics; the values of the
-            <xmlatt>ux-source-priority</xmlatt> attribute indicates how potential conflicts should
-          be resolved. This usage is defined only when the attribute is used on a
-            <xmlelement>resourceid</xmlelement> within a DITA map; using this attribute on a
-            <xmlelement>resourceid</xmlelement> within a topic is undefined and reserved for future
-          use.</dd>
+        <dd>(For <xmlelement>resourcid</xmlelement> elements within maps) Contains a value that
+          indicates the precedence of context hooks in the map and context hooks in the topic. This
+          makes it possible to avoid problems where context hooks defined in the DITA map
+          potentially conflict with those defined in the topics; the values of the
+            <xmlatt>ux-source-priority</xmlatt> attribute indicate how potential conflicts should be
+          resolved.</dd>
+        <dd>(For <xmlelement>resourcid</xmlelement> elements within topics) This usage is undefined
+          and reserved for future use. Processors should ignore the
+            <xmlatt>ux-source-priority</xmlatt> attribute.</dd>
       </dlentry>
       <dlentry>
         <dt><xmlatt>ux-windowref</xmlatt></dt>
-        <dd>Contains the name of the window to be used to display the help topic. The window
+        <dd>References the name of the window to be used to display the help topic. The window
           characteristics are separately defined in a <xmlelement>ux-window</xmlelement> element in
           the DITA map.</dd>
       </dlentry>
     </dl>
-  <p>In some help systems, topic might need to be displayed in a specifically sized or featured
+  <p>In some help systems, a topic might need to be displayed in a specifically sized or featured
       window. For example, a help topic might need to be displayed immediately adjacent to the user
       interface control that it supports in a window of a specific size that always remains on top,
       regardless of the focus within the operating system. Windowing metadata can be defined in the
       DITA map within the <xmlelement>ux-window</xmlelement> element.</p>
-  <p>The <xmlelement>ux-window</xmlelement> element provides attributes of <xmlatt>top</xmlatt>,
-    <xmlatt>left</xmlatt>, <xmlatt>height</xmlatt>, <xmlatt>width</xmlatt>, <xmlatt>on-top</xmlatt>,
-    <xmlatt>features</xmlatt>, <xmlatt>relative</xmlatt>, and <xmlatt>full-screen</xmlatt>.</p>
+  <p>The <xmlelement>ux-window</xmlelement> element provides the <xmlatt>top</xmlatt>,
+        <xmlatt>left</xmlatt>, <xmlatt>height</xmlatt>, <xmlatt>width</xmlatt>,
+        <xmlatt>on-top</xmlatt>, <xmlatt>features</xmlatt>, <xmlatt>relative</xmlatt>, and
+        <xmlatt>full-screen</xmlatt> attributes.</p>
  </conbody>
 </concept>
