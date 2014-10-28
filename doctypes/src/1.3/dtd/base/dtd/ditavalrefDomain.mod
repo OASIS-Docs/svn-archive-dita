@@ -21,6 +21,26 @@
 <!--                    ELEMENT DECLARATIONS                       -->
 <!-- ============================================================= -->
 
+<!ENTITY % ditavalref-univ-atts
+              "id
+                          NMTOKEN
+                                    #IMPLIED
+               conref
+                          CDATA
+                                    #IMPLIED
+               conrefend
+                          CDATA
+                                    #IMPLIED
+               conaction
+                          (mark |
+                           pushafter |
+                           pushbefore |
+                           pushreplace |
+                           -dita-use-conref-target)
+                                    #IMPLIED
+               %select-atts;
+               %localization-atts;"
+>
 <!--                    LONG NAME: DITAVAL Reference               -->
 <!ENTITY % ditavalref.content
                        "(%ditavalmeta;)*"
@@ -30,9 +50,6 @@
                           CDATA
                                     #IMPLIED
                href
-                          CDATA
-                                    #IMPLIED
-               keyref
                           CDATA
                                     #IMPLIED
                outputclass
@@ -50,7 +67,7 @@
                processing-role
                           CDATA
                                     'resource-only'
-               %univ-atts;"
+               %ditavalref-univ-atts;"
 >
 <!ELEMENT  ditavalref %ditavalref.content;>
 <!ATTLIST  ditavalref %ditavalref.attributes;>
@@ -70,7 +87,7 @@
                            yes |
                            -dita-use-conref-target)
                                     #IMPLIED
-               %univ-atts;"
+               %ditavalref-univ-atts;"
 >
 <!ELEMENT  ditavalmeta %ditavalmeta.content;>
 <!ATTLIST  ditavalmeta %ditavalmeta.attributes;>
@@ -85,7 +102,7 @@
               "name
                           (dvrResourcePrefix)
                                     'dvrResourcePrefix'
-               %univ-atts;"
+               %ditavalref-univ-atts;"
 >
 <!ELEMENT  dvrResourcePrefix %dvrResourcePrefix.content;>
 <!ATTLIST  dvrResourcePrefix %dvrResourcePrefix.attributes;>
@@ -100,7 +117,7 @@
               "name
                           (dvrResourceSuffix)
                                     'dvrResourceSuffix'
-               %univ-atts;"
+               %ditavalref-univ-atts;"
 >
 <!ELEMENT  dvrResourceSuffix %dvrResourceSuffix.content;>
 <!ATTLIST  dvrResourceSuffix %dvrResourceSuffix.attributes;>
@@ -115,7 +132,7 @@
               "name
                           (dvrKeyscopePrefix)
                                     'dvrKeyscopePrefix'
-               %univ-atts;"
+               %ditavalref-univ-atts;"
 >
 <!ELEMENT  dvrKeyscopePrefix %dvrKeyscopePrefix.content;>
 <!ATTLIST  dvrKeyscopePrefix %dvrKeyscopePrefix.attributes;>
@@ -130,7 +147,7 @@
               "name
                           (dvrKeyscopeSuffix)
                                     'dvrKeyscopeSuffix'
-               %univ-atts;"
+               %ditavalref-univ-atts;"
 >
 <!ELEMENT  dvrKeyscopeSuffix %dvrKeyscopeSuffix.content;>
 <!ATTLIST  dvrKeyscopeSuffix %dvrKeyscopeSuffix.attributes;>

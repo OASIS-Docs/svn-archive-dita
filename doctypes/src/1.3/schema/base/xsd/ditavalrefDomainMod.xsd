@@ -56,6 +56,50 @@
          <xs:element ref="ditavalref"/>
       </xs:choice>
    </xs:group>
+   <xs:attributeGroup name="ditavalref-univ-atts">
+      <xs:annotation>
+         <xs:documentation>Omits @conkeyref from univ-atts pattern</xs:documentation>
+      </xs:annotation>
+      <xs:attribute name="id" type="xs:NMTOKEN"/>
+      <xs:attribute name="conref" type="xs:string"/>
+      <xs:attribute name="conrefend" type="xs:string"/>
+      <xs:attribute name="conaction">
+         <xs:annotation>
+            <xs:documentation>This attribute enables users to push content into a new location.</xs:documentation>
+         </xs:annotation>
+         <xs:simpleType>
+            <xs:restriction base="xs:string">
+               <xs:enumeration value="mark">
+                  <xs:annotation>
+                     <xs:documentation>Marks the reference position.</xs:documentation>
+                  </xs:annotation>
+               </xs:enumeration>
+               <xs:enumeration value="pushafter">
+                  <xs:annotation>
+                     <xs:documentation>Push after the marked position.</xs:documentation>
+                  </xs:annotation>
+               </xs:enumeration>
+               <xs:enumeration value="pushbefore">
+                  <xs:annotation>
+                     <xs:documentation>Push before the marked position.</xs:documentation>
+                  </xs:annotation>
+               </xs:enumeration>
+               <xs:enumeration value="pushreplace">
+                  <xs:annotation>
+                     <xs:documentation>Push and replace content.</xs:documentation>
+                  </xs:annotation>
+               </xs:enumeration>
+               <xs:enumeration value="-dita-use-conref-target">
+                  <xs:annotation>
+                     <xs:documentation>Use the value from the conref target.</xs:documentation>
+                  </xs:annotation>
+               </xs:enumeration>
+            </xs:restriction>
+         </xs:simpleType>
+      </xs:attribute>
+      <xs:attributeGroup ref="select-atts"/>
+      <xs:attributeGroup ref="localization-atts"/>
+   </xs:attributeGroup>
    <xs:element name="ditavalref">
       <xs:annotation>
          <xs:documentation/>
@@ -84,7 +128,6 @@
    <xs:attributeGroup name="ditavalref.attributes">
       <xs:attribute name="navtitle" type="xs:string"/>
       <xs:attribute name="href" type="xs:string"/>
-      <xs:attribute name="keyref" type="xs:string"/>
       <xs:attribute name="outputclass" type="xs:string"/>
       <xs:attribute name="scope">
          <xs:simpleType>
@@ -98,7 +141,7 @@
       </xs:attribute>
       <xs:attribute name="format" type="xs:string"/>
       <xs:attribute name="processing-role" type="xs:string"/>
-      <xs:attributeGroup ref="univ-atts"/>
+      <xs:attributeGroup ref="ditavalref-univ-atts"/>
       <xs:attributeGroup ref="global-atts"/>
    </xs:attributeGroup>
    <xs:element name="ditavalmeta">
@@ -142,7 +185,7 @@
             </xs:restriction>
          </xs:simpleType>
       </xs:attribute>
-      <xs:attributeGroup ref="univ-atts"/>
+      <xs:attributeGroup ref="ditavalref-univ-atts"/>
       <xs:attributeGroup ref="global-atts"/>
    </xs:attributeGroup>
    <xs:element name="dvrResourcePrefix">
@@ -178,7 +221,7 @@
             </xs:restriction>
          </xs:simpleType>
       </xs:attribute>
-      <xs:attributeGroup ref="univ-atts"/>
+      <xs:attributeGroup ref="ditavalref-univ-atts"/>
       <xs:attributeGroup ref="global-atts"/>
    </xs:attributeGroup>
    <xs:element name="dvrResourceSuffix">
@@ -214,7 +257,7 @@
             </xs:restriction>
          </xs:simpleType>
       </xs:attribute>
-      <xs:attributeGroup ref="univ-atts"/>
+      <xs:attributeGroup ref="ditavalref-univ-atts"/>
       <xs:attributeGroup ref="global-atts"/>
    </xs:attributeGroup>
    <xs:element name="dvrKeyscopePrefix">
@@ -250,7 +293,7 @@
             </xs:restriction>
          </xs:simpleType>
       </xs:attribute>
-      <xs:attributeGroup ref="univ-atts"/>
+      <xs:attributeGroup ref="ditavalref-univ-atts"/>
       <xs:attributeGroup ref="global-atts"/>
    </xs:attributeGroup>
    <xs:element name="dvrKeyscopeSuffix">
@@ -286,7 +329,7 @@
             </xs:restriction>
          </xs:simpleType>
       </xs:attribute>
-      <xs:attributeGroup ref="univ-atts"/>
+      <xs:attributeGroup ref="ditavalref-univ-atts"/>
       <xs:attributeGroup ref="global-atts"/>
    </xs:attributeGroup>
 </xs:schema>

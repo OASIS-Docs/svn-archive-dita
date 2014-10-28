@@ -123,6 +123,9 @@
                keys
                           CDATA
                                     #IMPLIED
+               keyscope
+                          CDATA
+                                    #IMPLIED
                query
                           CDATA
                                     #IMPLIED
@@ -254,6 +257,9 @@
                keys
                           CDATA
                                     #IMPLIED
+               keyscope
+                          CDATA
+                                    #IMPLIED
                query
                           CDATA
                                     #IMPLIED
@@ -351,6 +357,9 @@
                keys
                           CDATA
                                     #IMPLIED
+               keyscope
+                          CDATA
+                                    #IMPLIED
                query
                           CDATA
                                     #IMPLIED
@@ -445,6 +454,9 @@
                keys
                           CDATA
                                     #REQUIRED
+               keyscope
+                          CDATA
+                                    #IMPLIED
                query
                           CDATA
                                     #IMPLIED

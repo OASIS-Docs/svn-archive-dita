@@ -3,6 +3,7 @@
                          schematypens="http://relaxng.org/ns/structure/1.0"?>
 <grammar xmlns:a="http://relaxng.org/ns/compatibility/annotations/1.0"
   xmlns:ditaarch="http://dita.oasis-open.org/architecture/2005/"
+  datatypeLibrary="http://www.w3.org/2001/XMLSchema-datatypes"
   xmlns="http://relaxng.org/ns/structure/1.0">
   <moduleDesc xmlns="http://dita.oasis-open.org/architecture/2005/">
     <moduleTitle>DITAVAL Reference Domain</moduleTitle>
@@ -58,6 +59,42 @@
     </define>
   </div>
   <div>
+    <a:documentation>ATTRIBUTE GROUP PATTERNS</a:documentation>
+    <define name="ditavalref-univ-atts">
+      <a:documentation>Omits @conkeyref from univ-atts pattern</a:documentation>
+      <optional>
+        <attribute name="id">
+          <data type="NMTOKEN"/>
+        </attribute>
+      </optional>
+      <optional>
+        <attribute name="conref"/>
+      </optional>
+      <optional>
+        <attribute name="conrefend"/>
+      </optional>
+      <optional>
+        <attribute name="conaction">
+          <a:documentation>This attribute enables users to push content into a new location.</a:documentation>
+          <choice>
+            <value>mark</value>
+            <a:documentation>Marks the reference position.</a:documentation>
+            <value>pushafter</value>
+            <a:documentation>Push after the marked position.</a:documentation>
+            <value>pushbefore</value>
+            <a:documentation>Push before the marked position.</a:documentation>
+            <value>pushreplace</value>
+            <a:documentation>Push and replace content.</a:documentation>
+            <value>-dita-use-conref-target</value>
+            <a:documentation>Use the value from the conref target.</a:documentation>
+          </choice>
+        </attribute>
+      </optional>
+      <ref name="select-atts"/>
+      <ref name="localization-atts"/>              
+    </define>
+  </div>
+  <div>
     <a:documentation>ELEMENT TYPE DECLARATIONS</a:documentation>
     <div>
       <a:documentation>LONG NAME: DITAVAL Reference</a:documentation>
@@ -74,9 +111,6 @@
         </optional>
         <optional>
           <attribute name="href"/>
-        </optional>
-        <optional>
-          <attribute name="keyref"/>
         </optional>
         <optional>
           <attribute name="outputclass"/>
@@ -97,7 +131,7 @@
         <optional>
           <attribute name="processing-role" a:defaultValue="resource-only"/>
         </optional>
-        <ref name="univ-atts"/>
+        <ref name="ditavalref-univ-atts"/>
       </define>
       <define name="ditavalref.element">
         <element name="ditavalref" ditaarch:longName="DITAVAL Reference">
@@ -144,7 +178,7 @@
           </choice>
         </attribute>
       </optional>
-      <ref name="univ-atts"/>
+      <ref name="ditavalref-univ-atts"/>
     </define>
     <define name="ditavalmeta.element">
       <a:documentation>The &lt;ditavalmeta> element ...</a:documentation>
@@ -175,7 +209,7 @@
           </choice>
         </attribute>
       </optional>
-      <ref name="univ-atts"/>
+      <ref name="ditavalref-univ-atts"/>
     </define>
     <define name="dvrResourcePrefix.element">
       <a:documentation>The &lt;dvrResourcePrefix> element ...</a:documentation>
@@ -206,7 +240,7 @@
           </choice>
         </attribute>
       </optional>
-      <ref name="univ-atts"/>
+      <ref name="ditavalref-univ-atts"/>
     </define>
     <define name="dvrResourceSuffix.element">
       <a:documentation>The &lt;dvrResourceSuffix> element ...</a:documentation>
@@ -237,7 +271,7 @@
           </choice>
         </attribute>
       </optional>
-      <ref name="univ-atts"/>
+      <ref name="ditavalref-univ-atts"/>
     </define>
     <define name="dvrKeyscopePrefix.element">
       <a:documentation>The &lt;dvrKeyscopePrefix> element ...</a:documentation>
@@ -268,7 +302,7 @@
           </choice>
         </attribute>
       </optional>
-      <ref name="univ-atts"/>
+      <ref name="ditavalref-univ-atts"/>
     </define>
     <define name="dvrKeyscopeSuffix.element">
       <a:documentation>The &lt;dvrKeyscopeSuffix> element ...</a:documentation>
@@ -281,8 +315,6 @@
       <ref name="dvrKeyscopeSuffix.attributes"/>
     </define>
   </div>
-  
-  
   <div>
     <a:documentation>SPECIALIZATION ATTRIBUTE DECLARATIONS</a:documentation>
     <define name="ditavalref.attlist" combine="interleave">
