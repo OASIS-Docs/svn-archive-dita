@@ -60,9 +60,10 @@
                                         respectively). The default unit is px (pixels). Possible
                                         values include: "5", "5in", and "10.5cm".</ph></p><p><ph
                                         id="height-width-warning">If both a height value and width
-                                        value are specified, some implementations may not be able to
-                                        scale the two directions by a different factor and may
-                                        therefore ignore one of the two values.</ph></p><p><ph
+                                        value are specified, implementations <term rev="terminology"
+                                                outputclass="RFC-2119">MAY</term> ignore one of the
+                                        two values when they are unable to scale to each direction
+                                        using different factors.</ph></p><p><ph
                                         id="locktitle-no-purpose">Although
                                                 <xmlatt>locktitle</xmlatt> is available as part of
                                                 <xref
@@ -240,7 +241,7 @@
                                                   character. The attribute may also specify a short
                                                   string of characters. When no
                                                   <xmlatt>callout</xmlatt> value is specified,
-                                                  footnotes are numbered.<?datatype CDATA?><?default #IMPLIED?>
+                                                  footnotes are typically numbered.<?datatype CDATA?><?default #IMPLIED?>
                                                   <ph conref="#conref-attribute/define-CDATA"/></dd>
                                         </dlentry>
                                 </dl>
@@ -928,24 +929,28 @@ of map.-->
                                 <dlentry id="image-height">
                                         <dt><xmlatt>height</xmlatt></dt>
                                         <dd>Indicates the vertical dimension for the resulting image
-                                                display. If necessary, the image is scaled to the
-                                                specified size. <ph
-                                                  conref="#conref-attribute/height-width-units"/> If
-                                                a height value is specified and no width value is
-                                                specified, the width will be scaled by the same
-                                                factor as the height. <ph
+                                                display. If necessary, the image <term
+                                                  rev="terminology" outputclass="RFC-2119"
+                                                  >SHOULD</term> be scaled to the specified size.
+                                                  <ph conref="#conref-attribute/height-width-units"
+                                                /> If a height value is specified and no width value
+                                                is specified, the width <term rev="terminology"
+                                                  outputclass="RFC-2119">SHOULD</term> be scaled by
+                                                the same factor as the height. <ph
                                                   conref="#conref-attribute/height-width-warning"/>
                                                 <ph conref="#conref-attribute/define-NMTOKEN"/></dd>
                                 </dlentry>
                                 <dlentry id="image-width">
                                         <dt><xmlatt>width</xmlatt></dt>
                                         <dd>Indicates the horizontal dimension for the resulting
-                                                image display. If necessary, the image is scaled to
-                                                the specified size. <ph
-                                                  conref="#conref-attribute/height-width-units"/> If
-                                                a width value is specified and no height value is
-                                                specified, the height will be scaled by the same
-                                                factor as the width. <ph
+                                                image display. If necessary, the image <term
+                                                  rev="terminology" outputclass="RFC-2119"
+                                                  >SHOULD</term> be scaled to the specified size.
+                                                  <ph conref="#conref-attribute/height-width-units"
+                                                /> If a width value is specified and no height value
+                                                is specified, the height <term rev="terminology"
+                                                  outputclass="RFC-2119">SHOULD</term> be scaled by
+                                                the same factor as the width. <ph
                                                   conref="#conref-attribute/height-width-warning"/>
                                                 <ph conref="#conref-attribute/define-NMTOKEN"/></dd>
                                 </dlentry>
@@ -960,13 +965,14 @@ of map.-->
                                 </dlentry>
                                 <dlentry id="image-scale">
                                         <dt><xmlatt>scale</xmlatt></dt>
-                                        <dd>Specifies a percentage by which to scale the image in
-                                                the absence of any specified image height or width;
-                                                a value of 100 implies that the image should be
-                                                presented at its intrinsic size. If a value has been
-                                                specified for this image's <xmlatt>height</xmlatt>
-                                                or <xmlatt>width</xmlatt> attribute (or both), the
-                                                  <xmlatt>scale</xmlatt> attribute is ignored. <ph
+                                        <dd>Specifies a percentage as an unsigned integer by which
+                                                to scale the image in the absence of any specified
+                                                image height or width; a value of 100 implies that
+                                                the image should be presented at its intrinsic size.
+                                                If a value has been specified for this image's
+                                                  <xmlatt>height</xmlatt> or <xmlatt>width</xmlatt>
+                                                attribute (or both), the <xmlatt>scale</xmlatt>
+                                                attribute is ignored. <ph
                                                   conref="#conref-attribute/define-NMTOKEN"/><p>It
                                                   is an error if the value of this attribute is not
                                                   an unsigned integer. In this case, the
@@ -977,8 +983,9 @@ of map.-->
                                 </dlentry>
                                 <dlentry id="image-scalefit">
                                         <dt><xmlatt>scalefit</xmlatt></dt>
-                                        <dd>Allow an image to be scaled up or down to fit within available
-                                                space. Allowable values are yes, no, and <xref
+                                        <dd>Allow an image to be scaled up or down to fit within
+                                                available space. Allowable values are yes, no, and
+                                                  <xref
                                                   href="../langRef/attributes/ditauseconreftarget.dita"
                                                   >-dita-use-conref-target</xref>. If, for a given
                                                 image, any one of <xmlatt>height</xmlatt>,
@@ -991,7 +998,7 @@ of map.-->
                                                 dimensions) so that the graphic will just fit within
                                                 the available height or width (whichever is more
                                                 constraining). <p>The available width would be the
-                                                  prevailing column (or table cell) width--that is,
+                                                  prevailing column (or table cell) width - that is,
                                                   the width a paragraph of text would have if the
                                                   graphic were a paragraph instead. The available
                                                   height is implementation dependent, but if
