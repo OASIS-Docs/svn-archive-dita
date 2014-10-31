@@ -20,6 +20,7 @@
 
   <!--<xsl:param name="appendix-directory" select="'contentmodels/'"/>-->
   <xsl:param name="appendix-prefix" select="'cm'"/>
+  <xsl:param name="key-prefix" select="'cmod'"/>
 
   <xsl:param name="alpha" select="'a b c d e f g h i j k l m n o p q r s t u v w x y z'"/>
 
@@ -326,7 +327,7 @@
         <topicref href="{$appendix-prefix}{$package-shortname}.dita" keys="cm">
           <xsl:for-each select="tokenize($alpha,' ')">
             <xsl:if test="$elements//element[starts-with(@name,current())]">
-              <topicref href="{$appendix-prefix}{$package-shortname}{.}.dita" keys="cm{.}"/>
+              <topicref href="{$appendix-prefix}{$package-shortname}{.}.dita" keys="{$key-prefix}{.}"/>
             </xsl:if>
           </xsl:for-each>
         </topicref>
@@ -351,7 +352,7 @@
               <section id="contains" otherprops="contains containedby">
                 <title>Content models</title>
                 <p>See <xref
-                    keyref="cm{$firstletter}/{@name}" type="reference">appendix<desc/></xref> for information about this element in OASIS document type shells.</p>
+                    keyref="{$key-prefix}{$firstletter}/{@name}" type="reference">appendix<desc/></xref> for information about this element in OASIS document type shells.</p>
               </section>
             </refbody>
           </reference>
