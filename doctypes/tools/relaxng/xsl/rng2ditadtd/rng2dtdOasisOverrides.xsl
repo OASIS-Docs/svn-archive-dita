@@ -47,4 +47,33 @@
     />                            
   </xsl:template>
   
+  <!-- no-topic-nesting needs to be a special case. IBM tooling does not handle
+       entity declarations with empty replacement text.
+    -->
+  <xsl:template match="rng:define[@name = 'no-topic-nesting.element'][rng:element]" mode="element-decls" priority="100">
+    <xsl:param name="doDebug" as="xs:boolean" tunnel="yes" select="false()"/>
+    
+    <xsl:message> + [DEBUG] no-topic-nesting rng:define: <xsl:value-of select="name(.), @name"/></xsl:message>
+    
+    <xsl:if test="$doDebug">
+      <xsl:message> + [DEBUG] mode: element-decls: element-defining define, name="<xsl:value-of select="@name"/>"</xsl:message>
+    </xsl:if> 
+    <xsl:call-template name="no-topic-nesting-elementdecl"/>    
+  </xsl:template>
+  
+  <xsl:template name="no-topic-nesting-elementdecl"
+    match="rng:element[@name = 'no-topic-nesting']" priority="100" mode="element-decls">
+    <xsl:param name="doDebug" as="xs:boolean" tunnel="yes" select="false()"/>
+
+    <xsl:message> + [DEBUG] no-topic-nesting-elementdecl: <xsl:value-of select="name(.), @name"/></xsl:message>
+
+    <xsl:text>
+&lt;!--                    LONG NAME: No Topic nesting                -->
+&lt;!ELEMENT no-topic-nesting EMPTY >
+
+    </xsl:text>
+    
+  </xsl:template>
+
+  
 </xsl:stylesheet>

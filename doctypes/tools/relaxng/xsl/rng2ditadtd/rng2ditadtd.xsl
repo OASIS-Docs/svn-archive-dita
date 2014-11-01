@@ -194,7 +194,7 @@
         <xsl:sequence select="."/><!-- Select first member of each group -->
       </xsl:for-each-group>
     </xsl:variable>
-    <xsl:if test="$doDebug or true()">
+    <xsl:if test="$doDebug">
       <xsl:message> + [DEBUG] getReferencedModules: $modulesToProcess="<xsl:value-of select="for $mod in $modulesToProcess return rngfunc:getModuleShortName($mod/*)"/>"</xsl:message>      
     </xsl:if>
     
