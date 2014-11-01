@@ -288,9 +288,6 @@
                type
                           CDATA
                                     #IMPLIED
-               cascade
-                          CDATA
-                                    #IMPLIED
                scope
                           (external |
                            local |
@@ -427,9 +424,6 @@
                           CDATA
                                     #IMPLIED
                type
-                          CDATA
-                                    #IMPLIED
-               cascade
                           CDATA
                                     #IMPLIED
                scope
@@ -686,9 +680,6 @@
                type
                           CDATA
                                     #IMPLIED
-               cascade
-                          CDATA
-                                    #IMPLIED
                scope
                           (external |
                            local |
@@ -849,9 +840,6 @@
                           CDATA
                                     #IMPLIED
                type
-                          CDATA
-                                    #IMPLIED
-               cascade
                           CDATA
                                     #IMPLIED
                scope
