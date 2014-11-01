@@ -1,8 +1,10 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <?xml-model href="../../../checkShell.sch" schematypens="http://purl.oclc.org/dsdl/schematron"?>
-<grammar xmlns="http://relaxng.org/ns/structure/1.0" xmlns:dita="http://dita.oasis-open.org/architecture/2005/" xmlns:a="http://relaxng.org/ns/compatibility/annotations/1.0">
+<grammar xmlns="http://relaxng.org/ns/structure/1.0"
+         xmlns:dita="http://dita.oasis-open.org/architecture/2005/"
+         xmlns:a="http://relaxng.org/ns/compatibility/annotations/1.0">
   <moduleDesc xmlns="http://dita.oasis-open.org/architecture/2005/">
-    <moduleTitle/>DITA Machinery Task Shell
+      <moduleTitle/>DITA Machinery Task Shell
     <headerComment xml:space="preserve">
 =============================================================
                    HEADER                                    
@@ -39,84 +41,85 @@ ORIGINAL CREATION DATE:
  UPDATES:                                                    
 =============================================================
 </headerComment>
-    <moduleMetadata>
-      <moduleType>topicshell</moduleType>
-      <moduleShortName>Machinery Task</moduleShortName>
-      <shellPublicIds>
-        <dtdShell>-//OASIS//DTD DITA<var presep=" " name="ditaver"/> Machinery Task//EN</dtdShell>
-        <rncShell>urn:oasis:names:tc:dita:rnc:machinerytask.rnc<var presep=":" name="ditaver"/></rncShell>
-        <rngShell>urn:oasis:names:tc:dita:rng:machinerytask.rng<var presep=":" name="ditaver"/></rngShell>
-        <xsdShell>urn:oasis:names:tc:dita:xsd:machinerytask.xsd<var presep=":" name="ditaver"/></xsdShell>
-      </shellPublicIds>
-    </moduleMetadata>
+      <moduleMetadata>
+         <moduleType>topicshell</moduleType>
+         <moduleShortName>Machinery Task</moduleShortName>
+         <shellPublicIds>
+            <dtdShell>-//OASIS//DTD DITA<var presep=" " name="ditaver"/> Machinery Task//EN</dtdShell>
+            <rncShell>urn:oasis:names:tc:dita:rnc:machinerytask.rnc<var presep=":" name="ditaver"/></rncShell>
+            <rngShell>urn:oasis:names:tc:dita:rng:machinerytask.rng<var presep=":" name="ditaver"/></rngShell>
+            <xsdShell>urn:oasis:names:tc:dita:xsd:machinerytask.xsd<var presep=":" name="ditaver"/></xsdShell>
+         </shellPublicIds>
+      </moduleMetadata>
   </moduleDesc>
   <div>
-    <a:documentation>ROOT ELEMENT DECLARATION</a:documentation>
-    <start>
-      <ref name="task.element"/>
-    </start>
+      <a:documentation>ROOT ELEMENT DECLARATION</a:documentation>
+      <start>
+         <ref name="task.element"/>
+      </start>
   </div>
   <div>
-    <a:documentation>DOMAINS ATTRIBUTE</a:documentation>
-    <define name="domains-att" combine="interleave">
-      <optional>
-        <attribute name="domains" a:defaultValue="
-          (topic task) 
-          (topic task taskreq-d) 
-          (topic hazard-d) 
-          (topic hi-d) 
-          (topic indexing-d) 
-          (topic ui-d)
-          (topic ut-d) 
-        "/>
-      </optional>
-    </define>
-
-  </div>
-  <div>
-    <a:documentation>CONTENT CONSTRAINT INTEGRATION</a:documentation>
-
-    <include href="machineryTaskbodyConstraintMod.rng">
-      <define name="task-info-types">
-        <ref name="task.element"/>
+      <a:documentation>DOMAINS ATTRIBUTE</a:documentation>
+      <define name="domains-att" combine="interleave">
+         <optional>
+            <attribute name="domains"
+                       a:defaultValue="(topic hazard-d)
+                         (topic hi-d)
+                         (topic indexing-d)
+                         (topic task taskreq-d)
+                         (topic task)
+                         (topic task+taskreq-d machineryTaskbody-c)
+                         (topic topic)
+                         (topic ui-d)
+                         (topic ut-d)"/>
+         </optional>
       </define>
-    </include>
 
   </div>
   <div>
-    <a:documentation>MODULE INCLUSIONS</a:documentation>
+      <a:documentation>CONTENT CONSTRAINT INTEGRATION</a:documentation>
+
+      <include href="machineryTaskbodyConstraintMod.rng">
+         <define name="task-info-types">
+            <ref name="task.element"/>
+         </define>
+      </include>
+
+  </div>
+  <div>
+      <a:documentation>MODULE INCLUSIONS</a:documentation>
 
     
-    <include href="../../base/rng/topicMod.rng"/>
-    <include href="../../technicalContent/rng/taskreqDomainMod.rng"/>
-    <include href="../../base/rng/hazardstatementDomainMod.rng"/>
-    <include href="../../base/rng/highlightDomainMod.rng"/>
-    <include href="../../base/rng/utilitiesDomainMod.rng"/>
-    <include href="../../base/rng/indexingDomainMod.rng"/>
-    <include href="../../technicalContent/rng/uiDomainMod.rng"/>
+      <include href="../../base/rng/topicMod.rng"/>
+      <include href="../../technicalContent/rng/taskreqDomainMod.rng"/>
+      <include href="../../base/rng/hazardstatementDomainMod.rng"/>
+      <include href="../../base/rng/highlightDomainMod.rng"/>
+      <include href="../../base/rng/utilitiesDomainMod.rng"/>
+      <include href="../../base/rng/indexingDomainMod.rng"/>
+      <include href="../../technicalContent/rng/uiDomainMod.rng"/>
   </div>
   <div>
-    <a:documentation>ID-DEFINING-ELEMENT OVERRIDES</a:documentation>
-    <define name="any">
-      <zeroOrMore>
-        <choice>
-          <ref name="task.element"/>
-          <element>
-            <anyName>
-              <except>
-                <name>task</name>
-              </except>
-            </anyName>
-            <zeroOrMore>
-              <attribute>
-                <anyName/>
-              </attribute>
-            </zeroOrMore>
-            <ref name="any"/>
-          </element>
-          <text/>
-        </choice>
-      </zeroOrMore>
-    </define>
+      <a:documentation>ID-DEFINING-ELEMENT OVERRIDES</a:documentation>
+      <define name="any">
+         <zeroOrMore>
+            <choice>
+               <ref name="task.element"/>
+               <element>
+                  <anyName>
+                     <except>
+                        <name>task</name>
+                     </except>
+                  </anyName>
+                  <zeroOrMore>
+                     <attribute>
+                        <anyName/>
+                     </attribute>
+                  </zeroOrMore>
+                  <ref name="any"/>
+               </element>
+               <text/>
+            </choice>
+         </zeroOrMore>
+      </define>
   </div>
 </grammar>

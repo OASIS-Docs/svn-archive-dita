@@ -42,8 +42,7 @@
   <xsl:template mode="generateDomainsContributionEntityReference" priority="10"
     match="rng:grammar[rngfunc:getModuleShortName(.) = 'strictTaskbody']">
     <xsl:value-of
-      select="concat(str:indent(27), 
-      '&amp;', 'taskbody', '-constraints', ';', '&#x0a;')"
+      select="concat('&amp;', 'taskbody', '-constraints', ';', '&#x0a;')"
     />                            
   </xsl:template>
   

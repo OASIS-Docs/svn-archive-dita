@@ -14,10 +14,13 @@ declare function local:getDomainsContributions($e as element()) as xs:string* {
         return $contrib
 };
 
-declare function local:getDomainsContribution($import as element(rng:include)) as xs:string? {
+declare function local:getDomainsContribution($import as element(rng:include)) as xs:string* {
     let $refUri := resolve-uri($import/@href, base-uri(root($import)))
     let $doc := doc($refUri)
-    return string($doc//dita:domainsContribution)   
+    let $contribs := (string($doc//dita:domainsContribution), local:getDomainsContributions($doc/*)) 
+    return if (normalize-space(string-join($contribs, '')) = '')
+              then ()
+              else $contribs   
 };
 
 declare updating function local:updateDomains($e as element(rng:grammar)) {

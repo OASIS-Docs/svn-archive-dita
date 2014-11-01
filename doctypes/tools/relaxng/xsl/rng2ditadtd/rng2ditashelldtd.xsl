@@ -437,42 +437,23 @@
 &lt;!--                    DOMAINS ATTRIBUTE OVERRIDE                 -->
 &lt;!-- ============================================================= -->
 </xsl:text>
-        <xsl:variable name="domainModules" as="element()*">
-          <xsl:for-each select=".//rng:include">
-            <xsl:variable name="module" select="document(@href,.)"/>
-            <xsl:if test="
-               rngfunc:isElementDomain($module) or 
-               rngfunc:isAttributeDomain($module)  or
-               (rngfunc:isTypeModule($module) and 
-                not(rngfunc:getModuleShortName($module/*) = ('topic', 'map')))">
-              <xsl:sequence select="$module/*"/>
-            </xsl:if>              
-          </xsl:for-each>
-        </xsl:variable>
-        <xsl:variable name="constraintModules" as="element()*">
-          <xsl:for-each select=".//rng:include">
-            <xsl:variable name="module" select="document(@href,.)"/>
-            <xsl:if test="rngfunc:getModuleType($module/*) = ('constraint')">
-              <xsl:sequence select="$module/*"/>
-            </xsl:if>
-          </xsl:for-each>
-        </xsl:variable>
+        <xsl:variable name="includedModules" as="element(rng:grammar)*"
+          select="local:getIncludedModules(., true())"
+        />
         
         <xsl:text>&#x0a;&lt;!ENTITY included-domains&#x0a;</xsl:text>
         <xsl:value-of select="str:indent(26)"/>
         <xsl:text>"</xsl:text>
-          <xsl:for-each select="$domainModules">
-            <xsl:variable name="attRef" as="xs:string"
-              select="concat('&amp;', normalize-space(rngfunc:getModuleShortName(.)), '-att', ';', '&#x0a;')"
-            />
+          <xsl:for-each select="$includedModules[not(rngfunc:getModuleType(.) = 'constraint')]">
             <xsl:if test="position() > 1">
               <xsl:value-of select="str:indent(27)"/>
             </xsl:if>
-            <xsl:value-of select="$attRef"/>
-          </xsl:for-each>
-          <xsl:for-each select="$constraintModules">
             <xsl:apply-templates select="." mode="generateDomainsContributionEntityReference"/>
           </xsl:for-each>
+        <xsl:for-each select="$includedModules[rngfunc:getModuleType(.) = 'constraint']">
+          <xsl:value-of select="str:indent(27)"/>
+          <xsl:apply-templates select="." mode="generateDomainsContributionEntityReference"/>
+        </xsl:for-each>
         <xsl:text>  "&#x0a;>&#x0a;</xsl:text>
 
 <xsl:text>
@@ -620,9 +601,17 @@
   </xsl:template>
   
   <xsl:template mode="generateDomainsContributionEntityReference" match="rng:grammar">
+    <xsl:variable name="attRef" as="xs:string"
+      select="concat('&amp;', normalize-space(rngfunc:getModuleShortName(.)), '-att', ';', '&#x0a;')"
+    />
+    <xsl:sequence select="$attRef"/>
+  </xsl:template>
+  
+  <xsl:template mode="generateDomainsContributionEntityReference" priority="5"
+    match="rng:grammar[rngfunc:isConstraintModule(root(.))]" 
+    >
     <xsl:value-of
-      select="concat(str:indent(27), 
-      '&amp;', normalize-space(rngfunc:getModuleShortName(.)), '-constraints', ';', '&#x0a;')"
+      select="concat('&amp;', normalize-space(rngfunc:getModuleShortName(.)), '-constraints', ';', '&#x0a;')"
     />                            
   </xsl:template>
 
@@ -883,6 +872,33 @@
       </xsl:choose>
     </xsl:if>
   </xsl:template>
+  
+  <xsl:function name="local:getIncludedModules" as="element(rng:grammar)*">
+    <xsl:param name="grammar" as="element(rng:grammar)"/>
+    <xsl:sequence select="local:getIncludedModules($grammar, false())"/>
+  </xsl:function>
+  
+  <xsl:function name="local:getIncludedModules" as="element(rng:grammar)*">
+    <xsl:param name="grammar" as="element(rng:grammar)"/>
+    <xsl:param name="doDebug" as="xs:boolean"/>
+    
+    <xsl:variable name="result" as="element()*">
+      <xsl:for-each select="$grammar//rng:include">
+        <xsl:variable name="module" select="document(@href,.)"/>
+        <xsl:if test="
+          rngfunc:isElementDomain($module) or 
+          rngfunc:isAttributeDomain($module)  or
+          rngfunc:isConstraintModule($module)  or
+          (rngfunc:isTypeModule($module) and 
+          not(rngfunc:getModuleShortName($module/*) = ('topic', 'map')))">
+          <xsl:sequence select="$module/*"/>
+        </xsl:if>
+        <xsl:sequence  select="local:getIncludedModules($module/*)"/>
+      </xsl:for-each>
+    </xsl:variable>
+    <xsl:sequence select="$result"/>
+    
+  </xsl:function>
 
   <xsl:template match="*" mode="dtdFile">
     <xsl:param name="doDebug" as="xs:boolean" tunnel="yes" select="false()"/>

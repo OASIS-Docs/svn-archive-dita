@@ -3,7 +3,7 @@
 <grammar xmlns="http://relaxng.org/ns/structure/1.0" xmlns:dita="http://dita.oasis-open.org/architecture/2005/" xmlns:a="http://relaxng.org/ns/compatibility/annotations/1.0">
   <moduleDesc xmlns="http://dita.oasis-open.org/architecture/2005/">
     <moduleTitle>DITA BASE</moduleTitle>
-    <headerComment xml:space="preserve"><![CDATA[
+    <headerComment xml:space="preserve">
 =============================================================
                    HEADER                                    
 =============================================================
@@ -42,15 +42,15 @@ ORIGINAL CREATION DATE:
    2005.11.15 RDA: Updated these comments to match template  
    2006.06.07 RDA: Added indexing domain                     
    2006.06.21 RDA: Added props attribute extensions          
-   2008.01.25 RDA: Added xml:lang, DITAArchVersion to <dita> 
+   2008.01.25 RDA: Added xml:lang, DITAArchVersion to &lt;dita&gt;
    2008.02.01 RDA: Added references to topic ENT files       
    2008.02.12 RDA: Modify imbeds to use specific 1.2 version 
    2008.04.15 RDA: Added hazard domain                       
    2009.11.10 RDA: Added taskbody constraint                 
    2009.11.10 RDA: Added glossgroup                          
 =============================================================
-]]>
-  </headerComment>
+
+</headerComment>
     <moduleMetadata>
       <moduleType>topicshell</moduleType>
       <moduleShortName>ditabase</moduleShortName>
@@ -74,28 +74,28 @@ ORIGINAL CREATION DATE:
     <define name="domains-att" combine="interleave">
       <optional>
         <attribute name="domains"
-          a:defaultValue="
-          (topic task strictTaskbody-c) 
-          (topic task) 
-        (topic concept) 
-        (topic reference) 
-        (topic concept glossentry) 
-        (topic concept glossgroup) 
-        (topic hi-d) 
-        (topic ut-d)
-        (topic indexing-d) 
-        (topic hazard-d) 
-        (topic abbrev-d) 
-        (topic ui-d) 
-        (topic pr-d) 
-        (topic sw-d)"
+          a:defaultValue="(topic abbrev-d)
+                         (topic concept glossentry)
+                         (topic concept glossgroup)
+                         (topic concept)
+                         (topic hazard-d)
+                         (topic hi-d)
+                         (topic indexing-d)
+                         (topic pr-d)
+                         (topic reference)
+                         (topic sw-d)
+                         (topic task strictTaskbody-c)
+                         (topic task)
+                         (topic topic)
+                         (topic ui-d)
+                         (topic ut-d)"
         />
       </optional>
     </define>
 
   </div>
   <div>
-    <include href="strictTaskbodyConstraintMod.rng"></include>
+    <include href="strictTaskbodyConstraintMod.rng"/>
 
   </div>
   <div>
@@ -110,7 +110,7 @@ ORIGINAL CREATION DATE:
           <ref name="glossentry.element"/>
           <ref name="glossgroup.element"/>
         </choice>
-      </define>      
+      </define>
     </include>
     <include href="conceptMod.rng"/>
     <include href="referenceMod.rng"/>
@@ -128,16 +128,16 @@ ORIGINAL CREATION DATE:
     <include href="softwareDomainMod.rng"/>
     <include href="uiDomainMod.rng"/>
     <include href="../../base/rng/utilitiesDomainMod.rng"/>
-    
+
 
   </div>
   <div>
     <a:documentation> Define a containment for topics for editor support </a:documentation>
     <define name="dita.element">
       <element name="dita">
-        <a:documentation>The &lt;dita> element provides a top-level container for multiple topics when you create documents using the ditabase document type. The &lt;dita> element lets you create any
-          sequence of concept, task, and reference topics, and the ditabase document type lets you further nest these topic types inside each other. The &lt;dita> element has no particular output
-          implications; it simply allows you to create multiple topics of different types at the same level in a single document. Category: Ditabase document type</a:documentation>
+        <a:documentation>The &lt;dita&gt; element provides a top-level container for multiple topics when you create documents using the ditabase document type. The &lt;dita&gt; element lets you
+          create any sequence of concept, task, and reference topics, and the ditabase document type lets you further nest these topic types inside each other. The &lt;dita&gt; element has no
+          particular output implications; it simply allows you to create multiple topics of different types at the same level in a single document. Category: Ditabase document type</a:documentation>
         <ref name="dita.attlist"/>
         <oneOrMore>
           <ref name="info-types"/>
