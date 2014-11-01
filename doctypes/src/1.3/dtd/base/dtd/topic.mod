@@ -403,18 +403,11 @@
 <!ATTLIST  bodydiv %bodydiv.attributes;>
 
 
+
 <!--                    LONG NAME: No Topic nesting                -->
-<!ENTITY % no-topic-nesting.content
-                       "EMPTY"
->
-<!ENTITY % no-topic-nesting.attributes
-              ""
->
-<!ELEMENT  no-topic-nesting %no-topic-nesting.content;>
-<!ATTLIST  no-topic-nesting %no-topic-nesting.attributes;>
+<!ELEMENT no-topic-nesting EMPTY >
 
-
-<!--                    LONG NAME: Section                         -->
+    <!--                    LONG NAME: Section                         -->
 <!ENTITY % section.content
                        "(%section.cnt;)*"
 >
