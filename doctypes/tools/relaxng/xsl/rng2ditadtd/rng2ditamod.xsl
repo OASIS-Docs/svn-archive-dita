@@ -537,7 +537,7 @@
          Note that the .content and .attributes handling is driven from within the rng:element
     -->
     <xsl:param name="doDebug" as="xs:boolean" tunnel="yes" select="false()"/>
-    <xsl:param name="domainPfx" tunnel="yes" as="xs:string" />
+    <xsl:param name="domainPfx" tunnel="yes" as="xs:string" /><!-- FIXME: I think domainPfx is no longer useful. -->
 <!--    <xsl:message> + [DEBUG] mode: element-decls: rng:define name="<xsl:value-of select="@name"/>"</xsl:message>-->
     <xsl:choose>
       <xsl:when test="$domainPfx and not($domainPfx='') and starts-with(@name, $domainPfx)">

@@ -412,24 +412,9 @@
 &lt;!-- ============================================================= -->
 </xsl:text>
           <!-- WEK: For now just hard-coding this because it is invariant. -->
-          <xsl:text><![CDATA[
-<!ELEMENT dita          (%info-types;)+                              >  
-<!ATTLIST dita 
-   xml:lang
-      CDATA 
-               #IMPLIED
-   dir
-      (lro |
-       ltr |
-       rlo |
-       rtl)
-               #IMPLIED
-   translate
-      (yes |
-       no)
-               #IMPLIED
->
-]]></xsl:text>
+          <xsl:call-template name="handle-ditaelem-element-decl">
+            <xsl:with-param name="doDebug" as="xs:boolean" tunnel="yes" select="$doDebug"/>
+          </xsl:call-template>
         </xsl:if>
 
 <xsl:text>
@@ -590,6 +575,11 @@
       </xsl:apply-templates>
     </xsl:if>
     
+    <xsl:if test="$rootElement = 'dita'">
+      <xsl:call-template name="handle-ditaelem-attlist-decl">
+        <xsl:with-param name="doDebug" as="xs:boolean" tunnel="yes" select="$doDebug"/>
+      </xsl:call-template>
+    </xsl:if>  
     
     <xsl:text>
 &lt;!-- ================= End of </xsl:text>
@@ -613,6 +603,47 @@
     <xsl:value-of
       select="concat('&amp;', normalize-space(rngfunc:getModuleShortName(.)), '-constraints', ';', '&#x0a;')"
     />                            
+  </xsl:template>
+  
+  <xsl:template name="handle-ditaelem-element-decl">
+    <xsl:param name="doDebug" as="xs:boolean" tunnel="yes" select="false()"/>
+    <!-- Context is the grammar for the shell. -->
+    
+    <!-- The <dita> element is a special case but the actual declarations are normal -->
+    <xsl:text><![CDATA[
+<!ELEMENT dita          (%info-types;)+                              >  
+]]></xsl:text>
+    <!-- NOTE: The attribute list declaration goes at the end of the
+               shell so that all the entity references will resolve.
+      -->
+  </xsl:template>
+  
+  <xsl:template name="handle-ditaelem-attlist-decl">
+    <xsl:param name="doDebug" as="xs:boolean" tunnel="yes" select="false()"/>
+
+    <xsl:variable name="ditaAttlistDecl" as="element()*" 
+      select=".//rng:define[@name = 'dita.attlist']"/>
+    <xsl:variable name="indent" as="xs:integer" select="14"/>
+    <xsl:text>
+&lt;!ATTLIST dita&#x0a;</xsl:text>
+    <xsl:if test="$ditaVersion = '1.3'">
+      <xsl:value-of select="str:indent($indent)"/><xsl:text>domains 
+                        CDATA                            
+                                  "&amp;included-domains;"&#x0a;</xsl:text>    
+    </xsl:if>
+    <xsl:value-of select="str:indent($indent)"/>
+    <xsl:apply-templates mode="element-decls" select="$ditaAttlistDecl/*">
+      <xsl:with-param name="indent" 
+        select="$indent" 
+        as="xs:integer" 
+        tunnel="yes"
+      />
+      <xsl:with-param name="isAttSet" as="xs:boolean" select="true()" tunnel="yes"/>
+      <xsl:with-param name="tagname" tunnel="yes" as="xs:string"   select="'dita'"/>     
+      <xsl:with-param name="domainPfx" as="xs:string" tunnel="yes" select="''"/>
+    </xsl:apply-templates>
+    <xsl:text>&#x0a;&gt;&#x0a;</xsl:text>    
+        
   </xsl:template>
 
   <xsl:template match="rng:include" mode="dtdRedirect">
