@@ -1405,9 +1405,7 @@
                outputclass
                           CDATA
                                     #IMPLIED
-               longdescre
-                          CDATA
-                                    #IMPLIED"
+               longdescre CDATA     #IMPLIED"
 >
 <!ELEMENT  object %object.content;>
 <!ATTLIST  object %object.attributes;>

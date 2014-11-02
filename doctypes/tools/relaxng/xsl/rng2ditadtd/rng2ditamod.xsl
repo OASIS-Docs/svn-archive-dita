@@ -619,6 +619,11 @@
       <xsl:with-param name="isAttSet" as="xs:boolean" select="$isAttSet" tunnel="yes"/>
       <xsl:with-param name="tagname" tunnel="yes" as="xs:string"   select="@name"/>     
     </xsl:apply-templates>
+    <!-- Special case for @longdescre on object element: -->
+    <xsl:if test="@name = 'object.attributes'">
+      <xsl:text>&#x0a;</xsl:text><xsl:value-of select="str:indent($indent + 1)"/>
+      <xsl:text>longdescre CDATA     #IMPLIED</xsl:text>
+    </xsl:if>
     <xsl:if test="$addparen">
       <xsl:text>)</xsl:text>
     </xsl:if>
