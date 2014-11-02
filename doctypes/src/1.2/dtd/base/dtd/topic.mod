@@ -531,9 +531,9 @@
                           (choice |
                            family |
                            sequence |
-                           tree |
                            unordered |
-                           -dita-use-conref-target)
+                           -dita-use-conref-target |
+                           tree)
                                     #IMPLIED
                duplicates
                           (no |
@@ -577,9 +577,9 @@
                           (choice |
                            family |
                            sequence |
-                           tree |
                            unordered |
-                           -dita-use-conref-target)
+                           -dita-use-conref-target |
+                           tree)
                                     #IMPLIED
                duplicates
                           (no |

@@ -242,5 +242,39 @@
     
   </xsl:template>
   
+  <!-- ==================================
+       Handle "tree" for @collection-type
+       on linklist and linkpool
+       ================================== -->
+  
+  <xsl:template match="rng:define[@name = ('linkpool.attributes', 'linklist.attributes')]//rng:attribute[@name = 'collection-type']/rng:choice"
+    mode="element-decls" 
+    priority="20"
+    >
+    <xsl:param name="doDebug" as="xs:boolean" tunnel="yes" select="false()"/>
+    <xsl:param name="indent" as="xs:integer" tunnel="yes"/>
+    
+    <xsl:message> + [DEBUG] tree override for collection-type</xsl:message>
+    
+    <xsl:if test="preceding-sibling::rng:* or 
+      parent::rng:*[not(self::rng:define)]/preceding-sibling::rng:*">
+      <xsl:value-of select="str:indent($indent)"/>
+    </xsl:if>
+    <xsl:text>(</xsl:text>
+    <xsl:for-each select="rng:*">
+      <xsl:if test="not(position()=1)">
+        <xsl:text> |&#x0a;</xsl:text>
+      </xsl:if>
+      <xsl:apply-templates select="." mode="#current" >
+        <xsl:with-param name="indent" as="xs:integer" tunnel="yes" 
+          select="$indent"/>
+      </xsl:apply-templates>
+    </xsl:for-each>
+    <!-- Add option "tree" per TC decision to maintain "tree" only in DTDs -->
+    <xsl:text> |&#x0a;</xsl:text>
+    <xsl:value-of select="str:indent($indent)"/><xsl:text>tree</xsl:text>
+    <xsl:text>)</xsl:text>
+  </xsl:template>
+  
   
 </xsl:stylesheet>
