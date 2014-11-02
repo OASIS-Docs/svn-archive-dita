@@ -131,7 +131,9 @@
   <define name="moduleDesc.content">
     <group>
       <ref name="moduleTitle"/>
-      <ref name="headerComment"/>
+      <oneOrMore>
+        <ref name="headerComment"/>
+      </oneOrMore>
       <ref name="moduleMetadata"/>
     </group>
   </define>
@@ -171,6 +173,17 @@
     <text/>
   </define>
   <define name="headerComment.attributes">
+    <optional>
+      <attribute name="fileType">
+        <a:documentation>Specifies the type of file to which the comment applies. 
+        Values are the same as the tagnames of the file-type-specific public ID
+        elements, e.g., "dtdEnt", "xsdGrp", etc. If there are multiple headerComment
+        elements in a module, they should either all have a distinct value for
+        @fileType or all but the first. When generating files, if no type-specific
+        headerComment is found, the first headerComment element should be used.
+        </a:documentation>
+      </attribute>
+    </optional>
     <optional>
       <attribute name="xml:space" a:defaultValue="preserve"/>
     </optional>

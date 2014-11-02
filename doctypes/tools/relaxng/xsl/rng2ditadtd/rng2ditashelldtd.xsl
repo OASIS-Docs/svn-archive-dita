@@ -140,8 +140,11 @@
     
     <xsl:text>&lt;?xml version="1.0" encoding="UTF-8"?>&#x0a;</xsl:text>
 
-    <xsl:apply-templates select="dita:moduleDesc" mode="header-comment"/>
-
+    <xsl:apply-templates 
+      select="(dita:moduleDesc/dita:headerComment[@fileType='dtdShell'], dita:moduleDesc/dita:headerComment[1])[1]" 
+      mode="header-comment"
+    />
+    
     <xsl:choose>
       <xsl:when test="$shellType='mapshell'">
 <xsl:text>

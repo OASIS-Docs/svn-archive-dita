@@ -1,34 +1,41 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- ============================================================= -->
-<!--                    HEADER                                     -->
-<!-- ============================================================= -->
-<!--  MODULE:    DITA Glossary XSD Module                           -->
-<!--  VERSION:   1.2                                             -->
-<!--  DATE:      July 2007                                     -->
-<!--                                                               -->
-<!-- ============================================================= -->
+<!--=============================================================-->
+<!--                   HEADER                                    -->
+<!--=============================================================-->
+<!-- MODULE:    DITA Glossary XSD Module                          -->
+<!-- VERSION:   1.2                                              -->
+<!-- DATE:      July 2007                                        -->
+<!--                                                             -->
+<!--=============================================================-->
+<!--                                                             -->
+<!--                                                             -->
+<!--=============================================================-->
+<!--SYSTEM:     Darwin Information Typing Architecture (DITA)    -->
+<!--                                                             -->
+<!--PURPOSE:    Define elements and specialization attributes    -->
+<!--            for Glossary topics                              -->
+<!--ORIGINAL CREATION DATE:                                      -->
+<!--            July 2007                                        -->
+<!--                                                             -->
+<!--            (C) Copyright OASIS-Open.org 2007, 2009               -->
+<!--            All Rights Reserved.                             -->
+<!--=============================================================-->
+<xs:schema xmlns:ditaarch="http://dita.oasis-open.org/architecture/2005/"
+           xmlns:xs="http://www.w3.org/2001/XMLSchema">
+<!-- ==================== Import Section ======================= -->
+   <xs:import namespace="http://dita.oasis-open.org/architecture/2005/"
+              schemaLocation="../../base/xsd/ditaarch.xsd"/>
 
+   <xs:annotation>
+      <xs:appinfo>
+         <dita:domainsModule xmlns:dita="http://dita.oasis-open.org/architecture/2005/">(topic concept glossentry)</dita:domainsModule>
+      </xs:appinfo>
+   </xs:annotation>
 
-<!-- ============================================================= -->
-<!-- SYSTEM:     Darwin Information Typing Architecture (DITA)     -->
-<!--                                                               -->
-<!-- PURPOSE:    Define elements and specialization atttributes    -->
-<!--             for Glossary topics                               -->
-<!-- ORIGINAL CREATION DATE:                                       -->
-<!--             July 2007                                        -->
-<!--                                                               -->
-<!--             (C) Copyright OASIS-Open.org 2007, 2009                -->
-<!--             All Rights Reserved.                              -->
-<!-- ============================================================= -->
-
- <xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema" elementFormDefault="qualified" attributeFormDefault="unqualified" xmlns:ditaarch="http://dita.oasis-open.org/architecture/2005/">
-     <!-- ==================== Import Section ======================= -->
-   
-     <!-- NOTE: The glossaryMod.xsd file was misnamed in DITA 1.1. For DITA 1.2, it simply
-          redirects to the correctly-named glossentryMod.xsd file.
-       -->
-     <xs:include schemaLocation="glossentryMod.xsd"/>  
-   
-   
- </xs:schema>
- 
+   <xs:group name="glossary-info-types">
+      <xs:choice>
+         <xs:group ref="glossary"/>
+         <xs:group ref="info-types"/>
+      </xs:choice>
+   </xs:group>
+</xs:schema>

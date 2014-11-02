@@ -147,7 +147,10 @@
     </xsl:if>
     
     <!-- Generate the header comment -->
-    <xsl:apply-templates select="dita:moduleDesc" mode="header-comment">
+    <xsl:apply-templates 
+      select="(dita:moduleDesc/dita:headerComment[@fileType='xsdShell'], dita:moduleDesc/dita:headerComment[1])[1]" 
+      mode="header-comment"
+    >
       <xsl:with-param name="doDebug" as="xs:boolean" tunnel="yes" select="$doDebug"/>
     </xsl:apply-templates>
     

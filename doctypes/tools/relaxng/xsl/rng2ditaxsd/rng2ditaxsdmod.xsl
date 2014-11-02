@@ -46,7 +46,10 @@
   <xsl:template mode="groupFile" match="rng:grammar">
     <xsl:param name="doDebug" as="xs:boolean" tunnel="yes" select="false()"/>
     <xsl:message> + [INFO] === <xsl:value-of select="rngfunc:getModuleShortName(.)"/>: Generating Grp.xsd file...</xsl:message>
-    <xsl:apply-templates mode="header-comment" select=".">
+    <xsl:apply-templates 
+      select="(dita:moduleDesc/dita:headerComment[@fileType='xsdGrp'], dita:moduleDesc/dita:headerComment[1])[1]" 
+      mode="header-comment"
+      >
       <xsl:with-param name="doDebug" as="xs:boolean" tunnel="yes" select="$doDebug"/>
     </xsl:apply-templates>
     <xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema" >
@@ -62,7 +65,10 @@
     
     <xsl:message> + [INFO] === <xsl:value-of select="rngfunc:getModuleShortName(.)"/>: Generating Mod.xsd file...</xsl:message>
     
-    <xsl:apply-templates mode="header-comment" select=".">
+    <xsl:apply-templates 
+      select="(dita:moduleDesc/dita:headerComment[@fileType='xsdMod'], dita:moduleDesc/dita:headerComment[1])[1]" 
+      mode="header-comment"
+      >
       <xsl:with-param name="doDebug" as="xs:boolean" tunnel="yes" select="$doDebug"/>
     </xsl:apply-templates>
     <xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema">
