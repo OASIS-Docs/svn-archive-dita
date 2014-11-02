@@ -664,7 +664,7 @@
       select="concat('xsd', if ($fileType = 'grp') then 'Grp' else 'Mod')"
     />
     <xsl:variable name="publicId" 
-      select="rngfunc:getPublicId($context, $pubidTagname)" 
+      select="rngfunc:getPublicId($context, $pubidTagname, true())" 
     />
     
     <xsl:variable name="schemaLocation" as="xs:string"
@@ -690,7 +690,7 @@
           select="concat('xsd', $moduleType)"
         />
         <xsl:sequence  
-          select="rngfunc:getPublicId($moduleDoc/*, $pubidTagname)" 
+          select="rngfunc:getPublicId($moduleDoc/*, $pubidTagname, true())" 
         />            
       </xsl:when>
       <xsl:otherwise>

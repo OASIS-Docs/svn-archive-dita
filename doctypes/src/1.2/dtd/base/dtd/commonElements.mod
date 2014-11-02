@@ -1673,7 +1673,7 @@
 
 
 <!ENTITY % tblDecl-def
-  PUBLIC "-//OASIS//ELEMENTS DITA Exchange Table Model//EN"
+  PUBLIC "-//OASIS//ELEMENTS DITA 1.2 Exchange Table Model//EN"
          "tblDecl.mod"
 >%tblDecl-def;
 

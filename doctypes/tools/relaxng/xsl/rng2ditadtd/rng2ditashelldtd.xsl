@@ -658,7 +658,7 @@
     <xsl:variable name="dtdRedirect" select="substring-before(@href,'.rng')" />
     <xsl:variable name="dtdDoc" select="document(@href)" as="document-node()" />
     <xsl:variable name="dtdPublicId" 
-      select="rngfunc:getPublicId($dtdDoc/*, 'dtdMod')" />
+      select="rngfunc:getPublicId($dtdDoc/*, 'dtdMod', true())" />
     <xsl:text>&#x0a;&lt;!ENTITY % </xsl:text><xsl:value-of select="concat($dtdRedirect,'Dtd')" /> 
     <xsl:text>&#x0a;  PUBLIC "</xsl:text><xsl:value-of select="$dtdPublicId" /><xsl:text>" &#x0a;         "</xsl:text>
     <xsl:value-of select="concat($dtdRedirect,'.dtd')" />
@@ -744,7 +744,7 @@
       select="concat('dtd', if ($entityType = 'ent') then 'Ent' else 'Mod')"
     />
     <xsl:variable name="publicId" 
-      select="rngfunc:getPublicId(., $pubidTagname)" 
+      select="rngfunc:getPublicId(., $pubidTagname, true())" 
     />
     <xsl:variable name="entityName" as="xs:string"
       select="concat($shortName, $entityNameSuffix)"

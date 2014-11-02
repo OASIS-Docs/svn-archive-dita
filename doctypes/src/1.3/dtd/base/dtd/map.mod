@@ -244,13 +244,13 @@
 
 <!--           Content elements common to map and topic            -->
 <!ENTITY % commonElements-def
-  PUBLIC "-//OASIS//ELEMENTS DITA Common Elements//EN"
+  PUBLIC "-//OASIS//ELEMENTS DITA 1.3 Common Elements//EN"
          "commonElements.mod"
 >%commonElements-def;
 
 <!--                       MetaData Elements                       -->
 <!ENTITY % metaDecl-def
-  PUBLIC "-//OASIS//ELEMENTS DITA Metadata//EN"
+  PUBLIC "-//OASIS//ELEMENTS DITA 1.3 Metadata//EN"
          "metaDecl.mod"
 >%metaDecl-def;
       

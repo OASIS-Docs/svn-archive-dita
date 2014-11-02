@@ -65,12 +65,32 @@
   </xsl:function>
   
   <xsl:function name="rngfunc:getPublicId" as="xs:string">
+    <xsl:param name="rngGrammar" as="element(rng:grammar)"/>
+    <xsl:param name="idType" as="xs:string"/>
+    <xsl:sequence select="rngfunc:getPublicId($rngGrammar, $idType, false())"/>
+  </xsl:function>
+  
+  <xsl:function name="rngfunc:getPublicId" as="xs:string">
     <!-- Returns the public ID of the specified type -->
     <xsl:param name="rngGrammar" as="element(rng:grammar)"/>
     <xsl:param name="idType" as="xs:string"/>
-    <xsl:variable name="pubId" as="xs:string?"
-      select="$rngGrammar/dita:moduleDesc/dita:moduleMetadata/*/*[local-name(.) = $idType]"
-    />
+    <xsl:param name="isVersionSpecific" as="xs:boolean"/>
+    
+    <xsl:variable name="pubId" as="xs:string?">
+      <xsl:choose>
+        <xsl:when test="$isVersionSpecific">
+          <xsl:apply-templates mode="rngfunc:constructPublicId"
+            select="$rngGrammar/dita:moduleDesc/dita:moduleMetadata/*/*[local-name(.) = $idType]"
+            >
+            <xsl:with-param name="isVersionSpecific" as="xs:boolean" tunnel="yes" select="$isVersionSpecific"/>
+          </xsl:apply-templates>          
+        </xsl:when>
+        <xsl:otherwise>
+          <xsl:value-of select="$rngGrammar/dita:moduleDesc/dita:moduleMetadata/*/*[local-name(.) = $idType]"/>
+        </xsl:otherwise>
+      </xsl:choose>
+    </xsl:variable>
+    
     <xsl:choose>
       <xsl:when test="$pubId">
         <xsl:sequence select="$pubId"/>
@@ -81,6 +101,25 @@
       </xsl:otherwise>
     </xsl:choose>
   </xsl:function>
+  
+  <xsl:template mode="rngfunc:constructPublicId" match="*">
+    <xsl:variable name="rawValue">
+      <xsl:value-of>
+        <xsl:apply-templates mode="#current"/>
+      </xsl:value-of>
+    </xsl:variable>
+    <xsl:sequence select="normalize-space($rawValue)"/>
+  </xsl:template>
+  
+  <xsl:template mode="rngfunc:constructPublicId" match="text()">
+    <xsl:sequence select="."/>
+  </xsl:template>
+  
+  <xsl:template mode="rngfunc:constructPublicId" match="dita:var[@name='ditaver']" priority="10">
+    <xsl:variable name="presep" select="@presep" as="xs:string?"/>
+    <xsl:variable name="postsep" select="@postsep" as="xs:string?"/>
+    <xsl:value-of select="concat($presep, $ditaVersion, $postsep)"/>
+  </xsl:template>
   
   <xsl:function name="rngfunc:getModuleShortName" as="xs:string">
     <!-- Returns the short name of the specified type -->

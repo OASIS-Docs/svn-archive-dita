@@ -254,8 +254,6 @@
     <xsl:param name="doDebug" as="xs:boolean" tunnel="yes" select="false()"/>
     <xsl:param name="indent" as="xs:integer" tunnel="yes"/>
     
-    <xsl:message> + [DEBUG] tree override for collection-type</xsl:message>
-    
     <xsl:if test="preceding-sibling::rng:* or 
       parent::rng:*[not(self::rng:define)]/preceding-sibling::rng:*">
       <xsl:value-of select="str:indent($indent)"/>
