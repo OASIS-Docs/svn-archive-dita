@@ -143,9 +143,12 @@
          
       -->
     
-    <xsl:apply-templates mode="generate-parment-decl-from-define"
-      select="rng:define[ends-with(@name, 'info-types')]"
-    />
+    <xsl:if test="$moduleShortName != 'topic'">
+      <!-- For topic.mod, the info-types parameter entity is hard-coded in a different location -->
+      <xsl:apply-templates mode="generate-parment-decl-from-define"
+        select="rng:define[ends-with(@name, 'info-types')]"
+      />
+    </xsl:if>
     
     <xsl:choose>
       <xsl:when test="$moduleShortName = 'topic'">

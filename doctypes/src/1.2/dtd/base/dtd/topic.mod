@@ -159,12 +159,6 @@
 <!--                    ELEMENT DECLARATIONS                       -->
 <!-- ============================================================= -->
 
-<!ENTITY % topic-info-types
-              "%info-types;"
->
-<!ENTITY % info-types
-              "topic"
->
 <!ENTITY % abstract.cnt
               "#PCDATA |
                %basic.block; |
