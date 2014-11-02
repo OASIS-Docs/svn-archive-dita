@@ -91,7 +91,7 @@
 <!--                    LONG NAME: Module Description              -->
 <!ENTITY % moduleDesc.content
                        "(%moduleTitle;,
-                         %headerComment;,
+                         (%headerComment;)+,
                          %moduleMetadata;)"
 >
 <!ELEMENT  dita:moduleDesc %moduleDesc.content;>

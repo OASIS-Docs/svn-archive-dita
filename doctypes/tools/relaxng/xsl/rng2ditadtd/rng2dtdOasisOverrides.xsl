@@ -69,6 +69,178 @@
     </xsl:text>
     
   </xsl:template>
+  
+  <!-- ==========================
+       Glossary.dtd, .ent, .mod
+       ========================== -->
+  
+  <xsl:template mode="dtdFile" match="rng:grammar[rngfunc:getModuleShortName(.) = 'glossary']" priority="10">
+    <xsl:param name="doDebug" as="xs:boolean" tunnel="yes" select="false()"/>
+    <xsl:param name="dtdFilename" tunnel="yes" as="xs:string" />
+    <xsl:param name="dtdDir" tunnel="yes" as="xs:string" />
+    <xsl:param name="modulesToProcess" tunnel="yes" as="document-node()*" />
+    
 
+    <!-- Generate glossary.dtd shell -->
+
+    <xsl:message> + [INFO] === Generating DTD shell <xsl:value-of select="$dtdFilename" />...</xsl:message>
+    
+    <xsl:text>&lt;?xml version="1.0" encoding="UTF-8"?>&#x0a;</xsl:text>
+    
+    <xsl:variable name="headerComment" as="element()*"
+      select="(dita:moduleDesc/dita:headerComment[@fileType='dtdShell'], dita:moduleDesc/dita:headerComment[1])[1]"
+    />
+    
+    <xsl:apply-templates select="$headerComment" mode="header-comment"/>
+    
+    <!-- This is hard coded because it's invariant. -->
+    
+<xsl:text>
+&lt;!-- NOTE: The glossary.dtd file was misnamed in DITA 1.1. As of 
+     DITA 1.2, this file simply redirects to the correctly-named
+     file.
+  -->
+</xsl:text>    
+    
+    <xsl:choose>
+      <xsl:when test="$usePublicIDsInShell">
+<xsl:text>
+&lt;!ENTITY % glossentryDtd
+  PUBLIC "-//OASIS//DTD DITA Glossary Entry//EN" 
+         "glossentry.dtd"
+>%glossentryDtd;
+</xsl:text>        
+      </xsl:when>
+      <xsl:otherwise>
+        <xsl:text>
+&lt;!ENTITY % glossentryDtd
+  SYSTEM  "glossentry.dtd"
+>%glossentryDtd;
+</xsl:text>
+      </xsl:otherwise>
+    </xsl:choose>
+    
+
+    <xsl:text>
+&lt;!-- ================= End of </xsl:text>
+    <xsl:value-of select="rngfunc:getModuleTitle(.)"/>
+    <xsl:text> ================= --></xsl:text>
+    
+    <xsl:message> + [INFO] === DTD shell <xsl:value-of select="$dtdFilename" /> generated.</xsl:message>
+    
+  </xsl:template>
+
+  <xsl:template mode="entityFile" match="rng:grammar[rngfunc:getModuleShortName(.) = 'glossary']" priority="10">
+    <xsl:param name="doDebug" as="xs:boolean" tunnel="yes" select="false()"/>
+    <xsl:param name="dtdFilename" tunnel="yes" as="xs:string" />
+    <xsl:param name="dtdDir" tunnel="yes" as="xs:string" />
+    <xsl:param name="modulesToProcess" tunnel="yes" as="document-node()*" />
+    
+    
+    <!-- Generate glossary.ent file -->
+    
+    <xsl:if test="$doDebug"> 
+      <xsl:message> + [DEBUG] === entityFile: rng:grammar <xsl:value-of select="@origURI"/></xsl:message>
+    </xsl:if>    
+    
+    <xsl:text>&lt;?xml version="1.0" encoding="UTF-8"?>&#x0a;</xsl:text>
+    
+    <xsl:variable name="headerComment" as="element()*"
+      select="(dita:moduleDesc/dita:headerComment[@fileType='dtdEnt'], dita:moduleDesc/dita:headerComment[1])[1]"
+    />
+    
+    <xsl:apply-templates select="$headerComment" mode="header-comment"/>
+    
+    <!-- This is hard coded because it's invariant. -->
+    
+    <xsl:text>
+&lt;!-- NOTE: The glossary.ent file was misnamed in DITA 1.1. As of 
+     DITA 1.2, this file simply redirects to the correctly-named
+     file.
+  -->
+</xsl:text>    
+    
+    <xsl:choose>
+      <xsl:when test="$usePublicIDsInShell">
+        <xsl:text>
+&lt;!ENTITY % glossentryEnt
+  PUBLIC "-//OASIS//ENTITIES DITA Glossary Entry//EN" 
+         "glossentry.ent"
+>%glossentryEnt;
+</xsl:text>        
+      </xsl:when>
+      <xsl:otherwise>
+<xsl:text>        
+&lt;!ENTITY % glossentryEnt
+  SYSTEM  "glossentry.ent"
+>%glossentryEnt;
+</xsl:text>
+      </xsl:otherwise>
+    </xsl:choose>
+    
+    
+    <xsl:text>
+&lt;!-- ================= End of </xsl:text>
+    <xsl:value-of select="rngfunc:getModuleTitle(.)"/>
+    <xsl:text> ================= --></xsl:text>
+    
+  </xsl:template>
+  
+  <xsl:template mode="moduleFile" match="rng:grammar[rngfunc:getModuleShortName(.) = 'glossary']" priority="10">
+    <xsl:param name="doDebug" as="xs:boolean" tunnel="yes" select="false()"/>
+    <xsl:param name="dtdFilename" tunnel="yes" as="xs:string" />
+    <xsl:param name="dtdDir" tunnel="yes" as="xs:string" />
+    <xsl:param name="modulesToProcess" tunnel="yes" as="document-node()*" />
+    
+    
+    <!-- Generate glossary.mod file -->
+    
+    <xsl:if test="$doDebug"> 
+      <xsl:message> + [DEBUG] === moduleFile: rng:grammar <xsl:value-of select="@origURI"/></xsl:message>
+    </xsl:if>    
+    
+    <xsl:text>&lt;?xml version="1.0" encoding="UTF-8"?>&#x0a;</xsl:text>
+    
+    <xsl:variable name="headerComment" as="element()*"
+      select="(dita:moduleDesc/dita:headerComment[@fileType='dtdMod'], dita:moduleDesc/dita:headerComment[1])[1]"
+    />
+    
+    <xsl:apply-templates select="$headerComment" mode="header-comment"/>
+    
+    <!-- This is hard coded because it's invariant. -->
+    
+    <xsl:text>
+&lt;!-- NOTE: The glossary.mod file was misnamed in DITA 1.1. As of 
+     DITA 1.2, this file simply redirects to the correctly-named
+     file.
+  -->
+</xsl:text>    
+    
+    <xsl:choose>
+      <xsl:when test="$usePublicIDsInShell">
+        <xsl:text>
+&lt;!ENTITY % glossentryMod
+  PUBLIC "-//OASIS//ELEMENTS DITA Glossary Entry//EN" 
+         "glossentry.mod"
+>%glossentryMod;
+</xsl:text>        
+      </xsl:when>
+      <xsl:otherwise>
+        <xsl:text>        
+&lt;!ENTITY % glossentryMod
+  SYSTEM  "glossentry.mod"
+>%glossentryMod;
+</xsl:text>
+      </xsl:otherwise>
+    </xsl:choose>
+    
+    
+    <xsl:text>
+&lt;!-- ================= End of </xsl:text>
+    <xsl:value-of select="rngfunc:getModuleTitle(.)"/>
+    <xsl:text> ================= --></xsl:text>
+    
+  </xsl:template>
+  
   
 </xsl:stylesheet>

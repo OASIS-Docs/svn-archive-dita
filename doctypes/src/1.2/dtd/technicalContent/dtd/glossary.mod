@@ -4,20 +4,21 @@
 <!-- ============================================================= -->
 <!--  MODULE:    DITA Glossary                                     -->
 <!--  VERSION:   1.2                                               -->
-<!--  DATE:      September 2009                                    -->
+<!--  DATE:      November 2009                                     -->
 <!--                                                               -->
 <!-- ============================================================= -->
-
+<!--                                                               -->
 <!-- ============================================================= -->
 <!--                    PUBLIC DOCUMENT TYPE DEFINITION            -->
 <!--                    TYPICAL INVOCATION                         -->
 <!--                                                               -->
-<!--  Refer to this file by the following public identifier or an 
-      appropriate system identifier 
-PUBLIC "-//OASIS//ELEMENTS DITA Glossary//EN"
-      Delivered as file "glossary.mod"                             -->
+<!-- Refer to this file by the following public identifier or an   -->
+<!-- appropriate system identifier                                 -->
+<!-- PUBLIC "-//OASIS//ELEMENTS DITA Glossary//EN"                 -->
+<!--                                                               -->
+<!-- Delivered as file "glossary.mod"                              -->
 
-<!-- NOTE: The glossary.ent file was misnamed in DITA 1.1. As of 
+<!-- NOTE: The glossary.mod file was misnamed in DITA 1.1. As of 
      DITA 1.2, this file simply redirects to the correctly-named
      file.
   -->
@@ -26,5 +27,5 @@ PUBLIC "-//OASIS//ELEMENTS DITA Glossary//EN"
   PUBLIC "-//OASIS//ELEMENTS DITA Glossary Entry//EN" 
          "glossentry.mod"
 >%glossentryMod;
- 
-<!-- ================== End DITA Glossary ======================== -->
+
+<!-- ================= End of DITA Glossary Entry ================= -->
