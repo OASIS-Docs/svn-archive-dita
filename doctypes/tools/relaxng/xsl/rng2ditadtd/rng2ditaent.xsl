@@ -163,7 +163,7 @@
     </xsl:choose>
 
     <xsl:text>
-&lt;!-- ================ End of </xsl:text>
+&lt;!-- ================ End </xsl:text>
     <xsl:sequence select="$moduleTitle"/>
     <xsl:text> ================== -->&#x0a; </xsl:text>    
   </xsl:template>

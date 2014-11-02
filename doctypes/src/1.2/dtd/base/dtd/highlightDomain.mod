@@ -142,5 +142,5 @@
 <!ATTLIST  tt           %global-atts;  class CDATA "+ topic/ph hi-d/tt " >
 <!ATTLIST  u            %global-atts;  class CDATA "+ topic/ph hi-d/u "  >
 
-<!-- ================== DITA Highlight Domain ==================== -->
+<!-- ================== End of DITA Highlight Domain ==================== -->
  

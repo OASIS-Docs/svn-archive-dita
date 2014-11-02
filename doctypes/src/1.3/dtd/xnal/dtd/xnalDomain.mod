@@ -510,5 +510,5 @@
 <!ATTLIST  url          %global-atts;  class CDATA "+ topic/data xnal-d/url ">
 <!ATTLIST  urls         %global-atts;  class CDATA "+ topic/data xnal-d/urls ">
 
-<!-- ================== DITA XNAL Domain ==================== -->
+<!-- ================== End of DITA XNAL Domain ==================== -->
  

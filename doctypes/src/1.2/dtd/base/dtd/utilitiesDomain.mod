@@ -133,5 +133,5 @@
 <!ATTLIST  shape        %global-atts;  class CDATA "+ topic/keyword ut-d/shape ">
 <!ATTLIST  coords       %global-atts;  class CDATA "+ topic/ph ut-d/coords ">
 
-<!-- ================== DITA Utilities Domain ==================== -->
+<!-- ================== End of DITA Utilities Domain ==================== -->
  

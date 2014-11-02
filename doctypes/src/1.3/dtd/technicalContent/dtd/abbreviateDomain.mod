@@ -66,5 +66,5 @@
   
 <!ATTLIST  abbreviated-form %global-atts;  class CDATA "+ topic/term abbrev-d/abbreviated-form ">
 
-<!-- ================== DITA Abbreviated Form Domain ==================== -->
+<!-- ================== End of DITA Abbreviated Form Domain ==================== -->
  

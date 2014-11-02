@@ -345,5 +345,5 @@
 <!ATTLIST  propvaluehd  %global-atts;  class CDATA "- topic/stentry     reference/propvaluehd ">
 <!ATTLIST  propdeschd   %global-atts;  class CDATA "- topic/stentry     reference/propdeschd ">
 
-<!-- ================== DITA Reference ==================== -->
+<!-- ================== End of DITA Reference ==================== -->
  

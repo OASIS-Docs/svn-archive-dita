@@ -95,5 +95,5 @@
 <!ATTLIST  anchorid     %global-atts;  class CDATA "+ topic/keyword delay-d/anchorid ">
 <!ATTLIST  anchorkey    %global-atts;  class CDATA "+ topic/keyword delay-d/anchorkey ">
 
-<!-- ================== DITA Delay Resolution Domain ==================== -->
+<!-- ================== End of DITA Delay Resolution Domain ==================== -->
  

@@ -77,5 +77,5 @@
   
 <!ATTLIST  glossgroup   %global-atts;  class CDATA "- topic/topic concept/concept glossgroup/glossgroup ">
 
-<!-- ================== DITA Glossary Group ==================== -->
+<!-- ================== End of DITA Glossary Group ==================== -->
  

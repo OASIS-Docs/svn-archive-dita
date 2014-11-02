@@ -99,5 +99,5 @@
 <!ATTLIST  index-see-also %global-atts;  class CDATA "+ topic/index-base indexing-d/index-see-also ">
 <!ATTLIST  index-sort-as %global-atts;  class CDATA "+ topic/index-base indexing-d/index-sort-as ">
 
-<!-- ================== DITA Indexing Domain ==================== -->
+<!-- ================== End of DITA Indexing Domain ==================== -->
  

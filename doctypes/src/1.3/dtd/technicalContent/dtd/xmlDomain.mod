@@ -159,5 +159,5 @@
 <!ATTLIST  xmlnsname    %global-atts;  class CDATA "+ topic/keyword markup-d/markupname xml-d/xmlnsname ">
 <!ATTLIST  xmlpi        %global-atts;  class CDATA "+ topic/keyword markup-d/markupname xml-d/xmlpi ">
 
-<!-- ================== DITA XML Construct Domain ==================== -->
+<!-- ================== End of DITA XML Construct Domain ==================== -->
  

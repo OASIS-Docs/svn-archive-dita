@@ -135,5 +135,5 @@
   
 <!ATTLIST  glossref     %global-atts;  class CDATA "+ map/topicref glossref-d/glossref ">
 
-<!-- ================== DITA Glossary Reference Domain ==================== -->
+<!-- ================== End of DITA Glossary Reference Domain ==================== -->
  

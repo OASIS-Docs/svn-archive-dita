@@ -503,5 +503,5 @@
 <!ATTLIST  lomDifficulty %global-atts;  class CDATA "+ topic/data learningmeta-d/lomDifficulty ">
 <!ATTLIST  lomTypicalLearningTime %global-atts;  class CDATA "+ topic/data learningmeta-d/lomTypicalLearningTime ">
 
-<!-- ================== DITA Learning Metadata Domain ==================== -->
+<!-- ================== End of DITA Learning Metadata Domain ==================== -->
  

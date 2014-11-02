@@ -1828,5 +1828,5 @@
 <!ATTLIST  unknown      %global-atts;  class CDATA "- topic/unknown "    >
 <!ATTLIST  xref         %global-atts;  class CDATA "- topic/xref "       >
 
-<!-- ================== DITA Common Elements ==================== -->
+<!-- ================== End of DITA Common Elements ==================== -->
  

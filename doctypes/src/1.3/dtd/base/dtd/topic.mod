@@ -629,5 +629,5 @@
 <!ATTLIST  topic        %global-atts;  class CDATA "- topic/topic "      >
 <!ATTLIST  shortdesc    %global-atts;  class CDATA "- topic/shortdesc "  >
 
-<!-- ================== DITA Topic Module ==================== -->
+<!-- ================== End of DITA Topic Module ==================== -->
  

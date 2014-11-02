@@ -610,5 +610,5 @@
 <!ATTLIST  choption     %global-atts;  class CDATA "- topic/stentry task/choption ">
 <!ATTLIST  chdesc       %global-atts;  class CDATA "- topic/stentry task/chdesc ">
 
-<!-- ================== DITA Task ==================== -->
+<!-- ================== End of DITA Task ==================== -->
  

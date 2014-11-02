@@ -60,5 +60,5 @@
   
 <!ATTLIST  rng_grammar  %global-atts;  class CDATA "+ topic/foreign rnggrammar-d/rng_grammar ">
 
-<!-- ================== RelaxNG Foreign Domain ==================== -->
+<!-- ================== End of RelaxNG Foreign Domain ==================== -->
  

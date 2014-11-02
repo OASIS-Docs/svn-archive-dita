@@ -70,5 +70,5 @@
 <!ATTLIST  svg-container %global-atts;  class CDATA "+ topic/foreign svg-d/svg-container ">
 <!ATTLIST  svgref       %global-atts;  class CDATA "+ topic/xref svg-d/svgref ">
 
-<!-- ================== DITA SVG Domain ==================== -->
+<!-- ================== End of DITA SVG Domain ==================== -->
  

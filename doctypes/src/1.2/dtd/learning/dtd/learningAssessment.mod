@@ -102,5 +102,5 @@
 <!ATTLIST  learningAssessment %global-atts;  class CDATA "- topic/topic learningBase/learningBase     learningAssessment/learningAssessment ">
 <!ATTLIST  learningAssessmentbody %global-atts;  class CDATA "- topic/body  learningBase/learningBasebody learningAssessment/learningAssessmentbody ">
 
-<!-- ================== DITA learningAssessment ==================== -->
+<!-- ================== End of DITA learningAssessment ==================== -->
  

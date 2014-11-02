@@ -930,5 +930,5 @@
 <!ATTLIST  subjectRel   %global-atts;  class CDATA "- map/relrow subjectScheme/subjectRel ">
 <!ATTLIST  subjectRole  %global-atts;  class CDATA "- map/relcell subjectScheme/subjectRole ">
 
-<!-- ================== DITA Subject Scheme Map Type ==================== -->
+<!-- ================== End of DITA Subject Scheme Map Type ==================== -->
  

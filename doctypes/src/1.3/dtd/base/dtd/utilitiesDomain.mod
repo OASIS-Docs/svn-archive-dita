@@ -154,5 +154,5 @@
 <!ATTLIST  coords       %global-atts;  class CDATA "+ topic/ph ut-d/coords ">
 <!ATTLIST  sort-as      %global-atts;  class CDATA "+ topic/data ut-d/sort-as ">
 
-<!-- ================== DITA Utilities Domain ==================== -->
+<!-- ================== End of DITA Utilities Domain ==================== -->
  

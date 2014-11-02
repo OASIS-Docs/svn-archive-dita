@@ -337,5 +337,5 @@
 <!ATTLIST  learningPreAssessmentRef %global-atts;  class CDATA "+ map/topicref learningmap-d/learningPreAssessmentRef ">
 <!ATTLIST  learningPostAssessmentRef %global-atts;  class CDATA "+ map/topicref learningmap-d/learningPostAssessmentRef ">
 
-<!-- ================== DITA Learning Map Domain ==================== -->
+<!-- ================== End of DITA Learning Map Domain ==================== -->
  

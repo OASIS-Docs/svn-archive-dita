@@ -110,12 +110,31 @@
     
     <xsl:if test="$moduleShortName = 'map'">
 <xsl:text>
-  
+&lt;!-- ============================================================= -->
+&lt;!--                    COMMON ATTLIST SETS                        -->
+&lt;!-- ============================================================= -->  
+
+</xsl:text>
+      
+    <xsl:apply-templates mode="generate-parment-decl-from-define" 
+      select=".//rng:define[starts-with(@name, 'topicref-atts')]">
+      <xsl:with-param name="doDebug" as="xs:boolean" tunnel="yes" select="$doDebug"/>
+    </xsl:apply-templates>  
+      
+<xsl:text>
+    
 &lt;!-- ============================================================= -->
 &lt;!--                    MODULES CALLS                              -->
 &lt;!-- ============================================================= -->
   
-&lt;!-- FIXME: common elements and metaDecl entity references should go here. -->  
+</xsl:text>
+    
+    <xsl:apply-templates mode="element-decls" 
+      select="rng:include[@href = ('commonElementsMod.rng', 'metaDeclMod.rng')]">
+      <xsl:with-param name="doDebug" as="xs:boolean" tunnel="yes" select="$doDebug"/>
+    </xsl:apply-templates>
+      
+<xsl:text>      
   
 &lt;!-- ============================================================= -->
 &lt;!--                    DOMAINS ATTRIBUTE OVERRIDE                 -->
@@ -161,6 +180,17 @@
           <xsl:with-param name="domainPfx" select="$domainPrefix" tunnel="yes" as="xs:string" />
         </xsl:apply-templates>
       </xsl:when>
+      <xsl:when test="$moduleShortName = 'map'">
+        <!-- Common attribute lists have already been handled -->
+        <xsl:apply-templates mode="element-decls" 
+          select="(rng:define) except 
+          (rng:define[starts-with(@name, 'topicref-atts')],
+          rng:define[.//rng:attribute[@name='class']],
+          rng:define[ends-with(@name, 'info-types')])"
+          >
+          <xsl:with-param name="domainPfx" select="$domainPrefix" tunnel="yes" as="xs:string" />
+        </xsl:apply-templates>
+      </xsl:when>
       <xsl:otherwise>
         <xsl:apply-templates mode="element-decls" 
           select="(rng:define | rng:include) except 
@@ -183,7 +213,7 @@
       select="rng:define[.//rng:attribute[@name='class']]"/>
 
 <xsl:text>
-&lt;!-- ================== </xsl:text><xsl:value-of select="$moduleTitle"/><xsl:text> ==================== -->&#x0a; </xsl:text>    
+&lt;!-- ================== End of </xsl:text><xsl:value-of select="$moduleTitle"/><xsl:text> ==================== -->&#x0a; </xsl:text>    
   </xsl:template>
   
   <!-- ========================================================
@@ -1080,6 +1110,30 @@
         />
         <xsl:if test="$doDebug">
           <xsl:message> + [DEBUG]   rngShellUrl="<xsl:value-of select="$rngShellUrl"/>"</xsl:message>
+        </xsl:if>
+        
+        <xsl:if test="a:documentation">
+          <xsl:variable name="text" as="node()*">
+            <xsl:value-of select="a:documentation"/>
+          </xsl:variable>
+<xsl:text>&#x0a;&lt;!-- </xsl:text>
+          <xsl:variable name="len" as="xs:integer" select="string-length($text)"/>
+          <xsl:choose>
+            <xsl:when test="$len lt 61">
+              <xsl:variable name="centeredStr">
+                <xsl:value-of select="if (string-length($text) lt 61)
+                  then str:indent((61 - string-length($text)) idiv 2)
+                  else ''
+                  "/>
+                <xsl:value-of select="$text"/>
+              </xsl:variable>
+              <xsl:value-of select="str:pad($centeredStr, 61)"/>
+            </xsl:when>
+            <xsl:otherwise>
+              <xsl:value-of select="$text"/>
+            </xsl:otherwise>
+          </xsl:choose>
+          <xsl:text> --></xsl:text>
         </xsl:if>
 
           <xsl:apply-templates select="$module" mode="entityDeclaration">

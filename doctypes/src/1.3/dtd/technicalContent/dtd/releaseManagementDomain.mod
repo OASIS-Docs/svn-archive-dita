@@ -234,5 +234,5 @@
 <!ATTLIST  change-completed %global-atts;  class CDATA "+ topic/data relmgmt-d/change-completed ">
 <!ATTLIST  change-summary %global-atts;  class CDATA "+ topic/data relmgmt-d/change-summary ">
 
-<!-- ================== DITA Release Management Domain ==================== -->
+<!-- ================== End of DITA Release Management Domain ==================== -->
  

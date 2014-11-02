@@ -543,5 +543,5 @@
 <!ATTLIST  topicset     %global-atts;  class CDATA "+ map/topicref mapgroup-d/topicset ">
 <!ATTLIST  topicsetref  %global-atts;  class CDATA "+ map/topicref mapgroup-d/topicsetref ">
 
-<!-- ================== DITA Map Group Domain ==================== -->
+<!-- ================== End of DITA Map Group Domain ==================== -->
  

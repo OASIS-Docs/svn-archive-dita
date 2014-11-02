@@ -165,5 +165,5 @@
 <!ATTLIST  dvrKeyscopePrefix %global-atts;  class CDATA "+ topic/data ditavalref-d/dvrKeyscopePrefix ">
 <!ATTLIST  dvrKeyscopeSuffix %global-atts;  class CDATA "+ topic/data ditavalref-d/dvrKeyscopeSuffix ">
 
-<!-- ================== DITAVAL Reference Domain ==================== -->
+<!-- ================== End of DITAVAL Reference Domain ==================== -->
  

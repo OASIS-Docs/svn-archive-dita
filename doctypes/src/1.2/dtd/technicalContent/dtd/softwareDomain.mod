@@ -200,5 +200,5 @@
 <!ATTLIST  userinput    %global-atts;  class CDATA "+ topic/ph sw-d/userinput ">
 <!ATTLIST  varname      %global-atts;  class CDATA "+ topic/keyword sw-d/varname ">
 
-<!-- ================== DITA Software Domain ==================== -->
+<!-- ================== End of DITA Software Domain ==================== -->
  

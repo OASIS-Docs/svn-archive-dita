@@ -1226,5 +1226,5 @@
 <!ATTLIST  lcDownloadTime %global-atts;  class CDATA "- topic/fig  learningBase/fig learningPlan/lcDownloadTime ">
 <!ATTLIST  lcSecurity   %global-atts;  class CDATA "- topic/fig  learningBase/fig learningPlan/lcSecurity ">
 
-<!-- ================== DITA learningPlan ==================== -->
+<!-- ================== End of DITA learningPlan ==================== -->
  

@@ -542,5 +542,5 @@
 <!ATTLIST  othermeta    %global-atts;  class CDATA "- topic/othermeta "  >
 <!ATTLIST  resourceid   %global-atts;  class CDATA "- topic/resourceid " >
 
-<!-- ================== DITA Metadata ==================== -->
+<!-- ================== End of DITA Metadata ==================== -->
  

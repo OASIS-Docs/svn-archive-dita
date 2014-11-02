@@ -274,5 +274,5 @@
 <!ATTLIST  {unknown}    %global-atts;  class CDATA "- topic/data moduleDesc/xsdGrp ">
 <!ATTLIST  {unknown}    %global-atts;  class CDATA "- topic/data moduleDesc/xsdShell ">
 
-<!-- ================== DITA Module Description Module ==================== -->
+<!-- ================== End of DITA Module Description Module ==================== -->
  

@@ -690,5 +690,5 @@
 <!ATTLIST  syntaxdiagram %global-atts;  class CDATA "+ topic/fig pr-d/syntaxdiagram ">
 <!ATTLIST  var          %global-atts;  class CDATA "+ topic/ph pr-d/var ">
 
-<!-- ================== DITA Programming Domain ==================== -->
+<!-- ================== End of DITA Programming Domain ==================== -->
  

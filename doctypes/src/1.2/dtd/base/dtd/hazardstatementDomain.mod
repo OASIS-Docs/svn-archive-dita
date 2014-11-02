@@ -234,5 +234,5 @@
 <!ATTLIST  consequence  %global-atts;  class CDATA "+ topic/li hazard-d/consequence ">
 <!ATTLIST  howtoavoid   %global-atts;  class CDATA "+ topic/li hazard-d/howtoavoid ">
 
-<!-- ================== DITA Hazard Statement Domain ==================== -->
+<!-- ================== End of DITA Hazard Statement Domain ==================== -->
  

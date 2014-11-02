@@ -89,5 +89,5 @@
 <!ATTLIST  mathml       %global-atts;  class CDATA "+ topic/foreign mathml-d/mathml ">
 <!ATTLIST  mathmlref    %global-atts;  class CDATA "+ topic/xref mathml-d/mathmlref ">
 
-<!-- ================== DITA MathML Domain ==================== -->
+<!-- ================== End of DITA MathML Domain ==================== -->
  

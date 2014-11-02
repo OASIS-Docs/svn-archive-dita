@@ -423,5 +423,5 @@
 <!ATTLIST  lcInstruction %global-atts;  class CDATA "- topic/section learningBase/lcInstruction ">
 <!ATTLIST  lcInteraction %global-atts;  class CDATA "- topic/section learningBase/lcInteraction ">
 
-<!-- ================== DITA learningBase ==================== -->
+<!-- ================== End of DITA learningBase ==================== -->
  

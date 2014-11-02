@@ -494,5 +494,5 @@
 <!ATTLIST  glossSymbol  %global-atts;  class CDATA "- topic/image concept/image glossentry/glossSymbol ">
 <!ATTLIST  glossUsage   %global-atts;  class CDATA "- topic/note concept/note glossentry/glossUsage ">
 
-<!-- ================== DITA Glossary Entry ==================== -->
+<!-- ================== End of DITA Glossary Entry ==================== -->
  

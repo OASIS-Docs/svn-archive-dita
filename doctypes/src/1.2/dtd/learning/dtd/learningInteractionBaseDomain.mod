@@ -86,5 +86,5 @@
 <!ATTLIST  lcInteractionBase %global-atts;  class CDATA "+ topic/fig learningInteractionBase-d/lcInteractionBase ">
 <!ATTLIST  lcQuestionBase %global-atts;  class CDATA "+ topic/p   learningInteractionBase-d/lcQuestionBase ">
 
-<!-- ================== DITA Learning Interaction Base Domain ==================== -->
+<!-- ================== End of DITA Learning Interaction Base Domain ==================== -->
  

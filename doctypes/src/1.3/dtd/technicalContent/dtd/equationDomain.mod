@@ -105,5 +105,5 @@
 <!ATTLIST  equation-number %global-atts;  class CDATA "+ topic/ph equation-d/equation-number ">
 <!ATTLIST  equation-figure %global-atts;  class CDATA "+ topic/fig equation-d/equation-figure ">
 
-<!-- ================== DITA Equation Domain ==================== -->
+<!-- ================== End of DITA Equation Domain ==================== -->
  

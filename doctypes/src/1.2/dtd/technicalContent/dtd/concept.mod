@@ -132,5 +132,5 @@
 <!ATTLIST  conbody      %global-atts;  class CDATA "- topic/body  concept/conbody ">
 <!ATTLIST  conbodydiv   %global-atts;  class CDATA "- topic/bodydiv concept/conbodydiv ">
 
-<!-- ================== DITA Concept ==================== -->
+<!-- ================== End of DITA Concept ==================== -->
  

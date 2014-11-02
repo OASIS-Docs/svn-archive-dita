@@ -106,5 +106,5 @@
 <!ATTLIST  lcInteractionLabel2 %global-atts;  class CDATA "+ topic/p   learningInteractionBase2-d/lcInteractionLabel2 ">
 <!ATTLIST  lcQuestionBase2 %global-atts;  class CDATA "+ topic/div   learningInteractionBase2-d/lcQuestionBase2 ">
 
-<!-- ================== DITA Learning Interaction Base 2 Domain ==================== -->
+<!-- ================== End of DITA Learning Interaction Base 2 Domain ==================== -->
  

@@ -44,5 +44,5 @@
   
 <!ATTLIST  markupname   %global-atts;  class CDATA "+ topic/keyword markup-d/markupname ">
 
-<!-- ================== DITA Markup Name Mention Domain ==================== -->
+<!-- ================== End of DITA Markup Name Mention Domain ==================== -->
  

@@ -124,5 +124,5 @@
   
 <!ATTLIST  learningGroupMap %global-atts;  class CDATA "- map/map learningGroupMap/learningGroupMap ">
 
-<!-- ================== DITA Learning Group Map Module ==================== -->
+<!-- ================== End of DITA Learning Group Map Module ==================== -->
  

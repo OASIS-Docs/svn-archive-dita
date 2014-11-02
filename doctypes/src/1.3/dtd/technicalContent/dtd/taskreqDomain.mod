@@ -503,5 +503,5 @@
 <!ATTLIST  nosafety     %global-atts;  class CDATA "+ topic/li task/li taskreq-d/nosafety ">
 <!ATTLIST  safecond     %global-atts;  class CDATA "+ topic/li task/li taskreq-d/safecond ">
 
-<!-- ================== DITA Task Requirements Domain ==================== -->
+<!-- ================== End of DITA Task Requirements Domain ==================== -->
  

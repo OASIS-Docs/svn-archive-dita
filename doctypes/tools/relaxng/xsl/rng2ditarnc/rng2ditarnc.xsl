@@ -379,7 +379,7 @@
     <xsl:if test="$doDebug">
       <xsl:message> + [DEBUG] #default: dita:moduleDesc </xsl:message>
     </xsl:if>
-    <xsl:apply-templates select="dita:headerComment">
+    <xsl:apply-templates select="(dita:headerComment[starts-with(@fileType, 'rnc')], dita:headerComment[1])[1]">
       <xsl:with-param name="doDebug" as="xs:boolean" tunnel="yes" select="$doDebug"/>
     </xsl:apply-templates>
   </xsl:template>

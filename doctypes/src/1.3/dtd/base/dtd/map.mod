@@ -45,35 +45,10 @@
 <!ENTITY % searchtitle "searchtitle"                                 >
 <!ENTITY % ux-window   "ux-window"                                   >
 
-  
 <!-- ============================================================= -->
-<!--                    MODULES CALLS                              -->
-<!-- ============================================================= -->
-  
-<!-- FIXME: common elements and metaDecl entity references should go here. -->  
-  
-<!-- ============================================================= -->
-<!--                    DOMAINS ATTRIBUTE OVERRIDE                 -->
-<!-- ============================================================= -->
+<!--                    COMMON ATTLIST SETS                        -->
+<!-- ============================================================= -->  
 
-<!ENTITY included-domains 
-  "" 
-> 
-
-<!-- ============================================================= -->
-<!--                    ELEMENT DECLARATIONS                       -->
-<!-- ============================================================= -->
-
-
-<!ENTITY % commonElements-def
-  PUBLIC "-//OASIS//ELEMENTS DITA Common Elements//EN"
-         "commonElements.mod"
->%commonElements-def;
-
-<!ENTITY % metaDecl-def
-  PUBLIC "-//OASIS//ELEMENTS DITA Metadata//EN"
-         "metaDecl.mod"
->%metaDecl-def;
 <!ENTITY % topicref-atts
               "collection-type
                           (choice |
@@ -260,6 +235,38 @@
                           CDATA
                                     #IMPLIED"
 >
+
+    
+<!-- ============================================================= -->
+<!--                    MODULES CALLS                              -->
+<!-- ============================================================= -->
+  
+
+<!--           Content elements common to map and topic            -->
+<!ENTITY % commonElements-def
+  PUBLIC "-//OASIS//ELEMENTS DITA Common Elements//EN"
+         "commonElements.mod"
+>%commonElements-def;
+
+<!--                       MetaData Elements                       -->
+<!ENTITY % metaDecl-def
+  PUBLIC "-//OASIS//ELEMENTS DITA Metadata//EN"
+         "metaDecl.mod"
+>%metaDecl-def;
+      
+  
+<!-- ============================================================= -->
+<!--                    DOMAINS ATTRIBUTE OVERRIDE                 -->
+<!-- ============================================================= -->
+
+<!ENTITY included-domains 
+  "" 
+> 
+
+<!-- ============================================================= -->
+<!--                    ELEMENT DECLARATIONS                       -->
+<!-- ============================================================= -->
+
 <!--                    LONG NAME: Map                             -->
 <!ENTITY % map.content
                        "((%title;)?,
@@ -596,5 +603,5 @@
 <!ATTLIST  shortdesc    %global-atts;  class CDATA "- map/shortdesc "    >
 <!ATTLIST  ux-window    %global-atts;  class CDATA "- map/ux-window "    >
 
-<!-- ================== DITA Map Module ==================== -->
+<!-- ================== End of DITA Map Module ==================== -->
  

@@ -450,5 +450,5 @@
 <!ATTLIST  row          %global-atts;  class CDATA "- topic/row "        >
 <!ATTLIST  entry        %global-atts;  class CDATA "- topic/entry "      >
 
-<!-- ================== XML EXCHANGE TABLE MODEL DECLARATION ==================== -->
+<!-- ================== End of XML EXCHANGE TABLE MODEL DECLARATION ==================== -->
  

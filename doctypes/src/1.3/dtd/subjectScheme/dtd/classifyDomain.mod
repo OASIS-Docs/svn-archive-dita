@@ -336,5 +336,5 @@
 <!ATTLIST  topicCell    %global-atts;  class CDATA "+ map/relcell classify-d/topicCell ">
 <!ATTLIST  subjectCell  %global-atts;  class CDATA "+ map/relcell classify-d/subjectCell ">
 
-<!-- ================== DITA Subject Classification Domain ==================== -->
+<!-- ================== End of DITA Subject Classification Domain ==================== -->
  

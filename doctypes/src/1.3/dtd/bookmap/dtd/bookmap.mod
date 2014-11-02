@@ -1258,5 +1258,5 @@
 <!ATTLIST  volume       %global-atts;  class CDATA "- topic/data bookmap/volume ">
 <!ATTLIST  year         %global-atts;  class CDATA "- topic/ph bookmap/year ">
 
-<!-- ================== DITA Bookmap ==================== -->
+<!-- ================== End of DITA Bookmap ==================== -->
  

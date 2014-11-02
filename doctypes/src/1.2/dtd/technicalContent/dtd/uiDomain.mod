@@ -159,5 +159,5 @@
 <!ATTLIST  uicontrol    %global-atts;  class CDATA "+ topic/ph ui-d/uicontrol ">
 <!ATTLIST  wintitle     %global-atts;  class CDATA "+ topic/keyword ui-d/wintitle ">
 
-<!-- ================== DITA User Interface Domain ==================== -->
+<!-- ================== End of DITA User Interface Domain ==================== -->
  

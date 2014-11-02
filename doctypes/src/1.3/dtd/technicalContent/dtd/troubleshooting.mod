@@ -207,5 +207,5 @@
 <!ATTLIST  remedy       %global-atts;  class CDATA "- topic/section troubleshooting/remedy ">
 <!ATTLIST  responsibleParty %global-atts;  class CDATA "- topic/p troubleshooting/responsibleParty ">
 
-<!-- ================== DITA Troubleshooting Domain ==================== -->
+<!-- ================== End of DITA Troubleshooting Domain ==================== -->
  

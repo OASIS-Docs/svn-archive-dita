@@ -103,5 +103,5 @@
 <!ATTLIST  learningOverview %global-atts;  class CDATA "- topic/topic learningBase/learningBase     learningOverview/learningOverview ">
 <!ATTLIST  learningOverviewbody %global-atts;  class CDATA "- topic/body  learningBase/learningBasebody learningOverview/learningOverviewbody ">
 
-<!-- ================== DITA learningOverview ==================== -->
+<!-- ================== End of DITA learningOverview ==================== -->
  

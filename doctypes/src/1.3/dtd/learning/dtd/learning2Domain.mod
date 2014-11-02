@@ -680,5 +680,5 @@
 <!ATTLIST  lcAreaShape2 %global-atts;  class CDATA "+ topic/keyword learningInteractionBase2-d/keyword learning2-d/lcAreaShape2 ">
 <!ATTLIST  lcAreaCoords2 %global-atts;  class CDATA "+ topic/ph learningInteractionBase2-d/ph learning2-d/lcAreaCoords2 ">
 
-<!-- ================== DITA Learning 2 Domain ==================== -->
+<!-- ================== End of DITA Learning 2 Domain ==================== -->
  
