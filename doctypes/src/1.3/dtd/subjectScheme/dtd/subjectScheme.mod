@@ -446,12 +446,11 @@
                           CDATA
                                     #IMPLIED
                collection-type
-                                                     (choice |
-                           family |
+                          (choice |
                            sequence |
                            unordered |
                            -dita-use-conref-target)
-                                    #REQUIRED
+                                    'choice'
                processing-role
                           (normal |
                            resource-only |
