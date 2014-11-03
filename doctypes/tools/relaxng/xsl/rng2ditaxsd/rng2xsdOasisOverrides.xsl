@@ -135,4 +135,93 @@
     <xsl:message> + [DEBUG] generateXsdAttributeDecls: override for rng:*, @name=bodyatt </xsl:message>
   </xsl:template>
   
+  <!-- ==================================
+       Glossary and glossaryMod overrides
+       ================================== -->
+  
+  <xsl:template match="rng:grammar[rngfunc:getModuleShortName(.) = 'glossary']" mode="xsdFile" priority="100">
+    <xsl:param name="doDebug" as="xs:boolean" tunnel="yes" select="false()"/>
+    <xsl:param name="xsdFilename" tunnel="yes" as="xs:string" />
+    <xsl:param name="xsdDir" tunnel="yes" as="xs:string" />
+    
+    <!-- Generate an XSD shell for a map or topci type -->
+    
+    <xsl:message> + [INFO] === Generating XSD shell <xsl:value-of select="$xsdFilename" />...</xsl:message>
+    
+    <xsl:if test="$doDebug">
+      <xsl:message> + [DEBUG] xsdFile: rng:grammar: Override for glossary shell.</xsl:message>
+    </xsl:if>
+    
+    <!-- Generate the header comment -->
+    <xsl:apply-templates 
+      select="(ditaarch:moduleDesc/ditaarch:headerComment[@fileType='xsdShell'], ditaarch:moduleDesc/ditaarch:headerComment[1])[1]" 
+      mode="header-comment"
+      >
+      <xsl:with-param name="doDebug" as="xs:boolean" tunnel="yes" select="$doDebug"/>
+    </xsl:apply-templates>
+    
+    <!-- Generate the glossary redirection shell: -->
+
+    <xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema" elementFormDefault="qualified"
+      attributeFormDefault="unqualified" xmlns:ditaarch="http://dita.oasis-open.org/architecture/2005/">
+      
+      <xsl:text>&#x0a;</xsl:text>
+      <xsl:comment> NOTE: The glossary.xsd file was misnamed in DITA 1.1. For DITA 1.2+, it simply
+    redirects to the correctly-named glossentry.xsd file.</xsl:comment>
+      <xsl:text>&#x0a;</xsl:text>
+      
+      <xs:include schemaLocation="urn:oasis:names:tc:dita:xsd:glossentry.xsd:{$ditaVersion}"/>  
+      
+    </xs:schema>
+
+  </xsl:template>  
+  
+  <xsl:template mode="groupFile" match="rng:grammar[rngfunc:getModuleShortName(.) = 'glossary']">
+    <xsl:param name="doDebug" as="xs:boolean" tunnel="yes" select="false()"/>
+
+    <xsl:message> + [INFO] === <xsl:value-of select="rngfunc:getModuleShortName(.)"/>: Generating Grp.xsd file...</xsl:message>
+    <xsl:apply-templates 
+      select="(ditaarch:moduleDesc/ditaarch:headerComment[@fileType='xsdGrp'], ditaarch:moduleDesc/ditaarch:headerComment[1])[1]" 
+      mode="header-comment"
+      >
+      <xsl:with-param name="doDebug" as="xs:boolean" tunnel="yes" select="$doDebug"/>
+    </xsl:apply-templates>
+    
+    <xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema">
+      
+      <xsl:text>&#x0a;</xsl:text>
+<xsl:comment> NOTE: The glossaryGrp.xsd file was misnamed in DITA 1.1. For DITA 1.2+, it simply
+    redirects to the correctly-named glossentryGrp.xsd file.
+    </xsl:comment>
+      <xsl:text>&#x0a;</xsl:text>
+      <xs:include schemaLocation="urn:oasis:names:tc:dita:xsd:glossentryGrp.xsd:{$ditaVersion}"/>  
+      
+    </xs:schema>
+  </xsl:template>
+  
+  <xsl:template mode="moduleFile" match="rng:grammar[rngfunc:getModuleShortName(.) = 'glossary']">
+    <xsl:param name="doDebug" as="xs:boolean" tunnel="yes" select="false()"/>
+    
+    <xsl:message> + [INFO] === <xsl:value-of select="rngfunc:getModuleShortName(.)"/>: Generating Mod.xsd file...</xsl:message>
+    <xsl:apply-templates 
+      select="(ditaarch:moduleDesc/ditaarch:headerComment[@fileType='xsdMod'], ditaarch:moduleDesc/ditaarch:headerComment[1])[1]" 
+      mode="header-comment"
+      >
+      <xsl:with-param name="doDebug" as="xs:boolean" tunnel="yes" select="$doDebug"/>
+    </xsl:apply-templates>
+    
+    <xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema">
+      
+      <xsl:text>&#x0a;</xsl:text>
+      <xsl:comment> NOTE: The glossaryMod.xsd file was misnamed in DITA 1.1. For DITA 1.2+, it simply
+    redirects to the correctly-named glossentryMod.xsd file.
+    </xsl:comment>
+      <xsl:text>&#x0a;</xsl:text>
+      <xs:include schemaLocation="urn:oasis:names:tc:dita:xsd:glossentryMod.xsd:{$ditaVersion}"/>  
+      
+    </xs:schema>
+  </xsl:template>
+  
+  
+  
 </xsl:stylesheet>
