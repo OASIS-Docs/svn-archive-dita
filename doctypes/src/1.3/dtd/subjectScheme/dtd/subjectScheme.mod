@@ -447,10 +447,11 @@
                                     #IMPLIED
                collection-type
                           (choice |
+                           family |
                            sequence |
                            unordered |
                            -dita-use-conref-target)
-                                    'choice'
+                                    #IMPLIED
                processing-role
                           (normal |
                            resource-only |
