@@ -145,7 +145,7 @@
     <xsl:param name="xsdFilename" tunnel="yes" as="xs:string" />
     <xsl:param name="xsdDir" tunnel="yes" as="xs:string" />
     
-    <!-- Generate an XSD shell for a map or topci type -->
+    <!-- Generate an XSD shell for a map or topic type -->
     
     <xsl:message> + [INFO] === Generating XSD shell <xsl:value-of select="$xsdFilename" />...</xsl:message>
     
@@ -339,6 +339,234 @@
         <xs:group ref="info-types"/>
       </xs:choice>
     </xs:group>    
-  </xsl:template>    
+  </xsl:template>  
+
+  <!-- ============================
+       Generate DITAVAL XSD
+       ============================ -->
   
+  <xsl:template match="rng:grammar[rngfunc:getModuleShortName(.) = 'ditaval']" mode="xsdFile" priority="100">
+    <xsl:param name="doDebug" as="xs:boolean" tunnel="yes" select="false()"/>
+    <xsl:param name="xsdFilename" tunnel="yes" as="xs:string" />
+    <xsl:param name="xsdDir" tunnel="yes" as="xs:string" />
+    
+    <!-- Generate an XSD shell for a map or topic type -->
+    
+    <xsl:message> + [INFO] === Generating XSD shell <xsl:value-of select="$xsdFilename" />...</xsl:message>
+    
+    <xsl:if test="$doDebug">
+      <xsl:message> + [DEBUG] xsdFile: rng:grammar: Special case for ditaval XSD.</xsl:message>
+    </xsl:if>
+    
+    <!-- Generate the header comment -->
+    <xsl:apply-templates 
+      select="(ditaarch:moduleDesc/ditaarch:headerComment[@fileType='xsdShell'], ditaarch:moduleDesc/ditaarch:headerComment[1])[1]" 
+      mode="header-comment"
+      >
+      <xsl:with-param name="doDebug" as="xs:boolean" tunnel="yes" select="$doDebug"/>
+    </xsl:apply-templates>
+    
+    <!-- While it would be possible to generate the XSD from the DITAVAL grammar, not bothering
+         in advance of DITA 1.3 completion. If anyone wants to implement it, please contribute.
+      -->
+
+    <xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema">
+      
+      <xs:element name="val" type="val.class"/>
+      
+      <xs:complexType name="val.class">
+        <xs:sequence>
+          <xs:group ref="val.content"/>
+        </xs:sequence>
+        <!--<xs:attributeGroup ref="val.attributes"/>-->
+      </xs:complexType>
+      
+      <xs:group name="val.content">
+        <xs:sequence>
+          <xs:group ref="style-conflict" minOccurs="0"/>
+          <xs:choice minOccurs="0" maxOccurs="unbounded">
+            <xs:group ref="prop"/>
+            <xs:group ref="revprop"/>
+          </xs:choice>
+        </xs:sequence>
+      </xs:group>
+      
+      <xs:element name="style-conflict" type="style-conflict.class"/>
+      
+      <xs:group name="style-conflict">
+        <xs:choice>
+          <xs:element ref="style-conflict"/>
+        </xs:choice>
+      </xs:group>
+      
+      <xs:complexType name="style-conflict.class">
+        <xs:attributeGroup ref="style-conflict.attributes"/>
+      </xs:complexType>
+      
+      <xs:attributeGroup name="style-conflict.attributes">
+        <xs:attribute name="foreground-conflict-color" type="xs:string"/>
+        <xs:attribute name="background-conflict-color" type="xs:string"/>
+      </xs:attributeGroup>
+      
+      <xs:element name="prop" type="prop.class"/>
+      
+      <xs:group name="prop">
+        <xs:choice>
+          <xs:element ref="prop"/>
+        </xs:choice>
+      </xs:group>
+      
+      <xs:complexType name="prop.class">
+        <xs:sequence>
+          <xs:group ref="prop.content"/>
+        </xs:sequence>
+        <xs:attributeGroup ref="prop.attributes"/>
+      </xs:complexType>
+      
+      <xs:group name="prop.content">
+        <xs:sequence>
+          <xs:group ref="startflag" minOccurs="0"/>
+          <xs:group ref="endflag" minOccurs="0"/>
+        </xs:sequence>
+      </xs:group>
+      
+      <xs:attributeGroup name="prop.attributes">
+        <xs:attribute name="att" type="xs:string"/>
+        <xs:attribute name="val" type="xs:string"/>
+        <xs:attribute name="action" use="required">
+          <xs:simpleType>
+            <xs:restriction base="xs:string">
+              <xs:enumeration value="include"/>
+              <xs:enumeration value="exclude"/>
+              <xs:enumeration value="passthrough"/>
+              <xs:enumeration value="flag"/>
+            </xs:restriction>
+          </xs:simpleType>
+        </xs:attribute>
+        <xs:attribute name="color" type="xs:string"/>
+        <xs:attribute name="backcolor" type="xs:string"/>
+        <xs:attribute name="style" type="style-atts.class"/>
+      </xs:attributeGroup>
+      
+      <xs:element name="revprop" type="revprop.class"/>
+      
+      <xs:group name="revprop">
+        <xs:choice>
+          <xs:element ref="revprop"/>
+        </xs:choice>
+      </xs:group>
+      
+      <xs:complexType name="revprop.class">
+        <xs:sequence>
+          <xs:group ref="revprop.content"/>
+        </xs:sequence>
+        <xs:attributeGroup ref="revprop.attributes"/>
+      </xs:complexType>
+      
+      <xs:group name="revprop.content">
+        <xs:sequence>
+          <xs:group ref="startflag" minOccurs="0"/>
+          <xs:group ref="endflag" minOccurs="0"/>
+        </xs:sequence>
+      </xs:group>
+      
+      <xs:attributeGroup name="revprop.attributes">
+        <xs:attribute name="val" type="xs:string"/>
+        <xs:attribute name="action" use="required">
+          <xs:simpleType>
+            <xs:restriction base="xs:string">
+              <xs:enumeration value="include"/>
+              <xs:enumeration value="passthrough"/>
+              <xs:enumeration value="flag"/>
+            </xs:restriction>
+          </xs:simpleType>
+        </xs:attribute>
+        <xs:attribute name="color" type="xs:string"/>
+        <xs:attribute name="changebar" type="xs:string"/>
+        <xs:attribute name="backcolor" type="xs:string"/>
+        <xs:attribute name="style" type="style-atts.class"/>
+      </xs:attributeGroup>
+      
+      <xs:element name="startflag" type="startflag.class"/>
+      
+      <xs:group name="startflag">
+        <xs:choice>
+          <xs:element ref="startflag"/>
+        </xs:choice>
+      </xs:group>
+      
+      <xs:complexType name="startflag.class">
+        <xs:sequence>
+          <xs:group ref="startflag.content"/>
+        </xs:sequence>
+        <xs:attributeGroup ref="startflag.attributes"/>
+      </xs:complexType>
+      
+      <xs:group name="startflag.content">
+        <xs:sequence>
+          <xs:group ref="alt-text" minOccurs="0"/>
+        </xs:sequence>
+      </xs:group>
+      
+      <xs:attributeGroup name="startflag.attributes">
+        <xs:attribute name="imageref" type="xs:string"/>
+      </xs:attributeGroup>
+      
+      <xs:element name="endflag" type="endflag.class"/>
+      
+      <xs:group name="endflag">
+        <xs:choice>
+          <xs:element ref="endflag"/>
+        </xs:choice>
+      </xs:group>
+      
+      <xs:complexType name="endflag.class">
+        <xs:sequence>
+          <xs:group ref="endflag.content"/>
+        </xs:sequence>
+        <xs:attributeGroup ref="endflag.attributes"/>
+      </xs:complexType>
+      
+      <xs:group name="endflag.content">
+        <xs:sequence>
+          <xs:group ref="alt-text" minOccurs="0"/>
+        </xs:sequence>
+      </xs:group>
+      
+      <xs:attributeGroup name="endflag.attributes">
+        <xs:attribute name="imageref" type="xs:string"/>
+      </xs:attributeGroup>
+      
+      <xs:element name="alt-text" type="alt-text.class"/>
+      
+      <xs:group name="alt-text">
+        <xs:choice>
+          <xs:element ref="alt-text"/>
+        </xs:choice>
+      </xs:group>
+      
+      <xs:complexType name="alt-text.class" mixed="true">  
+      </xs:complexType>
+      
+      
+      <xs:simpleType name="style-atts.class">
+        <xsl:choose>
+          <xsl:when test="$ditaVersion = '1.3'">
+            <xs:restriction base="xs:NMTOKENS">
+            </xs:restriction>            
+          </xsl:when>
+          <xsl:otherwise>            
+            <xs:restriction base="xs:string">
+              <xs:enumeration value="underline"/>
+              <xs:enumeration value="double-underline"/>
+              <xs:enumeration value="italics"/>
+              <xs:enumeration value="overline"/>
+              <xs:enumeration value="bold"/>
+            </xs:restriction>
+          </xsl:otherwise>
+        </xsl:choose>
+      </xs:simpleType>
+      
+    </xs:schema>
+  </xsl:template>
 </xsl:stylesheet>

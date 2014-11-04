@@ -274,5 +274,112 @@
     <xsl:text>)</xsl:text>
   </xsl:template>
   
+  <!-- ============================
+       Generate DITAVAL DTD
+       ============================ -->
+  
+  <xsl:template match="rng:grammar[rngfunc:getModuleShortName(.) = 'ditaval']" mode="dtdFile" priority="10">
+    <xsl:param name="doDebug" as="xs:boolean" tunnel="yes" select="false()"/>
+    <xsl:param name="dtdFilename" tunnel="yes" as="xs:string" />
+    <xsl:param name="dtdDir" tunnel="yes" as="xs:string" />
+    <xsl:param name="modulesToProcess" tunnel="yes" as="document-node()*" />
+    
+    <xsl:if test="$doDebug">
+      <xsl:message> + [DEBUG] dtdFile: rng:grammar: dtdDir="<xsl:sequence select="$dtdDir"/>"</xsl:message>
+    </xsl:if>    
+    <xsl:variable name="firstStart" as="element()?"
+      select="(//rng:start/rng:ref)[1]"
+    />
+    <xsl:message> + [INFO] === Generating DTD shell <xsl:value-of select="$dtdFilename" />...</xsl:message>
+    
+    <xsl:apply-templates 
+      select="(dita:moduleDesc/dita:headerComment[@fileType='dtdShell'], dita:moduleDesc/dita:headerComment[1])[1]" 
+      mode="header-comment"
+    />
+    
+    <!-- The DITAVAL DTD is just hard-coded for now since it doesn't follow the normal DITA pattern. 
+    
+         It could be generated from the RNG with a little more work.
+    -->
+    <xsl:text>
+<![CDATA[
+<!ELEMENT val (style-conflict?, (prop | revprop)*)>
+
+<!ELEMENT style-conflict EMPTY>
+<!ATTLIST style-conflict
+  foreground-conflict-color CDATA #IMPLIED
+  background-conflict-color CDATA #IMPLIED
+>
+
+
+<!ELEMENT prop (startflag?, endflag?)>
+<!ATTLIST prop
+  att       CDATA       #IMPLIED
+  val       CDATA       #IMPLIED
+  action    (flag|include|exclude|passthrough)  #REQUIRED
+  color     CDATA       #IMPLIED
+  backcolor CDATA       #IMPLIED
+]]></xsl:text>
+<xsl:choose>
+  <xsl:when test="$ditaVersion = '1.3'">
+    <xsl:text>  style     NMTOKENS    #IMPLIED</xsl:text>
+  </xsl:when>
+  <xsl:otherwise>
+    <xsl:text>  style     (underline|double-underline|italics|overline|bold)       #IMPLIED</xsl:text>
+  </xsl:otherwise>
+</xsl:choose>
+    
+<xsl:text><![CDATA[  
+  >
+
+<!ELEMENT startflag (alt-text?)>
+<!ATTLIST startflag
+  imageref  CDATA       #IMPLIED
+>
+
+<!ELEMENT endflag (alt-text?)>
+<!ATTLIST endflag
+  imageref  CDATA       #IMPLIED
+>
+
+<!ELEMENT alt-text (#PCDATA)>
+
+<!-- The style attribute should be a color value (either a name, or a SRGB value).
+     See below for the supported color names (taken from the XHTML DTD). -->
+<!ELEMENT revprop (startflag?, endflag?)>
+<!ATTLIST revprop
+  val       CDATA       #IMPLIED
+  action    (include|passthrough|flag)  #REQUIRED
+  changebar CDATA       #IMPLIED
+  color     CDATA       #IMPLIED
+  backcolor CDATA       #IMPLIED
+]]></xsl:text>
+<xsl:choose>
+  <xsl:when test="$ditaVersion = '1.3'">
+    <xsl:text>  style     NMTOKENS    #IMPLIED</xsl:text>
+  </xsl:when>
+  <xsl:otherwise>
+    <xsl:text>  style     (underline|double-underline|italics|overline|bold)       #IMPLIED</xsl:text>
+  </xsl:otherwise>
+</xsl:choose>
+    
+<xsl:text><![CDATA[ 
+  >
+
+<!-- There are 16 widely known color names with their sRGB values:
+
+    black  = #000000    green  = #008000
+    silver = #C0C0C0    lime   = #00FF00
+    gray   = #808080    olive  = #808000
+    white  = #FFFFFF    yellow = #FFFF00
+    maroon = #800000    navy   = #000080
+    red    = #FF0000    blue   = #0000FF
+    purple = #800080    teal   = #008080
+    fuchsia= #FF00FF    aqua   = #00FFFF
+-->
+
+]]>      
+    </xsl:text>
+  </xsl:template>
   
 </xsl:stylesheet>

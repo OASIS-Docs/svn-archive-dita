@@ -85,7 +85,7 @@
       '?',
       'recurse=yes;',      
       'on-error=warning;',
-      'select=*.(dita|ditamap|xml);'
+      'select=*.(dita|ditamap|xml|ditaval);'
       )"
     />
   

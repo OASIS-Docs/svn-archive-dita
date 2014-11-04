@@ -1,27 +1,61 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- ============================================================= 
-  MODULE:    DITA DITAVAL RNG             
-  VERSION:   1.2                                                
-  DATE:      October 2010                                       
-  ============================================================= -->
-<!--
-  Refer to the latest version of this file by the following URI:
-  urn:dita-ng:dita:rng:ditaval.rng
-  To refer to this specific version, you may use this value:
-  urn:dita-ng:dita:rng:ditaval.rng:1.2
--->
-<!-- ============================================================= 
-  SYSTEM:     Darwin Information Typing Architecture (DITA)     
-  PURPOSE:    Relax NG schema to describe to describe DITAVAL 
-              resources          
-  ORIGINAL CREATION DATE:                                       
-  September 2010                                                
-  (C) Copyright Syncro Soft 2010-2011                                
-  All Rights Reserved.                                          
-  ============================================================= -->
 <grammar xmlns="http://relaxng.org/ns/structure/1.0"
   xmlns:dita="http://dita.oasis-open.org/architecture/2005/"
+  datatypeLibrary="http://www.w3.org/2001/XMLSchema-datatypes" 
+  xmlns:a="http://relaxng.org/ns/compatibility/annotations/1.0"
   >
+  <moduleDesc xmlns="http://dita.oasis-open.org/architecture/2005/">
+    <moduleTitle>DITA BASE</moduleTitle>
+    <headerComment xml:space="preserve" fileType="dtdShell"><![CDATA[
+=============================================================
+                   HEADER                                    
+=============================================================
+ MODULE:    DITA DITAVAL DTD                                 
+ VERSION:   1.2                                              
+ DATE:      November 2009                                    
+                                                             
+=============================================================
+
+=============================================================
+                   PUBLIC DOCUMENT TYPE DEFINITION           
+                   TYPICAL INVOCATION                        
+                                                             
+ Refer to this file by the following public identifier or an 
+      appropriate system identifier 
+PUBLIC "-//OASIS//DTD DITA DITAVAL//EN"
+      Delivered as file "ditaval.dtd"                             
+
+The public ID above refers to the latest version of this DTD.
+     To refer to this specific version, you may use this value:
+PUBLIC "-//OASIS//DTD DITA 1.2 DITAVAL//EN"                       
+
+=============================================================
+SYSTEM:     Darwin Information Typing Architecture (DITA)    
+                                                             
+PURPOSE:    DTD to describe DITAVAL resources                
+                                                             
+ORIGINAL CREATION DATE: 2005                                 
+                                                             
+            (C) Copyright OASIS Open 2006, 2009.             
+            (C) Copyright IBM Corporation 2002, 2005.        
+            All Rights Reserved.                             
+                                                             
+ UPDATES:                                                    
+=============================================================
+
+]]></headerComment>
+    <moduleMetadata>
+      <moduleType>topicshell</moduleType>
+      <moduleShortName>ditaval</moduleShortName>
+      <shellPublicIds>
+        <dtdShell>-//OASIS//DTD DITA<var presep=" " name="ditaver"/> DITAVAL//EN</dtdShell>
+        <rncShell>urn:oasis:names:tc:dita:xsd:ditaval.rnc<var presep=":" name="ditaver"/></rncShell>
+        <rngShell>urn:oasis:names:tc:dita:xsd:ditaval.rng<var presep=":" name="ditaver"/></rngShell>
+        <xsdShell>urn:oasis:names:tc:dita:xsd:ditaval.xsd<var presep=":" name="ditaver"/></xsdShell>
+      </shellPublicIds>
+    </moduleMetadata>
+  </moduleDesc>
+
   <start>
     <ref name="val"/>
   </start>
@@ -142,10 +176,6 @@
     <empty/>
   </define>
   
-  <!--
-    The style attribute should be a color value (either a name, or a SRGB value).
-    See below for the supported color names (taken from the XHTML DTD).
-  -->
   <define name="revprop">
     <element name="revprop">
       <ref name="attlist.revprop"/>
@@ -179,6 +209,21 @@
     </optional>
     <optional>
       <attribute name="style">
+        <a:documentation>
+          The style attribute should be a color value (either a name, or a SRGB value).
+          See below for the supported color names (taken from the XHTML DTD).
+
+          There are 16 widely known color names with their sRGB values:
+          
+          black  = #000000    green  = #008000
+          silver = #C0C0C0    lime   = #00FF00
+          gray   = #808080    olive  = #808000
+          white  = #FFFFFF    yellow = #FFFF00
+          maroon = #800000    navy   = #000080
+          red    = #FF0000    blue   = #0000FF
+          purple = #800080    teal   = #008080
+          fuchsia= #FF00FF    aqua   = #00FFFF
+        </a:documentation>
         <choice>
           <value>underline</value>
           <value>double-underline</value>
@@ -190,16 +235,3 @@
     </optional>
   </define>
 </grammar>
-<!--
-
-There are 16 widely known color names with their sRGB values:
-  
-  black  = #000000    green  = #008000
-  silver = #C0C0C0    lime   = #00FF00
-  gray   = #808080    olive  = #808000
-  white  = #FFFFFF    yellow = #FFFF00
-  maroon = #800000    navy   = #000080
-  red    = #FF0000    blue   = #0000FF
-  purple = #800080    teal   = #008080
-  fuchsia= #FF00FF    aqua   = #00FFFF
--->

@@ -41,7 +41,7 @@
        select="concat($basedocsDir,'?',
              'recurse=yes;',      
              'on-error=warning;',
-             'select=*.(dita|ditamap|xml);'
+             'select=*.(dita|ditamap|xml|ditaval);'
             )"
     />
     <xsl:message> + [INFO] Validating documents in collection <xsl:value-of select="$collectionUri"/></xsl:message>
