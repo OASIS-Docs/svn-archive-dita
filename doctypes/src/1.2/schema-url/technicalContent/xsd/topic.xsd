@@ -126,10 +126,17 @@
 
 
    <xs:include schemaLocation="../../base/xsd/topicMod.xsd"/>
-
    <!--  ================ INFO-TYPES DEFINITION =====================  -->
    <xs:group name="info-types">
-      <xs:sequence/>
+      <xs:annotation>
+         <xs:documentation>
+This group is referenced in all topic modules but not defined there.
+It must be declared in topic-type shells.
+</xs:documentation>
+      </xs:annotation>
+      <xs:choice>
+         <xs:element ref="no-topic-nesting" maxOccurs="0" minOccurs="0"/>
+      </xs:choice>
    </xs:group>
 
    <xs:attributeGroup name="domains-att">

@@ -128,7 +128,7 @@
       -->
     <xsl:param name="isDitabase" tunnel="yes" as="xs:boolean" />
     
-    <!-- Generate an XSD shell for a map or topci type -->
+    <!-- Generate an XSD shell for a map or topic type -->
     
     <xsl:variable name="rootElement" 
       select="substring-before(/*/rng:start/rng:ref/@name,'.element')" 
@@ -238,34 +238,24 @@
   
   <xsl:text>&#x0a;</xsl:text>
       
+      <!-- Generate domain extension redefines (redefines of commonElements, metaDecl, tblDecl) -->    
   <xsl:call-template name="generateRedefines">
-    
+    <xsl:with-param name="doDebug" as="xs:boolean" tunnel="yes" select="$doDebug"/>
     <xsl:with-param name="modulesToProcess" select="$modulesToProcess" as="document-node()*"/>
   </xsl:call-template>
   <xsl:text>&#x0a;</xsl:text>
   <xsl:text>&#x0a;</xsl:text>
       
-      <!-- Now generate includes of topic or map modules and 
-           constraint modules. If a constraint module references
-           a module then that module should not be included
-           here as it will be included by the constraint module.
-           
-           The XSD pattern for constraints is essentially the same
-           as the RNG pattern in terms of how modules are referenced.
-           
-        -->
+  <!-- Now generate includes or redefines of topic or map modules and 
+       constraint modules. If a constraint module references
+       a module then that module should not be included
+       here as it will be included by the constraint module.
+       
+       The XSD pattern for constraints is essentially the same
+       as the RNG pattern in terms of how modules are referenced.
+       
+    -->
       
-      <!-- Get the set of top-level included modules: -->
-      <xsl:variable name="topLevelModules" as="document-node()*">
-        <xsl:apply-templates select="." mode="getReferencedModules">
-          <xsl:with-param name="origModule" select="root(.)" as="document-node()" tunnel="yes"/>
-          <xsl:with-param name="modulesToProcess" as="document-node()*" tunnel="yes"
-            select="$modulesToProcess" 
-          />
-          <!-- For shells we only care about the modules directly referenced from the shell -->
-          <xsl:with-param name="isProcessNestedIncludes" as="xs:boolean" tunnel="yes" select="false()"/>          
-        </xsl:apply-templates>
-      </xsl:variable>      
   
   <xsl:choose>
     <xsl:when test="$shellType = 'topicshell'">
@@ -273,12 +263,9 @@
       <xsl:text>&#x0a;</xsl:text>
       
       <xsl:if test="not($isDitabase)">
-        <xsl:apply-templates 
-          select="$topLevelModules[rngfunc:getModuleType(./*) = ('topic', 'constraint')]"
-          mode="generateIncludes">
+        <xsl:call-template name="handle-top-level-includes">
           <xsl:with-param name="doDebug" as="xs:boolean" tunnel="yes" select="$doDebug"/>
-          <xsl:with-param name="fileType" select="'mod'" as="xs:string" tunnel="yes"/>
-        </xsl:apply-templates>
+        </xsl:call-template>
       </xsl:if>
             
       <xsl:text>&#x0a;</xsl:text>
@@ -286,46 +273,38 @@
       <xsl:text>&#x0a;</xsl:text>
       
       <xsl:choose>
+        <!-- Get the set of top-level included modules: -->
         <xsl:when test="$isDitabase">
-          
-          <!-- Challenge here is to distinguish unconstrained topic types from 
-               constrained topic types and only generate redefines for the 
-               constraining module when the topic type is constrained.
-               
-            -->
-          
-          <xsl:apply-templates mode="ditabase-topicmod-includes"
-            select="$topLevelModules[rngfunc:getModuleType(./*) = ('topic', 'constraint')]"
-            >
+          <xsl:variable name="topLevelModules" as="document-node()*">
+            <xsl:apply-templates select="." mode="getReferencedModules">
+              <xsl:with-param name="origModule" select="root(.)" as="document-node()" tunnel="yes"/>
+              <xsl:with-param name="modulesToProcess" as="document-node()*" tunnel="yes"
+                select="$modulesToProcess" 
+              />
+              <!-- For shells we only care about the modules directly referenced from the shell -->
+              <xsl:with-param name="isProcessNestedIncludes" as="xs:boolean" tunnel="yes" select="false()"/>          
+            </xsl:apply-templates>
+          </xsl:variable>      
+          <xsl:call-template name="generate-ditabase-includes">
             <xsl:with-param name="doDebug" as="xs:boolean" tunnel="yes" select="$doDebug"/>
-          </xsl:apply-templates>
-          
-          <xsl:variable name="ditabaseModUri" as="xs:string"
-            select="
-            if ($doUseURNsInShell) 
-               then 'urn:oasis:names:tc:dita:xsd:ditabaseMod.xsd' 
-               else 'ditabaseMod.xsd'"
-          />
-          <xs:include schemaLocation="{$ditabaseModUri}"/>
-          
-          <xs:group name="ditabase-info-types">
-            <xs:choice>
-              <xs:group ref="info-types"/>
-            </xs:choice>
-          </xs:group>
-          
-          <xs:group name="info-types">
-            <xs:choice>
-              <xsl:for-each select="$modulesToProcess[rngfunc:getModuleType(./*) = 'topic']">
-                <xs:element ref="{rngfunc:getModuleShortName(./*)}"/>
-              </xsl:for-each>
-            </xs:choice>
-          </xs:group>
+            <xsl:with-param name="topLevelModules" as="document-node()*" select="$topLevelModules"/>
+            <xsl:with-param name="modulesToProcess" as="document-node()*" tunnel="yes"
+              select="$modulesToProcess" 
+            />
+          </xsl:call-template>
           
         </xsl:when>
         <xsl:otherwise>
           <xs:group name="info-types">
-            <xs:sequence/>    
+            <xs:annotation>
+              <xs:documentation>
+This group is referenced in all topic modules but not defined there.
+It must be declared in topic-type shells.
+</xs:documentation>
+            </xs:annotation>
+            <xs:choice>
+              <xs:element ref="no-topic-nesting" maxOccurs="0" minOccurs="0"/>
+            </xs:choice>    
           </xs:group>
         </xsl:otherwise>
       </xsl:choose>
@@ -333,12 +312,9 @@
       <xsl:text>&#x0a;</xsl:text>
     </xsl:when>
     <xsl:when test="$shellType = 'mapshell'">
-      <xsl:apply-templates 
-        select="$modulesToProcess[rngfunc:getModuleType(./*) = ('map', 'constraint')]"
-        mode="generateIncludes">
+      <xsl:call-template name="handle-top-level-includes">
         <xsl:with-param name="doDebug" as="xs:boolean" tunnel="yes" select="$doDebug"/>
-        <xsl:with-param name="fileType" select="'mod'" as="xs:string" tunnel="yes"/>
-      </xsl:apply-templates>
+      </xsl:call-template>
       <xsl:text>&#x0a;</xsl:text>
     </xsl:when>
      <xsl:otherwise>
@@ -356,6 +332,94 @@
     </xs:schema>
   </xsl:template>  
   
+  <xsl:template name="handle-top-level-includes">
+    <!-- Context is an rng:grammar element -->
+    <xsl:param name="doDebug" as="xs:boolean" tunnel="yes" select="false()"></xsl:param>
+    <!-- 
+       For each top-level include we need to determine if the module is constrained or
+       if there are any overridden groups (e.g., *-info-types). If there are, we need to
+       generate xs:redefine otherwise it's just a normal include.
+              
+      -->
+    <xsl:apply-templates select=".//rng:include" mode="handleTopLevelIncludes">
+      <xsl:with-param name="doDebug" as="xs:boolean" tunnel="yes" select="$doDebug"/>
+    </xsl:apply-templates>
+  </xsl:template>
+  
+  <xsl:template mode="handleTopLevelIncludes" match="rng:include">
+    <xsl:param name="doDebug" as="xs:boolean" tunnel="yes" select="false()"></xsl:param>
+    <xsl:param name="xsdDir" tunnel="yes" as="xs:string" />
+    <xsl:param name="rngShellUrl" tunnel="yes" as="xs:string"/>
+    
+    <!-- NOTE: As far as I can figure out there's no easy way to determine whether
+         a given include of a given module needs to be a redefine: it depends
+         on the modifications (or lack thereof) to the *-info-types group,
+         any extensions to domain-defined groups for non-base-type elements,
+         etc.
+         
+         So the basic approach is to have the default be a simple include and
+         use overrides for each known case.
+      -->
+    
+    <xsl:variable name="includedRNGModule" as="document-node()?"
+      select="document(@href, root(.))"
+    />
+    <xsl:if test="rngfunc:getModuleType($includedRNGModule/*) = ('topic', 'map', 'constraint')">
+      <xsl:variable name="xsdUri" as="xs:string"
+        select="local:constructModuleSchemaLocation($includedRNGModule/*, 'mod', $xsdDir, $rngShellUrl)"
+      />
+      <xs:include schemaLocation="{$xsdUri}">
+        <xsl:apply-templates select="a:documentation" mode="handleDocumentation"/>
+      </xs:include>
+    </xsl:if>
+  </xsl:template>
+  
+  <xsl:template mode="handleDocumentation" match="a:documentation">
+    <xs:annotation>
+      <xs:documentation><xsl:apply-templates mode="documentation"/></xs:documentation>
+    </xs:annotation>
+  </xsl:template>
+    
+  <xsl:template name="generate-ditabase-includes">
+    <xsl:param name="doDebug" as="xs:boolean" tunnel="yes" select="false()"></xsl:param>
+    <xsl:param name="topLevelModules" as="document-node()*"/>
+    <xsl:param name="modulesToProcess" as="document-node()*" tunnel="yes"/>
+    
+    <!-- Challenge here is to distinguish unconstrained topic types from 
+               constrained topic types and only generate redefines for the 
+               constraining module when the topic type is constrained.
+               
+            -->
+    
+    <xsl:apply-templates mode="ditabase-topicmod-includes"
+      select="$topLevelModules[rngfunc:getModuleType(./*) = ('topic', 'constraint')]"
+      >
+      <xsl:with-param name="doDebug" as="xs:boolean" tunnel="yes" select="$doDebug"/>
+    </xsl:apply-templates>
+    
+    <xsl:variable name="ditabaseModUri" as="xs:string"
+      select="
+      if ($doUseURNsInShell) 
+      then 'urn:oasis:names:tc:dita:xsd:ditabaseMod.xsd' 
+      else 'ditabaseMod.xsd'"
+    />
+    <xs:include schemaLocation="{$ditabaseModUri}"/>
+    
+    <xs:group name="ditabase-info-types">
+      <xs:choice>
+        <xs:group ref="info-types"/>
+      </xs:choice>
+    </xs:group>
+    
+    <xs:group name="info-types">
+      <xs:choice>
+        <xsl:for-each select="$modulesToProcess[rngfunc:getModuleType(./*) = 'topic']">
+          <xs:element ref="{rngfunc:getModuleShortName(./*)}"/>
+        </xsl:for-each>
+      </xs:choice>
+    </xs:group>
+  </xsl:template>
+  
   <xsl:template name="generateRedefines">
     <xsl:param name="doDebug" as="xs:boolean" tunnel="yes" select="false()"/>
     <xsl:param name="modulesToProcess" as="document-node()*"/>
@@ -371,15 +435,15 @@
     <xsl:if test="$doDebug">
       <xsl:message> + [DEBUG] generateRedefines(): Have <xsl:value-of select="count($modulesToProcess)"/> modules to process.</xsl:message>
     </xsl:if>
-        <xsl:message> + [INFO] Generating domain extension redefines... </xsl:message>
-        <xsl:variable name="domainModules" as="element()*"
-          select="$modulesToProcess[rngfunc:isElementDomain(.) or rngfunc:isAttributeDomain(.)]/*" 
-        />
-        <xsl:message> + [INFO] Domain modules to integrate: <xsl:sequence select="for $mod in $domainModules return rngfunc:getModuleShortName($mod)"/></xsl:message>
-    
-        <xsl:variable name="domainExtensionPatterns" as="element()*"
-          select="$domainModules//rng:define[starts-with(@name, rngfunc:getModuleShortName(root(.)/*))]"
-        />
+    <xsl:message> + [INFO] Generating domain extension redefines... </xsl:message>
+    <xsl:variable name="domainModules" as="element()*"
+      select="$modulesToProcess[rngfunc:isElementDomain(.) or rngfunc:isAttributeDomain(.)]/*" 
+    />
+    <xsl:message> + [INFO] Domain modules to integrate: <xsl:sequence select="for $mod in $domainModules return rngfunc:getModuleShortName($mod)"/></xsl:message>
+
+    <xsl:variable name="domainExtensionPatterns" as="element()*"
+      select="$domainModules//rng:define[starts-with(@name, rngfunc:getModuleShortName(root(.)/*))]"
+    />
     
     <!-- Domain elements extend element types defined in one of the base modules (commmentElements, 
          metaDecl, tblDecl) or the map or topic module (mapMod, topicMod) or in other domains (e.g.,
@@ -493,32 +557,6 @@
       </xsl:if>
     </xsl:for-each>
 
-<!--
-        <xsl:for-each-group select="$domainExtensionPatterns" 
-          group-by="substring-after(@name, concat(rngfunc:getModuleShortName(root(.)/*), '-'))"> -->
-<!--
-     <xs:group name="ph">
-      <xs:choice>
-        <xs:group ref="ph"/>
-        <xs:group ref="hi-d-ph" />
-      </xs:choice>
-    </xs:group>
-            
-          
-            <xsl:variable name="groupName" as="xs:string"
-              select="current-grouping-key()"
-            />
-            <xs:group name="{$groupName}">
-              <xs:choice>
-                <xs:group ref="{$groupName}"/>
-                <xsl:for-each select="current-group()">
-                  <xs:group ref="{@name}"/>
-                </xsl:for-each>
-              </xs:choice>
-            </xs:group>
-        </xsl:for-each-group>
--->
-
   </xsl:template>
   
   <xsl:template match="/" mode="generateIncludes">
@@ -550,6 +588,61 @@
       select="local:constructModuleSchemaLocation(., $fileType, $xsdDir, $rngShellUrl)"
       />
     
+    <!-- NOTE: For XSD we can't just blindly use redefine to set the *-info-types group: if the
+         group is redefined in the RNG.
+         
+         For example, concept.rng has this declaration:
+         
+          <include href="conceptMod.rng">
+            <define name="concept-info-types">
+              <ref name="concept.element"/>
+            </define>
+          </include>
+          
+          For DTDs, the correct result is:
+          
+          <!ENTITY % concept-info-types
+              "concept"
+          >
+          
+          However, for XSD, if you had:
+          
+          <xs:redefine schemaLocation="./conceptMod.xsd">
+             <xs:group name="concept-info-types">
+               <xs:choice>
+                 <xs:group ref="concept-info-types"/>
+                 <xs:element ref="concept"/>
+               </xs:choice>
+             </xs:group>
+           </xs:redefine>
+           
+           The content model is ambiguous (and invalid) because
+           the base concept-info-types already includes element
+           "concept".
+           
+           So for XSD the correct redefine is:
+           
+           <xs:redefine schemaLocation="./conceptMod.xsd">
+             <xs:group name="concept-info-types">
+               <xs:choice>
+                 <xs:group ref="concept-info-types"/>
+               </xs:choice>
+             </xs:group>
+           </xs:redefine>
+
+           Which is the same as no redefine (but logically equivalent to the
+           RNG and DTD).
+           
+           Only in the case where the redefinition includes elements not
+           in the base would they need to be included in the redefine.
+           
+           For DITA 1.2 the only shell that actually needs a redefine
+           is learningContent: all other shells do not change the
+           base topic nesting definition. However, the original 1.2 XSD
+           construction omitted from the XSD redefines that had no
+           practical effect.
+
+      -->
     <xs:include schemaLocation="{$schemaLocation}"/>        
     <xsl:text>&#x0a;</xsl:text>
   </xsl:template>

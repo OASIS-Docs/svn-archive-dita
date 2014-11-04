@@ -10,7 +10,8 @@
   xmlns:ditaarch="http://dita.oasis-open.org/architecture/2005/"
   xmlns:rngfunc="http://dita.oasis-open.org/dita/rngfunctions"
   xmlns:local="http://local-functions"
-  exclude-result-prefixes="xs xd rng rnga relpath str rngfunc local rng2ditadtd"
+  xmlns:a="http://relaxng.org/ns/compatibility/annotations/1.0"
+  exclude-result-prefixes="xs xd rng rnga relpath str rngfunc local rng2ditadtd a"
   version="2.0">
   
   <!-- ===========================================================
@@ -222,6 +223,122 @@
     </xs:schema>
   </xsl:template>
   
+  <!-- =====================================
+       Overrides for includes that need
+       to be redefines (e.g., topic modules
+       that redefine the *-info-types group
+       ===================================== -->
   
+
+  <xsl:template mode="handleTopLevelIncludes" match="rng:include[.//rng:define[ends-with(@name, '-info-types')]//rng:empty]"
+    priority="20">
+    <!-- An include of a topic module that sets the *-info-types pattern to empty. -->
+    <xsl:param name="doDebug" as="xs:boolean" tunnel="yes" select="false()"></xsl:param>
+    <xsl:param name="xsdDir" tunnel="yes" as="xs:string" />
+    <xsl:param name="rngShellUrl" tunnel="yes" as="xs:string"/>
+    
+    
+    <xsl:variable name="includedRNGModule" as="document-node()?"
+      select="document(@href, root(.))"
+    />
+    <xsl:if test="rngfunc:getModuleType($includedRNGModule/*) = ('topic', 'map')">
+      
+      <xsl:variable name="includedModuleShortName" as="xs:string"
+        select="rngfunc:getModuleShortName($includedRNGModule/*)"
+      />
+      <xsl:variable name="xsdUri" as="xs:string"
+        select="local:constructModuleSchemaLocation($includedRNGModule/*, 'mod', $xsdDir, $rngShellUrl)"
+      />
+      <xs:redefine schemaLocation="{$xsdUri}">
+        <xsl:apply-templates select="a:documentation" mode="handleDocumentation"/>
+        <xs:group name="{$includedModuleShortName}-info-types">
+          <xs:choice>
+            <xs:group ref="info-types"/>
+          </xs:choice>
+        </xs:group>
+      </xs:redefine>
+    </xsl:if>
+  </xsl:template>
+  
+  
+  <xsl:template mode="handleTopLevelIncludes" match="rng:include[.//rng:define[@name = 'learningContent-info-types']]" 
+    priority="20">
+    <!-- An include of a topic module that sets the *-info-types pattern to empty. -->
+    <xsl:param name="doDebug" as="xs:boolean" tunnel="yes" select="false()"></xsl:param>
+    <xsl:param name="xsdDir" tunnel="yes" as="xs:string" />
+    <xsl:param name="rngShellUrl" tunnel="yes" as="xs:string"/>
+    
+    
+    <xsl:variable name="includedRNGModule" as="document-node()?"
+      select="document(@href, root(.))"
+    />
+    <xsl:variable name="includedModuleShortName" as="xs:string"
+      select="rngfunc:getModuleShortName($includedRNGModule/*)"
+    />
+    <xsl:variable name="xsdUri" as="xs:string"
+      select="local:constructModuleSchemaLocation($includedRNGModule/*, 'mod', $xsdDir, $rngShellUrl)"
+    />
+    <xs:redefine schemaLocation="{$xsdUri}">
+      <xsl:apply-templates select="a:documentation" mode="handleDocumentation"/>
+      <xs:group name="learningContent-info-types">
+        <xs:choice>
+          <xs:group ref="info-types"/>
+        </xs:choice>
+      </xs:group>
+      
+      <xs:group name="learningContent.content">
+        <xs:sequence>
+          <xs:group ref="learningContent.content"/>
+          <xs:choice minOccurs="0" maxOccurs="unbounded">
+            <xs:element ref="concept"/>
+            <xs:element ref="reference"/>
+            <xs:element ref="task"/>
+            <xs:element ref="topic"/>
+          </xs:choice>
+          <xs:sequence>
+            <xs:element ref="learningAssessment" minOccurs="0"/>
+            <xs:element ref="learningSummary" minOccurs="0"/>
+          </xs:sequence>
+        </xs:sequence>
+      </xs:group>
+    </xs:redefine>
+  </xsl:template>
+  
+  
+  
+  <!-- ============================
+       Overrides for -info-types 
+       ============================ -->
+  
+  <xsl:template match="
+    rng:define[ends-with(@name, 'learningAssessment-info-types')] |
+    rng:define[ends-with(@name, 'learningContent-info-types')] |
+    rng:define[ends-with(@name, 'learningPlan-info-types')] |
+    rng:define[ends-with(@name, 'learningSummary-info-types')] |
+    rng:define[ends-with(@name, 'glossentry-info-types')] |
+    rng:define[ends-with(@name, 'glossentry-info-types')] |
+    rng:define[ends-with(@name, 'learningContentlearningOverview')]" 
+    mode="handleDefinitionsForMod" priority="50">
+    <xs:group name="{rngfunc:getModuleShortName(/*)}-info-types">
+      <xs:sequence>
+        <xs:choice>
+          <xs:group ref="no-topic-nesting"/>
+          <xs:group ref="info-types"/>
+        </xs:choice>
+      </xs:sequence>
+    </xs:group>
+    
+  </xsl:template>
+
+  <xsl:template match="rng:define[ends-with(@name, 'glossgroup-info-types')]" 
+    mode="handleDefinitionsForMod" priority="50">
+    <xs:group name="glossgroup-info-types">
+      <xs:choice>
+        <xs:group ref="glossgroup" />
+        <xs:group ref="glossentry" />
+        <xs:group ref="info-types"/>
+      </xs:choice>
+    </xs:group>    
+  </xsl:template>    
   
 </xsl:stylesheet>

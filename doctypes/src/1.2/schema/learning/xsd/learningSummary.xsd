@@ -105,11 +105,24 @@
 
    <xs:include schemaLocation="urn:oasis:names:tc:dita:xsd:topicMod.xsd:1.2"/>
    <xs:include schemaLocation="urn:oasis:names:tc:dita:xsd:learningBaseMod.xsd:1.2"/>
-   <xs:include schemaLocation="urn:oasis:names:tc:dita:xsd:learningSummaryMod.xsd:1.2"/>
-
+   <xs:redefine schemaLocation="urn:oasis:names:tc:dita:xsd:learningSummaryMod.xsd:1.2">
+      <xs:group name="learningSummary-info-types">
+         <xs:choice>
+            <xs:group ref="info-types"/>
+         </xs:choice>
+      </xs:group>
+   </xs:redefine>
    <!--  ================ INFO-TYPES DEFINITION =====================  -->
    <xs:group name="info-types">
-      <xs:sequence/>
+      <xs:annotation>
+         <xs:documentation>
+This group is referenced in all topic modules but not defined there.
+It must be declared in topic-type shells.
+</xs:documentation>
+      </xs:annotation>
+      <xs:choice>
+         <xs:element ref="no-topic-nesting" maxOccurs="0" minOccurs="0"/>
+      </xs:choice>
    </xs:group>
 
    <xs:attributeGroup name="domains-att">

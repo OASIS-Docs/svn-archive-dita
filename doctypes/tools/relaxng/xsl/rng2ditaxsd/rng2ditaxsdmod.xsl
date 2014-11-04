@@ -332,6 +332,9 @@
   <xsl:template match="rng:define[ends-with(@name, '-info-types')]" 
     mode="handleDefinitionsForMod" priority="40">
     <!-- FIXME: This may need to be more dynamic, not sure. -->
+    <!-- NOTE: This pattern differs from the RNG/DTD pattern because
+               of restrictions imposed by xs:redefine.
+      -->
     <xs:group name="{rngfunc:getModuleShortName(/*)}-info-types">
       <xs:choice>
         <xs:group ref="{rngfunc:getModuleShortName(/*)}"/>
@@ -736,14 +739,30 @@
     </xs:choice>
   </xsl:template>
   
+  <xsl:template mode="generateXsdContentModel" match="rng:oneOrMore[count(* except (a:documentation)) gt 1]" priority="10">
+    <xsl:param name="doDebug" as="xs:boolean" tunnel="yes" select="false()"/>
+
+    <xs:sequence minOccurs="1" maxOccurs="unbounded">
+      <xsl:apply-templates mode="#current">
+        <xsl:with-param name="doDebug" as="xs:boolean" tunnel="yes" select="$doDebug"/>
+      </xsl:apply-templates>
+    </xs:sequence>
+  </xsl:template>
+  
   <xsl:template mode="generateXsdContentModel" match="rng:oneOrMore/rng:choice" priority="10">
     <xsl:param name="doDebug" as="xs:boolean" tunnel="yes" select="false()"/>
+    
     <xs:choice minOccurs="1" maxOccurs="unbounded">
       <xsl:apply-templates mode="#current">
         <xsl:with-param name="doDebug" as="xs:boolean" tunnel="yes" select="$doDebug"/>
       </xsl:apply-templates>
     </xs:choice>
   </xsl:template>
+  
+  <xsl:template mode="generateXsdContentModel" match="rng:oneOrMore/rng:ref">
+    <xsl:param name="doDebug" as="xs:boolean" tunnel="yes" select="false()"/>
+    <xs:group ref="{@name}" minOccurs="1" maxOccurs="unbounded"/>
+  </xsl:template>  
   
   <xsl:template mode="generateXsdContentModel" match="rng:optional/rng:choice" priority="10">
     <xsl:param name="doDebug" as="xs:boolean" tunnel="yes" select="false()"/>
@@ -775,11 +794,6 @@
     <xs:group ref="{@name}" minOccurs="0" maxOccurs="unbounded"/>
   </xsl:template>
 
-  <xsl:template mode="generateXsdContentModel" match="rng:oneOrMore/rng:ref">
-    <xsl:param name="doDebug" as="xs:boolean" tunnel="yes" select="false()"/>
-    <xs:group ref="{@name}" minOccurs="1" maxOccurs="unbounded"/>
-  </xsl:template>
-  
   <xsl:template match="rng:externalRef" mode="constructExternalRefImports">
     <xsl:param name="doDebug" as="xs:boolean" tunnel="yes" select="false()"/>
     

@@ -143,17 +143,81 @@
 
 
    <xs:include schemaLocation="urn:oasis:names:tc:dita:xsd:learningBaseMod.xsd:1.3"/>
-   <xs:include schemaLocation="urn:oasis:names:tc:dita:xsd:topicMod.xsd:1.3"/>
-   <xs:include schemaLocation="urn:oasis:names:tc:dita:xsd:taskMod.xsd:1.3"/>
-   <xs:include schemaLocation="urn:oasis:names:tc:dita:xsd:conceptMod.xsd:1.3"/>
-   <xs:include schemaLocation="urn:oasis:names:tc:dita:xsd:referenceMod.xsd:1.3"/>
-   <xs:include schemaLocation="urn:oasis:names:tc:dita:xsd:learningSummaryMod.xsd:1.3"/>
-   <xs:include schemaLocation="urn:oasis:names:tc:dita:xsd:learningAssessmentMod.xsd:1.3"/>
-   <xs:include schemaLocation="urn:oasis:names:tc:dita:xsd:learningContentMod.xsd:1.3"/>
-
+   <xs:redefine schemaLocation="urn:oasis:names:tc:dita:xsd:topicMod.xsd:1.3">
+      <xs:group name="topic-info-types">
+         <xs:choice>
+            <xs:group ref="info-types"/>
+         </xs:choice>
+      </xs:group>
+   </xs:redefine>
+   <xs:redefine schemaLocation="urn:oasis:names:tc:dita:xsd:taskMod.xsd:1.3">
+      <xs:group name="task-info-types">
+         <xs:choice>
+            <xs:group ref="info-types"/>
+         </xs:choice>
+      </xs:group>
+   </xs:redefine>
+   <xs:redefine schemaLocation="urn:oasis:names:tc:dita:xsd:conceptMod.xsd:1.3">
+      <xs:group name="concept-info-types">
+         <xs:choice>
+            <xs:group ref="info-types"/>
+         </xs:choice>
+      </xs:group>
+   </xs:redefine>
+   <xs:redefine schemaLocation="urn:oasis:names:tc:dita:xsd:referenceMod.xsd:1.3">
+      <xs:group name="reference-info-types">
+         <xs:choice>
+            <xs:group ref="info-types"/>
+         </xs:choice>
+      </xs:group>
+   </xs:redefine>
+   <xs:redefine schemaLocation="urn:oasis:names:tc:dita:xsd:learningSummaryMod.xsd:1.3">
+      <xs:group name="learningSummary-info-types">
+         <xs:choice>
+            <xs:group ref="info-types"/>
+         </xs:choice>
+      </xs:group>
+   </xs:redefine>
+   <xs:redefine schemaLocation="urn:oasis:names:tc:dita:xsd:learningAssessmentMod.xsd:1.3">
+      <xs:group name="learningAssessment-info-types">
+         <xs:choice>
+            <xs:group ref="info-types"/>
+         </xs:choice>
+      </xs:group>
+   </xs:redefine>
+   <xs:redefine schemaLocation="urn:oasis:names:tc:dita:xsd:learningContentMod.xsd:1.3">
+      <xs:group name="learningContent-info-types">
+         <xs:choice>
+            <xs:group ref="info-types"/>
+         </xs:choice>
+      </xs:group>
+      <xs:group name="learningContent.content">
+         <xs:sequence>
+            <xs:group ref="learningContent.content"/>
+            <xs:choice minOccurs="0" maxOccurs="unbounded">
+               <xs:element ref="concept"/>
+               <xs:element ref="reference"/>
+               <xs:element ref="task"/>
+               <xs:element ref="topic"/>
+            </xs:choice>
+            <xs:sequence>
+               <xs:element ref="learningAssessment" minOccurs="0"/>
+               <xs:element ref="learningSummary" minOccurs="0"/>
+            </xs:sequence>
+         </xs:sequence>
+      </xs:group>
+   </xs:redefine>
    <!--  ================ INFO-TYPES DEFINITION =====================  -->
    <xs:group name="info-types">
-      <xs:sequence/>
+      <xs:annotation>
+         <xs:documentation>
+This group is referenced in all topic modules but not defined there.
+It must be declared in topic-type shells.
+</xs:documentation>
+      </xs:annotation>
+      <xs:choice>
+         <xs:element ref="no-topic-nesting" maxOccurs="0" minOccurs="0"/>
+      </xs:choice>
    </xs:group>
 
    <xs:attributeGroup name="domains-att">

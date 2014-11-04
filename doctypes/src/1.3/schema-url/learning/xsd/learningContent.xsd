@@ -143,17 +143,81 @@
 
 
    <xs:include schemaLocation="./learningBaseMod.xsd"/>
-   <xs:include schemaLocation="../../base/xsd/topicMod.xsd"/>
-   <xs:include schemaLocation="../../technicalContent/xsd/taskMod.xsd"/>
-   <xs:include schemaLocation="../../technicalContent/xsd/conceptMod.xsd"/>
-   <xs:include schemaLocation="../../technicalContent/xsd/referenceMod.xsd"/>
-   <xs:include schemaLocation="./learningSummaryMod.xsd"/>
-   <xs:include schemaLocation="./learningAssessmentMod.xsd"/>
-   <xs:include schemaLocation="./learningContentMod.xsd"/>
-
+   <xs:redefine schemaLocation="../../base/xsd/topicMod.xsd">
+      <xs:group name="topic-info-types">
+         <xs:choice>
+            <xs:group ref="info-types"/>
+         </xs:choice>
+      </xs:group>
+   </xs:redefine>
+   <xs:redefine schemaLocation="../../technicalContent/xsd/taskMod.xsd">
+      <xs:group name="task-info-types">
+         <xs:choice>
+            <xs:group ref="info-types"/>
+         </xs:choice>
+      </xs:group>
+   </xs:redefine>
+   <xs:redefine schemaLocation="../../technicalContent/xsd/conceptMod.xsd">
+      <xs:group name="concept-info-types">
+         <xs:choice>
+            <xs:group ref="info-types"/>
+         </xs:choice>
+      </xs:group>
+   </xs:redefine>
+   <xs:redefine schemaLocation="../../technicalContent/xsd/referenceMod.xsd">
+      <xs:group name="reference-info-types">
+         <xs:choice>
+            <xs:group ref="info-types"/>
+         </xs:choice>
+      </xs:group>
+   </xs:redefine>
+   <xs:redefine schemaLocation="./learningSummaryMod.xsd">
+      <xs:group name="learningSummary-info-types">
+         <xs:choice>
+            <xs:group ref="info-types"/>
+         </xs:choice>
+      </xs:group>
+   </xs:redefine>
+   <xs:redefine schemaLocation="./learningAssessmentMod.xsd">
+      <xs:group name="learningAssessment-info-types">
+         <xs:choice>
+            <xs:group ref="info-types"/>
+         </xs:choice>
+      </xs:group>
+   </xs:redefine>
+   <xs:redefine schemaLocation="./learningContentMod.xsd">
+      <xs:group name="learningContent-info-types">
+         <xs:choice>
+            <xs:group ref="info-types"/>
+         </xs:choice>
+      </xs:group>
+      <xs:group name="learningContent.content">
+         <xs:sequence>
+            <xs:group ref="learningContent.content"/>
+            <xs:choice minOccurs="0" maxOccurs="unbounded">
+               <xs:element ref="concept"/>
+               <xs:element ref="reference"/>
+               <xs:element ref="task"/>
+               <xs:element ref="topic"/>
+            </xs:choice>
+            <xs:sequence>
+               <xs:element ref="learningAssessment" minOccurs="0"/>
+               <xs:element ref="learningSummary" minOccurs="0"/>
+            </xs:sequence>
+         </xs:sequence>
+      </xs:group>
+   </xs:redefine>
    <!--  ================ INFO-TYPES DEFINITION =====================  -->
    <xs:group name="info-types">
-      <xs:sequence/>
+      <xs:annotation>
+         <xs:documentation>
+This group is referenced in all topic modules but not defined there.
+It must be declared in topic-type shells.
+</xs:documentation>
+      </xs:annotation>
+      <xs:choice>
+         <xs:element ref="no-topic-nesting" maxOccurs="0" minOccurs="0"/>
+      </xs:choice>
    </xs:group>
 
    <xs:attributeGroup name="domains-att">
