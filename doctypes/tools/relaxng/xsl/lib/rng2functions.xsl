@@ -456,23 +456,94 @@
            This list should not include the candidate module itself.
       -->
     </xsl:param>
+    <xsl:sequence select="rngfunc:isExtendedModule($candModule, $domainModules, false())"/>
+  </xsl:function>
+  
+  <xsl:function name="rngfunc:isExtendedModule" as="xs:boolean">
+    <!-- Returns true if the candidate module declares a top-level element
+         extended by any other module in the list of modules. This check
+         is based on looking for patterns that end with "-{tagname}", where
+         "tagname" is the name of an element type defined in one of the 
+         element-type-name patterns defined in the candidate module.
+      -->
+    <xsl:param name="candModule" as="document-node()">
+      <!-- The candidate module. -->
+    </xsl:param>
+    <xsl:param name="domainModules" as="document-node()*">
+      <!-- The domain modules that may extend types in the candidate module.
+           This list should not include the candidate module itself.
+      -->
+    </xsl:param>
+    <xsl:param name="doDebug" as="xs:boolean"/>
+    
+    <!-- The list for metaDecl is hard coded because the patterns are
+         defined in the commonElementsMod.rng, reflecting the original
+         DTD design.
+      -->
+    <xsl:variable name="metaDeclTopLevelTypes" as="xs:string*"
+      select="(
+      'audience',
+      'author',
+      'brand',
+      'category',
+      'component',
+      'copyrholder',
+      'copyright',
+      'copyryear',
+      'created',
+      'critdates',
+      'featnum',
+      'keywords',
+      'metadata',
+      'othermeta',
+      'permissions',
+      'platform',
+      'prodinfo',
+      'prodname',
+      'prognum',
+      'publisher',
+      'resourceid',
+      'revised',
+      'series',
+      'source',
+      'vrm',
+      'vrmlist'               )"
+    />
     
     <!-- The tag names of top-level element types defined in the candidate module: -->
     <xsl:variable name="top-level-types" as="xs:string*"
-      select="$candModule/*/rng:define[rng:ref[ends-with(@name, '.element')]]/@name"
+      select="if (rngfunc:getModuleShortName($candModule/*) = 'metaDecl')
+                 then $metaDeclTopLevelTypes
+                 else $candModule/*/rng:define[rng:ref[ends-with(@name, '.element')]]/@name"
     />
     
+    <xsl:if test="$doDebug">
+      <xsl:message> + [DEBUG] isExtendedModule(): top-level-types=<xsl:sequence select="$top-level-types"/></xsl:message>
+    </xsl:if>
     <!-- Domain extension patterns declared in any domain module: -->
     <xsl:variable name="domainExtensionPatternNames" as="xs:string*"
       select="$domainModules//rng:define[starts-with(@name, rngfunc:getModuleShortName(root(.)/*))]/@name"
     />
+    <xsl:if test="$doDebug">
+      <xsl:message> + [DEBUG] isExtendedModule(): domainExtensionPatternNames=<xsl:sequence
+          select="$domainExtensionPatternNames"/></xsl:message>
+    </xsl:if>
+    
     <xsl:variable name="topLevelNames" as="xs:string*"
       select="distinct-values(for $name in $domainExtensionPatternNames return tokenize($name, '-')[last()])"
     />
+    <xsl:if test="$doDebug">
+      <xsl:message> + [DEBUG] isExtendedModule(): topLevelNames=<xsl:sequence
+        select="$topLevelNames"/></xsl:message>
+    </xsl:if>
     
     <!-- List comparisons are true of any item in the left-hand list occurs in the right-hand list. -->
     <xsl:variable name="result" as="xs:boolean" 
       select="$top-level-types = $topLevelNames"/>
+    <xsl:if test="$doDebug">
+      <xsl:message> + [DEBUG] isExtendedModule(): Returning <xsl:sequence
+        select="$result"/></xsl:message>
+    </xsl:if>
     <xsl:sequence select="$result"/>
     
   </xsl:function>

@@ -130,10 +130,6 @@
     
     <!-- Generate an XSD shell for a map or topic type -->
     
-    <xsl:variable name="rootElement" 
-      select="substring-before(/*/rng:start/rng:ref/@name,'.element')" 
-      as="xs:string" />
-    
     <xsl:message> + [INFO] === Generating XSD shell <xsl:value-of select="$xsdFilename" />...</xsl:message>
     
     <xsl:variable name="shellType" select="rngfunc:getModuleType(.)" as="xs:string"/>
@@ -185,9 +181,17 @@
       <xsl:comment> ================ GROUP DEFINITIONS ===================== </xsl:comment>
       <xsl:text>&#x0a;</xsl:text>
       
+      <xsl:if test="$doDebug">
+        <xsl:message> + [DEBUG] generating include for metaDecl.</xsl:message>
+      </xsl:if>
+      
       <!-- The tbl and metaDecl group modules are included before the the topic ones. --> 
       <xsl:if test="not(rngfunc:isExtendedModule($modulesToProcess[rngfunc:getModuleShortName(./*) = 'metaDecl'],
-                                                 ($modulesToProcess except .)))">
+                                                 ($modulesToProcess except .),
+                                                 $doDebug))">
+        <xsl:if test="$doDebug">
+          <xsl:message> + [DEBUG]  metaDecl is not extended, generating xs:include...</xsl:message>
+        </xsl:if>
         <xsl:apply-templates 
           mode="generateIncludes"
           select="$modulesToProcess[rngfunc:getModuleShortName(./*) = 'metaDecl']" 
@@ -196,6 +200,7 @@
           <xsl:with-param name="fileType" select="'grp'" as="xs:string" tunnel="yes"/>
         </xsl:apply-templates>
       </xsl:if>
+      <xsl:message> + [DEBUG] generating include for tblDecl..</xsl:message>
       <xsl:if test="not(rngfunc:isExtendedModule($modulesToProcess[rngfunc:getModuleShortName(./*) = 'tblDecl'],
         ($modulesToProcess except .)))">
         <xsl:apply-templates 
