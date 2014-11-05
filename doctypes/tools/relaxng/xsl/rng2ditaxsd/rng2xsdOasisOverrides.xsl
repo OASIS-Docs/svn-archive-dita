@@ -55,6 +55,9 @@
     <xs:group name="taskPostStep">
       <xs:sequence>
         <xs:group ref="result"  minOccurs="0"/>
+        <xsl:if test="$ditaVersion = '1.3'">
+          <xs:group ref="tasktroubleshooting" minOccurs="0"/>
+        </xsl:if>
         <xs:group ref="example"  minOccurs="0" maxOccurs="unbounded"/>
         <xs:group ref="postreq"  minOccurs="0" maxOccurs="unbounded"/>  
       </xs:sequence>
@@ -98,6 +101,9 @@
         <xs:sequence>
           <xs:sequence>
             <xs:group ref="result"  minOccurs="0"/>
+            <xsl:if test="$ditaVersion = '1.3'">
+              <xs:group ref="tasktroubleshooting" minOccurs="0"/>
+            </xsl:if>
             <xs:group ref="example"  minOccurs="0"/>
             <xs:group ref="postreq"  minOccurs="0"/>
           </xs:sequence>

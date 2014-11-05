@@ -446,8 +446,6 @@
          in the generated XSD.
       -->
     
-    <xsl:variable name="doDebug" as="xs:boolean" select="true()"/>
-    
     <xsl:if test="$doDebug">
       <xsl:message> + [DEBUG] generateConstraintDeclarations: Include of module <xsl:value-of select="@href"/></xsl:message>
     </xsl:if>
