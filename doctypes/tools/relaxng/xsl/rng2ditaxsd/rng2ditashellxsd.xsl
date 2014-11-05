@@ -167,6 +167,9 @@
         <xsl:comment> ================ TOPIC DOMAINS ===================== </xsl:comment>
         <xsl:text>&#x0a;</xsl:text>
       </xsl:if>      
+      <!-- FIXME: The last not() term may not be right: not sure why call to isConstrainedModule for the 
+                  set of domain modules.
+        -->
       <xsl:apply-templates 
         mode="generateIncludes"
         select="$modulesToProcess[rngfunc:isAttributeDomain(.) or rngfunc:isElementDomain(.) and
@@ -183,20 +186,26 @@
       <xsl:text>&#x0a;</xsl:text>
       
       <!-- The tbl and metaDecl group modules are included before the the topic ones. --> 
-      <xsl:apply-templates 
-        mode="generateIncludes"
-        select="$modulesToProcess[rngfunc:getModuleShortName(./*) = 'metaDecl']" 
-        >
-        <xsl:with-param name="doDebug" as="xs:boolean" tunnel="yes" select="$doDebug"/>
-        <xsl:with-param name="fileType" select="'grp'" as="xs:string" tunnel="yes"/>
-      </xsl:apply-templates>
-      <xsl:apply-templates 
+      <xsl:if test="not(rngfunc:isExtendedModule($modulesToProcess[rngfunc:getModuleShortName(./*) = 'metaDecl'],
+                                                 ($modulesToProcess except .)))">
+        <xsl:apply-templates 
+          mode="generateIncludes"
+          select="$modulesToProcess[rngfunc:getModuleShortName(./*) = 'metaDecl']" 
+          >
+          <xsl:with-param name="doDebug" as="xs:boolean" tunnel="yes" select="$doDebug"/>
+          <xsl:with-param name="fileType" select="'grp'" as="xs:string" tunnel="yes"/>
+        </xsl:apply-templates>
+      </xsl:if>
+      <xsl:if test="not(rngfunc:isExtendedModule($modulesToProcess[rngfunc:getModuleShortName(./*) = 'tblDecl'],
+        ($modulesToProcess except .)))">
+        <xsl:apply-templates 
         mode="generateIncludes"
         select="$modulesToProcess[rngfunc:getModuleShortName(./*) = 'tblDecl']" 
         >
-        <xsl:with-param name="doDebug" as="xs:boolean" tunnel="yes" select="$doDebug"/>
-        <xsl:with-param name="fileType" select="'grp'" as="xs:string" tunnel="yes"/>
-      </xsl:apply-templates>
+          <xsl:with-param name="doDebug" as="xs:boolean" tunnel="yes" select="$doDebug"/>
+          <xsl:with-param name="fileType" select="'grp'" as="xs:string" tunnel="yes"/>
+        </xsl:apply-templates>
+      </xsl:if>
       <xsl:apply-templates 
         mode="generateIncludes"
         select="$modulesToProcess[rngfunc:getModuleType(./*) = ('topic', 'map')]" 
@@ -263,9 +272,10 @@
       <xsl:text>&#x0a;</xsl:text>
       
       <xsl:if test="not($isDitabase)">
-        <xsl:call-template name="handle-top-level-includes">
+        <xsl:apply-templates select=".//rng:include" mode="handleTopLevelIncludes">
           <xsl:with-param name="doDebug" as="xs:boolean" tunnel="yes" select="$doDebug"/>
-        </xsl:call-template>
+        </xsl:apply-templates>
+        
       </xsl:if>
             
       <xsl:text>&#x0a;</xsl:text>
@@ -312,9 +322,12 @@ It must be declared in topic-type shells.
       <xsl:text>&#x0a;</xsl:text>
     </xsl:when>
     <xsl:when test="$shellType = 'mapshell'">
-      <xsl:call-template name="handle-top-level-includes">
+      <xsl:apply-templates select=".//rng:include" mode="handleTopLevelIncludes">
         <xsl:with-param name="doDebug" as="xs:boolean" tunnel="yes" select="$doDebug"/>
-      </xsl:call-template>
+      </xsl:apply-templates>
+      <xsl:apply-templates select="." mode="topLevelIncludesExtensions">
+        <xsl:with-param name="doDebug" as="xs:boolean" tunnel="yes" select="$doDebug"/>
+      </xsl:apply-templates>
       <xsl:text>&#x0a;</xsl:text>
     </xsl:when>
      <xsl:otherwise>
@@ -332,24 +345,14 @@ It must be declared in topic-type shells.
     </xs:schema>
   </xsl:template>  
   
-  <xsl:template name="handle-top-level-includes">
-    <!-- Context is an rng:grammar element -->
-    <xsl:param name="doDebug" as="xs:boolean" tunnel="yes" select="false()"></xsl:param>
-    <!-- 
-       For each top-level include we need to determine if the module is constrained or
-       if there are any overridden groups (e.g., *-info-types). If there are, we need to
-       generate xs:redefine otherwise it's just a normal include.
-              
-      -->
-    <xsl:apply-templates select=".//rng:include" mode="handleTopLevelIncludes">
-      <xsl:with-param name="doDebug" as="xs:boolean" tunnel="yes" select="$doDebug"/>
-    </xsl:apply-templates>
-  </xsl:template>
-  
   <xsl:template mode="handleTopLevelIncludes" match="rng:include">
     <xsl:param name="doDebug" as="xs:boolean" tunnel="yes" select="false()"></xsl:param>
     <xsl:param name="xsdDir" tunnel="yes" as="xs:string" />
     <xsl:param name="rngShellUrl" tunnel="yes" as="xs:string"/>
+    
+    <xsl:if test="$doDebug">
+      <xsl:message> + [DEBUG] handleTopLevelIncludes: include of <xsl:value-of select="@href"/></xsl:message>
+    </xsl:if>
     
     <!-- NOTE: As far as I can figure out there's no easy way to determine whether
          a given include of a given module needs to be a redefine: it depends
@@ -364,6 +367,10 @@ It must be declared in topic-type shells.
     <xsl:variable name="includedRNGModule" as="document-node()?"
       select="document(@href, root(.))"
     />
+    <xsl:if test="$doDebug">
+      <xsl:message> + [DEBUG] handleTopLevelIncludes: Module type=<xsl:value-of select="rngfunc:getModuleType($includedRNGModule/*)"/></xsl:message>
+    </xsl:if>
+    
     <xsl:if test="rngfunc:getModuleType($includedRNGModule/*) = ('topic', 'map', 'constraint')">
       <xsl:variable name="xsdUri" as="xs:string"
         select="local:constructModuleSchemaLocation($includedRNGModule/*, 'mod', $xsdDir, $rngShellUrl)"
@@ -425,7 +432,7 @@ It must be declared in topic-type shells.
     <xsl:param name="modulesToProcess" as="document-node()*"/>
     <xsl:param name="xsdDir" tunnel="yes" as="xs:string" />
     <xsl:param name="rngShellUrl" tunnel="yes" as="xs:string"/>
-    
+        
   <!-- Get the set of element domain modules then get the set of 
        domain extension patterns from all of them then process
        that set to generate one redefine group for each unique
@@ -460,7 +467,7 @@ It must be declared in topic-type shells.
                 rngfunc:isExtendedModule(., ($modulesToProcess except .)))
       ]">
       <xsl:if test="$doDebug">
-        <xsl:message> + [DEBUG] Constructing xs:redefine for module "<xsl:value-of select="rngfunc:getModuleShortName(./*)"/>"</xsl:message>
+        <xsl:message> + [DEBUG] generateRedefines: Constructing xs:redefine for module "<xsl:value-of select="rngfunc:getModuleShortName(./*)"/>"</xsl:message>
       </xsl:if>
       <!-- Element domains do not have Grp modules. -->
       <xsl:variable name="moduleUri" as="xs:string"
@@ -471,6 +478,9 @@ It must be declared in topic-type shells.
                                     ., 
                                     $xsdDir, $rngShellUrl)"
       />      
+      <xsl:if test="$doDebug">
+        <xsl:message> + [DEBUG] generateRedefines: mdouleUri="<xsl:value-of select="$moduleUri"/>"</xsl:message>
+      </xsl:if>
       
       <xsl:variable name="rngModuleUrl" as="xs:string"
         select="if (*/@origURI) then */@origURI else base-uri(.)"
@@ -721,7 +731,14 @@ It must be declared in topic-type shells.
             <xs:group ref="ditabase-info-types"/>
           </xs:choice>
           <xs:attribute ref="ditaarch:DITAArchVersion"/>
-          <xs:attribute ref="xml:lang"/>
+          <xsl:choose>
+            <xsl:when test="$ditaVersion = '1.3'">
+              <xs:attributeGroup ref="localization-atts"/>
+            </xsl:when>
+            <xsl:otherwise>
+              <xs:attribute ref="xml:lang"/>
+            </xsl:otherwise>
+          </xsl:choose>
           <xs:attributeGroup ref="global-atts"/>
         </xs:complexType>
         

@@ -445,6 +445,13 @@
     <!-- Only constraint modules should have includes. These become redefines
          in the generated XSD.
       -->
+    
+    <xsl:variable name="doDebug" as="xs:boolean" select="true()"/>
+    
+    <xsl:if test="$doDebug">
+      <xsl:message> + [DEBUG] generateConstraintDeclarations: Include of module <xsl:value-of select="@href"/></xsl:message>
+    </xsl:if>
+    
     <xsl:variable name="referencingRngModuleUrl" as="xs:string"
       select="if (root(.)/*/@origURI) then root(.)/*/@origURI else base-uri(.)"
     />
@@ -455,9 +462,9 @@
     <xsl:variable name="referencedRngModule" as="document-node()"
       select="document($targetUrl)"
     />
-    <!-- Special case for the taskbody constraint. -->
+    <!-- Special case for the taskbody and learning aggregation constraints -->
     <xsl:variable name="moduleType" as="xs:string"
-      select="if (rng:define[@name = 'taskbody.content']) 
+      select="if (rng:define[@name = ('taskbody.content', 'mapgroup-d-topicref', 'topicref')]) 
                  then 'Mod' 
                  else 'Grp'"
     />
@@ -468,6 +475,9 @@
       $schemaOutputDir, 
       $referencingRngModuleUrl)"
     />      
+    <xsl:if test="$doDebug">
+      <xsl:message> + [DEBUG] generateConstraintDeclarations: moduleUri="<xsl:value-of select="$moduleUri"/>"</xsl:message>
+    </xsl:if>
     <xs:redefine schemaLocation="{$moduleUri}">
       <xsl:apply-templates mode="#current">
         <xsl:with-param name="doDebug" as="xs:boolean" tunnel="yes" select="false()"/>

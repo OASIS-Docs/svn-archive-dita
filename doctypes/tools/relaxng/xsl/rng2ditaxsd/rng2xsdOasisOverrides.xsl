@@ -123,12 +123,12 @@
   
   <xsl:template mode="#all" match="rng:define[@name = 'bodyatt']" priority="10">
     <!-- Suppress. Not included in the 1.2 XSDs -->
-    <xsl:message> + [DEBUG] generate-group-decl-from-define: override for bodyatt </xsl:message>
+<!--    <xsl:message> + [DEBUG] generate-group-decl-from-define: override for bodyatt </xsl:message>-->
   </xsl:template>
   
   <xsl:template mode="#all" match="rng:ref[@name = 'bodyatt']" priority="10">
     <!-- Suppress. Not included in the 1.2 XSDs -->
-    <xsl:message> + [DEBUG] generateXsdAttributeDecls: override for rng:ref, @name=bodyatt </xsl:message>
+<!--    <xsl:message> + [DEBUG] generateXsdAttributeDecls: override for rng:ref, @name=bodyatt </xsl:message>-->
   </xsl:template>
 
   <xsl:template mode="generateXsdAttributeDecls" match="rng:*[@name = 'bodyatt']">
@@ -569,4 +569,26 @@
       
     </xs:schema>
   </xsl:template>
+  
+  <!-- ===========================================
+       topLevelIncludesExtensions
+       =========================================== -->
+  
+  <xsl:template mode="topLevelIncludesExtensions" 
+    match="rng:grammar[rngfunc:getModuleShortName(.) = ('learningGroupMap', 'learningObjectMap')]">
+    <xsl:choose>
+      <xsl:when test="$doUseURNsInShell">
+        <xs:include schemaLocation="urn:oasis:names:tc:dita:xsd:mapMod.xsd:1.3"/>
+      </xsl:when>
+      <xsl:otherwise>
+        <xs:include schemaLocation="../../base/xsd/mapMod.xsd"/>        
+      </xsl:otherwise>
+    </xsl:choose>
+  </xsl:template>
+  
+  
+  <xsl:template match="*" mode="topLevelIncludesExtensions" priority="-1">
+    <!-- default, do nothing. -->
+  </xsl:template>
+  
 </xsl:stylesheet>
