@@ -74,10 +74,22 @@
          </xs:choice>
       </xs:sequence>
    </xs:group>
+   <xs:group name="sort-as">
+      <xs:sequence>
+         <xs:choice>
+            <xs:element ref="sort-as"/>
+         </xs:choice>
+      </xs:sequence>
+   </xs:group>
 
    <xs:group name="ut-d-fig">
       <xs:choice>
          <xs:element ref="imagemap"/>
+      </xs:choice>
+   </xs:group>
+   <xs:group name="ut-d-data">
+      <xs:choice>
+         <xs:element ref="sort-as"/>
       </xs:choice>
    </xs:group>
    <xs:element name="imagemap">
@@ -207,6 +219,38 @@
       <xs:attribute name="keyref" type="xs:string"/>
       <xs:attributeGroup ref="univ-atts-translate-no"/>
       <xs:attribute name="outputclass" type="xs:string"/>
+      <xs:attributeGroup ref="global-atts"/>
+   </xs:attributeGroup>
+   <xs:element name="sort-as">
+      <xs:annotation>
+         <xs:documentation> Category: Utilities elements</xs:documentation>
+      </xs:annotation>
+      <xs:complexType>
+         <xs:complexContent>
+            <xs:extension base="sort-as.class">
+               <xs:attribute ref="class" default="+ topic/data ut-d/sort-as "/>
+            </xs:extension>
+         </xs:complexContent>
+      </xs:complexType>
+   </xs:element>
+   <xs:complexType name="sort-as.class" mixed="true">
+      <xs:sequence>
+         <xs:group ref="sort-as.content"/>
+      </xs:sequence>
+      <xs:attributeGroup ref="sort-as.attributes"/>
+   </xs:complexType>
+   <xs:group name="sort-as.content">
+      <xs:sequence>
+         <xs:choice minOccurs="0" maxOccurs="unbounded">
+            <xs:group ref="text"/>
+            <xs:group ref="keyword"/>
+         </xs:choice>
+      </xs:sequence>
+   </xs:group>
+   <xs:attributeGroup name="sort-as.attributes">
+      <xs:attributeGroup ref="univ-atts"/>
+      <xs:attribute name="name" type="xs:string"/>
+      <xs:attribute name="value" type="xs:string"/>
       <xs:attributeGroup ref="global-atts"/>
    </xs:attributeGroup>
 </xs:schema>

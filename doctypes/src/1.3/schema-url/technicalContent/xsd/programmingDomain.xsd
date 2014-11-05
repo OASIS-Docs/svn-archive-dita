@@ -46,7 +46,7 @@
            xmlns:xs="http://www.w3.org/2001/XMLSchema">
 <!-- ==================== Import Section ======================= -->
    <xs:import namespace="http://www.w3.org/XML/1998/namespace"
-              schemaLocation="urn:oasis:names:tc:dita:xsd:xml.xsd:1.2"/>
+              schemaLocation="../../base/xsd/xml.xsd"/>
    <xs:annotation>
       <xs:appinfo>
          <dita:domainsModule xmlns:dita="http://dita.oasis-open.org/architecture/2005/">(topic pr-d)</dita:domainsModule>
@@ -308,7 +308,9 @@
          <xs:choice minOccurs="0" maxOccurs="unbounded">
             <xs:group ref="basic.ph.notm"/>
             <xs:group ref="data.elements.incl"/>
+            <xs:group ref="draft-comment"/>
             <xs:group ref="foreign.unknown.incl"/>
+            <xs:group ref="required-cleanup"/>
          </xs:choice>
       </xs:sequence>
    </xs:group>
@@ -728,6 +730,10 @@
    </xs:complexType>
    <xs:group name="parml.content">
       <xs:sequence>
+         <xs:choice minOccurs="0" maxOccurs="unbounded">
+            <xs:group ref="data"/>
+            <xs:group ref="data-about"/>
+         </xs:choice>
          <xs:group ref="plentry" minOccurs="1" maxOccurs="unbounded"/>
       </xs:sequence>
    </xs:group>

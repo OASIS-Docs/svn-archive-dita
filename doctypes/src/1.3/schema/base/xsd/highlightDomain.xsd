@@ -40,6 +40,20 @@
          </xs:choice>
       </xs:sequence>
    </xs:group>
+   <xs:group name="line-through">
+      <xs:sequence>
+         <xs:choice>
+            <xs:element ref="line-through"/>
+         </xs:choice>
+      </xs:sequence>
+   </xs:group>
+   <xs:group name="overline">
+      <xs:sequence>
+         <xs:choice>
+            <xs:element ref="overline"/>
+         </xs:choice>
+      </xs:sequence>
+   </xs:group>
    <xs:group name="tt">
       <xs:sequence>
          <xs:choice>
@@ -66,6 +80,8 @@
       <xs:choice>
          <xs:element ref="b"/>
          <xs:element ref="i"/>
+         <xs:element ref="line-through"/>
+         <xs:element ref="overline"/>
          <xs:element ref="sup"/>
          <xs:element ref="sub"/>
          <xs:element ref="tt"/>
@@ -96,7 +112,9 @@
          <xs:choice minOccurs="0" maxOccurs="unbounded">
             <xs:group ref="basic.ph"/>
             <xs:group ref="data.elements.incl"/>
+            <xs:group ref="draft-comment"/>
             <xs:group ref="foreign.unknown.incl"/>
+            <xs:group ref="required-cleanup"/>
          </xs:choice>
       </xs:sequence>
    </xs:group>
@@ -128,7 +146,9 @@
          <xs:choice minOccurs="0" maxOccurs="unbounded">
             <xs:group ref="basic.ph"/>
             <xs:group ref="data.elements.incl"/>
+            <xs:group ref="draft-comment"/>
             <xs:group ref="foreign.unknown.incl"/>
+            <xs:group ref="required-cleanup"/>
          </xs:choice>
       </xs:sequence>
    </xs:group>
@@ -160,11 +180,81 @@
          <xs:choice minOccurs="0" maxOccurs="unbounded">
             <xs:group ref="basic.ph"/>
             <xs:group ref="data.elements.incl"/>
+            <xs:group ref="draft-comment"/>
             <xs:group ref="foreign.unknown.incl"/>
+            <xs:group ref="required-cleanup"/>
          </xs:choice>
       </xs:sequence>
    </xs:group>
    <xs:attributeGroup name="i.attributes">
+      <xs:attributeGroup ref="univ-atts"/>
+      <xs:attribute name="outputclass" type="xs:string"/>
+      <xs:attributeGroup ref="global-atts"/>
+   </xs:attributeGroup>
+   <xs:element name="line-through">
+      <xs:annotation>
+         <xs:documentation>Category: Typographic elements </xs:documentation>
+      </xs:annotation>
+      <xs:complexType>
+         <xs:complexContent>
+            <xs:extension base="line-through.class">
+               <xs:attribute ref="class" default="+ topic/ph hi-d/line-through "/>
+            </xs:extension>
+         </xs:complexContent>
+      </xs:complexType>
+   </xs:element>
+   <xs:complexType name="line-through.class" mixed="true">
+      <xs:sequence>
+         <xs:group ref="line-through.content"/>
+      </xs:sequence>
+      <xs:attributeGroup ref="line-through.attributes"/>
+   </xs:complexType>
+   <xs:group name="line-through.content">
+      <xs:sequence>
+         <xs:choice minOccurs="0" maxOccurs="unbounded">
+            <xs:group ref="basic.ph"/>
+            <xs:group ref="data.elements.incl"/>
+            <xs:group ref="draft-comment"/>
+            <xs:group ref="foreign.unknown.incl"/>
+            <xs:group ref="required-cleanup"/>
+         </xs:choice>
+      </xs:sequence>
+   </xs:group>
+   <xs:attributeGroup name="line-through.attributes">
+      <xs:attributeGroup ref="univ-atts"/>
+      <xs:attribute name="outputclass" type="xs:string"/>
+      <xs:attributeGroup ref="global-atts"/>
+   </xs:attributeGroup>
+   <xs:element name="overline">
+      <xs:annotation>
+         <xs:documentation>Category: Typographic elements </xs:documentation>
+      </xs:annotation>
+      <xs:complexType>
+         <xs:complexContent>
+            <xs:extension base="overline.class">
+               <xs:attribute ref="class" default="+ topic/ph hi-d/overline "/>
+            </xs:extension>
+         </xs:complexContent>
+      </xs:complexType>
+   </xs:element>
+   <xs:complexType name="overline.class" mixed="true">
+      <xs:sequence>
+         <xs:group ref="overline.content"/>
+      </xs:sequence>
+      <xs:attributeGroup ref="overline.attributes"/>
+   </xs:complexType>
+   <xs:group name="overline.content">
+      <xs:sequence>
+         <xs:choice minOccurs="0" maxOccurs="unbounded">
+            <xs:group ref="basic.ph"/>
+            <xs:group ref="data.elements.incl"/>
+            <xs:group ref="draft-comment"/>
+            <xs:group ref="foreign.unknown.incl"/>
+            <xs:group ref="required-cleanup"/>
+         </xs:choice>
+      </xs:sequence>
+   </xs:group>
+   <xs:attributeGroup name="overline.attributes">
       <xs:attributeGroup ref="univ-atts"/>
       <xs:attribute name="outputclass" type="xs:string"/>
       <xs:attributeGroup ref="global-atts"/>
@@ -192,7 +282,9 @@
          <xs:choice minOccurs="0" maxOccurs="unbounded">
             <xs:group ref="basic.ph"/>
             <xs:group ref="data.elements.incl"/>
+            <xs:group ref="draft-comment"/>
             <xs:group ref="foreign.unknown.incl"/>
+            <xs:group ref="required-cleanup"/>
          </xs:choice>
       </xs:sequence>
    </xs:group>
@@ -226,7 +318,9 @@
          <xs:choice minOccurs="0" maxOccurs="unbounded">
             <xs:group ref="basic.ph"/>
             <xs:group ref="data.elements.incl"/>
+            <xs:group ref="draft-comment"/>
             <xs:group ref="foreign.unknown.incl"/>
+            <xs:group ref="required-cleanup"/>
          </xs:choice>
       </xs:sequence>
    </xs:group>
@@ -259,7 +353,9 @@
          <xs:choice minOccurs="0" maxOccurs="unbounded">
             <xs:group ref="basic.ph"/>
             <xs:group ref="data.elements.incl"/>
+            <xs:group ref="draft-comment"/>
             <xs:group ref="foreign.unknown.incl"/>
+            <xs:group ref="required-cleanup"/>
          </xs:choice>
       </xs:sequence>
    </xs:group>

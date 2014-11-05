@@ -340,16 +340,21 @@
     
     <xsl:variable name="rngModuleName" as="xs:string"
       select="relpath:getNamePart($rngModuleUrl)" />
-    <xsl:variable name="moduleBaseName" as="xs:string"
-      select="if (ends-with($rngModuleName, 'Mod')) 
-      then substring-before($rngModuleName, 'Mod') 
-      else $rngModuleName"
+    <!-- At this point we have the base name for the RNG module.
+         Now we have to further modify it to reflect the orignal
+         1.2 XSD module names, which don't all following the
+         module naming conventions.
+      -->
+    <xsl:variable name="xsdModuleBaseName" as="xs:string"
+      select="rngfunc:getXsdModuleBaseFilename($rngModuleName)"
     />
     <xsl:variable name="modFilename" as="xs:string"
-      select="concat($rngModuleName, '.xsd')"
+      select="concat($xsdModuleBaseName, '.xsd')"
     />
     <xsl:variable name="grpFilename" as="xs:string"
-      select="concat($moduleBaseName, 'Grp.xsd')"
+      select="if (ends-with($xsdModuleBaseName, 'Mod'))
+      then concat(substring-before($xsdModuleBaseName, 'Mod'), 'Grp.xsd')
+      else concat($xsdModuleBaseName, 'Grp.xsd')"
     />
     <xsl:variable name="moduleType" as="xs:string"
       select="rngfunc:getModuleType(./*)"
@@ -581,15 +586,20 @@
 
     <xsl:variable name="rngModuleName" as="xs:string"
       select="relpath:getNamePart($rngModuleUrl)" />
-   
+    
     <xsl:variable name="moduleBaseName" as="xs:string"
       select="rngfunc:getXsdModuleBaseFilename($rngModuleName)"
     />
+    <xsl:variable name="xsdModuleBaseName" as="xs:string"
+      select="rngfunc:getXsdModuleBaseFilename($moduleBaseName)"
+    />
     <xsl:variable name="grpFilename" as="xs:string"
-      select="concat($moduleBaseName, 'Grp.xsd')"
+      select="if (ends-with($xsdModuleBaseName, 'Mod'))
+      then concat(substring-before($xsdModuleBaseName, 'Mod'), 'Grp.xsd')
+      else concat($xsdModuleBaseName, 'Grp.xsd')"
     />
     <xsl:variable name="modFilename" as="xs:string"
-      select="concat($moduleBaseName, 'Mod.xsd')"
+      select="concat($xsdModuleBaseName, '.xsd')"
     />
     <xsl:variable name="moduleType" as="xs:string"
       select="rngfunc:getModuleType(./*)"

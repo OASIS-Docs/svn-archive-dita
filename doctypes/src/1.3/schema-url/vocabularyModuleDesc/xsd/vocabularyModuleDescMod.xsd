@@ -1,0 +1,490 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--============================================================= -->
+<!--                    HEADER                                     -->
+<!-- ============================================================= -->
+<!--  MODULE:    DITA Module Description                             -->
+<!--  VERSION:   1.3                                               -->
+<!--  DATE:      September 2013                                     -->
+<!--                                                               -->
+<!-- ============================================================= -->
+<!-- ============================================================= -->
+<!-- SYSTEM:     Darwin Information Typing Architecture (DITA)     -->
+<!--                                                               -->
+<!-- PURPOSE:    Defines markup that must occur at the start of a-->
+<!--             DITA RelaxNG XML-syntax vocabulary module,      -->
+<!--             constraint module, or document type shell. Provides-->
+<!--             both documentation and essentially metadata required-->
+<!--             by processes that generate versions of the module-->
+<!--             or shell in other schema syntaxes (DTD, XSD, etc.)-->
+<!--                                                             -->
+<!--             Note that this schema does define a DITA topic type,-->
+<!--             however, it is in a namespace, which is not     -->
+<!--             strictly conforming per the DITA 1.x spec (DITA -->
+<!--             has no way to handle specialized elements that are-->
+<!--             in a namespace because of limitations in the @class-->
+<!--             value syntax). RelaxNG requires that foreign    -->
+<!--             elements be in a namespace.                     -->
+<!--                                                             -->
+<!--             However, as long as the tags used for the header-->
+<!--             markup do not have a prefix, the header can     -->
+<!--             be processed as a non-namespaced document by simply-->
+<!--             omitting the default namespace declaration on   -->
+<!--             the root <moduleDesc> element.                  -->
+<!--                                                             -->
+<!--             RNG documents can refer to this schema using this-->
+<!--             processing instruction:                         -->
+<!--                                                             -->
+<!--                                                               -->
+<!-- ORIGINAL CREATION DATE:                                       -->
+<!--             September, 2013                                        -->
+<!--                                                               -->
+<!--             (C) Copyright OASIS Open 2013                   -->
+<!--             All Rights Reserved.                              -->
+<!--                                                               -->
+<!-- =============================================================      -->
+<!--                                                             -->
+<xs:schema xmlns:ditaarch="http://dita.oasis-open.org/architecture/2005/"
+           xmlns:xs="http://www.w3.org/2001/XMLSchema">
+<!-- ==================== Import Section ======================= -->
+   <xs:import namespace="http://dita.oasis-open.org/architecture/2005/"
+              schemaLocation="../../base/xsd/ditaarch.xsd"/>
+
+
+   <!-- ==================== Import Section ======================= -->
+   <xs:import namespace="http://www.w3.org/XML/1998/namespace"
+              schemaLocation="../../base/xsd/xml.xsd"/>
+   <xs:annotation>
+      <xs:appinfo>
+         <dita:domainsModule xmlns:dita="http://dita.oasis-open.org/architecture/2005/">(topic moduleDesc)</dita:domainsModule>
+      </xs:appinfo>
+   </xs:annotation>
+
+   <xs:group name="vocabularyModule-info-types">
+      <xs:choice>
+         <xs:group ref="vocabularyModule"/>
+         <xs:group ref="info-types"/>
+      </xs:choice>
+   </xs:group>
+   <xs:element name="dita:moduleDesc">
+      <xs:annotation>
+         <xs:documentation/>
+      </xs:annotation>
+      <xs:complexType>
+         <xs:complexContent>
+            <xs:extension base="dita:moduleDesc.class">
+               <xs:attribute ref="class" default="no class value"/>
+            </xs:extension>
+         </xs:complexContent>
+      </xs:complexType>
+   </xs:element>
+   <xs:complexType name="dita:moduleDesc.class">
+      <xs:sequence>
+         <xs:group ref="dita:moduleDesc.content"/>
+      </xs:sequence>
+      <xs:attributeGroup ref="dita:moduleDesc.attributes"/>
+   </xs:complexType>
+   <xs:group name="dita:moduleDesc.content"/>
+   <xs:attributeGroup name="dita:moduleDesc.attributes">
+      <xs:attributeGroup ref="global-atts"/>
+   </xs:attributeGroup>
+   <xs:attributeGroup name="moduleDesc.attlist">
+      <xs:attribute ref="ditaarch:DITAArchVersion"/>
+      <xs:attribute name="domains" type="xs:string"/>
+   </xs:attributeGroup>
+   <xs:element name="dita:moduleTitle">
+      <xs:annotation>
+         <xs:documentation/>
+      </xs:annotation>
+      <xs:complexType>
+         <xs:complexContent>
+            <xs:extension base="dita:moduleTitle.class">
+               <xs:attribute ref="class" default="no class value"/>
+            </xs:extension>
+         </xs:complexContent>
+      </xs:complexType>
+   </xs:element>
+   <xs:complexType name="dita:moduleTitle.class" mixed="true">
+      <xs:sequence>
+         <xs:group ref="dita:moduleTitle.content"/>
+      </xs:sequence>
+      <xs:attributeGroup ref="dita:moduleTitle.attributes"/>
+   </xs:complexType>
+   <xs:group name="dita:moduleTitle.content"/>
+   <xs:attributeGroup name="dita:moduleTitle.attributes">
+      <xs:attributeGroup ref="global-atts"/>
+   </xs:attributeGroup>
+   <xs:element name="dita:headerComment">
+      <xs:annotation>
+         <xs:documentation/>
+      </xs:annotation>
+      <xs:complexType>
+         <xs:complexContent>
+            <xs:extension base="dita:headerComment.class">
+               <xs:attribute ref="class" default="no class value"/>
+            </xs:extension>
+         </xs:complexContent>
+      </xs:complexType>
+   </xs:element>
+   <xs:complexType name="dita:headerComment.class" mixed="true">
+      <xs:sequence>
+         <xs:group ref="dita:headerComment.content"/>
+      </xs:sequence>
+      <xs:attributeGroup ref="dita:headerComment.attributes"/>
+   </xs:complexType>
+   <xs:group name="dita:headerComment.content"/>
+   <xs:attributeGroup name="dita:headerComment.attributes">
+      <xs:attributeGroup ref="global-atts"/>
+   </xs:attributeGroup>
+   <xs:element name="dita:moduleMetadata">
+      <xs:annotation>
+         <xs:documentation/>
+      </xs:annotation>
+      <xs:complexType>
+         <xs:complexContent>
+            <xs:extension base="dita:moduleMetadata.class">
+               <xs:attribute ref="class" default="no class value"/>
+            </xs:extension>
+         </xs:complexContent>
+      </xs:complexType>
+   </xs:element>
+   <xs:complexType name="dita:moduleMetadata.class">
+      <xs:sequence>
+         <xs:group ref="dita:moduleMetadata.content"/>
+      </xs:sequence>
+      <xs:attributeGroup ref="dita:moduleMetadata.attributes"/>
+   </xs:complexType>
+   <xs:group name="dita:moduleMetadata.content"/>
+   <xs:attributeGroup name="dita:moduleMetadata.attributes">
+      <xs:attributeGroup ref="global-atts"/>
+   </xs:attributeGroup>
+   <xs:element name="dita:moduleType">
+      <xs:annotation>
+         <xs:documentation/>
+      </xs:annotation>
+      <xs:complexType>
+         <xs:complexContent>
+            <xs:extension base="dita:moduleType.class">
+               <xs:attribute ref="class" default="no class value"/>
+            </xs:extension>
+         </xs:complexContent>
+      </xs:complexType>
+   </xs:element>
+   <xs:complexType name="dita:moduleType.class">
+      <xs:sequence>
+         <xs:group ref="dita:moduleType.content"/>
+      </xs:sequence>
+      <xs:attributeGroup ref="dita:moduleType.attributes"/>
+   </xs:complexType>
+   <xs:group name="dita:moduleType.content"/>
+   <xs:attributeGroup name="dita:moduleType.attributes">
+      <xs:attributeGroup ref="global-atts"/>
+   </xs:attributeGroup>
+   <xs:element name="dita:moduleShortName">
+      <xs:annotation>
+         <xs:documentation/>
+      </xs:annotation>
+      <xs:complexType>
+         <xs:complexContent>
+            <xs:extension base="dita:moduleShortName.class">
+               <xs:attribute ref="class" default="no class value"/>
+            </xs:extension>
+         </xs:complexContent>
+      </xs:complexType>
+   </xs:element>
+   <xs:complexType name="dita:moduleShortName.class" mixed="true">
+      <xs:sequence>
+         <xs:group ref="dita:moduleShortName.content"/>
+      </xs:sequence>
+      <xs:attributeGroup ref="dita:moduleShortName.attributes"/>
+   </xs:complexType>
+   <xs:group name="dita:moduleShortName.content"/>
+   <xs:attributeGroup name="dita:moduleShortName.attributes">
+      <xs:attributeGroup ref="global-atts"/>
+   </xs:attributeGroup>
+   <xs:element name="dita:modulePublicIds">
+      <xs:annotation>
+         <xs:documentation/>
+      </xs:annotation>
+      <xs:complexType>
+         <xs:complexContent>
+            <xs:extension base="dita:modulePublicIds.class">
+               <xs:attribute ref="class" default="no class value"/>
+            </xs:extension>
+         </xs:complexContent>
+      </xs:complexType>
+   </xs:element>
+   <xs:complexType name="dita:modulePublicIds.class">
+      <xs:sequence>
+         <xs:group ref="dita:modulePublicIds.content"/>
+      </xs:sequence>
+      <xs:attributeGroup ref="dita:modulePublicIds.attributes"/>
+   </xs:complexType>
+   <xs:group name="dita:modulePublicIds.content"/>
+   <xs:attributeGroup name="dita:modulePublicIds.attributes">
+      <xs:attributeGroup ref="global-atts"/>
+   </xs:attributeGroup>
+   <xs:element name="dita:shellPublicIds">
+      <xs:annotation>
+         <xs:documentation/>
+      </xs:annotation>
+      <xs:complexType>
+         <xs:complexContent>
+            <xs:extension base="dita:shellPublicIds.class">
+               <xs:attribute ref="class" default="no class value"/>
+            </xs:extension>
+         </xs:complexContent>
+      </xs:complexType>
+   </xs:element>
+   <xs:complexType name="dita:shellPublicIds.class">
+      <xs:sequence>
+         <xs:group ref="dita:shellPublicIds.content"/>
+      </xs:sequence>
+      <xs:attributeGroup ref="dita:shellPublicIds.attributes"/>
+   </xs:complexType>
+   <xs:group name="dita:shellPublicIds.content"/>
+   <xs:attributeGroup name="dita:shellPublicIds.attributes">
+      <xs:attributeGroup ref="global-atts"/>
+   </xs:attributeGroup>
+   <xs:element name="dita:domainsContribution">
+      <xs:annotation>
+         <xs:documentation/>
+      </xs:annotation>
+      <xs:complexType>
+         <xs:complexContent>
+            <xs:extension base="dita:domainsContribution.class">
+               <xs:attribute ref="class" default="no class value"/>
+            </xs:extension>
+         </xs:complexContent>
+      </xs:complexType>
+   </xs:element>
+   <xs:complexType name="dita:domainsContribution.class" mixed="true">
+      <xs:sequence>
+         <xs:group ref="dita:domainsContribution.content"/>
+      </xs:sequence>
+      <xs:attributeGroup ref="dita:domainsContribution.attributes"/>
+   </xs:complexType>
+   <xs:group name="dita:domainsContribution.content"/>
+   <xs:attributeGroup name="dita:domainsContribution.attributes">
+      <xs:attributeGroup ref="global-atts"/>
+   </xs:attributeGroup>
+   <xs:element name="dita:dtdMod">
+      <xs:annotation>
+         <xs:documentation/>
+      </xs:annotation>
+      <xs:complexType>
+         <xs:complexContent>
+            <xs:extension base="dita:dtdMod.class">
+               <xs:attribute ref="class" default="no class value"/>
+            </xs:extension>
+         </xs:complexContent>
+      </xs:complexType>
+   </xs:element>
+   <xs:complexType name="dita:dtdMod.class" mixed="true">
+      <xs:sequence>
+         <xs:group ref="dita:dtdMod.content"/>
+      </xs:sequence>
+      <xs:attributeGroup ref="dita:dtdMod.attributes"/>
+   </xs:complexType>
+   <xs:group name="dita:dtdMod.content"/>
+   <xs:attributeGroup name="dita:dtdMod.attributes">
+      <xs:attributeGroup ref="global-atts"/>
+   </xs:attributeGroup>
+   <xs:element name="dita:dtdEnt">
+      <xs:annotation>
+         <xs:documentation/>
+      </xs:annotation>
+      <xs:complexType>
+         <xs:complexContent>
+            <xs:extension base="dita:dtdEnt.class">
+               <xs:attribute ref="class" default="no class value"/>
+            </xs:extension>
+         </xs:complexContent>
+      </xs:complexType>
+   </xs:element>
+   <xs:complexType name="dita:dtdEnt.class" mixed="true">
+      <xs:sequence>
+         <xs:group ref="dita:dtdEnt.content"/>
+      </xs:sequence>
+      <xs:attributeGroup ref="dita:dtdEnt.attributes"/>
+   </xs:complexType>
+   <xs:group name="dita:dtdEnt.content"/>
+   <xs:attributeGroup name="dita:dtdEnt.attributes">
+      <xs:attributeGroup ref="global-atts"/>
+   </xs:attributeGroup>
+   <xs:element name="dita:dtdShell">
+      <xs:annotation>
+         <xs:documentation/>
+      </xs:annotation>
+      <xs:complexType>
+         <xs:complexContent>
+            <xs:extension base="dita:dtdShell.class">
+               <xs:attribute ref="class" default="no class value"/>
+            </xs:extension>
+         </xs:complexContent>
+      </xs:complexType>
+   </xs:element>
+   <xs:complexType name="dita:dtdShell.class" mixed="true">
+      <xs:sequence>
+         <xs:group ref="dita:dtdShell.content"/>
+      </xs:sequence>
+      <xs:attributeGroup ref="dita:dtdShell.attributes"/>
+   </xs:complexType>
+   <xs:group name="dita:dtdShell.content"/>
+   <xs:attributeGroup name="dita:dtdShell.attributes">
+      <xs:attributeGroup ref="global-atts"/>
+   </xs:attributeGroup>
+   <xs:element name="dita:rncMod">
+      <xs:annotation>
+         <xs:documentation/>
+      </xs:annotation>
+      <xs:complexType>
+         <xs:complexContent>
+            <xs:extension base="dita:rncMod.class">
+               <xs:attribute ref="class" default="no class value"/>
+            </xs:extension>
+         </xs:complexContent>
+      </xs:complexType>
+   </xs:element>
+   <xs:complexType name="dita:rncMod.class" mixed="true">
+      <xs:sequence>
+         <xs:group ref="dita:rncMod.content"/>
+      </xs:sequence>
+      <xs:attributeGroup ref="dita:rncMod.attributes"/>
+   </xs:complexType>
+   <xs:group name="dita:rncMod.content"/>
+   <xs:attributeGroup name="dita:rncMod.attributes">
+      <xs:attributeGroup ref="global-atts"/>
+   </xs:attributeGroup>
+   <xs:element name="dita:rncShell">
+      <xs:annotation>
+         <xs:documentation/>
+      </xs:annotation>
+      <xs:complexType>
+         <xs:complexContent>
+            <xs:extension base="dita:rncShell.class">
+               <xs:attribute ref="class" default="no class value"/>
+            </xs:extension>
+         </xs:complexContent>
+      </xs:complexType>
+   </xs:element>
+   <xs:complexType name="dita:rncShell.class" mixed="true">
+      <xs:sequence>
+         <xs:group ref="dita:rncShell.content"/>
+      </xs:sequence>
+      <xs:attributeGroup ref="dita:rncShell.attributes"/>
+   </xs:complexType>
+   <xs:group name="dita:rncShell.content"/>
+   <xs:attributeGroup name="dita:rncShell.attributes">
+      <xs:attributeGroup ref="global-atts"/>
+   </xs:attributeGroup>
+   <xs:element name="dita:rngMod">
+      <xs:annotation>
+         <xs:documentation/>
+      </xs:annotation>
+      <xs:complexType>
+         <xs:complexContent>
+            <xs:extension base="dita:rngMod.class">
+               <xs:attribute ref="class" default="no class value"/>
+            </xs:extension>
+         </xs:complexContent>
+      </xs:complexType>
+   </xs:element>
+   <xs:complexType name="dita:rngMod.class" mixed="true">
+      <xs:sequence>
+         <xs:group ref="dita:rngMod.content"/>
+      </xs:sequence>
+      <xs:attributeGroup ref="dita:rngMod.attributes"/>
+   </xs:complexType>
+   <xs:group name="dita:rngMod.content"/>
+   <xs:attributeGroup name="dita:rngMod.attributes">
+      <xs:attributeGroup ref="global-atts"/>
+   </xs:attributeGroup>
+   <xs:element name="dita:rngShell">
+      <xs:annotation>
+         <xs:documentation/>
+      </xs:annotation>
+      <xs:complexType>
+         <xs:complexContent>
+            <xs:extension base="dita:rngShell.class">
+               <xs:attribute ref="class" default="no class value"/>
+            </xs:extension>
+         </xs:complexContent>
+      </xs:complexType>
+   </xs:element>
+   <xs:complexType name="dita:rngShell.class" mixed="true">
+      <xs:sequence>
+         <xs:group ref="dita:rngShell.content"/>
+      </xs:sequence>
+      <xs:attributeGroup ref="dita:rngShell.attributes"/>
+   </xs:complexType>
+   <xs:group name="dita:rngShell.content"/>
+   <xs:attributeGroup name="dita:rngShell.attributes">
+      <xs:attributeGroup ref="global-atts"/>
+   </xs:attributeGroup>
+   <xs:element name="dita:xsdMod">
+      <xs:annotation>
+         <xs:documentation/>
+      </xs:annotation>
+      <xs:complexType>
+         <xs:complexContent>
+            <xs:extension base="dita:xsdMod.class">
+               <xs:attribute ref="class" default="no class value"/>
+            </xs:extension>
+         </xs:complexContent>
+      </xs:complexType>
+   </xs:element>
+   <xs:complexType name="dita:xsdMod.class" mixed="true">
+      <xs:sequence>
+         <xs:group ref="dita:xsdMod.content"/>
+      </xs:sequence>
+      <xs:attributeGroup ref="dita:xsdMod.attributes"/>
+   </xs:complexType>
+   <xs:group name="dita:xsdMod.content"/>
+   <xs:attributeGroup name="dita:xsdMod.attributes">
+      <xs:attributeGroup ref="global-atts"/>
+   </xs:attributeGroup>
+   <xs:element name="dita:xsdGrp">
+      <xs:annotation>
+         <xs:documentation/>
+      </xs:annotation>
+      <xs:complexType>
+         <xs:complexContent>
+            <xs:extension base="dita:xsdGrp.class">
+               <xs:attribute ref="class" default="no class value"/>
+            </xs:extension>
+         </xs:complexContent>
+      </xs:complexType>
+   </xs:element>
+   <xs:complexType name="dita:xsdGrp.class" mixed="true">
+      <xs:sequence>
+         <xs:group ref="dita:xsdGrp.content"/>
+      </xs:sequence>
+      <xs:attributeGroup ref="dita:xsdGrp.attributes"/>
+   </xs:complexType>
+   <xs:group name="dita:xsdGrp.content"/>
+   <xs:attributeGroup name="dita:xsdGrp.attributes">
+      <xs:attributeGroup ref="global-atts"/>
+   </xs:attributeGroup>
+   <xs:element name="dita:xsdShell">
+      <xs:annotation>
+         <xs:documentation/>
+      </xs:annotation>
+      <xs:complexType>
+         <xs:complexContent>
+            <xs:extension base="dita:xsdShell.class">
+               <xs:attribute ref="class" default="no class value"/>
+            </xs:extension>
+         </xs:complexContent>
+      </xs:complexType>
+   </xs:element>
+   <xs:complexType name="dita:xsdShell.class" mixed="true">
+      <xs:sequence>
+         <xs:group ref="dita:xsdShell.content"/>
+      </xs:sequence>
+      <xs:attributeGroup ref="dita:xsdShell.attributes"/>
+   </xs:complexType>
+   <xs:group name="dita:xsdShell.content"/>
+   <xs:attributeGroup name="dita:xsdShell.attributes">
+      <xs:attributeGroup ref="global-atts"/>
+   </xs:attributeGroup>
+</xs:schema>

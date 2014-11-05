@@ -507,11 +507,17 @@
       select="rngfunc:getModuleType(ancestor::rng:grammar)"
     />
     <xsl:variable name="xsdModuleType" as="xs:string"
-      select="if (self::dita:xsdGrp) then 'Grp' 
-        else if ($moduleType = ('topicshell', 'mapshell')) then '' else 'Mod'"
+      select="if (self::dita:xsdGrp) 
+                 then 'Grp' 
+                 else ''"
     />
+    <!-- This is all a bit of a hack to handle the vagaries of XSD file naming -->
     <xsl:variable name="fileName" as="xs:string"
-      select="concat($baseName, $xsdModuleType) "
+      select="if ($xsdModuleType = 'Grp')
+                 then if (ends-with($baseName, 'Mod'))
+                         then concat(substring-before($baseName, 'Mod'), $xsdModuleType)
+                         else concat($baseName, $moduleType)
+                 else $baseName"
     />
     <xsl:variable name="systemId" as="xs:string"
       select="concat($dirName, '/', $fileName, '.', $ext)"

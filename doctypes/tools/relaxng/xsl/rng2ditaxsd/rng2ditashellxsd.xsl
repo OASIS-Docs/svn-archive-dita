@@ -535,38 +535,55 @@ It must be declared in topic-type shells.
       <xsl:if test="count($elementExtensionDefines) > 0 or 
                     count($attributeExtensionDefines) > 0"
         >
-        <xsl:if test="$doDebug">
-          <xsl:message> + [DEBUG] generateRedefines: Constructing xs:redefine for <xsl:value-of select="$moduleUri"/></xsl:message>
-        </xsl:if>
-        <xs:redefine schemaLocation="{$moduleUri}">
-          <xsl:for-each select="$elementTypeNames">
-            <xsl:variable name="endsWithKey" as="xs:string" select="concat('-', .)"/>
-            <xsl:variable name="extensions" as="node()*"
-              select="$elementExtensionDefines[ends-with(@name, $endsWithKey)]"
-            />
-            <xsl:if test="count($extensions) > 0">
-              <xs:group name="{.}">
-                <xs:choice>
-                  <xs:group ref="{.}"/>
-                  <xsl:for-each select="$extensions">
-                    <xs:group ref="{./@name}"/>
-                  </xsl:for-each>
-                </xs:choice>
-              </xs:group>              
-            </xsl:if>
-          </xsl:for-each>
-          <xsl:for-each select="for $define in $attributeExtensionDefines return string($define/@name)">
-            <xs:attributeGroup name="{.}">
-              <xs:attributeGroup ref="{.}"/><!-- This is a bit of XSD mojo. See XSD document-type shell: Coding requirements in the Arch Spec -->
-              <xsl:for-each select="$attributeExtensionDefines/rng:ref">
-                <xs:attributeGroup ref="{@name}"/>
-              </xsl:for-each>
-            </xs:attributeGroup>
-          </xsl:for-each>
-        </xs:redefine>  
+        <xsl:apply-templates select="." mode="generateRedefineElement">
+          <xsl:with-param name="doDebug" as="xs:boolean" tunnel="yes" select="$doDebug"/>
+          <xsl:with-param name="rngShellUrl" tunnel="yes" as="xs:string" select="$rngShellUrl"/>
+          <xsl:with-param name="moduleUri" as="xs:string" select="$moduleUri"/>
+          <xsl:with-param name="elementTypeNames" as="xs:string*" select="$elementTypeNames"/>
+          <xsl:with-param name="elementExtensionDefines" as="node()*" select="$elementExtensionDefines"/>
+          <xsl:with-param name="attributeExtensionDefines" as="node()*" select="$attributeExtensionDefines"/>
+        </xsl:apply-templates>
       </xsl:if>
     </xsl:for-each>
 
+  </xsl:template>
+  
+  <xsl:template mode="generateRedefineElement" match="rng:grammar">
+    <xsl:param name="doDebug" as="xs:boolean" tunnel="yes" select="false()"/>
+    <xsl:param name="moduleUri" as="xs:string"/>
+    <xsl:param name="elementTypeNames" as="xs:string*"/>
+    <xsl:param name="elementExtensionDefines" as="node()*"/>
+    <xsl:param name="attributeExtensionDefines" as="node()*"/>
+    
+    <xsl:if test="$doDebug">
+      <xsl:message> + [DEBUG] generateRedefines: Constructing xs:redefine for <xsl:value-of select="$moduleUri"/></xsl:message>
+    </xsl:if>
+    <xs:redefine schemaLocation="{$moduleUri}">
+      <xsl:for-each select="$elementTypeNames">
+        <xsl:variable name="endsWithKey" as="xs:string" select="concat('-', .)"/>
+        <xsl:variable name="extensions" as="node()*"
+          select="$elementExtensionDefines[ends-with(@name, $endsWithKey)]"
+        />
+        <xsl:if test="count($extensions) > 0">
+          <xs:group name="{.}">
+            <xs:choice>
+              <xs:group ref="{.}"/>
+              <xsl:for-each select="$extensions">
+                <xs:group ref="{./@name}"/>
+              </xsl:for-each>
+            </xs:choice>
+          </xs:group>              
+        </xsl:if>
+      </xsl:for-each>
+      <xsl:for-each select="for $define in $attributeExtensionDefines return string($define/@name)">
+        <xs:attributeGroup name="{.}">
+          <xs:attributeGroup ref="{.}"/><!-- This is a bit of XSD mojo. See XSD document-type shell: Coding requirements in the Arch Spec -->
+          <xsl:for-each select="$attributeExtensionDefines/rng:ref">
+            <xs:attributeGroup ref="{@name}"/>
+          </xsl:for-each>
+        </xs:attributeGroup>
+      </xsl:for-each>
+    </xs:redefine>  
   </xsl:template>
   
   <xsl:template match="/" mode="generateIncludes">
@@ -849,11 +866,21 @@ It must be declared in topic-type shells.
       <xsl:message> + [DEBUG] local:getXsdUrlForRngModule: rngModuleUrl="<xsl:value-of select="$rngModuleUrl"/>"</xsl:message>
     </xsl:if>
     <xsl:variable name="rngModuleName" as="xs:string" select="relpath:getNamePart($rngModuleUrl)"/>
-    <xsl:variable name="moduleBaseName" as="xs:string" select="rngfunc:getXsdModuleBaseFilename($rngModuleName)"/>
+    <xsl:variable name="xsdModuleBaseName" as="xs:string"
+      select="rngfunc:getXsdModuleBaseFilename($rngModuleName)"
+    />
+    <xsl:variable name="modFilename" as="xs:string"
+      select="concat($xsdModuleBaseName, '.xsd')"
+    />
+    <xsl:variable name="grpFilename" as="xs:string"
+      select="if (ends-with($xsdModuleBaseName, 'Mod'))
+      then concat(substring-before($xsdModuleBaseName, 'Mod'), 'Grp.xsd')
+      else concat($xsdModuleBaseName, 'Grp.xsd')"
+    />
     <xsl:variable name="targetFilename" as="xs:string" select="
       if ($fileType = 'grp') 
-        then concat($moduleBaseName, 'Grp.xsd') 
-        else concat($moduleBaseName, 'Mod.xsd')"
+        then $grpFilename 
+        else $modFilename"
     />
     <xsl:variable name="relpathFromShell" as="xs:string" select="relpath:getParent(relpath:getRelativePath($rngShellParent, $rngModuleUrl))"/>
     <!-- FIXME: The replace is a short-term hack to avoid figuring out how to

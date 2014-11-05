@@ -311,6 +311,19 @@
   </xsl:template>
   
   
+  <xsl:template mode="handleTopLevelIncludes" 
+    match="rng:include[contains(@href, 'learningAggregationsTopicrefConstraintMod')]">
+    <xsl:choose>
+      <xsl:when test="$doUseURNsInShell">
+        <xs:include schemaLocation="urn:oasis:names:tc:dita:xsd:mapGroupMod.xsd:1.3"/>
+      </xsl:when>
+      <xsl:otherwise>
+        <xs:include schemaLocation="../../base/xsd/mapGroupMod.xsd"/>        
+      </xsl:otherwise>
+    </xsl:choose>
+    
+  </xsl:template>
+  
   
   <!-- ============================
        Overrides for -info-types 
@@ -574,6 +587,53 @@
       </xs:simpleType>
       
     </xs:schema>
+  </xsl:template>
+  
+  <!-- Overrides for learningGroupMap and learningObjectMap -->
+  
+  
+  <xsl:template mode="generateRedefineElement" 
+    match="rng:grammar[rngfunc:getModuleShortName(.) = 'map']" priority="10">
+    <xsl:param name="doDebug" as="xs:boolean" tunnel="yes" select="false()"/>
+    <xsl:param name="rngShellUrl" tunnel="yes" as="xs:string"/>
+    <xsl:param name="moduleUri" as="xs:string"/>
+    <xsl:param name="elementTypeNames" as="xs:string*"/>
+    <xsl:param name="elementExtensionDefines" as="node()*"/>
+    <xsl:param name="attributeExtensionDefines" as="node()*"/>
+    
+    <xsl:choose>
+      <xsl:when test="contains($rngShellUrl, 'learningObjectMap') or contains($rngShellUrl, 'learningGroupMap')">
+        <xsl:variable name="schemaLocation" as="xs:string"
+          select="if ($doUseURNsInShell) 
+          then 'urn:oasis:names:tc:dita:xsd:mapGrp.xsd:1.3'
+                     else '../../base/xsd/mapGrp.xsd'"
+        />
+        <xs:redefine schemaLocation="{$schemaLocation}">
+          <xs:group name="topicref">
+            <xs:choice>
+              <xs:group ref="topicref"/>
+              <xs:element ref="keydef"/>
+              <xs:element ref="mapref"/>
+              <xs:element ref="topicgroup"/>
+              <xs:group ref="ditavalref-d-topicref"/>
+              <xs:group ref="learningmap-d-topicref"/>
+            </xs:choice>
+          </xs:group>
+        </xs:redefine>
+      </xsl:when>
+      <xsl:otherwise>
+        <xsl:next-match>
+          <xsl:with-param name="doDebug" as="xs:boolean" tunnel="yes" select="$doDebug"/>
+          <xsl:with-param name="rngShellUrl" tunnel="yes" as="xs:string" select="$rngShellUrl"/>
+          <xsl:with-param name="moduleUri" as="xs:string" select="$moduleUri"/>
+          <xsl:with-param name="elementTypeNames" as="xs:string*" select="$elementTypeNames"/>
+          <xsl:with-param name="elementExtensionDefines" as="node()*" select="$elementExtensionDefines"/>
+          <xsl:with-param name="attributeExtensionDefines" as="node()*" select="$attributeExtensionDefines"/>
+        </xsl:next-match>
+      </xsl:otherwise>
+    </xsl:choose>
+    
+    
   </xsl:template>
   
   <!-- ===========================================

@@ -21,16 +21,16 @@
            xmlns:xs="http://www.w3.org/2001/XMLSchema"
            elementFormDefault="qualified"
            attributeFormDefault="unqualified">
-   <xs:include schemaLocation="../../base/xsd/delayResolutionDomainMod.xsd"/>
+   <xs:include schemaLocation="../../base/xsd/delayResolutionDomain.xsd"/>
    <xs:include schemaLocation="../../base/xsd/deliveryTargetAttDomainMod.xsd"/>
    <xs:include schemaLocation="../../base/xsd/ditavalrefDomainMod.xsd"/>
-   <xs:include schemaLocation="../../base/xsd/hazardstatementDomainMod.xsd"/>
-   <xs:include schemaLocation="../../base/xsd/highlightDomainMod.xsd"/>
-   <xs:include schemaLocation="../../base/xsd/indexingDomainMod.xsd"/>
-   <xs:include schemaLocation="./learningMapDomainMod.xsd"/>
-   <xs:include schemaLocation="./learningMetadataDomainMod.xsd"/>
+   <xs:include schemaLocation="../../base/xsd/hazardstatementDomain.xsd"/>
+   <xs:include schemaLocation="../../base/xsd/highlightDomain.xsd"/>
+   <xs:include schemaLocation="../../base/xsd/indexingDomain.xsd"/>
+   <xs:include schemaLocation="./learningMapDomain.xsd"/>
+   <xs:include schemaLocation="./learningMetadataDomain.xsd"/>
    <xs:include schemaLocation="../../technicalContent/xsd/releaseManagementDomainMod.xsd"/>
-   <xs:include schemaLocation="../../base/xsd/utilitiesDomainMod.xsd"/>
+   <xs:include schemaLocation="../../base/xsd/utilitiesDomain.xsd"/>
 
    <!-- ================ GROUP DEFINITIONS ===================== -->
    <xs:include schemaLocation="../../base/xsd/metaDeclGrp.xsd"/>
@@ -51,7 +51,9 @@
       <xs:group name="topicref">
          <xs:choice>
             <xs:group ref="topicref"/>
-            <xs:group ref="mapgroup-d-topicref"/>
+            <xs:element ref="keydef"/>
+            <xs:element ref="mapref"/>
+            <xs:element ref="topicgroup"/>
             <xs:group ref="ditavalref-d-topicref"/>
             <xs:group ref="learningmap-d-topicref"/>
          </xs:choice>
@@ -109,12 +111,9 @@
       </xs:group>
    </xs:redefine>
 
-   <xs:include schemaLocation="./learningAggregationsTopicrefConstraintMod.xsd">
-      <xs:annotation>
-         <xs:documentation>Overrides map and mapgroup domain modules</xs:documentation>
-      </xs:annotation>
-   </xs:include>
+   <xs:include schemaLocation="../../base/xsd/mapGroupMod.xsd"/>
    <xs:include schemaLocation="./learningObjectMapMod.xsd"/>
+   <xs:include schemaLocation="../../base/xsd/mapMod.xsd"/>
 
    <xs:attributeGroup name="domains-att">
       <xs:attribute name="domains"

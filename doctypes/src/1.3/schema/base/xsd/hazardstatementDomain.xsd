@@ -184,7 +184,7 @@
       </xs:sequence>
    </xs:group>
    <xs:attributeGroup name="hazardsymbol.attributes">
-      <xs:attribute name="href" use="required" type="xs:string"/>
+      <xs:attribute name="href" type="xs:string"/>
       <xs:attribute name="scope">
          <xs:simpleType>
             <xs:restriction base="xs:string">
@@ -244,6 +244,10 @@
    </xs:complexType>
    <xs:group name="messagepanel.content">
       <xs:sequence>
+         <xs:choice minOccurs="0" maxOccurs="unbounded">
+            <xs:group ref="data"/>
+            <xs:group ref="data-about"/>
+         </xs:choice>
          <xs:group ref="typeofhazard"/>
          <xs:group ref="consequence" minOccurs="0" maxOccurs="unbounded"/>
          <xs:group ref="howtoavoid" minOccurs="1" maxOccurs="unbounded"/>

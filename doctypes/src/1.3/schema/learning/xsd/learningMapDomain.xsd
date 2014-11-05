@@ -104,11 +104,27 @@
          </xs:choice>
       </xs:sequence>
    </xs:group>
+   <xs:group name="learningGroupMapRef">
+      <xs:sequence>
+         <xs:choice>
+            <xs:element ref="learningGroupMapRef"/>
+         </xs:choice>
+      </xs:sequence>
+   </xs:group>
+   <xs:group name="learningObjectMapRef">
+      <xs:sequence>
+         <xs:choice>
+            <xs:element ref="learningObjectMapRef"/>
+         </xs:choice>
+      </xs:sequence>
+   </xs:group>
 
    <xs:group name="learningmap-d-topicref">
       <xs:choice>
          <xs:element ref="learningObject"/>
          <xs:element ref="learningGroup"/>
+         <xs:element ref="learningObjectMapRef"/>
+         <xs:element ref="learningGroupMapRef"/>
       </xs:choice>
    </xs:group>
    <xs:attributeGroup name="learningDomain-topicref-atts-no-chunk">
@@ -116,9 +132,11 @@
       <xs:attribute name="href" type="xs:string"/>
       <xs:attribute name="keyref" type="xs:string"/>
       <xs:attribute name="keys" type="xs:string"/>
+      <xs:attribute name="keyscope" type="xs:string"/>
       <xs:attribute name="query" type="xs:string"/>
       <xs:attribute name="copy-to" type="xs:string"/>
       <xs:attribute name="outputclass" type="xs:string"/>
+      <xs:attribute name="cascade" type="xs:string"/>
       <xs:attribute name="scope">
          <xs:simpleType>
             <xs:restriction base="xs:string">
@@ -192,6 +210,10 @@
       <xs:attributeGroup ref="learningDomain-topicref-atts-no-chunk"/>
       <xs:attribute name="chunk" type="xs:string"/>
    </xs:attributeGroup>
+   <xs:attributeGroup name="learningDomain-mapref-atts">
+      <xs:attributeGroup ref="learningDomain-topicref-atts-no-chunk"/>
+      <xs:attribute name="format" type="xs:string"/>
+   </xs:attributeGroup>
    <xs:attributeGroup name="learningObjectComponent-topicref-atts">
       <xs:attributeGroup ref="learningDomain-topicref-atts-no-chunk"/>
       <xs:attribute name="chunk" type="xs:string"/>
@@ -224,7 +246,9 @@
          </xs:choice>
          <xs:choice minOccurs="0" maxOccurs="unbounded">
             <xs:group ref="learningObject"/>
+            <xs:group ref="learningObjectMapRef"/>
             <xs:group ref="learningGroup"/>
+            <xs:group ref="learningGroupMapRef"/>
          </xs:choice>
          <xs:choice minOccurs="0" maxOccurs="unbounded">
             <xs:group ref="learningPostAssessmentRef"/>
@@ -510,6 +534,63 @@
       <xs:attributeGroup ref="learningObjectComponent-topicref-atts"/>
       <xs:attribute name="type" type="xs:string"/>
       <xs:attribute name="format" type="xs:string"/>
+      <xs:attributeGroup ref="global-atts"/>
+   </xs:attributeGroup>
+   <xs:element name="learningGroupMapRef">
+      <xs:annotation>
+         <xs:documentation/>
+      </xs:annotation>
+      <xs:complexType>
+         <xs:complexContent>
+            <xs:extension base="learningGroupMapRef.class">
+               <xs:attribute ref="class" default="+ map/topicref learningmap-d/learningGroupMapRef "/>
+            </xs:extension>
+         </xs:complexContent>
+      </xs:complexType>
+   </xs:element>
+   <xs:complexType name="learningGroupMapRef.class">
+      <xs:sequence>
+         <xs:group ref="learningGroupMapRef.content"/>
+      </xs:sequence>
+      <xs:attributeGroup ref="learningGroupMapRef.attributes"/>
+   </xs:complexType>
+   <xs:group name="learningGroupMapRef.content">
+      <xs:sequence>
+         <xs:group ref="topicmeta" minOccurs="0"/>
+      </xs:sequence>
+   </xs:group>
+   <xs:attributeGroup name="learningGroupMapRef.attributes">
+      <xs:attributeGroup ref="learningDomain-mapref-atts"/>
+      <xs:attribute name="type" type="xs:string"/>
+      <xs:attributeGroup ref="global-atts"/>
+   </xs:attributeGroup>
+   <xs:element name="learningObjectMapRef">
+      <xs:annotation>
+         <xs:documentation/>
+      </xs:annotation>
+      <xs:complexType>
+         <xs:complexContent>
+            <xs:extension base="learningObjectMapRef.class">
+               <xs:attribute ref="class"
+                             default="+ map/topicref learningmap-d/learningObjectMapRef "/>
+            </xs:extension>
+         </xs:complexContent>
+      </xs:complexType>
+   </xs:element>
+   <xs:complexType name="learningObjectMapRef.class">
+      <xs:sequence>
+         <xs:group ref="learningObjectMapRef.content"/>
+      </xs:sequence>
+      <xs:attributeGroup ref="learningObjectMapRef.attributes"/>
+   </xs:complexType>
+   <xs:group name="learningObjectMapRef.content">
+      <xs:sequence>
+         <xs:group ref="topicmeta" minOccurs="0"/>
+      </xs:sequence>
+   </xs:group>
+   <xs:attributeGroup name="learningObjectMapRef.attributes">
+      <xs:attributeGroup ref="learningDomain-mapref-atts"/>
+      <xs:attribute name="type" type="xs:string"/>
       <xs:attributeGroup ref="global-atts"/>
    </xs:attributeGroup>
 </xs:schema>
