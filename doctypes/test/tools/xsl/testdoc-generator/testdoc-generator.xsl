@@ -71,13 +71,13 @@
       <xsl:message> + [INFO] base input directory="<xsl:value-of select="$baseInputDir"/>"</xsl:message>
     </xsl:if>
     
-    <xsl:variable name="dtdOutDir" as="xs:string" select="relpath:newFile($outdir, 'dtd')"/>
-    <xsl:variable name="rncUrlOutDir" as="xs:string" select="relpath:newFile($outdir, 'rncUrl')"/>
-    <xsl:variable name="rncUrnOutDir" as="xs:string" select="relpath:newFile($outdir, 'rncUrn')"/>
-    <xsl:variable name="rngUrlOutDir" as="xs:string" select="relpath:newFile($outdir, 'rngUrl')"/>
-    <xsl:variable name="rngUrnOutDir" as="xs:string" select="relpath:newFile($outdir, 'rngUrn')"/>
-    <xsl:variable name="xsdUrlOutDir" as="xs:string" select="relpath:newFile($outdir, 'xsdUrl')"/>
-    <xsl:variable name="xsdUrnOutDir" as="xs:string" select="relpath:newFile($outdir, 'xsdUrn')"/>
+    <xsl:variable name="dtdOutDir" as="xs:string" select="relpath:toUrl(relpath:newFile($outdir, 'dtd'))"/>
+    <xsl:variable name="rncUrlOutDir" as="xs:string" select="relpath:toUrl(relpath:newFile($outdir, 'rncUrl'))"/>
+    <xsl:variable name="rncUrnOutDir" as="xs:string" select="relpath:toUrl(relpath:newFile($outdir, 'rncUrn'))"/>
+    <xsl:variable name="rngUrlOutDir" as="xs:string" select="relpath:toUrl(relpath:newFile($outdir, 'rngUrl'))"/>
+    <xsl:variable name="rngUrnOutDir" as="xs:string" select="relpath:toUrl(relpath:newFile($outdir, 'rngUrn'))"/>
+    <xsl:variable name="xsdUrlOutDir" as="xs:string" select="relpath:toUrl(relpath:newFile($outdir, 'xsdUrl'))"/>
+    <xsl:variable name="xsdUrnOutDir" as="xs:string" select="relpath:toUrl(relpath:newFile($outdir, 'xsdUrn'))"/>
 
     
     <xsl:variable name="collectionUrl" as="xs:string"

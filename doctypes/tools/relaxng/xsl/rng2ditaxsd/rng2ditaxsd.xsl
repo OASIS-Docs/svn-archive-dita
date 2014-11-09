@@ -233,7 +233,7 @@
     <xsl:variable name="schemaOutputDir" as="xs:string"
       select="if ($outdir = '') 
       then relpath:newFile($effectiveRootDir, $schemaDirName) 
-      else relpath:getAbsolutePath($outdir)"
+      else relpath:toUrl(relpath:getAbsolutePath($outdir))"
     />
     
     <xsl:message> + [INFO] Generating XSD files...</xsl:message>
@@ -420,7 +420,7 @@
     <xsl:variable name="schemaOutputDir" as="xs:string"
       select="if ($outdir = '') 
                  then relpath:newFile(relpath:getParent(relpath:getParent(relpath:getParent(string(base-uri(.))))), 'xsd') 
-                 else relpath:getAbsolutePath($outdir)"
+                 else relpath:toUrl(relpath:getAbsolutePath($outdir))"
     />
     
     <xsl:message> + [INFO] Schema output directory is  "<xsl:sequence select="$schemaOutputDir"/>"</xsl:message>

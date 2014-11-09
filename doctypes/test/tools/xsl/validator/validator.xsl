@@ -34,7 +34,7 @@
     <xsl:variable name="basedocsDir" as="xs:string"
       select="if ($basedocsSubdir = '') 
       then $startingDocsDir
-      else relpath:newFile($startingDocsDir, $basedocsSubdir)"
+      else relpath:toUrl(relpath:newFile($startingDocsDir, $basedocsSubdir))"
     />
     <xsl:variable name="collectionUri"
        as="xs:string"

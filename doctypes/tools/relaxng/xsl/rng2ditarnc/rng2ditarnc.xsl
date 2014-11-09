@@ -217,7 +217,7 @@
     <xsl:variable name="rncOutputDir" as="xs:string"
       select="if ($outdir = '') 
       then relpath:newFile($effectiveRootDir, 'rnc') 
-      else relpath:getAbsolutePath($outdir)"
+      else relpath:toUrl(relpath:getAbsolutePath($outdir))"
     />
     
     <xsl:message> + [INFO] Generating RNC files...</xsl:message>

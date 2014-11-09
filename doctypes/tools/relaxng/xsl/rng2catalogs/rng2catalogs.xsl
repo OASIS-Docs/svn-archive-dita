@@ -100,7 +100,7 @@
       <xsl:with-param name="rngDocs" select="$rngDocs" as="document-node()*"/>
       <xsl:with-param name="catalogType" select="'all'" as="xs:string"/>
       <xsl:with-param name="catalogUri" as="xs:string"
-        select="relpath:newFile($outdir, 'catalog.xml')"
+        select="relpath:toUrl(relpath:newFile($outdir, 'catalog.xml'))"
       />
     </xsl:call-template>
     

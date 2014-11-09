@@ -185,6 +185,7 @@
     >
 <!--  	<echoproperties regex="gen|out|debug|dir|Dir|ditaver|src|do"/>-->
     
+  	<makeurl property="rngsrcUrl" file="${rngsrc}"/>
     <java classname="net.sf.saxon.Transform"
       classpathref="saxonClasspath"
      >
@@ -195,7 +196,7 @@
       <arg line="usePublicIDsInShell=${usePublicIDsInShell}"/>
       <arg line="ditaVersion=${ditaver}"/>
       <arg line="debug=${debug}"/>
-      <arg line="rootDir=${rngsrc}"/>
+      <arg line="rootDir=${rngsrcUrl}"/>
       <arg line="generateModules=${doGenerateModules}"/>
       <arg line="generateCatalogs=${doGenerateCatalogs}"/>
       <arg line="catalogs=${masterCatalog}"/>
@@ -244,6 +245,7 @@
   <target name="generate-xsd-url"
     depends="init, clean"
     >
+  	<makeurl property="rngsrcUrl" file="${rngsrc}"/>
     <java classname="net.sf.saxon.Transform"
       classpathref="saxonClasspath"
       >
@@ -254,7 +256,7 @@
       <arg line="useURNsInShell=false"/>
       <arg line="ditaVersion=${ditaver}"/>
       <arg line="debug=${debug}"/>
-      <arg line="rootDir=${rngsrc}"/>
+      <arg line="rootDir=${rngsrcUrl}"/>
       <arg line="generateModules=${doGenerateModules}"/>
       <arg line="generateCatalogs=${doGenerateCatalogs}"/>
     </java>        
@@ -265,6 +267,8 @@
   <target name="generate-xsd-urn"
     depends="init, clean"
     >
+  	<makeurl property="rngsrcUrl" file="${rngsrc}"/>
+
     <java classname="net.sf.saxon.Transform"
       classpathref="saxonClasspath"
       >
@@ -275,7 +279,7 @@
       <arg line="useURNsInShell=true"/>
       <arg line="ditaVersion=${ditaver}"/>
       <arg line="debug=${debug}"/>
-      <arg line="rootDir=${rngsrc}"/>
+      <arg line="rootDir=${rngsrcUrl}"/>
       <arg line="generateModules=${doGenerateModules}"/>
     </java>        
   </target>
@@ -283,6 +287,8 @@
   <target name="generate-rnc-urn"
     depends="init, clean"
     >
+  	<makeurl property="rngsrcUrl" file="${rngsrc}"/>
+
     <java classname="net.sf.saxon.Transform"
       classpathref="saxonClasspath"
       >
@@ -293,7 +299,7 @@
       <arg line="usePublicIDsInShell=true"/>
       <arg line="ditaVersion=${ditaver}"/>
       <arg line="debug=${debug}"/>
-      <arg line="rootDir=${rngsrc}"/>
+      <arg line="rootDir=${rngsrcUrl}"/>
       <arg line="generateModules=${doGenerateModules}"/>
     </java>        
   </target>
@@ -301,6 +307,8 @@
   <target name="generate-catalogs" description="Generate all the entity resolution catalogs for a specific DITA version"
     depends="init, clean"
     >
+  	<makeurl property="rngsrcUrl" file="${rngsrc}"/>
+
     <delete failonerror="false">
       <fileset dir="${catalogDir}">
         <include name="**/catalog.xml"/>
@@ -311,7 +319,7 @@
       >
       <arg line="-xsl:${basedir}/xsl/rng2catalogs/rng2catalogs.xsl"/>
       <arg line="-it:processDir"/>
-      <arg line="rootDir=${rngsrc}"/>
+      <arg line="rootDir=${rngsrcUrl}"/>
       <arg line="ditaVersion=${ditaver}"/>
       <arg line="outdir=${verSpecificOutDir}"/>
     </java>

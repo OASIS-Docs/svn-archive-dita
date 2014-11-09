@@ -375,7 +375,7 @@
 
     <!-- Put the DTD files in a directory named "dtd/" -->
     <xsl:variable name="resultDir"
-      select="relpath:newFile(relpath:newFile($dtdOutputDir, $packageName), 'dtd')"
+      select="relpath:toUrl(relpath:newFile(relpath:newFile($dtdOutputDir, $packageName), 'dtd'))"
     />
     <xsl:if test="$doDebug">
       <xsl:message> + [DEBUG] generate-modules: resultDir="<xsl:sequence select="$resultDir"/>"</xsl:message>

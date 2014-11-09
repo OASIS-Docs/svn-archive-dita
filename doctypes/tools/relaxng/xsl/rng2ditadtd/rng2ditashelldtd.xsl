@@ -57,7 +57,7 @@
     <xsl:variable name="dtdFilename" as="xs:string"
       select="concat(relpath:getNamePart($rngShellUrl), '.dtd')" />
     <xsl:variable name="dtdResultUrl"
-      select="relpath:newFile(relpath:newFile(relpath:newFile($dtdOutputDir, $packageName), 'dtd'), $dtdFilename)" 
+      select="relpath:toUrl(relpath:newFile(relpath:newFile(relpath:newFile($dtdOutputDir, $packageName), 'dtd'), $dtdFilename))" 
     />
     
     <xsl:variable name="referencedModules" as="document-node()*">
