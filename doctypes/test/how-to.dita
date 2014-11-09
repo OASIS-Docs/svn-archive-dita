@@ -4,8 +4,20 @@
   <title>DITA 1.3 RNG-to-X Test Tools</title>
   <body>
     <p>The Ant script <filepath>doctypes/test/build.xml</filepath> provides targets for testing the RNG-to-DTD and RNG-to-XSD tools. It runs the generation transforms and then uses the generated DTDs and schemas to validate sets of test documents.</p>
+    <note>Running the tests requires the Apache Ant tool. Ant is included with the Open Toolkit full-easy-install package or you can install Ant if it's not already installed on your system. See <xref
+        href="http://ant.apache.org" format="html" scope="external">ant.apache.org</xref> for downloads and installation instructions.</note>
     <p>To run the test you must specify the output directory to put the generated DTDs, XSDs, and test docs into. You also need to specify the DITA version you are testing (1.2 or 1.3).</p>
     <p>The test script logs all the output to a log file in addition to logging to the console. You can take advantage of this by suppressing the console log and using a tool like Baretale (Windows) or Console (OS X) to view the log, which produces a lot of output.</p>
+    <section>
+      <title>One-time setup</title>
+      <p>The validation processing requires that the file <filepath>resolver.jar</filepath> be on the Ant classpath. There are several ways to ensure this:<ol id="ol_dr2_p4l_1q">
+          <li>Copy <filepath>resolver.jar</filepath> into your user-specific <filepath>.ant/lib</filepath> directory (you may need to create this directory if it doesn't already exist). You can get
+            the jar from the Open Toolkit's <filepath>lib/</filepath> directory.</li>
+          <li>Set the CLASSPATH environment variable with the full path to <filepath>resolver.jar</filepath>. Again, you can use the copy in the Open Toolkit's <filepath>lib/</filepath>
+            directory.</li>
+          <li>Simply use the Open Toolkit's <filepath>startcmd</filepath> script to set up a command environment. This will set up the required Java class path.</li>
+        </ol></p>
+    </section>
     <section>
       <title>Purpose of the tests</title>
       <p>The tests are intended primarily as a one-action regression test of all the generation process, failing if any single aspect fails. It is intended to be run as an automated regression test using Jenkins or a similar continuous integration tool. Completion of the generation process is indicated by successful completion of the tests.</p>
@@ -44,7 +56,7 @@ thus the <codeph>-l /dev/null</codeph> parameter to suppress the console log.</p
       </parml>
     </section>
     <section>
-      <title>Test Approach</title>
+      <title>Test approach</title>
       <p>The DTDs and XSDs are tested by validating sample documents in several ways.</p>
       <p>For DTD-based documents, two forms of validation are used:<ul
         id="ul_mv2_25k_j4">
