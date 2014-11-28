@@ -11,23 +11,25 @@
         made the following comment in review #1 concerning the "Cascading of attributes and metadata
         in a DITA map" topic; do we need to add the term cascading to our terminology that is
         explicated in this topic?<p>The explicit distinction here between containment hierarchy
-          (mentioned several times elsewhere in the spec) and elemnt type hierarchy is very nice . .
-          . might be worth promoting to our list of key concepts.</p></draft-comment>                <p><ph>The
+          (mentioned several times elsewhere in the spec) and element type hierarchy is very nice .
+          . . might be worth promoting to our list of key concepts.</p></draft-comment>                <p><ph>The
 following conventions are used throughout the                    
      specification:</ph><dl><dlentry>
 <dt>attribute types</dt>
-<dd>Attribute names might be preceded by @ to distinguish them from elements or surrounding text,
-              for example, the <xmlatt>props</xmlatt> or the <xmlatt>class</xmlatt> attribute.</dd>
+<dd>Attribute names are preceded by @ to distinguish them from elements or surrounding text, for
+              example, the <xmlatt>props</xmlatt> or the <xmlatt>class</xmlatt> attribute.</dd>
 </dlentry><dlentry>
 <dt>element types</dt>
-<dd>Element names might be delimited with angle brackets (&lt; and >) to distinguish them from
+<dd>Element names are delimited with angle brackets (&lt; and >) to distinguish them from
               surrounding text, for example, the <xmlelement>keyword</xmlelement> and the
                 <xmlelement>prolog</xmlelement> element.</dd>
 </dlentry></dl></p>                <p>In general, the unqualified use of the term <term>map</term> or
           <term>topic</term> can be interpreted to mean "a <xmlelement>map</xmlelement> element and
         any specialization of a <xmlelement>map</xmlelement> element " or "a
           <xmlelement>topic</xmlelement> element or any specialization of a
-          <xmlelement>topic</xmlelement> element."</p> 
+          <xmlelement>topic</xmlelement> element." <ph rev="review-2">Similarly, the unqualified use
+          of an element type name (for example, <xmlelement>p</xmlelement>) can be interpreted to
+          mean the element type or any specialization of the element type.</ph></p> 
          </section>
 <section>                <title><ph>Normative and non-normative information</ph></title> 
               <p>The DITA specification contains normative and non-normative
@@ -106,13 +108,16 @@ attributes that are DITA attribute                               types.</dd>
 </dlentry>
         <dlentry>
           <dt>map branch</dt>
-          <dd>A map branch consists of an element in a map, along with any child elements and all
-            resources that are referenced by the original element or its children.<draft-comment
-              author="robander" time="21 April 2014" disposition="open">Wondering if we should add
-              "Also referred to simply as 'branch' when used in a map context", or perhaps change
-              the term to "map branch or branch" - I do like having it sorted with the other map
-              terms, and using "map branch" does that while keeping our current alphabetical
-              order.</draft-comment></dd>
+          <dd rev="review-2">A map branch consists of a <xmlelement>topicref</xmlelement> element,
+            along with any child elements and all resources that are referenced by the original
+            element or its children.</dd>
+          <dd>
+            <draft-comment author="robander" time="21 April 2014" disposition="open">Wondering if we
+              should add "Also referred to simply as 'branch' when used in a map context", or
+              perhaps change the term to "map branch or branch" - I do like having it sorted with
+              the other map terms, and using "map branch" does that while keeping our current
+              alphabetical order.</draft-comment>
+          </dd>
         </dlentry><dlentry>
 <dt>map instance </dt>
 <dd>An occurrence of a map type in a document.</dd>
@@ -249,14 +254,14 @@ are defined in a specific vocabulary
 within                               maps or topics.</dd>
 </dlentry><dlentry>
 <dt>map module</dt>
-<dd>A structural module that defines a single map type.</dd>
+<dd>A structural module that defines a map type.</dd>
 </dlentry><dlentry>
 <dt>structural module</dt>
-<dd>A vocabulary module that defines exactly one top-level map type or topic type. Structural
-            modules also can define specializations of elements from domain modules.</dd>
+<dd>A vocabulary module that defines a top-level map type or topic type. Structural modules also can
+            define specializations of elements from domain modules or other structural modules.</dd>
 </dlentry><dlentry>
 <dt>topic module</dt>
-<dd>A structural module that defines a single top-level topic type.</dd>
+<dd>A structural module that defines a top-level topic type.</dd>
 </dlentry><dlentry>
 <dt>vocabulary module</dt>
 <dd>A uniquely-named unit of element type or attribute type declaration.
@@ -274,7 +279,28 @@ For a given map type, topic type, or domain, there is
               the various document-type modules that it uses.</alt>
           </image>
         </fig></p>           </section>
-<section>                <title>Linking and addressing terms</title> 
+<section>                <title>Linking and addressing terms</title>
+      <draft-comment author="Kristen Eberlein" time="28 November 2014">
+        <p>Moving comments from DITAweb:</p>
+        <p>[Robert Anderson:] Just realized, after all that work on cleaning up the terms in the
+          keys section, that we also define key terms here. Some terms overlap (key definition, key
+          scope, key space), the rest do not. Those that overlap do not use the same definition. I'm
+          on the fence about whether the terms should be in both spots. But if they are repeated, we
+          should use conref, and use the definitions from the new keys section. We should also
+          decide if the key terms that only appear here should appear in the other key topic: key
+          resolution context, key name.</p>
+        <p>[Robert Anderson] Current plan: use conref for the &lt;dl&gt; of keys concepts so that
+          they are consistent here and in the keys section.</p>
+        <p>[Eliot Kimber] All formal definitions should be here and should not be repeated elsewhere
+          in the spec. </p>
+        <p>[Robert Anderson] I don't think I could understand the keys topics without having that
+          list of concepts available together with the content. I don't think most people read this
+          topic in general when approaching the specification, and if we put keys definitions here
+          (and only here) they will get lost. </p>
+        <p>[Kris Eberlein] We must have the key definitions in the keys topics. Otherwise, no one
+          will read them or understand the material. Obviously, we must ensure that definitions are
+          properly implemented using a reuse mechanism. </p>
+      </draft-comment> 
               <p>The following terminology is used to discuss linking
 and addressing terms:</p>                <dl><dlentry>
 <dt>key name</dt>
@@ -295,14 +321,14 @@ and addressing terms:</p>                <dl><dlentry>
         </dlentry>
         <dlentry rev="DITA1.3 proposal-13004">
           <dt>key scope</dt>
-          <dd>A root map or section of a map hierarchy associated with a unique key space for
-            purposes of key reference resolution.</dd>
+          <dd>A root map <ph rev="review-2">or map branch that is</ph> associated with a unique key
+            space for purposes of key reference resolution.</dd>
         </dlentry>
         <dlentry>
           <dt>key space</dt>
-          <dd rev="DITA1.3 proposal-13004">The set of unique key names that are defined for a given key
-            scope. Within a given key scope, a key name has at most one definition, as determined by
-            the key definition precedence rules.</dd>
+          <dd rev="DITA1.3 proposal-13004">The set of unique key names that are defined for a given
+            key scope. Within a given key scope, a key name has at most one <ph rev="review-2"
+              >effective</ph> definition, as determined by the key definition precedence rules.</dd>
         </dlentry>
         <dlentry>
           <dt>key resolution context</dt>

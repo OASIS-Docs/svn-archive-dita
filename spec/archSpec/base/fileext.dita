@@ -6,6 +6,12 @@
   <shortdesc>DITA uses certain naming conventions and file extensions for topics, maps, modules, and
     document-type implementation files.</shortdesc>
   <conbody>
+    <draft-comment author="Kristen Eberlein" time="28 November 2014">
+      <p>This is a problematic topic. We are repeating information covered elsewhere in the spec --
+        primarily in the "Configuration, specialization, and constraints" section -- and we are
+        covering it in substantially less detail. For example, in the "Constraints" topics, we give
+        much further guidance about distinguishing between domain and structural contraints.</p>
+    </draft-comment>
     <p>Files that contain DITA content <term outputclass="RFC-2119" rev="terminology">SHOULD</term>
       use the following naming conventions <ph rev="DITA1.3">and file extensions</ph>:</p>
     <dl>
@@ -28,7 +34,7 @@
       </dlentry>
     </dl>
     <p id="doctype-naming-conventions">Files that define DITA document-type components <term
-        outputclass="RFC-2119" rev="terminology">MUST</term> use the following naming conventions:<dl>
+        outputclass="RFC-2119" rev="terminology">SHOULD</term> use the following naming conventions:<dl>
         <dlentry>
           <dt>Document-type shell files</dt>
           <dd>
@@ -38,15 +44,16 @@
               <li><varname>typename</varname>.rnc</li>
               <li><varname>typename</varname>.rng</li>
             </ul>
-            <p>Where <varname>typename</varname> is the name of the intended root topic or map type
-              defined by the document type shell or, as needed, a name that clearly identifies both
-              the intended root map or topic type and distinguishes the document type shell from
-              other shells for the same root type.</p>
+            <p>where <varname>typename</varname> is the name of the root topic or map type that is
+              defined by the document type shell. <ph rev="review-2">In certain circumstances,
+                  <varname>typename</varname> might also contain a modifier to distinguish the
+                document-type shell from other document-type shells for the same root type.</ph></p>
             <p>For example, the OASIS-provided document-type shells for technical content include
               two different document-type shells for the task topic type:
-                <filepath>task.dtd</filepath> and <filepath>generalTask.dtd</filepath>, where
-                <filepath>task.dtd</filepath> includes the strict task body constraint module and
-                <filepath>generalTask.dtd</filepath> does not.</p>
+                <filepath>task.dtd</filepath> and <filepath>generalTask.dtd</filepath>. <ph
+                rev="review-2">The root element for both document-type shells is the same --
+                  <xmlelement>task</xmlelement> -- but the DTDs require unique file names because
+                they represent different sets of vocabulary and constraint modules.</ph></p>
           </dd>
         </dlentry>
         <dlentry>
@@ -70,7 +77,15 @@
         </dlentry>
         <dlentry>
           <dt>DTD constraint module files</dt>
-          <dd><filepath><varname>constraintname</varname>Constraint.mod</filepath></dd>
+          <dd>
+            <p><filepath><varname>constraintname</varname>Constraint.mod</filepath></p>
+            <draft-comment author="Kristen Eberlein">
+              <p>In review #2, Nancy Harrison suggested adding
+                    <filepath><varname>constraintname</varname>Constraint.ent</filepath></p>
+              <p>We need to ensure that everything we state here agrees with content in the
+                "Configuration, specialization, and constraints" section.</p>
+            </draft-comment>
+          </dd>
         </dlentry>
         <dlentry>
           <dt>Schema structural module files</dt>
