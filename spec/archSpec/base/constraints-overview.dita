@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE concept PUBLIC "-//OASIS//DTD DITA Concept//EN" "concept.dtd">
+<concept id="concept_sv4_2gm_vp">
+ <title>Overview of constraints</title>
+ <shortdesc><ph conref="../../common/conref_file.dita#reuse_file/contraints-shortdesc"/></shortdesc>
+ <conbody>
+  <p>A constraint module can perform the following functions:</p>
+  <dl>
+   <dlentry>
+    <dt>Restrict the content model for an element</dt>
+    <dd>Constraint modules can modify content models by removing optional elements, making optional
+     elements required, or requiring unordered elements to occur in a specific sequence. Constraint
+     modules cannot make required elements optional or change the order of element occurrence for
+     ordered elements.<p outputclass="example">For example, a constraint for
+       <xmlelement>topic</xmlelement> can require <xmlelement>shortdesc</xmlelement>, can remove
+       <xmlelement>abstract</xmlelement>, andcan require that the first child of
+       <xmlelement>body</xmlelement> be <xmlelement>p</xmlelement>. A constraint cannot allow
+       <xmlelement>shortdesc</xmlelement> to follow <xmlelement>prolog</xmlelement>, because the
+      content model for <xmlelement>topic</xmlelement> declares <xmlelement>shortdesc</xmlelement>
+      must precede <xmlelement>prolog</xmlelement>.</p></dd>
+   </dlentry>
+   <dlentry>
+    <dt>Restrict the attributes that are available on an element</dt>
+    <dd>
+     <p>Constraint modules can restrict the attributes that are available on an element. They also
+      can limit the set of permissible values for an attribute.</p>
+     <p outputclass="example">For example, a constraint for <xmlelement>note</xmlelement> can limit
+      the set of allowed values for the <xmlatt>type</xmlatt> attribute to "note" and "tip". It also
+      can omit the <xmlatt>othertype</xmlatt> attribute, since it is needed only when the value of
+      the <xmlatt>type</xmlatt> attribute is "other".</p>
+    </dd>
+    <dd>
+     <draft-comment author="Kristen Eberlein" time="22 October 2014">
+      <p>Should we also state that constraints cannot remove a required attribute? Provide an
+       example?</p>
+     </draft-comment>
+    </dd>
+   </dlentry>
+   <dlentry>
+    <dt>Restrict the elements that are available in a domain</dt>
+    <dd>
+     <p>Constraint modules restrict the set of extension elements that are provided in a domain.</p>
+     <p outputclass="example">For example, a constraint on the programming domain can reduce the
+      list of included extension elements to <xmlelement>codeph</xmlelement> and
+       <xmlelement>codeblock</xmlelement>.</p>
+    </dd>
+   </dlentry>
+   <dlentry>
+    <dt>Replace base elements with  domain extensions</dt>
+    <dd>Constraint modules can replace base element types with the domain-provided extension
+      elements.<p>For example, a constraint module can replace the <xmlelement>ph</xmlelement>
+      element with the domain-provided elements, making <xmlelement>ph</xmlelement>
+     unavailable.</p></dd>
+   </dlentry>
+  </dl>
+ </conbody>
+</concept>
