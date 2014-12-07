@@ -5,6 +5,14 @@
  <shortdesc>A root map might contain nested key scopes, each of which might contain duplicate key
   definitions. Which key definition is effective depends on key-scope precedence rules.</shortdesc>
  <conbody>
+    <draft-comment author="Kristen Eberlein" time="7 December 2014">
+      <p>Comments from review #2:</p>
+      <p>[Jarno Elovirta, 20 October 2014] Key scope precedence rules should not be hidden into an
+        example topic, it should be part of the actual key specification prose. </p>
+      <p>[Eliot Kimber, 25 October 2014] This example is the essential example that explains key
+        scopes in general. It should be part of the missing topic that formally defines key scopes.
+      </p>
+    </draft-comment>
   <p>Consider the following DITA map:</p>
   <codeblock>&lt;map>
   &lt;title>Root map&lt;/title>
@@ -70,7 +78,9 @@
   </dl>
   <p>Arrows points from child to parent scopes.</p>
   <p>Assume that each key scope contains numerous key references. For this example, effective key
-   definitions for certain key scopes are listed in the following tables.</p>
+      definitions for certain key scopes are listed in the following tables. <ph rev="review-2">The
+        first column shows the value used in key references; the second column shows the resource
+        that the key resolves to in that scope.</ph></p>
   <table frame="all" rowsep="1" colsep="1">
    <title>Key scope A-2</title>
    <tgroup cols="2">
@@ -79,7 +89,7 @@
     <thead>
      <row>
       <entry>Key reference</entry>
-      <entry>Key</entry>
+      <entry rev="review-2">Resource to which the key resolves</entry>
      </row>
     </thead>
     <tbody>
@@ -121,7 +131,7 @@
     <thead>
      <row>
       <entry>Key reference</entry>
-      <entry>Key</entry>
+            <entry rev="review-2">Resource to which the key resolves</entry>
      </row>
     </thead>
     <tbody>
@@ -137,13 +147,24 @@
      </row>
      <row>
       <entry>B.a</entry>
-      <entry>"a", as defined in the <i>immediate key scope</i>. However, since a key definition for
-              "a" exists in the parent key scope, the effective value for "a" in the immediate key
-              scope still is overriden by the key definition that occurs in the parent key scope. </entry>
+      <entry>
+              <p>"a", as defined in the <i>immediate key scope</i>. However, since a key definition
+                for "a" exists in the parent key scope, the effective value for "a" in the immediate
+                key scope still is overriden by the key definition that occurs in the parent key
+                scope.</p>
+              <draft-comment author="Kristen Eberlein" time="7 December 2014">
+                <p>Comment by Eliot Kimber in review #2 -- Need review and confirmation by Chris
+                  Nitchie.</p>
+                <p>"a", as defined in the immediate key scope. This reference uses the binding for
+                  key name "a" in scope B because the reference is qualified with the scope name.
+                </p>
+              </draft-comment>
+            </entry>
      </row>
      <row>
       <entry>g</entry>
-      <entry>Undefined</entry>
+      <entry>Undefined. <ph rev="review-2">The key "g" is defined only in key scope B-2, so no
+                unqualified key named "g" is defined in scope B.</ph></entry>
      </row>
      <row>
       <entry>B-2.g</entry>
