@@ -2,41 +2,31 @@
 <!DOCTYPE concept PUBLIC "-//OASIS//DTD DITA Concept//EN" "concept.dtd">
 <concept id="processing_key_references">
     <title>Processing key references</title>
-    <shortdesc>Key references
-        <?oxy_delete author="Kristen Eberlein" timestamp="20140917T120230-0400" content="may "?><?oxy_insert_start author="Kristen Eberlein" timestamp="20140917T120230-0400"?>can
-        <?oxy_insert_end?>resolve as links, as text, or as both. Within a map, they
-        <?oxy_delete author="Kristen Eberlein" timestamp="20140917T120214-0400" content="ma"?><?oxy_insert_start author="Kristen Eberlein" timestamp="20140917T120214-0400"?>can<?oxy_insert_end?><?oxy_delete author="Kristen Eberlein" timestamp="20140917T120237-0400" content="y"?>
-        also be used to create or supplement information on a topic reference. This topic covers
+    <shortdesc>Key references can resolve as links, as text, or as both. Within a map, they can also
+        be used to create or supplement information on a topic reference. This topic covers
         information that is common to all key processing, regardless of how the key is
         used.</shortdesc>
     <conbody>
         <section id="keys-and-condproc">
             <title>Keys and conditional processing</title>
-            <p>The effective key definitions for a key space might be affected by conditional
-                processing (filtering). Processors
-                <?oxy_insert_start author="Kristen Eberlein" timestamp="20140917T124642-0400"?>must
-                <?oxy_insert_end?><?oxy_delete author="Kristen Eberlein" timestamp="20140917T124641-0400" content="should"?>
-                perform conditional processing before determining the effective definition for a key
-                reference. However, processors
-                <?oxy_delete author="Kristen Eberlein" timestamp="20140917T124551-0400" content="may"?><?oxy_insert_start author="Kristen Eberlein" timestamp="20140917T125054-0400"?>might<?oxy_insert_end?>
-                determine key space contents before filtering. Consequently, different processors
-                might produce different effective bindings for the same map when there are key
-                definitions that might be filtered out based on their filtering attributes.</p>
+            <p rev="review-2">The effective key definitions for a key space might be affected by
+                conditional processing (filtering). Processors <term outputclass="RFC-2119"
+                    rev="terminology">SHOULD</term> perform conditional processing before
+                determining the effective key definitions. However, processors might determine
+                effective key definitions before filtering. Consequently, different processors might
+                produce different effective bindings for the same map when there are key definitions
+                that might be filtered out based on their filtering attributes.</p>
         </section>
         <section id="reusing-topic-across-scopes">
             <title>Reusing a topic in multiple key scopes</title>
-            <p>If a topic
-                <?oxy_insert_start author="Kristen Eberlein" timestamp="20140917T123950-0400"?>that
-                contains<?oxy_insert_end?><?oxy_delete author="Kristen Eberlein" timestamp="20140917T124000-0400" content="containing"?>
-                key references is reused in multiple key scopes within a given root map such that
-                its references resolve differently at each use context, processors <term
-                    outputclass="RFC-2119" rev="terminology">MUST</term> produce multiple copies of
-                the source topic in resolved output for each distinct set of effective key
-                definitions
-                <?oxy_insert_start author="Kristen Eberlein" timestamp="20140917T124014-0400"?>that
-                are <?oxy_insert_end?>referenced by the topic. In such cases, authors
-                <?oxy_delete author="Kristen Eberlein" timestamp="20140917T124021-0400" content="may"?><?oxy_insert_start author="Kristen Eberlein" timestamp="20140917T124021-0400"?>can<?oxy_insert_end?>
-                use the <xmlatt>copy-to</xmlatt> attribute to control output generation.</p>
+            <p>If a topic that contains key references is reused in multiple key scopes within a
+                given root map such that its references resolve differently <ph rev="review-2"
+                    >in</ph> each use context, processors <term outputclass="RFC-2119"
+                    rev="terminology">MUST</term> produce multiple copies of the source topic in
+                resolved output for each distinct set of effective key definitions that are
+                referenced by the topic. In such cases, authors can use the <xmlatt>copy-to</xmlatt>
+                attribute <ph rev="review-2">to specify different source URIs for each reference to
+                    a topic.</ph></p>
         </section>
         <section id="keys-in-peer-root-maps">
             <title>Keys in peer root maps</title>
@@ -47,12 +37,14 @@
         </section>
         <section id="error-conditions">
             <title>Error conditions</title>
-            <p>It is an error for an empty element to have a key reference with an undefined key and
-                have no <xmlatt>href</xmlatt> attribute for fallback. In this case, an
-                implementation <term outputclass="RFC-2119" rev="terminology">MAY</term> give an
-                error message, and <term outputclass="RFC-2119" rev="terminology">MAY</term> recover
-                from this error condition by leaving the key reference element empty.</p>
+            <p rev="review-2">If a referencing element contains a key reference with an undefined
+                key, it is processed as if there were no key reference, and the value of the
+                    <xmlatt>href</xmlatt> attribute is used as the reference. If the
+                    <xmlatt>href</xmlatt> attribute is not specified, the element is not treated as
+                a navigation link. If it is an error for the element to be empty, an implementation
+                    <term outputclass="RFC-2119" rev="terminology">MAY</term> give an error message;
+                it also <term outputclass="RFC-2119" rev="terminology">MAY</term> recover from this
+                error condition by leaving the key reference element empty.</p>
         </section>
     </conbody>
 </concept>
-<?oxy_options track_changes="on"?>
