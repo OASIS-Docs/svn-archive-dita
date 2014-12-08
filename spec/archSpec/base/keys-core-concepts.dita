@@ -10,8 +10,8 @@
    <dl>
     <dlentry rev="review-2">
      <dt>resource</dt>
-     <dd>For the purposes of keys and key resolution, resource can mean an object addressed by URL,
-      text, metadata, etc.</dd>
+     <dd>For the purposes of keys and key resolution, resource can mean an object addressed by URI,
+            text, metadata, etc.</dd>
     </dlentry>
     <dlentry>
      <dt>key</dt>
@@ -50,15 +50,15 @@
   </section>
   <section>
    <title>Key definitions</title>
-   <p><ph rev="review-2">A key definition binds the one or more keys to zero or more
-    resources:</ph></p>
+   <p><ph rev="review-2">A key definition binds one or more keys to zero or more resources:</ph></p>
    <ul>
-    <li>Any <ph>URI-addressed resource</ph> referenced directly by the <xmlatt>href</xmlatt>
-     attribute or indirectly by the <xmlatt>keyref</xmlatt> attribute. References to the key are
-     considered references to this <ph rev="review-2">resource</ph>.</li>
+    <li>Any <ph rev="review-2">URI-addressed resource</ph> that is referenced directly by the
+            <xmlatt>href</xmlatt> attribute or indirectly by the <xmlatt>keyref</xmlatt> attribute.
+          References to the key are considered references to <ph rev="review-2">the URI-addressed
+            resource</ph>.</li>
     <li><ph rev="review-2">The child elements of any <xmlelement>topicmeta</xmlelement>
-      elements.</ph> Those contents can be used to populate the content of elements that reference
-     the definition.</li>
+            elements.</ph> The content of those elements can be used to populate the content of
+          elements that reference the definition.</li>
    </ul>
    <p>If a key definition does not contain a <xmlelement>topicmeta</xmlelement> element and does not
      <ph rev="review-2">refer to</ph> a resource by <xmlatt>href</xmlatt> or
@@ -81,11 +81,11 @@
     <li>Any <xmlelement>topicref</xmlelement> elements or <xmlelement>topicref</xmlelement>
      specializations that specify the <xmlatt>keyscope</xmlatt> attribute.</li>
    </ul>
-   <p>The <xmlatt>keyscope</xmlatt> attribute declares a name or names for the scope. If
-     <xmlatt>keyscope</xmlatt> is specified both on the root element in a map and on a
-     <xmlelement>topicref</xmlelement> element that references that map, only one scope is
-    introduced; its names are the union of the names that are specified by both
-     <xmlatt>keyscope</xmlatt> attributes.</p>
+   <p>The <xmlatt>keyscope</xmlatt> attribute specifies a name or names for the scope. If
+          <xmlatt>keyscope</xmlatt> is specified both on the root element in a map and on a
+          <xmlelement>topicref</xmlelement> element that references that map, only one scope is
+        introduced; its names are the union of the names that are specified by both
+          <xmlatt>keyscope</xmlatt> attributes.</p>
   </section>
   <section>
    <title>Key spaces</title>
@@ -133,11 +133,11 @@
    <title>Effective key definitions</title>
    <p>A key space can contain many definitions for a given key, but only one definition is effective
     for the purpose of resolving key references.</p>
-   <p>When a key has a  definition in a parent scope's key space, that definition is ceffective.
-    Otherwise, a key definition is effective if it is first in a breadth-first traversal of the
-    locally-scoped submaps beneath the scope-defining element. Put another way, a key definition is
-    effective if it is the first definition in the shallowest map for that key. This allows
-    higher-level map authors to override keys defined in referenced submaps.</p>
+   <p>When a key has a definition in a parent scope's key space, that definition is effective.
+        Otherwise, a key definition is effective if it is first in a breadth-first traversal of the
+        locally-scoped submaps beneath the scope-defining element. Put another way, a key definition
+        is effective if it is the first definition in the shallowest map for that key. This allows
+        higher-level map authors to override keys defined in referenced submaps.</p>
    <note>A key definition that specifies more than one key name in its <xmlatt>keys</xmlatt>
     attribute may be the effective definition for some of its keys but not for others.</note>
    <p>Within a key scope, keys do not have to be defined before they are referenced. The key space
