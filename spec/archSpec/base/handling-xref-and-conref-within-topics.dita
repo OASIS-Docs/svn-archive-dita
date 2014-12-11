@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE concept PUBLIC "-//OASIS//DTD DITA Concept//EN" "concept.dtd">
 <concept id="handling-xref-and-conref-within-topics" rev="proposal-13001">
- <title>Handling xrefs and conrefs within a conref</title>
+ <title><ph rev="review-2">Processing</ph> xrefs and conrefs within a conref</title>
  <shortdesc>When referenced content contains a content reference or cross reference, the effective
     target of the reference depends on the form of address that is used in the referenced content.
     It also might depend on the map context, especially when key scopes are present.</shortdesc>
@@ -11,7 +11,8 @@
         <dt>Direct URI reference (but not a same-topic fragment identifier )</dt>
         <dd>When the address is a direct URI reference of any form other than a same-topic fragment
           identifier, processors <term outputclass="RFC-2119" rev="terminology">MUST</term> resolve
-          it relative to the referenced content.</dd>
+          it relative to <ph rev="review-2">the source document that contains the original URI
+            reference</ph>.<!--<draft-comment author="Kristen Eberlein" time="10 December 2014"><p>I am looking for the best phrase to replace "X". Here are some possibilities:</p><ul><li>"referenced content in its source location" (original phrasing)</li><li>"referenced content"</li><li>"the topic that contains the referenced content"</li><li>"the source topic that contains the referenced content"</li><li>"referenced content (source context)"</li><li>"the element that specifies the URI, in its original source location"</li><li>"the source document that contains the original URI reference"</li></ul><p>What is clearest and least ambiguous?</p></draft-comment>--></dd>
       </dlentry>
       <dlentry>
         <dt>Same-topic fragment identifier</dt>
@@ -26,25 +27,25 @@
           reference (referencing context). </dd>
       </dlentry>
     </dl>
-    <p>The implications are that the same content reference or cross reference can resolve to
-      different targets in different use contexts. This is because references that are addressed by
-      a URI reference that contains a same-topic fragment identifier are resolved in the context of
-      the topic that contains the reference, and key references are resolved in the context of the
-      key scope that is in effect for each use of the topic that contains the reference. </p>
+    <p>The implications are that the a content reference or cross reference can resolve to different
+      targets in different use contexts. This is because references that are addressed by a URI
+      reference that contains a same-topic fragment identifier are resolved in the context of the
+      topic that contains the content reference, and key references are resolved in the context of
+      the key scope that is in effect for each use of the topic that contains the content reference. </p>
     <p>In the case of same-topic fragment identifiers, it is the responsibility of the author of the
-      content reference to ensure that any element ID that are specified in same-topic fragment
-      identifiers in the referenced content are also specified by elements in the referencing
-      topic.</p>
+      content reference to ensure that any element IDs that are specified in same-topic fragment
+      identifiers in the referenced content will also <ph rev="review-2">be available</ph> in the
+      referencing topic <ph rev="review-2">at resolution time</ph>.</p>
   <example id="example">
       <title>Example: Resolving conrefs to elements that contain cross references</title>
       <p>Consider the following paragraphs in <filepath>paras-01.dita</filepath> that are intended
         to be used by reference from other topics:</p>
       <codeblock>&lt;topic id="paras-01">&lt;title>Reusable paragraphs&lt;/title>
     &lt;body>
-        &lt;p id="p1">See &lt;xref href="#paras-01/p5">P5&lt;/xref>.&lt;/p>
-        &lt;p id="p2">See &lt;xref href="topic-02.dita#topic02/fig-01">Figure 01&lt;/xref>.&lt;/p>
-        &lt;p id="p3">See &lt;xref href="#./p5">P5&lt;/xref>.&lt;/p>
-        &lt;p id="p4">See &lt;xref keyref="task-remove-cover">Remove the cover&lt;/xref>.&lt;/p>
+        &lt;p id="p1">See &lt;xref href="#paras-01/p5"/>.&lt;/p>
+        &lt;p id="p2">See &lt;xref href="topic-02.dita#topic02/fig-01"/>.&lt;/p>
+        &lt;p id="p3">See &lt;xref href="#./p5"/>.&lt;/p>
+        &lt;p id="p4">See &lt;xref keyref="task-remove-cover"/>.&lt;/p>
         &lt;p id="p5">Paragraph 5 in paras-01.&lt;/p>
     &lt;/body>
 &lt;/topic></codeblock>
@@ -61,7 +62,7 @@
 &lt;/topic></codeblock>
       <p>Following resolution of the content references and processing of the
           <xmlelement>xref</xmlelement> elements in the referenced paragraphs, the rendered cross
-        references are as follows.</p>
+        references in <filepath>using-topic-01.dita</filepath> are as follows.</p>
       <simpletable frame="all" relcolwidth="1.0* 1.0* 2.0* 3.0*">
         <sthead>
           <stentry>Paragraph</stentry>
@@ -84,7 +85,7 @@
           <stentry><codeph>&lt;xref href="topic-02.dita#topic02/fig-01"/></codeph></stentry>
           <stentry>The cross reference in paragraph p2 is a direct URI reference. It can be resolved
             only to the element with <codeph>id="fig-01"</codeph> in
-              <filepath>topic-02.dita</filepath>. </stentry>
+              <filepath>topic-02.dita</filepath>.</stentry>
         </strow>
         <strow>
           <stentry>C</stentry>
@@ -95,9 +96,9 @@
               same-topic fragment identifier.  Because the URI reference contains a same-topic
               fragment identifier, the reference is resolved in the context of the referencing topic
                 (<filepath>using-topic-01.dita</filepath>). </p>
-            <p>If <filepath>using-topic-01.dita</filepath> did not contain an element with<codeph>
-                id="p5"</codeph>, then the conref to paragraph p3 would result in a link resolution
-              failure.</p>
+            <p>If <filepath>using-topic-01.dita</filepath> did not contain an element with
+                <codeph>id="p5"</codeph>, then the conref to paragraph p3 would result in a link
+              resolution failure.</p>
           </stentry>
         </strow>
         <strow>
