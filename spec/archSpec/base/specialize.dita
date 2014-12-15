@@ -23,24 +23,25 @@
         domains of information), while reusing as much of existing design and code as possible, and
         minimizing or eliminating the costs of interchange, migration, and maintenance. </p>
       <p>In traditional XML applications, all semantics for a given element instance are bound to
-        the element type, such as <xmlelement>para</xmlelement> for a paragraph or <xmlelement>title</xmlelement> for a title. The XML
-        specification provides no built-in mechanism for relating two element types to say "element
-        type B is a subtype of element type A". However, in most documentation-focused XML
-        applications there is often a clear hierarchy of types. For example, in a technical manual,
-        there might be generic sections and more specialized sections, e.g. "Troubleshooting" or
-        "Assembly Procedures". The presentation of the generic and specialized sections might be
-        identical, but the more specialized sections might have more restrictive constraints or
-        include additional element types relevant only to those section types. While these
-        relationships might be understood by authors and system implementors, the XML standard
-        provides no direct way to express the relationship, to say explicitly "A Troubleshooting
-        section is a generic section and must conform to all requirements of generic sections".
-        Having created the element type <xmlelement>section</xmlelement> and implemented presentation processing for it
-        and then having later created the element type <xmlelement>troubleshooting</xmlelement>, there is no obvious
-        mechanism for having all <xmlelement>troubleshooting</xmlelement> elements <i>automatically</i> get the
-        processing associated with <xmlelement>section</xmlelement> elements. To
-        get that behavior someone has to
-        explicitly
-        update all processors involved to apply <xmlelement>section</xmlelement> processing to <xmlelement>troubleshooting</xmlelement>.</p>
+        the element type, such as <xmlelement>para</xmlelement> for a paragraph or
+          <xmlelement>title</xmlelement> for a title. The XML specification provides no built-in
+        mechanism for relating two element types to say "element type B is a subtype of element type
+        A". However, in most documentation-focused XML applications there is often a clear hierarchy
+        of types. For example, in a technical manual, there might be generic sections and more
+        specialized sections, e.g. "Troubleshooting" or "Assembly Procedures". The presentation of
+        the generic and specialized sections might be identical, but the more specialized sections
+        might have more restrictive <ph rev="review-2">content models</ph> or include additional
+        element types relevant only to those section types. While these relationships might be
+        understood by authors and system implementors, the XML standard provides no direct way to
+        express the relationship, to say explicitly "A Troubleshooting section is a generic section
+        and must conform to all requirements of generic sections". Having created the element type
+          <xmlelement>section</xmlelement> and implemented presentation processing for it and then
+        having later created the element type <xmlelement>troubleshooting</xmlelement>, there is no
+        obvious mechanism for having all <xmlelement>troubleshooting</xmlelement> elements
+          <i>automatically</i> get the processing associated with <xmlelement>section</xmlelement>
+        elements. To get that behavior someone has to explicitly update all processors involved to
+        apply <xmlelement>section</xmlelement> processing to
+          <xmlelement>troubleshooting</xmlelement>.</p>
       <p>The DITA specialization feature provides a standard mechanism for saying explicitly, using
         normal XML syntax, "A Troubleshooting section is a generic section and must conform to all
         requirements of generic sections" and, having said that, makes it possible for generic
@@ -64,8 +65,8 @@
         can be encoded as part of a specialization hierarchy, that allows them to be processed by
         existing specialization-aware transforms or transformed back to more general equivalents
         ("generalization") for processing by transforms that only understand the unspecialized base
-        types. Use constraints to configure content models and attribute lists without changing
-        semantics.</p>
+        types. Use <ph rev="review-2">constraint modules</ph> to configure content models and
+        attribute lists without changing semantics.</p>
     </section>
     <section>
       <title>Types of specialization hierarchy</title>

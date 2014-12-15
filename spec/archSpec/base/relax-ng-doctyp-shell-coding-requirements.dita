@@ -186,226 +186,297 @@
       <title>Example: Document type shell for a topic information type</title>
       <p>The following example illustrates the RELAX NG markup used to construct a document type
         shell for the strict task information type:</p>
-      <codeblock>&lt;?xml version="1.0" encoding="UTF-8"?>
+      <codeblock rev="review-2">&lt;?xml version="1.0" encoding="UTF-8"?>
 &lt;?xml-model href="../../../checkShell.sch" schematypens="http://purl.oclc.org/dsdl/schematron"?>
-&lt;!-- ============================================================= 
-  MODULE:    DITA Task RNG
-  VERSION:   1.2
-  DATE:      November 2010
-  ============================================================= -->
 &lt;grammar xmlns="http://relaxng.org/ns/structure/1.0"
-  xmlns:ditaarch="http://dita.oasis-open.org/architecture/2005/"
-  xmlns:a="http://relaxng.org/ns/compatibility/annotations/1.0">
+         xmlns:dita="http://dita.oasis-open.org/architecture/2005/"
+         xmlns:a="http://relaxng.org/ns/compatibility/annotations/1.0">
   &lt;moduleDesc xmlns="http://dita.oasis-open.org/architecture/2005/">
-    &lt;headerComment>
+      &lt;moduleTitle>DITA Task Shell&lt;/moduleTitle>
+      &lt;headerComment xml:space="preserve">
+=============================================================
+                   HEADER                                    
+=============================================================
+ MODULE:    DITA Task Shell                                  
+ VERSION:   1.3                                              
+ DATE:      March 2014                                    
+                                                             
+=============================================================
+
+=============================================================
+                   PUBLIC DOCUMENT TYPE DEFINITION           
+                   TYPICAL INVOCATION                        
+                                                             
+ Refer to this file by the following public identifier or an
+      appropriate system identifier: 
+      
+PUBLIC "-//OASIS//DTD DITA Task//EN"
+
+The public ID above refers to the latest version of this DTD.
+     To refer to this specific version, you may use this value:
+     
+PUBLIC "-//OASIS//DTD DITA 1.3 Task//EN"                          
+
+=============================================================
+SYSTEM:     Darwin Information Typing Architecture (DITA)    
+                                                             
+PURPOSE:    DTD to describe DITA Tasks                       
+                                                             
+ORIGINAL CREATION DATE:                                      
+            March 2001                                       
+                                                             
+            (C) Copyright OASIS Open 2005, 2014.             
+            (C) Copyright IBM Corporation 2001, 2004.        
+            All Rights Reserved.                             
+                                                             
+ UPDATES:                                                    
+   2006.06.07 RDA: Added indexing domain                     
+   2006.06.21 RDA: Added props attribute extensions          
+   2008.02.01 RDA: Added reference to task.ent               
+   2008.02.12 RDA: Modify imbeds to use specific 1.2 version 
+   2008.04.15 RDA: Added hazard domain                       
+   2014.03.13 WEK: Updated for DITA 1.3, reimplemented as RNG
+=============================================================
 &lt;/headerComment>
-   &lt;moduleMetadata>
-     &lt;moduleType>topicshell&lt;/moduleType>
-     &lt;moduleShortName>vocabularyModule&lt;/moduleShortName>
-     &lt;shellPublicIds>
-       &lt;dtdShell>-//OASIS//DTD DITA Topic//EN&lt;/dtdShell>
-       &lt;xsdShell>urn:oasis:names:tc:dita:xsd:topic.xsd&lt;/xsdShell>
-       &lt;rncShell>urn:oasis:names:tc:dita:rnc:topic.rnc&lt;/rncShell>
-       &lt;rngShell>urn:oasis:names:tc:dita:rng:topic.rng&lt;/rngShell>
-     &lt;/shellPublicIds>
-   &lt;/moduleMetadata>
- &lt;/moduleDesc>  
-  
-&lt;!-- ============================================================= -->
-&lt;!--                 ROOT ELEMENT DECLARATION                      -->
-&lt;!-- ============================================================= -->
-  &lt;start>
-    &lt;ref name="task.element"/>
-  &lt;/start>
-  
-&lt;!-- ============================================================= -->
-&lt;!--                 DITA DOMAINS ATTRIBUTE                        -->
-&lt;!-- ============================================================= -->
-  &lt;define name="domains-att" combine="interleave">
-    &lt;optional>
-      &lt;attribute name="domains" 
-        a:defaultValue="
-        (topic task strictTaskbody-c) 
-        (topic task)
-        (topic abbrev-d) 
-        (topic hazard-d) 
-        (topic hi-d) 
-        (topic indexing-d) 
-        (topic pr-d) 
-        (topic sw-d)
-        (topic ui-d) 
-        (topic ut-d)
-        "/>
-    &lt;/optional>    
-  &lt;/define>
-  
-&lt;!-- ============================================================= -->
-&lt;!--                 MODULE INCLUSIONS                             -->
-&lt;!-- ============================================================= -->
-  &lt;include href="strictTaskbodyConstraintMod.rng"/>  
-  &lt;include href="abbreviateDomainMod.rng"/>
-  &lt;include href="../../base/rng/hazardstatementDomainMod.rng"/>
-  &lt;include href="../../base/rng/highlightDomainMod.rng"/>
-  &lt;include href="../../base/rng/indexingDomainMod.rng"/>
-  &lt;include href="programmingDomainMod.rng"/>
-  &lt;include href="softwareDomainMod.rng"/>
-  &lt;include href="uiDomainMod.rng"/>
-  &lt;include href="../../base/rng/utilitiesDomainMod.rng"/>
- 
-&lt;!-- ============================================================= -->
-&lt;!--                 ID-DEFINING-ELEMENT OVERRIDES                 -->
-&lt;!-- ============================================================= -->
-  &lt;define name="any">
-    &lt;zeroOrMore>
-      &lt;choice>
-        &lt;ref name="idElements"/>
-        &lt;element>
-          &lt;anyName>
-            &lt;except>
-              &lt;name>topic&lt;/name>
-              &lt;name>task&lt;/name>
-            &lt;/except>
-          &lt;/anyName>
-          &lt;zeroOrMore>
-            &lt;attribute>
-              &lt;anyName/>
-            &lt;/attribute>
-          &lt;/zeroOrMore>
-          &lt;ref name="any"/>
-        &lt;/element>
-        &lt;text/>
-      &lt;/choice>
-    &lt;/zeroOrMore>
-  &lt;/define>
+      &lt;moduleMetadata>
+         &lt;moduleType>topicshell&lt;/moduleType>
+         &lt;moduleShortName>task&lt;/moduleShortName>
+         &lt;shellPublicIds>
+            &lt;dtdShell>-//OASIS//DTD DITA&lt;var presep=" " name="ditaver"/> Task//EN&lt;/dtdShell>
+            &lt;xsdShell>urn:oasis:names:tc:dita:xsd:task.xsd&lt;var presep=":" name="ditaver"/>&lt;/xsdShell>
+            &lt;rncShell>urn:oasis:names:tc:dita:rnc:task.rnc&lt;var presep=":" name="ditaver"/>&lt;/rncShell>
+            &lt;rngShell>urn:oasis:names:tc:dita:rng:task.rng&lt;var presep=":" name="ditaver"/>&lt;/rngShell>
+         &lt;/shellPublicIds>
+      &lt;/moduleMetadata>
+  &lt;/moduleDesc>
+
+  &lt;div>
+      &lt;a:documentation> ROOT ELEMENT DECLARATION &lt;/a:documentation>
+      &lt;start>
+         &lt;ref name="task.element"/>
+      &lt;/start>
+
+  &lt;/div>
+  &lt;div>
+      &lt;a:documentation> DITA DOMAINS ATTRIBUTE &lt;/a:documentation>
+      &lt;define name="domains-att" combine="interleave">
+         &lt;optional>
+            &lt;attribute name="domains"
+                       a:defaultValue="(topic abbrev-d)
+                         (topic equation-d)
+                         (topic hazard-d)
+                         (topic hi-d)
+                         (topic indexing-d)
+                         (topic markup-d xml-d)
+                         (topic markup-d)
+                         (topic mathml-d)
+                         (topic pr-d)
+                         (topic relmgmt-d)
+                         (topic svg-d)
+                         (topic sw-d)
+                         (topic task strictTaskbody-c)
+                         (topic task)
+                         (topic topic)
+                         (topic ui-d)
+                         (topic ut-d)
+                         a(props deliveryTarget)"/>
+         &lt;/optional>
+      &lt;/define>
+
+  &lt;/div>
+  &lt;div>
+      &lt;a:documentation>CONTENT CONSTRAINT INTEGRATION&lt;/a:documentation>
+      &lt;include href="strictTaskbodyConstraintMod.rng">
+         &lt;define name="task-info-types">
+            &lt;ref name="task.element"/>
+         &lt;/define>            
+      &lt;/include>
+  &lt;/div>
+
+  &lt;div>
+      &lt;a:documentation> MODULE INCLUSIONS &lt;/a:documentation>
+      &lt;include href="../../base/rng/topicMod.rng"/>
+      &lt;include href="abbreviateDomainMod.rng"/>
+      &lt;include href="../../base/rng/deliveryTargetAttDomainMod.rng" dita:since="1.3"/>
+      &lt;include href="equationDomainMod.rng" dita:since="1.3"/>
+      &lt;include href="../../base/rng/hazardstatementDomainMod.rng"/>
+      &lt;include href="../../base/rng/highlightDomainMod.rng"/>
+      &lt;include href="../../base/rng/indexingDomainMod.rng"/>
+      &lt;include href="markupDomainMod.rng" dita:since="1.3"/>
+      &lt;include href="mathmlDomainMod.rng" dita:since="1.3"/>
+      &lt;include href="programmingDomainMod.rng"/>
+      &lt;include href="releaseManagementDomainMod.rng"/>
+      &lt;include href="softwareDomainMod.rng"/>
+      &lt;include href="svgDomainMod.rng" dita:since="1.3"/>
+      &lt;include href="uiDomainMod.rng"/>
+      &lt;include href="../../base/rng/utilitiesDomainMod.rng"/>
+      &lt;include href="xmlDomainMod.rng" dita:since="1.3"/>
+
+  &lt;/div>
+  &lt;div>
+      &lt;a:documentation> ID-DEFINING-ELEMENT OVERRIDES &lt;/a:documentation>
+      &lt;define name="any">
+         &lt;zeroOrMore>
+            &lt;choice>
+               &lt;ref name="idElements"/>
+               &lt;element>
+                  &lt;anyName>
+                     &lt;except>
+                        &lt;name>topic&lt;/name>
+                        &lt;name>task&lt;/name>
+                        &lt;nsName ns="http://www.w3.org/2000/svg"/>
+                        &lt;nsName ns="http://www.w3.org/1998/Math/MathML"/>
+                     &lt;/except>
+                  &lt;/anyName>
+                  &lt;zeroOrMore>
+                     &lt;attribute>
+                        &lt;anyName/>
+                     &lt;/attribute>
+                  &lt;/zeroOrMore>
+                  &lt;ref name="any"/>
+               &lt;/element>
+               &lt;text/>
+            &lt;/choice>
+         &lt;/zeroOrMore>
+      &lt;/define>
+  &lt;/div>
 &lt;/grammar></codeblock>
     </example>
     <example>
       <title>Example: Document type shell for a map information type</title>
       <p>The following example illustrates the RELAX NG markup used to construct a document type
         shell for the base map information type:</p>
-      <codeblock>&lt;?xml version="1.0" encoding="UTF-8"?>
+      <codeblock rev="review-2">&lt;?xml version="1.0" encoding="UTF-8"?>
 &lt;?xml-model href="../../../checkShell.sch" schematypens="http://purl.oclc.org/dsdl/schematron"?>
 &lt;?xml-model href="../../vocabularyModuleDesc/rng/vocabularyModuleDesc.rng"
                          schematypens="http://relaxng.org/ns/structure/1.0"?>
 &lt;grammar xmlns="http://relaxng.org/ns/structure/1.0"
-  xmlns:ditaarch="http://dita.oasis-open.org/architecture/2005/"
-  xmlns:a="http://relaxng.org/ns/compatibility/annotations/1.0">
+         xmlns:dita="http://dita.oasis-open.org/architecture/2005/"
+         xmlns:a="http://relaxng.org/ns/compatibility/annotations/1.0">
   &lt;moduleDesc xmlns="http://dita.oasis-open.org/architecture/2005/">
-    &lt;moduleTitle>DITA Highlight Domain&lt;/moduleTitle>
-    &lt;headerComment xml:space="preserve">
+      &lt;moduleTitle>DITA Base Map Shell&lt;/moduleTitle>
+      &lt;headerComment xml:space="preserve">
 =============================================================
-                              HEADER                                    
+                              HEADER           
 =============================================================
- MODULE:    DITA Base MAP DTD (only base domains)            
- VERSION:   1.2                                              
- DATE:      April 2010                                       
+ MODULE:    DITA Base MAP (only base domains)
+ VERSION:   1.3
+ DATE:      March 2014
                                                              
 =============================================================
 
 =============================================================
-                   PUBLIC DOCUMENT TYPE DEFINITION           
-                       TYPICAL INVOCATION                    
+                   PUBLIC DOCUMENT TYPE DEFINITION
+                       TYPICAL INVOCATION
                                                              
 Refer to this file by the following public identifier or an
      appropriate system identifier:
+     
 PUBLIC "-//OASIS//DTD DITA Base Map//EN"
-     Delivered as file "basemap.dtd"                              
 
 The public ID above refers to the latest version of this DTD.
      To refer to this specific version, you may use this value:
-PUBLIC "-//OASIS//DTD DITA 1.2 Base Map//EN"                      
+     
+PUBLIC "-//OASIS//DTD DITA 1.3 Base Map//EN"
 
 =============================================================
-SYSTEM:     Darwin Information Typing Architecture (DITA)    
+SYSTEM:     Darwin Information Typing Architecture (DITA)
                                                              
-PURPOSE:    DTD to describe DITA maps                        
+PURPOSE:    DTD to describe DITA maps
                                                              
-ORIGINAL CREATION DATE:                                      
-            April 2010                                       
+ORIGINAL CREATION DATE:
+            April 2010
                                                              
-            (C) Copyright OASIS Open 2010                    
-            All Rights Reserved.                             
+            (C) Copyright OASIS Open 2010, 2014
+            All Rights Reserved.
                                                              
- UPDATES:                                                    
-   2010.09.20 RDA: Add topic-based domains                   
+ UPDATES:
+   2010.09.20 RDA: Add topic-based domains
+   2014.03.13 WEK: Updated for DITA 1.3, reimplemented as RNG
 =============================================================
 &lt;/headerComment>
-    &lt;moduleMetadata>
-      &lt;moduleType>mapshell&lt;/moduleType>
-      &lt;moduleShortName>basemap&lt;/moduleShortName>
-      &lt;shellPublicIds>
-        &lt;dtdShell>-//OASIS//DTD DITA Base Map//EN&lt;/dtdShell>
-        &lt;xsdShell>urn:oasis:names:tc:dita:xsd:basemap.xsd&lt;/xsdShell>
-        &lt;rncShell>urn:oasis:names:tc:dita:rng:basemap.rnc&lt;/rncShell>
-        &lt;rngShell>urn:oasis:names:tc:dita:rng:basemap.rng&lt;/rngShell>
-      &lt;/shellPublicIds>
-    &lt;/moduleMetadata>
+      &lt;moduleMetadata>
+         &lt;moduleType>mapshell&lt;/moduleType>
+         &lt;moduleShortName>basemap&lt;/moduleShortName>
+         &lt;shellPublicIds>
+            &lt;dtdShell>-//OASIS//DTD DITA&lt;var presep=" " name="ditaver"/> Base Map//EN&lt;/dtdShell>
+            &lt;xsdShell>urn:oasis:names:tc:dita:xsd:basemap.xsd&lt;var presep=":" name="ditaver"/>
+            &lt;/xsdShell>
+            &lt;rncShell>urn:oasis:names:tc:dita:rnc:basemap.rnc&lt;var presep=":" name="ditaver"/>
+            &lt;/rncShell>
+            &lt;rngShell>urn:oasis:names:tc:dita:rng:basemap.rng&lt;var presep=":" name="ditaver"/>
+            &lt;/rngShell>
+         &lt;/shellPublicIds>
+      &lt;/moduleMetadata>
   &lt;/moduleDesc>
 
   &lt;div>
-    &lt;a:documentation>ROOT ELEMENT DECLARATION&lt;/a:documentation>
-    &lt;start>
-      &lt;ref name="map.element"/>
-    &lt;/start>
+      &lt;a:documentation>ROOT ELEMENT DECLARATION&lt;/a:documentation>
+      &lt;start>
+         &lt;ref name="map.element"/>
+      &lt;/start>
   &lt;/div>
   &lt;div>
-    &lt;a:documentation>DITA DOMAINS ATTRIBUTE&lt;/a:documentation>
+      &lt;a:documentation>DITA DOMAINS ATTRIBUTE&lt;/a:documentation>
 
-    &lt;define name="domains-att">
-      &lt;optional>
-        &lt;attribute name="domains"
-          a:defaultValue="
-        (topic delay-d) 
-        (topic hazard-d)
-        (topic hi-d) 
-        (topic indexing-d) 
-        (map mapgroup-d)
-        (topic ut-d) 
-        "/>
-      &lt;/optional>
-    &lt;/define>
+      &lt;define name="domains-att">
+         &lt;optional>
+            &lt;attribute name="domains"
+                       a:defaultValue="(map map)
+                         (topic delay-d)
+                         (map ditavalref-d)
+                         (topic hazard-d)
+                         (topic hi-d)
+                         (topic indexing-d)
+                         (map mapgroup-d)
+                         (topic ut-d)
+                         a(props deliveryTarget)"/>
+         &lt;/optional>
+      &lt;/define>
 
 
   &lt;/div>
   &lt;div>
-    &lt;a:documentation>MODULE INCLUSIONS&lt;/a:documentation>
+      &lt;a:documentation>MODULE INCLUSIONS&lt;/a:documentation>
 
-    &lt;include href="mapMod.rng"/>
-    &lt;include href="delayResolutionDomainMod.rng"/>
-    &lt;include href="indexingDomainMod.rng"/>
-    &lt;include href="mapGroupDomainMod.rng"/>
-    &lt;include href="highlightDomainMod.rng"/>
-    &lt;include href="utilitiesDomainMod.rng"/>
-    &lt;include href="hazardstatementDomainMod.rng"/>
+      &lt;include href="mapMod.rng"/>
+      &lt;include href="mapGroupDomainMod.rng"/>
+
+      &lt;include href="delayResolutionDomainMod.rng"/>
+      &lt;include href="deliveryTargetAttDomainMod.rng" dita:since="1.3"/>
+      &lt;include href="ditavalrefDomainMod.rng" dita:since="1.3"/>
+      &lt;include href="indexingDomainMod.rng"/>
+      &lt;include href="hazardstatementDomainMod.rng"/>
+      &lt;include href="highlightDomainMod.rng"/>
+      &lt;include href="utilitiesDomainMod.rng"/>
   &lt;/div>
   &lt;div>
-    &lt;a:documentation>ID-DEFINING-ELEMENT OVERRIDES&lt;/a:documentation>
+      &lt;a:documentation>ID-DEFINING-ELEMENT OVERRIDES&lt;/a:documentation>
 
-    &lt;define name="any">
-      &lt;zeroOrMore>
-        &lt;choice>
-          &lt;ref name="idElements"/>
-          &lt;element>
-            &lt;anyName>
-              &lt;except>
-                &lt;name>map&lt;/name>
-                &lt;name>anchor&lt;/name>
-              &lt;/except>
-            &lt;/anyName>
-            &lt;zeroOrMore>
-              &lt;attribute>
-                &lt;anyName/>
-              &lt;/attribute>
-            &lt;/zeroOrMore>
-            &lt;ref name="any"/>
-          &lt;/element>
-          &lt;text/>
-        &lt;/choice>
-      &lt;/zeroOrMore>
-    &lt;/define>
+      &lt;define name="any">
+         &lt;zeroOrMore>
+            &lt;choice>
+               &lt;ref name="idElements"/>
+               &lt;element>
+                  &lt;anyName>
+                     &lt;except>
+                        &lt;name>map&lt;/name>
+                        &lt;name>anchor&lt;/name>
+                     &lt;/except>
+                  &lt;/anyName>
+                  &lt;zeroOrMore>
+                     &lt;attribute>
+                        &lt;anyName/>
+                     &lt;/attribute>
+                  &lt;/zeroOrMore>
+                  &lt;ref name="any"/>
+               &lt;/element>
+               &lt;text/>
+            &lt;/choice>
+         &lt;/zeroOrMore>
+      &lt;/define>
   &lt;/div>
-&lt;/grammar>
-          </codeblock>
+&lt;/grammar></codeblock>
     </example>
   </conbody>
 </concept>
