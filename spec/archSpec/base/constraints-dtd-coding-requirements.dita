@@ -34,8 +34,8 @@
             <p>The constraint module <term outputclass="RFC-2119" rev="terminology">MUST</term>
               contain a declaration for a text entity with the following name:</p>
             <codeblock rev="review-2"><varname>tagname</varname>-constraints</codeblock>
-            <p>where <varname>tagname</varname> is the name of the element to which the constraints
-              apply.</p>
+            <p>where <varname>tagname</varname> is the name of the element type to which the
+              constraints apply.</p>
             <p>The value of the text entity <term outputclass="RFC-2119" rev="terminology"
                 >MUST</term> use the following format:</p>
             <codeblock>"(<varname>inheritance-hierachy</varname> <varname>qualifier</varname><varname>Tagname</varname>-c)"</codeblock>
@@ -50,8 +50,10 @@
                 example, "Taskbody"."</li>
               <li>The literal "-c" indicates that the name is the name of a constraint.</li>
             </ul>
-            <p outputclass="example">For example, the following code provides the declaration for
-              the strict task constraint that is shipped with the DITA
+            <p rev="review-2">The value of the text entity contains the contribution to the
+                <xmlatt>domains</xmlatt> attribute for the constraint module. </p>
+            <p outputclass="example">For example, the following text entity provides the declaration
+              for the strict task constraint that is shipped with the DITA
               standard.<codeblock>&lt;!ENTITY taskbody-constraints     
   "(topic task strictTaskbody-c)"
 ></codeblock></p>
@@ -66,16 +68,7 @@
             <p outputclass="example">For example, the following parameter entity defines a more
               restricted content model for <xmlelement>topic</xmlelement>, in which either the
                 <xmlelement>abstract</xmlelement> or <xmlelement>shortdesc</xmlelement> element is
-              required.<codeblock>&lt;!ENTITY  topic-constraints  "(topic strictTopic-c)">
-
-&lt;!ENTITY % title         "title">
-&lt;!ENTITY % titlealts      "titlealts">
-&lt;!ENTITY % shortdesc      "shortdesc">
-&lt;!ENTITY % abstract       "abstract">
-&lt;!ENTITY % prolog          "prolog">
-&lt;!ENTITY % body            "body">
-
-&lt;!ENTITY % topic.content 
+              required.<codeblock>&lt;!ENTITY % topic.content 
 
   "((%title;), 
     (%titlealts;)?, 
@@ -109,9 +102,6 @@
             <p outputclass="example">For example, the file name for a constraint module that removes
               the syntax diagram from the programming domain might be
                 <filepath>noSyntaxDiagramProgrammingDomainConstraint.mod</filepath>.</p>
-            <draft-comment author="Kristen Eberlein" time="20 October 2014">
-              <p>Why .mod? I'd use a .ent file to restrict the elements used in a domain.</p>
-            </draft-comment>
           </dd>
         </dlentry>
         <dlentry>
@@ -119,7 +109,7 @@
           <dd>
             <p>The constraint module <term outputclass="RFC-2119" rev="terminology">MUST</term>
               contain a declaration for a text entity with the following name:</p>
-            <codeblock rev="review-2"> <varname>Domain</varname>Domain-constraints</codeblock>
+            <codeblock rev="review-2"> <varname>domain</varname>Domain-constraints</codeblock>
             <p>where <varname>domain</varname> is the name of the domain to which the constraints
               apply, for example "Highlighting" or "Programming".</p>
             <p>The value of the text entity <term outputclass="RFC-2119" rev="terminology"
@@ -135,13 +125,23 @@
                 apply, for example, "Highlighting" or "Programming".</li>
               <li>The literal "-c" indicates that the name is the name of a constraint.</li>
             </ul>
-            <p outputclass="example" rev="review-2">For example, XXX</p>
+            <p outputclass="example" rev="review-2">For example, the following text entity provides
+              the declaration for a constraint module that restricts the highlighting domain:</p>
+            <codeblock rev="review-2">&lt;!ENTITY HighlightingDomain-constraints     
+  "(topic hi-d basic-HighlightingDomain-c)"
+></codeblock>
           </dd>
         </dlentry>
         <dlentry>
-          <dt>Constraint entity</dt>
-          <dd>There also <term outputclass="RFC-2119" rev="terminology">MUST</term> be a declaration
-            of the constraint entity that defines the constrained content model.</dd>
+          <dt>Parameter entity</dt>
+          <dd>
+            <p>There also <term outputclass="RFC-2119" rev="terminology">MUST</term> be a parameter
+              entity that defines the constrained content model.</p>
+            <p outputclass="example" rev="review-2">For example, the parameter entity restricts the
+              highlighting domain to <xmlelement>b</xmlelement> and <xmlelement>i</xmlelement>:</p>
+            <codeblock rev="review-2">
+&lt;!ENTITY % HighlightingDomain-c-ph     "b | i"                 ></codeblock>
+          </dd>
         </dlentry>
       </dl>
     </section>
