@@ -18,10 +18,8 @@
      <dt>Names</dt>
      <dd>Constraint modules <term outputclass="RFC-2119" rev="terminology">SHOULD</term> be named
       using the following format:<codeblock><filepath><varname>qualifier</varname><varname>Tagname</varname>ConstraintMod.<varname>extension</varname></filepath></codeblock>where:<ul>
-       <li><varname>qualifier</varname> is a string that is specific to the constraints module and
-        characterizes it, for example, "strict" or "requiredTitle".</li>
-       <li><varname>Tagname</varname> is the element type name with an initial capital, for example,
-        "Taskbody".</li>
+       <li conref="../../common/conref_file.dita#reuse_file/qualifier-li"/>
+       <li conref="../../common/conref_file.dita#reuse_file/Tagname-li"/>
        <li><varname>extension</varname> is either "rng" or "rnc".</li>
       </ul></dd>
      <dd outputclass="example">For example, the file name for the constraint that is applied to the
@@ -29,16 +27,12 @@
        <filepath>strictTaskbodyConstraintMod.rng</filepath>.</dd>
     </dlentry>
     <dlentry>
-     <dt><xmlatt>domains</xmlatt> contribution pattern</dt>
-     <dd>The constraint-module <xmlatt>domains</xmlatt> contribution pattern <term
-       outputclass="RFC-2119" rev="terminology">MUST</term> take the following form:<codeblock>(<varname>elementTypeName</varname> <varname>qualifier</varname><varname>Tagname</varname>-c)</codeblock>where:<ul>
-       <li><varname>elementTypeName</varname> is the name of the element to which the constraints
-        apply, preceded by the topic or map type specialization hierarchy to which the domain
-        applies, for example, <codeph>topic task</codeph>.</li>
-       <li><varname>qualifier</varname> is a string that is specific to the constraints module and
-        characterizes it, for example, "strict" or "requiredTitle".</li>
-       <li><varname>Tagname</varname> is the element type name with an initial capital, for example,
-        "Taskbody".</li>
+     <dt rev="review-2">Contribution to the <xmlatt>domains</xmlatt> attribute</dt>
+     <dd>The contribution to the <xmlatt>domains</xmlatt> attribute <term outputclass="RFC-2119"
+       rev="terminology">MUST</term> take the following form:<codeblock>(<varname>inheritance-hierachy</varname> <varname>qualifier</varname><varname>Tagname</varname>-c)</codeblock>where:<ul>
+       <li conref="../../common/conref_file.dita#reuse_file/inheritance-hierarchy-li"/>
+       <li conref="../../common/conref_file.dita#reuse_file/qualifier-li"/>
+       <li conref="../../common/conref_file.dita#reuse_file/Tagname-li"/>
       </ul></dd>
      <dd outputclass="example">For example, the following code fragment specifies the contribution
       to the <xmlatt>domains</xmlatt> attribute as <codeph>(topic task
@@ -61,10 +55,8 @@
      <dt>Names</dt>
      <dd>Domain constraint modules <term outputclass="RFC-2119" rev="terminology">SHOULD</term> be
       named using the following format:<codeblock><filepath><varname>qualifier</varname><varname>domain</varname>DomainConstraintMod.<varname>extension</varname></filepath></codeblock>where:<ul>
-       <li><varname>qualifier</varname> is a string that is specific to the constraints module and
-        characterizes it, for example, strict" or "requiredTitle".</li>
-       <li><varname>domain</varname> is the name of the domain to which the constraints apply, for
-        example, "Highlighting" or "Programming".</li>
+       <li conref="../../common/conref_file.dita#reuse_file/qualifier-li"/>
+       <li><ph conref="../../common/conref_file.dita#reuse_file/domain-variable-ph"/></li>
        <li><varname>extension</varname> is either "rng" or "rnc".</li>
       </ul></dd>
      <dd outputclass="example">For example, the name of a domain constraint module that removes
@@ -96,16 +88,11 @@
     </dlentry>
    </dl>
   </section>
-  <section>
-   <draft-comment author="Kristen Eberlein" time="15 February 2014" disposition="open">Is this
-    section needed, or is the material covered elsewhere?</draft-comment>
-   <title>Requirements for document type shells</title>
-   <p>Constraint modules are integrated into document type shells simply by integrating the
-    constraint module in the document type shell. See <xref
-     href="relax-ng-doctyp-shell-coding-requirements.dita"/>. The <xmlatt>domains</xmlatt>
-    contribution of the constraint module <term outputclass="RFC-2119" rev="terminology">MUST</term> be reflected in
-    the <xmlatt>domains</xmlatt> value for the root map or topic type that is configured by the
-    document type shell.</p>
+  <section rev="review-2">
+   <title>Integrating constraint modules into document type shells </title>
+   <p>For information about how to integrate constraint modules into RELAX NG-based, document type
+    shells, see <xref href="relax-ng-doctyp-shell-coding-requirements.dita"
+    />.<!-- The <xmlatt>domains</xmlatt> contribution of the constraint module <term outputclass="RFC-2119" rev="terminology">MUST</term> be reflected in the <xmlatt>domains</xmlatt> value for the root map or topic type that is configured by the document type shell.--></p>
   </section>
  </conbody>
 </concept>

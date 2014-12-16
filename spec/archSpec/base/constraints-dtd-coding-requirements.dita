@@ -17,11 +17,8 @@
             <codeblock><filepath><varname>qualifier</varname><varname>Tagname</varname>Constraint.mod</filepath></codeblock>
             <p>where:</p>
             <ul>
-              <li><varname>qualifier</varname> is a string that is specific to the constraints
-                module and characterizes it, for example, "strict" or "requiredTitle" or
-                "myCompany-".</li>
-              <li><varname>Tagname</varname> is the element type name with an initial capital, for
-                example, "Taskbody."</li>
+              <li conref="../../common/conref_file.dita#reuse_file/qualifier-li"
+                conrefend="../../common/conref_file.dita#reuse_file/Tagname-li"/>
             </ul>
             <p outputclass="example">For example, the file name for the constraint that is applied
               to the general task to create the strict task is
@@ -40,15 +37,8 @@
                 >MUST</term> use the following format:</p>
             <codeblock>"(<varname>inheritance-hierachy</varname> <varname>qualifier</varname><varname>Tagname</varname>-c)"</codeblock>
             <p>where:</p>
-            <ul>
-              <li><varname>inheritance-hierachy</varname> is the specialization hierarchy, for
-                example, <codeph>topic task</codeph>.</li>
-              <li><varname>qualifier</varname> is a string that is specific to the constraints
-                module and characterizes it, for example, "strict" or "requiredTitle" or
-                "myCompany-".</li>
-              <li><varname>Tagname</varname> is the element type name with an initial capital, for
-                example, "Taskbody"."</li>
-              <li>The literal "-c" indicates that the name is the name of a constraint.</li>
+            <ul conref="../../common/conref_file.dita#reuse_file/dtd-domains-contribution">
+              <li/>
             </ul>
             <p rev="review-2">The value of the text entity contains the contribution to the
                 <xmlatt>domains</xmlatt> attribute for the constraint module. </p>
@@ -93,11 +83,8 @@
                 >SHOULD</term> be named using the following format:</p>
             <codeblock><filepath><varname>qualifier</varname><varname>domain</varname>DomainConstraint.mod</filepath></codeblock>
             <p>where: </p>
-            <ul>
-              <li><varname>qualifier</varname> is a string that is specific to the constraints
-                module and characterizes it, for example, "noSyntaxDiagram" or "myCompany-".</li>
-              <li><varname>domain</varname> is the name of the domain to which the constraints
-                apply, for example, "Highlighting" or "Programming".</li>
+            <ul conref="../../common/conref_file.dita#reuse_file/dtd-domains-constraint">
+              <li/>
             </ul>
             <p outputclass="example">For example, the file name for a constraint module that removes
               the syntax diagram from the programming domain might be
@@ -110,20 +97,14 @@
             <p>The constraint module <term outputclass="RFC-2119" rev="terminology">MUST</term>
               contain a declaration for a text entity with the following name:</p>
             <codeblock rev="review-2"> <varname>domain</varname>Domain-constraints</codeblock>
-            <p>where <varname>domain</varname> is the name of the domain to which the constraints
-              apply, for example "Highlighting" or "Programming".</p>
+            <p>where <ph conref="../../common/conref_file.dita#reuse_file/domain-variable-ph"/></p>
             <p>The value of the text entity <term outputclass="RFC-2119" rev="terminology"
                 >MUST</term> use the following format:</p>
             <codeblock>"(<varname>inheritance-hierachy</varname> <varname>qualifier</varname><varname>domain</varname>Domain-c)"</codeblock>
             <p>where:</p>
-            <ul>
-              <li><varname>inheritance-hierachy</varname> is the specialization hierarchy, for
-                example, <codeph>topic hi-d</codeph>.</li>
-              <li><varname>qualifier</varname> is a string that is specific to the constraints
-                module and characterizes it, for example, "noSyntaxDiagram" or "myCompany-".</li>
-              <li><varname>domain</varname> is the name of the domain to which the constraints
-                apply, for example, "Highlighting" or "Programming".</li>
-              <li>The literal "-c" indicates that the name is the name of a constraint.</li>
+            <ul
+              conref="../../common/conref_file.dita#reuse_file/dtd-domains-contribution-domain-constraint">
+              <li/>
             </ul>
             <p outputclass="example" rev="review-2">For example, the following text entity provides
               the declaration for a constraint module that restricts the highlighting domain:</p>
@@ -137,13 +118,19 @@
           <dd>
             <p>There also <term outputclass="RFC-2119" rev="terminology">MUST</term> be a parameter
               entity that defines the constrained content model.</p>
-            <p outputclass="example" rev="review-2">For example, the parameter entity restricts the
-              highlighting domain to <xmlelement>b</xmlelement> and <xmlelement>i</xmlelement>:</p>
+            <p outputclass="example" rev="review-2">For example, the following parameter entity
+              restricts the highlighting domain to <xmlelement>b</xmlelement> and
+                <xmlelement>i</xmlelement>:</p>
             <codeblock rev="review-2">
 &lt;!ENTITY % HighlightingDomain-c-ph     "b | i"                 ></codeblock>
           </dd>
         </dlentry>
       </dl>
+    </section>
+    <section rev="review-2">
+      <title>Integrating constraint modules into document type shells </title>
+      <p>For information about how to integrate constraint modules into DTD-based, document type
+        shells, see <xref href="shell-dtd-coding-reqs.dita"/>.</p>
     </section>
   </conbody>
 </concept>
