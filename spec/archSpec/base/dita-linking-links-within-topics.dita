@@ -1,38 +1,70 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!DOCTYPE concept PUBLIC "-//OASIS//DTD DITA Concept//EN"
- "concept.dtd">
+<!DOCTYPE concept PUBLIC "-//OASIS//DTD DITA Concept//EN" "concept.dtd">
 <concept id="dita-linking-links-within-topics" xml:lang="en-us">
  <title>Links within topics</title>
- <shortdesc>A topic may contain several types of links.</shortdesc>
+ <shortdesc>A topic can contain several types of links.</shortdesc>
+  <prolog>
+    <metadata>
+      <keywords>
+        <indexterm>linking<indexterm>within DITA topics</indexterm></indexterm>
+        <indexterm>reuse<indexterm>restriction of<indexterm>linking within DITA
+            topics</indexterm></indexterm></indexterm>
+      </keywords>
+    </metadata>
+  </prolog>
  <conbody>
-  <ul>
-   <li>Content reference links from any element in the topic that allows <xmlatt>conref</xmlatt> or
-     <xmlatt>conkeyref</xmlatt>.</li>
-   <li>Related information links, within a <xmlelement>related-links</xmlelement> element following the topic body. The
-    related links are usually rendered at the end of the topic.</li>
-   <li>Image links created using <xmlelement>image</xmlelement>. Image elements may use <xmlelement>longdescref</xmlelement> to link to the
-    long description for the image as a supplement to the <xmlelement>alt</xmlelement> element.</li>
-   <li>Object links created using <xmlelement>object</xmlelement>. Object elements may use <xmlelement>longdescref</xmlelement> to link to
-    the long description for the object as a supplement to the <xmlelement>alt</xmlelement> element.</li>
-   <li>Navigation links created using <xmlelement>xref</xmlelement>. For output media that support hyperlinking, the
-    <xmlelement>xref</xmlelement> should result in a hyperlink.</li>
-   <li>Navigation links created using <xmlatt>keyref</xmlatt> on elements that allow
-     <xmlatt>keyref</xmlatt> but not <xmlatt>href</xmlatt> (e.g., <xmlelement>ph</xmlelement>,
-     <xmlelement>cite</xmlelement>, <xmlelement>keyword</xmlelement>, and
-     <xmlelement>term</xmlelement>).</li>
-   <li>Metadata associations using <xmlelement>data-about</xmlelement> in contexts where <xmlelement>data</xmlelement> is allowed.</li>
-   <li>Navigation links from long quotes to the source of the quote using <xmlelement>longquoteref</xmlelement>.</li>
-  </ul>
-  <p>Links to resources outside a topic's containing XML document that use direct URI-based
-   addresses establish unconditional topic-to-resource dependencies. Such dependencies can impede
-   reuse in two ways:<ul>
-    <li>The linking topic cannot be used in a given map unless the dependent resource is also
-     used.</li>
-    <li>The linked resource cannot be dynamically changed based on the map context in which the
-     linking topic is used.</li>
-   </ul></p>
+    <dl>
+      <dlentry>
+        <dt>Content reference links</dt>
+        <dd>These links are from elements in the topic that specify the <xmlatt>conref</xmlatt> or
+            <xmlatt>conkeyref</xmlatt> attribute.</dd>
+      </dlentry>
+      <dlentry>
+        <dt>Navigation links</dt>
+        <dd>
+          <p>There are several types of navigation links, including the following:</p>
+          <ul>
+            <li>Navigation links created using <xmlelement>xref</xmlelement> elements. For output
+              media that support hyperlinking, the <xmlelement>xref</xmlelement> should result in a
+              hyperlink.</li>
+            <li>Navigation links created using <xmlatt>keyref</xmlatt> on elements that allow
+                <xmlatt>keyref</xmlatt> but not <xmlatt>href</xmlatt> (for example.,
+                <xmlelement>ph</xmlelement>, <xmlelement>cite</xmlelement>,
+                <xmlelement>keyword</xmlelement>, and <xmlelement>term</xmlelement>).</li>
+            <li>Navigation links from long quotes to the source of the quote using a
+                <xmlelement>longquoteref</xmlelement> element.</li>
+          </ul>
+        </dd>
+      </dlentry>
+      <dlentry>
+        <dt>Image or object links</dt>
+        <dd>The links are created using the <xmlelement>image</xmlelement> or
+            <xmlelement>object</xmlelement> elements. The <xmlelement>longdescref</xmlelement>
+          element can be used to link to a long description that supplements the description that is
+          provided by the <xmlelement>alt</xmlelement> element.</dd>
+      </dlentry>
+      <dlentry>
+        <dt>Metadata associations</dt>
+        <dd>Metadata associations created using <xmlelement>data-about</xmlelement> elements in
+          contexts where <xmlelement>data</xmlelement> is allowed.</dd>
+      </dlentry>
+      <dlentry>
+        <dt>Related information links</dt>
+        <dd>These links are from the <xmlelement>related-links</xmlelement> element that follows the
+          topic body. The related links usually are rendered at the end of the topic.</dd>
+      </dlentry>
+    </dl>
+    <!--<ul><li>Content reference links from elements in the topic that allow <xmlatt>conref</xmlatt> or <xmlatt>conkeyref</xmlatt>.</li><li>Related information links, within a <xmlelement>related-links</xmlelement> element that follows the topic body. The related links usually are rendered at the end of the topic.</li><li>Image links created using the <xmlelement>image</xmlelement> element. Image elements can use <xmlelement>longdescref</xmlelement> to link to a long description for the image; this supplements the description provided by the <xmlelement>alt</xmlelement> element.</li><li>Object links created using the <xmlelement>object</xmlelement> element. Object elements can use <xmlelement>longdescref</xmlelement> to link to a long description for the object; this supplements the description provided by the <xmlelement>alt</xmlelement> element.</li><li>Navigation links created using <xmlelement>xref</xmlelement> elements. For output media that support hyperlinking, the <xmlelement>xref</xmlelement> should result in a hyperlink.</li><li>Navigation links created using <xmlatt>keyref</xmlatt> on elements that allow <xmlatt>keyref</xmlatt> but not <xmlatt>href</xmlatt> (for example., <xmlelement>ph</xmlelement>, <xmlelement>cite</xmlelement>, <xmlelement>keyword</xmlelement>, and <xmlelement>term</xmlelement>).</li><li>Metadata associations created using <xmlelement>data-about</xmlelement> elements in contexts where <xmlelement>data</xmlelement> is allowed.</li><li>Navigation links from long quotes to the source of the quote using a <xmlelement>longquoteref</xmlelement> element.</li></ul>-->
+  <p>Links that use direct, URI-based resources and point to resources outside of the XML document
+      that contains the topic establish topic-to-resource dependencies. Such dependencies can impede reuse:<ul>
+        <li>The topic that contains the link cannot be used in a map unless the dependent resource
+          also is used.</li>
+        <li>The linked resource cannot be dynamically changed based on the map context in which the
+          linking topic is used.</li>
+      </ul></p>
   <p>These issues can be avoided by using key-based addressing. Because keys are defined in maps,
-   each map that uses the linking topic can bind the key to the most appropriate resource.</p>
+      each map that uses the link-containing topic can bind the key to the most appropriate
+      resource.</p>
  </conbody>
 </concept>
 

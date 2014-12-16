@@ -12,6 +12,18 @@
                 section."</p>
         </draft-comment>
         <!--<draft-comment author="jtivy"><p>Note, here "keyspace" is synonomous with root map (root peer map). I think this is the correct use - one keyspace per peer root map, not one per scope. </p></draft-comment>-->
+<<<<<<< .mine
+  <p>When a key scope is defined on a topic reference to a DITA map and the value of
+                <xmlatt>scope</xmlatt> is set to "peer", then the referenced map is a <term>peer
+                map</term> to the referencing map. The implications are that the two maps are
+            managed in tandem, and that the author of the referencing map likely has access to the
+            referenced map.</p>
+  <p>The keys that are defined by the peer map belong to the key scope that is declared on the
+                <xmlelement>topicref</xmlelement> element that references that map. Such keys can be
+            referenced from content in the referencing map by using standard scope-qualified key
+            names. However, processors handle references to keys defined in peer maps differently
+            from how the handle references to keys that are defined in the local map structure.</p>
+=======
   <p>When a key scope is defined on a topic reference to a DITA map and the value of
                 <xmlatt>scope</xmlatt> is "peer", then the referenced map is a <term>peer map</term>
             with respect to the map making the reference. The implication of a scope of "peer" in
@@ -39,6 +51,7 @@
 &lt;/map></codeblock>
   <p>In this example, <filepath>map-b.ditamap</filepath> is not a submap of Map A; it is a peer
       map.</p>
+>>>>>>> .r2169
   <p>Conforming DITA processors are not required to support the resolution of or delivery of key
       references to peer maps. Note, however, that the general implication of peer scope is that the
       peer resources are all available in the same processing or management context. This means that
@@ -84,5 +97,23 @@
     map.<note>This rule ensures that the same key reference (e.g., "scope-b.somekey") will resolve
     to the same resource whether the referenced map is referenced as a local map (submap) or a peer
     map.</note></p>
+        <example>
+            <title>Example: Declaration of a peer map</title>
+            <p>Map A declares <filepath>map-b.ditamap</filepath> as a peer map by specifying the
+                following <xmlelement>topicref</xmlelement> element:</p>
+            <codeblock>&lt;map>
+  &lt;title>Map A&lt;/title>
+  &lt;topicref 
+    scope="peer"
+    format="ditamap"
+    keyscope="map-b"
+    href="../map-b/map-b.ditamap"
+    processing-role="resource-only"
+  />
+  &lt;!-- ... -->
+&lt;/map></codeblock>
+            <p>Becuase <filepath>map-b.ditamap</filepath> does not contribute to the  is not a
+                submap of Map A; it is a peer map.</p>
+        </example>
  </conbody>
 </concept>

@@ -12,7 +12,14 @@
     <li>Each constraint that is integrated into a DITA document type <term outputclass="RFC-2119"
       rev="terminology">MUST</term> be declared in the <xmlatt>domains</xmlatt> attribute for each
      structural type that is integrated into the document type.
-     <!--[Eberlein: 16 April 2014]: The reason for this normative statement is that if the constraint is not part of the domains contribution, processors cannot recognize the constraint during conref processing.--></li>
+     <!--[Eberlein: 16 April 2014]: The reason for this normative statement is that if the constraint is not part of the domains contribution, processors cannot recognize the constraint during conref processing.-->
+     For DTDs, there must be a constraint module file that contains the contribution for the
+      <xmlatt>domains</xmlatt> attribute; for XSD and RELAX NG, the contribution to the
+      <xmlatt>domains</xmlatt> attribute can be specified directly in the document type shell.</li>
+    <li>When a domain module is integrated into a document type shell, the base domain element can
+     be omitted from the domain extension group or parameter entity. In such a case, there is no
+     separate constraint declaration, because the content model is configured directly in the
+     document type shell.</li>
     <li>The constrained content model for an element must be <ph rev="review-2">at least as
       restrictive</ph> as the unconstrained content model for the element.</li>
     <li>The content model and attributes of an element can be constrained by only one constraint
