@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE concept PUBLIC "-//OASIS//DTD DITA Concept//EN" "concept.dtd">
+<concept id="concept_wf2_3sb_lq">
+ <title>Processing conrefs</title>
+ <shortdesc>Expectations for how DITA processors handle conref pull and conref push</shortdesc>
+ <conbody>
+  <p>The identifier for the referenced element <ph rev="review-2">must</ph> be either absolute or
+   resolvable in the context of the referencing element. <ph rev="review-2">DITA processors
+    compare</ph> the restrictions of each context to ensure the continued validity of the
+   replacement content in its new context. A conref processor <term outputclass="RFC-2119"
+    rev="terminology">MUST NOT</term> permit resolution of a reuse relationship that could be
+   rendered invalid under the rules of either the reused or reusing content.</p>
+  <note>The DITA <xmlatt>conref</xmlatt> attribute <ph rev="review-2">is</ph> a transclusion
+   mechanism similar to XInclude and to HyTime value references. DITA differs from these mechanisms,
+   however, in that conref validity does not apply simply to the current content at the time of
+   replacement, but to the ranges of possible content given the restrictions of both the referencing
+   document type and the referenced document type.</note>
+  <p>When pulling content with the conref mechanism – if the referenced element is the same type as
+   the referencing element, and the <ph rev="review-2">set</ph> of domains declared on the
+    <xmlatt>domains</xmlatt> attribute in the referenced topic or map instance is the same as or a
+   subset of the domains declared in the referencing document, the element set allowed in the
+   referenced element is guaranteed to be the same as, or a subset of, the element set allowed in
+   the referencing element. A processor resolving a conref <term outputclass="RFC-2119"
+    rev="terminology">SHOULD</term> tolerate specializations of valid elements and <term
+    outputclass="RFC-2119" rev="terminology">SHOULD</term> generalize elements in the pulled content
+   fragment as needed for the referencing context.</p>
+  <p>When pushing content with the conref mechanism, the domain checking algorithm is reversed. In
+   this case, the <xmlatt>domains</xmlatt> attribute on the referenced document <term
+    outputclass="RFC-2119" rev="terminology">MUST</term> be the same as or a superset of the domains
+   that are declared on the referencing document. Once again, a processor resolving a conref <term
+    outputclass="RFC-2119" rev="terminology">SHOULD</term> tolerate specializations of valid
+   elements and <term outputclass="RFC-2119" rev="terminology">SHOULD</term> generalize elements in
+   the pushed content fragment as needed for the referenced context.</p>
+  <p>All replacement of content based on <xmlatt>conref</xmlatt> occurs after parsing of the
+   document but prior to any styling or other transformational or presentational operations on the
+   full topic.</p>
+ </conbody>
+</concept>

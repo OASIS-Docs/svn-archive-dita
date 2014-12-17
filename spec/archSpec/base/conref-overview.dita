@@ -11,35 +11,18 @@
     intended processing behavior, and link to specific topic on constraints and
     conref/generalization."</p><p>I replaced two generic instances of the word constraint with the
     word "restriction".</p></draft-comment>
-  <draft-comment author="Kristen Eberlein" time="3 April 2014" disposition="open">In working through
-   review #1 comments, I moved a section of the original topic into a child topic: "Handling xrefs
-   and conrefs within a conref". Now I think this topic needs to become a container, probably not
-   much more than a title and short description; the current content needs to be split into one or
-   more other topics.</draft-comment>
   <section>
-   <ul>
-    <li>
-     <p>The <xmlatt>conref</xmlatt> or <xmlatt>conkeyref</xmlatt> attribute can be used to pull the
-      referenced content into the location of the referencing element. The combination of either of
-      these attributes with the <xmlatt>conrefend</xmlatt> attribute can be used to pull the content
-      of a range of elements.</p>
-    </li>
-    <li>
-     <p>The <xmlatt>conref</xmlatt> attribute can be used in combination with the
-       <xmlatt>conaction</xmlatt> attribute to push content from the referencing element to the
-      location of the referenced element. </p>
-    </li>
-   </ul>
    <dl>
     <dlentry>
      <dt>Pulling content to the referencing element</dt>
      <dd>
-      <p>When the <xmlatt>conref</xmlatt> or <xmlatt>conkeyref</xmlatt> attribute is used alone, the referencing element acts as a
-       placeholder for the referenced element, and the content of the referenced element is rendered
-       in place of the referencing element.</p>
+      <p>When the <xmlatt>conref</xmlatt> or <xmlatt>conkeyref</xmlatt> attribute is used alone, the
+       referencing element acts as a placeholder for the referenced element, and the content of the
+       referenced element is rendered in place of the referencing element.</p>
       <p>The combination of the <xmlatt>conrefend</xmlatt> attribute with either
         <xmlatt>conref</xmlatt> or <xmlatt>conkeyref</xmlatt> specifies a range of sibling elements
-       that is rendered in place of the referencing element. See <xref href="../../langRef/attributes/theconrefendattribute.dita"/> for examples of how to combine
+       that is rendered in place of the referencing element. See <xref
+        href="../../langRef/attributes/theconrefendattribute.dita"/> for examples of how to combine
         <xmlatt>conrefend</xmlatt> with either <xmlatt>conref</xmlatt> or
        <xmlatt>conkeyref</xmlatt>.</p>
      </dd>
@@ -47,99 +30,38 @@
     <dlentry>
      <dt>Pushing content from the referencing element</dt>
      <dd>
-      <p>The <xmlatt>conaction</xmlatt> attribute reverses the direction of reuse from pull to push. When the
-       <xmlatt>conref</xmlatt> or <xmlatt>conkeyref</xmlatt> attribute is used in combination with the <xmlatt>conaction</xmlatt> attribute, content
-       can be rendered before, after, or in place of the referenced element, depending on the value
-       of the <xmlatt>conaction</xmlatt> attribute. See <xref href="../../langRef/attributes/theconactionattribute.dita"/> for more
-       details.</p>
-      <note>The <xmlatt>conaction</xmlatt> and <xmlatt>conrefend</xmlatt> attributes cannot both be
-       used within the same referencing element, so it is not possible to push a range of
-       elements.</note>
+      <p>The <xmlatt>conaction</xmlatt> attribute reverses the direction of reuse from pull to push.
+       When the <xmlatt>conref</xmlatt> or <xmlatt>conkeyref</xmlatt> attribute is used in
+       combination with the <xmlatt>conaction</xmlatt> attribute, content can be rendered before,
+       after, or in place of the referenced element, depending on the value of the
+        <xmlatt>conaction</xmlatt> attribute. See <xref
+        href="../../langRef/attributes/theconactionattribute.dita"/> for more details. The
+        <xmlatt>conaction</xmlatt> and <xmlatt>conrefend</xmlatt> attributes cannot both be used
+       within the same referencing element, so it is not possible to push a range of elements.</p>
      </dd>
     </dlentry>
    </dl>
-   <p>The identifier for the referenced element <term outputclass="RFC-2119" rev="terminology">MUST</term> be either absolute or resolvable in the context of the referencing element.</p>
-   <p>More formally, the DITA <xmlatt>conref</xmlatt> attribute can be considered a transclusion
-    mechanism similar to XInclude and to HyTime value references. DITA differs from these
-    mechanisms, however, in that conref validity does not apply simply to the current content at the
-    time of replacement, but to the ranges of possible content given the restrictions of both the
-    referencing document type and the referenced document type. DITA compares the restrictions of
-    each context to ensure the continued validity of the replacement content in its new context. A
-    conref processor <term outputclass="RFC-2119" rev="terminology">MUST NOT</term> permit
-    resolution of a reuse relationship that could be rendered invalid under the rules of either the
-    reused or reusing content.</p>
-   <p>When pulling content with the conref mechanism – if the referenced element is the same type as
-    the referencing element, and the list of domains declared on the <xmlatt>domains</xmlatt>
-    attribute in the referenced topic or map instance is the same as or a subset of the list of
-    domains declared in the referencing document, the element set allowed in the referenced element
-    is guaranteed to be the same as, or a subset of, the element set allowed in the referencing
-    element. A processor resolving a conref <term outputclass="RFC-2119" rev="terminology"
-     >SHOULD</term> tolerate specializations of valid elements and <term outputclass="RFC-2119"
-     rev="terminology">SHOULD</term> generalize elements in the pulled content fragment as needed
-    for the referencing context.</p>
-   <p>When pushing content with the conref mechanism, the domain checking algorithm is reversed. In
-    this case, the <xmlatt>domains</xmlatt> attribute on the referenced document&apos;s topic or map
-     <term outputclass="RFC-2119" rev="terminology">MUST</term> be the same as or a superset of the
-    domains that are declared on the referencing document. Once again, a processor resolving a
-    conref <term outputclass="RFC-2119" rev="terminology">SHOULD</term> tolerate specializations of
-    valid elements and <term outputclass="RFC-2119" rev="terminology">SHOULD</term> generalize
-    elements in the pushed content fragment as needed for the referenced context.</p>
-   <p>All replacement of content based on <xmlatt>conref</xmlatt> occurs after parsing of the document but prior to
-    any styling or other transformational or presentational operations on the full topic.</p>
-   <p>The referenced element might replace the referencing element based on build-time or runtime
-    conditions. For example, content such as product names or install paths might differ from one
-    product to another. It is advantageous to separate such content from topic content which is
-    reused for more than one product. When the content is reused in a different context, different
-    resources are substituted as reference elements. </p>
    <p>A fragment of DITA content, such as an XML document containing only a single paragraph without
     a topic or map ancestor, does not contain enough information for the conref processor to be able
-    to determine the validity of a reference to it. Consequently, the value of a conref <term outputclass="RFC-2119" rev="terminology">MUST</term> specify one of the following items:</p>
-   <ul base="">
+    to determine the validity of a reference to it. Consequently, the value of a conref <term
+     outputclass="RFC-2119" rev="terminology">MUST</term> specify one of the following items:</p>
+   <ul>
     <li>A referenced element within a DITA map</li>
     <li>A referenced element within a DITA topic</li>
     <li>An entire DITA map</li>
     <li>An entire DITA topic</li>
    </ul>
-   <p>The attribute specifications on the resolved element can be drawn from both the referencing
-    element and the referenced element, according to the following priority:<ol>
-     <li>All attributes as specified on the referencing element, except for attributes which specify
-      the value "-dita-use-conref-target". (The term "target" here refers to the referenced
-      element.)</li>
-     <li>All attributes as specified on the referenced element except:<ol>
-       <li>The <xmlatt>id</xmlatt> attribute</li>
-       <li>Any attribute that is also specified on the referencing element, except when the value
-        specified on the referencing element is "-dita-use-conref-target"</li>
-      </ol></li>
-     <li>The <xmlatt>xml:lang</xmlatt> attribute has special treatment as described in <xref
-       href="xmllang.dita"
-      />.<!--<draft-comment>MP: added per Jeff Ogden comment 2007/01/22 - assuming
-that treatment does not apply to dir or translate.</draft-comment>--></li>
-    </ol><!--<draft-comment>from JO 2007/01/22: This might be better as: 2. All
-attributes as specified on the target element: a. But the id attribute
-from the target is never used as an id in the context of the source
-element b. Any attribute also specified on the source element unless
-the value specified on the source element is "-dita-use-conref-target"</draft-comment>--><!--<draft-comment>MP: leaving as-is since existing wording has been approved.
-Can reconsider for future draft.</draft-comment>--></p>
-   <p>The only time the resolved element would include an attribute whose specified value is
-    "-dita-use-conref-target" is when the referenced element had that attribute specified with the
-    "-dita-use-conref-target" value and the referencing element either had no specification for that
-    attribute or had it also specified with the "-dita-use-conref-target" value. If the final
-    resolved element (after the complete resolution of any conref chain, as explained below) has an
-    attribute with the "-dita-use-conref-target" value, that <term outputclass="RFC-2119" rev="terminology">MUST</term> be treated as equivalent to having that attribute
-    unspecified.</p>
-   <p>A given attribute value on the resolved element comes in its entirety from either the
-    referencing element or the referenced element; the attribute values of the referencing and
-    referenced elements for a given attribute are never additive, even if the property (such as the
-    audience type) takes a list of values.</p>
-   <p>If the referenced element has a <xmlatt>conref</xmlatt> attribute specified, the above rules should be applied
-    recursively with the resolved element from one referencing/referenced combination becoming one
-    of the two elements participating in the next referencing/referenced combination. The result
-    should preserve without generalization all elements that are valid in the originating context,
-    even if they are not valid in an intermediate context. For example, if topicA and topicC allow
-    highlighting, and topicB does not, then a content reference chain of
-    topicA-&gt;topicB-&gt;topicC should preserve any highlighting elements in the referenced
-    content. The result, however it is achieved, must be equivalent to the result of resolving the
-    conref pairs recursively starting from the original referencing element in topicA.</p>
+   <p>The referenced element might replace the referencing element based on build-time or runtime
+    conditions. For example, content such as product names or install paths might differ from one
+    product to another. It is advantageous to separate such content from topic content which is
+    reused for more than one product. When the content is reused in a different context, different
+    resources can be substituted as reference elements.<draft-comment author="Kristen Eberlein"
+     time="17 December 2014">
+     <p>Review #2 comment:</p>
+     <p>WEK Commentary: This paragraph is as it was in 1.2, but it's a little fuzzy and the same
+      concept is covered in much greater detail in the keyref topics. It might be better to remove
+      it as it adds no normative value.</p>
+    </draft-comment></p>
    <p>The <xmlatt>conrefend</xmlatt> attribute is used when referencing a range of elements with the
     conref mechanism. The <xmlatt>conref</xmlatt> attribute references the first element in the
     range, while <xmlatt>conrefend</xmlatt> points to the last element in the range. Although the
