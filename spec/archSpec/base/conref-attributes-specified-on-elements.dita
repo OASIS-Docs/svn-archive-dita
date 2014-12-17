@@ -1,39 +1,31 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE concept PUBLIC "-//OASIS//DTD DITA Concept//EN" "concept.dtd">
 <concept id="concept_m3j_jvb_lq">
- <title><ph rev="review-2">Processing attributes specified on conrefed element</ph></title>
- <shortdesc>How processors should handle combining the values of attributes specified on the
-  referencing and referenced element.</shortdesc>
+ <title><ph rev="review-2">Processing attributes when resolving conrefs</ph></title>
+ <shortdesc>When resolving conrefs, processors need to combine the values of attributes that are
+    specified on the referencing and referenced element.</shortdesc>
  <conbody>
   <p>The attribute specifications on the resolved element can be drawn from both the referencing
    element and the referenced element, according to the following priority:</p>
   <ol>
-   <li>All attributes as specified on the referencing element, except for attributes <ph
-          rev="review-2">that</ph> specify the value "-dita-use-conref-target". (The term "target"
-        here refers to the referenced element.)<draft-comment author="Kristen Eberlein"
-          time="17 December 2014">
-          <p>Does the parenthetical statement add anything? Or is it residue of earlier content?</p>
-        </draft-comment></li>
+   <li>All attributes as specified on the referencing element, except for attributes set to
+        "-dita-use-conref-target".</li>
    <li>All attributes as specified on the referenced element except:<ol>
-     <li>The <xmlatt>id</xmlatt> attribute</li>
-     <li>Any attribute that is also specified on the referencing element, except when the value
-      specified on the referencing element is "-dita-use-conref-target"</li>
-    </ol><p><!--<draft-comment>from JO 2007/01/22: This might be better as: 2. All
-attributes as specified on the target element: a. But the id attribute
-from the target is never used as an id in the context of the source
-element b. Any attribute also specified on the source element unless
-the value specified on the source element is "-dita-use-conref-target"</draft-comment>--><!--<draft-comment>MP: leaving as-is since existing wording has been approved.
-Can reconsider for future draft.</draft-comment>--></p></li>
+          <li>The <xmlatt>id</xmlatt> attribute</li>
+          <li>Any attribute that also is specified on the referencing element, except when the value
+            specified on the referencing element is "-dita-use-conref-target"</li>
+        </ol></li>
    <li>The <xmlatt>xml:lang</xmlatt> attribute has special treatment as described in <xref
      href="xmllang.dita"/>.</li>
   </ol>
   <p>The only time the resolved element would include an attribute whose specified value is
-   "-dita-use-conref-target" is when the referenced element had that attribute specified with the
-   "-dita-use-conref-target" value and the referencing element either had no specification for that
-   attribute or had it also specified with the "-dita-use-conref-target" value. If the final
-   resolved element (after the complete resolution of any conref chain, as explained below) has an
-   attribute with the "-dita-use-conref-target" value, that <term outputclass="RFC-2119"
-    rev="terminology">MUST</term> be treated as equivalent to having that attribute unspecified.</p>
+      "-dita-use-conref-target" is when the referenced element had that attribute specified with the
+      "-dita-use-conref-target" value and the referencing element either had no specification for
+      that attribute or had it also specified with the "-dita-use-conref-target" value. If the final
+      resolved element (after the complete resolution of any conref chain, as explained below) has
+      an attribute with the "-dita-use-conref-target" value, that element <term
+        outputclass="RFC-2119" rev="terminology">MUST</term> be treated as equivalent to having that
+      attribute unspecified.</p>
   <p>A given attribute value on the resolved element comes in its entirety from either the
    referencing element or the referenced element; the attribute values of the referencing and
    referenced elements for a given attribute are never additive, even if the property (such as
