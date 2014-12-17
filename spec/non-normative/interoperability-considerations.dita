@@ -36,15 +36,28 @@
         value of the referencing element reflects the referenced element. If content referencing is
         resolved <i>after</i> filtering, the referenced element is filtered out and the content
         reference cannot be resolved, typically generating an error.</p>
+      <p rev="review-2">The same condition results in different results for the case of conref push.
+        An applicable, referencing element can use conref push to replace another element that would
+        otherwise be filtered out. If content references are resolved <i>before</i> filtering, the
+        content is pushed and the effective value of the referenced element reflects the referencing
+        element. If content referencing is resolved <i>after</i> filtering, the referenced element
+        will be filtered out and the content reference can no longer be resolved.</p>
       <p>If the referencing element is not conditional and the referenced element is inapplicable,
         filtering applied before content reference resolution results in an unresolvable content
         reference. If filtering is applied after content resolution, the explicit condition on the
         referenced element becomes the effective value for that condition following content
         resolution and the result is then filtered out. The difference in these two cases is that in
         the first case the content reference cannot be resolved, resulting in a processing error and
-        a potentially non-sensical element if the referencing element has required subelements (for
+        a potentially nonsensical element if the referencing element has required subelements (for
         example, a content reference from a topic to another topic, where the referencing topic must
         have a title subelement), but in the second case the element is filtered completely out.</p>
+      <p rev="review-2">Different processing orders may also provide different results in the case
+        where pushed content is wrapped in an element that will be filtered out. If filtering is
+        applied before content resolution, that entire block of content (the wrapper and the content
+        to be pushed) will be filtered out before the content reference is resolved. If filtering is
+        applied after content resolution, the push action will first be resolved so that content
+        appears in the referenced location, after which the referencing element (along with its
+        wrapper) will be filtered from the original source location.</p>
     </section>
     <section>
       <title>Filtering and key space resolution</title>
