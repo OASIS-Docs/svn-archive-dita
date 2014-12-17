@@ -77,9 +77,9 @@
         priority over those on the referenced element. The exception is that if the source element
         does not specify an ID, the ID on the referenced element remains; if the source element does
         specify an ID then that replaces the ID on the referenced element.</p>
-      <note>It is an error for two source topics to replace the same element. Applications <term
+      <p>It is an error for two source topics to replace the same element. Applications <term
           outputclass="RFC-2119" rev="terminology">MAY</term> warn users if more than one element
-        attempts to replace a single target.</note>
+        attempts to replace a single target.</p>
     </section>
 <section id="pushing-content">
       <title>Pushing content before or after another element</title>
@@ -105,9 +105,9 @@
       <p>Attributes on the element which is pushed (the one with
           <codeph>conaction="pushbefore"</codeph>) must be retained on the target, apart from the
           <xmlatt>conaction</xmlatt> attribute itself. If this causes the result document to end up
-        with duplicate IDs, an application may (but need not) recover by dropping the duplicate ID,
-        modifying it to ensure uniqueness, or warning the user.</p>
-      <note>The following restrictions apply when pushing content before or after an element: <ul>
+        with duplicate IDs, an application can recover by dropping the duplicate ID, modifying it to
+        ensure uniqueness, or warning the user.</p>
+      <p>The following restrictions apply when pushing content before or after an element: <ul>
           <li>The elements that use <codeph>conaction="mark"</codeph> and
               <codeph>conaction="pushbefore"</codeph> must be the same type as each other and must
             appear in sequence. This restriction prevents a topic from trying to push a
@@ -121,7 +121,7 @@
             the parents prevents a second <xmlelement>section</xmlelement> title from being pushed
             before a figure title (the resulting figure would not be valid DITA). This restriction
             only applies to the pushbefore or pushafter actions, not to the pushreplace action.</li>
-        </ul></note>
+        </ul></p>
       <p>When content is pushed from one topic to another, it is still rendered in the original
         context. Processors may delete <ph rev="DITA1.2-errata">the empty element that has</ph> the
           <codeph>conaction="mark"</codeph> attribute. In order to push content from a topic without
@@ -185,9 +185,9 @@ was not addressed in the original proposal.-->
         (as it would normally be used to determine the target of <xmlatt>conref</xmlatt>).</p>
       <p>The conref push function does not provide the ability to push a range of elements, so it is
         an error to specify the <xmlatt>conrefend</xmlatt> attribute together with the
-          <xmlatt>conaction</xmlatt> attribute. If the two are specified together an application may
-        (but need not) recover by warning the user and ignoring the <xmlatt>conrefend</xmlatt>
-        attribute.</p>
+          <xmlatt>conaction</xmlatt> attribute. If the two are specified together an application can
+        recover by warning the user, ignoring the <xmlatt>conrefend</xmlatt> attribute, or with some
+        other implementation strategy.</p>
     </section>
 </refbody>
 </reference>
