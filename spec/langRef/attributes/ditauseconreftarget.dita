@@ -6,7 +6,7 @@
 <shortdesc>The value -dita-use-conref-target is available on enumerated attributes and may also be
     specified on other attributes. When an element uses <xmlatt>conref</xmlatt> to pull in content,
     for any of its attributes assigned a value of "-dita-use-conref-target", the resulting value for
-    those attributes should also be pulled in from the referenced element.</shortdesc>
+    those attributes is also pulled in from the referenced element.</shortdesc>
 <prolog><metadata>
 <keywords><indexterm>-dita-use-conref-target attribute value</indexterm>
 </keywords>
@@ -17,11 +17,11 @@
         <!--This feature can be used to override attributes on the referenced
 element that may not be appropriate in the referencing context. -->This
         causes problems when attributes are required, because required attributes must be specified
-        regardless of whether the <xmlatt>conref</xmlatt> attribute is present. <ph>The purpose of
-          the -dita-use-conref-target value is to allow the author to specify a value for a required
-          attribute while still allowing the conref resolution process to use the matching attribute
-          from the referenced element. The value has the same result when the attribute is not
-          required.</ph></p></section>
+        regardless of whether the <xmlatt>conref</xmlatt> attribute is present. The purpose of the
+        -dita-use-conref-target value is to allow the author to specify a value for a required
+        attribute while still allowing the conref resolution process to use the matching attribute
+        from the referenced element. The value has the same result when the attribute is not
+        required.</p></section>
 <example id="example">
       <!--RDA: Removed the following paragraph with DITA 1.2, 
 because navtitle is no longer required on topichead.
@@ -31,12 +31,17 @@ must also specify a navtitle attribute. Standard DITA processing rules
 would cause this locally specified value to override the navtitle
 attribute on the referenced element, even though the referenced element&apos;s
 navtitle attribute is probably desired. </p>-->
-      <p>This example shows a map where the <xmlelement>topichead</xmlelement> element uses conref.
-        It specifies the <xmlatt>navtitle</xmlatt> attribute as well as the <xmlatt>toc</xmlatt>
-        attribute. In the resolved element, <xmlatt>navtitle</xmlatt> is not preserved because it
-        uses -dita-use-conref-target; the <xmlatt>toc</xmlatt> attribute overrides the
+      <p>This example shows a map where the <xmlelement>topichead</xmlelement> element uses
+          <xmlatt>conref</xmlatt>. It specifies the <xmlatt>navtitle</xmlatt> attribute as well as
+        the <xmlatt>toc</xmlatt> attribute. In the resolved element, <xmlatt>navtitle</xmlatt> from
+        the referencing element is not preserved because it uses -dita-use-conref-target. The
+          <xmlatt>toc</xmlatt> attribute from the referencing element overrides the
           <xmlatt>toc</xmlatt> attribute on the referenced element using normal conref resolution
         rules.</p>
+      <note rev="review-2">In earlier versions of DITA, <xmlatt>navtitle</xmlatt> was required on
+        the <xmlelement>topichead</xmlelement> element. While it is no longer required, the example
+        still illustrates the expected processing for both required and non-required
+        attributes.</note>
       <fig id="example-fig1">
         <title>Pre-resolution</title>
         <codeblock>&lt;map>&lt;title>Conref demonstration&lt;/title>
