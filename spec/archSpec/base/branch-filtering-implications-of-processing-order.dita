@@ -31,8 +31,14 @@
     <codeph>audience="admin"</codeph> is globally excluded by the publication process, that content
    will be excluded even from a branch where a <xmlelement>ditavalref</xmlelement> reference
    attempts to set <codeph>audience="admin"</codeph> to "include".</p>
-  <p>There is explicitly <i>no requirement</i> that global filters and filters specified with
-    <xmlelement>ditavalref</xmlelement> be applied at the same time in a publishing process. </p>
+  <p rev="review-2">There is explicitly <i>no requirement</i> that global filters and filters
+      specified with <xmlelement>ditavalref</xmlelement> be applied at the same time in a publishing
+      process. For example, a processor might apply global filtering to maps before determining the
+      effective branches implied by <xmlelement>ditavalref</xmlelement> elements and then apply
+      filtering based on <xmlelement>ditavalref</xmlelement> elements later in the process. Because
+      global "exclude" conditions always take precedence over branch-specific conditions, applying
+      global filtering first cannot change the ultimate effect of any filters provided by
+        <xmlelement>ditavalref</xmlelement>.</p>
   <p>Processors should consider the following points when determining a processing order:<ul>
     <li>If links are generated based on the map hierarchy, those links should be created using the
      renamed keys and URIs that result from evaluating <xmlelement>ditavalref</xmlelement>, to
