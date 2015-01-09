@@ -28,8 +28,8 @@
         structural-reuse-modulename))*,')'</p>
     </draft-comment>
     <p>For attribute domains, the group syntax
-      is:<codeblock> 'a(', <varname>attname</varname>, (' ', <varname>attname</varname>)+, ')'</codeblock>The
-      module ancestry specifications are added to the effective value of the
+      is:<codeblock> 'a(', <varname>attname</varname>, (' ', <varname>attname</varname>)+, ')'</codeblock></p>
+    <p>The module ancestry specifications are added to the effective value of the
         <xmlatt>domains</xmlatt> attribute to form a set of specifications, one for each domain that
       is used by the topic or map type.</p>
     <p>The <xmlatt>domains</xmlatt> values for the different module types are as follows:<dl>
@@ -68,9 +68,6 @@
               module, then it must include both a dependency on task in the troubleshooting ancestry
               value, and the ancestry of task in a separate value: <codeph>(topic
                 troubleshooting++task) (topic task)</codeph></p>
-            <p>For more information on the syntax for expressing structural module dependencies, see
-                <xref href="domain-attribute-syntax-cross-specialization-dependencies.dita"
-                rev="review-2"/>.</p>
           </dd>
         </dlentry>
         <dlentry>
@@ -97,9 +94,10 @@
       therefore whether the pasted content needs to be generalized before it can be pasted.
       Likewise, processors can use the value of the <xmlatt>domains</xmlatt> attribute to determine
       if they have whatever may be necessary to support a particular domain.</p>
-    <p>Another example is when an element references an element that is a more specialized version
-      of the element, for example, a <xmlelement>li</xmlelement> element in a concept topic
-      references a <xmlelement>step</xmlelement> element in a task topic. During processing, the
+    <p>Another example is when an element <ph rev="DITA1.3 review-2">uses <xmlatt>conref</xmlatt> to
+        reference</ph> an element that is a more specialized version of the element, for example, a
+        <xmlelement>li</xmlelement> element in a concept topic references a
+        <xmlelement>step</xmlelement> element in a task topic. During processing, the
         <xmlelement>step</xmlelement> element will be generalized back to a
         <xmlelement>li</xmlelement> element.</p>
     <!--<draft-comment>there was an example at the end of this topic that had the previous two paragraphs. One of them was a duplicate of the paragraph starting "The @domains attribute allows..." so I just moved the "Another example.." paragraph up here and deleted the example section, which was redundant</draft-comment>-->
@@ -126,6 +124,16 @@
 	domains="(topic ui-d) (topic sw-d) (topic pr-d)<b> (topic pr-d cpp-d)</b>">
 ...
 &lt;/task></codeblock>
+    </example>
+    <example rev="DITA1.3 proposal-13121 review-2">
+      <title>Example: Dependency on multiple specializations</title>
+      <p>In this example, a <xmlelement>codeChecklist</xmlelement> specialization specializes from
+          <xmlelement>reference</xmlelement> and includes elements from both
+          <xmlelement>task</xmlelement> and the programming domain. The domain token for this module
+        must declare its own ancestry and dependencies; when this module is used, the
+          <xmlatt>domains</xmlatt> attribute must also include declarations for the domain and
+        structural dependencies. For example:</p>
+      <codeblock>domains="...(topic reference checklist++task+pr-d) (topic task) (topic pr-d)"</codeblock>
     </example>
 </conbody>
 </concept>
