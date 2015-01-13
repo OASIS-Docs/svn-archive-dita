@@ -15,9 +15,9 @@
       </keywords>
     </metadata>
   </prolog>
-  <refbody><section>
+  <refbody>
+    <section id="specializeable">
       <dl>
-        <!--<dlhead conref="../../common/conref_file.dita#reuse_file/attributeDlhead"><dthd/><ddhd/></dlhead>-->
         <dlentry id="props">
           <dt><xmlatt>props</xmlatt></dt>
           <dd><indexterm>props
@@ -25,8 +25,7 @@
             attribute from which new metadata attributes can be specialized. <ph
               conref="../../common/conref-attribute.dita#conref-attribute/propertyvalueattr"/>
             <ph conref="../../common/conref-attribute.dita#conref-attribute/may-inherit"/>
-            <ph conref="../../common/conref-attribute.dita#conref-attribute/space-plus-generalize"/>
-            <ph conref="../../common/conref-attribute.dita#conref-attribute/define-CDATA"/></dd>
+          </dd>
         </dlentry>
         <dlentry id="base">
           <dt><xmlatt>base</xmlatt></dt>
@@ -35,47 +34,39 @@
             generic attribute that has no specific purpose. It is intended to act as a base for
             specialized attributes that have a simple value syntax like the conditional processing
             attributes (one or more alphanumeric values separated by whitespace), but is not itself
-            a filtering or flagging attribute. <ph
-              conref="../../common/conref-attribute.dita#conref-attribute/space-plus-generalize"/>
-            <ph conref="../../common/conref-attribute.dita#conref-attribute/define-CDATA"/></dd>
+            a filtering or flagging attribute.  </dd>
         </dlentry>
+      </dl>
+      <p>The <xmlatt>props</xmlatt> and <xmlatt>base</xmlatt> attributes each take a space-delimited
+        set of values. However, when acting as a container for generalized attributes, the attribute
+        values will be more complex; see <xref href="../../archSpec/base/attributegeneralize.dita"/>
+        for more details.</p>
+    </section>
+    <section id="originalfilter">
+      <dl>
         <dlentry id="platform">
           <dt><xmlatt>platform</xmlatt></dt>
           <dd><indexterm>platform
                 attribute</indexterm><indexterm>Attributes<indexterm>platform</indexterm></indexterm>Indicates
             operating system and hardware. <ph
-              conref="../../common/conref-attribute.dita#conref-attribute/propertyvalueattr"/>
-            <ph conref="../../common/conref-attribute.dita#conref-attribute/may-inherit"/>
-            <ph
-              conref="../../common/conref-attribute.dita#conref-attribute/space-delimited-property"/>
-            <ph conref="../../common/conref-attribute.dita#conref-attribute/define-CDATA"/></dd>
+              conref="../../common/conref-attribute.dita#conref-attribute/may-inherit"/>
+          </dd>
         </dlentry>
         <dlentry id="product">
           <dt><xmlatt>product</xmlatt></dt>
           <dd><indexterm>product
                 attribute</indexterm><indexterm>Attributes<indexterm>product</indexterm></indexterm>Contains
             the name of the product to which the element applies. <ph
-              conref="../../common/conref-attribute.dita#conref-attribute/propertyvalueattr"/>
-            <ph conref="../../common/conref-attribute.dita#conref-attribute/may-inherit"/>
-            <ph
-              conref="../../common/conref-attribute.dita#conref-attribute/space-delimited-property"/>
-            <ph conref="../../common/conref-attribute.dita#conref-attribute/define-CDATA"/></dd>
+              conref="../../common/conref-attribute.dita#conref-attribute/may-inherit"/>
+          </dd>
         </dlentry>
         <dlentry id="audience">
           <dt><xmlatt>audience</xmlatt></dt>
           <dd><indexterm>audience
                 attribute</indexterm><indexterm>Attributes<indexterm>audience</indexterm></indexterm>Indicates
             the intended audience for the element. <ph
-              conref="../../common/conref-attribute.dita#conref-attribute/propertyvalueattr"/>
-            <ph conref="../../common/conref-attribute.dita#conref-attribute/may-inherit"/>
-            <ph
-              conref="../../common/conref-attribute.dita#conref-attribute/space-delimited-property"/>
-            <ph conref="../../common/conref-attribute.dita#conref-attribute/define-CDATA"/></dd>
-        </dlentry>
-        <dlentry conref="../../common/conref_file.dita#reuse_file/deliveryTarget"
-          id="deliveryTarget">
-          <dt/>
-          <dd/>
+              conref="../../common/conref-attribute.dita#conref-attribute/may-inherit"/>
+          </dd>
         </dlentry>
         <dlentry id="otherprops">
           <dt><xmlatt>otherprops</xmlatt></dt>
@@ -85,12 +76,29 @@
             audience, or to provide selection criteria for the element. Alternatively, the
               <xmlatt>props</xmlatt> attribute may be specialized to provide a new metadata
             attribute instead of using the general <xmlatt>otherprops</xmlatt> attribute. <ph
-              conref="../../common/conref-attribute.dita#conref-attribute/propertyvalueattr"/>
-            <ph conref="../../common/conref-attribute.dita#conref-attribute/may-inherit"/>
-            <ph
-              conref="../../common/conref-attribute.dita#conref-attribute/space-delimited-property"/>
-            <ph conref="../../common/conref-attribute.dita#conref-attribute/define-CDATA"/></dd>
+              conref="../../common/conref-attribute.dita#conref-attribute/may-inherit"/>
+          </dd>
         </dlentry>
+      </dl>
+      <p rev="DITA1.3 review-2">The <xmlatt>audience</xmlatt>, <xmlatt>platform</xmlatt>,
+          <xmlatt>product</xmlatt>, and <xmlatt>otherprops</xmlatt> attributes are property
+        attributes which support conditional processing for filtering or flagging. Each takes a
+        space-delimited set of values, with optional groups of space-delimited properties. Although
+        these attributes are not specialized and not specializeable, the group syntax matches that
+        for generalized attributes in <xref href="../../archSpec/base/attributegeneralize.dita"
+        />.</p>
+    </section>
+    <section id="specialized">
+      <dl>
+        <dlentry conref="../../common/conref_file.dita#reuse_file/deliveryTarget"
+          id="deliveryTarget">
+          <dt/>
+          <dd/>
+        </dlentry>
+      </dl>
+    </section><section id="othermetaattributes">
+      <dl>
+        <!--<dlhead conref="../../common/conref_file.dita#reuse_file/attributeDlhead"><dthd/><ddhd/></dlhead>-->
         <dlentry id="importance">
           <dt><xmlatt>importance</xmlatt></dt>
           <dd><indexterm>importance
@@ -110,7 +118,7 @@
             It can be used to flag outputs when it matches a run-time parameter; it cannot be used
             for filtering. It is not sufficient to be used for version control. <ph
               conref="../../common/conref-attribute.dita#conref-attribute/may-inherit"/>
-            <ph conref="../../common/conref-attribute.dita#conref-attribute/define-CDATA"/></dd>
+          </dd>
         </dlentry>
         <dlentry id="status">
           <dt><xmlatt>status</xmlatt></dt>
@@ -121,25 +129,5 @@
         </dlentry>
       </dl>
     </section>
-    <!--RDA: Remove example with 1.3
-    <example>
-      <title>Example</title>
-      <p>The "select-atts" attribute group is used within the DITA DTDs and Schemas as a common
-        definition for attributes available to most elements for you to enable the content for
-        improved retrievability or for selection. Some typical examples include:</p>
-      <codeblock>The &lt;keyword platform=&quot;Linux&quot;&gt;chmod&lt;/keyword&gt; command...
-
-&lt;ph product=&quot;WhiteknuckleHandsoap&quot;&gt;Amalgamated Cleansers get the grime!&lt;/ph&gt;
-
-&lt;msgph audience=&quot;programmer administrator&quot;&gt;Divide by -1 error.&lt;/msgph&gt;
-
-&lt;ph otherprops=&quot;java&quot;&gt;When using Java, use 
-  &lt;apiname&gt;com.example.obscureclass&lt;/apiname&gt; to calculate the value.&lt;/ph&gt;
-
-&lt;p importance=&quot;recommended&quot; rev=&quot;3.2&quot;&gt;Update anti-virus software often.&lt;/p&gt;</codeblock>
-      <p>Note that, aside from those with pre-defined values, these attributes allow multiple
-        values. For example, the audience attribute in the example indicates that the message is of
-        interest to both programmers and administrators.</p>
-    </example>-->
   </refbody>
 </reference>
