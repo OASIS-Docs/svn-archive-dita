@@ -18,24 +18,26 @@
    <ul>
     <li>Each constraint that is integrated into a DITA document type <term outputclass="RFC-2119"
       rev="terminology">MUST</term> be declared in the <xmlatt>domains</xmlatt> attribute for each
-     structural type that is integrated into the document type.
-     <!--[Eberlein: 16 April 2014]: The reason for this normative statement is that if the constraint is not part of the domains contribution, processors cannot recognize the constraint during conref processing.-->
-     For DTDs, there must be a constraint module file that contains the contribution for the
-      <xmlatt>domains</xmlatt> attribute; for XSD and RELAX NG, the contribution to the
-      <xmlatt>domains</xmlatt> attribute <ph rev="targeted-review">is</ph> specified directly in the
-     document type shell.</li>
+     structural type that is integrated into the document type. <!--[Eberlein: 16 April 2014]: The reason for this normative statement is that if the constraint is not part of the domains contribution, processors cannot recognize the constraint during conref processing.-->
+     <ph rev="targeted-review">For DTDs, the contribution for the <xmlatt>domains</xmlatt> attribute
+      is specified in the constraint module file; for XSD and RELAX NG, the contribution to the
+       <xmlatt>domains</xmlatt> attribute is specified directly in the document type
+     shell.</ph></li>
     <li>When a domain module is integrated into a document type shell, the base domain element can
      be omitted from the domain extension group or parameter entity. In such a case, there is no
      separate constraint declaration, because the content model is configured directly in the
      document type shell.</li>
-    <li>The constrained content model for an element must be <ph rev="review-2">at least as
-      restrictive</ph> as the unconstrained content model for the element.</li>
+    <li rev="targeted-review">The content model for a constrained element must be <ph rev="review-2"
+      >at least as restrictive</ph> as the unconstrained content model for the element.
+     <!--[Eberlein: 12 January 2015]: For example, a constraint for <xmlelement>note</xmlelement> might restrict the values for <xmlatt>type</xmlatt> but leave the content model unchanged.--></li>
     <li>The content model and attributes of an element can be constrained by only one constraint
      module. If two constraint modules exist that constrain the content model or attributes for a
-     specific element, a new constraint module must be created that reflects the aggregation of the
-     two original constraints.</li>
-    <li>The extension element types that are provided by a domain module can be constrained by only
-     one constraint module.</li>
+     specific element, <ph rev="targeted-review">those two modules must be replaced with a new
+      constraint module that reflects the aggregation of the two original constraint
+     modules.</ph></li>
+    <li rev="targeted-review">A domain module can be constrained by only one constraint module. This
+     means that all restrictions for the extension elements that are defined in the domain  must be
+     contained within that one constraint module.</li>
     <li>Each constraint module may only constrain elements from one vocabulary module. This rule
      maintains granularity of reuse at the module level.</li>
     <li>Constraint modules that restrict different elements from within the same vocabulary module
