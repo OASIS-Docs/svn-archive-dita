@@ -17,59 +17,53 @@
                <xmlelement>topicref</xmlelement> element.</p><dl>
             <dlentry>
                <dt id="chunking-select-topic">Selecting topics</dt>
-               <dd>These values describe what portion of a target document is referenced. Such
-                  tokens are only useful when addressing a document that is made up of multiple
-                  topics. These values are ignored when the element on which they are specified does
-                  not reference a topic. Recognized values include:<ul
+               <dd>When addressing a document that contains multiple topics, these values determine
+                  which topics are selected. These values are ignored when the element on which they
+                  are specified does not reference a topic. The defined values are:<ul
                      id="ul_a54387c0-37ce-4321-9214-89228cacbf2e">
-                     <li><b><codeph>select-topic</codeph></b>: The "select-topic" token is used to
-                        select an individual topic without any ancestors, descendents, or peers from
-                        within the same document.</li>
-                     <li><b><codeph>select-document</codeph></b>: The "select-document" token is
-                        used to select all topics in the target
-                        document.<!--1.2 language: "to select the target topic together with all ancestors, descendents, and peers". Jarno pointed out that technically this leaves out descendants of peers, and suggested the simpler language.--></li>
-                     <li><b><codeph>select-branch</codeph></b>: The "select-branch" token is used to
-                        select the target topic together with its descendents.</li>
+                     <li><b><codeph>select-topic</codeph></b>: Selects an individual topic without
+                        any ancestors, descendents, or peers from within the same document.</li>
+                     <li><b><codeph>select-document</codeph></b>: Selects all topics in the target
+                        document.</li>
+                     <li><b><codeph>select-branch</codeph></b>: Selects the target topic together
+                        with its descendent topics.</li>
                   </ul></dd>
             </dlentry>
             <dlentry>
                <dt id="chunking-policy">Policies for splitting or combining documents</dt>
-               <dd>Two tokens are defined for setting chunking policies. Each token applies only to
-                  the current <xmlelement>topicref</xmlelement> or <xmlelement>topicref</xmlelement>
-                  specialization, except when used on the <xmlelement>map</xmlelement> element, in
-                  which case the value establishes a policy for the entire map.<ul
+               <dd rev="review-2">The chunking policy tokens determine how source topics are chunked
+                  to produce different output chunks, for output formats where that makes sense.
+                  When specified on a <xmlelement>map</xmlelement> element, the policy becomes the
+                  default policy for all topic references. When specified on a topic reference, the
+                  policy applies only to that <xmlelement>topicref</xmlelement> and not to any
+                  descendant <xmlelement>topicref</xmlelement> elements.<ul
                      id="ul_32c4e9a4-a3ed-4338-9ffb-d3a2d52fa563">
-                     <li><b><codeph>by-topic</codeph></b>: The "by-topic" token establishes a policy
-                        for the current <xmlelement>topicref</xmlelement> (or
-                           <xmlelement>topicref</xmlelement> specialization) where a separate output
-                        chunk is produced for each of the selected topics. </li>
-                     <li><b><codeph>by-document</codeph></b>: The "by-document" token establishes a
-                        policy for the current <xmlelement>topicref</xmlelement> (or
-                           <xmlelement>topicref</xmlelement> specialization) where a single output
-                        chunk is produced for the referenced topic or topics. </li>
+                     <li><b><codeph>by-topic</codeph></b>: A separate output chunk is produced for
+                        each of the selected topics. In particular, topics that are part of
+                        multi-topic documents are processed as though they are the root topics
+                        within a separate XML document.</li>
+                     <li><b><codeph>by-document</codeph></b>: A single output chunk is produced for
+                        the referenced topic or topics, as though the selected topics were all
+                        children of the same document.</li>
                   </ul></dd>
             </dlentry>
             <dlentry>
                <dt id="chunking-rendering">Rendering the selection</dt>
                <dd>The following tokens affect how the chunk values impact rendering of the map or
                      topics.<ul id="ul_5fc069d4-ac12-4ab1-9d55-bedca81b8daf">
-                     <li><b><codeph>to-content</codeph></b>: The "to-content" token indicates that
-                        the selection should be rendered as a new chunk of content. <ul
-                           id="ul_9308eb24-c3e3-4add-9f54-5f0aefd08b6e">
-                           <li>When specified on a <xmlelement>topicref</xmlelement> or
-                                 <xmlelement>topicref</xmlelement> specialization, this means that
-                              the topics selected by this <xmlelement>topicref</xmlelement> and its
-                              children will be rendered as a single chunk of content.</li>
+                     <li><b><codeph>to-content</codeph></b>: The selection should be rendered as a
+                        new chunk of content. <ul id="ul_9308eb24-c3e3-4add-9f54-5f0aefd08b6e">
+                           <li>When specified on a <xmlelement>topicref</xmlelement>, this means
+                              that the topics selected by this <xmlelement>topicref</xmlelement> and
+                              its children will be rendered as a single chunk of content.</li>
                            <li>When specified on the <xmlelement>map</xmlelement> element, this
                               indicates that the contents of all topics referenced by the map are to
                               be rendered as a single document.</li>
-                           <li>When specified on a <xmlelement>topicref</xmlelement> or
-                                 <xmlelement>topicref</xmlelement> specialization that contains a
+                           <li>When specified on a <xmlelement>topicref</xmlelement> that contains a
                               title but no target, this indicates that processors <term
-                                 outputclass="RFC-2119" rev="terminology">MUST</term>
-                              generate a title-only topic in the rendered result, along with any
-                              topics referenced by child <xmlelement>topicref</xmlelement> elements
-                              (and <xmlelement>topicref</xmlelement> specializations) of this
+                                 outputclass="RFC-2119" rev="terminology">MUST</term> generate a
+                              title-only topic in the rendered result, along with any topics
+                              referenced by child <xmlelement>topicref</xmlelement> elements of this
                                  <xmlelement>topicref</xmlelement>. The rendition address of the
                               generated topic is determined as defined for the
                                  <xmlatt>copy-to</xmlatt> attribute. If the <xmlatt>copy-to</xmlatt>
@@ -87,7 +81,7 @@
                            <ph
                               conref="../../common/conref-attribute.dita#conref-attribute/deprecated-attr"
                            /></b>: The "to-navigation" token is deprecated in DITA 1.3. In earlier
-                        releases, the "to-navigation" token indicate that a new chunk of navigation
+                        releases, the "to-navigation" token indicates that a new chunk of navigation
                         should be used to render the current selection (such as an individual Table
                         of Contents or related links). When specified on the
                            <xmlelement>map</xmlelement> element, this token indicates that the map
@@ -110,20 +104,38 @@
             policy for an entire map may be established by setting the <xmlatt>chunk</xmlatt>
             attribute on the <xmlelement>map</xmlelement> element, which will apply to any
                <xmlelement>topicref</xmlelement> that does not specify its own by-xxx
-            policy.</p><p>When no <xmlatt>chunk</xmlatt> attribute values are given, chunking
-            behavior is implementation dependent. When variations of this sort are not desired, a
-            default for a specific map can be established by including a <xmlatt>chunk</xmlatt>
-            attribute value on the <xmlelement>map</xmlelement> element. </p><sectiondiv
-            id="chunk-resource-naming">
-            <p>When creating new documents via chunk processing, the storage object name or
-               identifier (if relevant) is determined as follows:</p>
+            policy.</p><p>When no <xmlatt>chunk</xmlatt> attribute values are specified or
+            defaulted, chunking behavior is implementation dependent. When variations of this sort
+            are not desired, a default for a specific map can be established by including a
+               <xmlatt>chunk</xmlatt> attribute value on the <xmlelement>map</xmlelement> element.
+            </p><sectiondiv id="chunk-resource-naming">
+            <p>When chunk processing results in new documents, the resource name or identifier for
+               the new document (if relevant) is determined as follows:</p>
             <ol id="chunk-resource-naming-steps">
                <li>If an entire map is used to generate a single chunk (by placing to-content on the
                      <xmlelement>map</xmlelement> element), the resource name <term
                      outputclass="RFC-2119" rev="terminology">SHOULD</term> be taken from the
                   resource name of the map.</li>
-               <li>If the <xmlatt>copy-to</xmlatt> attribute is specified, the resource name is
-                  taken from the <xmlatt>copy-to</xmlatt> attribute.</li>
+               <li>If the <xmlatt>copy-to</xmlatt> attribute is specified, the resource name <term
+                     outputclass="RFC-2119" rev="terminology">MUST</term> taken from the
+                     <xmlatt>copy-to</xmlatt> attribute.<draft-comment author="robander"
+                     time="January 16 2015">
+                     <p>In Review 2, Eliot suggested adding a new rule as #3:<lq>If the @copy-to
+                           attribute is not specified and one or more keys are specified on the
+                           topicref, the resource name SHOULD be constructed using one of the keys.
+                           Processors MAY provide different options for choosing among multiple
+                           keys, with selection of the first key in the @keys value suggested as the
+                           default behavior. When the topic reference is within a named key scope,
+                           processors MAY use the fully-qualified key name or any intermediate
+                           qualificatied name as appropriate. For example, the organization of the
+                           source files may be such than an unqualified key will be unique within
+                           the current directory or an output processor may require that all
+                           resource filenames be globally unique. </lq></p>
+                     <p>This suggestion has been referred to the TC for discussion. Chris Nitchie
+                        agrees but suggests we may be able to get away with just the first sentence;
+                        I agree with that assessment, but will not add the new text until TC signs
+                        off.</p>
+                  </draft-comment></li>
                <li>If <xmlatt>copy-to</xmlatt> is not specified and the by-topic policy is in
                   effect, the resource name <term outputclass="RFC-2119" rev="terminology"
                      >SHOULD</term> be taken from the <xmlatt>id</xmlatt> attribute of the
