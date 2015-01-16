@@ -1,16 +1,45 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE concept PUBLIC "-//OASIS//DTD DITA Concept//EN" "concept.dtd">
-<concept id="usage-of-conditional-processing-attributes">
- <title>Examples of how conditional processing attributes are used</title>
- <shortdesc/>
- <conbody>
-  <p>Each conditional processing attribute takes zero or more space-delimited string values <ph
-        rev="DITA1.3 proposal-13056">or grouped values</ph>. For example, you can use the
-        <xmlatt>product</xmlatt> attribute to identify that an element applies to two particular
-      products. </p>
-  <fig id="basic-DITA-source">
-   <title>DITA source that uses <xmlatt>product</xmlatt> attribute</title>
-   <codeblock>
+<concept id="usage-of-conditional-processing-attributes" rev="review-2">
+  <title>Using conditional processing values and groups</title>
+  <shortdesc>Conditional processing attributes classify elements with metadata specified as
+    space-delimited string values <ph rev="DITA1.3 proposal-13056">or grouped
+    values.</ph></shortdesc>
+  <conbody>
+    <p>For example, the <xmlatt>product</xmlatt> attribute can be used to identify that an element
+      applies to two particular products. <ph rev="DITA1.3 proposal-13056">Grouped values can be
+        used to identify that an element applies to distinct categories of products.</ph></p>
+    <p rev="DITA1.3 proposal-13056">Groups can be defined on <xmlatt>audience</xmlatt>,
+        <xmlatt>product</xmlatt>, <xmlatt>platform</xmlatt>, or <xmlatt>otherprops</xmlatt>. This is
+      intended to provide subcategories for an attribute. The following rules apply when creating
+      grouped values.</p>
+    <ul rev="DITA1.3 proposal-13056">
+      <li>Groups consist of a name immediately followed by a parenthetical group of one or more
+        space-delimited string values. For example, <codeph>"groupName(valueOne
+        valueTwo)"</codeph>.</li>
+      <li>Groups cannot be nested.</li>
+      <li>If both grouped values and ungrouped values are found in a single attribute, the ungrouped
+        values must be treated as a single group. The following values for the
+          <xmlatt>product</xmlatt> attribute are equivalent:
+        <codeblock>product="a database(dbA dbB) b appserver(mySERVER) c"
+product="product(a b c) database(dbA dbB) appserver(mySERVER)"</codeblock></li>
+      <li>If two groups with the same name are found in a single attribute, they should be treated
+        as if all values are specified in the same group. The following values for the
+          <xmlatt>otherprops</xmlatt> attribute are
+        equivalent:<codeblock>otherprops="groupA(a b) groupA(c) groupZ(APPNAME)"
+otherprops="groupA(a b c) groupZ(APPNAME)"</codeblock></li>
+    </ul>
+    <note>While the grouped values  reuse the generalized attribute syntax found in <xref
+        href="attributegeneralize.dita#attributegeneralize" format="dita"/>, the
+        <xmlatt>audience</xmlatt>, <xmlatt>product</xmlatt>, <xmlatt>platform</xmlatt>, and
+        <xmlatt>otherprops</xmlatt> attributes cannot be specialized or generalized.</note>
+    <example id="example">
+      <title>Example: simple product values</title>
+      <p>In the following example, the first configuration option applies only to the "extendedprod"
+        product, while the second option applies to both "extendedprod" and to "baseprod".</p>
+      <fig id="basic-DITA-source">
+        <title>DITA source that uses <xmlatt>product</xmlatt> attribute</title>
+        <codeblock>
 &lt;p>Set the configuration options:
     &lt;ul>
         &lt;li product="extendedprod">Set foo to bar&lt;/li>
@@ -20,33 +49,23 @@
     &lt;/ul>
 &lt;/p>
 </codeblock>
-  </fig>
-  <p rev="DITA1.3 proposal-13056">Groups can be defined on <xmlatt>audience</xmlatt>,
-        <xmlatt>product</xmlatt>, <xmlatt>platform</xmlatt>, or <xmlatt>otherprops</xmlatt> using
-      the generalized attribute syntax found in <xref
-        href="attributegeneralize.dita#attributegeneralize" format="dita"/>. This is intended to
-      provide subcategories of the attribute; for example, the following could be used to indicate
-      that a step applies to one application server and two databases. Each group consists of one or
-      more space-delimited string values; groups cannot be nested.</p>
-  <fig id="groupsample" rev="DITA1.3 proposal-13056">
-   <title>Grouped values in the <xmlatt>product</xmlatt> attribute</title>
-   <codeblock id="groupcodesample">&lt;steps>
+      </fig>
+    </example>
+    <example id="groupexample">
+      <title>Example: grouped values on an attribute</title>
+      <p>The following example indicates that a step applies to one application server and two
+        databases. Each group consists of one or more space-delimited string values; groups cannot
+        be nested.</p>
+      <fig id="groupsample" rev="DITA1.3 proposal-13056">
+        <title>Grouped values in the <xmlatt>product</xmlatt> attribute</title>
+        <codeblock id="groupcodesample">&lt;steps>
   &lt;step>&lt;cmd>Common step&lt;/cmd>&lt;/step>
   &lt;step product="appserver(mySERVER) database(ABC dbOtherName)">
     &lt;cmd>Do something special for databases ABC or OtherName when installing on mySERVER&lt;/cmd>
   &lt;/step>
   &lt;!-- additional steps -->
 &lt;/steps></codeblock>
-  </fig>
-  <p rev="DITA1.3 proposal-13056">If both grouped values and ungrouped values are found in a single
-   attribute, the ungrouped values must be treated as a single group. The following values for the
-    <xmlatt>product</xmlatt> attribute are equivalent:
-   <codeblock>product="a database(dbA dbB) b appserver(mySERVER) c"
-product="product(a b c) database(dbA dbB) appserver(mySERVER)"</codeblock></p>
-  <p rev="DITA1.3 proposal-13056">If two groups with the same name are found in a single attribute,
-      they should be treated as if all values are specified in the same group. The following values
-      for the <xmlatt>otherprops</xmlatt> attribute are
-      equivalent:<codeblock>otherprops="groupA(a b) groupA(c) groupZ(APPNAME)"
-otherprops="groupA(a b c) groupZ(APPNAME)"</codeblock></p>
- </conbody>
+      </fig>
+    </example>
+  </conbody>
 </concept>

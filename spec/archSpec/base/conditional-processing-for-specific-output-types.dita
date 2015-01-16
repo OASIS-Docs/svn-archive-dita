@@ -1,21 +1,50 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE concept PUBLIC "-//OASIS//DTD DITA Concept//EN" "concept.dtd">
 <concept id="printing">
- <title>Conditional processing for specific output formats</title>
- <shortdesc>By default, the content of most elements is included in all output media. The DITA map
-  provides a means to suppress element content from appearing in print-oriented media, or from
-  appearing in non-print-oriented media, such as HTML.</shortdesc>
+ <title>Conditional processing to generate distinct deliverable types</title>
+ <shortdesc rev="review-2">By default, the content of most elements is included in all output media.
+  Within maps and topics, elements can specify the delivery targets to which they apply.</shortdesc>
  <conbody>
-  <draft-comment author="Kristen Eberlein" time="3 April 2014" disposition="open">This topic needs
-   reworking to reflect the fact that <xmlatt>deliveryTarget</xmlatt> works on elements in topics,
-   while <xmlatt>print</xmlatt> works only on map elements.</draft-comment>
-  <p>Authors can specify whether individual topics or groups of topics referenced in a DITA map
-   should be included for processing to print-oriented outputs such as PDF. Each
-    <xmlelement>map</xmlelement> and <xmlelement>topicref</xmlelement> element supports the
-    <xmlatt>print</xmlatt> and <xmlatt>deliveryTarget</xmlatt> attributes.</p>
-  <note conref="../../common/conref_file.dita#reuse_file/deprecated-print-attribute"/>
-  <section>
+  <p rev="review-2">Within maps, topic references can use the <xmlatt>deliveryTarget</xmlatt>
+   attribute to indicate the delivery targets to which they apply. The map or topic references can
+   also use the deprecated <xmlatt>print</xmlatt> attribute to indicate that they are or are not
+   applicable to print deliverables. </p>
+  <p rev="review-2">Within topics, most elements can use the <xmlatt>deliveryTarget</xmlatt>
+   attribute to indicate the delivery targets to which they apply.</p>
+  <p>If a referenced topic should be excluded from all output formats, set the
+    <xmlatt>processing-role</xmlatt> attribute to "resource-only" instead of using the
+    <xmlatt>deliveryTarget</xmlatt> or <xmlatt>print</xmlatt> attribute. Content within that topic
+   can still be referenced for display in other locations.</p>
+  <section id="deliveryTarget">
+   <title><xmlatt>deliveryTarget</xmlatt> attribute</title>
+   <dl>
+    <dlentry conref="../../common/conref_file.dita#reuse_file/deliveryTarget">
+     <dt/>
+     <dd/>
+    </dlentry>
+   </dl>
+   <p rev="review-2">The <xmlatt>deliveryTarget</xmlatt> attribute is processed the same way as any
+    other conditional processing attribute. For example, the element <codeph>&lt;topicref
+     deliveryTarget="html5 epub" href="example.dita"/></codeph> uses two values for
+     <xmlatt>deliveryTarget</xmlatt>. A conditional processing profile can then set rules for
+     <xmlatt>deliveryTarget</xmlatt> that determine whether the topic
+     <filepath>example.dita</filepath> is included or excluded when the map is rendered as HTML5 or
+    EPUB.</p>
+   <draft-comment author="Kristen Eberlein" time="3 April 2014" disposition="informational">
+    <p>The following is from comments in review #1:</p>
+    <p>Jarno Elovirta: "The @deliveryTarget is intended to replace @print. Does @deliveryTarget
+     allow the value " -dita-use-conref-target" like @print does?"</p>
+    <p>Robert Anderson: "It is allowed on any CDATA attribute, but only really useful on elements
+     with an ennumerated attribute (and even then, mostly only when the attribute is required). My
+     understanding is that this attribute is CDATA to allow for expansion to new delivery
+     targets."</p>
+   </draft-comment>
+  </section>
+  <section id="print">
    <title><xmlatt>print</xmlatt> attribute</title>
+   <note rev="review-2">Beginning with DITA 1.3, the <xmlatt>print</xmlatt> attribute is deprecated.
+    It is replaced with the <xmlatt>deliveryTarget</xmlatt> conditional processing attribute
+    described above.</note>
    <p>The <xmlatt>print</xmlatt> attribute supports the following enumerated values, each of which
     control the way that print-oriented processors handle the inclusion or exclusion of topics or
     groups of topics.</p>
@@ -50,7 +79,7 @@
      <stentry>printonly</stentry>
      <stentry><codeph>&lt;topicref href="foo.dita" print="printonly"></codeph></stentry>
      <stentry>
-      <p>Topics  are <b>included</b> in output. </p>
+      <p>Topics are <b>included</b> in output. </p>
      </stentry>
      <stentry>
       <p>Topics are <b>excluded</b> from the output. </p>
@@ -88,33 +117,7 @@
     is specified in a map that references the map element, the <xmlatt>print</xmlatt> value cascades
     to the referenced map. If the <xmlatt>print</xmlatt> value is not specified on the referencing
     map, a default of "yes" is assumed.</note>
-   <p>Use <codeph>print="printonly"</codeph> to identify transitional topics that you want included
-    only in highly contextual or linear print-oriented output.</p>
-   <p>If the referenced topic should be excluded from all output formats, set the
-     <xmlatt>processing-role</xmlatt> attribute to "resource-only" instead of using the
-     <xmlatt>print</xmlatt> attribute. Content within that topic can still be referenced for display
-    in other locations.</p>
-  </section>
-  <section>
-   <title><xmlatt>deliveryTarget</xmlatt> attribute</title>
-   <dl>
-    <dlentry conref="../../common/conref_file.dita#reuse_file/deliveryTarget">
-     <dt/>
-     <dd/>
-    </dlentry>
-   </dl>
-   <draft-comment author="Kristen Eberlein" time="2 February 2014" disposition="open">Content
-    parallel to that in the preceding section needed here. I added a definition list with a conref
-    to remind us what we currently use elsewhere.</draft-comment>
-   <draft-comment author="Kristen Eberlein" time="3 April 2014" disposition="informational">
-    <p>The following is from comments in review #1:</p>
-    <p>Jarno Elovirta: "The @deliveryTarget is intended to replace @print. Does @deliveryTarget
-     allow the value " -dita-use-conref-target" like @print does?"</p>
-    <p>Robert Anderson: "It is allowed on any CDATA element, but only really useful on elements with
-     an ennumerated attribute (and even then, mostly only when the attribute is required). My
-     understanding is that this attribute is CDATA to allow for expansion to new delivery
-     targets."</p>
-   </draft-comment>
+   <!--<p>Use <codeph>print="printonly"</codeph> to identify transitional topics that you want included only in highly contextual or linear print-oriented output.</p>-->
   </section>
   <!--<section><title>Content removed</title> <p>The generation or non-generation of print and other forms of output also can be affected through the use of other navigation-related attributes, such as <xmlatt>toc</xmlatt> and <xmlatt>processing-role</xmlatt>.</p></section>-->
  </conbody>

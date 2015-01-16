@@ -2,24 +2,34 @@
 <!DOCTYPE concept PUBLIC "-//OASIS//DTD DITA Concept//EN" "concept.dtd">
 <concept id="evaluating-conditional-processing-attributes">
  <title>Evaluating conditional processing attributes</title>
- <shortdesc/>
+ <shortdesc>At processing time, a conditional processing profile can be used to specify profiling
+    attribute values that determine whether an element with those values is included, excluded, or
+    flagged. </shortdesc>
  <conbody>
     <draft-comment author="robander" time="21 April 2014" disposition="open">Would like to add a
       shortdesc. Also: Deb Bissantz in review1 suggested we may want to rethink or define the term
       "evaluate", given that it is not used much outside of the title.</draft-comment>
-  <p>At processing time, a conditional processing profile can be used to specify values that you
-      want to include, exclude, or flag. </p>
   <p>For example, a publisher might want to flag information that applies to administrators, and to
-      exclude information that applies to the extended product. The following conditional processing
-      profile could work in conjunction with the DITA source in <xref
-        href="usage-of-conditional-processing-attributes.dita#usage-of-conditional-processing-attributes/basic-DITA-source"
-        format="dita"/> to accomplish
-      that:<codeblock>&lt;val>
+      exclude information that applies to the extended product. Consider the following DITA source
+      fragment and conditional processing
+      profile:<codeblock>DITA source fragment:
+&lt;p audience="administrator">Set the configuration options:
+    &lt;ul>
+        &lt;li product="extendedprod">Set foo to bar&lt;/li>
+        &lt;li product="basicprod extendedprod">Set your blink rate&lt;/li>
+        &lt;li>Do some other stuff&lt;/li>
+        &lt;li>Do a special thing for Linux&lt;/li>
+    &lt;/ul>
+&lt;/p>
+
+DITAVAL conditional processing profile:
+&lt;val>
   &lt;prop att="audience" val="administrator" action="flag">
     &lt;startflag>&lt;alt-text>ADMIN&lt;/alt-text>&lt;/startflag>
   &lt;/prop>
   &lt;prop att="product" val="extendedprod" action="exclude"/>
-&lt;/val></codeblock></p>
+&lt;/val>
+</codeblock></p>
   <p>At output time, the paragraph is flagged, and the first list item is excluded (since it applies
    to extendedprod). The second list item is still included; even though it does apply to
    extendedprod, it also applies to basicprod, which was not excluded.</p>
@@ -46,13 +56,14 @@
       productGroupname. Alternatively, DITAVAL rules can be specified based on the attribute name
       rather than the group name.</p>
   <p rev="DITA1.3 proposal-13056">If the same group name is used in different attributes, a complex
-   scenario could be created where different defaults are specified for different attributes, with
-   no rule set for a group or individual value. In this case a value might end up evaluating
-   differently in the different attributes. For example, a DITAVAL can set a default of "exclude"
-   for <xmlatt>platform</xmlatt> and a default of "include" for <xmlatt>product</xmlatt>. If no
-   rules are specified for group oddgroup(), or for the value <codeph>oddgroup="edgecase"</codeph>,
-   the attribute <codeph>platform="oddgroup(edgecase)"</codeph> will evaluate to "exclude" while
-    <codeph>product="oddgroup(edgecase)"</codeph> will resolve to "include".</p>
+      scenario could be created where different defaults are specified for different attributes,
+      with no rule set for a group or individual value. In this case a value might end up evaluating
+      differently in the different attributes. For example, a DITAVAL can set a default of "exclude"
+      for <xmlatt>platform</xmlatt> and a default of "include" for <xmlatt>product</xmlatt>. If no
+      rules are specified for group <codeph>oddgroup()</codeph>, or for the value
+        <codeph>oddgroup="edgecase"</codeph>, the attribute
+        <codeph>platform="oddgroup(edgecase)"</codeph> will evaluate to "exclude" while
+        <codeph>product="oddgroup(edgecase)"</codeph> will resolve to "include".</p>
   <draft-comment author="Kristen Eberlein" time="8 February 2014" disposition="open">We need to
       clarify the wording here. "Might end up evaluating"?</draft-comment>
  </conbody>
