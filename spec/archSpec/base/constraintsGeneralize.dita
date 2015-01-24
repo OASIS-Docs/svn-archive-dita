@@ -55,8 +55,9 @@
                                    referencing document qualifies the common module with a subset of
                                    the constraints in the referenced document.</li>
                      </ul>
-                     <p>Some examples:</p>
-                     <simpletable>
+                     <p rev="targeted-review">The following table contains examples of conref
+                            pull.</p>
+                     <simpletable rev="targeted-review">
                             <sthead>
                                    <stentry>Referencing</stentry>
                                    <stentry>Referenced</stentry>
@@ -65,58 +66,57 @@
                             <strow>
                                    <stentry><codeph>(topic)</codeph></stentry>
                                    <stentry><codeph>(topic shortdescReq-c)</codeph></stentry>
-                                   <stentry><b>Allowed</b> - content model of referenced topic is
-                                          more constrained</stentry>
+                                   <stentry><b>Allowed</b>; the content model of the referenced
+                                          topic is more constrained than the referencing
+                                          topic.</stentry>
+                            </strow>
+                            <strow>
+                                   <stentry><codeph>s(topic shortdescReq-c)</codeph></stentry>
+                                   <stentry><codeph>(topic)</codeph></stentry>
+                                   <stentry><b>Prevented</b>; the constraint is specified as a
+                                          strong constraint, and the content model of the referenced
+                                          topic is less constrained than the referencing
+                                          topic.</stentry>
                             </strow>
                             <strow>
                                    <stentry><codeph>(topic shortdescReq-c)</codeph></stentry>
                                    <stentry><codeph>(topic)</codeph></stentry>
-                                   <stentry><b>Prevented</b> - content model of referenced topic is
-                                          less constrained</stentry>
+                                   <stentry><b>Allowed</b>; although the content model of referenced
+                                          topic is less constrained than the referencing topic, this
+                                          is a weak constraint and so permitted..</stentry>
+                            </strow>
+                          
+                     </simpletable>
+                     <p rev="targeted-review">The following table contains examples of conref
+                            push</p>
+                     <simpletable rev="targeted-review">
+                            <sthead>
+                                   <stentry>Referencing</stentry>
+                                   <stentry>Referenced</stentry>
+                                   <stentry>Resolution</stentry>
+                            </sthead>
+                            <strow>
+                                   <stentry><codeph>(topic)</codeph></stentry>
+                                   <stentry><codeph>(topic shortdescReq-c)</codeph></stentry>
+                                   <stentry><b>Allowed</b>; although the content model of the
+                                          referenced topic is more constrained than the referencing
+                                          topic, this is a weak constraint and so
+                                          permitted.</stentry>
                             </strow>
                             <strow>
-                                   <stentry><codeph>(topic hi-d)</codeph></stentry>
-                                   <stentry><codeph>(topic hi-d basicHighlight-c)</codeph></stentry>
-                                   <stentry><b>Allowed</b> - domain extension list of referenced
-                                          document type shell is more constrained</stentry>
+                                   <stentry><codeph>(topic)</codeph></stentry>
+                                   <stentry><codeph>s(topic shortdescReq-c)</codeph></stentry>
+                                   <stentry><b>Prevented</b>; the constraint is specified as a
+                                          strong constraint, and the content model of the referenced
+                                          topic is more constrained than the referencing
+                                          topic.</stentry>
                             </strow>
                             <strow>
-                                   <stentry><codeph>(topic hi-d basicHighlight-c)</codeph></stentry>
-                                   <stentry><codeph>(topic hi-d)</codeph></stentry>
-                                   <stentry><b>Prevented</b> - domain extension list of referenced
-                                          document type shell is less constrained.</stentry>
-                            </strow>
-                            <strow>
-                                   <stentry><codeph>(topic hi-d)</codeph></stentry>
-                                   <stentry><codeph>(topic noBasePhrase-c) (topic
-                                          hi-d)</codeph></stentry>
-                                   <stentry><b>Allowed</b> - referencing document type shell doesn't
-                                          replace base element with domain extensions.</stentry>
-                            </strow>
-                            <strow>
-                                   <stentry><codeph>(topic noBasePhrase-c) (topic
-                                          hi-d)</codeph></stentry>
-                                   <stentry><codeph>(topic hi-d)</codeph></stentry>
-                                   <stentry><b>Prevented</b> - referencing document type shell does
-                                          replace base element with domain extensions.</stentry>
-                            </strow>
-                            <strow>
-                                   <stentry><codeph>(topic task) (topic hi-d
-                                                 basicHighlight-c)</codeph></stentry>
-                                   <stentry><codeph>(topic simpleSection-c task
-                                                 simpleTaskSection-c)</codeph></stentry>
-                                   <stentry><b>Allowed</b> - referencing shell has a subset of the
-                                          constraints of the referenced shell on the common
-                                          vocabulary modules.</stentry>
-                            </strow>
-                            <strow>
-                                   <stentry><codeph>(topic shortdescReq-c task shortdescTaskReq-c)
-                                                 (topic hi-d basicHighlight-c)</codeph></stentry>
-                                   <stentry><codeph>(topic simpleSection-c task
-                                                 simpleTaskSection-c)</codeph></stentry>
-                                   <stentry><b>Prevented</b> - referencing shell has constraints on
-                                          common vocabulary modules that aren't in the referenced
-                                          shell.</stentry>
+                                   <stentry><codeph>(topic shortdescReq-c)</codeph></stentry>
+                                   <stentry><codeph>(topic)</codeph></stentry>
+                                   <stentry><b>Allowed</b>; the content model of the referencing
+                                          topic is more constrained than the referenced
+                                          topic.</stentry>
                             </strow>
                      </simpletable>
               </section>

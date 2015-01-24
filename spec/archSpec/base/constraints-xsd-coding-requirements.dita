@@ -61,12 +61,12 @@
     </section>
     <example>
       <title>Example: Structural constraint module</title>
-      <p>The following code sample shows how the <xmlelement>topic</xmlelement> element can be
-        constrained to disallow the <xmlelement>body</xmlelement> element. This
-          <xmlelement>xs:redefine</xmlelement> element would be placed in a file named <filepath
-          rev="review-2">noBodyTopicConstraints.xsd</filepath>.</p>
-      <codeblock>...
-&lt;xs:redefine schemaLocation="urn:oasis:names:tc:dita:xsd:topicMod.xsd:1.2">
+      <p>The following code <ph rev="targeted-review">fragment</ph> shows how the
+          <xmlelement>topic</xmlelement> element can be constrained to disallow the
+          <xmlelement>body</xmlelement> element. This <xmlelement>xs:redefine</xmlelement> element
+        would be placed in a file named <filepath rev="review-2"
+          >noBodyTopicConstraints.xsd</filepath>.</p>
+      <codeblock>&lt;xs:redefine schemaLocation="urn:oasis:names:tc:dita:xsd:topicMod.xsd:1.2">
   &lt;xs:group name="topic.content">
     &lt;xs:sequence>
       &lt;xs:sequence>
@@ -84,8 +84,7 @@
       &lt;/xs:sequence>
     &lt;/xs:sequence>
   &lt;/xs:group>
-&lt;/xs:redefine>
-...</codeblock>
+&lt;/xs:redefine></codeblock>
     </example>
     <section>
       <title>Requirements for domain constraint modules</title>
@@ -101,18 +100,16 @@
     </section>
     <example>
       <title>Example: Domain constraint module</title>
-      <p>The following code sample shows how the highlighting domain can be constrained to limit the
-        elements that are available in the domain to only <xmlelement>b</xmlelement> and
-          <xmlelement>i</xmlelement>. These declarations would be placed in a file named
-          <filepath>basicHighlightConstraint.xsd</filepath>.</p>
-      <codeblock><![CDATA[...
-<xs:group name="basicHighlight-c-ph">
+      <p>The following code <ph rev="targeted-review">fragment</ph> shows how the highlighting
+        domain can be constrained to limit the elements that are available in the domain to only
+          <xmlelement>b</xmlelement> and <xmlelement>i</xmlelement>. These declarations would be
+        placed in a file named <filepath>basicHighlightConstraint.xsd</filepath>.</p>
+      <codeblock><![CDATA[<xs:group name="basicHighlight-c-ph">
   <xs:choice>
     <xs:element ref="b"/>
     <xs:element ref="i"/>
   </xs:choice>
-</xs:group>
-...]]></codeblock>
+</xs:group>]]></codeblock>
     </example>
     <section>
       <title>Integrating constraint modules into document type shells </title>
@@ -140,7 +137,7 @@
       </draft-comment>
       <codeblock><![CDATA[
 <xs:include schemaLocation="basicHighlightConstraint.xsd"/>
-...
+<!--...-->
 <xs:redefine schemaLocation="commonElementGrp.xsd">
   <xs:group name="ph">
     <!-- drop base <ph> as well as apply basic subset of highlight domain -->
@@ -148,7 +145,7 @@
       <xs:group ref="basicHighlight-c-ph"/>
     </xs:choice>
   </xs:group>
-  ...
+  <!--...-->
 </xs:redefine>
 
 <xs:redefine schemaLocation="strictTopicConstraint.xsd">
@@ -162,13 +159,13 @@
             default="(topic noBasePhrase-c)
                      (topic strictTopic-c)
                      (topic strictTopic-c hi-d basicHighlight-c)"/>
-        ...
+        <!--...-->
       </xs:extension>
     </xs:complexContent>
   </xs:complexType>
-  ...
+  <!--...-->
 </xs:redefine>
-...]]></codeblock>
+<!--...-->]]></codeblock>
     </example>
   </conbody>
 </concept>
