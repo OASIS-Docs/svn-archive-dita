@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE concept PUBLIC "-//OASIS//DTD DITA Concept//EN" "concept.dtd">
+<concept id="concept_ofy_pmz_vq">
+ <title>Weak and strong constraints</title>
+ <shortdesc>Constraints can be classified into two categories: Weak and strong. This classification
+  determines whether processors check and enforce validity during <xmlatt>conref</xmlatt> or
+   <xmlatt>conkeyref</xmlatt> resolution.</shortdesc>
+ <prolog>
+  <metadata>
+   <keywords>
+    <indexterm>constraints<indexterm>compatibility checking</indexterm><indexterm>compatibility
+      enforcement</indexterm><indexterm>weak and strong</indexterm></indexterm>
+    <indexterm><xmlatt>domains</xmlatt> attribute<indexterm>constraint
+     compatibility</indexterm></indexterm>
+    <indexterm>processing expectations<indexterm>checking of constraint compatibility
+      checking</indexterm><indexterm>enforcing constraint compatibility</indexterm></indexterm>
+    <indexterm>strong constraints</indexterm>
+    <indexterm>weak constraints</indexterm>
+   </keywords>
+  </metadata>
+ </prolog>
+ <conbody>
+  <p>Processors <term outputclass="RFC-2119" rev="terminology">MAY</term> perform constraint
+   compatibility checking by examining the value of the <xmlatt>domains</xmlatt> attribute on the
+   root element of the document instances. If processors perform constraint compatibility checking,
+   they <term outputclass="RFC-2119" rev="terminology">SHOULD</term> enforce constraint
+   compatibility for strong constraints.</p>
+  <p>By default, constraints are weak unless one of the following is true:</p>
+  <ul>
+   <li>The constraint module explicitly designates that the constraint is a strong constraint. A
+    constraint can be designated as strong by prefixing the letter "s" to the domains attribute
+    contribution, for example, <codeph>"s(topic task strictTaskbody-c)"</codeph>.</li>
+   <li>The processor has been configured to treat constraints as strong.</li>
+  </ul>
+  <p>Processors <term outputclass="RFC-2119" rev="terminology">MAY</term> have an option for
+   configuring whether constraint compatibility is enforced for strong constraints.</p>
+ </conbody>
+</concept>
