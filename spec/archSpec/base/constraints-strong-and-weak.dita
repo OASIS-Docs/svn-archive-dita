@@ -3,8 +3,8 @@
 <concept id="concept_ofy_pmz_vq">
  <title>Weak and strong constraints</title>
  <shortdesc>Constraints can be classified into two categories: Weak and strong. This classification
-  determines whether processors check and enforce validity during <xmlatt>conref</xmlatt> or
-   <xmlatt>conkeyref</xmlatt> resolution.</shortdesc>
+    determines whether processors enforce strict compatibility during <xmlatt>conref</xmlatt> or
+      <xmlatt>conkeyref</xmlatt> resolution.</shortdesc>
  <prolog>
   <metadata>
    <keywords>
@@ -20,21 +20,32 @@
    </keywords>
   </metadata>
  </prolog>
- <conbody>
-    <p>Constraints are declared in the <xmlatt>domains</xmlatt> attribute on the root element of a
-      document instance. Any constraint declaration can designate a constraint as strong. Processors
-        <term outputclass="RFC-2119" rev="terminology">MAY</term> perform constraint compatibility
-      checking. If processors perform constraint compatibility checking, they <term
-        outputclass="RFC-2119" rev="terminology">SHOULD</term> enforce constraint compatibility for
-      strong constraints.</p>
-  <p>By default, constraints are weak unless one of the following is true:</p>
-  <ul>
-   <li>The constraint module explicitly designates that the constraint is a strong constraint. A
-    constraint can be designated as strong by prefixing the letter "s" to the domains attribute
-    contribution, for example, <codeph>"s(topic task strictTaskbody-c)"</codeph>.</li>
-   <li>The processor has been configured to treat all constraints as strong.</li>
-  </ul>
-  <p>Processors <term outputclass="RFC-2119" rev="terminology">MAY</term> have an option for
-      configuring whether all constraints are treated as strong constraints.</p>
- </conbody>
+  <conbody>
+    <dl>
+      <dlentry>
+        <dt>Strong constraints</dt>
+        <dd>Constraints for which processors enforce strict compatibility during
+            <xmlatt>conref</xmlatt> or <xmlatt>conkeyref</xmlatt> resolution.</dd>
+      </dlentry>
+      <dlentry>
+        <dt>Weak constraints</dt>
+        <dd>Constraints for which a processor does not enforce strict compatibility during
+            <xmlatt>conref</xmlatt> or <xmlatt>conkeyref</xmlatt> resolution.</dd>
+      </dlentry>
+    </dl>
+    <p>By default, constraints are weak unless they are explicitly designated as strong. </p>
+    <p>Any constraint declaration can designate a constraint as strong. A constraint can be
+      designated as strong by prefixing the letter "s" to the domains attribute contribution, for
+      example, <codeph>"s(topic task strictTaskbody-c)"</codeph>. Processors also can be configured
+      to treat all constraints as strong.</p>
+    <p>The following behavior is expected of processors:</p>
+    <ul>
+      <li>Processors <term outputclass="RFC-2119" rev="terminology">MAY</term> perform constraint
+        compatibility checking.</li>
+      <li>If processors perform constraint compatibility checking, they <term outputclass="RFC-2119"
+          rev="terminology">SHOULD</term> enforce strict compatibility for strong constraints.</li>
+      <li>Processors <term outputclass="RFC-2119" rev="terminology">MAY</term> have an option for
+        configuring whether all constraints are treated as strong constraints.</li>
+    </ul>
+  </conbody>
 </concept>
