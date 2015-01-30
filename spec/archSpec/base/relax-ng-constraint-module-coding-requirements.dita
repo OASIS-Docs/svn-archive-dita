@@ -32,21 +32,16 @@
    <p>Structural constraint modules have the following requirements:</p>
    <dl>
     <dlentry>
-     <dt>Names</dt>
-     <dd>Constraint modules <term outputclass="RFC-2119" rev="terminology">SHOULD</term> be named
-      using the following format:<codeblock><filepath><varname>qualifier</varname><varname>Tagname</varname>ConstraintMod.<varname>extension</varname></filepath></codeblock>where:<ul>
-       <li conref="../../common/conref_file.dita#reuse_file/qualifier-li"/>
-       <li conref="../../common/conref_file.dita#reuse_file/Tagname-li"/>
-       <li><varname>extension</varname> is either "rng" or "rnc".</li>
-      </ul></dd>
-     <dd outputclass="example">For example, the file name for the constraint that is applied to the
-      general task to create the strict task type is
-       <filepath>strictTaskbodyConstraintMod.rng</filepath>.</dd>
+     <dt>File names</dt>
+     <dd>
+      <p conref="../../common/conref_file.dita#reuse_file/see-file-naming-conventions"/>
+      <!--<draft-comment author="Kristen Eberlein" time="24 January 2015"><p>I changed the <term outputclass="RFC-2119" rev="terminology">SHOULD</term> to "should". File naming conventions are best practices; they are not normative. The <varname>qualifier</varname> variable is completely arbitrary and cannot be enforced. I suggest that we move this content to a non-normative appendix.</p></draft-comment>-->
+     </dd>
     </dlentry>
     <dlentry>
      <dt rev="review-2">Contribution to the <xmlatt>domains</xmlatt> attribute</dt>
      <dd>The contribution to the <xmlatt>domains</xmlatt> attribute <term outputclass="RFC-2119"
-       rev="terminology">MUST</term> take the following form:<codeblock>(<varname>inheritance-hierachy</varname> <varname>qualifier</varname><varname>Tagname</varname>-c)</codeblock>where:<ul>
+       rev="terminology targeted-review">SHOULD</term> take the following form:<codeblock>(<varname>inheritance-hierarchy</varname> <varname>qualifier</varname><varname>Tagname</varname>-c)</codeblock>where:<ul>
        <li conref="../../common/conref_file.dita#reuse_file/inheritance-hierarchy-li"/>
        <li conref="../../common/conref_file.dita#reuse_file/qualifier-li"/>
        <li conref="../../common/conref_file.dita#reuse_file/Tagname-li"/>
@@ -62,10 +57,11 @@
 &lt;/moduleDesc></codeblock></dd>
      <dd rev="targeted-review"
       ><!--<p>The <xmlelement>domainsContribution</xmlelement> element contains the contribution to the <xmlatt>domains</xmlatt> attribute for the constraint module. This contribution is added to the value of the <xmlatt>domains</xmlatt> attribute for document type shells that integrate the constraint module. The element also be used to automate the declaration of the <xmlatt>domains</xmlatt> attribute in document type shells. </p>--></dd>
-     <dd rev="targeted-review">
-      <p>Optionally, a domains contribution can indicate a strong constraint by preceding the
-       domains contribution with the letter "s". For example: <codeph>s(topic task
-        strictTaskbody-c)</codeph> indicates a strong constraint. </p>
+     <dd>
+      <p rev="targeted-review" id="indicating-strong-constraint">Optionally, a domains contribution
+       can indicate a strong constraint by preceding the domains contribution with the letter "s".
+       For example, <codeph>"s(topic task strictTaskbody-c)"</codeph> indicates a strong
+       constraint.</p>
      </dd>
     </dlentry>
    </dl>
@@ -76,21 +72,15 @@
     module. Domain constraint modules have the following requirements:</p>
    <dl>
     <dlentry>
-     <dt>Names</dt>
-     <dd>Domain constraint modules <term outputclass="RFC-2119" rev="terminology">SHOULD</term> be
-      named using the following format:<codeblock><filepath><varname>qualifier</varname><varname>domain</varname>DomainConstraintMod.<varname>extension</varname></filepath></codeblock>where:<ul>
-       <li conref="../../common/conref_file.dita#reuse_file/qualifier-li"/>
-       <li><ph conref="../../common/conref_file.dita#reuse_file/domain-variable-ph"/></li>
-       <li><varname>extension</varname> is either "rng" or "rnc".</li>
-      </ul></dd>
-     <dd outputclass="example">For example, the name of a domain constraint module that removes
-      syntax diagrams from the programming domain <ph rev="targeted-review">might be</ph>
-      <filepath>noSyntaxDiagramProgrammingDomainConstraintMod.rng</filepath>.</dd>
+     <dt>File names</dt>
+     <dd>
+      <p conref="../../common/conref_file.dita#reuse_file/see-file-naming-conventions"/>
+     </dd>
     </dlentry>
     <dlentry>
      <dt><xmlatt>domains</xmlatt> contribution pattern</dt>
      <dd>The constraint-module <xmlatt>domains</xmlatt> contribution pattern <term
-       outputclass="RFC-2119" rev="terminology">MUST</term> take the following form:<codeblock>(<varname>domain</varname> <varname>qualifier</varname><varname>DomainName</varname>-c)</codeblock>where:<ul>
+       outputclass="RFC-2119" rev="terminology targeted-review">SHOULD</term> take the following form:<codeblock>(<varname>domain</varname> <varname>qualifier</varname><varname>DomainName</varname>-c)</codeblock>where:<ul>
        <li><varname>domain</varname> is the short name of the domain to which the constraints apply
         (for example, hi-d", "pr-d", "mydomain-d", or "deliveryTargetAtt-d"), preceded by the topic
         or map type specialization hierarchy to which the domain applies (for example, "topic
