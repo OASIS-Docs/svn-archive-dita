@@ -32,12 +32,12 @@
     <p rev="targeted-review">The following algorithm applies when processors apply filtering and
       flagging rules to attribute values that are defined as a hierarchy of controlled values and
       bound to an enumeration:</p>
-    <ul rev="targeted-review">
+    <ol rev="targeted-review">
       <li>If an attribute specifies a value in the taxonomy, and a DITAVAL or other categorization
         tool is configured with that value, the rule matches.</li>
       <li>Otherwise, if the parent value in the taxonomy has a rule, that matches.</li>
       <li>Otherwise, continue up the chain in the taxonomy until a matching rule is found.</li>
-    </ul>
+    </ol>
     <p rev="targeted-review">The following behavior is expected of processors:</p>
     <ul>
       <li>Processors <term outputclass="RFC-2119" rev="terminology">SHOULD</term> be aware of
@@ -72,7 +72,7 @@
         &lt;subjectdef keyref="users"/>
     &lt;/enumerationdef>
 &lt;/subjectScheme></codeblock>
-      <p>Processors that are aware of the hierarchy that is defined in the subject scheme will
+      <p>Processors that are aware of the hierarchy that is defined in the subject scheme map will
         handle filtering and flagging in the following ways:</p>
       <ul>
         <li rev="targeted-review">If "therapist" is excluded, both "novice-therapist" and
@@ -80,16 +80,6 @@
           included).</li>
         <li>If "therapist" is flagged and "novice-therapist" is not explicitly flagged, processors
           automatically should flag "novice" since it is a type of therapist.</li>
-      </ul>
-      <p rev="targeted-review">Since the <xmlatt>audience</xmlatt> attribute is bound to the "users"
-        subject, only the following values are valid:</p>
-      <ul rev="targeted-review">
-        <li>"therapist"</li>
-        <li>"novice-therapist"</li>
-        <li>"expert-therapist"</li>
-        <li>"oncologist"</li>
-        <li>"physicist"</li>
-        <li>"radiologist"</li>
       </ul>
       <!--<draft-comment author="Kristen Eberlein" time="5 February 2015"><p>Comment by Dick Hamilton in the targeted review:</p><p>"One thing that's not 100% clear to me is whether "therapist" is a valid value for an attribute bound to the "users" set. I know "users" isn't, but I couldn't tell whether "therapist" is considered a category name, and thus invalid, or not. I'm guessing it's not, but it's at least possible that only the top level category name is considered invalid. </p><p>UPDATE: I see from the first example in the example topic below that "therapist" would be a valid name. Since that's in a non-normative part, it might be a good idea to make this point in a normative section."</p></draft-comment>-->
       <!--<p><term outputclass="RFC-2119">SHOULD</term> apply filtering to all subsets of therapist. If filtering includes "novice" but does not explicitly exclude "therapist", processing <term outputclass="RFC-2119">SHOULD</term> include the general therapist content because it applies to "novice". If flagging explicity includes "therapist" but is not set explicitly for "novice", processing <term outputclass="RFC-2119">SHOULD</term> apply the "therapist" flag to the "novice" content as a special type of therapist.</p>-->
