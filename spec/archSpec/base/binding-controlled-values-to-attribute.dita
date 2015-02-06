@@ -3,8 +3,8 @@
 <concept id="concept_fpj_jlx_54">
  <title>Binding controlled values to an attribute</title>
  <shortdesc> The controlled values defined in a subject scheme map can be bound to an attribute or
-        an element and attribute pair. This has an impact on the expected behavior for processors
-        and authoring tools.</shortdesc>
+        an element and attribute pair. This <ph rev="targeted-review">affects</ph> the expected
+        behavior for processors and authoring tools.</shortdesc>
     <prolog>
         <metadata>
             <keywords>
@@ -28,17 +28,23 @@
     </prolog>
  <conbody>
         <p>The <xmlelement>enumerationdef</xmlelement> element binds the set of controlled values to
-            an attribute. An enumeration can specify an empty category without children. In this
-            case, no value is valid for the attribute. An enumeration also can specify an optional
-            default value by using the <xmlelement>defaultSubject</xmlelement> element.</p>
-        <p>If a subject scheme is used and an enumeration is bound, tools (not basic XML parsers)
-                <term outputclass="RFC-2119" rev="terminology">SHOULD</term> validate controlled values for attributes
-            against the subject scheme map. For authoring tools, this prevents users from entering
-            misspelled or undefined values. <ph rev="review-2">Recovery from validation errors is
-                implementation specific.</ph></p>
-        <p>Default attribute values specified in a subject apply only if a value is not otherwise
-            specified in the DITA source or as a default value by the XML grammar. The following
-            precedence rules apply:</p>
+            an attribute. <ph rev="targeted-review">Valid attribute values are those defined in the
+                controlled values; invalid attribute values are those that are not included in the
+                enumeration.</ph> An enumeration can specify an empty category without children. In
+            this case, no value is valid for the attribute. An enumeration also can specify an
+            optional default value by using the <xmlelement>defaultSubject</xmlelement> element.</p>
+        <!--<draft-comment author="Kristen Eberlein" time="5 February 2015"><p>Comment by Dick Harrison in the targeted review:</p><p>Between this paragraph and the next one, I can't tell whether an attribute that has been bound to an enumeration is considered invalid if it has a value that is not in the enumeration. In this paragraph, you clearly state that in the case of an empty enumeration, no value is valid, but in the next paragraph you say tools SHOULD validate, not MUST. </p><p>Is the intent that an attribute that has a value outside a bound enumeration is invalid, but it's ok for tools to ignore that? Or does it mean that the enumeration is advisory, and that the attribute is valid even if it has a value outside the enumeration? </p><p>Whichever it is, I think the situation should be stated clearly.</p></draft-comment>-->
+        <p>If an enumeration is bound, <ph rev="targeted-review">processors that support subject
+                schemes</ph>
+            <term outputclass="RFC-2119" rev="terminology">SHOULD</term> validate attribute values
+            against the controlled values that are defined in the subject scheme map.  For authoring
+            tools, this validation prevents users from entering misspelled or undefined values. <ph
+                rev="review-2">Recovery from validation errors is implementation specific.</ph></p>
+        <p>The default attribute values that are specified in a <ph rev="targeted-review">subject
+                scheme map</ph> apply only if a value is not otherwise specified in the DITA source
+            or as a default value by the XML grammar. </p>
+        <p rev="targeted-review">To determine the effective value for a DITA attribute, processors
+            check for the following in the order outlined:</p>
         <ol>
             <li>An explicit value in the element instance</li>
             <li>A default value in the XML grammar</li>
@@ -46,7 +52,7 @@
             <li>Cascaded value from a higher level document to the document</li>
             <li>A default controlled value, as specified in the
                     <xmlelement>defaultSubject</xmlelement> element </li>
-            <li>Value set by processing rules</li>
+            <li>A value set by processing rules</li>
         </ol>
         <!--<section><title>Binding multiple categories to a single attribute</title><p>Multiple categories can be bound to single attribute, such as @otherprops to allow for additional sets of controlled values beyond those allowed by the standard conditional processing attributes.<codeblock>&lt;subjectScheme>
     &lt;subjectdef keys="users">
@@ -91,12 +97,22 @@
          &lt;subjectdef keyref="users"/>
      &lt;/enumerationdef>
 &lt;/subjectScheme></codeblock>
-            <p>Note that "users" is not a valid value for the <xmlatt>audience</xmlatt>
-                attribute.</p>
-            <draft-comment author="Kristen Eberlein" time="7 October 2014" disposition="open">
-                <p>Add descriptive text about how subjectScheme-aware editors and processors SHOULD
-                    handle this.</p>
-            </draft-comment>
+            <p rev="targeted-review">When the above subject scheme map is used, the only valid
+                values for the <xmlatt>audience</xmlatt> attribute are "therapist", "oncologist",
+                "physicist", and "radiologist". Note that "users" is not a valid value for the
+                    <xmlatt>audience</xmlatt> attribute; it merely identifies the parent or
+                container subject.</p>
         </example>
- </conbody>
+        <example rev="targeted-review">
+            <title>Example: Binding an attribute to an empty set</title>
+            <p>The following code fragment declares that there are no valid values for the
+                    <xmlatt>outputclass</xmlatt> attribute.</p>
+            <codeblock>&lt;subjectScheme>
+    &lt;enumerationdef>
+        &lt;attributedef name="outputclass"/>
+        &lt;subjectdef/>
+    &lt;/enumerationdef>
+&lt;/subjectScheme></codeblock>
+        </example>
+    </conbody>
 </concept>
