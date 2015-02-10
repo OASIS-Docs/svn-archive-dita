@@ -19,8 +19,11 @@
       file. Thus, for XSD files that define groups, the file may be included via xs:include if it is
       used without modification or via xs:redefine if any of its groups are redefined.</p>
     <p>Shell XSDs are organized into sections. Each section <term outputclass="RFC-2119"
-        rev="terminology">SHOULD</term> occur in the order they are presented here.
-      <!--Shell XSDs <term outputclass="RFC-2119" rev="terminology">SHOULD</term> have an initial set of comments that describe the shell and indicate the URNs or absolute URLs by which the shell should be referenced from document instances or otherwise associated with documents. Shell XSDs <term outputclass="RFC-2119" rev="terminology">SHOULD</term> use the XSD appinfo and documentation elements to contain additional documentation about the shell.--></p>
+        rev="terminology">SHOULD</term> occur in the order they are presented here. <draft-comment
+        author="robander" time="10 February 2015">Checked with Erik: the order really is not
+        important. I think we can get rid of the "SHOULD occur in this order" and just define them.
+        Maybe add a statement that they are not required (probably an addition to the previous
+        paragraph).</draft-comment><!--Shell XSDs <term outputclass="RFC-2119" rev="terminology">SHOULD</term> have an initial set of comments that describe the shell and indicate the URNs or absolute URLs by which the shell should be referenced from document instances or otherwise associated with documents. Shell XSDs <term outputclass="RFC-2119" rev="terminology">SHOULD</term> use the XSD appinfo and documentation elements to contain additional documentation about the shell.--></p>
     <dl>
       <dlentry>
         <dt>Element domain inclusions</dt>
@@ -221,17 +224,21 @@
       </dlentry>
       <dlentry>
         <dt>Info types definition</dt>
-        <dd>Each topic type defines an info types group that defines the default set of allowed
-          subordinate topics for that topic type. Topic shells may redefine this group to change the
-          effective set of allowed subordinate topics. <p>The info types section contains the
-            definition of the effective value of the info types groups for topics used by the
-            shell.</p><p>This section <term outputclass="RFC-2119" rev="terminology">MUST NOT</term>
-            be included in map shells.</p><p>The shell <term outputclass="RFC-2119"
-              rev="terminology">MUST</term> define a model group with the name
-              <codeph>info-types</codeph>. This model group can define a list of allowed subordinate
-            topics. If the topic type should not allow subordinate topics, then the default value
-            for the <codeph>info-types</codeph> model group <term outputclass="RFC-2119"
-              rev="terminology">MUST</term> be defined as an empty group, as
+        <dd><draft-comment author="robander" time="10 February 2015">Checked with Eric: this
+            redefinition really is required for topics to make the XSD work, but if you add it to a
+            map XSD then it's not going to cause problems. So we should relax the language -
+            indicate only needed for topics, remove the MUST NOT for maps.</draft-comment>Each topic
+          type defines an info types group that defines the default set of allowed subordinate
+          topics for that topic type. Topic shells may redefine this group to change the effective
+          set of allowed subordinate topics. <p>The info types section contains the definition of
+            the effective value of the info types groups for topics used by the shell.</p><p>This
+            section <term outputclass="RFC-2119" rev="terminology">MUST NOT</term> be included in
+            map shells.</p><p>The shell <term outputclass="RFC-2119" rev="terminology">MUST</term>
+            define a model group with the name <codeph>info-types</codeph>. This model group can
+            define a list of allowed subordinate topics. If the topic type should not allow
+            subordinate topics, then the default value for the <codeph>info-types</codeph> model
+            group <term outputclass="RFC-2119" rev="terminology">MUST</term> be defined as an empty
+            group, as
             follows:<codeblock>&lt;xs:group name="info-types"&gt;
   &lt;xs:sequence/&gt;
 &lt;/xs:group&gt;</codeblock></p><p>The
