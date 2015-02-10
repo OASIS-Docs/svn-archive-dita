@@ -10,30 +10,16 @@
       shells <term outputclass="RFC-2119" rev="terminology">MUST NOT</term> directly declare element
       types or attributes. A DTD document type shell <term outputclass="RFC-2119" rev="terminology"
         >MUST</term> conform to the following coding requirements.</p>
-    <p>Each section of the shell is introduced by a comment. Shells <term outputclass="RFC-2119"
-        rev="terminology">SHOULD</term> use these comments to identify each section of the shell.
-      Each section <term outputclass="RFC-2119" rev="terminology">SHOULD</term> be present in the
-      shell DTD, even if the section contains no declarations, and <ph rev="review-2">must</ph>
-      occur in the order they are presented here. The ordering is required by the XML rules for
-      entity declaration precedence and also serve to enable automatic shell creation and
-      modification. Shells <term outputclass="RFC-2119" rev="terminology">SHOULD</term> have an
-      initial set of comments that describe the shell and indicate the public identifiers, URNs, or
-      absolute URLs by which the shell should be referenced in DOCTYPE declarations. </p>
+    <p>Each section of the shell <ph rev="review-2">must</ph> occur in the order they are presented
+      here. The ordering is required by the XML rules for entity declaration precedence and also
+      serve to enable automatic shell creation and modification.
+      <!--Shells <term outputclass="RFC-2119" rev="terminology">SHOULD</term> have an initial set of comments that describe the shell and indicate the public identifiers, URNs, or absolute URLs by which the shell should be referenced in DOCTYPE declarations. --></p>
     <dl>
       <dlentry>
         <dt>Topic or map entity inclusions</dt>
         <dd>The topic or map entity declarations section includes the <filepath>.ent</filepath> file
           for the top-level topic or map type the shell is configuring. </dd>
         <dd>
-          <p>Topic shells <term outputclass="RFC-2119" rev="terminology">SHOULD</term> use the
-            comment:
-            <codeblock>&lt;!-- ============================================================= -->
-&lt;!--                    TOPIC ENTITY DECLARATIONS                  -->
-&lt;!-- ============================================================= -->  </codeblock></p>
-          <p>Map shells <term outputclass="RFC-2119" rev="terminology">SHOULD</term> use the
-            comment:<codeblock>&lt;!-- ============================================================= -->
-&lt;!--                    MAP ENTITY DECLARATIONS                    -->
-&lt;!-- ============================================================= --></codeblock></p>
           <p>This section <term outputclass="RFC-2119" rev="terminology">MUST</term> declare and
             reference as an external parameter entity the <filepath>.ent</filepath> file for the
             topic or map module where the entity is named <codeph>%<i>typename</i>-dec</codeph>. For
@@ -60,11 +46,7 @@
           <p>The domain entity inclusions section includes the entity declaration files for each
             element domain integrated by the document type<ph rev="DITA1.3 proposal-13121">, as well
               as for structural modules whose ancestry needs to be declared in the
-                <xmlatt>domains</xmlatt> attribute</ph>. This section <term outputclass="RFC-2119"
-              rev="terminology">SHOULD</term> use the
-            comment:<codeblock>&lt;!-- ============================================================= -->
-&lt;!--                    DOMAIN ENTITY DECLARATIONS                 -->
-&lt;!-- ============================================================= --></codeblock></p>
+                <xmlatt>domains</xmlatt> attribute</ph>.</p>
           <p>For each element domain included in the shell, this section <term
               outputclass="RFC-2119" rev="terminology">MUST</term> declare an external parameter
             entity for the domain's entity declaration file and immediately reference the entity.
@@ -81,11 +63,7 @@
         <dt>Domain attribute inclusions</dt>
         <dd>
           <p>The domain attribute inclusions section includes the entity declaration files for each
-            attribute domain integrated by the document type. This section <term
-              outputclass="RFC-2119" rev="terminology">SHOULD</term> use the comment:</p>
-          <codeblock>&lt;!-- ============================================================= -->
-&lt;!--                    DOMAIN ATTRIBUTE DECLARATIONS              -->
-&lt;!-- ============================================================= --></codeblock>
+            attribute domain integrated by the document type. </p>
           <p>For each attribute domain included in the shell, this section <term
               outputclass="RFC-2119" rev="terminology">MUST</term> declare an external parameter
             entity for the domain's entity declaration file and immediately reference the entity.
@@ -103,11 +81,7 @@
         <dd>
           <p>The element extension redefinition section contains redefinitions of element name
             parameter entities to reflect the integration of domain-provided element types into base
-            content models. This section <term outputclass="RFC-2119" rev="terminology"
-              >SHOULD</term> use the
-            comment:<codeblock>&lt;!-- ============================================================= -->
-&lt;!--                    DOMAIN EXTENSIONS                          -->
-&lt;!-- ============================================================= --></codeblock></p>
+            content models.</p>
           <p>For each element that is extended by one or more domains, the document type shell
             redefines the entity for the element. The new definition is a disjunctive list of
             alternatives comprising the literal name of the element followed by the element
@@ -141,10 +115,7 @@
         <dd>
           <p>The attribute extension redefinition section integrates the declarations of
             specializations of the base and props attributes (defined in attribute domain modules
-            included in the attribute domain inclusion section). This section must use the
-            comment:<codeblock>&lt;!-- ============================================================= -->
-&lt;!--                    DOMAIN ATTRIBUTE EXTENSIONS                -->
-&lt;!-- ============================================================= --></codeblock></p>
+            included in the attribute domain inclusion section).</p>
           <p>The entities for extending the props and base attributes have a null value by
             default:</p>
           <codeblock>&lt;!ENTITY % props-attribute-extensions  "" &gt;
@@ -166,11 +137,7 @@
         <dt>Topic nesting redefinitions</dt>
         <dd>
           <p>The topic nesting section contains redefinitions of the topic nesting control parameter
-            entities defined by the topic modules integrated in the shell. This section <term
-              outputclass="RFC-2119" rev="terminology">SHOULD</term> use the
-            comment:<codeblock>&lt;!-- ============================================================= -->
-&lt;!--                    TOPIC NESTING OVERRIDES                    -->
-&lt;!-- ============================================================= --></codeblock></p>
+            entities defined by the topic modules integrated in the shell.</p>
           <p>For each topic type integrated in the shell, the document type shell can control
             nesting of subtopics by redefining the
               <codeph><varname>topictype</varname>-info-types</codeph> entity. The definition is
@@ -186,12 +153,9 @@
       <dlentry>
         <dt>Domain declaration redefinition</dt>
         <dd>
-          <p>The domain declaration redefinition section sets the effective value of the <xmlatt>domains</xmlatt>
-            attribute for the topic or map type modules integrated into the shell. This section
-              <term outputclass="RFC-2119" rev="terminology">SHOULD</term> use the
-            comment:<codeblock>&lt;!-- ============================================================= -->
-&lt;!--                    DOMAINS ATTRIBUTE OVERRIDE                 -->
-&lt;!-- ============================================================= --></codeblock></p>
+          <p>The domain declaration redefinition section sets the effective value of the
+              <xmlatt>domains</xmlatt> attribute for the topic or map type modules integrated into
+            the shell.</p>
           <p rev="DITA1.3 proposal-13121">The document type shell <term outputclass="RFC-2119"
               rev="terminology">MUST</term> redefine the <codeph>included-domains</codeph> entity to
             list the values for element and attribute domains, constraints, and structural
@@ -220,39 +184,29 @@
       </dlentry>
       <dlentry>
         <dt>Content constraint module inclusions</dt>
-        <dd>The content constraint module inclusion section includes constraint modules that
-          override the base content models for structural or domain types integrated in the shell.
-          This section <term outputclass="RFC-2119" rev="terminology">SHOULD</term> use the
-            comment:<codeblock>&lt;!-- ============================================================= -->
-&lt;!--                    CONTENT CONSTRAINT INTEGRATION             -->
-&lt;!-- ============================================================= --></codeblock><p>For
-            each constraint module integrated in the shell, the shell <term outputclass="RFC-2119"
-              rev="terminology">MUST</term> declare an external parameter entity for the
-            constraint's <filepath>.mod</filepath> file and immediately reference the entity. The
-            entity name for the constraint declaration consists of the constraint module name plus
-            the <codeph rev="DITA1.2-errata">-c-def</codeph> suffix. For example, this constraint
-            inclusion for the task topic type constrains the DITA 1.3 relaxed task content model to
-            match the more constrained DITA 1.1 task content
+        <dd>
+          <p>The content constraint module inclusion section includes constraint modules that
+            override the base content models for structural or domain types integrated in the
+            shell.</p>
+          <p>For each constraint module integrated in the shell, the shell <term
+              outputclass="RFC-2119" rev="terminology">MUST</term> declare an external parameter
+            entity for the constraint's <filepath>.mod</filepath> file and immediately reference the
+            entity. The entity name for the constraint declaration consists of the constraint module
+            name plus the <codeph rev="DITA1.2-errata">-c-def</codeph> suffix. For example, this
+            constraint inclusion for the task topic type constrains the DITA 1.3 relaxed task
+            content model to match the more constrained DITA 1.1 task content
             model:<codeblock>&lt;!ENTITY % strictTaskbody-c-def  
   PUBLIC "-//OASIS//ELEMENTS DITA 1.3 Strict Taskbody Constraint//EN" 
   "strictTaskbodyConstraint.mod"
->%strictTaskbody-c-def;</codeblock></p></dd>
+>%strictTaskbody-c-def;</codeblock></p>
+        </dd>
       </dlentry>
       <dlentry>
         <dt>Structural definition inclusions</dt>
         <dd>
           <p>The structural definition inclusion section includes the element type declaration
               (<filepath>.mod</filepath>) files for each topic or map type integrated into the
-            shell. For topic shells, this section <term outputclass="RFC-2119" rev="terminology"
-              >SHOULD</term> use the
-            comment:<codeblock>&lt;!-- ============================================================= -->
-&lt;!--                    TOPIC ELEMENT INTEGRATION                  -->
-&lt;!-- ============================================================= --></codeblock></p>
-          <p>For map shells, this section <term outputclass="RFC-2119" rev="terminology"
-              >SHOULD</term> use the
-            comment:<codeblock>&lt;!-- ============================================================= -->
-&lt;!--                    MAP ELEMENT INTEGRATION                    -->
-&lt;!-- ============================================================= --></codeblock></p>
+            shell.</p>
           <p>For each structural type integrated in the document type, the document type shell <term
               outputclass="RFC-2119" rev="terminology">MUST</term> declare and reference an external
             parameter entity for the structural type module's <filepath>.mod</filepath> file. The
@@ -264,29 +218,24 @@
 >%topic-type;]]></codeblock>
           <p rev="DITA1.3 proposal-13121">Modules should be included in ancestry order, starting
             with topic or map. Where modules need to be included for non-ancestor dependencies, they
-            should be declared immediately before the structural type module that references
-            them.</p>
+            should be declared  before the structural type module that references them.</p>
           <p rev="DITA1.3 proposal-13121">For example, a specialization called cppAPIRef that
             specialized from reference would include the modules for topic, reference, and cppAPIRef
             in that order. </p>
           <p rev="DITA1.3 proposal-13121">When a structural module includes a dependency on elements
             from another module that is not part of its ancestry, then the module it depends on
-            should be included immediately before the module that depends on it, along with any
-            ancestor modules not already included. For example, If a specialization called
-            cppProgrammingTask specialized from task and needed to include some elements from
-            cppAPIRef, then it would include the modules for topic, task, cppAPIRef, and
-            cppProgrammingTask in that order.</p>
+            should be included before the module that depends on it, along with any ancestor modules
+            not already included. For example, If a specialization called cppProgrammingTask
+            specialized from task and needed to include some elements from cppAPIRef, then it would
+            include the modules for topic, task, cppAPIRef, and cppProgrammingTask in that
+            order.</p>
         </dd>
       </dlentry>
       <dlentry>
         <dt>Element domain definition inclusions</dt>
         <dd>
           <p>The element domain definition inclusion section includes the element definition files
-            for each element domain integrated into the shell. This section <term
-              outputclass="RFC-2119" rev="terminology">SHOULD</term> use the
-            comment:<codeblock>&lt;!-- ============================================================= -->
-&lt;!--                    DOMAIN ELEMENT INTEGRATION                 -->
-&lt;!-- ============================================================= --></codeblock></p>
+            for each element domain integrated into the shell.</p>
           <p>For each element domain used in the document type, the document type shell <term
               outputclass="RFC-2119" rev="terminology">MUST</term> declare and reference an external
             parameter entity for the domain definition module file (<filepath>.mod</filepath>). The
