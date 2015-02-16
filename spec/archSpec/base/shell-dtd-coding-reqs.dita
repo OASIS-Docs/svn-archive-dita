@@ -12,24 +12,24 @@
         >MUST</term> conform to the following coding requirements.</p>
     <draft-comment author="robander" time="10 February 2015">Not sure we need the "MUST conform to
       these rules" statement - isn't that redundant?</draft-comment>
-    <p>Each section of the shell <ph rev="review-2">must</ph> occur in the order they are presented
-      here. The modular DTD approach to specialization and constraints relies heavily upon parameter
-      entities. Parameter entities must be declared before they are used, so the order defined below
-      is necessary in order to support those features while complying with more basic XML parsing
-      rules.</p>
-    <p>The sections used in a DTD document-type shell are:</p>
+    <p>Each section of the document type shell <ph rev="review-2">must</ph> occur in the following
+      order. The modular DTD approach to specialization and constraints relies heavily upon
+      parameter entities. Parameter entities must be declared before they are used, so the order
+      defined below is necessary in order to support those features while complying with more basic
+      XML parsing rules.</p>
+    <p>A DTD-based document-type shell contains the following sections:</p>
     <dl>
       <dlentry>
         <dt>Topic or map entity inclusions</dt>
-        <dd>This section includes the entity declaration files for structural topic or map types the
-          shell is configuring. These files define tokens that will be used within the
-            <xmlatt>domains</xmlatt> attribute for this shell.</dd>
+        <dd>This section includes the entity declaration files for the structural topic or map types
+          that the shell configures. These files define tokens that are used within the
+            <xmlatt>domains</xmlatt> attribute for the document type shell.</dd>
       </dlentry>
       <dlentry>
         <dt>Domain entity inclusions</dt>
-        <dd>This section includes the entity declaration files for each element domain integrated by
-          the document type shell. These files define additional tokens that will be used within the
-            <xmlatt>domains</xmlatt> attribute for this shell.</dd>
+        <dd>This section includes the entity declaration files for each element domain that is
+          integrated into the document type shell. These files define additional tokens that are
+          used within the <xmlatt>domains</xmlatt> attribute for the document type shell.</dd>
       </dlentry>
       <dlentry>
         <dt>Domain attribute inclusions</dt>
@@ -38,29 +38,29 @@
       </dlentry>
       <dlentry>
         <dt>Element extension redefinitions</dt>
-        <dd>This section defines parameter entities to reflect extensions from element domains by
-          referencing entities in the "Domain entity inclusion" files. Effectively, each
-          redefinition means "Where element <xmlelement>X</xmlelement> is already allowed, also
-          allow these domain specializations."</dd>
+        <dd>This section redefines parameter entities to include extension elements; it does so by
+          referencing entities in the "Domain entity inclusion" files. Each redefinition effectively
+          means "Where element <xmlelement>X</xmlelement> is already allowed, also allow these
+          domain specializations."</dd>
       </dlentry>
       <dlentry>
         <dt>Attribute extension redefinitions</dt>
-        <dd>This section integrates specialized attributes by referencing entities in the "Domain
-          attribute inclusion" files. Effectively, each redefinition means "Where
-            <xmlatt>props</xmlatt> or <xmlatt>base</xmlatt> are allowed, also allow these
-          attributes."</dd>
+        <dd>This section redefines parameter entities to add extension attributes; it does so by
+          referencing entities in the "Domain attribute inclusion" files. Each redefinition
+          effectively means "Where <xmlatt>props</xmlatt> or <xmlatt>base</xmlatt> are allowed, also
+          allow these specialized attributes."</dd>
       </dlentry>
       <dlentry>
         <dt>Topic nesting redefinitions</dt>
         <dd>This section determines how topics nest. For example, it could specify that
             <xmlelement>topic</xmlelement> can only nest <xmlelement>topic</xmlelement>, or that it
           can nest <xmlelement>task</xmlelement> and <xmlelement>reference</xmlelement>, or that it
-          doesn't allow any nested topics at all. The section applies only to document-type shells
-          for topics (not maps).</dd>
+          doesn't allow any nested topics at all. The section applies only to document type shells
+          for topics.</dd>
       </dlentry>
       <dlentry>
         <dt>Domain declaration redefinition</dt>
-        <dd>This section uses all of the previously defined domain tokens to set a default value for
+        <dd>This section uses all of the previously-defined domain tokens to set a default value for
           the <xmlatt>domains</xmlatt> attribute.</dd>
       </dlentry>
       <dlentry>
@@ -87,12 +87,15 @@
       </dlentry>
     </dl>
     <!--<p>Shells <term outputclass="RFC-2119" rev="terminology">SHOULD</term> have an initial set of comments that describe the shell and indicate the public identifiers, URNs, or absolute URLs by which the shell should be referenced in DOCTYPE declarations. </p>-->
-    <p>Each of the sections in a DTD document-type shell establishes rules for encoding. These rules
-      ensure that the shell follows all XML parsing rules for DTDs, while also establishing a
-      modular design that simplifies creation of new shells. By convention,
-        <filepath>.ent</filepath> is used to indicate files that only define parameter entities,
-      while <filepath>.mod</filepath> is used to indicate files that define elements or
-      constraints.</p>
+    <p>Each of the sections in a
+      DTD<?oxy_insert_start author="Kristen Eberlein" timestamp="20150212T182101-0500"?>-based<?oxy_insert_end?>
+      document-type shell establishes rules for encoding. These rules ensure that the shell follows
+      all XML parsing rules for DTDs, while also establishing a modular design that simplifies
+      creation of new
+      <?oxy_insert_start author="Kristen Eberlein" timestamp="20150212T182152-0500"?>document type
+      <?oxy_insert_end?>shells. By convention, <filepath>.ent</filepath> is used to indicate files
+      that only define parameter entities, while <filepath>.mod</filepath> is used to indicate files
+      that define elements or constraints.</p>
     <dl>
       <dlentry>
         <dt>Topic or map entity inclusions</dt>
