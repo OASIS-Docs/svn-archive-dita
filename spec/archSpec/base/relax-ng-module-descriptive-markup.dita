@@ -6,6 +6,22 @@
   that is required in order to generate conforming DTD- and XSD-based modules from the RELAX NG
   grammars.</shortdesc>
  <conbody>
+    <draft-comment author="robander" time="16 February 2015">This topic makes many normative
+      references to markup that is not part of the DITA standard. It also references files that will
+      not be part of the DITA 1.3 standard. It is very unclear as I read what this is -- official
+      DITA markup? A convention that should used by RNG->XSD/DTD tools? Maybe it should be an
+      appendix -- "these conventions are established for use in RNG files to allow reliable
+      conversion to DTD/XSD"?  I'm uncomfortable with the current version of this topic - its
+      purpose needs to be clearer, and it should be clear that these elements are not XML markup
+      defined by the TC as one of the shipped DITA 1.3 specializations. <p>Related: I did a quick
+        scan of the doctypes directory in SVN to see how this is used. The DTD files for this
+        specialization are not currently valid, containing lines like the
+        following:<codeblock>  259 71:&lt;!ATTLIST  {unknown}    %global-atts;  class CDATA "- topic/shortdesc moduleDesc/headerComment "&gt;
+</codeblock></p><p>The
+        {unknown} portion is invalid - @class is defined the same for all elements. This
+        headerComment element can appear multiple times (not true for base shortdesc); it also uses
+        xml:space="preserve", which (at least in the DTD version) means it is not a valid
+        specialization of shortdesc.</p></draft-comment>
   <p>The use of <xmlelement>moduleDesc</xmlelement> is not required. However, when it is used, the
         <xmlelement>moduleDesc</xmlelement> element <term outputclass="RFC-2119" rev="terminology"
         >MUST</term> be specified as a direct child of the RELAX NG <xmlelement>grammar</xmlelement>
