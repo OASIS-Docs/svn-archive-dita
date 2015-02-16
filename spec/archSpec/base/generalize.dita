@@ -16,21 +16,39 @@
           specializations (which may be thought of as a special case of round-tripping). </li>
       </ul></p>
     <p>When generalizing for migration, the <xmlatt>class</xmlatt> attribute and
-        <xmlatt>domains</xmlatt> attribute should be absent from the generalized instance document
-      ,so that the default values in the DITA document-type shell will be used. When generalizing
-      for round-tripping, the <xmlatt>class</xmlatt> attribute and <xmlatt>domains</xmlatt>
-      attribute <term outputclass="RFC-2119" rev="terminology">SHOULD</term> retain the original specialized
+        <xmlatt>domains</xmlatt> attribute should be absent from the generalized instance document,
+      so that the default values in the DITA document-type shell will be used. When generalizing for
+      round-tripping, the <xmlatt>class</xmlatt> attribute and <xmlatt>domains</xmlatt> attribute
+        <term outputclass="RFC-2119" rev="terminology">SHOULD</term> retain the original specialized
       values in the generalized instance document.</p>
     <p>All DITA documents contain a mix of markup from at least one structural type and zero or more
-      domains. When generalizing the document, the generalizer can leave a structural type or domain
-      as-is, or can generalize that type or domain to any of its ancestors.<draft-comment
-        author="Kristen Eberlein" time="16 February 2014" disposition="open">Can we replace the
-        phrase "the generalizer" with "the processor"?</draft-comment></p>
+      domains. When generalizing the document, any individual structural type or domain can be left
+      as-is, or it can be generalized to any of its ancestors.</p>
+    <draft-comment author="robander" time="16 February 2015">Concerned about the first 2 sentences
+      of what follows - seems like this should be up to applications, though we could be helpful and
+      point out that this is possible. Mabye in a note? The last sentence does provide a normative
+      rule for generalization processors, which may also be questionable but I know I've heard
+      people refer to this rule and I don't intend to remove it.<p>Much of what follows also seems
+        like implementation advice  (the source/target scenarios), but this has always been
+        normative and hasn't changed much from 1.0. For discussion with Kris: how much effort to put
+        into redoing this topic? One possibility: simplify this topic to explain what generalization
+        means, then list the purposes. Next say that a simple generalization processor should
+        generalize structural types back to map or topic, while leaving domains alone. A more
+        advanced generalization processor will allow you to specify "Generalize X and its
+        descendants", or "Generalize <b>TO</b> Y", or "Generalize X and its descendants to Y".
+        Currently that's normative (all generalization processors SHOULD support that). Could still
+        be normative, but approaching this way might make the text easier to
+      understand?</p></draft-comment>
     <p>The generalizer can supply the source and target modules for each generalization, for
       example, "generalize from reference to topic". The generalizer can specify multiple target
       modules, for example, "generalize from reference to topic and from ui-d to topic". When the
       source and target modules are not supplied, generalization is assumed to be from all
       structural types to the base (topic or map), and no generalization is performed for domains. </p>
+    <draft-comment author="robander" time="16 February 2015">Note, the following paragraph is (I
+      believe) the only place in the spec where we acknowledge that topic nesting rules cannot be
+      inferred from @class and @domains. Of course the very ncext sentence ignores that by stating
+      that the doctype can be generated, which is only true if you make assumptions about
+      nesting.</draft-comment>
     <p>The generalizer also can supply the target document-type shell. When the target document type
       is not supplied, the generalized document will not contain a reference to a DITA document-type
       shell. With the exception of topic nesting restrictions, it is possible to generate a document
