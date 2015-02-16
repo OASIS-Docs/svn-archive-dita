@@ -13,6 +13,15 @@
       <li>The values of the <xmlatt>class</xmlatt> attributes of all the elements in the
         document</li>
     </ul>
+    <draft-comment author="robander" time="February 16 2015">From the following paragraph: "If the
+        <xmlatt>domains</xmlatt> attribute declares both structural and domain vocabulary modules,
+      then the <xmlatt>domains</xmlatt> attribute alone can serve to define the DITA document
+        type."<p>Strictly speaking, that is false. Topic nesting is not and cannot be determined by
+        the <xmlatt>domains</xmlatt> attribute. You could have three documents where
+          <xmlatt>domains</xmlatt> exactly matches that of OASIS task, and all have different
+        document types. In the first, task nests only task (just as delivered today); in the second
+        the <xmlelement>no-topic-nesting</xmlelement> element is used to turn off nesting; and in
+        the third, task nests topic and topic nests task.</p></draft-comment>
     <p>If the <xmlatt>domains</xmlatt> attribute declares both structural and domain vocabulary
       modules, then the <xmlatt>domains</xmlatt> attribute alone can serve to define the DITA
       document type. The information on the <xmlatt>domains</xmlatt> and <xmlatt>class</xmlatt>
@@ -30,7 +39,18 @@
         >MAY</term> use other document-type constraint languages, such as Schematron.</p>
     <p>According to the coding requirements for DITA document types, a document type shell always is
       implemented as a top-level file that only includes and configures vocabulary modules; a
-      document type shell never directly defines new element or attribute types.</p>
+      document type shell never directly defines new element or attribute types.<draft-comment
+        author="robander" time="February 16, 2015">Maybe: change the previous sentence to "... a
+          <i>conforming</i> document type shell..."? Or maybe rephrase entirely. If you follow the
+        rules here, you will have a shell that just includes/configures stuff (apart from the
+        &lt;dita> element as noted elsewhere). Maybe...<p>Document type shells that conform to the
+          coding requirements only includes and configures vocabulary modules; except for the
+          optional <xmlelement>dita</xmlelement> element, shells never directly define new element
+          or attribute types.</p></draft-comment></p>
+    <draft-comment author="robander" time="February 16, 2015">Same problem as above - first sentence
+      in the following paragrah does not account for topic nesting rules when making this claim:
+      "Two document type shells define the same DITA document type if they integrate the same set of
+      vocabulary and constraint modules."</draft-comment>
     <p>Two document type shells define the same DITA document type if they integrate the same set of
       vocabulary and constraint modules. For example, a document type shell that is an unmodified
       copy of the OASIS-provided, document type shell for topic (<filepath>topic.dtd</filepath>,
