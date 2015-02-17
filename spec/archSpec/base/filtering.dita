@@ -45,7 +45,13 @@
    intended output and should be preserved.</p>
   <p rev="DITA1.3 proposal-13056">Similarly, with groups, a step might apply to one application
    server and two database applications:
-   <codeblock conref="usage-of-conditional-processing-attributes.dita#usage-of-conditional-processing-attributes/groupcodesample"/></p>
+   <codeblock id="groupcodesample">&lt;steps>
+  &lt;step>&lt;cmd>Common step&lt;/cmd>&lt;/step>
+  &lt;step product="appserver(mySERVER) database(ABC dbOtherName)">
+    &lt;cmd>Do something special for databases ABC or OtherName when installing on mySERVER&lt;/cmd>
+  &lt;/step>
+  &lt;!-- additional steps -->
+&lt;/steps></codeblock></p>
   <p rev="DITA1.3 proposal-13056">If a publisher decides to exclude the application server mySERVER,
    then the appserver() group evaluates to exclude. This can be done by setting
     <codeph>product="mySERVER"</codeph> to exclude <i>or</i> by setting
