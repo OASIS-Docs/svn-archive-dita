@@ -27,27 +27,7 @@
   </section>
   <section>
    <title>Module files</title>
-   <p>A RELAX NG vocabulary module consists of a single module file. </p>
-   <p>For modules, the file name takes the following format:</p>
-   <simpletable frame="all" relcolwidth="1.0* 3.0*">
-    <sthead>
-     <stentry>Module type</stentry>
-     <stentry>File name</stentry>
-    </sthead>
-    <strow>
-     <stentry>Structural</stentry>
-     <stentry><filepath><varname>moduleName</varname>Mod.<varname>extension</varname></filepath></stentry>
-    </strow>
-    <strow>
-     <stentry>Domain</stentry>
-     <stentry><filepath><varname>moduleName</varname>DomainMod.<varname>extension</varname></filepath></stentry>
-    </strow>
-   </simpletable>
-   <p>where <varname>moduleName</varname> is the module name, and <varname>extension</varname> is
-    either "rng" or "rnc". Examples of file names for structural modules include
-     <filepath>conceptMod.rng</filepath> and <filepath>glossentryMod.rnc</filepath>; examples of
-    files names for domain modules include <filepath>highlightDomainMod.rng</filepath> and
-     <filepath>programmingDomainMod.rnc</filepath>.</p>
+   <p>A RELAX NG vocabulary module consists of a single module file.</p>
   </section>
   <section id="section_AF5B8ABA77DA4474A0AF0DF0AFD8E018">
    <title>Element definitions</title>
@@ -67,12 +47,6 @@
         <dlentry>
           <dt>Element type name patterns</dt>
           <dd>
-            <p>This section <term outputclass="RFC-2119" rev="terminology">SHOULD</term> have the
-              section heading "ELEMENT TYPE NAME
-              PATTERNS"<codeblock>&lt;div>
-  &lt;a:documentation>ELEMENT TYPE NAME PATTERNS&lt;/a:documentation>
-  &lt;!-- ... -->
-&lt;/div></codeblock></p>
             <p>For each element type that is declared in the vocabulary module, there must be a
               pattern whose name is the element type name and whose content is a reference to the
               element type "<varname>tagname</varname>.element" pattern. For
@@ -96,25 +70,33 @@
           <dt>Common content-model patterns</dt>
           <dd>Structural and element-domain modules can include a section that defines the patterns
             that contribute to the content models of the element types that are defined in the
-              module.<p>Common content-model patterns <term outputclass="RFC-2119" rev="terminology"
-                >SHOULD</term> use names that end with ".cnt", for example, "body.cnt".</p></dd>
+              module.<draft-comment author="robander" time="17 February 2015">Not sure why the
+              following rule about patterns is a normative SHOULD - there should be no problems
+              naming something "reusable.group.content.model"</draft-comment><p>Common content-model
+              patterns <term outputclass="RFC-2119" rev="terminology">SHOULD</term> use names that
+              end with ".cnt", for example, "body.cnt".</p></dd>
         </dlentry>
         <dlentry>
           <dt>Common attribute sets</dt>
           <dd>Structural and element-domain modules can include a section that defines patterns for
             attribute sets that are common to one or more of the element types that are defined in
-            the module.<p>Common attribute set patterns <term outputclass="RFC-2119"
-                rev="terminology">SHOULD</term> use names that end with "-atts", for example,
-              "topicref-atts".</p></dd>
+            the module.<draft-comment author="robander" time="17 February 2015">Not sure why the
+              following rule about patterns is a normative SHOULD - there should be no problems
+              naming something "reusable.attribute.set"</draft-comment><p>Common attribute set
+              patterns <term outputclass="RFC-2119" rev="terminology">SHOULD</term> use names that
+              end with "-atts", for example, "topicref-atts".</p></dd>
         </dlentry>
         <dlentry>
           <dt>Element type declarations</dt>
           <dd>For each element type that is declared in the vocabulary module, there must be a set
             of patterns that define the content model and attributes for the element type. Each set
             of patterns <term outputclass="RFC-2119" rev="terminology">SHOULD</term> be grouped
-            within a <xmlelement>div</xmlelement> element.<p>Each element type <term
-                outputclass="RFC-2119" rev="terminology">MUST</term> have a content model pattern
-              named <codeph><varname>tagname</varname>.content</codeph>. The value of the pattern
+            within a <xmlelement>div</xmlelement> element.<draft-comment author="robander"
+              time="17 February 2015">Want to follow up about the previous rule - "SHOULD be grouped
+              within a div - thought coding rules elsewhere said the div was completely
+              optional?</draft-comment><p>Each element type <term outputclass="RFC-2119"
+                rev="terminology">MUST</term> have a content model pattern named
+                  <codeph><varname>tagname</varname>.content</codeph>. The value of the pattern
                 <term outputclass="RFC-2119" rev="terminology">MUST</term> be the complete
               content-model definition. For
               example:<codeblock>  &lt;define name="topichead.content">
@@ -130,15 +112,14 @@
       &lt;/choice>
     &lt;/zeroOrMore>
   &lt;/define></codeblock></p><p>The
-              content model pattern <term outputclass="RFC-2119" rev="terminology">MAY</term> be
-              overridden in constraint modules to further constrain the content model for the
-              element type.</p><p>Each element type <term outputclass="RFC-2119" rev="terminology"
-                audience="">MUST</term> have an attribute list pattern named
-                  <codeph><varname>tagname</varname>.attributes</codeph>. The pattern entity <term
-                outputclass="RFC-2119" rev="terminology">MUST</term> declare all attributes that are
-              used by the element type (except for the attributes provided by the "global-atts"
-              pattern, which is always referenced as part of the attribute list declaration for the
-                <xmlatt>class</xmlatt> attribute for an element). For
+              content model pattern <ph rev="review-2">can</ph> be overridden in constraint modules
+              to further constrain the content model for the element type.</p><p>Each element type
+                <term outputclass="RFC-2119" rev="terminology" audience="">MUST</term> have an
+              attribute list pattern named <codeph><varname>tagname</varname>.attributes</codeph>.
+              The pattern entity <term outputclass="RFC-2119" rev="terminology">MUST</term> declare
+              all attributes that are used by the element type (except for the attributes provided
+              by the "global-atts" pattern, which is always referenced as part of the attribute list
+              declaration for the <xmlatt>class</xmlatt> attribute for an element). For
               example:<codeblock>  &lt;define name="topichead.attributes">
     &lt;optional>
       &lt;attribute name="navtitle"/>
@@ -162,14 +143,11 @@
                 <xmlelement>element</xmlelement> element whose <xmlatt>name</xmlatt> value is the
               element type name and whose content is a reference to the
                   <codeph><varname>tagname</varname>.attlist</codeph> and
-                  <codeph><varname>tagname</varname>.content</codeph> patterns. The
+                  <codeph><varname>tagname</varname>.content</codeph> patterns. For grammars
+              intended for use in generating DTD- and XSD-based modules, the
                 <xmlelement>element</xmlelement> element <term outputclass="RFC-2119"
-                rev="terminology">SHOULD</term> include an <xmlelement>a:documentation</xmlelement>
-              element that contains a short description of the element type. The description should
-              not include any un-escaped XML markup. For grammars intended for use in generating
-              DTD- and XSD-based modules, the <xmlelement>element</xmlelement> element <term
-                outputclass="RFC-2119" rev="terminology">SHOULD</term> specify the attribute
-              "longName" in the DITA architecture namespace
+                rev="terminology">SHOULD</term> specify the attribute "longName" in the DITA
+              architecture namespace
                 (<xmlnsname>http://dita.oasis-open.org/architecture/2005/</xmlnsname>, by convention
               bound to the prefix "ditaarch"). For
               example:<codeblock>  &lt;define name="topichead.element">
@@ -180,9 +158,13 @@
       &lt;ref name="topichead.attlist"/>
       &lt;ref name="topichead.content"/>
     &lt;/element>
-  &lt;/define></codeblock></p><p>Each
-              element type <term outputclass="RFC-2119" rev="terminology">MUST</term> have a pattern
-              named <codeph><varname>tagname</varname>.attlist</codeph> with a
+  &lt;/define></codeblock></p><draft-comment
+              author="robander" time="17 February 2015">RE: preceding paragraph and example - I
+              think the "SHOULD" rule about @longName falls into the things we decided to remove (no
+              normative requirement for documentation / comments in the grammar), but want to double
+              check.</draft-comment><p>Each element type <term outputclass="RFC-2119"
+                rev="terminology">MUST</term> have a pattern named
+                  <codeph><varname>tagname</varname>.attlist</codeph> with a
                 <xmlatt>combine</xmlatt> value of "interleave" that contains only a reference to the
                   <codeph><varname>tagname</varname>.attributes</codeph> pattern. For
               example:<codeblock>&lt;define name="topichead.attlist" combine="interleave">
@@ -290,7 +272,9 @@
               ("+"). The initial minus or plus sign <term outputclass="RFC-2119" rev="terminology"
                 >MUST</term> be followed by one or more spaces. The attribute value <term
                 outputclass="RFC-2119" rev="terminology">MUST</term> end with one or more trailing
-              spaces. </p>
+                spaces.<draft-comment author="robander" time="17 February 2015">I'm pretty sure the
+                previous paragraph is repeating rules we define elsewhere for @class</draft-comment>
+            </p>
             <p>The default value for the attribute is declared using the
                 <xmlatt>a:defaultValue</xmlatt> attribute.</p>
             <p>For
@@ -302,6 +286,10 @@
     />
   &lt;/optional>
 &lt;/define></codeblock></p>
+            <draft-comment author="robander" time="17 February 2015">I don't know why the following
+              would be a MUST - it's a convention, but grammars should work just fine even if
+              somebody chose to define @class within the group that defines other attributes for an
+              element (I've seen this done with DTDs).</draft-comment>
             <p>The <xmlatt>class</xmlatt> attribute declarations for a module <term
                 outputclass="RFC-2119" rev="terminology">MUST</term> be grouped together at the end
               of the module after all other declarations. The <xmlatt>class</xmlatt> attribute
