@@ -22,8 +22,8 @@
     </p>
     <section>
       <title>Module names</title>
-      <p>Each vocabulary module has a short name that is used to construct file names, entity names,
-        and other names used in associated declarations.</p>
+      <p>Each vocabulary module has a short name that is used to construct group names and other
+        names used in associated declarations.</p>
       <p>For structural modules, the module name <term>must</term> be the element type name of the
         top-level topic or map type defined by the module, such as "concept", "bookmap".</p>
       <p>For element domain modules, the module name <term>must</term> be a name that reflects the
@@ -44,8 +44,9 @@
         specialization, or, for structural modules, in a required domain module. The specialized
         elements <term>must</term> follow the rules of the architecture in defining content models
         and attributes.</p>
-      <p
-        >Domain modules <term>must</term> consist of a single XSD document named <filepath><varname>modulename</varname>Mod.xsd</filepath>. Structural modules <term>must</term> consist of two modules, <filepath><varname>modulename</varname>Grp.xsd</filepath>, which contains all element name groups, and <filepath><varname>modulename</varname>Mod.xsd</filepath>, which contains all other declarations for the module.</p>
+      <p>Domain modules <term>must</term> consist of a single XSD document. Structural modules
+          <term>must</term> consist of two modules; one module contains all element name groups, and
+        the other contains all other declarations for the module.</p>
       <p>For each element type declared in the vocabulary module there must be an xs:group whose
         name is the element type name and whose one member is a reference to the element type,
         e.g.:<codeblock>&lt;xs:group name="codeph">
@@ -58,8 +59,8 @@
       <p>The element name group provides a layer of abstraction that facilitates redefinition. A
         document type shell can redefine an element group to add domain-specialized elements or
         replace a base element type with one or more specializations of that type.</p>
-      <p
-        >For domain modules, the group definitions <term>should</term> be grouped together at the start of the domain's XSD document. The definitions <term>may</term> occur in any order.</p>
+      <p>For domain modules, the group definitions <term>should</term> be grouped together at the
+        start of the domain's XSD document. The definitions can occur in any order.</p>
       <p>Each element type <term>must</term> have a corresponding content model group named
             <codeph><i>tagname</i>.content</codeph>. The value of the group <term>must</term> be the
         complete content model definition. For
@@ -72,8 +73,8 @@
     &lt;/xs:choice>
   &lt;/xs:sequence>
 &lt;/xs:group></codeblock></p>
-      <p>The content model group <term>may</term> be overridden in constraint modules to further
-        constrain the content model for the element type.</p>
+      <p>The content model group can be overridden in constraint modules to further constrain the
+        content model for the element type.</p>
       <p>Each element type <term>must</term> have a corresponding attribute group named
             <codeph><i>tagname</i>.attributes</codeph>. The group must declare all attributes used
         by the element type except for the <xmlatt>class</xmlatt> attribute. For
@@ -168,8 +169,6 @@
         &lt;xs:attribute ref="xml:space" fixed="preserve"/>
         &lt;xs:attributeGroup ref="global-atts"/>
   &lt;/xs:attributeGroup></codeblock></p>
-      <p>Each xs:element declaration <term>should</term> include descriptive documentation as in the
-        examples above.</p>
     </section>
   </conbody>
 </concept>
