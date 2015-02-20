@@ -8,10 +8,24 @@
   <conbody>
     <p><ph rev="review-2">With the exception of the composite document type,</ph> DTD document type
       shells <term outputclass="RFC-2119" rev="terminology">MUST NOT</term> directly declare element
-      types or attributes. A DTD document type shell <term outputclass="RFC-2119" rev="terminology"
-        >MUST</term> conform to the following coding requirements.</p>
-    <draft-comment author="robander" time="10 February 2015">Not sure we need the "MUST conform to
-      these rules" statement - isn't that redundant?</draft-comment>
+      types or attributes.</p>
+    <draft-comment author="robander" time="20 February 2014">Maybe we can get consistent here? Use
+      conref? Or does the use of @domains for XSD cause problems?<ul>
+        <li>Text from DTD doctype:<p>Each section of the document type shell <ph rev="review-2"
+              >must</ph> occur in the following order. The modular DTD approach to specialization
+            and constraints relies heavily upon parameter entities. Parameter entities must be
+            declared before they are used, so the order defined below is necessary in order to
+            support those features while complying with more basic XML parsing rules.</p></li>
+        <li>Text from RNG:<p>RELAX NG document-type shells <term outputclass="RFC-2119"
+              rev="terminology">MUST NOT</term> directly declare element types or attributes. A
+            RELAX NG document-type shell <term outputclass="RFC-2119" rev="terminology">MUST</term>
+            conform to the following coding requirements, as well as the requirements defined in
+              <xref href="using-relax-ng.dita"/>.</p></li>
+        <li>Text from XSD:<p>XSD document type shells <term outputclass="RFC-2119" rev="terminology"
+              >MUST NOT</term> directly declare element types or attributes (except for the
+              <xmlatt>domains</xmlatt> attribute, which always reflects the details of the domains
+            and structural types integrated by the shell).</p></li>
+      </ul></draft-comment>
     <p>Each section of the document type shell <ph rev="review-2">must</ph> occur in the following
       order. The modular DTD approach to specialization and constraints relies heavily upon
       parameter entities. Parameter entities must be declared before they are used, so the order
@@ -78,24 +92,23 @@
       <dlentry>
         <dt>Element domain definition inclusions</dt>
         <dd>This section defines content models and attribute sets for specialized domain elements.
-            <draft-comment author="robander" time="10 February 2015">Need to think through this: in
-            general, there is no requirement to have "highlight domain" module come after "task"
-            module, though we require it by setting up these sections. I think if my APIRef doc
-            depended on the software domain, I would either need to embed the softwareDomain.mod
-            first (fine from XML perspective) or I would need to redeclare the %apiname; type
-            parameter entities that I use.</draft-comment></dd>
+          This section is usually placed after the "Structural definition inclusions", but in some
+          cases the two sections may be mixed; an example of this is included below.<draft-comment
+            author="robander" time="10 February 2015">There is no technical requirement to have
+            "highlight domain" module come after "task" module, though we require it by setting up
+            these sections. If my APIRef doc depended on the programming domain, I would either need
+            to embed the programmingDomain.mod before the APIRef structural module, or I would need
+            the APIRef module to predeclare the %apiname; parameter entity (and any other entities I
+            use).</draft-comment></dd>
       </dlentry>
     </dl>
     <!--<p>Shells <term outputclass="RFC-2119" rev="terminology">SHOULD</term> have an initial set of comments that describe the shell and indicate the public identifiers, URNs, or absolute URLs by which the shell should be referenced in DOCTYPE declarations. </p>-->
-    <p>Each of the sections in a
-      DTD<?oxy_insert_start author="Kristen Eberlein" timestamp="20150212T182101-0500"?>-based<?oxy_insert_end?>
-      document-type shell establishes rules for encoding. These rules ensure that the shell follows
-      all XML parsing rules for DTDs, while also establishing a modular design that simplifies
-      creation of new
-      <?oxy_insert_start author="Kristen Eberlein" timestamp="20150212T182152-0500"?>document type
-      <?oxy_insert_end?>shells. By convention, <filepath>.ent</filepath> is used to indicate files
-      that only define parameter entities, while <filepath>.mod</filepath> is used to indicate files
-      that define elements or constraints.</p>
+    <p>Each of the sections in a DTD-based document-type shell establishes rules for encoding. These
+      rules ensure that the shell follows all XML parsing rules for DTDs, while also establishing a
+      modular design that simplifies creation of new document type shells. By convention,
+        <filepath>.ent</filepath> is used to indicate files that only define parameter entities,
+      while <filepath>.mod</filepath> is used to indicate files that define elements or
+      constraints.</p>
     <dl>
       <dlentry>
         <dt>Topic or map entity inclusions</dt>
@@ -339,10 +352,11 @@
     "highlightDomain.mod"
 >%hi-d-def;]]></codeblock>
           <note>If a structural module depends on a domain, the domain module should be included
-            before the structural module, even though this mixes the two final sections. Technically
-            (to ensure XML validity), the only solid requirement is that both domain and structural
-            modules be declared after all other modules that they specialize from or depend
-            on.</note>
+            before the structural module. This erases the boundary between the final two sections,
+            but is necessary to ensure that modules are embedded after their dependencies.
+            Technically (to ensure XML validity), the only solid requirement is that both domain and
+            structural modules be declared after all other modules that they specialize from or
+            depend on.</note>
         </dd>
       </dlentry>
     </dl>

@@ -7,11 +7,27 @@
     more domain modules, and zero or more constraint modules. A shell XSD is organized into
     sections, where each section contains a specific type of declaration.</shortdesc>
   <conbody>
-    <p>An XSD document type shell <term outputclass="RFC-2119" rev="terminology">MUST</term> conform
-      to the following coding requirements. XSD document type shells <term outputclass="RFC-2119"
-        rev="terminology">MUST NOT</term> directly declare element types or attributes (except for
-      the <xmlatt>domains</xmlatt> attribute, which always reflects the details of the domains and structural types
-      integrated by the shell).</p>
+    <p>XSD document type shells <term outputclass="RFC-2119" rev="terminology">MUST NOT</term>
+      directly declare element types or attributes (except for the <xmlatt>domains</xmlatt>
+      attribute, which always reflects the details of the domains and structural types integrated by
+      the shell).</p>
+    <draft-comment author="robander" time="20 February 2014">Maybe we can get consistent here? Use
+      conref? Or does the use of @domains for XSD cause problems?<ul>
+        <li>Text from DTD doctype:<p>Each section of the document type shell <ph rev="review-2"
+              >must</ph> occur in the following order. The modular DTD approach to specialization
+            and constraints relies heavily upon parameter entities. Parameter entities must be
+            declared before they are used, so the order defined below is necessary in order to
+            support those features while complying with more basic XML parsing rules.</p></li>
+        <li>Text from RNG:<p>RELAX NG document-type shells <term outputclass="RFC-2119"
+              rev="terminology">MUST NOT</term> directly declare element types or attributes. A
+            RELAX NG document-type shell <term outputclass="RFC-2119" rev="terminology">MUST</term>
+            conform to the following coding requirements, as well as the requirements defined in
+              <xref href="using-relax-ng.dita"/>.</p></li>
+        <li>Text from XSD:<p>XSD document type shells <term outputclass="RFC-2119" rev="terminology"
+              >MUST NOT</term> directly declare element types or attributes (except for the
+              <xmlatt>domains</xmlatt> attribute, which always reflects the details of the domains
+            and structural types integrated by the shell).</p></li>
+      </ul></draft-comment>
     <p>DITA XSDs use the XML Schema redefine feature (xs:redefine) to override base group
       definitions for content models and attribute lists. This facility is analogous to the
       parameter entities used for DTDs. Unlike DTD parameter entities, an xs:redefine both includes
