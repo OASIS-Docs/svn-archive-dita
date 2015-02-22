@@ -4,33 +4,36 @@
   id="domainpattern"
   xml:lang="en-us">
   <title>DTD: Coding requirements for element domain modules</title>
-  <shortdesc>An element domain vocabulary module defines element types that are appropriate for the
-    subject-matter or application domain for which they are designed. The purpose is usually to
-    enhance the user's interaction by providing semantic elements whose names more accurately
-    denote their content, making that content easier to search and retrieve.</shortdesc>
+  <!--<shortdesc>An element domain vocabulary module defines element types that are appropriate for the subject-matter or application domain for which they are designed. The purpose is usually to enhance the user's interaction by providing semantic elements whose names more accurately denote their content, making that content easier to search and retrieve.</shortdesc>-->
+  <shortdesc>The vocabulary modules that define element domains have an additional coding
+    requirement. The entity declaration (.ent) file must include a a parameter entity for each
+    element that is extended by the domain.</shortdesc>
   <conbody>
-    <section>
-      <title>Domain entity file</title>
-      <p>In addition to the domain declaration entity, the entity declaration file for element
-        domain modules <term>must</term> include the following components:</p>
-      <dl>
-        <dlentry>
-          <dt>Element extension entity</dt>
-          <dd>
-            <p>The declaration (<filepath>.ent</filepath>) file <term>must</term> define an
-              entity for each element extended by the domain. The base of the entity name is the
-              abbreviation for the domain and the extension of the entity name is the name of the
-              extended element. For example, the highlight domain (abbreviated as <codeph
-                >hi-d</codeph>) extends the <codeph>ph</codeph> element, so the entity for the
-              extended element is named <codeph>hi-d-ph</codeph>. </p>
-            <p>The value of the entity is a  list of the specialized elements that are intended to
-              occur in the same locations as the extended element. Each element must be separated by
-              the vertical line ( | ) symbol.</p>
-            <p>For example, the <codeph>hi-d-ph</codeph> entity is defined as follows:</p>
-            <codeblock>&lt;!ENTITY % hi-d-ph "b | u | i | <ph rev="DITA1.3 proposal-13031">line-through | overline |</ph> tt | sup | sub"></codeblock>
-          </dd>
-        </dlentry>
-      </dl>
-    </section>
+    <!--<p>In addition to the domain declaration entity, the entity declaration file for element domain modules <term outputclass="RFC-2119" rev="terminology">MUST</term> include </p>-->
+    <dl>
+      <dlentry>
+        <dt>Parameter entity name</dt>
+        <dd>
+          <p>The name of the parameter entity is the abbreviation for the domain, followed by a
+            hyphen ("-"), and the name of the element that is extended.</p>
+          <p outputclass="example">For example, the highlighting domain (abbreviated as
+              <codeph>hi-d</codeph>) extends the <xmlelement>ph</xmlelement> element, so the
+            parameter entity for the extended element is named <codeph>hi-d-ph</codeph>. </p>
+        </dd>
+      </dlentry>
+      <dlentry>
+        <dt>Parameter entity value</dt>
+        <dd>
+          <p>The value of the parameter entity is a list of the specialized elements that can occur
+            in the same locations as the extended element. Each element must be separated by the
+            vertical line ( | ) symbol.</p>
+        </dd>
+      </dlentry>
+    </dl>
+    <example>
+      <title>Example</title>
+      <p>For example, the parameter entity for the highlighting domain is defined as follows:</p>
+      <codeblock>&lt;!ENTITY % hi-d-ph "b | u | i | <ph rev="DITA1.3 proposal-13031">line-through | overline |</ph> tt | sup | sub"></codeblock>
+    </example>
   </conbody>
 </concept>
