@@ -114,10 +114,13 @@
                %univ-atts;
                value
                                                      (atomic |
+                           branched |
                            collection |
-                           networked |
                            hierarchical |
                            linear |
+                           mixed |
+                           networked |
+                           parceled |
                            -dita-use-conref-target)
                                     #REQUIRED"
 >
