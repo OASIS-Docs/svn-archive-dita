@@ -7,37 +7,26 @@
     base topic or map type. The purpose is usually to enhance the user's interaction by adapting the
     topic or map type to its particular purposes.</shortdesc>
   <conbody>
-    <p>A structural type module <term>must</term> conform to the following coding requirements in
-      addition to the general module coding requirements: </p>
-    <section id="section_1D21A852F62148C9B5935D0B90478D50">
-      <title>Default included domains entity</title>
-      <p>The module <term>must</term> define the <codeph>included-domains</codeph> entity with a
-        default value, as in the following
-        example:<codeblock><![CDATA[<!ENTITY included-domains "">]]></codeblock></p>
-      <p>A document type shell can predefine the <codeph>included-domains</codeph> entity to list
-        domains to be added to the document type.</p>
-      <p>Structural vocabulary modules may require the use of specific domains. In that case, the
-        default value of the <codeph>included-domains</codeph> entity must include the appropriate
-        domain use declaration, for
-        example:<codeblock>&lt;!ENTITY included-domains "(topic myDomain)"></codeblock></p>
-      <p>The list of included domains <term>must</term> declare the domains from most generic (on
-        the left) to most specialized, current domain (on the right). See <xref
-          href="domainsatt.dita#domainsatt" format="dita">Domain usage declaration (the <xmlatt>domains</xmlatt>
-          attribute)</xref>.</p>
-    </section>
+    <p>A structural type module must conform to the following coding requirements in addition to the
+      general module coding requirements: </p>
+    <draft-comment author="robander" time="March 3 2015">Removed the requirement to define
+      &amp;included-domains, per today's TC. Once gone, this topic ONLY covers how to set @domains
+      and @DITAArchVersion on the topic or map element. I suspect this can be combined with another
+      topic.</draft-comment>
     <section>
       <title>Topic and map element attributes</title>
-      <p>The topic or map element type <term>must</term> set the <xmlatt>DITAArchVersion</xmlatt> attribute to the
-        DITAArchVersion entity and the <xmlatt>domains</xmlatt> attribute to the included-domains entity. These
-        attributes give processors a reliable way to check the architecture version and look up the
-        list of domains available in the document type.</p>
+      <p>The topic or map element type <term outputclass="RFC-2119" rev="terminology">MUST</term>
+        set the <xmlatt>DITAArchVersion</xmlatt> attribute to the DITAArchVersion entity and set the
+          <xmlatt>domains</xmlatt> attribute to the included-domains entity. These attributes give
+        processors a reliable way to check the architecture version and look up the list of domains
+        available in the document type.</p>
+      <p>The following example shows how the <xmlatt>concept</xmlatt> element is defined in DITA
+        1.3. The <xmlatt>domains</xmlatt> is defined directly, while the arch-atts parameter entity
+        is used to pull in a common definition of <xmlatt>DITAArchVersion</xmlatt>.</p>
       <codeblock>&lt;!ATTLIST concept    
   %concept.attributes;
   %arch-atts;
-  domains 
-    CDATA 
-       "&amp;included-domains;"
-></codeblock>
+  domains  CDATA  "&amp;included-domains;"></codeblock>
     </section>
   </conbody>
 </concept>
