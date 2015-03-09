@@ -62,6 +62,31 @@
    However, the two forms of address have different practical and intermediate processing
    implications.
    <!--See <xref format="dita" href="ditaaddressing.dita#id">DITA addressing</xref>.--></p>
+  <draft-comment author="Kris Eberlein" time="March 9 2015">
+   <p>If we are going to use the term "map tree", then we need to define it properly.</p>
+  </draft-comment>
+  <p>Links from maps to other maps, topics, or non-DITA resources establish explicit dependencies
+   from the map that contains the links to the associated resources. Links from maps to maps create
+   a "map tree". The set of dependencies for a root map is the union of the dependencies of all the
+   maps in the map tree.</p>
+  <draft-comment author="robander" time="March 9 2015">I'm not sure what the following paragraph is
+   trying to convey, other than the message that you should use keys? This seems to be essentially a
+   list of optional behaviors for processors, and ways to avoid those behaviors. I'm not sure we
+   need to explaiin how a processor determines dependencies from a map tree, or what can / MAY be
+   left out of the dependency list?</draft-comment>
+  <p>Links from a topic to other topics, maps, or non-DITA resources establish explicit dependencies
+   from the topic that contains the links to the associated resources, and implicit dependencies
+   from any maps that use that linking topic to its dependencies. For the purposes of determining
+   the set of dependencies for a map tree, processors may ignore any implicit dependencies created
+   by links within topics that are not also established by explicit dependencies. In the case where
+   a map includes a topic that includes a topic-to-topic link, where the linked topic is not
+   explicitly included in the map, and the processor considers only dependencies that are explicitly
+   defined in the map, the processor may fail to resolve the topic-to-topic link. This case can be
+   avoided by using a resource-only topic reference in the map tree to establish the dependency
+   explicitly. If the resource-only topicref also defines a key, the link within the topic can then
+   be changed to use a key reference (<xmlatt>keyref</xmlatt> or <xmlatt>conkeyref</xmlatt>) instead
+   of a URI reference (<xmlatt>href</xmlatt> or <xmlatt>conref</xmlatt>).
+   <!--See <xref href="key-based_addressing.dita" format="dita">Key-based addressing</xref>.--></p>
   <p>Navigation links have an associated scope that indicates the closeness of the relationship of
    the linking element to associated
    resources.<!-- See <xref format="dita" href="../../langRef/attributes/thescopeattribute.dita"/>.--></p>
