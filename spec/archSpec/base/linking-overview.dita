@@ -18,7 +18,16 @@
   <p>An element that establishes one or more such relationships is a <term>link-defining
     element</term>. Some element types, such as <xmlelement>link</xmlelement> and
     <xmlelement>xref</xmlelement>, always are link-defining elements. Other element types become
-   link-defining elements only when they specify specific link-defining attributes. </p>
+   link-defining elements only when they specify specific link-defining attributes. <draft-comment
+    author="robander" time="March 9 2015">Question about the previous line. Are the following link
+    defining elements simply because they can take href/keyref? Or are they only link defining
+    elements when one or both are specified? If the latter, then the statement we make today is
+    technically
+     incorrect.<codeblock>&lt;link>&lt;linktext>Link with no href&lt;/linktext>&lt;/link>
+&lt;xref otherprops="ho-hum">Widgets&lt;/xref></codeblock><p>Sam
+     applies to the "In general" para that follows. Note that in the next paragraph about conref,
+     it's the <b>use</b> of @conref, not the fact that it can be there, which turns an element into
+     a use-by-reference link.</p></draft-comment></p>
   <p>Most elements become a use-by-reference link by specifying the <xmlatt>conref</xmlatt> or
     <xmlatt>conkeyref</xmlatt> attribute. Elements such as <xmlelement>term</xmlelement> and
     <xmlelement>keyword</xmlelement> can become navigation links by using the
@@ -27,7 +36,10 @@
   <p>In general, elements within topics that take both the <xmlatt>href</xmlatt> and
     <xmlatt>keyref</xmlatt> attributes always act as elements that define a navigation link, while
    elements that take <xmlatt>keyref</xmlatt> but not <xmlatt>href</xmlatt> act as elements that
-   define a navigation link only when they specify the <xmlatt>keyref</xmlatt> attribute.</p>
+   define a navigation link only when they specify the <xmlatt>keyref</xmlatt>
+    attribute.<draft-comment author="robander" time="March 9 2015">Same as above -- &lt;source>
+    takes both href and keyref. Is this always a navigation
+    link?<codeblock>&lt;source>My Overactive Imagination&lt;/source></codeblock></draft-comment></p>
   <p>A link-defining element can establish more than one relationship. For example, an element can
    establish both a content reference link and a navigation link. A single row in a relationship
    table can establish a number of distinct relationships among the topics referenced in the
