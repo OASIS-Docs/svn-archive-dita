@@ -28,15 +28,35 @@
     element</term>. Some element types, such as <xmlelement>link</xmlelement> and
     <xmlelement>xref</xmlelement>, always are link-defining elements. Other element types become
    link-defining elements only when they specify specific link-defining attributes. <draft-comment
-    author="robander" time="March 9 2015">Question about the previous line. Are the following link
-    defining elements simply because they can take href/keyref? Or are they only link defining
-    elements when one or both are specified? If the latter, then the statement we make today is
-    technically
-     incorrect.<codeblock>&lt;link>&lt;linktext>Link with no href&lt;/linktext>&lt;/link>
-&lt;xref otherprops="ho-hum">Widgets&lt;/xref></codeblock><p>Sam
-     applies to the "In general" para that follows. Note that in the next paragraph about conref,
-     it's the <b>use</b> of @conref, not the fact that it can be there, which turns an element into
-     a use-by-reference link.</p></draft-comment></p>
+    author="robander" time="March 9 2015">Question about the previous paragraph. Are &lt;link> and
+    &lt;xref> "always link-defining elements" simply because they <i>can</i> take href/keyref? Or
+    are they only link defining elements when one or both of the attributes are specified? If the
+    latter, then the statement we make today is technically incorrect. We seem to be saying the
+    former (these are always link-defining elements even with no attributes), but I would not have
+    considered these to be link defining
+     elements:<codeblock>&lt;link>&lt;linktext>Link with no href&lt;/linktext>&lt;/link>
+&lt;xref otherprops="ho-hum">Widgets&lt;/xref></codeblock><p>Same
+     applies to the "In general" paragraph that follows just below. Note that in the next paragraph
+     about conref, it's the <b>use</b> of @conref, not the fact that it can be there, which turns an
+     element into a use-by-reference link.</p><p>Looking at this paragraph and the two that follow,
+     I've got a few questions:<ul>
+      <li>Here we describe "link-defining elements" as elements that establish a navigation
+       relationship, a use-by-reference relationship, or both. I think this would apply to only
+       specific instances (&lt;p> is only a link-defining element when using @conref). Are we saying
+       something different with the follow-up about link and xref?</li>
+      <li>In the last of the three, we say that elements that take both @href and @keyref
+         <b><i>always</i></b> act as elements that define a navigation link. But what about the
+       following? Or are we implying "The source element always acts as an element that defines a
+       navigation link, even if specific instances do
+       not"?<codeblock>&lt;source>My Overactive Imagination&lt;/source></codeblock></li>
+      <li>More generally, this topic seems to focus on defining links that are "navigation
+       relationships" versus "use-by-reference" relationships. The term "navigation relationship" is
+       only ever used in this topic, though "navigation link" is used elsewhere. The term
+       "use-by-reference" is primarily used in this topic and a couple of other linking topics. It's
+       also used in the langRef topics for &lt;fn> and &lt;anchor>, though it does not have the same
+       meaning in the &lt;fn> topic. It feels a little like we are creating new terms for this
+       section, to describe linking concepts that are covered elsewhere.</li>
+     </ul></p></draft-comment></p>
   <p>Most elements become a use-by-reference link by specifying the <xmlatt>conref</xmlatt> or
     <xmlatt>conkeyref</xmlatt> attribute. Elements such as <xmlelement>term</xmlelement> and
     <xmlelement>keyword</xmlelement> can become navigation links by using the
@@ -45,10 +65,7 @@
   <p>In general, elements within topics that take both the <xmlatt>href</xmlatt> and
     <xmlatt>keyref</xmlatt> attributes always act as elements that define a navigation link, while
    elements that take <xmlatt>keyref</xmlatt> but not <xmlatt>href</xmlatt> act as elements that
-   define a navigation link only when they specify the <xmlatt>keyref</xmlatt>
-    attribute.<draft-comment author="robander" time="March 9 2015">Same as above -- &lt;source>
-    takes both href and keyref. Is this always a navigation
-    link?<codeblock>&lt;source>My Overactive Imagination&lt;/source></codeblock></draft-comment></p>
+   define a navigation link only when they specify the <xmlatt>keyref</xmlatt> attribute.</p>
   <p>A link-defining element can establish more than one relationship. For example, an element can
    establish both a content reference link and a navigation link. A single row in a relationship
    table can establish a number of distinct relationships among the topics referenced in the
@@ -69,11 +86,16 @@
    from the map that contains the links to the associated resources. Links from maps to maps create
    a "map tree". The set of dependencies for a root map is the union of the dependencies of all the
    maps in the map tree.</p>
-  <draft-comment author="robander" time="March 9 2015">I'm not sure what the following paragraph is
-   trying to convey, other than the message that you should use keys? This seems to be essentially a
-   list of optional behaviors for processors, and ways to avoid those behaviors. I'm not sure we
-   need to explaiin how a processor determines dependencies from a map tree, or what can / MAY be
-   left out of the dependency list?</draft-comment>
+  <draft-comment author="robander" time="March 9 2015">I'm unclear what we're getting from the
+   following paragraph that begins "Links from a topic to other topics, maps, ..."<p>My
+    interpretation of the paragraph is that it says: "When you link from one thing to another, that
+    creates a dependency. If you want to collect the dependencies from a map tree, collect
+    everything referenced from the map tree. If a topic in that map tree references something
+    outside of the map tree, you don't have to include it, but you can. Also, that's a bad idea, you
+    should include it in your map with processing-role="resource-only", and even better, you should
+    use keys."</p><p>This seems to be essentially a list of optional behaviors for processors, none
+    of which is really normative, followed by a push to use keys instead of URIs. Or am I missing
+    something?</p></draft-comment>
   <p>Links from a topic to other topics, maps, or non-DITA resources establish explicit dependencies
    from the topic that contains the links to the associated resources, and implicit dependencies
    from any maps that use that linking topic to its dependencies. For the purposes of determining
