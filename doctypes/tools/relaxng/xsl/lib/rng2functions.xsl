@@ -293,7 +293,7 @@
   
   <xsl:function name="rngfunc:getStartElementsForExternalRef" as="xs:string*">
     <xsl:param name="externalRef" as="element(rng:externalRef)"/>
-    <xsl:param name="doDebug" as="xs:boolean" required="no"/>
+    <xsl:param name="doDebug" as="xs:boolean"/>
     
     <xsl:variable name="moduleUri" as="xs:string" 
       select="$externalRef/ancestor-or-self::*[@origURI != ''][1]/@origURI"
@@ -507,7 +507,8 @@
       'series',
       'source',
       'vrm',
-      'vrmlist'               )"
+      'vrmlist'
+      )"
     />
     
     <!-- The tag names of top-level element types defined in the candidate module: -->
@@ -537,7 +538,7 @@
         select="$topLevelNames"/></xsl:message>
     </xsl:if>
     
-    <!-- List comparisons are true of any item in the left-hand list occurs in the right-hand list. -->
+    <!-- List comparisons are true if any item in the left-hand list occurs in the right-hand list. -->
     <xsl:variable name="result" as="xs:boolean" 
       select="$top-level-types = $topLevelNames"/>
     <xsl:if test="$doDebug">
@@ -574,6 +575,112 @@
     <xsl:sequence select="$result"/>
     
   </xsl:function>
+  
+  <xsl:function name="rngfunc:isStandardModule" as="xs:boolean">
+    <!-- Returns true if the candidate module is a TC-defined module.
+      -->
+    <xsl:param name="candModule" as="document-node()">
+      <!-- The candidate module. -->
+    </xsl:param>
+    
+    <xsl:variable name="idType" as="xs:string"
+      select="if (ends-with(rngfunc:getModuleType($candModule/*), 'shell'))
+                 then 'rngShell'
+                 else 'rngMod'"
+    />
+    
+    <xsl:variable name="result" as="xs:boolean"
+      select="starts-with(rngfunc:getPublicId($candModule/*, $idType),
+                       'urn:oasis:names:tc:')"
+    />
+    <xsl:sequence select="$result"/>
+  </xsl:function>
+
+  <!-- Returns the set of module documents reflecting the modules
+       directly or indirectly included by the starting grammar (e.g.,
+       a document type shell.
+       
+       NOTE: This returns *all* included modules, including base
+       modules. rngfunc:getIncludedModules() excludes topic and map
+       modules and thus base modules included by them.
+       
+       For XSD generation, we have to handle all the modules because
+       of how overrides work.
+    -->
+  <xsl:function name="rngfunc:getIncludedModuleDocs" as="document-node()*">
+    <xsl:param name="grammar" as="element(rng:grammar)"/>
+    <xsl:sequence select="rngfunc:getIncludedModuleDocs($grammar, false())"/>
+  </xsl:function>
+  
+  <xsl:function name="rngfunc:getIncludedModuleDocs" as="document-node()*">
+    <xsl:param name="grammar" as="element(rng:grammar)"/>
+    <xsl:param name="doDebug" as="xs:boolean"/>
+    
+    <xsl:variable name="result" as="document-node()*">
+      <xsl:for-each select="$grammar//rng:include">
+        <xsl:if test="$doDebug">
+          <xsl:message> + [DEBUG] rngfunc:getIncludedModuleDocs(): Include of "<xsl:value-of select="@href"/>"</xsl:message>
+        </xsl:if>
+        <xsl:variable name="module" select="document(@href,.)"/>
+        <xsl:choose>
+          <xsl:when test="$module">            
+            <xsl:if test="$doDebug">
+              <xsl:message> + [DEBUG] rngfunc:getIncludedModuleDocs(): including module "<xsl:value-of select="rngfunc:getModuleShortName($module/*)"/>"</xsl:message>
+            </xsl:if>
+            <xsl:sequence select="$module"/>            
+            <xsl:sequence  select="rngfunc:getIncludedModuleDocs($module/*, $doDebug)"/>
+          </xsl:when>
+          <xsl:otherwise>
+            <xsl:message> - [WARN] rngfunc:getIncludedModules(): Failed to resolve URI "<xsl:value-of select="@href"/>" to a module.</xsl:message>
+            <xsl:message> - [WARN]    Base URI = "<xsl:value-of select="base-uri(.)"/>"</xsl:message>
+          </xsl:otherwise>
+        </xsl:choose>
+      </xsl:for-each>
+    </xsl:variable>
+    <xsl:sequence select="$result"/>
+    
+  </xsl:function>
+  
+ 
+  <!-- Returns the set of rng:grammar elements reflecting the modules
+       directly or indirectly included by the starting grammar (e.g.,
+       a document type shell.
+    -->
+  <xsl:function name="rngfunc:getIncludedModules" as="element(rng:grammar)*">
+    <xsl:param name="grammar" as="element(rng:grammar)"/>
+    <xsl:sequence select="rngfunc:getIncludedModules($grammar, false())"/>
+  </xsl:function>
+  
+  <xsl:function name="rngfunc:getIncludedModules" as="element(rng:grammar)*">
+    <xsl:param name="grammar" as="element(rng:grammar)"/>
+    <xsl:param name="doDebug" as="xs:boolean"/>
+    
+    <xsl:variable name="result" as="element()*">
+      <xsl:for-each select="$grammar//rng:include">
+        <xsl:variable name="module" select="document(@href,.)"/>
+        <xsl:choose>
+          <xsl:when test="$module">
+            <xsl:if test="
+              rngfunc:isElementDomain($module) or 
+              rngfunc:isAttributeDomain($module)  or
+              rngfunc:isConstraintModule($module)  or
+              (rngfunc:isTypeModule($module) and 
+              not(rngfunc:getModuleShortName($module/*) = ('topic', 'map')))">
+              <xsl:sequence select="$module/*"/>
+            </xsl:if>
+            <xsl:sequence  select="rngfunc:getIncludedModules($module/*, $doDebug)"/>
+          </xsl:when>
+          <xsl:otherwise>
+            <xsl:message> - [WARN] rngfunc:getIncludedModules(): Failed to resolve URI "<xsl:value-of select="@href"/>" to a module.</xsl:message>
+            <xsl:message> - [WARN]    Base URI = "<xsl:value-of select="base-uri(.)"/>"</xsl:message>
+          </xsl:otherwise>
+        </xsl:choose>
+      </xsl:for-each>
+    </xsl:variable>
+    <xsl:sequence select="$result"/>
+    
+  </xsl:function>
+  
   
   <!-- ==========================================
         String formatting functions

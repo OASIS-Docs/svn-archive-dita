@@ -27,8 +27,11 @@
   
   <xsl:template mode="removeDivs" match="rng:grammar" priority="10">
     <xsl:param name="doDebug" as="xs:boolean" tunnel="yes" select="false()"/>
+
     <xsl:variable name="origURI" select="string(document-uri(root(.)))" as="xs:string?"/>
-    <!--<xsl:message> + [DEBUG] removeDivs: rng:grammar, origURI="<xsl:value-of select="$origURI"/>"</xsl:message>-->
+    <xsl:if test="$doDebug">
+      <xsl:message> + [DEBUG] removeDivs: rng:grammar, origURI="<xsl:value-of select="$origURI"/>"</xsl:message>
+    </xsl:if>
     <xsl:copy>
       <xsl:if test="$origURI">
     <!--<xsl:message> + [DEBUG] removeDivs: Constructing @origURI attribute</xsl:message>-->

@@ -399,7 +399,7 @@
     >
     <xsl:param name="doDebug" as="xs:boolean" tunnel="yes" select="false()"/>
     <xsl:call-template name="handleXsdEntries">
-      <xsl:with-param name="doDebug" select="$doDebug" as="xs:boolean"/>
+      <xsl:with-param name="doDebug" as="xs:boolean" tunnel="yes" select="$doDebug" />
       <xsl:with-param name="ext" select="'xsd'" as="xs:string"/>
       <xsl:with-param name="dirName" select="'xsd'" as="xs:string"/>
     </xsl:call-template>
@@ -411,7 +411,7 @@
     >
     <xsl:param name="doDebug" as="xs:boolean" tunnel="yes" select="false()"/>
     <xsl:call-template name="handleRncRngEntries">
-      <xsl:with-param name="doDebug" select="$doDebug" as="xs:boolean"/>
+      <xsl:with-param name="doDebug" as="xs:boolean" tunnel="yes" select="$doDebug" />
       <xsl:with-param name="ext" select="'rng'" as="xs:string"/>
       <xsl:with-param name="dirName" select="'rng'" as="xs:string"/>
     </xsl:call-template>
@@ -423,7 +423,7 @@
     >
     <xsl:param name="doDebug" as="xs:boolean" tunnel="yes" select="false()"/>
     <xsl:call-template name="handleRncRngEntries">
-      <xsl:with-param name="doDebug" select="$doDebug" as="xs:boolean"/>
+      <xsl:with-param name="doDebug" as="xs:boolean" tunnel="yes" select="$doDebug" />
       <xsl:with-param name="ext" select="'rnc'" as="xs:string"/>
       <xsl:with-param name="dirName" select="'rnc'" as="xs:string"/>
     </xsl:call-template>

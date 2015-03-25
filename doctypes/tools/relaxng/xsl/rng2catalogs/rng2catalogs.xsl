@@ -56,6 +56,19 @@
   
   <xsl:param name="rootDir" as="xs:string" required="no"/>
   
+  <xsl:param name="catalogType" as="xs:string" select="'all'"/>
+  <!-- The catalogType parameter specifies the type of catlaog
+       to be produced:
+       
+       - 'all' : Entries for each type of schema are included
+       - 'dtd' : Only DTD entries
+       - 'rng' : Only RNG entries
+       - 'rnc' : Only RNC entries
+       - 'schema' : The XSDs that use URNs to reference modules
+       - 'schema-url' : The XSDs that use URls to reference modules
+       
+    -->
+  
   <xsl:output omit-xml-declaration="yes"/>
   
   <xsl:template name="processDir">
@@ -98,7 +111,7 @@
     <xsl:call-template name="generateCatalog">
       <xsl:with-param name="doDebug" as="xs:boolean" select="$doDebug" tunnel="yes"/>
       <xsl:with-param name="rngDocs" select="$rngDocs" as="document-node()*"/>
-      <xsl:with-param name="catalogType" select="'all'" as="xs:string"/>
+      <xsl:with-param name="catalogType" select="$catalogType" as="xs:string"/>
       <xsl:with-param name="catalogUri" as="xs:string"
         select="relpath:toUrl(relpath:newFile($outdir, 'catalog.xml'))"
       />
