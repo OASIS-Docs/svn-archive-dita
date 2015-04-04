@@ -72,7 +72,16 @@
    <!-- ======= MetaData elements, plus keyword and indexterm ======= -->
    <xs:include schemaLocation="../../base/xsd/metaDeclMod.xsd"/>
 
-   <xs:redefine schemaLocation="../../base/xsd/commonElementGrp.xsd">
+  <xs:redefine schemaLocation="../../base/xsd/mapGrp.xsd">
+    <xs:group name="topicref">
+      <xs:choice>
+        <xs:group ref="topicref"/>
+        <xs:group ref="mapgroup-d-topicref"/>
+        <xs:group ref="ditavalref-d-topicref"/>
+      </xs:choice>
+    </xs:group>
+  </xs:redefine>
+  <xs:redefine schemaLocation="../../base/xsd/commonElementGrp.xsd">
       <xs:group name="data">
          <xs:choice>
             <xs:group ref="data"/>

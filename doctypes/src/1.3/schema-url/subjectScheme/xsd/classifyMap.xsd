@@ -57,7 +57,6 @@
 
    <!-- ================ GROUP DEFINITIONS ===================== -->
    <xs:include schemaLocation="../../base/xsd/tblDeclGrp.xsd"/>
-   <xs:include schemaLocation="../../base/xsd/mapGrp.xsd"/>
 
    <!-- =================  MODULE INCLUDE DEFINITION  ================== -->
    <xs:include schemaLocation="../../base/xsd/commonElementMod.xsd"/>
@@ -68,7 +67,16 @@
    <!-- ======= MetaData elements, plus keyword and indexterm ======= -->
    <xs:include schemaLocation="../../base/xsd/metaDeclMod.xsd"/>
 
-   <xs:redefine schemaLocation="../../base/xsd/commonElementGrp.xsd">
+  <xs:redefine schemaLocation="../../base/xsd/mapGrp.xsd">
+    <xs:group name="topicref">
+      <xs:choice>
+        <xs:group ref="topicref"/>
+        <xs:group ref="mapgroup-d-topicref"/>
+        <xs:group ref="ditavalref-d-topicref"/>
+      </xs:choice>
+    </xs:group>
+  </xs:redefine>
+  <xs:redefine schemaLocation="../../base/xsd/commonElementGrp.xsd">
       <xs:group name="data">
          <xs:choice>
             <xs:group ref="data"/>
@@ -158,6 +166,6 @@
    <xs:attributeGroup name="domains-att">
       <xs:attribute name="domains"
                     type="xs:string"
-                    default="(map classify-d) (map map) (topic abbrev-d) (topic delay-d) (map ditavalref-d) (topic glossref-d) (topic hazard-d) (topic hi-d) (topic indexing-d) (map mapgroup-d) (topic markup-d xml-d) (topic markup-d) (topic pr-d) (topic relmgmt-d) (topic sw-d) (topic ui-d) (topic ut-d) a(props deliveryTarget)"/>
+                    default="(map classify-d) (map map) (topic abbrev-d) (topic delay-d) (map ditavalref-d) (map glossref-d) (topic hazard-d) (topic hi-d) (topic indexing-d) (map mapgroup-d) (topic markup-d xml-d) (topic markup-d) (topic pr-d) (topic relmgmt-d) (topic sw-d) (topic ui-d) (topic ut-d) a(props deliveryTarget)"/>
    </xs:attributeGroup>
 </xs:schema>

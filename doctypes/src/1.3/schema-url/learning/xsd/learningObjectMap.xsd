@@ -34,7 +34,6 @@
 
    <!-- ================ GROUP DEFINITIONS ===================== -->
    <xs:include schemaLocation="../../base/xsd/tblDeclGrp.xsd"/>
-   <xs:include schemaLocation="../../base/xsd/mapGrp.xsd"/>
    <xs:include schemaLocation="./learningObjectMapGrp.xsd"/>
 
    <!-- =================  MODULE INCLUDE DEFINITION  ================== -->
@@ -46,7 +45,17 @@
    <!-- ======= MetaData elements, plus keyword and indexterm ======= -->
    <xs:include schemaLocation="../../base/xsd/metaDeclMod.xsd"/>
 
-   <xs:redefine schemaLocation="../../base/xsd/commonElementGrp.xsd">
+  <xs:redefine schemaLocation="../../base/xsd/mapGrp.xsd">
+    <xs:group name="topicref">
+      <xs:choice>
+        <xs:group ref="topicref"/>
+        <xs:group ref="mapgroup-d-topicref"/>
+        <xs:group ref="ditavalref-d-topicref"/>
+        <xs:group ref="learningmap-d-topicref"/>
+      </xs:choice>
+    </xs:group>
+  </xs:redefine>
+  <xs:redefine schemaLocation="../../base/xsd/commonElementGrp.xsd">
       <xs:group name="data">
          <xs:choice>
             <xs:group ref="data"/>
@@ -105,6 +114,6 @@
    <xs:attributeGroup name="domains-att">
       <xs:attribute name="domains"
                     type="xs:string"
-                    default="(map learningAggregationsTopicref-c) (map learningObjectMap) (topic delay-d) (map ditavalref-d) (topic hazard-d) (topic hi-d) (topic indexing-d) (topic learningmap-d) (topic learningmeta-d) (map mapgroup-d) (topic relmgmt-d) (topic ut-d) a(props deliveryTarget)"/>
+                    default="(map learningAggregationsTopicref-c) (map learningObjectMap) (topic delay-d) (map ditavalref-d) (topic hazard-d) (topic hi-d) (topic indexing-d) (map learningmap-d) (topic learningmeta-d) (map mapgroup-d) (topic relmgmt-d) (topic ut-d) a(props deliveryTarget)"/>
    </xs:attributeGroup>
 </xs:schema>

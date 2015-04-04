@@ -49,7 +49,6 @@
 
    <!-- ================ GROUP DEFINITIONS ===================== -->
    <xs:include schemaLocation="./tblDeclGrp.xsd"/>
-   <xs:include schemaLocation="./mapGrp.xsd"/>
 
    <!-- =================  MODULE INCLUDE DEFINITION  ================== -->
    <xs:include schemaLocation="./commonElementMod.xsd"/>
@@ -60,6 +59,15 @@
    <!-- ======= MetaData elements, plus keyword and indexterm ======= -->
    <xs:include schemaLocation="./metaDeclMod.xsd"/>
 
+   <xs:redefine schemaLocation="./mapGrp.xsd">
+     <xs:group name="topicref">
+       <xs:choice>
+         <xs:group ref="topicref"/>
+         <xs:group ref="mapgroup-d-topicref"/>
+         <xs:group ref="ditavalref-d-topicref"/>
+       </xs:choice>
+     </xs:group>
+   </xs:redefine>  
    <xs:redefine schemaLocation="./commonElementGrp.xsd">
       <xs:group name="data">
          <xs:choice>
