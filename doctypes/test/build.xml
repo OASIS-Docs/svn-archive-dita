@@ -24,6 +24,7 @@
   
   <property name="toolsRngDir" location="${toolsDir}/relaxng"/>
   <property name="doctypesSrcDir" location="${basedir}/../src"/>
+
   
   <property name="debug" value="false"/>
   <property name="info" value="false"/>
@@ -45,15 +46,15 @@
     location="${testOutputDir}"
   />
   
-  <property name="catalogDir" description="Directory to hold the XML entity resolution catalogs"
+  <property name="catalogOutDir" description="Directory to hold the XML entity resolution catalogs"
     location="${testOutputDir}/${ditaver}"
   />
   
-  <property name="catalogPath" location="${catalogDir}/catalog.xml"/>
-  <echo>catalogPath="${catalogPath}"</echo>
+  <property name="resultCatalogPath" location="${catalogOutDir}/catalog.xml"/>
+  <echo>resultCatalogPath="${resultCatalogPath}"</echo>
   
-  <path id="catalogPath">
-    <pathelement location="${catalogPath}"/>
+  <path id="resultCatalogPath">
+    <pathelement location="${resultCatalogPath}"/>
   </path>
   
   <path id="saxonClasspath">
@@ -99,9 +100,10 @@
      inheritall="false"
      target="generate-all"
      >
-     <property name="catalogDir" location="${catalogDir}"/>
+     <property name="catalogOutDir" location="${catalogOutDir}"/>
      <property name="generateModules" value="true"/>
      <property name="generateCatalogs" value="true"/>
+     <property name="generateStandardModules" value="true"/>
    </ant>
    <record name="generate-dtds-and-schemas.log" action="stop"/>
    <!-- Now just copy the RNG directory to the output so we can validate against
@@ -179,7 +181,7 @@
     description="Validates the DTDs using XSLT, which will attempt to parse all the input docs and report errors for those that fail"
     >
     <record name="validate-dtds-using-xslt.log"/>
-    <echo>catalog path=${catalogPath}</echo>
+    <echo>catalog path=${resultCatalogPath}</echo>
     <!-- NOTE: The direct output of this transform is the validation report and we want it to
          go to the Ant log, not to a file, since we inspect the Ant log to determine
          test success and failure.
@@ -192,7 +194,7 @@
      >
       <arg line="-s:${docsToValidateDir}/valid/dtd/basedocs.root"/>
       <arg line="-xsl:${basedir}/tools/xsl/validator/validator.xsl"/>
-      <arg line="-catalog:${catalogPath}"/>
+      <arg line="-catalog:${resultCatalogPath}"/>
       <arg line="basedocsSubdir=${basedocsSubdir}"/>
     </java>
     <record name="validate-dtds-using-xslt.log" action="stop"/>
@@ -212,7 +214,7 @@
         <include name="**/*.ditaval"/>
       </fileset>
       <xmlcatalog>
-        <catalogpath refid="catalogPath"/>
+        <catalogpath refid="resultCatalogPath"/>
       </xmlcatalog>
     </xmlvalidate>
     <record name="validate-dtds-using-xmlvalidate.log" action="stop"/>
@@ -233,7 +235,7 @@
         <include name="**/*.ditaval"/>
       </fileset>
       <xmlcatalog>
-        <catalogpath refid="catalogPath"/>
+        <catalogpath refid="resultCatalogPath"/>
       </xmlcatalog>
     </schemavalidate>
     
@@ -248,7 +250,7 @@
         <include name="**/*.ditaval"/>
       </fileset>
       <xmlcatalog>
-        <catalogpath refid="catalogPath"/>
+        <catalogpath refid="resultCatalogPath"/>
       </xmlcatalog>
     </schemavalidate>
 
