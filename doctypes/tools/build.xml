@@ -6,6 +6,8 @@
   <property file="${user.home}/build.properties"/>
   <property name="doctypes.src" location="${basedir}/../../doctypes/src/1.3"/>
   <property name="plugin.src" location="${basedir}/toolkit-plugins"/>
+  <property name="relaxng.src"  location="${basedir}/relaxng"/>
+  <property name="relaxng.xsl.src"  location="${basedir}/relaxng/xsl"/>
   
   <property name="dist" location="${basedir}/dist"/>
   <property name="plugin.dist" location="${dist}/plugins"/>
@@ -76,6 +78,22 @@
         <!--
 				<exclude name="net.sourceforge.dita4publishers.pubmap.fo/**"/>
 				-->
+      </fileset>
+    </copy>
+    <!-- Copy conversion Ant script to plugin: -->
+    <copy todir="${plugin-deploy_target}/org.oasis-open.dita.rng.converter">
+      <fileset dir="${relaxng.src}">
+        <include name="build.xml"/>
+      </fileset>
+    </copy>
+    <!-- Copy RNG conversion files into the plugin: -->
+    <copy todir="${plugin-deploy_target}/org.oasis-open.dita.rng.converter/xsl">
+      <fileset dir="${relaxng.xsl.src}">
+        <include name="lib/**/*"/>
+        <include name="rng2catalogs/**/*"/>
+        <include name="rng2ditadtd/**/*"/>
+        <include name="rng2ditarnc/**/*"/>
+        <include name="rng2ditaxsd/**/*"/>
       </fileset>
     </copy>
     <!-- Integrate the deployed plugins: -->
