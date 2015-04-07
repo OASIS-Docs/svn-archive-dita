@@ -255,7 +255,7 @@
       <xsl:when test="$schemaType = 'rngurn'">
         <xsl:text>&#x0a;</xsl:text><xsl:processing-instruction name="xml-model">
           <xsl:text>href="</xsl:text><xsl:value-of select="local:getRngUrn(root(.))"/><xsl:text>"
-      type="application/relax-ng-compact-syntax" 
+      type="application/xml" 
       schematypens="http://relaxng.org/ns/structure/1.0"</xsl:text>
         </xsl:processing-instruction><xsl:text>&#x0a;</xsl:text>
       </xsl:when>
