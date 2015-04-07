@@ -47,9 +47,13 @@
   />
   
   <property name="catalogOutDir" description="Directory to hold the XML entity resolution catalogs"
-    location="${testOutputDir}/${ditaver}"
+    location="${doctypesSrcDir}/${ditaver}"
   />
   
+<!--  <property name="catalogOutDir" description="Directory to hold the XML entity resolution catalogs"
+    location="${testOutputDir}/${ditaver}"
+  />
+-->  
   <property name="resultCatalogPath" location="${catalogOutDir}/catalog.xml"/>
   <echo>resultCatalogPath="${resultCatalogPath}"</echo>
   
@@ -80,7 +84,7 @@
   </tstamp>
   
  <target name="run-all-tests" description="Run all the document type tests"
-    depends="init, clean, generate-dtds-and-schemas, validate-results"
+    depends="init, clean, copy-grammars, validate-results"
    />
   
  <target name="clean" description="Clean up the output directory">
@@ -88,33 +92,16 @@
    </delete>
  </target>
   
- <target name="generate-dtds-and-schemas" description="Generate all the DTDs and XSDs" 
-   depends="init">
-   <!-- NOTE: We don't depend on clean because there might be times we need to manually
-        set things up before testing this target in isolation. The main test target
-        calls clean.
-     -->
-   <record name="generate-dtds-and-schemas.log"/>
-   
-   <ant antfile="${toolsRngDir}/build.xml"
-     inheritall="false"
-     target="generate-all"
-     >
-     <property name="catalogOutDir" location="${catalogOutDir}"/>
-     <property name="generateModules" value="true"/>
-     <property name="generateCatalogs" value="true"/>
-     <property name="generateStandardModules" value="true"/>
-   </ant>
-   <record name="generate-dtds-and-schemas.log" action="stop"/>
-   <!-- Now just copy the RNG directory to the output so we can validate against
-        it as well.
-     -->
-   <copy todir="${testOutputDir}/${ditaver}/rng">
-     <fileset dir="${doctypesSrcDir}/${ditaver}/rng">
-       <include name="**/*"/>
-     </fileset>
-   </copy>
- </target>
+  <target name="copy-grammars">
+    <!-- Copy the grammars from their source location to the test directory
+         (this is a shortcut to avoid reworking the test document generation
+          and validation process to use the grammars from their source location.) -->
+    <copy todir="${testOutputDir}">
+      <fileset dir="${doctypesSrcDir}">
+        
+      </fileset>    
+    </copy>
+  </target>
   
  <target name="validate-results" 
    depends="init, validate-dtds-using-xslt, 
