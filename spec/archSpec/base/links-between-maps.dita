@@ -6,9 +6,6 @@
         This cross-deliverable addressing can enable the production of deliverables that contain
         working links to other deliverables.</shortdesc>
  <conbody>
-        <draft-comment author="Kristen Eberlein" time="15 April 2015" disposition="open">
-            <p>Is this topic about linking or addressing?</p>
-        </draft-comment>
         <draft-comment author="Kristen Eberlein" time="5 October 2014" disposition="open">
             <p>I suspect that this content needs to be reworked to conform to the new key
                 terminology and the coverage of keys in the "Indirect key-based addressing"
@@ -24,65 +21,29 @@
             referenced from content in the referencing map by using scope-qualified key names.
             However, processors handle references to keys that are defined in peer maps differently
             from how they handle references to keys that are defined in submaps.</p>
-        <draft-comment author="Kristen Eberlein" disposition="open">
-            <p>Here is a DITAweb comment made by Dave Helfinstine:</p>
-            <p>"See below... If this is treated differently, then I think it needs to be clear here
-                and in other places in the spec. I am not sure if things need to be so different...
-                "</p>
-        </draft-comment>
   <p>Conforming DITA processors are not required to resolve key references to peer maps. However, if
-            the resources are all available in the same processing or management context, processors
-            have the potential to resolve key references to peer maps when they are managed in
-            tandem. There might be performance, scale, and user interface challenges in implementing
-            such systems, but the ability to resolve any given reference is ensured when the source
-            files are physically accessible.
-            <!--That is, given a correctly-specified reference to a peer map, if the map itself is accessible, it must then be possible to process that map in order to resolve keys defined by it, if it is also possible to resolve keys in the map making the peer map reference.--></p>
+            all resources are available in the same processing or management context, processors
+            have the potential to resolve key references to peer maps. There might be performance,
+            scale, and user interface challenges in implementing such systems, but the ability to
+            resolve any given reference is ensured when the source files are physically
+            accessible.</p>
   <p>Note the inverse implication; if the peer map is not available, then it is impossible to
-            resolve the key reference. Processors should provide appropriate messages when a
-            reference to a peer map cannot be resolved. Depending on how DITA resources are
-            authored, managed, and processed, references to peer maps might not be resolvable at
-            points in the content life cycle.</p>
-        <draft-comment author="Kristen Eberlein" time="14 April 2015">
-            <p>Should the above "should" be a normative statement?</p>
-        </draft-comment>
+            resolve the key reference. Processors that resolve key references to peer maps should
+            provide appropriate messages when a reference to a peer map cannot be resolved.
+            Depending on how DITA resources are authored, managed, and processed, references to peer
+            maps might not be resolvable at certain points in the content life cycle.</p>
   <p>The peer map might specify <xmlatt>keyscope</xmlatt> on its root element. In that case, the
                 <xmlatt>keyscope</xmlatt> on the peer map is ignored for the purpose of resolving
             scoped key references from the referencing map. This avoids the need for processors to
-            have access to or examine the peer map before being able to determine whether a given
-            key reference is in a peer scope.</p>
-        <draft-comment author="Kristen Eberlein" time="14 April 2015">
-            <p>What is a <term>peer scope</term>? Do we want to use that term?</p>
-        </draft-comment>
-  <p>For local-scope map references, the values of the <xmlatt>keyscope</xmlatt> attribute on the
-            map reference and the map element are merged, meaning that both the scopes named on the
-            map reference and on the map are resolvable for key references that are processed in the
-            context of the root map. The referenced map does not create another level of scope
-            hierarchy when referenced as a submap.<note>This rule ensures that the same key
-                reference (for example, "scope-b.somekey") resolve to the same resource whether the
-                referenced map is referenced as a local map (submap) or a peer map.</note></p>
-        <draft-comment author="Kristen Eberlein" time="14 April 2015">
-            <p>What do we mean by <term>local-scope map references</term>? Do we want to use that
-                term?</p>
-        </draft-comment>
-        <draft-comment author="Kristen Eberlein" disposition="open">
-            <p>Here is a DITAweb comment made by Dave Helfinstine:</p>
-            <p>"For local-scope references. Here the @keyscope.. are merged. I don't think we should
-                use the same word as for cascading attributes only because my next question is,
-                should an author be able to override the keyscope on a submap? Is this behavior then
-                moderated by @cascade? or by specifying something else? Should this rule go into the
-                "Cascading of attributes from Map to map " section. This and the peer map rule seem
-                important enough to warrant this?"</p>
-        </draft-comment>
-        <!--<example><title>Example: Declaration of a peer map</title><p>Map A declares <filepath>map-b.ditamap</filepath> as a peer map by specifying the following <xmlelement>topicref</xmlelement> element:</p><codeblock>&lt;map>
-  &lt;title>Map A&lt;/title>
-  &lt;topicref 
-    scope="peer"
-    format="ditamap"
-    keyscope="map-b"
-    href="../map-b/map-b.ditamap"
-    processing-role="resource-only"
-  />
-&lt;/map></codeblock><draft-comment author="robander" time="March 9 2015">I am not sure what the following paragraph was supposed to convey, but the text was bad (misspelling in first word and bad text in the rest of the sentence. I've rewritten it, but saved the original here:<p>Becuase <filepath>map-b.ditamap</filepath> does not contribute to the is not a submap of Map A; it is a peer map.</p></draft-comment><p>The map <filepath>map-b.ditamap</filepath> is not a submap of Map A; it is a peer map.</p></example>-->
+            have access to the peer map in order to determine whether a given key definition comes
+            from the peer map.</p>
+  <p>If a submap specifies  <xmlatt>keyscope</xmlatt> on its root element, the values of the
+                <xmlatt>keyscope</xmlatt> attribute on the map reference and the root element of the
+            submap are merged. This means that both the scopes named on the map reference and on the
+            submap are resolvable. The submap does not create another level of scope
+                hierarchy.<note>This rule ensures that the same key reference (for example,
+                "scope-b.somekey") resolves to the same resource whether the referenced map is
+                referenced as a (local) submap or a peer map.</note></p>
         <example>
             <title>Example: A root map that declares a peer map</title>
             <p>Consider the DITA maps <filepath>map-a.ditamap</filepath> and
@@ -112,19 +73,18 @@
   href="map-b.ditamap"
 /> </codeblock>
             <p>where <filepath>map-b.ditamap</filepath> contains the following markup:</p>
-            <codeblock>&lt;map keyscope="scopeB">
+            <codeblock>&lt;map keyscope="product-x">
  &lt;!-- ... -->
 &lt;/map></codeblock>
-            <p>For references from the context of Map A, key references of the form
-                "scope-b.somekey" are resolved to keys defined in the global scope of map B, but key
-                references of the form "scopeB.somekey" are not. The presence of a
-                    <xmlatt>keyscope</xmlatt> attribute on the <xmlelement>map</xmlelement> element
-                in Map B has no effect. A key reference to the scope "scope-b.somekey" is equivalent
-                to the unscoped reference "somekey" when processed in the context of Map B as the
-                root map. In both cases, the presence of <xmlatt>keyscope</xmlatt> on the root
-                element of Map B has no effect; in the first case it is explicitly ignored, and in
-                the second case the key reference is within the scope "scopeB" and so does not need
-                to be scope qualified.</p>
+            <p>From the context of Map A, key references of the form "scope-b.somekey" are resolved
+                to keys that are defined in the global scope of map B, but key references of the
+                form "product-x.somekey" are not. The presence of a <xmlatt>keyscope</xmlatt>
+                attribute on the <xmlelement>map</xmlelement> element in Map B has no effect. A key
+                reference to the scope "scope-b.somekey" is equivalent to the unscoped reference
+                "somekey" when processed in the context of Map B as the root map. In both cases, the
+                presence of <xmlatt>keyscope</xmlatt> on the root element of Map B has no effect; in
+                the first case it is explicitly ignored, and in the second case the key reference is
+                within the scope "product-x" and so does not need to be scope qualified.</p>
         </example>
  </conbody>
 </concept>
