@@ -15,23 +15,8 @@
             following criteria:</p>
         <ul>
             <li>Have no text content</li>
-            <li>Have no sub-elements<draft-comment author="robander" time="September 16 2014"
-                    disposition="open">There is a recognized edge case that could confuse
-                    processors. What if my specialization has a required kid. For validity, I must
-                    include that kid. (Same issue tends to come up with conref on something like
-                    &lt;step> or &lt;table>). For example, if I have an image with required &lt;alt>
-                    child, to be valid it must be: &lt;myImage keyref="a">&lt;alt/>&lt;/myImage>.
-                    This can never be empty, thus can never pull the alt-text along with @href.
-                        <p>Not sure what the alternative is though. Originally considered text:
-                        "Have no sub-elements that contain text or result in text". But as Chris
-                        pointed out this is troublesome - how can a processor know if a child
-                        element will result in text? Will &lt;myData/> result in text? What if it
-                        results in text for PDF but not HTML - then does my effective content get
-                        pulled from the key for one and not the other? What if you have &lt;keyword>
-                        child with @conref, but @conref doesn't resolve or pulls nothing? In that
-                        case again we have something that may be empty now but resolve later. So,
-                        for now using the much simpler "no sub-elements" rule, while recognizing
-                        that the edge case exists.</p></draft-comment></li>
+            <li>Have no
+                sub-elements<!--<draft-comment author="robander" time="September 16 2014" disposition="historic">There is a recognized edge case that could confuse processors. What if my specialization has a required kid. For validity, I must include that kid. (Same issue tends to come up with conref on something like &lt;step> or &lt;table>). For example, if I have an image with required &lt;alt> child, to be valid it must be: &lt;myImage keyref="a">&lt;alt/>&lt;/myImage>. This can never be empty, thus can never pull the alt-text along with @href. <p>Not sure what the alternative is though. Originally considered text: "Have no sub-elements that contain text or result in text". But as Chris pointed out this is troublesome - how can a processor know if a child element will result in text? Will &lt;myData/> result in text? What if it results in text for PDF but not HTML - then does my effective content get pulled from the key for one and not the other? What if you have &lt;keyword> child with @conref, but @conref doesn't resolve or pulls nothing? In that case again we have something that may be empty now but resolve later. So, for now using the much simpler "no sub-elements" rule, while recognizing that the edge case exists.</p></draft-comment>--></li>
             <li>Have no attributes that would be used as text content (such as <xmlatt>alt</xmlatt>
                 on the <xmlelement>image</xmlelement> element)</li>
         </ul>
@@ -112,10 +97,11 @@
             &lt;topicmeta> subelement, elements that refer to that key and that are empty may get
             their effective content from the first matching subelement of the &lt;topicmeta>
             subelement of the key-defining topicref." I've left it out until others
-            confirm.</draft-comment>
+                confirm.<p>UPDATE: Robert to double check if this was discussed at TC, and if not,
+                send to TC.</p></draft-comment>
         <p>When the effective content for a key reference element results in <ph rev="review-2"
-                >invalid elements, those elements <term outputclass="RFC-2119" rev="terminology">SHOULD</term>
-                be generalized to produce a valid result.</ph> For example,
+                >invalid elements, those elements <term outputclass="RFC-2119" rev="terminology"
+                    >SHOULD</term> be generalized to produce a valid result.</ph> For example,
                 <xmlelement>linktext</xmlelement> in the key definition may use a domain
             specialization of <xmlelement>keyword</xmlelement> that is not valid in the key
             reference context, in which case the specialized element should be generalized to
@@ -124,25 +110,7 @@
             may include <xmlelement>ph</xmlelement> or a specialized <xmlelement>ph</xmlelement> in
             the key definition, but neither of those are valid as the effective content for a
                 <xmlelement>keyword</xmlelement>. In that case, the text content of the
-                <xmlelement>ph</xmlelement> should be used.<draft-comment author="robander"
-                time="29 July 2014" disposition="open">This is a change from DITA 1.2, but one that
-                is needed to avoid nonsensical results. The 1.2 language was: "Elements within
-                    <xmlelement>linktext</xmlelement> that do not match the content model of the key
-                reference directly or after generalization should be skipped. " In this case, the
-                following key definition would give varying results:<codeblock>&lt;keydef keys="ph">
-  &lt;topicmeta>
-    &lt;linktext>This is &lt;b>IMPORTANT&lt;/b>&lt;/linktext>
-  &lt;/topicmeta>
-&lt;/keydef></codeblock><ul>
-                    <li>In contexts where &lt;b> is legal, the effective content would be "This is
-                        &lt;b>IMPORTANT&lt;/b>".</li>
-                    <li>In contexts where &lt;ph> is legal but there is no highlight domain, the
-                        effective content would be "This is &lt;ph>IMPORTANT&lt;/ph>"</li>
-                    <li>Problem: in contexts where &lt;ph> is not legal (such as when creating
-                        effective text for &lt;keyword>), a strict interpretation of the spec would
-                        drop the &lt;b> or &lt;ph> element, and mean the effective content is "This
-                        is "</li>
-                </ul></draft-comment></p>
+                <xmlelement>ph</xmlelement> should be used.</p>
         <!--For posterity / easy reference, the text from DITA 1.2 that was expanded to most of the above: <p>When a key definition has a <xmlelement>topicmeta</xmlelement> subelement, elements that refer to that key and that are empty may get their effective content from the first matching subelement of the <xmlelement>topicmeta</xmlelement> subelement of the key-defining <xmlelement>topicref</xmlelement>. If no matching element is found, the contents of the <xmlelement>linktext</xmlelement> tag, if present, should be used. Elements within <xmlelement>linktext</xmlelement> that do not match the content model of the key reference directly or after generalization should be skipped. For <xmlelement>link</xmlelement> tags with a <xmlatt>keyref</xmlatt> attribute, the contents of the <xmlelement>shortdesc</xmlelement> tag in the key-defining element should provide the <xmlelement>desc</xmlelement> contents.</p>-->
     </conbody>
 </concept>
