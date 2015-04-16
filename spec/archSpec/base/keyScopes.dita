@@ -36,24 +36,49 @@
         the root element in the root map.</p>
     </section>
     <section>
-      <title>Relationships between scopes</title>
-      <draft-comment author="robander" time="April 16 2015">In this section I switched &lt;keyword>
-        to &lt;term> because they seem to be defining terms. That said - are these really terms that
-        should be defined more formally? Some of them may not be used outside of this topic, such a
-        sibling scope? Not sure - haven't searched to verify. Perhaps this would be better as a
-        &lt;dl>, defining key terms used by the remainder of this topic?</draft-comment>
-      <p>A key scope occurring within another key scope is said to be a <term>child scope</term> of
-        the containing key scope, which is considered its <term>parent scope</term>. All of a key
-        scope's parent scopes (that is, its parent scope, its parent's parent scope, etc.) are
-        called its <term>ancestor scopes</term>. Similarly, all key scopes occurring within a parent
-        scope at any level (child scopes, child scopes of child scopes, etc.) are called that
-        scope's <term>descendant scopes</term>. Key scopes sharing a common parent scope are called
-          <term>sibling scopes</term>. A key scope and all of its descendant scopes is referred to
-        as a <term>key scope hierarchy</term>.</p>
+      <title>Terminology: relationships between scopes</title>
+      <draft-comment author="robander" time="April 16 2015">
+        <p>Definition list based on the following paragraph.</p>
+        <p>A key scope occurring within another key scope is said to be a <term>child scope</term>
+          of the containing key scope, which is considered its <term>parent scope</term>. All of a
+          key scope's parent scopes (that is, its parent scope, its parent's parent scope, etc.) are
+          called its <term>ancestor scopes</term>. Similarly, all key scopes occurring within a
+          parent scope at any level (child scopes, child scopes of child scopes, etc.) are called
+          that scope's <term>descendant scopes</term>. Key scopes sharing a common parent scope are
+          called <term>sibling scopes</term>. A key scope and all of its descendant scopes is
+          referred to as a <term>key scope hierarchy</term>.</p>
+      </draft-comment>
+      <p>A root map might contain any number of key scopes; relationships between key scopes are
+        discussed using the following terms. All hierarchical terms in the list are given in
+        relation to a specific key scope named "currentScope".</p>
       <dl>
         <dlentry>
           <dt>child scope</dt>
-          <dd/>
+          <dd>A key scope occurring directly within the key scope "currentScope".</dd>
+        </dlentry>
+        <dlentry>
+          <dt>parent scope</dt>
+          <dd>A key scope one level above the key scope "currentScope".</dd>
+        </dlentry>
+        <dlentry>
+          <dt>ancestor scope</dt>
+          <dd>A key scope one or more levels above the key scope "currentScope"; this could be the
+            parent key scope, the key scope one level above the parent scope, or any  higher level
+            key scope up to and including key scope from the root element of the root map.</dd>
+        </dlentry>
+        <dlentry>
+          <dt>descendant scope</dt>
+          <dd>A key scope one or more levels below the key scope "currentScope"; this could be the
+            child scope, any child scope occurring within the child scope, or any lower level key
+            scope found any number of levels below "currentScope".</dd>
+        </dlentry>
+        <dlentry>
+          <dt>sibling scope</dt>
+          <dd>A key scope that shares a common parent scope with the key scope "currentScope".</dd>
+        </dlentry>
+        <dlentry>
+          <dt>key scope hierarchy</dt>
+          <dd>A key scope and all of its descendant scopes.</dd>
         </dlentry>
       </dl>
     </section>
@@ -82,7 +107,7 @@
         key scope.</p>
     </section>
     <section>
-      <title>Keys Defined in Child Scopes</title>
+      <title>Keys that are defined in child key scopes</title>
       <draft-comment author="robander" time="April 16, 2015">Again, nervous about "key scope's
         contents"</draft-comment>
       <p>A key scope's contents do not include the contents of its child scopes. Therefore, the key
@@ -110,7 +135,7 @@
         scope-qualified key name: <codeph>keyref="parentScope.childScope.keyName"</codeph>.</p>
     </section>
     <section>
-      <title>Keys Defined in Sibling Scopes</title>
+      <title>Keys that are defined in sibling key scopes</title>
       <p>Since a parent key scope contains scope-qualified keys from all of its child scopes, and a
         child scope inherits all of the key definitions (including scope-qualified keys) from its
         parent scope, it is possible for a child scope to reference its own scope-qualified keys, as
