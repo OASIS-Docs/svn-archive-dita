@@ -1,0 +1,132 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE concept PUBLIC "-//OASIS//DTD DITA Concept//EN" "concept.dtd">
+<concept id="concept_nsb_nv4_3q">
+ <title>Key scopes</title>
+ <shortdesc>Key scopes allow map authors to specify different sets of key definitions for different
+    regions of a map.<draft-comment author="robander" time="April 16 2015">different regions -
+      better to say different branches?</draft-comment></shortdesc>
+ <conbody>
+    <section>
+      <title>Key Scope Contents</title>
+      <p>A key scope is defined by a <xmlelement>map</xmlelement> element or
+          <xmlelement>topicref</xmlelement> element which specifies the <xmlatt>keyscope</xmlatt>
+        attribute. The <xmlatt>keyscope</xmlatt> attribute specifies the names of the scope,
+        separated by spaces.</p>
+      <p>A key scope includes:</p>
+      <ul id="ul_hfp_nx4_3q">
+        <li>The scope-defining element itself.</li>
+        <li>Content contained by the scope-defining element, except the contents of other key
+            scopes.<draft-comment author="robander" time="April 16 2015">"Content contained by the
+            scope-defining element" - I know some people have trouble thinking of map elements as
+            "content" - would this be better as "Elements contained by the scope-defining
+            element"?</draft-comment><draft-comment author="robander" time="April 16 2015">Messy
+            question: you can specify keyscope on a relcolspec element. Does that create a scope for
+            the column? If so that isn't covered by any of these bullets, as it not contained by the
+            scope element or referenced by the scope element.</draft-comment></li>
+        <li>Content referenced by the scope-defining element
+          or its descendants, except the contents of other
+          key scopes.</li>
+      </ul>
+      <p>If the <xmlatt>keyscope</xmlatt> attribute is specified on both a reference to a DITA map
+        and the root element of a submap, only one scope is created. Its names are the union of
+        unique names from both <xmlatt>keyscope</xmlatt> attributes.</p>
+    </section>
+    <section>
+      <title>The Implicit Root Key Scope</title>
+      <p>The root element of a root map always defines a key scope, regardless of the presence or
+        absence of the <xmlatt>keyscope</xmlatt> attribute on that element. Thus, all key
+        definitions and key references exist within a key scope, even if it is an unnamed, implicit
+        key scope defined by the root element in the root map.</p>
+    </section>
+    <section>
+      <title>Relationships Between Scopes</title>
+      <draft-comment author="robander" time="April 16 2015">In this section I switched &lt;keyword>
+        to &lt;term> because they seem to be defining terms. That said - are these really terms that
+        should be defined more formally? Some of them may not be used outside of this topic, such a
+        sibling scope? Not sure - haven't searched to verify. Perhaps this would be better as a
+        &lt;dl>, defining key terms used by the remainder of this topic?</draft-comment>
+      <p>A key scope occurring within another key scope is said to be a <term>child scope</term> of
+        the containing key scope, which is considered its <term>parent scope</term>. All of a key
+        scope's parent scopes (that is, its parent scope, its parent's parent scope, etc.) are
+        called its <term>ancestor scopes</term>. Similarly, all key scopes occurring within a parent
+        scope at any level (child scopes, child scopes of child scopes, etc.) are called that
+        scope's <term>descendant scopes</term>. Key scopes sharing a common parent scope are called
+          <term>sibling scopes</term>. A key scope and all of its descendant scopes is referred to
+        as a <term>key scope hierarchy</term>.</p>
+    </section>
+    <section>
+      <title>Keys Defined Within a Scope</title>
+      <draft-comment author="robander" time="April 16 2015">Thinking we want to remove "or list of
+        key definitions" here as that duplicates (without matching) the formal definition of key
+        space -- but maybe it's useful for clarity?<p>Also I think "within the content of the scope"
+          should just be "within the scope"?</p></draft-comment>
+      <p>Each key scope has its own key space, or list of
+        key definitions, to be used when resolving key
+        references occurring within the scope. The key space
+        associated with a key scope includes all of the key
+        definitions within the content of the scope.</p>
+      <p>This means that different scopes can have different key definitions. A given key can be
+        defined in one scope, but not another. A given key can also be defined differently in
+        different scopes. Key references in each scope will be resolved using that scope's key
+        definitions.</p>
+    </section>
+    <section>
+      <title>Keys Defined in Parent Scopes</title>
+      <draft-comment author="robander">"If a given key name is defined in both a key scope and its
+        parent" ... pedantic terminology question, shouldn't that be something like - If a given key
+        name is defined in both the key space for key scope and in the key space for its parent
+        scope, ...<p>And later, I think "in the map hierarchy" should probably be "in the map tree"
+          but waiting until we agree on a formal definition of map tree.</p></draft-comment>
+      <p>The key space associated with a key scope also
+        includes all key definitions from its parent key
+        scope. If a given key name is defined in both a key
+        scope and its parent, the parent scope's definition
+        takes precedence. This means that a key definition
+        in a parent scope will override all definitions for
+        the same key name in all descendant scopes. This
+        allows authors of higher-level maps to override keys
+        defined in lower-level maps in the map hierarchy
+        regardless of scoping.</p>
+    </section>
+    <section>
+      <title>Keys Defined in Child Scopes</title>
+      <draft-comment author="robander" time="April 16, 2015">Again, nervous about "key scope's
+        contents"</draft-comment>
+      <p>A key scope's contents do not include the contents of its child scopes. Therefore, the key
+        space associated with a key scope does not include key definitions from those child scopes.
+        This is what allows different sibling key scopes to have different key definitions. However,
+        there are cases where it is necessary to reference a key as it is defined in a descendant
+        scope.</p>
+      <p>For this reason, the key space associated with a key scope also includes all of the keys
+        from its child scopes, prepended by the scope's name and a period. The resulting key name is
+        called a <term>scope-qualified key name</term> or simply <term>scope-qualified key</term>.
+        If a given key scope has multiple names, each of its keys is addressable from its parent
+        scope using any of the scope names when computing a scope-qualified name.</p>
+      <p>For example, to reference a key "keyName" defined in a child scope named "keyScope",
+        specify <codeph>keyref="keyScope.keyName"</codeph>.</p>
+      <p>Because a child scope contributes its
+        scope-qualified keys to its parent scope, and that
+        parent scope contributes <i>its</i> scope-qualified
+        keys to <i>its</i> parent scope, it is possible to
+        address the keys in any descendant scope using the
+        full scope path.</p>
+      <!--<p outputclass="example">For example, to reference the key "keyName" defined in a scope named "childScope" which, in turn, is contained by a scope named "parentScope", use <codeph>keyref="parentScope.childScope.keyName"</codeph>.</p>-->
+      <p>For example, a key scope named "ancestorScope" may have a child scope named "parentScope"
+        which in turn has a child scope named "childScope". Assume that the scope "childScope" has a
+        key named "keyName". To reference the key "keyName" from scope "ancestorScope", specify the
+        scope-qualified key name: <codeph>keyref="parentScope.childScope.keyName"</codeph>.</p>
+    </section>
+    <section>
+      <title>Keys Defined in Sibling Scopes</title>
+      <p>Since a parent key scope contains scope-qualified keys from all of its child scopes, and a
+        child scope inherits all of the key definitions (including scope-qualified keys) from its
+        parent scope, it is possible for a child scope to reference its own scope-qualified keys, as
+        well as those defined by its sibling scopes.</p>
+      <p>For example, consider two sibling scopes, "scope1" and "scope2". Each scope defines the key
+        "productName". References to "productName" in each scope resolve to the local definition.
+        However, since each scope inherits the scope-qualified keys available in their parent scope,
+        either scope can reference "scope1.productName" and "scope2.productName" to refer to the
+        scope-specific definitions for that key.</p>
+    </section>
+  </conbody>
+</concept>
