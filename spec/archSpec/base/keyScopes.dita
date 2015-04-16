@@ -36,41 +36,30 @@
         the root element in the root map.</p>
     </section>
     <section>
-      <title>Terminology: relationships between scopes</title>
-      <draft-comment author="robander" time="April 16 2015">
-        <p>Definition list based on the following paragraph.</p>
-        <p>A key scope occurring within another key scope is said to be a <term>child scope</term>
-          of the containing key scope, which is considered its <term>parent scope</term>. All of a
-          key scope's parent scopes (that is, its parent scope, its parent's parent scope, etc.) are
-          called its <term>ancestor scopes</term>. Similarly, all key scopes occurring within a
-          parent scope at any level (child scopes, child scopes of child scopes, etc.) are called
-          that scope's <term>descendant scopes</term>. Key scopes sharing a common parent scope are
-          called <term>sibling scopes</term>. A key scope and all of its descendant scopes is
-          referred to as a <term>key scope hierarchy</term>.</p>
-      </draft-comment>
+      <title>Terminology: Relationships between scopes</title>
       <p>A root map might contain any number of key scopes; relationships between key scopes are
         discussed using the following terms. All hierarchical terms in the list are given in
         relation to a specific key scope named "currentScope".</p>
       <dl>
         <dlentry>
           <dt>child scope</dt>
-          <dd>A key scope occurring directly within the key scope "currentScope".</dd>
+          <dd>A key scope that occurrs directly within the key scope "currentScope".</dd>
         </dlentry>
         <dlentry>
           <dt>parent scope</dt>
-          <dd>A key scope one level above the key scope "currentScope".</dd>
+          <dd>A key scope that is one level above the key scope "currentScope".</dd>
         </dlentry>
         <dlentry>
           <dt>ancestor scope</dt>
           <dd>A key scope one or more levels above the key scope "currentScope"; this could be the
-            parent key scope, the key scope one level above the parent scope, or any  higher level
-            key scope up to and including key scope from the root element of the root map.</dd>
+            parent key scope, the key scope one level above the parent scope, or any higher-level
+            key scope up to and including the key scope established by the root element of the root
+            map.</dd>
         </dlentry>
         <dlentry>
           <dt>descendant scope</dt>
           <dd>A key scope one or more levels below the key scope "currentScope"; this could be the
-            child scope, any child scope occurring within the child scope, or any lower level key
-            scope found any number of levels below "currentScope".</dd>
+            child scope, any child scope occurring within the child scope, or so forth.</dd>
         </dlentry>
         <dlentry>
           <dt>sibling scope</dt>
@@ -94,44 +83,34 @@
     </section>
     <section>
       <title>Keys that are defined in parent key scopes</title>
-      <draft-comment author="robander">"If a given key name is defined in both a key scope and its
-        parent" ... pedantic terminology question, shouldn't that be something like - If a given key
-        name is defined in both the key space for key scope and in the key space for its parent
-        scope, ...<p>And later, I think "in the map hierarchy" should probably be "in the map tree"
-          but waiting until we agree on a formal definition of map tree.</p></draft-comment>
       <p>The key space that is associated with a key scope also includes all key definitions from
         its parent key scope. If a key name is defined in both a key scope and its parent scope, the
         key definition in the parent scope takes precedence. This means that a key definition in a
         parent scope overrides all definitions for the same key name in all descendant scopes. This
-        enables map  to override the keys that are defined in submaps, regardless of the presence of
-        key scope.</p>
+        enables map authors to override the keys that are defined in submaps, regardless of whether
+        the submaps define key scopes.</p>
     </section>
     <section>
       <title>Keys that are defined in child key scopes</title>
-      <draft-comment author="robander" time="April 16, 2015">Again, nervous about "key scope's
-        contents"</draft-comment>
-      <p>A key scope's contents do not include the contents of its child scopes. Therefore, the key
-        space associated with a key scope does not include key definitions from those child scopes.
-        This is what allows different sibling key scopes to have different key definitions. However,
-        there are cases where it is necessary to reference a key as it is defined in a descendant
-        scope.</p>
-      <p>For this reason, the key space associated with a key scope also includes all of the keys
-        from its child scopes, prepended by the scope's name and a period. The resulting key name is
-        called a <term>scope-qualified key name</term> or simply <term>scope-qualified key</term>.
-        If a given key scope has multiple names, each of its keys is addressable from its parent
-        scope using any of the scope names when computing a scope-qualified name.</p>
-      <p>For example, to reference a key "keyName" defined in a child scope named "keyScope",
-        specify <codeph>keyref="keyScope.keyName"</codeph>.</p>
-      <p>Because a child scope contributes its
-        scope-qualified keys to its parent scope, and that
-        parent scope contributes <i>its</i> scope-qualified
-        keys to <i>its</i> parent scope, it is possible to
-        address the keys in any descendant scope using the
-        full scope path.</p>
-      <!--<p outputclass="example">For example, to reference the key "keyName" defined in a scope named "childScope" which, in turn, is contained by a scope named "parentScope", use <codeph>keyref="parentScope.childScope.keyName"</codeph>.</p>-->
-      <p>For example, a key scope named "ancestorScope" may have a child scope named "parentScope"
-        which in turn has a child scope named "childScope". Assume that the scope "childScope" has a
-        key named "keyName". To reference the key "keyName" from scope "ancestorScope", specify the
+      <p>The key space associated with a key scope does not include the unqualified key definitions
+        from the child scopes. However, it does include scope-qualified keys from the child scopes.
+        This enables sibling key scopes to have different key definitions for the same key name.
+        However, it is possible to reference keys from a descendant scope using a scope-qualified
+        key name.</p>
+      <p>A <term>scope-qualified key name</term> is a key name, prepended by one or more key scope
+        names and a period. For example, to reference a key "keyName" defined in a child scope named
+        "keyScope", specify <codeph>keyref="keyScope.keyName"</codeph>.</p>
+      <p>If  a key scope has multiple names, each of its keys can be addressed from the parent scope
+        using any of the scope names. For example, if a key scope is defined with
+          <codeph>keyscope="a b c"</codeph>, and it contains a key name of "product", that key can
+        be referenced from the parent scope by <codeph>keyref="a.product"</codeph>,
+          <codeph>keyref="b.product"</codeph>, or <codeph>keyref="c.product"</codeph></p>
+      <p>Because a child scope contributes its scope-qualified keys to its parent scope, and that
+        parent scope contributes <i>its</i> scope-qualified keys to <i>its</i> parent scope, it is
+        possible to address the keys in any descendant scope by using the scope-qualified key name.
+        For example, a key scope named "ancestorScope" has a child scope named "parentScope" which
+        in turn has a child scope named "childScope". The scope "childScope" has a key named
+        "keyName". To reference the key "keyName" from scope "ancestorScope", specify the
         scope-qualified key name: <codeph>keyref="parentScope.childScope.keyName"</codeph>.</p>
     </section>
     <section>
@@ -142,9 +121,9 @@
         well as those defined by its sibling scopes.</p>
       <p>For example, consider two sibling scopes, "scope1" and "scope2". Each scope defines the key
         "productName". References to "productName" in each scope resolve to the local definition.
-        However, since each scope inherits the scope-qualified keys available in their parent scope,
-        either scope can reference "scope1.productName" and "scope2.productName" to refer to the
-        scope-specific definitions for that key.</p>
+        However, since each scope inherits the scope-qualified keys that are available in their
+        parent scope, either scope can reference "scope1.productName" and "scope2.productName" to
+        refer to the scope-specific definitions for that key.</p>
     </section>
   </conbody>
 </concept>
