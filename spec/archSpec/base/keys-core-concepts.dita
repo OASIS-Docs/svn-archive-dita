@@ -27,9 +27,11 @@
     <dlentry>
      <dt>key reference</dt>
      <dd>An attribute that references a key, such as <xmlatt>keyref</xmlatt> or
-       <xmlatt>conkeyref</xmlatt>.<draft-comment author="chris.nitchie" disposition="accepted">Look
-       for places where we talk about elements as key references to make sure we're being
-       consistent.</draft-comment></dd>
+              <xmlatt>conkeyref</xmlatt>.<draft-comment author="chris.nitchie"
+              disposition="accepted">Look for places where we talk about elements as key references
+              to make sure we're being consistent - in some older content we referred to things like
+              &lt;topicref> as a key reference, and need to clean it up.<p>Update April 16 2015:
+                Kris will scan content to ensure this is complete.</p></draft-comment></dd>
     </dlentry>
     <dlentry>
      <dt>key space</dt>
@@ -67,13 +69,9 @@
   </section>
   <section>
    <title>Key scopes</title>
-   <draft-comment author="Kristen Eberlein" time="7 December 2014">
-    <p>[Eliot Kimber] I expected to see a complete topic on key scopes but there doesn't seem to be
-     one. I think there needs to be one. Or else all of these sections need to be promoted to
-     topics.</p>
-   </draft-comment>
-   <p>All key definitions and key references exist within a key scope. Within a map hierarchy,  key
-    scopes are bounded by</p>
+   <p>All key definitions and key references exist within a key scope. The <xmlatt>keyscope</xmlatt>
+        attribute specifies a name or names for the scope. Within a map hierarchy, key scopes are
+        bounded by the following:</p>
    <ul id="ul_nfz_hjp_kn">
     <li>The root map.</li>
     <li>The root element of submaps whose root elements specify the <xmlatt>keyscope</xmlatt>
@@ -81,21 +79,9 @@
     <li>Any <xmlelement>topicref</xmlelement> elements or <xmlelement>topicref</xmlelement>
      specializations that specify the <xmlatt>keyscope</xmlatt> attribute.</li>
    </ul>
-   <p>The <xmlatt>keyscope</xmlatt> attribute specifies a name or names for the scope. If
-          <xmlatt>keyscope</xmlatt> is specified both on the root element in a map and on a
-          <xmlelement>topicref</xmlelement> element that references that map, only one scope is
-        introduced; its names are the union of the names that are specified by both
-          <xmlatt>keyscope</xmlatt> attributes.</p>
   </section>
   <section>
    <title>Key spaces</title>
-   <draft-comment author="Kristen Eberlein" time="7 December 2014">
-    <p>[Eliot Kimber] This section refers to scope-qualified key names but scope-qualification of
-     key names has not actually been defined or explained. Need to have a section that clearly
-     defines how scope-qualified key names are constructed. This is needed in part to make the
-     discussion of key definition precedence possible for the example shown in the comment about
-     what the precedence rules should be. </p>
-   </draft-comment>
    <p>A key scope is associated with exactly one key space. That key space contains all key
         definitions that are located directly within the scope; it may also contain definitions that
         exist in other scopes. Specifically, <ph rev="review-2">the key space associated with a key
@@ -107,15 +93,8 @@
     <li>Key definitions within the scope-defining element, including those defined in
      directly-addressed, locally-scoped submaps, but excluding those defined in child scopes.</li>
     <li>The key definitions from child scopes, with each key prepended by the child scope name
-     followed by a period. If a child scope has multiple names, the keys in that scope are
-     addressable from the parent scope using any of the scope names as a prefix.<draft-comment
-      author="Kristen Eberlein" time="7 December 2014">
-      <p>[Eliot Kimber] As far as I can tell, this is the only place that the construction of
-       scope-qualified key names is specified. The general effect of key scopes for creating
-       scope-qualified names needs to be explained more generally, e.g., under the preceding key
-       scopes section. I wouldn't have even noticed this if I wasn't doing a very close reading and
-       if I didn't already know how key scopes are supposed to work. </p>
-     </draft-comment></li>
+          followed by a period. If a child scope has multiple names, the keys in that scope are
+          addressable from the parent scope using any of the scope names as a prefix.</li>
    </ol>
    <note>Because of rules 1 and 3, the key space associated with a child scope includes the
     scope-qualified copies of its own keys that are inherited from the parent scope's key space, as
@@ -128,11 +107,12 @@
    <title>Effective key definitions</title>
    <p>A key space can contain many definitions for a given key, but only one definition is effective
     for the purpose of resolving key references.</p>
-   <p>When a key has a definition in a parent scope's key space, that definition is effective.
-        Otherwise, a key definition is effective if it is first in a breadth-first traversal of the
-        locally-scoped submaps beneath the scope-defining element. Put another way, a key definition
-        is effective if it is the first definition in the shallowest map for that key. This allows
-        higher-level map authors to override keys defined in referenced submaps.</p>
+   <p>When a key has a definition in <ph rev="review-2"><!--a parent scope's key space-->the key
+          space associated with a parent scope,</ph> that definition is effective. Otherwise, a key
+        definition is effective if it is first in a breadth-first traversal of the locally-scoped
+        submaps beneath the scope-defining element. Put another way, a key definition is effective
+        if it is the first definition in the shallowest map for that key. This allows higher-level
+        map authors to override keys defined in referenced submaps.</p>
    <note>A key definition that specifies more than one key name in its <xmlatt>keys</xmlatt>
     attribute may be the effective definition for some of its keys but not for others.</note>
    <p>Within a key scope, keys do not have to be defined before they are referenced. The key space
@@ -144,17 +124,18 @@
     scope are considered to occur at the location of the scope-defining element within the parent
     scope.</p>
    <draft-comment author="chris.nitchie" time="7/25/14" disposition="open">This is controversial and
-    needs more thought.
-     <codeblock>map
+        needs more thought.
+          <codeblock>map
    sub-map scope="scopeA"
       sub-map scope="scopeB"
          keydef="MYKEY"
    sub-map scope="scopeA.scopeB"
      keydef MYKEY
+   keydef scopeA.scopeB.MYKEY
 
 key scopeA.scopeB.MYKEY=?</codeblock><p>Per
-     traditional rules, the snwer is the second definition; per this sentence, it's the first,
-     violating existing stuff.</p></draft-comment>
+          traditional rules, the answer is the third definition; per this sentence, it's the first,
+          violating existing stuff.</p></draft-comment>
    <draft-comment author="Kristen Eberlein" time="7 December">
     <p>Review #2 comments:</p>
     <p>[Eliot Kimber] I think the rule is best stated as: "When a map has two peer scope-defining
@@ -170,6 +151,8 @@ key scopeA.scopeB.MYKEY=?</codeblock><p>Per
      this case none of the maps have two peer scope-defining topicrefs with the same effective scope
      name. None of the maps define more than one scope; each nested map defines only one scope. </p>
    </draft-comment>
+      <draft-comment author="robander" time="16 April 2015">UPDATE: the preceding draft comments will
+        be handled as a new example topic.</draft-comment>
   </section>
  </conbody>
 </concept>
