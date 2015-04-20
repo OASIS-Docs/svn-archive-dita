@@ -92,13 +92,23 @@
             review that we should have a rule in here that is specific to elements allowed inside of
             &lt;topicmeta> -- that is, author, source, data, and data-about. If those exist as a
             child of &lt;topicmeta> in the key definition, then they are used to provide the content
-            for the same elements with @keyref. I think (but am not sure) that this is the correct
-            interpretation of the following line in the DITA 1.2 spec: "When a key definition has a
-            &lt;topicmeta> subelement, elements that refer to that key and that are empty may get
-            their effective content from the first matching subelement of the &lt;topicmeta>
-            subelement of the key-defining topicref." I've left it out until others
-                confirm.<p>UPDATE: Robert to double check if this was discussed at TC, and if not,
-                send to TC.</p></draft-comment>
+            for the same elements with @keyref.  For example, I think that in the following code
+            sample of a keyref and a keydef, resolving keyref should pull in "My Name Here,
+                JR".<codeblock>&lt;author keyref="justME"/>
+...
+&lt;keydef keys="justME" href="linkedin-profile">
+  &lt;topicmeta>
+    &lt;author>My Name Here, JR&lt;/author>
+  &lt;/topicmeta>
+&lt;/keydef></codeblock><p>I
+                think (but am not sure) that this is the correct interpretation of the following
+                line in the DITA 1.2 spec: "When a key definition has a &lt;topicmeta> subelement,
+                elements that refer to that key and that are empty may get their effective content
+                from the first matching subelement of the &lt;topicmeta> subelement of the
+                key-defining topicref." I've left it out until others confirm. Also need to verify
+                where in the priority list this comes.</p><p>UPDATE April 2015: This draft comment
+                (without the code sample) existed during review #2 but got no comments. Need to get
+                this resolved during the micro-review.</p></draft-comment>
         <p>When the effective content for a key reference element results in <ph rev="review-2"
                 >invalid elements, those elements <term outputclass="RFC-2119" rev="terminology"
                     >SHOULD</term> be generalized to produce a valid result.</ph> For example,
