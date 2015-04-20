@@ -123,36 +123,6 @@
    <p>For purposes of key definition precedence, the scope-qualified key definitions from a child
     scope are considered to occur at the location of the scope-defining element within the parent
     scope.</p>
-   <draft-comment author="chris.nitchie" time="7/25/14" disposition="open">This is controversial and
-        needs more thought.
-          <codeblock>map
-   sub-map scope="scopeA"
-      sub-map scope="scopeB"
-         keydef="MYKEY"
-   sub-map scope="scopeA.scopeB"
-     keydef MYKEY
-   keydef scopeA.scopeB.MYKEY
-
-key scopeA.scopeB.MYKEY=?</codeblock><p>Per
-          traditional rules, the answer is the third definition; per this sentence, it's the first,
-          violating existing stuff.</p></draft-comment>
-   <draft-comment author="Kristen Eberlein" time="7 December">
-    <p>Review #2 comments:</p>
-    <p>[Eliot Kimber] I think the rule is best stated as: "When a map has two peer scope-defining
-     topicrefs that define scopes with the same effective scope name, all the keys defined in the
-     first scope and its descendants take precedence over any keys defined in the second scope and
-     its descendants." Then include the example. Although, having written that, I'm wondering if
-     it's the case in this example that the scopes have the same name (scopeA.scopeB) or that the
-     key has the same fully-qualified name (scopeA.scopeB.MYKEY)? In this example there are three
-     scopes: scopeA, scopeB, and scopeA.scopeB but there can be only one key "scopeA.scopeB.MYKEY".
-     I need to come back to this comment after more review of key scopes generally.</p>
-    <p>[Robert Anderson] I think the rule is "When a map has two peer scope-defining topicrefs... I
-     did not understand the suggested rule, and I'm not sure it covers the example Chris created. In
-     this case none of the maps have two peer scope-defining topicrefs with the same effective scope
-     name. None of the maps define more than one scope; each nested map defines only one scope. </p>
-   </draft-comment>
-      <draft-comment author="robander" time="16 April 2015">UPDATE: the preceding draft comments will
-        be handled as a new example topic.</draft-comment>
   </section>
  </conbody>
 </concept>
