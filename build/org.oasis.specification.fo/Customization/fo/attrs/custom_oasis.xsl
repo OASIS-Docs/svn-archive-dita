@@ -6,13 +6,91 @@
 <!-- s.park: see http://color.shawnolson.net/ for help with deciphering colors -->
     
     <!-- Eberlein: Is this necessary? -->
-    <xsl:attribute-set name="author">
-        <xsl:attribute name="font-family">Serif</xsl:attribute>
-        <xsl:attribute name="font-size">12pt</xsl:attribute>
-        <xsl:attribute name="font-weight">normal</xsl:attribute>
-    </xsl:attribute-set>
+    <xsl:variable name="page-margin-top">26mm</xsl:variable>
+
+  <!-- s.park: see http://color.shawnolson.net/ for help with deciphering colors -->
+
+  <!-- Eberlein: Is this necessary? -->
+  <xsl:variable name="toc.text-indent">14pt</xsl:variable>
     
-    <xsl:attribute-set name="body">
+    <xsl:attribute-set name="horizontal-rule">
+    <xsl:attribute name="border-top-color">#888888</xsl:attribute>
+    <xsl:attribute name="border-top-style">solid</xsl:attribute>
+    <xsl:attribute name="border-top-width">1px</xsl:attribute>
+  </xsl:attribute-set>
+
+  <!-- The following attribute sets define they presentation of content on the cover. 
+    The attribute set name corresponds to the outputclass value in the oasis cover topic. 
+    The OASIS cover topic is any topic referenced from the map with @otherprops="frontmatter". -->
+  <xsl:attribute-set name="oasis-head">
+    <!-- Tagsmiths: Changed color 15apr15-->
+    <xsl:attribute name="color">rgb(59,0,111)</xsl:attribute>
+    <xsl:attribute name="font-family">Arial</xsl:attribute>
+    <xsl:attribute name="font-weight">bold</xsl:attribute>
+    <xsl:attribute name="keep-with-next">always</xsl:attribute>
+  </xsl:attribute-set>
+  <xsl:attribute-set name="main-document-title" use-attribute-sets="horizontal-rule">
+    <xsl:attribute name="text-align">left</xsl:attribute>
+    <xsl:attribute name="font-size">24pt</xsl:attribute>
+    <xsl:attribute name="padding-before">4pt</xsl:attribute>
+    <xsl:attribute name="margin-bottom">10pt</xsl:attribute>
+  </xsl:attribute-set>
+  <xsl:attribute-set name="oasis-h2">
+    <xsl:attribute name="font-size">18pt</xsl:attribute>
+    <!-- Tagsmiths: Added bold -29oct13 -->
+    <xsl:attribute name="font-weight">bold</xsl:attribute>
+    <!-- Tagsmiths: Changed color 15apr15-->
+    <xsl:attribute name="color">rgb(59,0,111)</xsl:attribute>
+    <xsl:attribute name="margin-bottom">11pt</xsl:attribute>
+  </xsl:attribute-set>
+  <xsl:attribute-set name="oasis-h3">
+    <xsl:attribute name="font-size">12pt</xsl:attribute>
+    <xsl:attribute name="font-weight">bold</xsl:attribute>
+    <xsl:attribute name="color">rgb(59,0,111)</xsl:attribute>
+  </xsl:attribute-set>
+  <xsl:attribute-set name="cover_category_label">
+    <xsl:attribute name="text-align">left</xsl:attribute>
+    <xsl:attribute name="font-size">10pt</xsl:attribute>
+  </xsl:attribute-set>
+  <xsl:attribute-set name="cover_category_label_spacing">
+    <xsl:attribute name="margin-top">8pt</xsl:attribute>
+  </xsl:attribute-set>
+  <!--<xsl:attribute-set name="cover_category_body">
+    <xsl:attribute name="font-family">Arial</xsl:attribute>
+    <xsl:attribute name="text-align">left</xsl:attribute>
+    <xsl:attribute name="margin-left">0in</xsl:attribute>
+    <xsl:attribute name="font-style">normal</xsl:attribute>
+  </xsl:attribute-set>-->
+  <!--<xsl:attribute-set name="cover_category_body_indent">
+    <xsl:attribute name="font-family">Arial</xsl:attribute>
+    <xsl:attribute name="text-align">left</xsl:attribute>
+    <xsl:attribute name="margin-left">.25in</xsl:attribute>
+    <xsl:attribute name="font-style">normal</xsl:attribute>
+  </xsl:attribute-set>-->
+  <!--<xsl:attribute-set name="cover_paras">
+    <xsl:attribute name="space-after">8pt</xsl:attribute>
+  </xsl:attribute-set>-->
+  <!-- Tagsmiths: Added this. -30oct13 -->
+  <xsl:attribute-set name="cover_sl">
+    <xsl:attribute name="provisional-distance-between-starts">0mm</xsl:attribute>
+    <xsl:attribute name="provisional-label-separation">0mm</xsl:attribute>
+    <xsl:attribute name="keep-with-previous.within-page">always</xsl:attribute>
+  </xsl:attribute-set>
+  <!-- Tagsmiths: Added this. -30oct13 -->
+  <xsl:attribute-set name="cover_p">
+    <xsl:attribute name="text-indent">0em</xsl:attribute>
+    <xsl:attribute name="space-after">0.6em</xsl:attribute>
+  </xsl:attribute-set>
+  <!-- Tagsmiths: Added this. -30oct13 -->
+  <xsl:attribute-set name="cover_xref">
+    <xsl:attribute name="color">blue</xsl:attribute>
+    <xsl:attribute name="text-decoration">underline</xsl:attribute>
+  </xsl:attribute-set>
+  <xsl:attribute-set name="frontmatter-indent">
+    <xsl:attribute name="margin-left">0.5in</xsl:attribute>
+  </xsl:attribute-set>
+
+  <xsl:attribute-set name="body">
         <xsl:attribute name="font-size">
             <xsl:value-of select="$default-font-size"/>
         </xsl:attribute>
@@ -162,18 +240,17 @@
     </xsl:attribute-set>
         
     <!-- h1 -->
-    <xsl:attribute-set name="topic.title">
+    <xsl:attribute-set name="topic.title" use-attribute-sets="horizontal-rule">
         <!-- RDA: Changed Arial Narrow to Arial, which looks closer to the public review -->
         <xsl:attribute name="color">#66116D</xsl:attribute>
         <xsl:attribute name="font-family">Arial</xsl:attribute>
         <xsl:attribute name="font-size">18pt</xsl:attribute>
         <xsl:attribute name="font-weight">bold</xsl:attribute>
         <xsl:attribute name="border-bottom">none</xsl:attribute>
-        <xsl:attribute name="border-top">solid medium #66116D</xsl:attribute>
         <xsl:attribute name="keep-with-next.within-column">always</xsl:attribute>
-        <xsl:attribute name="margin-bottom">1.4pc</xsl:attribute>
+        <xsl:attribute name="margin-bottom">4pt</xsl:attribute>
         <xsl:attribute name="margin-top">0pc</xsl:attribute>
-        <xsl:attribute name="padding-top">1.4pc</xsl:attribute>
+        <xsl:attribute name="padding-top">7pt</xsl:attribute>
     </xsl:attribute-set>  
     
     <!-- h2 -->
@@ -185,8 +262,8 @@
         <xsl:attribute name="font-size">14pt</xsl:attribute>
         <xsl:attribute name="font-weight">bold</xsl:attribute>
         <xsl:attribute name="keep-with-next.within-column">always</xsl:attribute>
-        <xsl:attribute name="margin-bottom">10pt</xsl:attribute>
-        <xsl:attribute name="margin-top">0pt</xsl:attribute>
+        <xsl:attribute name="margin-bottom">4pt</xsl:attribute>
+        <xsl:attribute name="margin-top">8pt</xsl:attribute>
         <xsl:attribute name="padding-top">0pt</xsl:attribute>
         <xsl:attribute name="space-before.optimum">15pt</xsl:attribute>
         <xsl:attribute name="space-before.conditionality">discard</xsl:attribute>
@@ -199,8 +276,8 @@
         <xsl:attribute name="font-size">13pt</xsl:attribute>
         <xsl:attribute name="font-weight">bold</xsl:attribute>
         <xsl:attribute name="keep-with-next.within-column">always</xsl:attribute>
-        <xsl:attribute name="margin-bottom">10pt</xsl:attribute>
-        <xsl:attribute name="margin-top">0pt</xsl:attribute>
+        <xsl:attribute name="margin-bottom">2pt</xsl:attribute>
+        <xsl:attribute name="margin-top">6pt</xsl:attribute>
         <xsl:attribute name="padding-top">0pt</xsl:attribute>
         <xsl:attribute name="space-before.conditionality">discard</xsl:attribute>
     </xsl:attribute-set>
@@ -212,9 +289,9 @@
         <xsl:attribute name="font-size">12pt</xsl:attribute>
         <xsl:attribute name="font-weight">bold</xsl:attribute>
         <xsl:attribute name="keep-with-next.within-column">always</xsl:attribute>
-        <xsl:attribute name="margin-bottom">10pt</xsl:attribute>
+        <xsl:attribute name="margin-bottom">2pt</xsl:attribute>
         <xsl:attribute name="margin-left">0pt</xsl:attribute>
-        <xsl:attribute name="margin-top">10pt</xsl:attribute>
+        <xsl:attribute name="margin-top">6pt</xsl:attribute>
         <xsl:attribute name="padding-top">0pt</xsl:attribute>
         <xsl:attribute name="space-before.conditionality">discard</xsl:attribute>
     </xsl:attribute-set>
@@ -226,9 +303,9 @@
         <xsl:attribute name="font-size">12pt</xsl:attribute>
         <xsl:attribute name="font-weight">bold</xsl:attribute>
         <xsl:attribute name="keep-with-next.within-column">always</xsl:attribute>
-        <xsl:attribute name="margin-bottom">10pt</xsl:attribute>
+        <xsl:attribute name="margin-bottom">2pt</xsl:attribute>
         <xsl:attribute name="margin-left">0pt</xsl:attribute>
-        <xsl:attribute name="margin-top">0pt</xsl:attribute>
+        <xsl:attribute name="margin-top">6pt</xsl:attribute>
         <xsl:attribute name="padding-top">0pt</xsl:attribute>
     </xsl:attribute-set>
     
@@ -239,9 +316,9 @@
         <xsl:attribute name="font-size">11pt</xsl:attribute>
         <xsl:attribute name="font-style">italic</xsl:attribute>
         <xsl:attribute name="keep-with-next.within-column">always</xsl:attribute>
-        <xsl:attribute name="margin-bottom">10pt</xsl:attribute>
+        <xsl:attribute name="margin-bottom">2pt</xsl:attribute>
         <xsl:attribute name="margin-left">0pt</xsl:attribute>
-        <xsl:attribute name="margin-top">0pt</xsl:attribute>
+        <xsl:attribute name="margin-top">6pt</xsl:attribute>
         <xsl:attribute name="padding-top">0pt</xsl:attribute>
     </xsl:attribute-set>
         
@@ -252,9 +329,9 @@
         <xsl:attribute name="font-size">11pt</xsl:attribute>
         <xsl:attribute name="font-style">italic</xsl:attribute>
         <xsl:attribute name="keep-with-next.within-column">always</xsl:attribute>
-        <xsl:attribute name="margin-bottom">10pt</xsl:attribute>
+        <xsl:attribute name="margin-bottom">2pt</xsl:attribute>
         <xsl:attribute name="margin-left">0pt</xsl:attribute>
-        <xsl:attribute name="margin-top">0pt</xsl:attribute>
+        <xsl:attribute name="margin-top">6pt</xsl:attribute>
         <xsl:attribute name="padding-top">0pt</xsl:attribute>
     </xsl:attribute-set>
     
@@ -265,9 +342,9 @@
         <xsl:attribute name="font-size">11pt</xsl:attribute>
         <xsl:attribute name="font-style">italic</xsl:attribute>
         <xsl:attribute name="keep-with-next.within-column">always</xsl:attribute>
-        <xsl:attribute name="margin-bottom">10pt</xsl:attribute>
+        <xsl:attribute name="margin-bottom">2pt</xsl:attribute>
         <xsl:attribute name="margin-left">0pt</xsl:attribute>
-        <xsl:attribute name="margin-top">0pt</xsl:attribute>
+        <xsl:attribute name="margin-top">6pt</xsl:attribute>
         <xsl:attribute name="padding-top">0pt</xsl:attribute>
     </xsl:attribute-set>
     
@@ -278,18 +355,17 @@
         <xsl:attribute name="font-size">11pt</xsl:attribute>
         <xsl:attribute name="font-style">italic</xsl:attribute>
         <xsl:attribute name="keep-with-next.within-column">always</xsl:attribute>
-        <xsl:attribute name="margin-bottom">10pt</xsl:attribute>
+        <xsl:attribute name="margin-bottom">2pt</xsl:attribute>
         <xsl:attribute name="margin-left">0pt</xsl:attribute>
-        <xsl:attribute name="margin-top">0pt</xsl:attribute>
+        <xsl:attribute name="margin-top">6pt</xsl:attribute>
         <xsl:attribute name="padding-top">0pt</xsl:attribute>
     </xsl:attribute-set> 
     
     <xsl:attribute-set name="__body__even__footer">
-        <xsl:attribute name="color">rgb(59,0,111)</xsl:attribute>
         <xsl:attribute name="font-size">8pt</xsl:attribute>
         <xsl:attribute name="margin-bottom">0pt</xsl:attribute>
-        <xsl:attribute name="margin-left">0pt</xsl:attribute>
-        <xsl:attribute name="margin-right">0pt</xsl:attribute>
+        <xsl:attribute name="margin-left">-0.8125in</xsl:attribute>
+        <xsl:attribute name="margin-right">-0.8125in</xsl:attribute>
         <xsl:attribute name="padding-top">0pt</xsl:attribute>
     </xsl:attribute-set>
     
@@ -455,25 +531,24 @@
         <xsl:attribute name="margin-top">16pt</xsl:attribute>
     </xsl:attribute-set>
     
-    <xsl:attribute-set name="__toc__header">
+    <xsl:attribute-set name="__toc__header" use-attribute-sets="horizontal-rule">
         <!-- s.park: now same as h1 -->
         <xsl:attribute name="border-bottom">none</xsl:attribute>
-        <xsl:attribute name="border-top">solid medium #66616D</xsl:attribute>
         <xsl:attribute name="color">#66116D</xsl:attribute>
         <xsl:attribute name="font-family">Arial</xsl:attribute>
         <xsl:attribute name="font-size">18pt</xsl:attribute>
         <xsl:attribute name="font-weight">bold</xsl:attribute>
         <xsl:attribute name="keep-with-next.within-column">always</xsl:attribute>
-        <xsl:attribute name="margin-bottom">1.4pc</xsl:attribute>
-        <xsl:attribute name="margin-top">0pc</xsl:attribute>
-        <xsl:attribute name="padding-top">1.4pc</xsl:attribute>
+        <xsl:attribute name="margin-bottom">8.4pt</xsl:attribute>
+        <xsl:attribute name="margin-top">0pt</xsl:attribute>
+        <xsl:attribute name="padding-top">2pt</xsl:attribute>
     </xsl:attribute-set>
     
     <xsl:attribute-set name="__toc__indent">
         <xsl:attribute name="margin-left">
             <xsl:variable name="level"
                 select="count(ancestor-or-self::*[contains(@class, ' topic/topic ') or contains(@class, ' topic/section ')])"/>
-            <xsl:value-of select="concat(string(12 + number($level) * 20), 'pt')"/>
+            <xsl:value-of select="concat(string(14 + number($level - 1) * 14), 'pt')"/>
         </xsl:attribute>
     </xsl:attribute-set>
     
@@ -508,7 +583,23 @@
     </xsl:attribute-set>
     
     <!-- Eberlein: Contains multiple values for @name="font-size" -->
-    <xsl:attribute-set name="__toc__topic__content">
+    <xsl:attribute-set name="__toc__chapter__content" use-attribute-sets="__toc__topic__content">
+    <xsl:attribute name="font-size">inherit</xsl:attribute>
+    <xsl:attribute name="font-weight">inherit</xsl:attribute>
+    <xsl:attribute name="padding-top">0pt</xsl:attribute>
+  </xsl:attribute-set>
+  
+  <xsl:attribute-set name="__toc__appendix__content" use-attribute-sets="__toc__topic__content">
+    <xsl:attribute name="font-size">inherit</xsl:attribute>
+    <xsl:attribute name="font-weight">inherit</xsl:attribute>
+    <xsl:attribute name="padding-top">0pt</xsl:attribute>
+  </xsl:attribute-set>
+
+  <xsl:attribute-set name="__toc__link">
+    <xsl:attribute name="line-height">140%</xsl:attribute>
+  </xsl:attribute-set>
+
+  <xsl:attribute-set name="__toc__topic__content">
         <xsl:attribute name="end-indent">22pt</xsl:attribute>
         <xsl:attribute name="font-family">Sans</xsl:attribute>
         <xsl:attribute name="font-size">10pt</xsl:attribute>
@@ -516,26 +607,21 @@
         <xsl:attribute name="text-align">left</xsl:attribute>
         <xsl:attribute name="text-align-last">justify</xsl:attribute>
         <xsl:attribute name="text-indent">-.2in</xsl:attribute>
-        <xsl:attribute name="font-size">
-            <xsl:variable name="level"
-                select="count(ancestor-or-self::*[contains(@class, ' topic/topic ') or contains(@class, ' topic/section ')])"/>
-            <xsl:choose>
-                <xsl:when test="$level = 1">10pt</xsl:when>
-                <xsl:otherwise>10pt</xsl:otherwise>
-            </xsl:choose>
-        </xsl:attribute>
-        <xsl:attribute name="font-weight">
-            <xsl:variable name="level"
-                select="count(ancestor-or-self::*[contains(@class, ' topic/topic ') or contains(@class, ' topic/section ')])"/>
-            <xsl:choose>
-                <xsl:when test="$level = 1">bold</xsl:when>
-                <xsl:otherwise>normal</xsl:otherwise>
-            </xsl:choose>
-        </xsl:attribute>
-    </xsl:attribute-set>
+        <xsl:attribute name="font-weight">normal</xsl:attribute>
+        </xsl:attribute-set>
     
     <!-- tables: Do any of these work? -->
-    <xsl:attribute-set name="thead.row.entry">
+    <xsl:attribute-set name="__toc__indent">
+    <xsl:attribute name="start-indent">
+      <xsl:variable name="level"
+        select="count(ancestor-or-self::*[contains(@class, ' topic/topic ')])"/>
+      <xsl:value-of
+        select="concat('(', string($level - 1), ' * ', $toc.toc-indent, ') + ', $toc.text-indent)"/>
+    </xsl:attribute>
+  </xsl:attribute-set>
+
+  <!-- tables: Do any of these work? -->
+  <xsl:attribute-set name="thead.row.entry">
         <xsl:attribute name="background-color">white</xsl:attribute>
     </xsl:attribute-set>
     

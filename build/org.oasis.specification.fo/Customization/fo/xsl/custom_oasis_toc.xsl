@@ -47,6 +47,9 @@
                 <xsl:call-template name="getNumberForToc">
                   <xsl:with-param name="correspondingTopicref" select="$mapTopicref"/>
                 </xsl:call-template>
+                <xsl:if test="$topicType = 'topicAppendix' and $topicLevel = 1">
+                  <xsl:text>.</xsl:text>
+                </xsl:if>
                 <xsl:text> </xsl:text>
                 <xsl:value-of select="$topicTitle"/>
               </fo:inline>
@@ -64,6 +67,9 @@
               </xsl:when>
               <xsl:when test="$topicType = 'topicAppendix'">
                 <fo:block xsl:use-attribute-sets="__toc__appendix__content">
+                  <xsl:if test="$topicLevel = 1">
+                    <fo:inline>Appendix </fo:inline>
+                  </xsl:if>
                   <xsl:copy-of select="$tocItemContent"/>
                 </fo:block>
               </xsl:when>

@@ -19,57 +19,6 @@
   <!-- The following attribute sets define they presentation of content on the cover. 
     The attribute set name corresponds to the outputclass value in the oasis cover topic. 
     The OASIS cover topic is any topic referenced from the map with @otherprops="frontmatter". -->
-  <xsl:attribute-set name="oasis-head">
-    <xsl:attribute name="color">#66116D</xsl:attribute>
-    <xsl:attribute name="font-family">Arial</xsl:attribute>
-    <xsl:attribute name="font-weight">bold</xsl:attribute>
-    <xsl:attribute name="keep-with-next">always</xsl:attribute>
-  </xsl:attribute-set>
-  <xsl:attribute-set name="oasis-h2">
-    <xsl:attribute name="font-size">18pt</xsl:attribute>
-    <!-- Tagsmiths: Added bold -29oct13 -->
-    <xsl:attribute name="font-weight">bold</xsl:attribute>
-    <xsl:attribute name="color">#66116D</xsl:attribute>
-  </xsl:attribute-set>
-  <xsl:attribute-set name="cover_category_label">
-    <xsl:attribute name="text-align">left</xsl:attribute>
-    <xsl:attribute name="font-size">10pt</xsl:attribute>
-  </xsl:attribute-set>
-  <xsl:attribute-set name="cover_category_label_spacing">
-    <xsl:attribute name="margin-top">10pt</xsl:attribute>
-  </xsl:attribute-set>
-  <xsl:attribute-set name="cover_category_body">
-    <xsl:attribute name="font-family">Arial</xsl:attribute>
-    <xsl:attribute name="text-align">left</xsl:attribute>
-    <xsl:attribute name="margin-left">0in</xsl:attribute>
-    <xsl:attribute name="font-style">normal</xsl:attribute>
-  </xsl:attribute-set>
-  <xsl:attribute-set name="cover_category_body_indent">
-    <xsl:attribute name="font-family">Arial</xsl:attribute>
-    <xsl:attribute name="text-align">left</xsl:attribute>
-    <xsl:attribute name="margin-left">.25in</xsl:attribute>
-    <xsl:attribute name="font-style">normal</xsl:attribute>
-  </xsl:attribute-set>
-  <xsl:attribute-set name="cover_paras">
-    <xsl:attribute name="space-after">8pt</xsl:attribute>
-  </xsl:attribute-set>
-  <!-- Tagsmiths: Added this. -30oct12 -->
-  <xsl:attribute-set name="cover_sl">
-    <xsl:attribute name="provisional-distance-between-starts">0mm</xsl:attribute>
-    <xsl:attribute name="provisional-label-separation">0mm</xsl:attribute>
-    <xsl:attribute name="keep-with-previous.within-page">always</xsl:attribute>
-  </xsl:attribute-set>
-  <!-- Tagsmiths: Added this. -30oct12 -->
-  <xsl:attribute-set name="cover_p">
-    <xsl:attribute name="text-indent">0em</xsl:attribute>
-    <xsl:attribute name="space-after">0.6em</xsl:attribute>
-  </xsl:attribute-set>
-  <!-- Tagsmiths: Added this. -30oct12 -->
-  <xsl:attribute-set name="cover_xref">
-    <xsl:attribute name="color">blue</xsl:attribute>
-    <xsl:attribute name="text-decoration">underline</xsl:attribute>
-  </xsl:attribute-set>
-
   <xsl:include href="custom_oasis_toc.xsl"/>
   <!-- The following variables store content captured in the oasis cover topic in data elements. 
        The variable names correspond to the type attributes of the data elements in the oasis cover topic. -->
@@ -126,6 +75,23 @@
 
   <!-- Tagsmiths: The getTitleNumber template uses this global variable
        to adjust its chapter count. -29oct13 -->
+  <xsl:variable name="ditaversion">
+    <xsl:value-of
+      select="/*[contains(@class,' bookmap/bookmap ')]/*
+              /*[contains(@class,' bookmap/bookmeta ')]
+              /*[contains(@class,' topic/prodinfo ')]
+              /*[contains(@class,' topic/vrmlist ')]
+              /*[contains(@class,' topic/vrm ')]
+              /@version"
+    />
+  </xsl:variable>
+  
+  <xsl:variable name="ditaproduct">
+    <xsl:text>Standards Track Work Product</xsl:text>
+  </xsl:variable>
+
+  <!-- Tagsmiths: The getTitleNumber template uses this global variable
+       to adjust its chapter count. -29oct13 -->
   <xsl:variable name="numberOfNoticeTopics">
     <xsl:value-of
       select="count(/*[contains(@class,' bookmap/bookmap ')]/*
@@ -159,15 +125,27 @@
 
   <!-- Tagsmiths: The next several templates with mode="cover" are responsible for outputting
     the cover topic -29oct13 -->
+  <xsl:template match="*[contains(@class,' bookmap/bookmap ')]/*[contains(@class,' topic/topic ')][@outputclass='cover']"/>
+  <xsl:template match="*[contains(@class,' bookmap/bookmap ')]/*[contains(@class,' topic/topic ')][@outputclass='notices']"/>
+
+  <!-- Tagsmiths: The next several templates with mode="cover" are responsible for outputting
+    the cover topic -29oct13 -->
+
   <xsl:template match="*[contains(@class, ' topic/topic ') and contains(@outputclass, 'cover')]"
     mode="cover">
     <xsl:apply-templates mode="cover"/>
   </xsl:template>
 
+  <xsl:template match="*[contains(@class, ' topic/author ')]" mode="cover">
+    <!-- Suppress the cover topic's title -->
+  </xsl:template>
+
   <xsl:template
     match="*[contains(@class, ' topic/topic ') and contains(@outputclass, 'cover')]/*[contains(@class, ' topic/title ')]"
     mode="cover">
-    <!-- Suppress the cover topic's title -->
+    <fo:block xsl:use-attribute-sets="oasis-h3">
+      <xsl:value-of select="."/>
+    </fo:block>
   </xsl:template>
 
   <xsl:template match="*[contains(@class, ' topic/section ')]" mode="cover notices">
@@ -179,7 +157,9 @@
             ><xsl:apply-templates/>:</fo:block>
         </xsl:when>
         <xsl:otherwise>
-          <xsl:apply-templates select="."/>
+          <fo:block xsl:use-attribute-sets="frontmatter-indent">
+            <xsl:apply-templates select="."/>
+          </fo:block>
         </xsl:otherwise>
       </xsl:choose>
     </xsl:for-each>
@@ -309,7 +289,8 @@
   <!-- Tagsmiths override p for outputclass=no-space-before used on cover. -30oct13 -->
   <xsl:template match="*[contains(@class, ' topic/p ')]">
     <xsl:choose>
-      <xsl:when test="@outputclass='no-space-before'">
+      <xsl:when test="ancestor::*[contains(@class, ' topic/topic ')][@outputclass='cover'] and
+        preceding-sibling::*[contains(@class, ' topic/title ')]">
         <fo:block xsl:use-attribute-sets="cover_p">
           <xsl:call-template name="commonattributes"/>
           <xsl:apply-templates/>
@@ -345,43 +326,6 @@
     <fo:block xsl:use-attribute-sets="copyright"> </fo:block>
   </xsl:template>
 
-  <xsl:template match="*" mode="output-cover-version-links">
-    <xsl:param name="whichVersion"/>
-    <xsl:choose>
-      <xsl:when test="*[contains(@class,' topic/data ')][@outputclass=$whichVersion]/*">
-        <fo:block xsl:use-attribute-sets="cover_category_body">
-          <xsl:if
-            test="*[contains(@class,' topic/data ')][@outputclass=$whichVersion]/
-                        *[contains(@class,' topic/data ')][@outputclass='authoritativeVersion']/@href">
-            <fo:block>
-              <fo:basic-link color="blue" text-decoration="underline"
-                external-destination="url({*[contains(@class,' topic/data ')][@outputclass=$whichVersion]/*[contains(@class,' topic/data ')][@outputclass='authoritativeVersion']/@href})">
-                <xsl:value-of
-                  select="*[contains(@class,' topic/data ')][@outputclass=$whichVersion]/*[contains(@class,' topic/data ')][@outputclass='authoritativeVersion']/@href"
-                />
-              </fo:basic-link>
-              <fo:inline> (Authoritative version)</fo:inline>
-            </fo:block>
-          </xsl:if>
-          <xsl:for-each
-            select="*[contains(@class,' topic/data ')][@outputclass=$whichVersion]/*[contains(@class,' topic/data ')][@outputclass='versionLink']">
-            <fo:block text-decoration="underline">
-              <fo:basic-link external-destination="url({./@href})" color="blue">
-                <xsl:value-of select="./@href"/>
-              </fo:basic-link>
-            </fo:block>
-          </xsl:for-each>
-        </fo:block>
-      </xsl:when>
-      <xsl:otherwise>
-        <fo:block xsl:use-attribute-sets="cover_category_body">
-          <xsl:text>Not applicable</xsl:text>
-        </fo:block>
-      </xsl:otherwise>
-    </xsl:choose>
-  </xsl:template>
-
-  <!-- The following template overrides the entire front matter (cover) handling. Whatever is within this template will appear first in the document using the front-matter page sequence. You must have an internet connection to grab the OASIS logo. -->
   <xsl:template name="createFrontMatter">
     <xsl:variable name="tcPage">
       <xsl:choose>
@@ -422,19 +366,23 @@
         <xsl:comment>!!!!!COVER GOES HERE!!!!!</xsl:comment>
         <fo:table width="100%">
           <fo:table-body>
-            <fo:table-row border-top-color="black" border-top-style="solid" border-top-width="thin">
-              <fo:table-cell padding-top=".25in" padding-bottom=".25in">
+            <fo:table-row>
+              <fo:table-cell>
                 <fo:block>
-                  <fo:external-graphic src="url(http://docs.oasis-open.org/templates/OASISLogo.jpg)"
-                  />
+                  <fo:external-graphic content-width="5cm">
+                    <xsl:attribute name="src">
+                      <xsl:call-template name="insertVariable">
+                        <xsl:with-param name="theVariableID">logo Image Path</xsl:with-param>
+                      </xsl:call-template>
+                    </xsl:attribute>
+                  </fo:external-graphic>
                 </fo:block>
               </fo:table-cell>
             </fo:table-row>
           </fo:table-body>
         </fo:table>
         <!-- Main document title -->
-        <fo:block xsl:use-attribute-sets="oasis-head" text-align="left" font-size="22pt"
-          margin-bottom=".25in">
+        <fo:block xsl:use-attribute-sets="oasis-head main-document-title">
           <xsl:value-of select="$hwDocumentTitle"/>
         </fo:block>
         <!-- committe draft (h2)-->
@@ -468,13 +416,6 @@
       </fo:flow>
     </fo:page-sequence>
   </xsl:template>
-  <xsl:template match="*[@outputclass='specTrademarks']">
-    <fo:block xsl:use-attribute-sets="cover_paras">
-      <xsl:apply-templates/>
-    </fo:block>
-  </xsl:template>
-
-  <!-- All pages use a (currently) blank header template called "defaultHeader" -->
   <xsl:template name="defaultHeader"> </xsl:template>
   <xsl:template name="insertTocOddHeader">
     <xsl:call-template name="defaultHeader"/>
@@ -508,27 +449,37 @@
   </xsl:template>
   <!-- All pages use a new footer template called "defaultFooter" -->
   <xsl:template name="defaultFooter">
-    <fo:block margin-left=".5in" margin-right=".5in" margin-bottom="0in">
+    <fo:block margin-left="0.8125in" margin-right="0.8125in" margin-bottom="0.18in">
       <fo:table width="100%">
         <fo:table-column/>
         <fo:table-column/>
+        <fo:table-column/>
         <fo:table-body>
-          <fo:table-row height=".2in">
+          <fo:table-row>
             <fo:table-cell>
               <!-- abbreviated document name -->
               <fo:block xsl:use-attribute-sets="__body__even__footer">
-                <xsl:value-of select="$short-title"/>
+                <xsl:value-of select="$ditaversion"/>
               </fo:block>
             </fo:table-cell>
             <fo:table-cell>
+              <!-- approval date -->
+              <fo:block/>
+            </fo:table-cell>
+          <fo:table-cell>
               <!-- approval date -->
               <fo:block xsl:use-attribute-sets="__body__even__footer" text-align="right">
                 <xsl:value-of select="$oasis-date"/>
               </fo:block>
             </fo:table-cell>
           </fo:table-row>
-          <fo:table-row height=".2in">
+          <fo:table-row>
             <!-- copyright statement -->
+            <fo:table-cell>
+              <fo:block xsl:use-attribute-sets="__body__even__footer">
+                <xsl:value-of select="$ditaproduct"/>
+              </fo:block>
+            </fo:table-cell>
             <fo:table-cell>
               <fo:block xsl:use-attribute-sets="__body__even__footer">Copyright © OASIS Open
                   <xsl:value-of select="$copyright-year"/>. All Rights Reserved.</fo:block>
