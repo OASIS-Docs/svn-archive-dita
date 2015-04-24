@@ -1,32 +1,99 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE concept PUBLIC "-//OASIS//DTD DITA Concept//EN"
  "concept.dtd">
-<concept id="concept_1E272CD14D364D0AB4E8040C5D50545E" xml:lang="en-us">
+<concept id="dtdStructuralCoding" xml:lang="en-us">
   <title>DTD: Coding requirements for structural modules</title>
   <shortdesc>A structural vocabulary module defines a new topic or map type as a specialization of a
     base topic or map type. The purpose is usually to enhance the user's interaction by adapting the
     topic or map type to its particular purposes.</shortdesc>
   <conbody>
-    <p>A structural type module must conform to the following coding requirements in addition to the
-      general module coding requirements: </p>
-    <draft-comment author="robander" time="March 3 2015">Removed the requirement to define
-      &amp;included-domains, per today's TC. Once gone, this topic ONLY covers how to set @domains
-      and @DITAArchVersion on the topic or map element. I suspect this can be combined with another
-      topic.</draft-comment>
-    <section>
-      <title>Topic and map element attributes</title>
+    <section id="architectural-attributes">
+      <title>Required topic and map element attributes</title>
       <p>The topic or map element type <term outputclass="RFC-2119" rev="terminology">MUST</term>
-        set the <xmlatt>DITAArchVersion</xmlatt> attribute to the DITAArchVersion entity and set the
-          <xmlatt>domains</xmlatt> attribute to the included-domains entity. These attributes give
-        processors a reliable way to check the architecture version and look up the list of domains
-        available in the document type.</p>
-      <p>The following example shows how the <xmlatt>concept</xmlatt> element is defined in DITA
-        1.3. The <xmlatt>domains</xmlatt> is defined directly, while the arch-atts parameter entity
-        is used to pull in a common definition of <xmlatt>DITAArchVersion</xmlatt>.</p>
+        set the <xmlatt>DITAArchVersion</xmlatt> attribute to the version of DITA in use, typically
+        by referencing the <parameterentity>arch-atts</parameterentity> parameter entity. It must
+        also set the <xmlatt>domains</xmlatt> attribute to the <codeph>included-domains</codeph>
+        entity. These attributes give processors a reliable way to check the architecture version
+        and look up the list of domains available in the document type.</p>
+      <p>The following example shows how these attributes are defined for the
+          <xmlatt>concept</xmlatt> element in DITA 1.3:</p>
       <codeblock>&lt;!ATTLIST concept    
   %concept.attributes;
   %arch-atts;
   domains  CDATA  "&amp;included-domains;"></codeblock>
+    </section>
+    <section id="topic-nesting" rev="review-2">
+      <title>Controlling nesting in topic types</title>
+      <p>Specialized topics typically use a parameter entity to define what topic types are
+        permitted to nest. While there are known exceptions described below, the following rules
+        apply when using parameter entities to control nesting.</p>
+      <dl>
+        <dlentry>
+          <dt>Parameter entity name</dt>
+          <dd>
+            <p>The name of the parameter entity <term outputclass="RFC-2119" rev="terminology"
+                >MUST</term> be the topic element name plus the <codeph>-info-types</codeph>
+              suffix.</p>
+            <p outputclass="example">For example, the name of the parameter entity for the concept
+              topic is <parameterentity>concept-info-types</parameterentity>. </p>
+          </dd>
+        </dlentry>
+        <dlentry>
+          <dt>Parameter entity value</dt>
+          <dd outputclass="example">
+            <p>To set up default topic nesting rules, set the entity to the desired topic elements.
+              The default topic nesting will be used when a document type shell does not set up
+              different rules. For example, the following parameter entity sets up default nesting
+              so that <xmlelement>concept</xmlelement> will nest only other
+                <xmlelement>concept</xmlelement> topics:</p>
+            <codeblock><![CDATA[<!ENTITY % concept-info-types "%concept;">]]></codeblock>
+            <p>As an additional example, the following parameter entity sets up a default that will
+              not allow any nesting:</p>
+            <codeblock><![CDATA[<!ENTITY % glossentry-info-types "no-topic-nesting">]]></codeblock>
+            <p>The <parameterentity>info-types</parameterentity> parameter entity can also be used
+              to refer to common nesting rules across the document type shell. For example:</p>
+            <codeblock><![CDATA[<!ENTITY % concept-info-types "%info-types;">]]></codeblock>
+          </dd>
+        </dlentry>
+        <dlentry>
+          <dt>Content model of the root element</dt>
+          <dd>
+            <p>The last position in the content model defined for the root element of a topic type
+                <term outputclass="RFC-2119" rev="terminology">SHOULD</term> be the
+                  <parameterentity><varname>topictype</varname>-info-types</parameterentity>
+              parameter entity. A document type shell then can control how topics are allowed to
+              nest for this specific topic type by redefining the
+                  <parameterentity><varname>topictype</varname>-info-types</parameterentity> entity
+              for each topic type. If default nesting rules reference the
+                <parameterentity>info-types</parameterentity> parameter entity, a shell can
+              efficiently create common nesting rules by redefining the
+                <parameterentity>info-types</parameterentity> entity.</p>
+            <p outputclass="example">For example, with the following content model defined for
+                <xmlelement>concept</xmlelement>, a document type shell that uses the concept
+              specialization can control which topics are nested in <xmlelement>concept</xmlelement>
+              by redefining the <parameterentity>concept-info-types</parameterentity> parameter
+              entity:<codeblock>&lt;!ENTITY % concept.content
+  "((%title;), 
+    (%titlealts;)?,
+    (%abstract; | 
+     %shortdesc;)?, 
+    (%prolog;)?, 
+    (%conbody;)?, 
+    (%related-links;)?,
+    <b>(%concept-info-types;)*</b>)"
+></codeblock></p>
+          </dd>
+        </dlentry>
+      </dl>
+      <p>In rare cases, it may not be desirable to control topic nesting with a parameter entity.
+        For example:</p>
+      <ul>
+        <li>If a specialized topic type should never allow any nested topics, regardless of context,
+          it can be defined without any entity or any nested topics.</li>
+        <li>If a specialized topic type should only ever allow specific nesting patterns, such as
+          allowing only other topic types that are defined in the same module, it can nest those
+          topics directly in the same way that other nested elements are defined.</li>
+      </ul>
     </section>
   </conbody>
 </concept>
