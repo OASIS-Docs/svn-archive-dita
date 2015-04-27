@@ -10,16 +10,16 @@
     as-is.</draft-comment></shortdesc>
   <conbody>
     <p>Within a single key scope, key precedence is determined by which key definition comes first
-      in the map, or by the depth of the submap used to define the key. This was true for all key
+      in the map, or by the depth of the submap that defines the key. This was true for all key
       definitions prior to DITA 1.3, because all key definitions were implicitly in the same key
       scope. Scope-qualified key names differ in that precedence is determined by the location where
       the scope is created.</p>
-    <p>This distinction is particularly important when key names or key scope names use periods as
-      part of the name. While avoiding periods within these names will avoid this sort of issue,
-      such names are legal so processors will need to handle them properly.</p>
+    <p>This distinction is particularly important when key names or key scope names contains
+      periods. While avoiding periods within these names will avoid this sort of issue, such names
+      are legal so processors will need to handle them properly.</p>
     <fig id="fig_uqd_4rz_sr">
       <title>Simple map with one submap</title>
-      <p>The following root map shows one submap and one key definition. The submap defines a key
+      <p>The following root map contains one submap and one key definition. The submap defines a key
         named "sample".</p>
       <codeblock>ROOT MAP:
 &lt;map>
@@ -40,10 +40,10 @@ submap.ditamap:
       <p>When determining precedence, all keys from the key scope "scopeName" occur at the location
         of the scope-defining element -- in this case, the <xmlelement>mapref</xmlelement> element
         in the root map. Because the <xmlelement>mapref</xmlelement> comes first in the root map,
-        the scope qualified key name "scopeName.sample" pulled from
-          <filepath>submap.ditamap</filepath> occurs before the root map's definition of
-        "scopeName.sample". This means that in the context of the root map, the effective key
-        definition of "scopeName.sample" is the scope-qualified key definition that references
+        the scope-qualified key name "scopeName.sample" that is pulled from
+          <filepath>submap.ditamap</filepath> occurs before the definition of "scopeName.sample" in
+        the root map. This means that in the context of the root map, the effective definition of
+        "scopeName.sample" is the scope-qualified key definition that references
           <filepath>winning-key.dita</filepath>.</p>
     </fig>
     <fig id="fig_qxt_3lz_sr">
@@ -75,15 +75,15 @@ submap.ditamap:
       <ol>
         <li><filepath>submapB.ditamap</filepath> defines the key "MYKEY". That map is referenced
           using the key scope "scopeB", so from the context of <filepath>submapA.ditamap</filepath>,
-          the scope qualified key name is "scopeB.MYKEY". That submap in turn is referenced using
-          the key scope "scopeA", so from the context of the root map, the scope qualified key name
+          the scope-qualified key name is "scopeB.MYKEY". That submap in turn is referenced using
+          the key scope "scopeA", so from the context of the root map, the scope-qualified key name
           is "scopeA.scopeB.MYKEY".</li>
         <li><filepath>submapA.ditamap</filepath> defines the key "scopeB.MYKEY". That map is
-          referenced using the key scope "scopeA", so from the context of the root map, the scope
-          qualified key name is "scopeA.scopeB.MYKEY".</li>
+          referenced using the key scope "scopeA", so from the context of the root map, the
+          scope-qualified key name is "scopeA.scopeB.MYKEY".</li>
         <li><filepath>submapC.ditamap</filepath> defines the key "MYKEY". That map is referenced
-          using the key scope "scopeA.scopeB", so from the context of the root map, the scope
-          qualified key name is "scopeA.scopeB.MYKEY".</li>
+          using the key scope "scopeA.scopeB", so from the context of the root map, the
+          scope-qualified key name is "scopeA.scopeB.MYKEY".</li>
         <li>Finally, the root map defines the key "scopeA.scopeB.MYKEY".</li>
       </ol>
       <p>If all keys were in the same scope, the root map would be searched first to find an
