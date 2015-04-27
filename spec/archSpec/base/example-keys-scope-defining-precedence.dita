@@ -2,18 +2,15 @@
 <!DOCTYPE concept PUBLIC "-//OASIS//DTD DITA Concept//EN" "concept.dtd">
 <concept id="example-key-precedence-with-scopes">
   <title>Example: How key scopes affect key precedence</title>
-  <shortdesc>For purposes of key definition precedence, the scope-qualified key definitions from a
-    child scope are considered to occur at the location of the scope-defining element within the
-    parent scope.<draft-comment author="robander" time="April 17 2015">This sentence is a literal
-      copy of a sentence from the core concepts topic. The entire sample is meant to illustrate that
-      sentence. Not sure if we should modify it or use conref or just leave
-    as-is.</draft-comment></shortdesc>
+  <shortdesc><ph
+      conref="../../common/conref_file.dita#reuse_file/keys-scopes-and-key-precedence-shortdesc"
+    /></shortdesc>
   <conbody>
     <p>Within a single key scope, key precedence is determined by which key definition comes first
       in the map, or by the depth of the submap that defines the key. This was true for all key
       definitions prior to DITA 1.3, because all key definitions were implicitly in the same key
       scope. Scope-qualified key names differ in that precedence is determined by the location where
-      the scope is created.</p>
+      the key scope is defined.</p>
     <p>This distinction is particularly important when key names or key scope names contains
       periods. While avoiding periods within these names will avoid this sort of issue, such names
       are legal so processors will need to handle them properly.</p>
@@ -71,39 +68,30 @@ submap.ditamap:
 
   <b>&lt;keydef keys="scopeA.scopeB.MYKEY" href="example-FOUR.dita"/></b>
 &lt;/map></codeblock>
-      <p>The sample map shows four key definitions:</p>
+      <p>The sample map shows four key definitions, all with key names of ""scopeA.scopeB.MYKEY".
+        Three of the key names are scope qualified; one is not.</p>
       <ol>
-        <li><filepath>submapB.ditamap</filepath> defines the key "MYKEY". That map is referenced
-          using the key scope "scopeB", so from the context of <filepath>submapA.ditamap</filepath>,
-          the scope-qualified key name is "scopeB.MYKEY". That submap in turn is referenced using
-          the key scope "scopeA", so from the context of the root map, the scope-qualified key name
-          is "scopeA.scopeB.MYKEY".</li>
-        <li><filepath>submapA.ditamap</filepath> defines the key "scopeB.MYKEY". That map is
-          referenced using the key scope "scopeA", so from the context of the root map, the
+        <li><filepath>submapB.ditamap</filepath> defines the key "MYKEY". The key scope "scopeB" is
+          defined on the <xmlelement>mapref</xmlelement> to <filepath>submapB.ditamap</filepath>, so
+          from the context of <filepath>submapA.ditamap</filepath>, the scope-qualified key name is
+          "scopeB.MYKEY". The key scope "scopeA" is defined on the <xmlelement>mapref</xmlelement>
+          to <filepath>submapA.ditamap</filepath>, so from the context of the root map, the
           scope-qualified key name is "scopeA.scopeB.MYKEY".</li>
-        <li><filepath>submapC.ditamap</filepath> defines the key "MYKEY". That map is referenced
-          using the key scope "scopeA.scopeB", so from the context of the root map, the
+        <li><filepath>submapA.ditamap</filepath> defines the key "scopeB.MYKEY". The key scope
+          "scopeA" is defined on the <xmlelement>mapref</xmlelement> to
+            <filepath>submapA.ditamap</filepath>, so from the context of the root map, the
+          scope-qualified key name is "scopeA.scopeB.MYKEY".</li>
+        <li><filepath>submapC.ditamap</filepath> defines the key "MYKEY". The key scope
+          "scopeA.scopeB" is defined on the <xmlelement>mapref</xmlelement> to
+            <filepath>submapC.ditamap</filepath>, so from the context of the root map, the
           scope-qualified key name is "scopeA.scopeB.MYKEY".</li>
         <li>Finally, the root map defines the key "scopeA.scopeB.MYKEY".</li>
       </ol>
-      <p>If all keys were in the same scope, the root map would be searched first to find an
-        effective key definition, enabling the root map to override a definition from any submap.
-        However, scope-qualified key definitions are considered to occur at the location of the
-        scope-defining element. This means that the effective definition is the one from
-          <filepath>submapB.ditamap</filepath> (the definition referencing
-          <filepath>example-ONE.dita</filepath>):</p>
-      <ol>
-        <li>Within the context of scopeB, the reference to <filepath>example-ONE.dita</filepath> is
-          the only definition.</li>
-        <li>Within the context of scopeA, that definition occurs where scopeB is defined. The key
-          scope "scopeB" is defined before the <xmlelement>keydef</xmlelement> in
-            <filepath>submapA.ditamap</filepath>, so the effective definition of "scopeB.MYKEY" is
-          the one pulled from scopeB.</li>
-        <li>Within the context of the root scope, effective definitions from scopeA occur where
-          scopeA is defined. Within the root map, the key scope "scopeA" is defined before
-          "scopeA.scopeB" as well as before the <xmlelement>keydef</xmlelement>. Thus, the effective
-          definition is the one from scopeA, referencing <filepath>example-ONE.dita</filepath>.</li>
-      </ol>
+      <p>Since scope-qualified key definitions are considered to occur at the location of the
+        scope-defining element, the effective key definition is the one from
+          <filepath>submapB.ditamap</filepath> (the definition that references
+          <filepath>example-ONE.dita</filepath>.</p>
+      <!--<ol><li>Within the context of scopeB, the reference to <filepath>example-ONE.dita</filepath> is the only definition.</li><li>Within the context of scopeA, that definition occurs where scopeB is defined. The key scope "scopeB" is defined before the <xmlelement>keydef</xmlelement> in <filepath>submapA.ditamap</filepath>, so the effective definition of "scopeB.MYKEY" is the one pulled from scopeB.</li><li>Within the context of the root scope, effective definitions from scopeA occur where scopeA is defined. Within the root map, the key scope "scopeA" is defined before "scopeA.scopeB" as well as before the <xmlelement>keydef</xmlelement>. Thus, the effective definition is the one from scopeA, referencing <filepath>example-ONE.dita</filepath>.</li></ol>-->
     </fig>
   </conbody>
 </concept>
