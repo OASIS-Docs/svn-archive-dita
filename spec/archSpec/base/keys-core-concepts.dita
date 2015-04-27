@@ -6,12 +6,12 @@
   processing.</shortdesc>
  <conbody>
   <section>
-   <title>Core definitions related to keys</title>
+   <title>Definitions related to keys</title>
    <dl>
     <dlentry rev="review-2">
      <dt>resource</dt>
-     <dd>For the purposes of keys and key resolution, resource can mean an object addressed by URI,
-            text, metadata, etc.</dd>
+     <dd>For the purposes of keys and key resolution, an object addressed by URI, text, metadata,
+            etc.</dd>
     </dlentry>
     <dlentry>
      <dt>key</dt>
@@ -27,11 +27,7 @@
     <dlentry>
      <dt>key reference</dt>
      <dd>An attribute that references a key, such as <xmlatt>keyref</xmlatt> or
-              <xmlatt>conkeyref</xmlatt>.<draft-comment author="chris.nitchie"
-              disposition="accepted">Look for places where we talk about elements as key references
-              to make sure we're being consistent - in some older content we referred to things like
-              &lt;topicref> as a key reference, and need to clean it up.<p>Update April 16 2015:
-                Kris will scan content to ensure this is complete.</p></draft-comment></dd>
+              <xmlatt>conkeyref</xmlatt>.<!--<draft-comment author="chris.nitchie" disposition="accepted">Look for places where we talk about elements as key references to make sure we're being consistent - in some older content we referred to things like &lt;topicref> as a key reference, and need to clean it up.<p>Update April 16 2015: Kris will scan content to ensure this is complete.</p></draft-comment>--></dd>
     </dlentry>
     <dlentry>
      <dt>key space</dt>
@@ -96,9 +92,9 @@
           followed by a period. If a child scope has multiple names, the keys in that scope are
           addressable from the parent scope using any of the scope names as a prefix.</li>
    </ol>
-   <note>Because of rules 1 and 3, the key space associated with a child scope includes the
-    scope-qualified copies of its own keys that are inherited from the parent scope's key space, as
-    well as those from other "sibling" scopes.</note>
+   <note>Because of rules 1 and 3, the key space that is associated with a child scope includes the
+        scope-qualified copies of its own keys that are inherited from the key space pf the parent
+        scope, as well as those from other "sibling" scopes.</note>
    <p>The key space associated with a key scope is used to resolve all key references that occur
     immediately within that scope. Key references in child scopes are resolved using the key spaces
     that are associated with those child scopes.</p>
@@ -108,11 +104,11 @@
    <p>A key space can contain many definitions for a given key, but only one definition is effective
     for the purpose of resolving key references.</p>
    <p>When a key has a definition in <ph rev="review-2"><!--a parent scope's key space-->the key
-          space associated with a parent scope,</ph> that definition is effective. Otherwise, a key
-        definition is effective if it is first in a breadth-first traversal of the locally-scoped
-        submaps beneath the scope-defining element. Put another way, a key definition is effective
-        if it is the first definition in the shallowest map for that key. This allows higher-level
-        map authors to override keys defined in referenced submaps.</p>
+          space that is associated with a parent scope,</ph> that definition is effective.
+        Otherwise, a key definition is effective if it is first in a breadth-first traversal of the
+        locally-scoped submaps beneath the scope-defining element. Put another way, a key definition
+        is effective if it is the first definition in the shallowest map for that key. This allows
+        higher-level map authors to override keys defined in referenced submaps.</p>
    <note>A key definition that specifies more than one key name in its <xmlatt>keys</xmlatt>
     attribute may be the effective definition for some of its keys but not for others.</note>
    <p>Within a key scope, keys do not have to be defined before they are referenced. The key space
