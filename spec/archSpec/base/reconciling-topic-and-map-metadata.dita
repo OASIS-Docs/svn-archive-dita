@@ -2,14 +2,19 @@
 <!DOCTYPE reference PUBLIC "-//OASIS//DTD DITA Reference//EN"
  "reference.dtd">
 <reference id="reconciling-topic-and-map-metadata" xml:lang="en-us">
-<title><ph>Reconciling topic and map metadata</ph></title>
+<title><ph>Reconciling topic and map metadata elements</ph></title>
 <shortdesc>The <xmlelement>topicmeta</xmlelement> element in maps contains numerous elements that
   can be used to declare metadata. These metadata elements have an effect on the parent
    <xmlelement>topicref</xmlelement> element, any child <xmlelement>topicref</xmlelement> elements,
   and – if a direct child of the <xmlelement>map</xmlelement> element – on the map as a
   whole.</shortdesc>
 <refbody>
-<section><p>For each element that can be contained in the <xmlelement>topicmeta</xmlelement> element, the
+<section>
+      <draft-comment author="robander" time="April 28 2015">Sent note to TC this week: much of this
+        info was duplicated with "cascading in a ditamap" topic. That topic said that source and
+        othermeta cascade; this one says the opposite. I've removed info from the other topic so we
+        only define it once; waiting for TC to confirm whether those two elements cascade in a
+        map.</draft-comment><p>For each element that can be contained in the <xmlelement>topicmeta</xmlelement> element, the
     following table addresses the following questions:<dl>
      <dlentry>
       <dt>How does it apply to the topic?</dt>
@@ -195,6 +200,28 @@ specified</entry>
 </tbody>
 </tgroup>
 </table>
+    <example id="attr-cascade-example">
+      <title>Example of metadata elements cascading in a DITA map</title>
+      <p>The following code sample illustrates how an information architect can apply certain
+        metadata to all the DITA topics in a
+        map:<codeblock>&lt;map title="DITA maps" xml:lang="en-us">
+	&lt;topicmeta>
+		&lt;author>Kristen James Eberlein&lt;/author>
+		&lt;copyright>
+			&lt;copyryear year="2009"/>
+			&lt;copyrholder>OASIS&lt;/copyrholder>
+		&lt;/copyright>
+	&lt;/topicmeta>
+	&lt;topicref href="dita_maps.dita" navtitle="DITA maps">
+		&lt;topicref href="definition_ditamaps.dita" navtitle="Definition of DITA maps">&lt;/topicref>
+		&lt;topicref href="purpose_ditamaps.dita" navtitle="Purpose of DITA maps">&lt;/topicref>
+		&lt;!-- ... -->
+       &lt;/topicref>
+&lt;/map></codeblock></p>
+      <p>The author and copyright information cascades to each of the DITA topics referenced in the
+        DITA map. When the DITA map is processed to XHTML, for example, each XHTML file contains the
+        metadata information.</p>
+    </example>
 </refbody>
 </reference>
 
