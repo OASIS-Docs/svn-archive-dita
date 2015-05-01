@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE concept PUBLIC "-//OASIS//DTD DITA Concept//EN" "concept.dtd">
+<concept id="concept_gwz_2xw_wr">
+ <title>Temp file: DTDs</title>
+ <shortdesc></shortdesc>
+ <conbody>
+  <section>
+   <title>DTD and constraints</title>
+   <p>The following content was removed from the topic about coding requirements for DTD-based
+    document type shells, in the "Domain extensions" entry. It needs to be assessed; on first look,
+    Robert and I thought that it would be better placed in a constraints topic.</p>
+   <p><!--The new definition is a disjunctive list of alternatives comprising the literal name of the element followed by the element extension entity from each domain that specializes this element. -->The
+    value of the entity can optionally omit any base element types from which the other element
+    types that are listed are specialized. Omitting a base type constitutes a form of constraint;
+    the constraint <term outputclass="RFC-2119" rev="terminology">MUST</term> be represented by a
+    constraint module that declares the <xmlatt>domains</xmlatt> attribute declaration for the
+    constraint.</p>
+   <p>In the following example, the <xmlelement>pre</xmlelement> base type is removed from the
+    entity declaration, effectively allowing only specializations of <xmlelement>pre</xmlelement>
+    but not <xmlelement>pre</xmlelement> itself. This omission would require the use of a constraint
+    module later in the document type shell:<codeblock><![CDATA[<!ENTITY % pre
+    "%pr-d-pre; | 
+     %sw-d-pre; | 
+     %ui-d-pre;">]]></codeblock></p>
+   <draft-comment author="robander" time="10 February 2015">
+    <p>I've integrated the following note, along with normative language, into the language above.
+     I'm also not certain the example is valid. If the shell already defines %pre; before the
+     constraint module is included, then the first and third lines of the following code sample are
+     useless.</p>
+    <note>Omitting base types from domain extensions constitutes a form of constraint. The
+     constraint <term outputclass="RFC-2119" rev="terminology">MUST</term> be represented by a
+     constraint module that declares the <xmlatt>domains</xmlatt> attribute declaration for the
+     constraint. For the omission of <xmlelement>pre</xmlelement> in the preceding example the
+     constraint might be called "noBasePre-c" and would be declared in a file named
+     "noBasePreConstraint.mod", containing the following declarations:
+     <codeblock>&lt;!ENTITY noBasePre-c-pre  "%pr-d-pre; | %sw-d-pre; | %ui-d-pre;">
+&lt;!ENTITY noBasePre-c-att  "(topic noBasePre-c)" >
+&lt;!ENTITY % pre          “%noBasePre-c-pre ;“></codeblock></note>
+   </draft-comment>
+   <draft-comment author="Kristen Eberlein" time="30 April 2015">The domain constraint module would
+    have to be declared EARLIER, not later, in the document type shell.</draft-comment>
+  </section>
+  <section>
+   <title>DTDs and <codeph>info-types</codeph> parameter entity</title>
+   <p>The following content was removed from the topic about coding requirements for DTD-based
+    document type shells. Check to see if this is better covered elsewhere, especially in the "DTD
+    Coding requirements for structural modules" topic</p>
+   <p>When the entity for a specific topic type is not defined in the shell, it will typically fall
+    back to using the <codeph>info-types</codeph> parameter entity. Thus the document type shell can
+    also set the default for most topic types by defining the global <codeph>info-types</codeph>
+    entity. In the following example, most topics in this shell will now be able to nest any number
+    of <xmlelement>concept</xmlelement> or <xmlelement>myTopicType</xmlelement> topics, in any
+    order:<codeblock>&lt;!ENTITY % info-types "concept | myTopicType"></codeblock></p>
+  </section>
+ </conbody>
+</concept>
