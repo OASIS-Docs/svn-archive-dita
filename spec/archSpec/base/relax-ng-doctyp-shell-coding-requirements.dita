@@ -5,27 +5,7 @@
   <shortdesc>A document type shell integrates one or more topic type or map type modules, zero or
     more domain modules, and zero or more constraint modules.</shortdesc>
   <conbody>
-    <p>RELAX NG document-type shells <term outputclass="RFC-2119" rev="terminology">MUST NOT</term>
-      directly declare element types or attributes. A RELAX NG document-type shell <term
-        outputclass="RFC-2119" rev="terminology">MUST</term> conform to the following coding
-      requirements, as well as the requirements defined in <xref href="using-relax-ng.dita"/>.</p>
-    <draft-comment author="robander" time="20 February 2014">Maybe we can get consistent here? Use
-      conref? Or does the use of @domains for XSD cause problems?<ul>
-        <li>Text from DTD doctype:<p>Each section of the document type shell <ph rev="review-2"
-              >must</ph> occur in the following order. The modular DTD approach to specialization
-            and constraints relies heavily upon parameter entities. Parameter entities must be
-            declared before they are used, so the order defined below is necessary in order to
-            support those features while complying with more basic XML parsing rules.</p></li>
-        <li>Text from RNG:<p>RELAX NG document-type shells <term outputclass="RFC-2119"
-              rev="terminology">MUST NOT</term> directly declare element types or attributes. A
-            RELAX NG document-type shell <term outputclass="RFC-2119" rev="terminology">MUST</term>
-            conform to the following coding requirements, as well as the requirements defined in
-              <xref href="using-relax-ng.dita"/>.</p></li>
-        <li>Text from XSD:<p>XSD document type shells <term outputclass="RFC-2119" rev="terminology"
-              >MUST NOT</term> directly declare element types or attributes (except for the
-              <xmlatt>domains</xmlatt> attribute, which always reflects the details of the domains
-            and structural types integrated by the shell).</p></li>
-      </ul></draft-comment>
+    <!--<p>RELAX NG document-type shells <term outputclass="RFC-2119" rev="terminology">MUST NOT</term> directly declare element types or attributes. A RELAX NG document-type shell <term outputclass="RFC-2119" rev="terminology">MUST</term> conform to the following coding requirements, as well as the requirements defined in <xref href="using-relax-ng.dita"/>.</p>-->
     <p>RELAX NG modules are self-integrating, so that document type shells only need to include
       vocabulary modules; there is no separate specification required in order to integrate domain
       and nested topic elements into the base content models. Also, constraint modules simply
@@ -35,18 +15,7 @@
       to be directly specified in the document type shell. In addition, the names of element types
       that define <xmlatt>id</xmlatt> attributes of type "ID" must be listed in the redefinition of
       the "any" pattern that is required in each document type shell.</p>
-    <note>For modules that use the <xmlelement>moduleDesc</xmlelement> element, the
-        <xmlatt>domains</xmlatt> attribute contribution <term outputclass="RFC-2119"
-        rev="terminology">SHOULD</term> be in the <xmlelement>domainsContribution</xmlelement>
-      element. This enables tools to automatically construct the <xmlatt>domains</xmlatt> attribute
-      value in document type shells as an aid to authoring or automatically generating document type
-        shells.<draft-comment author="Kristen Eberlein" time="15 February 2014" disposition="open"
-        >Why is this a note?</draft-comment><draft-comment author="robander" time="16 February 2015"
-        >Also: after encountering dubious language in DTD/RNG topics about auto-assembly, do we
-        really need to continue making or highlighting rules that are there to enable automatic
-        generation of shells? Existing rules for DTD/XSD were never as useful as originally
-        imagined, and I don't think the rules designed to aid in auto-assembly actually did
-        so.</draft-comment></note>
+    <!--<note>For modules that use the <xmlelement>moduleDesc</xmlelement> element, the <xmlatt>domains</xmlatt> attribute contribution <term outputclass="RFC-2119" rev="terminology">SHOULD</term> be in the <xmlelement>domainsContribution</xmlelement> element. This enables tools to automatically construct the <xmlatt>domains</xmlatt> attribute value in document type shells as an aid to authoring or automatically generating document type shells.<draft-comment author="Kristen Eberlein" time="15 February 2014" disposition="open">Why is this a note?</draft-comment><draft-comment author="robander" time="16 February 2015">Also: after encountering dubious language in DTD/RNG topics about auto-assembly, do we really need to continue making or highlighting rules that are there to enable automatic generation of shells? Existing rules for DTD/XSD were never as useful as originally imagined, and I don't think the rules designed to aid in auto-assembly actually did so.</draft-comment></note>-->
     <p>Constraint modules are used by importing the constraint module rather than the module that
       the constraint modifies. Constraint modules refer to the base module to be constrained and
       redefine patterns as needed to implement the constraint. In addition, you can disallow base
@@ -93,10 +62,8 @@
       <dlentry>
         <dt>Root element declaration</dt>
         <dd>
-          <p>Document type shells must use the RELAX NG start declaration to specify the root
-            element of the document type. The <xmlelement>start</xmlelement> element <term
-              outputclass="RFC-2119" rev="terminology">MUST</term> define exactly one root element,
-            and that element <term outputclass="RFC-2119" rev="terminology">MUST</term> be defined
+          <p>Document type shells use the RELAX NG start declaration to specify the root element of
+            the document type. The <xmlelement>start</xmlelement> element defines one root element,
             using a reference to a <codeph><varname>tagname</varname>.element</codeph> pattern.</p>
           <p outputclass="example">For
             example:<codeblock>&lt;div>
@@ -108,15 +75,48 @@
         </dd>
       </dlentry>
       <dlentry>
+        <dt>DITA domains attribute</dt>
+        <dd>
+          <p>The document type shell must list the domain or structural modules that are named as
+            dependencies in the <xmlatt>domains</xmlatt> attribute value.</p>
+          <p outputclass="example">For
+            example:<codeblock>&lt;div>
+  &lt;a:documentation>DOMAINS ATTRIBUTE&lt;/a:documentation>
+  &lt;define name="domains-att">
+    &lt;optional>
+      &lt;attribute name="domains"
+                 a:defaultValue="(topic hazard-d)
+                                 (topic hi-d)
+                                 (topic indexing-d)
+                                 (topic ut-d)
+                                 a(props deliveryTarget)"
+      />
+    &lt;/optional>
+  &lt;/define>
+&lt;/div></codeblock></p>
+        </dd>
+      </dlentry>
+      <dlentry>
+        <dt>Content constraint integration</dt>
+        <dd>
+          <p>The document type shell must include any constraint modules.</p>
+          <p outputclass="example">For
+            example:<codeblock>&lt;div>
+&lt;a:documentation>CONTENT CONSTRAINT INTEGRATION&lt;/a:documentation>
+  &lt;include href="strictTaskbodyConstraintMod.rng">
+    &lt;define name="task-info-types">
+      &lt;ref name="task.element"/>
+    &lt;/define>            
+  &lt;/include>
+&lt;/div></codeblock></p>
+        </dd>
+      </dlentry>
+      <dlentry>
         <dt>Module inclusions</dt>
         <dd>
-          <p>The document type shell must include at least the module for the map or topic type that
-            the shell is configuring. It also must include the modules for any domain or additional
-            structural modules. The document type shell
-              <?oxy_attributes rev="&lt;change type=&quot;inserted&quot; author=&quot;ekimber&quot; timestamp=&quot;20131215T103906-0600&quot; /&gt;"?><term
-              outputclass="RFC-2119" rev="terminology">MUST</term> include any domain or structural
-            modules that are named as dependencies in the <xmlatt>domains</xmlatt> attribute
-            value.</p>
+          <p>The document type shell must include the module for the top-level map or topic type
+            that the shell configures, as well as any additional structural modules that are used by
+            the document type shell.</p>
           <p outputclass="example">For
             example:<codeblock>&lt;div>
   &lt;a:documentation>MODULE INCLUSIONS&lt;/a:documentation>
@@ -126,6 +126,12 @@
   &lt;include href="indexingDomainMod.rng"/>
   &lt;include href="hazardstatementDomainMod.rng"/>
 &lt;/div></codeblock></p>
+        </dd>
+      </dlentry>
+      <dlentry>
+        <dt>ID-defining element overrides</dt>
+        <dd>
+          <p>This section ...<codeblock/></p>
         </dd>
       </dlentry>
       <dlentry>
@@ -201,9 +207,11 @@
     </dl>
     <example id="example-shell">
       <title>Example: Document type shell for a topic information type</title>
-      <p>The following example illustrates the RELAX NG markup used to construct a document type
-        shell for the strict task information type:</p>
-      <codeblock rev="review-2">&lt;?xml version="1.0" encoding="UTF-8"?>
+      <p>For an example of the RELAX NG markup that is used to construct a document type shell, see
+        any of the RNG-based document-type shells that are distributed with the DITA
+        specification..</p>
+      <!--<p>The following example illustrates the RELAX NG markup used to construct a document type shell for the strict task information type:</p>-->
+      <!--<codeblock rev="review-2">&lt;?xml version="1.0" encoding="UTF-8"?>
 &lt;?xml-model href="../../../checkShell.sch" schematypens="http://purl.oclc.org/dsdl/schematron"?>
 &lt;grammar xmlns="http://relaxng.org/ns/structure/1.0"
          xmlns:dita="http://dita.oasis-open.org/architecture/2005/"
@@ -357,13 +365,9 @@ ORIGINAL CREATION DATE:
          &lt;/zeroOrMore>
       &lt;/define>
   &lt;/div>
-&lt;/grammar></codeblock>
+&lt;/grammar></codeblock>-->
     </example>
-    <example id="example-map-shell">
-      <title>Example: Document type shell for a map information type</title>
-      <p>The following example illustrates the RELAX NG markup used to construct a document type
-        shell for the base map information type:</p>
-      <codeblock rev="review-2">&lt;?xml version="1.0" encoding="UTF-8"?>
+    <!--<example id="example-map-shell"><title>Example: Document type shell for a map information type</title><p>The following example illustrates the RELAX NG markup used to construct a document type shell for the base map information type:</p><codeblock rev="review-2">&lt;?xml version="1.0" encoding="UTF-8"?>
 &lt;?xml-model href="../../../checkShell.sch" schematypens="http://purl.oclc.org/dsdl/schematron"?>
 &lt;?xml-model href="../../vocabularyModuleDesc/rng/vocabularyModuleDesc.rng"
                          schematypens="http://relaxng.org/ns/structure/1.0"?>
@@ -493,7 +497,6 @@ ORIGINAL CREATION DATE:
          &lt;/zeroOrMore>
       &lt;/define>
   &lt;/div>
-&lt;/grammar></codeblock>
-    </example>
+&lt;/grammar></codeblock></example>-->
   </conbody>
 </concept>
