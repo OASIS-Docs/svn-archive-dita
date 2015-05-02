@@ -14,13 +14,11 @@
     <p>This distinction is particularly important when key names or key scope names contain periods.
       While avoiding periods within these names will avoid this sort of issue, such names are legal
       so processors will need to handle them properly.</p>
+    <p>The following root map contains one submap and one key definition. The submap defines a key
+      named "sample".</p>
     <fig id="fig_uqd_4rz_sr">
-      <title>Simple map with one submap</title>
-      <p>The following root map contains one submap and one key definition. The submap defines a key
-        named "sample".</p>
-      <codeblock>ROOT MAP:
-&lt;map>
-
+      <title>Root map</title>
+      <codeblock>&lt;map>
   &lt;!-- The following mapref defines the key scope "scopeName" -->
   &lt;mapref href="submap.ditamap" keyscope="scopeName"/>
 
@@ -28,21 +26,23 @@
   &lt;keydef keys="scopeName.sample" href="losing-key.dita"/>
 
   &lt;!-- Other content, key definitions, etc. -->
-&lt;/map>
-
-submap.ditamap:
-&lt;map>
-  &lt;keydef keys="sample" href="winning-key.dita"/>
 &lt;/map></codeblock>
-      <p>When determining precedence, all keys from the key scope "scopeName" occur at the location
-        of the scope-defining element -- in this case, the <xmlelement>mapref</xmlelement> element
-        in the root map. Because the <xmlelement>mapref</xmlelement> comes first in the root map,
-        the scope-qualified key name "scopeName.sample" that is pulled from
-          <filepath>submap.ditamap</filepath> occurs before the definition of "scopeName.sample" in
-        the root map. This means that in the context of the root map, the effective definition of
-        "scopeName.sample" is the scope-qualified key definition that references
-          <filepath>winning-key.dita</filepath>.</p>
     </fig>
+    <fig>
+      <title>Submap</title>
+      <codeblock>&lt;map>
+  &lt;keydef keys="sample" href="winning-key.dita"/>
+  &lt;!-- Other content, key definitions, etc. -->
+&lt;/map></codeblock>
+    </fig>
+    <p>When determining precedence, all keys from the key scope "scopeName" occur at the location of
+      the scope-defining element -- in this case, the <xmlelement>mapref</xmlelement> element in the
+      root map. Because the <xmlelement>mapref</xmlelement> comes first in the root map, the
+      scope-qualified key name "scopeName.sample" that is pulled from
+        <filepath>submap.ditamap</filepath> occurs before the definition of "scopeName.sample" in
+      the root map. This means that in the context of the root map, the effective definition of
+      "scopeName.sample" is the scope-qualified key definition that references
+        <filepath>winning-key.dita</filepath>.</p>
     <fig id="fig_qxt_3lz_sr">
       <title>Complex map with multiple submaps and scopes</title>
       <p>The following illustration shows a root map and several submaps. Each submap defines a new
