@@ -3,7 +3,8 @@
 <concept id="concept_cw3_cl1_mp">
  <title>Example: conref redirection</title>
  <shortdesc>The <xmlatt>conkeyref</xmlatt> attribute enables authors to share DITA topics that reuse
-  content; it enables each author to specify a different key definition for common keys.</shortdesc>
+    content; using maps, different authors are able to specify a different key definitions for keys
+    within the reused content.</shortdesc>
  <conbody>
   <p>In this scenario, Acme produces content for a product that is also resold through a business
       partner. When the DITA content is published for the partner, several items must be different,
@@ -19,26 +20,35 @@
    <li>
     <p>Authors reference the reusable content in their topics by using the
       <xmlatt>conkeyref</xmlatt> attribute, for example:</p>
-    <codeblock>&lt;task>
+    <codeblock>&lt;task id="reusable-product-content">
   &lt;title>&lt;keyword conkeyref="reuse/product-name"/> prerequisites&lt;/title>
-  &lt;!-- ... -->
-  &lt;note conkeyref="warning-1"/>
-  &lt;!-- ... -->
+  &lt;taskbody>
+    &lt;prereq>&lt;note conkeyref="reuse/warning-1"/>&lt;/prereq>
+    &lt;!-- ... -->
+  &lt;/taskbody>
 &lt;/task>
 </codeblock>
    </li>
    <li>
-    <p>Authors create two different topics; one topic contain elements that contain the text that is
-          appropriate for Acme, and the other topic contains elements that contain the text that is
-          appropriate for the partner. Note that each reuse topic must use the <ph rev="review-2"
-            >same element types (or compatible specializations)</ph> and values for the
-            <xmlatt>id</xmlatt> attribute, for example:</p>
-    <codeblock>&lt;topic id="reuse-oem">
+    <p>Authors create two different topics; one topic contains elements appropriate for Acme, and
+          the other topic contains elements appropriate for the partner. Note that each reuse topic
+          must use the <ph rev="review-2">same element types (or compatible specializations)</ph>
+          and values for the <xmlatt>id</xmlatt> attribute. For example, the following reuse file is
+          appropriate for use by Acme:</p>
+    <codeblock>&lt;topic id="acme-reuse">
+  &lt;title>Reuse topic for Acme&lt;/title>
+  &lt;body>
+    &lt;note <b>id="warning-1"</b>>Admonitions for Acme&lt;/note>
+    &lt;p>&lt;keyword <b>id="product-name"</b>>Acme product name&lt;/keyword>&lt;/p>
+    &lt;!-- ... -->
+  &lt;/body>
+&lt;/topic></codeblock>
+        <p>The following reuse file is appropriate for use by the OEM partner:</p>
+        <codeblock>&lt;topic id="oem-reuse">
   &lt;title>Reuse topic for OEM partner&lt;/title>
   &lt;body>
-    &lt;!-- ... -->
-    &lt;note <b>id="warning-1"</b>/>
-    &lt;p>&lt;keyword <b>id="product-name"</b>/>&lt;/p>
+    &lt;note <b>id="warning-1"</b>>Admonitions for partner&lt;/note>
+    &lt;p>&lt;keyword <b>id="product-name"</b>>OEM product name&lt;/keyword>&lt;/p>
     &lt;!-- ... -->
   &lt;/body>
 &lt;/topic></codeblock>
