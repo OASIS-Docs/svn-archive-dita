@@ -139,6 +139,10 @@
       </dlentry>
       <dlentry>
         <dt>Module include definition</dt>
+        <dd><div outputclass="example"> </div></dd>
+      </dlentry>
+      <dlentry>
+        <dt>Attribute domain inclusions</dt>
         <dd>The attribute domain inclusion section contains includes of each attribute domain
           integrated by the shell.<p>For each attribute domain used by the map or topic type, the
             shell XSD must have an xs:include element that includes the XSD module for that domain.
@@ -146,10 +150,6 @@
             <p>For example:</p>
             <codeblock>&lt;xs:include schemaLocation="urn:example.com:dita:domains:newAtt.xsd" /></codeblock>
           </div></dd>
-      </dlentry>
-      <dlentry>
-        <dt>Attribute domain inclusions</dt>
-        <dd/>
       </dlentry>
       <dlentry>
         <dt>Group inclusions</dt>
@@ -325,26 +325,14 @@
       </dlentry>
       <dlentry>
         <dt>Info-types definition</dt>
-        <dd><!--<draft-comment author="robander" time="10 February 2015">Checked with Eric: this redefinition really is required for topics to make the XSD work, but if you add it to a map XSD then it's not going to cause problems. So we should relax the language - indicate only needed for topics, remove the MUST NOT for maps.</draft-comment>--><p>Each
-            topic type defines an info types group that defines the default set of allowed
-            subordinate topics for that topic type. Topic shells may redefine this group to change
-            the effective set of allowed subordinate topics.</p><p>The info types section contains
-            the definition of the effective value of the info types groups for topics used by the
-            shell.</p><!--<p>This section <term outputclass="RFC-2119" rev="terminology">MUST NOT</term> be included in map shells.</p>--><div>
-            <p>The shell <term outputclass="RFC-2119" rev="terminology">MUST</term> define a model
-              group with the name <codeph>info-types</codeph>. This model group can define a list of
-              allowed subordinate topics. If the topic type should not allow subordinate topics,
-              then the default value for the <codeph>info-types</codeph> model group <term
-                outputclass="RFC-2119" rev="terminology">MUST</term> be defined as an empty group,
-              as follows:</p>
-            <codeblock>&lt;xs:group name="info-types"&gt;
+        <dd><!--<draft-comment author="robander" time="10 February 2015">Checked with Eric: this redefinition really is required for topics to make the XSD work, but if you add it to a map XSD then it's not going to cause problems. So we should relax the language - indicate only needed for topics, remove the MUST NOT for maps.</draft-comment>--><!--<p>Each topic type defines an info types group that defines the default set of allowed subordinate topics for that topic type. Topic shells may redefine this group to change the effective set of allowed subordinate topics.</p>--><!--<p>The info types section contains the definition of the effective value of the info types groups for topics used by the shell.</p>--><!--<p>This section <term outputclass="RFC-2119" rev="terminology">MUST NOT</term> be included in map shells.</p>--><!--<p>The shell <term outputclass="RFC-2119" rev="terminology">MUST</term> define a model group with the name <codeph>info-types</codeph>. This model group can define a list of allowed subordinate topics. If the topic type should not allow subordinate topics, then the default value for the <codeph>info-types</codeph> model group <term outputclass="RFC-2119" rev="terminology">MUST</term> be defined as an empty group, as follows:</p>-->
+          <!--<codeblock>&lt;xs:group name="info-types"&gt;
   &lt;xs:sequence/&gt;
-&lt;/xs:group&gt;</codeblock>
-          </div><!--<p>The document type shell can control how topics are allowed to nest within specific topic types by redefining the topic-type-specific info types group, named <codeph><varname>topictype</varname>-info-types</codeph>. The info-types group is declared in the module XSD file for a given topic type. For example, in a shell for the concept topic type, allowing concept or generic topic to nest within concept:</p>--><p>For
+&lt;/xs:group&gt;</codeblock>--><!--<p>The document type shell can control how topics are allowed to nest within specific topic types by redefining the topic-type-specific info types group, named <codeph><varname>topictype</varname>-info-types</codeph>. The info-types group is declared in the module XSD file for a given topic type. For example, in a shell for the concept topic type, allowing concept or generic topic to nest within concept:</p>--><p>For
             each topic type that is integrated into a document type shell, this section specifies
             whether and how topics nest by redefining the
-              <codeph><varname>topictype</varname>-info-types</codeph> group.</p><div
-            outputclass="example">
+              <codeph><varname>topictype</varname>-info-types</codeph> group. Topic testing can be
+            disallowed by defining the group as empty.</p><div outputclass="example">
             <p>In the following example, the code specifies that <xmlelement>concept</xmlelement>
               can nest any number of <xmlelement>concept</xmlelement> or
                 <xmlelement>topic</xmlelement> elements, in any order:</p>
@@ -356,9 +344,8 @@
     &lt;/xs:choice>
   &lt;/xs:group>
 &lt;/xs:redefine></codeblock>
-          </div><note>Note that XSD rules require that the redefined group include a reference to
-            itself in addition to any other components that are specified for the redefined
-            group.</note></dd>
+          </div><note>XSD rules require that the redefined group include a reference to itself in
+            addition to any other components that are specified for the redefined group.</note></dd>
       </dlentry>
     </dl>
   </conbody>
