@@ -21,8 +21,9 @@
     </dlentry>
     <dlentry>
      <dt>key definition</dt>
-     <dd>A <xmlelement>topicref</xmlelement> element or specialization that binds one or more key
-      names to resources.</dd>
+     <dd>A <xmlelement>topicref</xmlelement> element <ph rev="targeted-review">or a specialization
+              of <xmlelement>topicref</xmlelement></ph> that binds one or more key names to <ph
+              rev="targeted-review">zero or more</ph> resources.</dd>
     </dlentry>
     <dlentry>
      <dt>key reference</dt>
@@ -48,20 +49,24 @@
   </section>
   <section>
    <title>Key definitions</title>
-   <p><ph rev="review-2">A key definition binds one or more keys to zero or more resources:</ph></p>
-   <ul>
-    <li>Any <ph rev="review-2">URI-addressed resource</ph> that is referenced directly by the
-            <xmlatt>href</xmlatt> attribute or indirectly by the <xmlatt>keyref</xmlatt> attribute.
-          References to the key are considered references to <ph rev="review-2">the URI-addressed
-            resource</ph>.</li>
-    <li><ph rev="review-2">The child elements of any <xmlelement>topicmeta</xmlelement>
-            elements.</ph> The content of those elements can be used to populate the content of
-          elements that reference the definition.</li>
-   </ul>
+   <p><ph rev="review-2">A key definition binds one or more keys to zero or more resources. <ph
+            rev="targeted-review">Resources can be:</ph></ph></p>
+   <ul rev="targeted-review">
+        <li>Any <ph rev="review-2">URI-addressed resource</ph> that is referenced directly by the
+            <xmlatt>href</xmlatt> attribute or indirectly by the <xmlatt>keyref</xmlatt> attribute
+            <ph rev="targeted-review">on the key definition</ph>. References to the key are
+          considered references to <ph rev="review-2">the URI-addressed resource</ph>.</li>
+        <li><ph rev="targeted-review">(If the key definition contains a child
+              <xmlelement>topicmeta</xmlelement> element) The child elements of the
+              <xmlelement>topicmeta</xmlelement> element.</ph> The content of those elements can be
+          used to populate the content of elements that reference <ph rev="targeted-review">the
+            key</ph>.</li>
+      </ul>
    <p>If a key definition does not contain a <xmlelement>topicmeta</xmlelement> element and does not
-     <ph rev="review-2">refer to</ph> a resource by <xmlatt>href</xmlatt> or
-    <xmlatt>keyref</xmlatt>, it is nonetheless a valid key definition. References to the key
-    definition are considered resolvable, but no linking or content population occurs.</p>
+          <ph rev="review-2">refer to</ph> a resource by <xmlatt>href</xmlatt> or
+          <xmlatt>keyref</xmlatt>, it is nonetheless a valid key definition. References to the key
+        definition are considered resolvable, but no linking or content <ph rev="targeted-review"
+          >transclusion</ph> occurs.</p>
   </section>
   <section>
    <title>Key scopes</title>
@@ -70,10 +75,10 @@
         bounded by the following:</p>
    <ul id="ul_nfz_hjp_kn">
     <li>The root map.</li>
-    <li>The root element of submaps whose root elements specify the <xmlatt>keyscope</xmlatt>
-     attribute.</li>
+    <li>The root element of submaps <ph rev="targeted-review">when the root elements of the
+            submaps</ph> specify the <xmlatt>keyscope</xmlatt> attribute</li>
     <li>Any <xmlelement>topicref</xmlelement> elements or <xmlelement>topicref</xmlelement>
-     specializations that specify the <xmlatt>keyscope</xmlatt> attribute.</li>
+          specializations that specify the <xmlatt>keyscope</xmlatt> attribute</li>
    </ul>
   </section>
   <section>
@@ -103,8 +108,8 @@
    <title>Effective key definitions</title>
    <p>A key space can contain many definitions for a given key, but only one definition is effective
     for the purpose of resolving key references.</p>
-   <p>When a key has a definition in <ph rev="review-2"><!--a parent scope's key space-->the key
-          space that is associated with a parent scope,</ph> that definition is effective.
+   <p>When a key has a definition in <!--a parent scope's key space-->the key space that is <ph
+          rev="targeted-review">inherited from</ph> a parent scope, that definition is effective.
         Otherwise, a key definition is effective if it is first in a breadth-first traversal of the
         locally-scoped submaps beneath the scope-defining element. Put another way, a key definition
         is effective if it is the first definition in the shallowest map for that key. This allows
