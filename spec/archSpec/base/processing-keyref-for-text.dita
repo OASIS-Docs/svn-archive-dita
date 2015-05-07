@@ -14,7 +14,7 @@
             content from the key definition. Empty elements are defined as elements that meet the
             following criteria:</p>
         <ul>
-            <li>Have no text content</li>
+            <li>Have no text content<ph rev="targeted-review">, including white space</ph></li>
             <li>Have no
                 sub-elements<!--<draft-comment author="robander" time="September 16 2014" disposition="historic">There is a recognized edge case that could confuse processors. What if my specialization has a required kid. For validity, I must include that kid. (Same issue tends to come up with conref on something like &lt;step> or &lt;table>). For example, if I have an image with required &lt;alt> child, to be valid it must be: &lt;myImage keyref="a">&lt;alt/>&lt;/myImage>. This can never be empty, thus can never pull the alt-text along with @href. <p>Not sure what the alternative is though. Originally considered text: "Have no sub-elements that contain text or result in text". But as Chris pointed out this is troublesome - how can a processor know if a child element will result in text? Will &lt;myData/> result in text? What if it results in text for PDF but not HTML - then does my effective content get pulled from the key for one and not the other? What if you have &lt;keyword> child with @conref, but @conref doesn't resolve or pulls nothing? In that case again we have something that may be empty now but resolve later. So, for now using the much simpler "no sub-elements" rule, while recognizing that the edge case exists.</p></draft-comment>--></li>
             <li>Have no attributes that would be used as text content (such as <xmlatt>alt</xmlatt>
@@ -42,12 +42,14 @@
             <li>The <xmlelement>longdescref</xmlelement> and <xmlelement>longquoteref</xmlelement>
                 elements are empty elements with no effective content. Key definitions are not used
                 to set effective text for these elements.</li>
-            <li>The <xmlelement>param</xmlelement> element does not have any effective content, so
-                it does not pull any content.</li>
+            <li>The <xmlelement>param</xmlelement> element does not have any effective content, <ph
+                    rev="targeted-review">so key definitions do not result in any effective content
+                    for <xmlelement>param</xmlelement> elements.</ph></li>
             <li>The <xmlelement>indextermref</xmlelement> element is not completely defined, so
                 determining effective content for this element is also left undefined.</li>
-            <li product="technicalContent">The <xmlelement>abbreviated-form</xmlelement> is an empty
-                element with special rules that determine effective content.</li>
+            <li product="technicalContent">The <xmlelement>abbreviated-form</xmlelement>
+                <ph rev="targeted-review">element is an empty element with special rules that
+                    determine its effective content.</ph></li>
         </ul>
         <p>Effective text content is determined using the following set of rules:</p>
         <ol>
@@ -71,15 +73,16 @@
                     <xmlatt>keyref</xmlatt> are considered matching text. For example, the
                     <xmlelement>xref</xmlelement> element allows <xmlatt>href</xmlatt>, and also
                 allows <xmlelement>keyword</xmlelement> as a child. Using the code sample from the
-                previous item, an empty <xmlelement>xref</xmlelement> with
-                    <codeph>keyref="test"</codeph> would use all three of these elements as text
-                content; after processing, the result would be equivalent
+                previous item, an empty <xmlelement>xref</xmlelement> with <codeph
+                    rev="targeted-review">keyref="nohref"</codeph> would use all three of these
+                elements as text content; after processing, the result would be equivalent
                 to:<codeblock>&lt;xref keyref="test">&lt;keyword>first&lt;/keyword>&lt;keyword>second&lt;/keyword>&lt;keyword>third&lt;/keyword>&lt;/xref></codeblock></li>
             <li>Otherwise, if <xmlelement>linktext</xmlelement> is specified inside of
                     <xmlelement>topicmeta</xmlelement>, the contents of
                     <xmlelement>linktext</xmlelement> are used as the effective content. <note
-                    rev="DITA1.3">Because all elements that pull text will eventually look for
-                    content in the <xmlelement>linktext</xmlelement> element, using
+                    rev="DITA1.3">Because all elements that <ph rev="targeted-review">get effective
+                        content</ph> will eventually look for content in the
+                        <xmlelement>linktext</xmlelement> element, using
                         <xmlelement>linktext</xmlelement> for effective content is a best practice
                     for cases where all elements getting text from a key definition should result in
                     the same value.</note></li>

@@ -6,16 +6,17 @@
         This cross-deliverable addressing can support the production of deliverables that contain
         working links to other deliverables.</shortdesc>
  <conbody>
-  <p>When a key scope is defined on a topic reference to a DITA map and the value of the
-                <xmlatt>scope</xmlatt> attribute is set to "peer", then the referenced map is a
-                <term>peer map</term> to the referencing map. The implications are that the two maps
-            are managed in tandem, and that the author of the referencing map <ph rev="review-2"
-                >might have access</ph> to the referenced map.</p>
-  <p>The keys that are defined by the peer map belong to the key scope that is declared on the
-                <xmlelement>topicref</xmlelement> element that references that map. Such keys can be
-            referenced from content in the referencing map by using scope-qualified key names.
-            However, processors handle references to keys that are defined in peer maps differently
-            from how they handle references to keys that are defined in submaps.</p>
+        <p rev="targeted-review">When maps are referenced and the value of the
+                <xmlatt>scope</xmlatt> attribute is set to "peer", the implications are that the two
+            maps are managed in tandem, and that the author of the referencing map might have access
+            to the referenced map. Adding a key scope to the reference indicates that the peer map
+            should be treated as a separate deliverable for the purposes of linking.</p>
+  <p>The keys that are defined by the peer map belong to <ph rev="targeted-review">any key scopes
+                that are</ph> declared on the <xmlelement>topicref</xmlelement> element that
+            references that map. Such keys can be referenced from content in the referencing map by
+            using scope-qualified key names. However, processors handle references to keys that are
+            defined in peer maps differently from how they handle references to keys that are
+            defined in submaps.</p>
   <p>DITA processors are not required to resolve key references to peer maps. However, if all
             resources are available in the same processing or management context, processors have
             the potential to resolve key references to peer maps. There might be performance, scale,
@@ -31,13 +32,6 @@
             scoped key references from the referencing map. This avoids the need for processors to
             have access to the peer map in order to determine whether a given key definition comes
             from the peer map.</p>
-  <p>If a submap specifies  <xmlatt>keyscope</xmlatt> on its root element, the values of the
-                <xmlatt>keyscope</xmlatt> attribute on the map reference and the root element of the
-            submap are merged. This means that both the scopes named on the map reference and on the
-            submap are resolvable. The submap does not create another level of scope
-                hierarchy.<note>This rule ensures that the same key reference (for example,
-                "scope-b.somekey") resolves to the same resource whether the referenced map is
-                referenced as a (local) submap or a peer map.</note></p>
         <example id="example-root-declares-peer">
             <title>Example: A root map that declares a peer map</title>
             <p>Consider the DITA maps <filepath>map-a.ditamap</filepath> and

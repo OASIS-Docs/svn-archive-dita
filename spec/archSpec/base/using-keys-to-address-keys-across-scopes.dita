@@ -2,8 +2,8 @@
 <!DOCTYPE concept PUBLIC "-//OASIS//DTD DITA Concept//EN" "concept.dtd">
 <concept id="concept_art_5ps_sr">
  <title>Addressing keys across scopes</title>
- <shortdesc>When referencing key definitions from a different key scope, key names might need to be
-  qualified with key scope names.</shortdesc>
+ <shortdesc><ph rev="targeted-review">When referencing key definitions that are defined in a
+   different key scope</ph>, key names might need to be qualified with key scope names.</shortdesc>
  <conbody>
   <p>A root map might contain any number of key scopes; relationships between key scopes are
    discussed using the following terms. All hierarchical terms in the list are given in relation to
@@ -45,6 +45,9 @@
     scope overrides all definitions for the same key name in all descendant scopes. This enables map
     authors to override the keys that are defined in submaps, regardless of whether the submaps
     define key scopes.</p>
+   <p rev="targeted-review">In certain complex cases, a scope-qualified key name (such as
+    "scope.key") can override an unqualified key name from the parent scope. See <xref
+     href="example-keys-scope-defining-precedence.dita"/>. </p>
   </section>
   <section>
    <title>Keys that are defined in child key scopes</title>
@@ -53,24 +56,25 @@
     enables sibling key scopes to have different key definitions for the same key name. However, it
     is possible to reference keys from a descendant scope using a scope-qualified key name.</p>
    <p>A <term>scope-qualified key name</term> is a key name, prepended by one or more key scope
-    names and a period. For example, to reference a key "keyName" defined in a child scope named
-    "keyScope", specify <codeph>keyref="keyScope.keyName"</codeph>.</p>
-   <p>If  a key scope has multiple names, each of its keys can be addressed from the parent scope
-    using any of the scope names. For example, if a key scope is defined with <codeph>keyscope="a b
+    names <ph rev="targeted-review">and separated by periods</ph>. For example, to reference a key
+    "keyName" defined in a child scope named "keyScope", specify
+     <codeph>keyref="keyScope.keyName"</codeph>.</p>
+   <p>If a key scope has multiple names, its keys can be addressed from its parent scope using any
+    of the scope names. For example, if a key scope is defined with <codeph>keyscope="a b
      c"</codeph>, and it contains a key name of "product", that key can be referenced from the
     parent scope by <codeph>keyref="a.product"</codeph>, <codeph>keyref="b.product"</codeph>, or
      <codeph>keyref="c.product"</codeph></p>
    <p>Because a child scope contributes its scope-qualified keys to its parent scope, and that
     parent scope contributes <i>its</i> scope-qualified keys to <i>its</i> parent scope, it is
     possible to address the keys in any descendant scope by using the scope-qualified key name. For
-    example, a key scope named "ancestorScope" has a child scope named "parentScope" which in turn
-    has a child scope named "childScope". The scope "childScope" has a key named "keyName". To
-    reference the key "keyName" from scope "ancestorScope", specify the scope-qualified key name:
-     <codeph>keyref="parentScope.childScope.keyName"</codeph>.</p>
+    example, consider a key scope named "ancestorScope" that has a child scope named "parentScope"
+    which in turn has a child scope named "childScope". The scope "childScope" defines a key named
+    "keyName". To reference the key "keyName" from scope "ancestorScope", specify the
+    scope-qualified key name: <codeph>keyref="parentScope.childScope.keyName"</codeph>.</p>
   </section>
   <section>
    <title>Keys that are defined in sibling key scopes</title>
-   <p>Since a parent key scope contains scope-qualified keys from all of its child scopes, and a
+   <p>Because a parent key scope contains scope-qualified keys from all of its child scopes, and a
     child scope inherits all of the key definitions (including scope-qualified keys) from its parent
     scope, it is possible for a child scope to reference its own scope-qualified keys, as well as
     those defined by its sibling scopes.</p>
