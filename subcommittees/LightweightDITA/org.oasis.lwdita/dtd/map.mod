@@ -51,7 +51,7 @@
 <!ATTLIST map
              id         ID                                 #REQUIRED
              xmlns:ditaarch CDATA #FIXED "http://dita.oasis-open.org/architecture/2005/" 
-	     DITAArchVersion CDATA "1.3"
+	     ditaarch:DITAArchVersion CDATA "1.3"
              domains    CDATA                    "&included-domains;"
              %localization;
              class CDATA "- map/map ">
@@ -66,7 +66,7 @@
 <!ELEMENT navtitle (#PCDATA|%ph;)* >
 <!ATTLIST navtitle
              %localization;
-             class CDATA "- map/navtitle ">
+             class CDATA "- topic/navtitle ">
  
 <!--                    LONG NAME: Data  -->
 <!ELEMENT data             (data)*        >

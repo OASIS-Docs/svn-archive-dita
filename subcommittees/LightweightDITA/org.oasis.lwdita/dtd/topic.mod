@@ -11,6 +11,7 @@
 <!-- ============================================================= -->
 
 <!ENTITY % ph  "ph">
+<!ENTITY % data  "data">
 <!ENTITY % object "object">
 
 <!ENTITY % filter-adds " ">
@@ -21,9 +22,8 @@
 
 <!--common content models-->
 
-<!ENTITY % common-inline  "#PCDATA|%ph;|image|data">
-<!ENTITY % all-inline  "#PCDATA|%ph;|image|xref|data">
-
+<!ENTITY % common-inline  "#PCDATA|%ph;|image|%data;">
+<!ENTITY % all-inline  "#PCDATA|%ph;|image|xref|%data;">
 
 <!ENTITY % common-blocks  "p|ul|ol|dl|pre|%object;">
 <!ENTITY % all-blocks  "p|ul|ol|dl|pre|%object;|simpletable">
@@ -52,11 +52,11 @@
 <!-- ============================================================= -->
 
 <!--                    LONG NAME: Topic  -->
-<!ELEMENT topic         (title, shortdesc, body, topic*)  >
+<!ELEMENT topic         (title, shortdesc, prolog, body, topic*)  >
 <!ATTLIST topic
              id         ID                                 #REQUIRED
              xmlns:ditaarch CDATA #FIXED "http://dita.oasis-open.org/architecture/2005/" 
-	     DITAArchVersion CDATA "1.3"
+	     ditaarch:DITAArchVersion CDATA "1.3"
              domains    CDATA                    "&included-domains;"
              %localization;
              class CDATA "- topic/topic ">
@@ -74,6 +74,11 @@
 <!ATTLIST shortdesc  
              %localization;
              class CDATA "- topic/shortdesc ">
+ 
+<!--                    LONG NAME: Prolog-->
+<!ELEMENT prolog (%data;)* >
+<!ATTLIST prolog
+             class CDATA "- topic/prolog ">
  
 
 <!--                    LONG NAME: Body                            -->
