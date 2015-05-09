@@ -16,16 +16,18 @@
       <li>The elements that are referenced by the scope-defining element or its descendants, minus
         the elements that are contained by child key scopes</li>
     </ul>
-    <p>If the <xmlatt>keyscope</xmlatt> attribute is specified on both a reference to a DITA map and
-      the root element of <ph rev="targeted-review">the reference map</ph>, only one scope is
-      created. Its names are the union of unique names from both <xmlatt>keyscope</xmlatt>
-      attributes.</p>
-    <draft-comment author="Kristen Eberlein" time="6 May 2015">
-      <p>Both Tom and Nancy had difficulty with this content in the targeted review. Below are the
-        editors' responses to their comments:</p>
-      <pre>Tom, here is the scenario that this text is providing a rule for (using brackets
-      instead       of angle brackets):    Rootmap:[map][mapref href="foo.ditamap" keyscope="A"]...[/map]Foo.ditamap[map keyscope="B"]...[/map]In this scenario, only ONE key scope is created. Not two key scopes, one named
-      "A"       and the other named "B".    </pre>
+    <p rev="targeted-review">If the <xmlatt>keyscope</xmlatt> attribute is specified on both a
+      reference to a DITA map and the root element of the referenced map, only one scope is created;
+      the submap does not create another level of scope hierarchy. The single key scope that results
+      from this scenario has multiple names; its names represent the union of the values of the
+        <xmlatt>keyscope</xmlatt> attribute on the map reference and the root element of the submap.
+      This means that processors can resolve references to both the key scopes specified on the map
+      reference and the key scopes specified on the root element of the submap.</p>
+    <draft-comment author="Kristen Eberlein" time="9 May 2015">
+      <p>Both Tom and Nancy had difficulty with this content in the targeted review (although I have
+        reworked the content above considerably). Do we need to add any example of this? Below are
+        the editors' responses to their comments, which might be useful in constructing an
+        example.</p>
       <p>Eberlein: "Tom, here is the scenario that this text is providing a rule for (using brackets
         instead of angle brackets): </p>
       <codeblock>Rootmap:
@@ -41,25 +43,15 @@ Foo.ditamap
       <p>In this scenario, only ONE key scope is created. Not two key scopes, one named "A" and the
         other named "B". </p>
       <p>Anderson: I think the trouble is we're combining a couple of non-obvious concepts.</p>
-      <p id="w36aab2">1. A key scope can have many names. This one has 3:</p>
-      <p id="w36aab4">&lt;topicref keyscope="A B C"&gt;</p>
-      <p id="w36aab6">2. When you reference from a topicref to a map, where both the topicref and
-        the map have a key scope, the end result is the same as above: one key scope with names from
-        both (the union), meaning that you can use A.key or B.key equally. </p>
-      <p id="w36aab8">We're trying to point out that this is NOT a child scope over on the other
-        map, which would result in "A.B.key". </p>
-    </draft-comment>
-    <draft-comment author="Kristen Eberlein" time="6 May 2015">
-      <p>The following content was moved from the "Addressing keys across scopes" topic. It needs to
-        be assessed; does any of its content need to move into this topic? Leaving the content aline
-        until Robert or I rework this topic to incorporate changes from the targeted review.</p>
-      <p>If a submap specifies <xmlatt>keyscope</xmlatt> on its root element, the values of the
-          <xmlatt>keyscope</xmlatt> attribute on the map reference and the root element of the
-        submap are merged. This means that both the scopes named on the map reference and on the
-        submap are resolvable. The submap does not create another level of scope
-          hierarchy.<note>This rule ensures that the same key reference (for example,
-          "scope-b.somekey") resolves to the same resource whether the referenced map is referenced
-          as a (local) submap or a peer map.</note></p>
+      <ul>
+        <li> A key scope can have many names. This one has three: <codeph>&lt;topicref keyscope="A B
+            C"></codeph></li>
+        <li>When you reference from a topicref to a map, where both the topicref and the map have a
+          key scope, the end result is the same as above: one key scope with names from both (the
+          union), meaning that you can use A.key or B.key equally. </li>
+      </ul>
+      <p>We're trying to point out that this is NOT a child scope over on the other map, which would
+        result in "A.B.key". </p>
     </draft-comment>
     <p>The root element of a root map always defines a key scope, regardless of whether a
         <xmlatt>keyscope</xmlatt> attribute is present. All key definitions and key references exist
@@ -72,5 +64,13 @@ Foo.ditamap
       key can be defined in one scope, but not another. A given key also can be defined differently
       in different key scopes. Key references in each key scope are resolved using the effective key
       definition that is specified within its own key scope.</p>
+    <draft-comment author="Kristen Eberlein" time="9 May 2015">
+      <p>Neither Stan or Nancy could understand the above paragraph. Here are their comments from
+        the targeted review:</p>
+      <ul>
+        <li>Stan: Diagram? FWIW - did not follow this paragraph.</li>
+        <li>Nancy: I don't understand this well enough to even propose changes to it.</li>
+      </ul>
+    </draft-comment>
   </conbody>
 </concept>
