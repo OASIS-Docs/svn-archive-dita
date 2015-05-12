@@ -2,9 +2,10 @@
 <!DOCTYPE concept PUBLIC "-//OASIS//DTD DITA Concept//EN" "concept.dtd">
 <concept id="concept_cmm_rwy_lp">
  <title>Example: Duplicate key definitions within a single map</title>
- <shortdesc>In this scenario, a DITA map contains duplicate key definitions. How a processor finds
-    the effective key definition depends on document order <ph rev="review-2">and the effect of
-      filtering applied to the key definitions.</ph></shortdesc>
+ <shortdesc><ph rev="targeted-review">In this scenario, a DITA map contains duplicate key
+      definitions.</ph> How a processor finds the effective key definition depends on document order
+      <ph rev="review-2">and the effect of filtering applied to the key
+    definitions.</ph></shortdesc>
  <conbody>
     <!--<draft-comment author="Kristen Eberlein" time="3 December 2014"><p>Comment by Eliot Kimber in review #2</p><p>Note that the effect of filtering must be the same for a map and set of conditions.</p><p>The effective key definition for a key reference is determined at key resolution time using the key spaces constructed from the root map. Processors can choose how they construct the key spaces:</p><ul><li>They can filter the map and then construct the key space.</li><li>They can construct the key space from the unfiltered map, preserving the priority order and conditional properties of each key definition. </li></ul><p> In the first case, using the pre-filtered map, the conditions have already been applied, so the key space reflects only the effective key definitions for a specific set of conditions. In the second case, using the unfiltered map, the conditions to apply must be included as part of the key resolution request. Using those conditions, the processor then determines the effective key definition by considering only those key definitions that are included by the specified conditions.</p><p>In both cases the result will be the same. The first approach, using the pre-filtered map, is appropriate for batch processors where the entire process reflects a single set of conditions. The second approach, using the unfiltered map, is appropriate for interactive processors, such as editors and content management systems, where the user may want to quickly see the effect of setting different sets of conditions. </p></draft-comment>-->
   <p>In the following example, a map contains two definitions for the key "load-toner":</p>
@@ -27,11 +28,12 @@
   &lt;!--... -->
 &lt;/map&gt;</codeblock>
   <p>In this case, the effective key definition is determined not only by the order in which the
-      definitions occur, but also by whether the active value of the platform condition is "osx" or
-      "windows7". Both key definitions are <i>potentially</i> effective because they have distinct
-      values for the conditional attribute. Note that if no active value is specified for the
-        <xmlatt>platform</xmlatt> attribute at processing time, then both of the key definitions are
-      present and so the first one in document order is the effective definition. </p>
+      definitions occur, but also by whether the active value of the platform <ph
+        rev="targeted-review">condition</ph> is "osx" or "windows7". Both key definitions are
+        <i>potentially</i> effective because they have distinct values for the conditional
+      attribute. Note that if no active value is specified for the <xmlatt>platform</xmlatt>
+      attribute at processing time, then both of the key definitions are present and so the first
+      one in document order is the effective definition. </p>
   <p>If the DITAVAL settings are defined so that both "osx" and "windows" values for the
         <xmlatt>platform</xmlatt> attribute are excluded, then neither definition is effective and
       the key is undefined. That case can be avoided by specifying an unconditional key definition
