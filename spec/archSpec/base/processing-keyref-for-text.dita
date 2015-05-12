@@ -56,7 +56,18 @@
             <li product="technicalContent">For the <xmlelement>abbreviated-form</xmlelement>
                 element, see the rules described in <xref
                     href="../../langRef/technicalContent/abbreviated-form.dita"/></li>
-            <li>If an element does not allow the <xmlatt>href</xmlatt> attribute, content is taken
+            <li rev="targeted-review">For elements that also exist as a child of
+                    <xmlelement>topicmeta</xmlelement> in the key definition, effective content is
+                taken from the first matching direct child of <xmlelement>topicmeta</xmlelement>.
+                For example, given the following key definition, an empty
+                    <xmlelement>author</xmlelement> element with the attribute
+                    <codeph>keyref="justMe"</codeph> would result in the matching content "Just M.
+                Name":<codeblock>&lt;keydef keys="justMe" href="http://www.example.com/my-profile" format="html" scope="external">
+  &lt;topicmeta>
+    &lt;author>Just M. Name&lt;/author>
+  &lt;/topicmeta>
+&lt;/keydef></codeblock></li>
+            <li>For elements that do not allow the <xmlatt>href</xmlatt> attribute, content is taken
                 from the first <xmlelement>keyword</xmlelement> element inside of
                     <xmlelement>keywords</xmlelement> inside of the
                     <xmlelement>topicmeta</xmlelement>. For example, given the following key
@@ -91,27 +102,6 @@
                 example, using the <xmlelement>navtitle</xmlelement> or falling back to the URI of
                 the link target).</li>
         </ol>
-        <draft-comment author="robander" time="July 29 2014" disposition="open">I think from close
-            review that we should have a rule in here that is specific to elements allowed inside of
-            &lt;topicmeta> -- that is, author, source, data, and data-about. If those exist as a
-            child of &lt;topicmeta> in the key definition, then they are used to provide the content
-            for the same elements with @keyref.  For example, I think that in the following code
-            sample of a keyref and a keydef, resolving keyref should pull in "My Name Here,
-                JR".<codeblock>&lt;author keyref="justME"/>
-...
-&lt;keydef keys="justME" href="linkedin-profile">
-  &lt;topicmeta>
-    &lt;author>My Name Here, JR&lt;/author>
-  &lt;/topicmeta>
-&lt;/keydef></codeblock><p>I
-                think (but am not sure) that this is the correct interpretation of the following
-                line in the DITA 1.2 spec: "When a key definition has a &lt;topicmeta> subelement,
-                elements that refer to that key and that are empty may get their effective content
-                from the first matching subelement of the &lt;topicmeta> subelement of the
-                key-defining topicref." I've left it out until others confirm. Also need to verify
-                where in the priority list this comes.</p><p>UPDATE April 2015: This draft comment
-                (without the code sample) existed during review #2 but got no comments. Need to get
-                this resolved during the micro-review.</p></draft-comment>
         <p>When the effective content for a key reference element results in <ph rev="review-2"
                 >invalid elements, those elements <term outputclass="RFC-2119" rev="terminology"
                     >SHOULD</term> be generalized to produce a valid result.</ph> For example,
