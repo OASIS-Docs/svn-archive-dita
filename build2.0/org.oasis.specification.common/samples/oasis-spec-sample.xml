@@ -1,0 +1,98 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+
+<project name="build_spec_sample" default="spec_all" basedir=".">
+
+  <!-- Define properties -->
+  <property name="dita.dir" value="${basedir}"/>
+  <property name="specification.dir" value="${dita.dir}${file.separator}plugins${file.separator}org.oasis.specification.common${file.separator}samples${file.separator}"/>
+  <property name="specification.map" value="${specification.dir}sample-specification.ditamap"/>
+  
+  <!-- Import files -->
+  <import file="${dita.dir}${file.separator}integrator.xml"/>
+  <import file="${dita.dir}${file.separator}build.xml"/>
+
+  <!-- Default ANT target -->
+  <target name="spec_all" depends="xhtml_zip, htmlhelp, xhtml, pdf"/>
+  
+  <target name="xhtml" depends="integrate">
+    <ant antfile="${dita.dir}${file.separator}build.xml" target="init">
+      <property name="args.input"
+        value="${specification.map}"/>
+      <property name="output.dir" value="out-specsample${file.separator}xhtml"/>
+      <property name="args.logdir" value="out-specsample${file.separator}xhtml"/>
+      <property name="transtype" value="xhtml_oasis"/>
+      <property name="clean.temp" value="no"/>
+      <property name="args.css" value="oasis.css"/>
+      <property name="args.cssroot" value="plugins${file.separator}org.oasis.specification.xhtml${file.separator}resources"/>
+      <property name="args.copycss" value="yes"/> 
+      <property name="args.oasis.specification.zip" value="no"/>
+    </ant>
+  </target>
+
+  <target name="xhtml_zip" depends="integrate">
+    <ant antfile="${dita.dir}${file.separator}build.xml" target="init">
+      <property name="args.input"
+        value="${specification.map}"/>
+      <property name="output.dir" value="out-specsample${file.separator}xhtmlzip"/>
+      <property name="args.logdir" value="out-specsample${file.separator}xhtmlzip"/>
+      <property name="transtype" value="xhtml_oasis"/>
+      <property name="clean.temp" value="no"/>
+      <property name="args.css" value="oasis.css"/>
+      <property name="args.cssroot" value="plugins${file.separator}org.oasis.specification.xhtml${file.separator}resources"/>
+      <property name="args.copycss" value="yes"/> 
+      <property name="args.oasis.specification.zip" value="yes"/>
+    </ant>
+  </target>
+
+  <target name="htmlhelp" depends="integrate">
+    <ant antfile="${dita.dir}${file.separator}build.xml" target="init">
+      <property name="args.input" value="${specification.map}"/>
+      <property name="output.dir" value="out-specsample${file.separator}htmlhelp"/>
+      <property name="args.logdir" value="out-specsample${file.separator}htmlhelp"/>
+      <property name="transtype" value="htmlhelp_oasis"/>
+      <property name="clean.temp" value="no"/>
+      <property name="args.css" value="oasis.css"/>
+      <property name="args.cssroot" value="plugins${file.separator}org.oasis.specification.xhtml${file.separator}resources"/>
+      <property name="args.copycss" value="yes"/>            
+      <property name="args.ftr" value="${specification.dir}${file.separator}DITA1.2-spec-footer-chm.html"/>
+    </ant>
+  </target>
+
+  <target name="pdf" depends="integrate">
+    <ant antfile="${dita.dir}${file.separator}build.xml" target="init">
+      <property name="args.input"      value="${specification.map}"/>
+      <property name="output.dir"      value="out-specsample${file.separator}pdf"/>
+      <property name="args.logdir"     value="out-specsample${file.separator}pdf"/>
+      <property name="transtype"       value="pdf_oasis"/>
+      <property name="clean.temp"      value="no"/>
+      <property name="pdf.formatter"   value="ah"/>
+      <!-- Uncomment the following in order to preserve the FO file. -->
+      <!--<property name="retain.topic.fo" value="yes"/>-->
+    </ant>
+  </target>
+
+  <!--<target
+    name="debugpdf">
+  	<property name="mapDir" location="${specification.dir}"/>
+    <property name="rootMapName" value="sample-specification"/>
+    <property name="retain.topic.fo" value="yes"/>
+  	<property name="args.draft" value="yes"/>
+    <property name="clean.temp" value="no"/>
+    <property name="spec.fo.plugin.dir" value="${dita.dir}${file.separator}${file.separator}plugins${file.separator}org.oasis.specification.fo"/>
+  	<echo message="map=${mapDir}/${rootMapName}.ditamap"/>
+    <echo message="customization.dir=${spec.fo.plugin.dir}/Customization"/>
+    <ant antfile="${dita.dir}${file.separator}build.xml" target="init">
+      <property name="args.input"               location="${mapDir}/${rootMapName}.ditamap"/>
+      <property name="args.draft"               value="${draft}"/>
+      <property name="args.fo.include.rellinks" value="nofamily"/>
+      <property name="generate.copy.outer"      value="2"/>
+      <property name="output.dir"               value="out-pdf"/>
+      <property name="args.logdir"              value="out-pdf"/>
+      <property name="transtype"                value="pdf_oasis"/>
+      <property name="clean.temp"               value="no"/>
+      <property name="pdf.formatter"            value="xep"/>
+      <property name="outer.control"            value="quiet"/>
+    </ant>
+  </target>-->
+
+</project>

@@ -1,0 +1,249 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--Arbortext, Inc., 1988-2010, v.4002-->
+<!DOCTYPE reference PUBLIC "-//OASIS//DTD DITA Reference//EN"
+ "reference.dtd">
+<?Pub Inc?>
+<reference id="coverpage" xml:lang="en-us">
+<title>Providing OASIS cover page information</title>
+<shortdesc>OASIS has a standard cover page format that requires many
+specific sets of information. This topic explains how to specify this
+information in a way that will properly generate any published version
+of the specification.</shortdesc>
+<refbody>
+<section><p>In the future, it’s likely that a DITA Specialization
+will be created to provide a simpler template that provides less possibility
+for error. For now though, the interface for cover page info relies
+on combining simple general metadata elements together with an <codeph>outputclass</codeph> attribute
+that defines its purpose.</p></section>
+<section><title>Elements in the book map</title><p>The elements below
+are all standard elements in the OASIS Book Map document type, listed
+here in the order they are defined within the map. The outputclass
+attribute tells the OASIS processor where to place each piece of information
+on the cover page. The many scope="external" attributes in examples
+below are not required for publication to work, but are included as
+a DITA best practice (they indicate that the referenced resource is
+not part of the current DITA content). Note that the values are all
+case sensitive.</p><dl><dlentry>
+<dt>&lt;bookmap outputclass="specification"></dt>
+<dd>&lt;bookmap> is the root element of the map. Add the attribute
+outputclass="specification" so that dedicated processors will know
+to publish the information using the OASIS style.</dd>
+</dlentry><dlentry>
+<dt>&lt;booktitle outputclass="specificationTitles"></dt>
+<dd>OASIS cover pages use several different components to make up
+the title information. This element groups those components. Some
+of these items may be reused elsewhere, such as in generated footers.</dd>
+</dlentry><dlentry>
+<dt>&lt;mainbooktitle outputclass="specificationTitle">Spec and Version&lt;/mainbooktitle></dt>
+<dd>This title contains the name of the specification, including the
+version. For example, "Darwin Information Typing Architecture (DITA)
+Version 1.2".</dd>
+</dlentry><dlentry>
+<dt>&lt;booktitlealt outputclass="specificationLevel">level&lt;/booktitlealt></dt>
+<dd>This element specifies the current level, such as "Committee Draft
+02" or "OASIS Standard".</dd>
+</dlentry><dlentry>
+<dt>&lt;booktitlealt outputclass="specificationApproved">Date&lt;/booktitlealt></dt>
+<dd>Specifies the date this level was approved, using the OASIS format,
+such as "1 December 2010".</dd>
+</dlentry><dlentry>
+<dt>&lt;booktitlealt outputclass="specificationShorttitle">&lt;/booktitlealt></dt>
+<dd>This is a short version of the title, typically used in PDF and/or
+XHTML footers. For example, "DITA Version 1.2 Specification".</dd>
+</dlentry><dlentry>
+<dt>&lt;booktitlealt outputclass="specificationFooterTitle">&lt;/booktitlealt></dt>
+<dd>Contains a version of the title that is used in generated XHTML
+footers. This is optional; if unspecified, the short title will be
+used. For example, "OASIS DITA Version 1.2".</dd>
+</dlentry><dlentry>
+<dt>&lt;bookmeta></dt>
+<dd>This is a grouping element used to provide most of the remaining
+cover page metadata.</dd>
+</dlentry><dlentry>
+<dt>&lt;shortdesc outputclass="specificationAbstract"></dt>
+<dd>This element provides the content displayed under the "Abstract"
+heading on the cover page.</dd>
+</dlentry><dlentry>
+<dt>&lt;bookrights></dt>
+<dd>This is a grouping element that provides the copyright and the
+owning organization.</dd>
+</dlentry><dlentry>
+<dt>&lt;copyrfirst>&lt;year>2005&lt;/year>&lt;/copyrfirst>&lt;copyrlast>&lt;year>2010&lt;/year>&lt;/copyrlast></dt>
+<dd>These elements provide the start and end range for the OASIS copyright.
+In this example, the date range is 2005 to 2010.</dd>
+</dlentry><dlentry>
+<dt>&lt;bookowner>&lt;organization>OASIS&lt;/organization>&lt;/bookowner></dt>
+<dd>The &lt;bookowner> element is required by the &lt;bookrights>
+element. It should be specified as "OASIS".</dd>
+</dlentry><dlentry>
+<dt>&lt;data outputclass="specificationURIs">&lt;/data></dt>
+<dd>If your specification defines any URIs that should be listed on
+the cover, list them here. If none are defined, leave this element
+empty.</dd>
+</dlentry><dlentry>
+<dt>&lt;data outputclass="thisVersion"></dt>
+<dd>This grouping element provides each link to the current version
+of the specification. Each link is provided in a nested &lt;data>
+element, which specifies the format of the version (such as html or
+PDF), and specifies the scope="external" attribute to indicate that
+this version is located apart from the source. For example, the following
+set of markup was used to define the version links in the DITA 1.2
+OASIS Standard; it provides links for the authoritative version (XHTML),
+PDF, HTML Help, and a zip of the DITA source.<codeblock>&lt;data <b>outputclass="thisVersion"</b>>
+  &lt;data <b>outputclass="authoritativeVersion"</b> 
+        href="http://docs.oasis-open.org/dita/v1.2/os/spec/DITA1.2-spec.html"
+        format="html" scope="external">&lt;/data>
+  &lt;data <b>outputclass="versionLink"</b> 
+        href="http://docs.oasis-open.org/dita/v1.2/os/spec/DITA1.2-spec.pdf" 
+        format="pdf" scope="external">&lt;/data>
+  &lt;data <b>outputclass="versionLink"</b> 
+        href="http://docs.oasis-open.org/dita/v1.2/os/spec/DITA1.2-spec-chm.zip" 
+        format="chm" scope="external">&lt;/data>
+  &lt;data <b>outputclass="versionLink"</b> 
+        href="http://docs.oasis-open.org/dita/v1.2/os/spec/DITA1.2-spec.zip" 
+        format="zip" scope="external">&lt;/data>&lt;/data></codeblock></dd>
+</dlentry><dlentry>
+<dt>&lt;data outputclass="authoritativeVersion"></dt>
+<dd>If one version of the specification should be listed as the "Authoritative
+version", it should be defined in a &lt;data> element with the outputclass
+set to "authoritativeVersion". See the sample above.</dd>
+</dlentry><dlentry>
+<dt>&lt;data outputclass="versionLink"></dt>
+<dd>Any other version of the specification should be defined with
+the "versionLink" outputclass. See the sample above.</dd>
+</dlentry><dlentry>
+<dt>&lt;data outputclass="previousVersion"></dt>
+<dd>This grouping element provides links to the previous version of
+the specification. This works exactly the same as the data element
+with outputclass="thisVersion", with the same two options for child
+elements. See the sample above.</dd>
+</dlentry><dlentry>
+<dt>&lt;data outputclass="latestVersion"></dt>
+<dd>This grouping element provides links to the latest version of
+the specification. This works exactly the same as the data element
+with outputclass="thisVersion", with the same two options for child
+elements. See the sample above.</dd>
+</dlentry><dlentry>
+<dt>&lt;data outputclass="technicalCommittee">TC Name&lt;/data></dt>
+<dd>This element provides the official name of the Technical Committee,
+and a link to the TC’s homepage. For example, the DITA TC is defined
+as follows: <codeblock>&lt;data outputclass="technicalCommittee"
+      href="http://www.oasis-open.org/committees/tc_home.php?wg_abbrev=dita" 
+      format="html" >OASIS Darwin Information Typing Architecture (DITA) TC&lt;/data></codeblock></dd>
+</dlentry><dlentry>
+<dt>&lt;data outputclass="tcShortName">shortname&lt;/data></dt>
+<dd>Contains the short name of the TC, often an abbreviation of the
+standard’s name. This is used to construct the default TC home page.
+For example: <codeblock>http://www.oasis-open.org/committees/<b>shortname</b>/</codeblock></dd>
+</dlentry><dlentry>
+<dt>&lt;data outputclass="tcChair"></dt>
+<dd>Specifies the name and affiliation of the TC Chair. If there is
+more than one chair, use more than one element. For example, <codeph>&lt;data
+outputclass="tcChair">Joe, Individual Member&lt;/data></codeph></dd>
+</dlentry><dlentry>
+<dt>&lt;data outputclass="specEditor"></dt>
+<dd>Specifies the name and affiliation of an editor of the specification.
+If there is more than one editor, use more than one element. For example, <codeph>&lt;data
+outputclass="specEditor">Joe, CompanyName&lt;/data></codeph></dd>
+</dlentry><dlentry>
+<dt>&lt;data outputclass="relatedWork"></dt>
+<dd>This grouping element collects links to previous versions that
+are superseded by this specification, as well as to any work that
+is generally related to the current specification. The following example
+is taken from the DITA 1.2 specification; it shows that this version
+supersedes the DITA 1.1 Architectural and Language specifications,
+and that it is related to the DITA 1.2 DTDs and XSDs.<codeblock>&lt;data <b>outputclass="relatedWork"</b>>
+  &lt;data <b>outputclass="supersedesWork"</b> format="html" 
+        href="http://docs.oasis-open.org/dita/v1.1/archspec/archspec.html" 
+        scope="external">OASIS DITA Version 1.1 Architectural Specification&lt;/data>
+  &lt;data <b>outputclass="supersedesWork"</b> format="html"
+        href="http://docs.oasis-open.org/dita/v1.1/langspec/ditaref-type.html" 
+        scope="external">OASIS DITA Version 1.1 Language Specification&lt;/data>
+  &lt;data <b>outputclass="relatedToWork"</b> format="zip" 
+        href="http://docs.oasis-open.org/dita/v1.2/os/DITA1.2-dtds.zip" 
+        scope="external">OASIS DITA Version 1.2 DTDs&lt;/data>
+  &lt;data <b>outputclass="relatedToWork"</b> format="zip" 
+        href="http://docs.oasis-open.org/dita/v1.2/os/DITA1.2-xsds.zip"
+        scope="external">OASIS DITA Version 1.2 XML Schemas&lt;/data>
+&lt;/data></codeblock></dd>
+</dlentry><dlentry>
+<dt>&lt;data outputclass="supersedesWork"></dt>
+<dd>Provides a reference to work that is superseded by the current
+specification. The href attribute references the superseded work,
+while the name of the work is provided as content for the &lt;data>
+element. See the example above.</dd>
+</dlentry><dlentry>
+<dt>&lt;data outputclass="relatedToWork"></dt>
+<dd>Provides a reference to work that is related to the current specification.
+The href attribute references the related work, while the name of
+the work is provided as content for the &lt;data> element. See the
+example above.</dd>
+</dlentry><dlentry>
+<dt>&lt;data outputclass="declaredNamespace">&lt;/data></dt>
+<dd>Defines any namespace declared for this specification. If none
+is declared, leave the element empty, or add the text "None".</dd>
+</dlentry><dlentry>
+<dt>&lt;data outputclass="iprPolicy">&lt;/data></dt>
+<dd>References the IPR policy for the technical committee. If unspecified,
+it will be constructed using a default value with the TC page followed
+by "ipr.php". For example the IPR policy for the DITA technical committee
+is referenced as follows: <codeblock>&lt;data  outputclass="iprPolicy" format="html" scope="external"
+      href="http://www.oasis-open.org/committees/dita/ipr.php">&lt;/data></codeblock></dd>
+</dlentry><dlentry>
+<dt>&lt;data outputclass="errata">&lt;/data></dt>
+<dd>Provides a reference that may be followed to locate errata for
+the specification. If unspecified, the TC home page will be used.
+For example, the DITA errata definition is: <codeblock>&lt;data outputclass="errata" scope="external" format="html" 
+      href="http://www.oasis-open.org/committees/tc_home.php?wg_abbrev=dita">&lt;/data></codeblock></dd>
+</dlentry><dlentry>
+<dt>&lt;data outputclass="specTrademarks"></dt>
+<dd>This element fills in a paragraph from the boilerplate Notices
+section. It is the only section of the map that must contain specific
+boilerplate text; that text matches the required paragraph from the
+Notices section. Each specification will vary only in the trademarks
+listed. The following example shows how the trademark paragraph is
+defined for the DITA Specification; the section to be modified is
+in bold.<codeblock>&lt;data outputclass="specTrademarks">The names <b>"OASIS" and "DITA"</b> are trademarks of 
+&lt;ph>&lt;xref format="html" href="http://www.oasis-open.org/" scope="external">OASIS&lt;/xref>&lt;/ph>,
+the owner and developer of this specification, and should be used only to refer to the 
+organization and its official outputs. OASIS welcomes reference to, and implementation 
+and use of, specifications, while reserving the right to enforce its marks against 
+misleading uses. Please see &lt;ph>&lt;xref format="html" scope="external" 
+href="http://www.oasis-open.org/who/trademark.php">http://www.oasis-open.org/who/trademark.php&lt;/xref>&lt;/ph>
+for above guidance.&lt;/data></codeblock></dd>
+</dlentry><dlentry>
+<dt>&lt;frontmatter>, &lt;booklists>, &lt;toc></dt>
+<dd>The &lt;toc> element tells processors to include a table of contents.
+It should be specified as follows, after the &lt;bookmeta> element
+is closed:<codeblock>&lt;frontmatter>&lt;booklists>&lt;toc/>&lt;/booklists>&lt;/frontmatter></codeblock></dd>
+</dlentry><dlentry>
+<dt>&lt;chapter></dt>
+<dd>The chapter element is used to reference the first topic in a
+chapter. For larger specifications, it is often easier to organize
+the chapter in another map, and reference that map from here. In that
+case, the format attribute must be set to "ditamap" so processors
+recognize the target as a map. For example:<codeblock>&lt;chapter href="introduction.ditamap" format="ditamap">&lt;/chapter></codeblock></dd>
+</dlentry><dlentry>
+<dt>&lt;appendix></dt>
+<dd>The appendix element is used to reference the first topic in an
+appendix. If the appendix is large, it is often easier to organize
+it using another map, and reference that map from here. In that case,
+the format attribute must be set to "ditamap" so processors recognize
+the target as a map. For example:<codeblock>&lt;appendix href="non-normative-information.ditamap" format="ditamap">&lt;/appendix></codeblock></dd>
+</dlentry><dlentry>
+<dt>&lt;topicref></dt>
+<dd>The topicref element is used within &lt;chapter>, &lt;appendix>,
+or in &lt;reltables> to reference resources (usually, but not always,
+a DITA topic). See the DITA specification for information on how to
+use the &lt;topicref> element.</dd>
+</dlentry><dlentry>
+<dt>&lt;reltable>, &lt;relrow>, &lt;relcell></dt>
+<dd>These elements make up a relationship table, which is used to
+define relationships between topics in your content, or between those
+topics and external resources. Those relationships are generally expressed
+as links. See the DITA specification for information on how to use
+the &lt;reltable> elements.</dd>
+</dlentry></dl><?Pub Caret 1481?></section>
+</refbody>
+</reference>
+<?Pub *0000014504?>

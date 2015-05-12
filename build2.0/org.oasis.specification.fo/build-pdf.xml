@@ -1,0 +1,67 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<project name="oasis_spec_formatting">
+  <!-- Tagsmiths: removed check-arg from depends because oasis_init already calls it. 03oct13-->
+  <target name="oasis_pdf_init" depends="oasis_init">
+
+    <property 
+      name="oasis.pdf.plugin.location" 
+      value="${dita.dir}${file.separator}plugins${file.separator}org.oasis.specification.fo${file.separator}"/>
+
+    <property
+      name="oasis.pdf.customization.dir"
+      value="${oasis.pdf.plugin.location}Customization"/>
+
+    <property
+      name="customization.dir"
+      value="${oasis.pdf.customization.dir}"/>
+
+    <condition property="args.draft" value="no">
+      <not>
+        <isset property="args.draft"/>
+      </not>
+    </condition>
+
+    <condition property="args.fo.include.rellinks" value="nofamily">
+      <not>
+        <isset property="args.fo.include.rellinks"/>
+      </not>
+    </condition>
+
+    <condition property="generate.copy.outer" value="2">
+      <not>
+        <isset property="generate.copy.outer"/>
+      </not>
+    </condition>
+
+    <condition property="outer.control" value="quiet">
+      <not>
+        <isset property="outer.control"/>
+      </not>
+    </condition>
+
+    <condition property="clean.temp" value="yes">
+      <not>
+        <isset property="clean.temp"/>
+      </not>
+    </condition>
+    <!-- Tagsmiths: changed formatter to AntennaHouse -->
+    <condition property="pdf.formatter" value="ah">
+      <not>
+        <isset property="pdf.formatter"/>
+      </not>
+    </condition>
+
+  </target>
+
+  <!-- Mimic normal XHTML processing, but add in the cover page and adjust maplink -->
+  <target name="dita2pdf_oasis"
+    depends="build-init, oasis_pdf_init, preprocess_oasis, map2pdf2">
+    <!-- Perform a normal PDF build, with OASIS common processing.
+         Then delete the extra Customization and Configuration directories. -->
+    <delete dir="${output.dir}${file.separator}Configuration"/>
+    <delete dir="${output.dir}${file.separator}Customization"/>
+    <delete file="${output.dir}${file.separator}dita.list"/>
+    <delete file="${output.dir}${file.separator}dita.xml.properties"/>
+  </target>
+
+</project>
