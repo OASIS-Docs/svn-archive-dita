@@ -35,9 +35,9 @@
             is the short name of the vocabulary module and <varname>typename</varname> is the
             element type name. Tokens are ordered left to right from most general to most
               specialized.<p>These pair tokens provide a mapping for every structural type or domain
-              in the ancestry of the specialized element, even those in which no element renaming
-              occurs. The mapping starts with the value for the base type (for example, either topic
-              or map), and finishes with the current element type.</p></li>
+              in the ancestry of the specialized element. The specialization hierarchy for a given
+              element type must reflect any intermediate modules between the base type and the
+              specialization type, even those in which no element renaming occurs.</p></li>
           <li>At least one trailing space character (" "). The trailing space ensures that string
             matches on the pair tokens can always include a leading and trailing space in order to
             reliably match full tokens. </li>
@@ -60,8 +60,6 @@
           outputclass="RFC-2119" rev="terminology">MUST NOT</term> declare mappings for it. </p>
       <p>Authors <term outputclass="RFC-2119" rev="terminology">SHOULD NOT</term> modify the
           <xmlatt>class</xmlatt> attribute.</p>
-      <p>The specialization hierarchy for a given element type must reflect any intermediate modules
-        between the base type and the specialization type.</p>
     </section>
     <example>
       <title>Example: DTD declaration for <xmlatt>class</xmlatt> attribute for the
@@ -83,17 +81,20 @@
     </example>
     <example>
       <title>Example: <xmlatt>class</xmlatt> attribute with intermediate value</title>
-      <p>The following code sample does XXX:</p>
+      <p>The following code sample shows the value of a <xmlatt>class</xmlatt> attribute for an
+        element in the guitask module, which is specialized from <xmlelement>task</xmlelement>. The
+        element is specialized from <xmlelement>keyword</xmlelement> in the base topic vocabulary,
+        rather than from an element in the task module:</p>
       <codeblock>&lt;windowname class="- topic/keyword task/keyword guitask/windowname ">...&lt;/windowname></codeblock>
       <p>The intermediate values are necessary so that generalizing and specializing transformations
-        can map values simply and accurately. For example, if task/keyword was missing as a value,
-        and a user decided to generalize this guitask up to a task topic, then the transformation
-        would have to guess whether to map to keyword (appropriate if task is more general than
-        guitask, which it is) or leave it as windowname (appropriate if task were more specialized,
-        which it isn't). By always providing mappings for more general values, processors can then
-        apply the simple rule that missing mappings must by default be to more specialized values
-        than the one we are generalizing to, which means the last value in the list is appropriate.
-        For example, when generalizing <xmlelement>guitask</xmlelement> to
+        can map the values simply and accurately. For example, if <codeph>task/keyword</codeph> was
+        missing as a value, and a user decided to generalize this guitask up to a task topic, then
+        the transformation would have to guess whether to map to keyword (appropriate if task is
+        more general than guitask, which it is) or leave it as windowname (appropriate if task were
+        more specialized, which it isn't). By always providing mappings for more general values,
+        processors can then apply the simple rule that missing mappings must by default be to more
+        specialized values than the one we are generalizing to, which means the last value in the
+        list is appropriate. For example, when generalizing <xmlelement>guitask</xmlelement> to
           <xmlelement>task</xmlelement>, if a <xmlelement>p</xmlelement> element has no target value
         for <xmlelement>task</xmlelement>, we can safely assume that <xmlelement>p</xmlelement> does
         not specialize from <xmlelement>task</xmlelement> and should not be generalized.</p>
