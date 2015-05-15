@@ -3,36 +3,34 @@
  "concept.dtd">
 <concept id="domainsatt" xml:lang="en-us">
 <title><xmlatt>domains</xmlatt> attribute rules and syntax</title>
-<shortdesc rev="DITA1.3 proposal-13121">The <xmlatt>domains</xmlatt> attribute allows processors to
+<shortdesc rev="DITA1.3 proposal-13121">The <xmlatt>domains</xmlatt> attribute enables processors to
     determine whether two elements or two documents use compatible domains. The attribute is
     declared on the root element for each topic or map type. Each structural, domain, and constraint
     module defines its ancestry as a parenthesized sequence of space-separated module names; the
     effective value of the <xmlatt>domains</xmlatt> attribute is composed of these parenthesized
     sequences.</shortdesc>
 <conbody>
-    <p>DITA document type shells collect the values provided by each module to construct the
+    <p>Document type shells collect the values that are provided by each module to construct the
       effective value of the <xmlatt>domains</xmlatt> attribute. Processors can examine the
       collected values when content from one document is used in another, in order to determine
-      whether the content is compatible. Processors can also use the <xmlatt>domains</xmlatt>
-      attribute to determine if they have special processing that may be necessary to support a
-      particular domain.</p>
-    <p otherprops="examples"> For example, when pasting content from one topic into another topic
-      within an editor, the editor can use the <xmlatt>domains</xmlatt> attribute to determine if
-      the two topics use compatible domains. If not, copied content from the first topic may need to
-      be generalized before it can be placed in the other topic. </p>
-    <p otherprops="examples">The <xmlatt>domains</xmlatt> attribute exhibits the same role when an
-      element uses <xmlatt>conref</xmlatt> to reference a more specialized version of itself. For
-      example, a <xmlelement>note</xmlelement> element in a concept topic references a
-        <xmlelement>hazardstatement</xmlelement> element in a reference document. If the concept
-      topic does not allow the hazard statement domain, the <xmlelement>hazardstatement</xmlelement>
-      element will be generalized to a <xmlelement>note</xmlelement> element as the content
-      reference is resolved.</p>
+      whether the content is compatible.</p>
+    <p otherprops="examples">For example, when an author pastes content from one topic into another
+      topic within an XML editor, the application can use the <xmlatt>domains</xmlatt> attribute to
+      determine if the two topics use compatible domains. If not, copied content from the first
+      topic might need to be generalized before it can be placed in the other topic. </p>
+    <p otherprops="examples">The <xmlatt>domains</xmlatt> attribute serves the same function when an
+      element uses the <xmlatt>conref</xmlatt> attribute to reference a more specialized version of
+      the element. For example, a <xmlelement>note</xmlelement> element in a concept topic conrefs a
+        <xmlelement>hazardstatement</xmlelement> element in a reference document. If the hazard
+      statement domain is not available in the concept topic, the
+        <xmlelement>hazardstatement</xmlelement> element is generalized to a
+        <xmlelement>note</xmlelement> element when the content reference is resolved.</p>
     <section>
       <title>Syntax and rules</title>
       <p>Each domain and constraint module <term outputclass="RFC-2119" rev="terminology"
           >MUST</term> provide a value for use by the <xmlatt>domains</xmlatt> attribute. Each
         structural vocabulary module <term outputclass="RFC-2119" rev="terminology">SHOULD</term>
-        provide a value for use by the  <xmlatt>domains</xmlatt> attribute, and <term
+        provide a value for use by the <xmlatt>domains</xmlatt> attribute, and it <term
           outputclass="RFC-2119" rev="terminology">MUST</term> do so when it has a dependency on
         elements from any module that is not part of its specialization ancestry.</p>
       <p><xmlatt>domains</xmlatt> values are specified from root module (map or topic) to the
@@ -41,31 +39,35 @@
         <dlentry>
           <dt>structural modules</dt>
           <dd>
-            <p>The value includes each module in the specialization ancestry:</p>
+            <p>The value of the domains <xmlatt>attribute</xmlatt> includes each module in the
+              specialization ancestry:</p>
             <codeblock> '(', <varname>topic-or-map</varname>, (' ', <varname>module</varname>)+, ')'</codeblock>
-            <p otherprops="examples">For example, when the topic type is specialized to concept, and
-              the concept type is specialized to glossentry, the <xmlatt>domains</xmlatt> value for
-              the glossentry structural module is: <codeph>(topic concept glossentry)</codeph></p>
+            <p otherprops="examples">For example, consider the <xmlelement>glossentry</xmlelement>
+              specialization, in which the topic type  is specialized to the concept type, and the
+              concept type is specialized to glossentry. The structural module contribution to the
+              value of the <xmlatt>domains</xmlatt> attribute for the glossentry structural module
+              is <codeph>(topic concept glossentry)</codeph>.</p>
           </dd>
         </dlentry>
         <dlentry rev="DITA1.3 proposal-13121">
           <dt>structural modules (with dependencies)</dt>
           <dd>
             <p>Structural modules can directly reference or specialize elements from other modules
-              outside of their specialization ancestry. They can also define specialized elements
-              that reference specialized attributes. In these cases the structural module has a
-              dependency on the non-ancestor module, and the structural module's
-                <xmlatt>domains</xmlatt> value <term outputclass="RFC-2119" rev="terminology"
-                >MUST</term> include the names each dependency.</p>
-            <p>Dependencies are included in the <xmlatt>domains</xmlatt> value following the name of
-              the reusing structural module. Dependencies on domain or attribute modules are
-              appended to the reusing module's value, or to previous dependencies, separated by "+".
-              Dependencies on structural specialization modules are appended to the reusing module's
-              value, or to previous dependencies, separated by "++". The syntax is the same as for
-              other structural modules, except that added modules can include these
+              that are outside of their specialization ancestry. They also can define specialized
+              elements that reference specialized attributes. In these cases the structural module
+              has a dependency on the non-ancestor module, and the structural module contribution to
+              the value of the <xmlatt>domains</xmlatt> attribute <term outputclass="RFC-2119"
+                rev="terminology">MUST</term> include the names of each dependency.</p>
+            <p>Dependencies are included in the value of the <xmlatt>domains</xmlatt> attribute
+              following the name of the reusing structural module. Dependencies on domain or
+              attribute modules are appended to the reusing module's value, or to previous
+              dependencies, separated by "+". Dependencies on structural specialization modules are
+              appended to the reusing module's value, or to previous dependencies, separated by
+              "++". The syntax is the same as for other structural modules, except that added
+              modules can include these
               dependencies:<codeblock> '(', <varname>topic-or-map</varname>, (' ', <varname>module-plus-optional-dependency-list</varname>)+, ')'</codeblock></p>
             <p>When the structural module is included in a document type shell, all dependency
-              modules are also included along with their own <xmlatt>domains</xmlatt> values.</p>
+              modules also are included along with their own <xmlatt>domains</xmlatt> values.</p>
             <!--<p rev="DITA1.3 proposal-13121">The structural type ancestry of the structural type whose elements are being reused. For example, if a troubleshooting module reuses elements from the task structural module, then it must include both a dependency on task in the troubleshooting ancestry value, and the ancestry of task in a separate value: <codeph>(topic troubleshooting++task) (topic task)</codeph></p>-->
             <p otherprops="examples"> For example, the cppAPIRef structural module is specialized
               from reference, which is specialized from topic. The cppAPIRef module has a dependency
@@ -88,7 +90,7 @@
               ancestry from which the domain is specialized:</p>
             <codeblock> '(', <varname>topic-or-map</varname>, (' ', <varname>domain-module</varname>)+, ')'</codeblock>
           </dd>
-          <dd otherprops="examples">For example, the highlight domain (specialized from topic)
+          <dd otherprops="examples">For example, the highlighting domain (specialized from topic)
             supplies the following value: <codeph>(topic hi-d)</codeph>. A CPP domain that is
             specialized from the programming domain, which in turn is specialized from topic,
             supplies the following value: <codeph>(topic pr-d cpp-d)</codeph>.</dd>
@@ -119,15 +121,35 @@
     </section>
 <example id="example" otherprops="examples">
       <title>Example: Task with multiple domains</title>
-      <p>In this example, a document type shell uses the task structural module, together with the
-        domain modules for describing user interfaces (ui-d), software (sw-d), and programming
-        (pr-d). The <xmlatt>domains</xmlatt> attribute includes one value from each module,
-        resulting in the following value:</p>
+      <p>In this example, a document type shell integrates the task structural module and the
+        following domain modules:</p>
+      <simpletable frame="all" relcolwidth="1.0* 1.0*">
+        <sthead>
+          <stentry>Domain</stentry>
+          <stentry>Domain short name</stentry>
+        </sthead>
+        <strow>
+          <stentry>User interface</stentry>
+          <stentry>ui-d</stentry>
+        </strow>
+        <strow>
+          <stentry>Software</stentry>
+          <stentry>sw-d</stentry>
+        </strow>
+        <strow>
+          <stentry>Programming</stentry>
+          <stentry>pr-d</stentry>
+        </strow>
+      </simpletable>
+      <p>The value of the <xmlatt>domains</xmlatt> attribute includes one value from each module;
+        the effective value is the following:</p>
       <codeblock>domains="(topic task) (topic ui-d) (topic sw-d) (topic pr-d)"</codeblock>
-      <p>If the document type shell also used a specialization of the programming domain to describe
-        C++ programming, the new domain would add an additional value to the
-          <xmlatt>domains</xmlatt> attribute:</p>
+      <p>If the document type shell also used a specialization of the programming domain that
+        describes C++ programming (with a short name of "cpp-d"), the new C++ programming domain
+        would add an additional value to the <xmlatt>domains</xmlatt> attribute:</p>
       <codeblock>domains="(topic task) (topic ui-d) (topic sw-d) (topic pr-d) <b>(topic pr-d cpp-d)</b>"</codeblock>
+      <p>Note that the value for the <xmlatt>domains</xmlatt> attribute is not authored; it is
+        automatically generated based on values that are specified in XXX.</p>
     </example>
     <!--Dropped the following example; I think that this is now covered in the "for example" above.-->
     <!--<example rev="DITA1.3 proposal-13121 review-2" id="example-dependency"><title>Example: Dependency on multiple specializations</title><p>In this example, a <xmlelement>codeChecklist</xmlelement> specialization specializes from <xmlelement>reference</xmlelement> and includes elements from both <xmlelement>task</xmlelement> and the programming domain. The domain token for this module must declare its own ancestry and dependencies; when this module is used, the <xmlatt>domains</xmlatt> attribute must also include declarations for the domain and structural dependencies. For example:</p><codeblock>domains="...(topic reference checklist++task+pr-d) (topic task) (topic pr-d)"</codeblock></example>-->
