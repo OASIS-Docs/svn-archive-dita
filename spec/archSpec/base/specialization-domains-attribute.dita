@@ -52,19 +52,21 @@
         <dlentry rev="DITA1.3 proposal-13121">
           <dt>structural modules (with dependencies)</dt>
           <dd>
-            <p>Structural modules can directly reference or specialize elements from other modules
-              that are outside of their specialization ancestry. They also can define specialized
+            <p>Structural modules can directly reference or specialize elements from modules that
+              are outside of their specialization ancestry. They also can define specialized
               elements that reference specialized attributes. In these cases the structural module
               has a dependency on the non-ancestor module, and the structural module contribution to
               the value of the <xmlatt>domains</xmlatt> attribute <term outputclass="RFC-2119"
-                rev="terminology">MUST</term> include the names of each dependency.</p>
+                rev="terminology">MUST</term> include the names of each dependent, non-ancestor
+              module.</p>
             <p>Dependencies are included in the value of the <xmlatt>domains</xmlatt> attribute
-              following the name of the reusing structural module. Dependencies on domain or
-              attribute modules are appended to the reusing module's value, or to previous
-              dependencies, separated by "+". Dependencies on structural specialization modules are
-              appended to the reusing module's value, or to previous dependencies, separated by
-              "++". The syntax is the same as for other structural modules, except that added
-              modules can include these
+              following the name of the structural module with the dependency on the non-ancestor
+              module. Domain or attribute modules are appended to the name of the structural module
+              with the dependency on the non-ancestor module, or to previous dependencies, separated
+              by "+". Dependencies on structural specialization modules are appended to the name of
+              the structural module with the dependency on the non-ancestor module, or to previous
+              dependencies, separated by "++". The syntax is the same as for other structural
+              modules, except that added modules can include these
               dependencies:<codeblock> '(', <varname>topic-or-map</varname>, (' ', <varname>module-plus-optional-dependency-list</varname>)+, ')'</codeblock></p>
             <p>When the structural module is included in a document type shell, all dependency
               modules also are included along with their own <xmlatt>domains</xmlatt> values.</p>
@@ -72,15 +74,15 @@
             <p otherprops="examples"> For example, the cppAPIRef structural module is specialized
               from reference, which is specialized from topic. The cppAPIRef module has a dependency
               on the cpp-d element domain and on the compilerTypeAtt-d attribute domain. The
-              dependencies are listed after the name of the reusing structural module:
-                <codeph>(topic reference cppApiRef+cpp-d+compilerTypeAtt-d)</codeph></p>
+              dependencies are listed after the name of <codeph>cppApiref</codeph>:
+              <codeblock>(topic reference cppApiRef+cpp-d+compilerTypeAtt-d)</codeblock></p>
             <p otherprops="examples">Similarly, a codeChecklist structural module is specialized
               from reference, which is specialized from topic. The codeChecklist module has a
               dependency on the pr-d domain and on the task structural specialization. Again, the
-              dependencies are listed after the name of the reusing structural module. The pr-d
+              dependencies are listed after the name of <codeph>codeChecklist</codeph>. The pr-d
               domain and the task module each contribute their own values, so taken together these
-              modules contribute the following values: <codeph>(topic reference
-                codeChecklist+pr-d++task) (topic pr-d) (topic task)</codeph></p>
+              modules contribute the following values:
+              <codeblock>(topic reference codeChecklist+pr-d++task) (topic pr-d) (topic task)</codeblock></p>
           </dd>
         </dlentry>
         <dlentry>
@@ -148,8 +150,9 @@
         describes C++ programming (with a short name of "cpp-d"), the new C++ programming domain
         would add an additional value to the <xmlatt>domains</xmlatt> attribute:</p>
       <codeblock>domains="(topic task) (topic ui-d) (topic sw-d) (topic pr-d) <b>(topic pr-d cpp-d)</b>"</codeblock>
-      <p>Note that the value for the <xmlatt>domains</xmlatt> attribute is not authored; it is
-        automatically generated based on values that are specified in XXX.</p>
+      <p>Note that the value for the <xmlatt>domains</xmlatt> attribute is not authored; Instead,
+        the value is defaulted based on the modules that are included in the document type
+        shell.</p>
     </example>
     <!--Dropped the following example; I think that this is now covered in the "for example" above.-->
     <!--<example rev="DITA1.3 proposal-13121 review-2" id="example-dependency"><title>Example: Dependency on multiple specializations</title><p>In this example, a <xmlelement>codeChecklist</xmlelement> specialization specializes from <xmlelement>reference</xmlelement> and includes elements from both <xmlelement>task</xmlelement> and the programming domain. The domain token for this module must declare its own ancestry and dependencies; when this module is used, the <xmlatt>domains</xmlatt> attribute must also include declarations for the domain and structural dependencies. For example:</p><codeblock>domains="...(topic reference checklist++task+pr-d) (topic task) (topic pr-d)"</codeblock></example>-->
