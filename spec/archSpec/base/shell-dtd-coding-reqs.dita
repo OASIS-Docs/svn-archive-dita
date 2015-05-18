@@ -58,22 +58,22 @@
                 </dt>
                 <dd>
                     <p>This section declares and references an external parameter entity for each of
-                        the following: </p><ul>
+                        the following: </p>
+                    <ul>
                         <li>The top-level topic or map type that the document type shell
                             configures</li>
                         <li>Any additional structural modules that are used by the document type
                             shell</li>
-                    </ul><p>Each parameter entity (<filepath>.ent</filepath>) file contributes a
-                        domain token for structural topics or maps. The parameter entity is named
-                                <codeph><varname>type-name</varname>-dec</codeph>. </p><div
-                        outputclass="example">
-                        <p>For example, a document type shell that integrates the
-                                <xmlelement>concept</xmlelement> specialization would include:</p>
-                        <codeblock>&lt;!ENTITY % concept-dec     
+                    </ul>
+                    <p>Each parameter entity (<filepath>.ent</filepath>) file contributes a domain
+                        token for structural topics or maps. The parameter entity is named
+                                <codeph><varname>type-name</varname>-dec</codeph>. </p>
+                    <p outputclass="example">For example, a document type shell that integrates the
+                            <xmlelement>concept</xmlelement> specialization would
+                        include:<codeblock>&lt;!ENTITY % concept-dec     
   PUBLIC "-//OASIS//ENTITIES DITA 1.3 Concept//EN" 
          "concept.ent"
->%concept-dec;</codeblock>
-                    </div>
+>%concept-dec;</codeblock></p>
                     <!--<p rev="DITA1.3 proposal-13121">This section <term outputclass="RFC-2119" rev="terminology">MUST</term> declare and reference as an external parameter entity the <filepath>.ent</filepath> file for any additional structural specialization modules on which the primary specialization depends; the entity is named <codeph>%<i>typename</i>-dec</codeph>. For example, if a troubleshooting specialization is specialized from topic but includes elements from task, it will need to include the <filepath>.ent</filepath> file for task:</p><codeblock rev="DITA1.3 proposal-13121">&lt;!ENTITY % task-dec     
   PUBLIC "-//OASIS//ENTITIES DITA 1.3 Task//EN" 
          "task.ent"
@@ -84,121 +84,112 @@
                 <dt>
                     <ph id="domain-entity-declarations">Domain entity declarations</ph>
                 </dt>
-                <dd><p>For each element domain that is integrated into the document type shell, this
+                <dd>
+                    <p>For each element domain that is integrated into the document type shell, this
                         section declares a parameter entity and references the external entities
                         file where the element domain is defined. The parameter entity is named
-                                <codeph><varname>shortDomainName</varname>-dec</codeph>. </p><div
-                        outputclass="example">
-                        <p>In the following example, the entity file for the highlighting domain is
-                            included in a document type shell:</p>
-                        <codeblock><![CDATA[<!ENTITY % hi-d-dec PUBLIC
+                                <codeph><varname>shortDomainName</varname>-dec</codeph>. </p>
+                    <p outputclass="example">In the following example, the entity file for the
+                        highlighting domain is included in a document type shell:<codeblock><![CDATA[<!ENTITY % hi-d-dec PUBLIC
     "-//OASIS//ENTITIES DITA Highlight Domain//EN" 
     "highlightDomain.ent"
->%hi-d-dec;]]></codeblock>
-                    </div>
+>%hi-d-dec;]]></codeblock></p>
                 </dd>
             </dlentry>
             <dlentry>
                 <dt>
                     <ph id="domain-attributes-declarations">Domain attributes declarations</ph>
                 </dt>
-                <dd><p>For each attribute domain that is integrated into the document type shell,
+                <dd>
+                    <p>For each attribute domain that is integrated into the document type shell,
                         this section declares a parameter entity and references the external
                         entities file where the attribute domain is defined. The parameter entity is
-                        named <codeph><varname>domainName</varname>-dec</codeph>.</p><div
-                        outputclass="example">
-                        <p>In the following example, the entity file for a new attribute domain is
-                            included in a document type shell:</p>
-                        <codeblock><![CDATA[<!ENTITY % newAtt-d-dec PUBLIC
+                        named <codeph><varname>domainName</varname>-dec</codeph>.</p>
+                    <p>In the following example, the entity file for a new attribute domain is
+                        included in a document type shell:<codeblock><![CDATA[<!ENTITY % newAtt-d-dec PUBLIC
     "-//My Company//ENTITIES New Attribute Domain//EN"
     "newAttDomain.ent"
->%newAtt-d-dec;]]></codeblock>
-                    </div>
+>%newAtt-d-dec;]]></codeblock></p>
                 </dd>
             </dlentry>
             <dlentry>
                 <dt>
                     <ph id="domain-extensions">Domain extensions</ph>
                 </dt>
-                <dd><p>For each element that is extended by one or more domains, this section
+                <dd>
+                    <p>For each element that is extended by one or more domains, this section
                         redefines the parameter entity for the element. These entities are used by
                         later modules to define content models; redefining the entity adds domain
                         specializations wherever the base element is allowed.</p>
                     <!--<draft-comment author="robander" time="10 February 2015"><p>Original text: "The new definition is a disjunctive list of alternatives comprising the literal name of the element followed by the element extension entity from each domain that is providing specializations." IMHO technically innacurate, as it's only followed by an extension entity from each domain <i>that specializes this element</i>. I've made that change.</p><p>But about the word "disjunctive": adjective 1. lacking connection."the novel's disjunctive detail". 2. (of a conjunction) expressing a choice between two mutually exclusive possibilities, for example <i>or</i> in <i>she asked if he was going or staying</i>. </p><p>Is that correct here? I had to look up the word because I never took Latin.</p></draft-comment>-->
-                    <div outputclass="example">
-                        <p>In the following example, the entity for the <xmlelement>pre</xmlelement>
-                            element is redefined to add specializations from the programming,
-                            software, and user interface domains:</p>
-                        <codeblock><![CDATA[<!ENTITY % pre
+                    <p otherprops="examples">In the following example, the entity for the
+                            <xmlelement>pre</xmlelement> element is redefined to add specializations
+                        from the programming, software, and user interface domains:<codeblock><![CDATA[<!ENTITY % pre
     "pre        | 
      %pr-d-pre; | 
      %sw-d-pre; | 
-     %ui-d-pre;">]]></codeblock>
-                    </div>
+     %ui-d-pre;">]]></codeblock></p>
                 </dd>
             </dlentry>
             <dlentry>
                 <dt>
                     <ph id="domain-attribute-extensions">Domain attribute extensions</ph>
                 </dt>
-                <dd><p>For each attribute domain that is integrated into the document type shell,
+                <dd>
+                    <p>For each attribute domain that is integrated into the document type shell,
                         this section redefines the parameter entities for the attribute. It adds an
                         extension to the parameter entity for the relevant attribute.</p>
                     <!--<p>The <xmlatt>props</xmlatt> and <xmlatt>base</xmlatt> attributes are used together with entities that allow for extension. By default, these entities have a null value as there are no default specialized attributes. </p>-->
-                    <div outputclass="example">
-                        <p>In the following example, the <xmlatt>props</xmlatt> attribute is
-                            specialized to create the <xmlatt>new</xmlatt> and
-                                <xmlatt>othernew</xmlatt> attributes, while the
-                                <xmlatt>base</xmlatt> attribute is specialized to create
-                                <xmlatt>newfrombase</xmlatt> and <xmlatt>othernewfrombase</xmlatt>
-                            attributes:</p>
-                        <codeblock>&lt;!ENTITY % props-attribute-extensions
+                    <p otherprops="examples">In the following example, the <xmlatt>props</xmlatt>
+                        attribute is specialized to create the <xmlatt>new</xmlatt> and
+                            <xmlatt>othernew</xmlatt> attributes, while the <xmlatt>base</xmlatt>
+                        attribute is specialized to create <xmlatt>newfrombase</xmlatt> and
+                            <xmlatt>othernewfrombase</xmlatt>
+                        attributes:<codeblock>&lt;!ENTITY % props-attribute-extensions
         "%newAtt-d-attribute; 
          %othernewAtt-d-attribute;"&gt;
 &lt;!ENTITY % base-attribute-extensions
         "%newfrombaseAtt-d-attribute; 
          %othernewfrombaseAtt-d-attribute;"&gt;
-</codeblock>
-                    </div>
+</codeblock></p>
                 </dd>
             </dlentry>
             <dlentry>
                 <dt>
                     <ph id="topic-nesting-overrides">Topic nesting override</ph>
                 </dt>
-                <dd><p>For each topic type that is integrated into the document type shell, this
+                <dd>
+                    <p>For each topic type that is integrated into the document type shell, this
                         section specifies whether and how subtopics nest by redefining the
                                 <codeph><varname>topictype</varname>-info-types</codeph> entity. The
                         definition is usually an OR list of the topic types that can be nested in
                         the parent topic type. Use the literal root-element name, not the
                         corresponding parameter entity. Topic nesting can be disallowed completely
-                        by specifying the <xmlelement>no-topic-nesting</xmlelement> element.</p><div
-                        outputclass="example">
-                        <p>In the following example, the parameter entity specifies that
-                                <xmlelement>concept</xmlelement> can nest any number of
-                                <xmlelement>concept</xmlelement> or
-                                <xmlelement>myTopicType</xmlelement> topics, in any order:</p>
-                        <codeblock><![CDATA[<!ENTITY % concept-info-types "concept | myTopicType">]]></codeblock>
-                    </div>
+                        by specifying the <xmlelement>no-topic-nesting</xmlelement> element.</p>
+                    <p otherprops="examples">In the following example, the parameter entity
+                        specifies that <xmlelement>concept</xmlelement> can nest any number of
+                            <xmlelement>concept</xmlelement> or <xmlelement>myTopicType</xmlelement>
+                        topics, in any
+                        order:<codeblock><![CDATA[<!ENTITY % concept-info-types "concept | myTopicType">]]></codeblock></p>
                 </dd>
             </dlentry>
             <dlentry>
                 <dt>
                     <ph id="domains-attribute-override">Domains attribute override</ph>
                 </dt>
-                <dd><p>This section sets the effective value of the <xmlatt>domains</xmlatt>
+                <dd>
+                    <p>This section sets the effective value of the <xmlatt>domains</xmlatt>
                         attribute for the top-level document type that is configured by the document
                         type shell. It redefines the <codeph>included-domains</codeph> entity to
                         include the text entity for each domain, constraint, and structural
                         specialization that is either included or reused in the document type
-                        shell.</p><div outputclass="example">
-                        <p rev="DITA1.3 proposal-13121">In the following example, entities are
-                            included for both the troubleshooting specialization and the task
-                            specialization on which the troubleshooting specialization depends; for
-                            the highlighting and utilities element domains; for the
-                                <codeph>newAtt-d</codeph> attribute domain, and for the
-                                <codeph>noBasePre-c</codeph> constraint module:</p>
-                        <codeblock rev="DITA1.3 proposal-13121"><![CDATA[<!ENTITY included-domains
+                        shell.</p>
+                    <p rev="DITA1.3 proposal-13121" otherprops="examples">In the following example,
+                        entities are included for both the troubleshooting specialization and the
+                        task specialization on which the troubleshooting specialization depends; for
+                        the highlighting and utilities element domains; for the
+                            <codeph>newAtt-d</codeph> attribute domain, and for the
+                            <codeph>noBasePre-c</codeph> constraint module:<codeblock rev="DITA1.3 proposal-13121"><![CDATA[<!ENTITY included-domains
     "&troubleshooting-att;
      &task-att;
      &hi-d-att; 
@@ -206,8 +197,7 @@
      &newAtt-d-att;
      &noBasePre-c-ph;
    "
->]]></codeblock>
-                    </div>
+>]]></codeblock></p>
                     <note>Although parameter entities (entities that begin with "%") must be defined
                         before they are referenced, text entities (entities that begin with "&amp;")
                         can be referenced before they are defined. This allows the
@@ -221,25 +211,26 @@
                 <dt>
                     <ph id="content-constraint-integration">Content constraint integration</ph>
                 </dt>
-                <dd><p>For each constraint module that is integrated into the document type shell,
+                <dd>
+                    <p>For each constraint module that is integrated into the document type shell,
                         this section declares and references the external module file where the
                         constraint is defined. The parameter entity is named
-                                <codeph><varname>constraintName</varname>-c-def</codeph>.</p><div
-                        outputclass="example">
-                        <p>In the following example, the constraint module that constrains the
-                            content model for the <xmlelement>taskbody</xmlelement> element is
-                            integrated into the document type shell for strict task:</p>
-                        <codeblock>&lt;!ENTITY % strictTaskbody-c-def  
+                                <codeph><varname>constraintName</varname>-c-def</codeph>.</p>
+                    <p otherprops="examples">In the following example, the constraint module that
+                        constrains the content model for the <xmlelement>taskbody</xmlelement>
+                        element is integrated into the document type shell for strict
+                        task:<codeblock>&lt;!ENTITY % strictTaskbody-c-def  
   PUBLIC "-//OASIS//ELEMENTS DITA 1.3 Strict Taskbody Constraint//EN" 
   "strictTaskbodyConstraint.mod"
->%strictTaskbody-c-def;</codeblock>
-                    </div></dd>
+>%strictTaskbody-c-def;</codeblock></p>
+                </dd>
             </dlentry>
             <dlentry>
                 <dt>
                     <ph id="topic-map-element-integration">Topic [or map] element integration</ph>
                 </dt>
-                <dd><p>For each structural module that is integrated into the document type shell,
+                <dd>
+                    <p>For each structural module that is integrated into the document type shell,
                         this section declares a parameter entity and references the external module
                         file where the structural module is defined. The parameter entity is named
                                 <codeph><varname>structuralType</varname>-type</codeph>. The modules
@@ -248,12 +239,11 @@
                         structural module depends on elements from a vocabulary module that is not
                         part of its ancestry, the module upon which the structural module has a
                         dependency (and any ancestor modules not already included) should be
-                        included before the module with a
-                        dependency.</p><!--<p rev="DITA1.3 proposal-13121">Likewise, when a structural module depends on elements from another module that is not part of its ancestry, then the module it depends on should be included before the module that depends on it, along with any ancestor modules not already included. For example, If a specialization called cppProgrammingTask specialized from task and needed to include some elements from cppAPIRef, then it would include the modules for topic, task, cppAPIRef, and cppProgrammingTask in that order.</p>--><div
-                        outputclass="example">
-                        <p>The following example declares and references the structural modules that
-                            are integrated into the document type shell for troubleshooting:</p>
-                        <codeblock>&lt;!ENTITY % topic-type
+                        included before the module with a dependency.</p>
+                    <!--<p rev="DITA1.3 proposal-13121">Likewise, when a structural module depends on elements from another module that is not part of its ancestry, then the module it depends on should be included before the module that depends on it, along with any ancestor modules not already included. For example, If a specialization called cppProgrammingTask specialized from task and needed to include some elements from cppAPIRef, then it would include the modules for topic, task, cppAPIRef, and cppProgrammingTask in that order.</p>-->
+                    <p otherprops="examples">The following example declares and references the
+                        structural modules that are integrated into the document type shell for
+                        troubleshooting:<codeblock>&lt;!ENTITY % topic-type
   PUBLIC "-//OASIS//ELEMENTS DITA 1.3 Topic//EN"
          "../../base/dtd/topic.mod"
 >%topic-type;
@@ -266,31 +256,30 @@
 &lt;!ENTITY % troubleshooting-type
   PUBLIC "-//OASIS//ELEMENTS DITA 1.3 Troubleshooting//EN"
          "troubleshooting.mod"
->%troubleshooting-type;</codeblock>
-                    </div></dd>
+>%troubleshooting-type;</codeblock></p>
+                </dd>
             </dlentry>
             <dlentry>
                 <dt>
                     <ph id="domain-element-integration">Domain element integration</ph>
                 </dt>
                 <!--<dd>This section defines content models and attribute sets for specialized domain elements. <draft-comment author="robander" time="10 February 2015">Need to think through this: in general, there is no requirement to have "highlight domain" module come after "task" module, though we require it by setting up these sections. I think if my APIRef doc depended on the software domain, I would either need to embed the softwareDomain.mod first (fine from XML perspective) or I would need to redeclare the %apiname; type parameter entities that I use.</draft-comment></dd>-->
-                <dd><p>For each element domain that is integrated into the document type shell, this
+                <dd>
+                    <p>For each element domain that is integrated into the document type shell, this
                         section declares a parameter entity and references the external module file
                         where the element domain is defined. The parameter entity is named
-                                <codeph><varname>domainName</varname>-def</codeph>.</p><div
-                        outputclass="example">
-                        <p>For example, the following code declares and references the parameter
-                            entity used for the highlighting domain:</p>
-                        <codeblock><![CDATA[<!ENTITY % hi-d-def PUBLIC
+                                <codeph><varname>domainName</varname>-def</codeph>.</p>
+                    <p>For example, the following code declares and references the parameter entity
+                        used for the highlighting domain:<codeblock><![CDATA[<!ENTITY % hi-d-def PUBLIC
     "-//OASIS//ELEMENTS DITA Highlight Domain//EN" 
     "highlightDomain.mod"
->%hi-d-def;]]></codeblock>
-                    </div><note>If a structural module depends on a domain, the domain module should
-                        be included before the structural module. This erases the boundary between
-                        the final two sections, but it is necessary to ensure that modules are
-                        embedded after their dependencies. Technically, the only solid requirement
-                        is that both domain and structural modules be declared after all other
-                        modules that they specialize from or depend on.</note>
+>%hi-d-def;]]></codeblock></p>
+                    <note>If a structural module depends on a domain, the domain module should be
+                        included before the structural module. This erases the boundary between the
+                        final two sections, but it is necessary to ensure that modules are embedded
+                        after their dependencies. Technically, the only solid requirement is that
+                        both domain and structural modules be declared after all other modules that
+                        they specialize from or depend on.</note>
                 </dd>
             </dlentry>
         </dl>
