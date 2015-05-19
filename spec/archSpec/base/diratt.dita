@@ -56,12 +56,13 @@
       <p>In general text, the Unicode Bidirectional algorithm, as specified by the
           <xmlatt>xml:lang</xmlatt> attribute together with the <xmlatt>dir</xmlatt> attribute,
         provides for various levels of bidirectionality:<ul>
-          <li>Directionality is either explicitly specified via the xml:lang attribute in
-            combination with the <xmlatt>dir</xmlatt> attribute on the highest level element (topic
-            or derived peer for topics, map for ditamaps) or assumed by the processing application.
-            If used, <!--it is recommended to specify--> the <xmlatt>dir</xmlatt> attribute <term
-              outputclass="RFC-2119" rev="terminology">SHOULD</term> be specified on the highest
-            level element in the topic or document element of the map. </li>
+          <li>Directionality is either explicitly specified via the <xmlatt>xml:lang</xmlatt>
+            attribute in combination with the <xmlatt>dir</xmlatt> attribute on the highest level
+            element (topic or derived peer for topics, map for ditamaps) or assumed by the
+            processing application. If used, <!--it is recommended to specify--> the
+              <xmlatt>dir</xmlatt> attribute <term outputclass="RFC-2119" rev="terminology"
+              >SHOULD</term> be specified on the highest level element in the topic or document
+            element of the map. </li>
           <li>When embedding a right-to-left text run inside a left-to-right text run (or
             vice-versa), the default direction might provide incorrect results based on the
             rendering mechanism, especially if the embedded text run includes punctuation that is
@@ -105,7 +106,7 @@
                 </ul></p> -->
     </section>
     <section>
-      <title>Implementation precautions</title>
+      <title>Processing expectations</title>
       <!--<p>Users should be aware that descriptive markup isnâ•˙t necessarily
             the end of their work. Each possible output rendition or display tool
             may have different requirements for managing bidirectional text. Just
@@ -135,26 +136,13 @@
             in Safari, chances are very good it will display correctly in Internet
             Explorer as well. This isnâ•˙t a certainty, however. Each case should
             be tested and confirmed by qualified individuals. </p>-->
-      <draft-comment author="Kristen Eberlein" time="30 January 2014" disposition="open">The actual
-        content of this section is not about "Implementation precautions". It specifies what the
-        DITA TC expects from processors.</draft-comment>
       <p>Applications that process DITA documents, whether at the authoring, translation,
         publishing, or any other stage, <term outputclass="RFC-2119" rev="terminology">SHOULD</term> fully support the
         Unicode bidirectional algorithm to correctly implement the script and directionality for
         each language that is used in the document.</p>
-      <draft-comment author="Kristen Eberlein" time="30 January 2014" disposition="open">Let's
-        define a meaning for processors early on -- probably in the "Terminology" topic -- and then
-        we can avoid descriptive verbage like this.</draft-comment>
-      <p>Applications <term outputclass="RFC-2119" rev="terminology">SHOULD</term> ensure every highest-level topic
-        element and the root map element explicitly assign the <xmlatt>dir</xmlatt> and
-          <xmlatt>xml:lang</xmlatt> attribute. </p>
-      <draft-comment author="Kristen Eberlein" time="30 January 2014" disposition="open">Can we
-        replace "Applications <term outputclass="RFC-2119" rev="terminology">SHOULD</term> ensure
-        every highest-level topic element and the root map element explicitly assign the
-          <xmlatt>dir</xmlatt> and <xmlatt>xml:lang</xmlatt> attribute. " with "Applications <term
-          outputclass="RFC-2119" rev="terminology">SHOULD</term> ensure that every topic and map
-        explicitly assigns the <xmlatt>dir</xmlatt> and <xmlatt>xml:lang</xmlatt> attribute on the
-        root element.</draft-comment>
+      <p>Applications <term outputclass="RFC-2119" rev="terminology">SHOULD</term> ensure that the
+        root element in every topic document and the root element in the root map has values for the
+          <xmlatt>dir</xmlatt> and <xmlatt>xml:lang</xmlatt> attributes.</p>
     </section>
     <!--<section><title>Content removed</title><ph>For example, to correctly render in a Web browser a text in Arabic with embedded English content, the root element should contain <codeph>xml:lang="ar"</codeph> and <codeph>dir="rtl"</codeph>. All text, including punctuation marks, will be set correctly. </ph></section>-->
   </refbody>
