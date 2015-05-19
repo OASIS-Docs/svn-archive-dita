@@ -254,6 +254,14 @@
   </xsl:template>
   <xsl:template match="rng:choice" mode="construct-content-model-revised">
     <xsl:text>(</xsl:text>
+    <xsl:choose>  <!-- Ensure root element of each foreign vocabulary appears -->
+      <xsl:when test="parent::rng:zeroOrMore/parent::rng:element/@name='svg-container'">
+        <xsl:text>svg:svg or </xsl:text>
+      </xsl:when>
+      <xsl:when test="parent::rng:zeroOrMore/parent::rng:element/@name='mathml'">
+        <xsl:text>m:math or </xsl:text>
+      </xsl:when>
+    </xsl:choose>
     <xsl:apply-templates select="*[1]" mode="construct-content-model-revised"/>
     <xsl:text>)</xsl:text>
     <xsl:apply-templates select="." mode="add-connector-between-items"/>
