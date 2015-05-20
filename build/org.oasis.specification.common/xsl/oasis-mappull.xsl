@@ -16,7 +16,7 @@
     <xsl:param name="navtitle"></xsl:param>
     <!--navtitle-->
     <xsl:choose>
-      <xsl:when test="not($navtitle='#none#')">
+      <xsl:when test="not($navtitle = '#none#')">
         <navtitle class="- topic/navtitle ">
           <xsl:value-of select="$navtitle"/>
         </navtitle>
@@ -49,55 +49,63 @@
     </xsl:apply-templates>
     <!--metadata to be written - if we add logic at some point to pull metadata from topics into the map-->
     <xsl:apply-templates
-      select="*[contains(@class, ' map/topicmeta ')]/*[not(contains(@class, ' map/linktext '))][not(contains(@class, ' map/shortdesc '))][not(contains(@class, ' topic/navtitle '))]|
-      *[contains(@class, ' map/topicmeta ')]/processing-instruction()"
-    />
+      select="
+        *[contains(@class, ' map/topicmeta ')]/*[not(contains(@class, ' map/linktext '))][not(contains(@class, ' map/shortdesc '))][not(contains(@class, ' topic/navtitle '))] |
+        *[contains(@class, ' map/topicmeta ')]/processing-instruction()"/>
 
     <!-- BEGIN OASIS SPECIFIC PROCESSING -->
     <!-- If this is a local topic and in the TOC, figure out the section # -->
-    <xsl:if test="$file!='' and $scope!='peer' and $scope!='external'">
+    <xsl:if test="$file != '' and $scope != 'peer' and $scope != 'external'">
       <xsl:variable name="localtoc">
         <xsl:call-template name="inherit"><xsl:with-param name="attrib">toc</xsl:with-param></xsl:call-template>
       </xsl:variable>
       <xsl:variable name="localprocrole">
         <xsl:call-template name="inherit"><xsl:with-param name="attrib">processing-role</xsl:with-param></xsl:call-template>
       </xsl:variable>
-      <xsl:if test="not($localprocrole='resource-only') and 
-                    not(ancestor::*[contains(@class,' map/reltable ')]) and 
-                    not($localtoc='no')">
+      <xsl:if
+        test="
+          not($localprocrole = 'resource-only') and
+          not(ancestor::*[contains(@class, ' map/reltable ')]) and
+          not($localtoc = 'no')">
         <xsl:variable name="section-number">
           <xsl:variable name="isAppendix">
             <xsl:choose>
-              <xsl:when test="contains(@class,' bookmap/appendix ')">yes</xsl:when>
+              <xsl:when test="contains(@class, ' bookmap/appendix ')">yes</xsl:when>
               <!--<xsl:when test="ancestor::[@href or @navtitle or *[contains(@class, ' map/topicmeta ')]/*[contains(@class, ' topic/navtitle ')]]">no</xsl:when>
               <xsl:when test="ancestor::*[contains(@class,' bookmap/appendix ')]">yes</xsl:when>-->
               <xsl:otherwise>no</xsl:otherwise>
             </xsl:choose>
           </xsl:variable>
           <xsl:choose>
-            <xsl:when test="$isAppendix='yes'">
-              <xsl:variable name="appcount" select="count(preceding-sibling::*[contains(@class,' bookmap/appendix ')]
-                                                                    [not(@processing-role='resource-only' or @toc='no')]
-                                                                    [@href or @navtitle or */*[contains(@class,' map/topicmeta ')]])+1"/>
+            <xsl:when test="$isAppendix = 'yes'">
+              <xsl:variable name="appcount"
+                select="
+                  count(preceding-sibling::*[contains(@class, ' bookmap/appendix ')]
+                  [not(@processing-role = 'resource-only' or @toc = 'no')]
+                  [@href or @navtitle or */*[contains(@class, ' map/topicmeta ')]]) + 1"/>
               <xsl:text>Appendix </xsl:text>
               <xsl:number value="number($appcount)" format="A"/>
             </xsl:when>
             <xsl:otherwise>
               <xsl:apply-templates select="parent::*" mode="count-section-number"/>
-              <xsl:value-of select="count(preceding-sibling::*[contains(@class,' map/topicref ')]
-                                                              [not(@processing-role='resource-only' or @toc='no')]
-                                                              [@href or @navtitle or */*[contains(@class,' map/topicmeta ')]])+1"/>
-              <xsl:if test="parent::*[contains(@class,' map/map ')]"></xsl:if>
-            </xsl:otherwise>
+              <xsl:value-of
+                select="
+                  count(preceding-sibling::*[contains(@class, ' map/topicref ')]
+                  [not(@processing-role = 'resource-only' or @toc = 'no' or contains(@class, ' bookmap/frontmatter '))]
+                  [@href or @navtitle or */*[contains(@class, ' map/topicmeta ')]]) + 1"/>
+              </xsl:otherwise>
           </xsl:choose>
         </xsl:variable>
         <data class="- topic/data " name="topicid">
           <xsl:attribute name="value">
-            <xsl:value-of select="document($file,/)/*[1]/@xtrf"/>
+            <xsl:value-of select="document($file, /)/*[1]/@xtrf"/>
             <xsl:text>#</xsl:text>
             <xsl:choose>
-              <xsl:when test="$topicid!='#none#'"><xsl:value-of select="$topicid"/></xsl:when>
-              <xsl:otherwise><xsl:value-of select="document($file,/)//*[contains(@class,' topic/topic ')][1]/@id"/></xsl:otherwise>
+              <xsl:when test="$topicid != '#none#'"><xsl:value-of select="$topicid"/></xsl:when>
+              <xsl:otherwise>
+                <xsl:value-of
+                  select="document($file, /)//*[contains(@class, ' topic/topic ')][1]/@id"/>
+              </xsl:otherwise>
             </xsl:choose>
           </xsl:attribute>
           <data class="- topic/data " name="number" value="{$section-number}"/>
@@ -106,28 +114,33 @@
     </xsl:if>
   </xsl:template>
 
-  <xsl:template match="*[contains(@class,' map/map ')]" mode="count-section-number"/>
-  <xsl:template match="*[contains(@class,' map/topicref ')]" mode="count-section-number">
+  <xsl:template match="*[contains(@class, ' map/map ')]" mode="count-section-number"/>
+  <xsl:template match="*[contains(@class, ' map/topicref ')]" mode="count-section-number">
     <xsl:variable name="isAppendix">
       <xsl:choose>
-        <xsl:when test="contains(@class,' bookmap/appendix ')">yes</xsl:when>
+        <xsl:when test="contains(@class, ' bookmap/appendix ')">yes</xsl:when>
         <!--<xsl:when test="ancestor::[@href or @navtitle or *[contains(@class, ' map/topicmeta ')]/*[contains(@class, ' topic/navtitle ')]]">no</xsl:when>
         <xsl:when test="ancestor::*[contains(@class,' bookmap/appendix ')]">yes</xsl:when>-->
         <xsl:otherwise>no</xsl:otherwise>
       </xsl:choose>
     </xsl:variable>
     <xsl:choose>
-      <xsl:when test="$isAppendix='yes'">
-        <xsl:variable name="appcount" select="count(preceding-sibling::*[contains(@class,' bookmap/appendix ')]
-                                                              [not(@processing-role='resource-only' or @toc='no')]
-                                                              [@href or @navtitle or */*[contains(@class,' map/topicmeta ')]])+1"/>
+      <xsl:when test="$isAppendix = 'yes'">
+        <xsl:variable name="appcount"
+          select="
+            count(preceding-sibling::*[contains(@class, ' bookmap/appendix ')]
+            [not(@processing-role = 'resource-only' or @toc = 'no')]
+            [@href or @navtitle or */*[contains(@class, ' map/topicmeta ')]]) + 1"/>
         <xsl:number value="number($appcount)" format="A"/>
       </xsl:when>
       <xsl:otherwise>
         <xsl:apply-templates select="parent::*" mode="count-section-number"/>
-        <xsl:value-of select="count(preceding-sibling::*[contains(@class,' map/topicref ')]
-                                                        [not(@processing-role='resource-only' or @toc='no')]
-                                                        [@href or @navtitle or */*[contains(@class,' map/topicmeta ')]])+1"/>
+        <xsl:value-of
+          select="
+            count(preceding-sibling::*[contains(@class, ' map/topicref ')]
+            [not(@processing-role = 'resource-only' or @toc = 'no' or contains(@class, ' bookmap/frontmatter '))]
+            [@href or @navtitle or */*[contains(@class, ' map/topicmeta ')]]) + 1"
+        />
       </xsl:otherwise>
     </xsl:choose>
     <xsl:text>.</xsl:text>
