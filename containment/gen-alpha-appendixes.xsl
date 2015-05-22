@@ -331,6 +331,14 @@
             </xsl:if>
           </xsl:for-each>
         </topicref>
+        <xsl:message> ***** For DITA 1.3 base: generate empty keys for G, W, Y.</xsl:message>
+        <xsl:message> ***** Those three have elements in TechCom/LT packages but not base.</xsl:message>
+        <!-- Empty keys prevent message about unresolved keys when processing the common Nav Table -->
+        <xsl:if test="$package='base'">
+          <topicref keys="cmodg"/>
+          <topicref keys="cmodw"/>
+          <topicref keys="cmody"/>
+        </xsl:if>
       </map>
     </xsl:result-document>
   </xsl:template>
