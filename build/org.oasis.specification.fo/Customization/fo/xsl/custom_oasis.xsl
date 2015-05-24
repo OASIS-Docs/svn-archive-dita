@@ -125,8 +125,10 @@
 
   <!-- Tagsmiths: The next several templates with mode="cover" are responsible for outputting
     the cover topic -29oct13 -->
-  <xsl:template match="*[contains(@class,' bookmap/bookmap ')]/*[contains(@class,' topic/topic ')][@outputclass='cover']"/>
-  <xsl:template match="*[contains(@class,' bookmap/bookmap ')]/*[contains(@class,' topic/topic ')][@outputclass='notices']"/>
+  <xsl:template
+    match="*[contains(@class,' bookmap/bookmap ')]/*[contains(@class,' topic/topic ')][@outputclass='cover']" priority="10"/>
+  <xsl:template
+    match="*[contains(@class,' bookmap/bookmap ')]/*[contains(@class,' topic/topic ')][@outputclass='notices']" priority="10"/>
 
   <!-- Tagsmiths: The next several templates with mode="cover" are responsible for outputting
     the cover topic -29oct13 -->
@@ -900,7 +902,7 @@
       </xsl:call-template>
     </xsl:variable>
     <xsl:choose>
-      <xsl:when test="not($noteImagePath = '')">
+      <xsl:when test="false()">
         <fo:table xsl:use-attribute-sets="note__table">
           <fo:table-column xsl:use-attribute-sets="note__image__column"/>
           <fo:table-column xsl:use-attribute-sets="note__text__column"/>
@@ -923,6 +925,113 @@
         <xsl:apply-templates select="." mode="placeNoteContent"/>
       </xsl:otherwise>
     </xsl:choose>
+  </xsl:template>
+
+  <!-- Use the shortdesc generated in the map, rather than re-doing it -->
+  <xsl:template match="*" mode="placeNoteContent">
+    <fo:block xsl:use-attribute-sets="note">
+      <xsl:call-template name="commonattributes"/>
+      <fo:inline xsl:use-attribute-sets="note__label">
+        <xsl:choose>
+          <xsl:when test="@type='note' or not(@type)">
+            <fo:inline xsl:use-attribute-sets="note__label__note">
+              <xsl:call-template name="insertVariable">
+                <xsl:with-param name="theVariableID" select="'Note'"/>
+              </xsl:call-template>
+            </fo:inline>
+          </xsl:when>
+          <xsl:when test="@type='notice'">
+            <fo:inline xsl:use-attribute-sets="note__label__notice">
+              <xsl:call-template name="insertVariable">
+                <xsl:with-param name="theVariableID" select="'Notice'"/>
+              </xsl:call-template>
+            </fo:inline>
+          </xsl:when>
+          <xsl:when test="@type='tip'">
+            <fo:inline xsl:use-attribute-sets="note__label__tip">
+              <xsl:call-template name="insertVariable">
+                <xsl:with-param name="theVariableID" select="'Tip'"/>
+              </xsl:call-template>
+            </fo:inline>
+          </xsl:when>
+          <xsl:when test="@type='fastpath'">
+            <fo:inline xsl:use-attribute-sets="note__label__fastpath">
+              <xsl:call-template name="insertVariable">
+                <xsl:with-param name="theVariableID" select="'Fastpath'"/>
+              </xsl:call-template>
+            </fo:inline>
+          </xsl:when>
+          <xsl:when test="@type='restriction'">
+            <fo:inline xsl:use-attribute-sets="note__label__restriction">
+              <xsl:call-template name="insertVariable">
+                <xsl:with-param name="theVariableID" select="'Restriction'"/>
+              </xsl:call-template>
+            </fo:inline>
+          </xsl:when>
+          <xsl:when test="@type='important'">
+            <fo:inline xsl:use-attribute-sets="note__label__important">
+              <xsl:call-template name="insertVariable">
+                <xsl:with-param name="theVariableID" select="'Important'"/>
+              </xsl:call-template>
+            </fo:inline>
+          </xsl:when>
+          <xsl:when test="@type='remember'">
+            <fo:inline xsl:use-attribute-sets="note__label__remember">
+              <xsl:call-template name="insertVariable">
+                <xsl:with-param name="theVariableID" select="'Remember'"/>
+              </xsl:call-template>
+            </fo:inline>
+          </xsl:when>
+          <xsl:when test="@type='attention'">
+            <fo:inline xsl:use-attribute-sets="note__label__attention">
+              <xsl:call-template name="insertVariable">
+                <xsl:with-param name="theVariableID" select="'Attention'"/>
+              </xsl:call-template>
+            </fo:inline>
+          </xsl:when>
+          <xsl:when test="@type='caution'">
+            <fo:inline xsl:use-attribute-sets="note__label__caution">
+              <xsl:call-template name="insertVariable">
+                <xsl:with-param name="theVariableID" select="'Caution'"/>
+              </xsl:call-template>
+            </fo:inline>
+          </xsl:when>
+          <xsl:when test="@type='danger'">
+            <fo:inline xsl:use-attribute-sets="note__label__danger">
+              <xsl:call-template name="insertVariable">
+                <xsl:with-param name="theVariableID" select="'Danger'"/>
+              </xsl:call-template>
+            </fo:inline>
+          </xsl:when>
+          <xsl:when test="@type='warning'">
+            <fo:inline xsl:use-attribute-sets="note__label__danger">
+              <xsl:call-template name="insertVariable">
+                <xsl:with-param name="theVariableID" select="'Warning'"/>
+              </xsl:call-template>
+            </fo:inline>
+          </xsl:when>
+          <xsl:when test="@type='other'">
+            <fo:inline xsl:use-attribute-sets="note__label__other">
+              <xsl:choose>
+                <xsl:when test="@othertype">
+                  <xsl:value-of select="@othertype"/>
+                </xsl:when>
+                <xsl:otherwise>
+                  <xsl:text>[</xsl:text>
+                  <xsl:value-of select="@type"/>
+                  <xsl:text>]</xsl:text>
+                </xsl:otherwise>
+              </xsl:choose>
+            </fo:inline>
+          </xsl:when>
+        </xsl:choose>
+        <xsl:call-template name="insertVariable">
+          <xsl:with-param name="theVariableID" select="'#note-separator'"/>
+        </xsl:call-template>
+      </fo:inline>
+      <xsl:text>  </xsl:text>
+      <xsl:apply-templates/>
+    </fo:block>
   </xsl:template>
 
   <!-- Use the shortdesc generated in the map, rather than re-doing it -->

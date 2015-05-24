@@ -35,6 +35,25 @@
     <xsl:attribute name="padding-before">4pt</xsl:attribute>
     <xsl:attribute name="margin-bottom">10pt</xsl:attribute>
   </xsl:attribute-set>
+
+
+  <xsl:attribute-set name="note" use-attribute-sets="common.block">
+    <xsl:attribute name="margin-left">
+      <xsl:call-template name="getNoteMargin"/>
+    </xsl:attribute>
+    <xsl:attribute name="margin-right">
+      <xsl:call-template name="getNoteMargin"/>
+    </xsl:attribute>
+  </xsl:attribute-set>
+  <xsl:template name="getNoteMargin">
+    <xsl:choose>
+      <xsl:when
+        test="ancestor::*[contains(@class, ' topic/table ') or contains(@class, ' topic/simpletable ')]"
+        >4pt</xsl:when>
+      <xsl:otherwise>8pt</xsl:otherwise>
+    </xsl:choose>
+  </xsl:template>
+
   <xsl:attribute-set name="oasis-h2">
     <xsl:attribute name="font-size">18pt</xsl:attribute>
     <!-- Tagsmiths: Added bold -29oct13 -->
@@ -120,7 +139,21 @@
     
     <xsl:attribute-set name="codeph">
         <xsl:attribute name="font-style">normal</xsl:attribute>
-    </xsl:attribute-set>
+    <xsl:attribute name="font-family">
+      <xsl:choose>
+        <xsl:when test="ancestor-or-self::*[contains(@class, ' topic/title ')]">inherit</xsl:when>
+        <xsl:otherwise>monospace</xsl:otherwise>
+      </xsl:choose>
+    </xsl:attribute>
+    <xsl:attribute name="font-size">
+      <xsl:choose>
+        <xsl:when test="ancestor-or-self::*[contains(@class, ' topic/title ')]">inherit</xsl:when>
+        <xsl:otherwise>
+          <xsl:value-of select="$default-font-size"/>
+        </xsl:otherwise>
+      </xsl:choose>
+    </xsl:attribute>
+  </xsl:attribute-set>
     
     <xsl:attribute-set name="cmd">
         <xsl:attribute name="keep-with-next">5</xsl:attribute>
@@ -155,10 +188,10 @@
         <xsl:attribute name="color">black</xsl:attribute>
         <xsl:attribute name="font-family">Arial</xsl:attribute>
         <xsl:attribute name="font-size">10pt</xsl:attribute>
-        <xsl:attribute name="line-height">12pt</xsl:attribute>
+        <xsl:attribute name="line-height">13pt</xsl:attribute>
         <xsl:attribute name="margin-left">0pt</xsl:attribute>
         <xsl:attribute name="margin-right">0pt</xsl:attribute> 
-        <xsl:attribute name="padding">5pt</xsl:attribute>
+        <xsl:attribute name="padding">0pt</xsl:attribute>
         <xsl:attribute name="space-before">0.6em</xsl:attribute>
     </xsl:attribute-set>
     
@@ -168,15 +201,17 @@
         <xsl:attribute name="line-height">80%</xsl:attribute>
     </xsl:attribute-set>
     
-    <xsl:attribute-set name="example.title">
-        <xsl:attribute name="color">black</xsl:attribute>
-        <xsl:attribute name="font-family">Sans</xsl:attribute>
-        <xsl:attribute name="font-size">10pt</xsl:attribute>
-        <xsl:attribute name="font-style">normal</xsl:attribute>
-        <xsl:attribute name="font-weight">bold</xsl:attribute>
-        <xsl:attribute name="keep-with-next.within-column">always</xsl:attribute>
-        <xsl:attribute name="space-after.optimum">5pt</xsl:attribute>
-    </xsl:attribute-set>
+    <xsl:attribute-set name="example.title" use-attribute-sets="section.title">
+    <!--
+    <xsl:attribute name="color">black</xsl:attribute>
+    <xsl:attribute name="font-family">Sans</xsl:attribute>
+    <xsl:attribute name="font-size">10pt</xsl:attribute>
+    <xsl:attribute name="font-style">normal</xsl:attribute>
+    <xsl:attribute name="font-weight">bold</xsl:attribute>
+    <xsl:attribute name="keep-with-next.within-column">always</xsl:attribute>
+    <xsl:attribute name="space-after.optimum">5pt</xsl:attribute>
+    -->
+  </xsl:attribute-set>
     
     <xsl:attribute-set name="fig.title">
         <xsl:attribute name="font-family">Sans</xsl:attribute>
@@ -211,10 +246,35 @@
         <xsl:attribute name="text-indent">0em</xsl:attribute>
     </xsl:attribute-set>  
     
-    <xsl:attribute-set name="section.title">
-        <xsl:attribute name="font-family">Sans</xsl:attribute>
+    <xsl:attribute-set name="pre" use-attribute-sets="base-font common.block">
+    <xsl:attribute name="white-space-treatment">preserve</xsl:attribute>
+    <xsl:attribute name="white-space-collapse">false</xsl:attribute>
+    <xsl:attribute name="linefeed-treatment">preserve</xsl:attribute>
+    <xsl:attribute name="wrap-option">wrap</xsl:attribute>
+    <xsl:attribute name="background-color">#f0f0f0</xsl:attribute>
+    <xsl:attribute name="font-family">
+      <xsl:choose>
+        <xsl:when test="ancestor-or-self::*[contains(@class, ' topic/title ')]">inherit</xsl:when>
+        <xsl:otherwise>monospace</xsl:otherwise>
+      </xsl:choose>
+    </xsl:attribute>
+    <xsl:attribute name="font-size">
+      <xsl:choose>
+        <xsl:when test="ancestor-or-self::*[contains(@class, ' topic/title ')]">inherit</xsl:when>
+        <xsl:otherwise>
+          <xsl:value-of select="$default-font-size"/>
+        </xsl:otherwise>
+      </xsl:choose>
+    </xsl:attribute>
+    <xsl:attribute name="line-height">106%</xsl:attribute>
+  </xsl:attribute-set>
+
+
+  <xsl:attribute-set name="section.title">
+        <xsl:attribute name="color">#66116D</xsl:attribute>
+    <xsl:attribute name="font-family">Sans</xsl:attribute>
         <xsl:attribute name="font-size">10pt</xsl:attribute>
-        <xsl:attribute name="font-style">italic</xsl:attribute>
+        <xsl:attribute name="font-style">normal</xsl:attribute>
         <xsl:attribute name="font-weight">bold</xsl:attribute>
         <xsl:attribute name="keep-with-next.within-column">always</xsl:attribute>
         <xsl:attribute name="margin-top">10pt</xsl:attribute>
@@ -235,7 +295,15 @@
     </xsl:attribute-set> 
 
     <!-- Eberlein: Is this necessary? -->
-    <xsl:attribute-set name="topic">
+    <xsl:attribute-set name="term">
+    <xsl:attribute name="border-left-width">0pt</xsl:attribute>
+    <xsl:attribute name="border-right-width">0pt</xsl:attribute>
+    <xsl:attribute name="font-weight">bold</xsl:attribute>
+    <xsl:attribute name="font-style">normal</xsl:attribute>
+  </xsl:attribute-set>
+
+  <!-- Eberlein: Is this necessary? -->
+  <xsl:attribute-set name="topic">
         <xsl:attribute name="font-size">8pt</xsl:attribute>
     </xsl:attribute-set>
         
