@@ -31,13 +31,26 @@
         </a>
         <xsl:text>.</xsl:text>
       </p>
-      <p>
-        <xsl:choose>
-          <xsl:when test="/*/*[@outputclass='specificationTitles']/*[@outputclass='specificationFooterTitle']">
-            <xsl:apply-templates select="/*/*[@outputclass='specificationTitles']/*[@outputclass='specificationFooterTitle']"/>
+      <table class="footer-table">
+        <colgroup>
+          <col width="25%"/>
+          <col width="55%"/>
+          <col width="20%"/>
+        </colgroup>
+        <tr>
+        <td class="footer-left">
+            <xsl:choose>
+          <xsl:when
+                test="/*/*[@outputclass = 'specificationTitles']/*[@outputclass = 'specificationFooterTitle']">
+            <xsl:apply-templates
+                  select="/*/*[@outputclass = 'specificationTitles']/*[@outputclass = 'specificationFooterTitle']"
+                />
           </xsl:when>
-          <xsl:when test="/*/*[@outputclass='specificationTitles']/*[@outputclass='specificationShorttitle']">
-            <xsl:apply-templates select="/*/*[@outputclass='specificationTitles']/*[@outputclass='specificationShorttitle']"/>
+          <xsl:when
+                test="/*/*[@outputclass = 'specificationTitles']/*[@outputclass = 'specificationShorttitle']">
+            <xsl:apply-templates
+                  select="/*/*[@outputclass = 'specificationTitles']/*[@outputclass = 'specificationShorttitle']"
+                />
           </xsl:when>
           <xsl:otherwise>
             <xsl:apply-templates select="/*/*[@outputclass='specificationTitles']/*[@outputclass='specificationTitle']"/>
@@ -45,9 +58,8 @@
         </xsl:choose>
         <xsl:text> -- </xsl:text>
         <xsl:apply-templates select="/*/*[@outputclass='specificationTitles']/*[@outputclass='specificationLevel']"/>
-        <xsl:text>, </xsl:text>
-        <xsl:apply-templates select="/*/*[@outputclass='specificationTitles']/*[@outputclass='specificationApproved']"/>
-        <br />
+        </td>
+        <td class="footer-center">
         <xsl:text>
 Copyright © OASIS Open </xsl:text>
         <xsl:apply-templates select="/*/*[contains(@class,' bookmap/bookmeta ')]
@@ -65,7 +77,15 @@ Copyright © OASIS Open </xsl:text>
                                          /*[contains(@class,' bookmap/year ')]"/>
         </xsl:if>
         <xsl:text>. All Rights Reserved.</xsl:text>
-      </p>
+      </td>
+          <td class="footer-right">
+            <xsl:apply-templates
+              select="/*/*[@outputclass = 'specificationTitles']/*[@outputclass = 'specificationApproved']"
+            />
+          </td>
+        </tr>
+    </table>
+
     </div>
   </xsl:template>
 
