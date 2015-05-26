@@ -1,11 +1,11 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE concept PUBLIC "-//OASIS//DTD DITA Concept//EN" "concept.dtd">
-<concept id="concept_bb1_f11_wq">
+<concept id="conref-compatibility-constraints">
   <title>Conref compatibility with constraints</title>
   <shortdesc>To determine compatibility between two document instances, a conref processor checks
     the <xmlatt>domains</xmlatt> attribute to confirm whether the referencing document has a
-    superset of the vocabulary modules in the referenced document. If the two document instances
-    each are constrained, the conref processor checks to confirm the compatibility of the
+    superset of the vocabulary modules in the referenced document. If one or both of the document
+    instances are constrained, the conref processor checks to confirm the compatibility of the
     constraints.</shortdesc>
   <prolog>
     <metadata>
@@ -18,25 +18,27 @@
     </metadata>
   </prolog>
   <conbody>
-    <!--<p>To determine compatibility between two document instances, a conref processor can check the <xmlatt>domains</xmlatt> attribute to confirm the following:</p><ul><li>The referencing document has a superset of the vocabulary modules in the referenced document.</li><li></li></ul>-->
-    <draft-comment author="Kristen Eberlein" time="29 January 2015">
-      <p>The 1.2 topic also contained the following text (applicable to conref push): "For each
-        vocabulary module in the referenced document, the referencing document qualifies the common
-        module with a subset of the constraints in the referenced document." Might need to rephrase
-        and put it back into the content.</p>
-    </draft-comment>
     <p>Conref processors take into account whether constraints are specified as strong. For strong
       constraints, the following rules apply:</p>
     <dl>
       <dlentry>
         <dt>Conref pull</dt>
-        <dd>The document type that contains the referencing element must be less (or equally)
-          constrained than the document type that contains the referenced element.</dd>
+        <!--The document type that contains the referencing element must be less (or equally) constrained than the document type that contains the referenced element.-->
+        <dd>For each vocabulary module used by both document types, the module in the document type
+          that contains the referencing element must be less (or equally) constrained than the same
+          module in the document type that contains the referenced element. <ph
+            otherprops="examples">For example, if each document type uses the highlighting domain
+            module, that module must be less (or equally) constrained in the document type that
+            contains the referencing element.</ph></dd>
       </dlentry>
       <dlentry>
         <dt>Conref push</dt>
-        <dd>The document type that contains the referencing element must be more (or equally)
-          constrained than the document type that contains the referenced element.</dd>
+        <dd>For each vocabulary module used by both document types, the module in the document type
+          that contains the referencing element must be more (or equally) constrained than the same
+          module in the document type that contains the referenced element. <ph
+            otherprops="examples">For example, if each document type uses the highlighting domain
+            module, that module must be more (or equally) constrained in the document type that
+            contains the referencing element.</ph></dd>
       </dlentry>
     </dl>
     <example id="example-pull">
@@ -46,10 +48,10 @@
           <b>not</b> configured to treat all constraints as strong constraints.</p>
       <simpletable rev="targeted-review" relcolwidth="3* 3* 1* 2*">
         <sthead>
-          <stentry>Values of @domains attribute on document type that contains the referencing
-            element</stentry>
-          <stentry>Values of @domains attribute on document type that contains the referenced
-            element</stentry>
+          <stentry>Values of <xmlatt>domains</xmlatt> attribute in document type that contains the
+            referencing element</stentry>
+          <stentry>Values of <xmlatt>domains</xmlatt> attribute in document type that contains the
+            referenced element</stentry>
           <stentry>Resolution</stentry>
           <stentry>Comments</stentry>
         </sthead>
@@ -75,22 +77,24 @@
             referencing topic, this is a weak constraint and so permitted.</stentry>
         </strow>
         <strow>
-          <stentry><codeph>(topic task) (topic hi-d basicHighlightingDomain-c)</codeph></stentry>
-          <stentry><codeph>(topic simpleSection-c) (topic task simpleStep-c)</codeph></stentry>
+          <stentry><codeph>(topic task) (topic hi-d) (topic hi-d
+            basicHighlightingDomain-c)</codeph></stentry>
+          <stentry><codeph>(topic simpleSection-c) (topic task) (topic task
+            simpleStep-c)</codeph></stentry>
           <stentry>Allowed </stentry>
           <stentry>The referenced topic has a subset of the vocabulary modules that are integrated
             into the document type shell for the referencing topic. Both document types integrate
-            constraints, but the referencing topic is less constrained than the referenced
-            topic.</stentry>
+            constraints, but for modules used in both document types, the referencing topic is less
+            constrained than the referenced topic.</stentry>
         </strow>
         <strow>
           <stentry><codeph>(topic hi-d) (topic simpleSection-c) s(topic
             simpleP-c)</codeph></stentry>
-          <stentry><codeph>(topic simpleSection-c)(topic task) (topic hi-d
+          <stentry><codeph>(topic simpleSection-c) (topic task) (topic hi-d) (topic hi-d
               basicHighlightingDomain-c)</codeph></stentry>
           <stentry>Prevented</stentry>
-          <stentry>The referencing document has more constraints than the referencing document,
-            including a strong constraint applied to the <xmlelement>p</xmlelement>
+          <stentry>The referencing document has constraints that are not present in the referenced
+            document, including a strong constraint applied to the <xmlelement>p</xmlelement>
             element.</stentry>
         </strow>
       </simpletable>
@@ -102,8 +106,10 @@
           <b>not</b> been configured to treat all constraints as strong constraints.</p>
       <simpletable rev="targeted-review" relcolwidth="3* 3* 1* 2*">
         <sthead>
-          <stentry>Values of @domains attribute on referencing element</stentry>
-          <stentry>Values of @domains attribute on referenced element</stentry>
+          <stentry>Values of <xmlatt>domains</xmlatt> attribute in document type that contains the
+            referencing element</stentry>
+          <stentry>Values of <xmlatt>domains</xmlatt> attribute in document type that contains the
+            referenced element</stentry>
           <stentry>Resolution</stentry>
           <stentry>Comments</stentry>
         </sthead>
@@ -129,23 +135,25 @@
             referenced topic.</stentry>
         </strow>
         <strow>
-          <stentry><codeph>(topic task) (topic hi-d basicHighlightingDomain-c)</codeph></stentry>
-          <stentry><codeph>(topic simpleSection-c) (topic task simpleStep-c)</codeph></stentry>
+          <stentry><codeph>(topic task) (topic hi-d) (topic hi-d
+            basicHighlightingDomain-c)</codeph></stentry>
+          <stentry><codeph>(topic simpleSection-c) (topic task) (topic task
+            simpleStep-c)</codeph></stentry>
           <stentry>Allowed </stentry>
           <stentry>The referenced topic has a subset of the vocabulary modules that are integrated
-            into the document type shell for the referencing topic. Both document types integrate
-            constraints, but the referencing topic is less constrained than the referenced
-            topic.</stentry>
+            into the document type shell for the referencing topic. For modules used in both
+            document types, the referenced topic is more constrained than the referencing topic, but
+            this is a weak constraint and so permitted.</stentry>
         </strow>
         <strow>
+          <stentry><codeph>(topic simpleSection-c) (topic task) (topic hi-d) (topic hi-d
+              basicHighlightingDomain-c)</codeph></stentry>
           <stentry><codeph>(topic hi-d) (topic simpleSection-c) s(topic
             simpleP-c)</codeph></stentry>
-          <stentry><codeph>(topic simpleSection-c)(topic task) (topic hi-d
-              basicHighlightingDomain-c)</codeph></stentry>
           <stentry>Prevented</stentry>
-          <stentry>The referenced document has more constraints than the referencing document,
-            including a strong constraint applied to the <xmlelement>p</xmlelement>
-            element.</stentry>
+          <stentry>For the common topic module, the referenced document has more constraints than
+            the referencing document, including a strong constraint applied to the
+              <xmlelement>p</xmlelement> element.</stentry>
         </strow>
       </simpletable>
     </example>
