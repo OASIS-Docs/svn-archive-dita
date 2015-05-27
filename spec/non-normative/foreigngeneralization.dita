@@ -2,28 +2,27 @@
 <!DOCTYPE concept PUBLIC "-//OASIS//DTD DITA Concept//EN" "concept.dtd">
 <concept id="foreigngeneralization" xml:lang="en-us">
   <title>Considerations for generalizing <xmlelement>foreign</xmlelement> elements</title>
-  <shortdesc>Generalization of a DITA element employs the value of its <xmlatt>class</xmlatt>
-    attribute. The content of a <xmlelement>foreign</xmlelement> element, or of a specialization of
-    the <xmlelement>foreign</xmlelement> element, cannot be generalized because there are no DITA
-    elements in it, and therefore no <xmlatt>class</xmlatt> attributes. The non-DITA contents can
-    only be processed by appropriate non-DITA means.</shortdesc>
+  <shortdesc>The <xmlelement>foreign</xmlelement> element can contain a mixture of DITA and non-DITA
+    content. Non-DITA content that is contained within a <xmlelement>foreign</xmlelement> element
+    cannot be generalized. However, the <xmlelement>foreign</xmlelement> element itself, as well as
+    any DITA elements that it contains, can be generalized using normal rules.</shortdesc>
   <conbody>
+    <p>If a <xmlelement>foreign</xmlelement> element contains non-DITA content, the non-DITA content
+      can be exported to a separate file and replaced in-line with an
+        <xmlelement>object</xmlelement> element. The <xmlatt>data</xmlatt> attribute of the
+        <xmlelement>object</xmlelement> element would reference the generated file, and the
+        <xmlatt>type</xmlatt> attribute of the <xmlelement>object</xmlelement> element would be set
+      to the value "DITA-foreign".</p>
     <section id="section_318E527E9A464F2AA3B2E154E7D3F2D4">
-      <p>Only the specialization of the <xmlelement>foreign</xmlelement> element can be generalized with normal
-        rules. </p>
-      <p>Its contents would be exported to a separate file and replaced in-line with an
-          <xmlelement>object</xmlelement> element. The <xmlatt>data</xmlatt> attribute of the
-          <xmlelement>object</xmlelement> element would point to the generated file, and the
-          <xmlatt>type</xmlatt> attribute of the <xmlelement>object</xmlelement> element would be
-        set to the value "DITA-foreign".</p>
-      <p>If an <xmlelement>object</xmlelement> element is present within the <xmlelement>foreign</xmlelement> element (or
-        specialization thereof) during generalization, it would not be included with the content
-        that is exported to the separate file. This original object element is used to specify
-        alternate content in publishing systems that cannot display the foreign content. It would
-        not be modified except as the ordinary rules of generalization require it.</p>
-      <p>In the exported file, exported content would be enclosed within a root <xmlelement>foreign</xmlelement>
-        element in order to accommodate the possibility that it may contain several main elements
-        apart from the alternate content. </p>
+      <p>If an <xmlelement>object</xmlelement> element is present within the
+          <xmlelement>foreign</xmlelement> element during generalization, it is not included with
+        the content that is exported to the separate file. This original
+          <xmlelement>object</xmlelement>element is used to specify alternate content in publishing
+        systems that cannot display the foreign content. It would not be modified except as the
+        ordinary rules of generalization require it.</p>
+      <p>In the exported file, exported content would be enclosed within a root
+          <xmlelement>foreign</xmlelement> element in order to accommodate the possibility that it
+        might contain several main elements apart from the alternate content. </p>
       <p>For easy recognition, the name of the exported file would start with
           <q>dita-generalized-</q> , and it is recommended that the file name also contain the topic
         ID, specialization type, and element ID or generated identifier.</p>
