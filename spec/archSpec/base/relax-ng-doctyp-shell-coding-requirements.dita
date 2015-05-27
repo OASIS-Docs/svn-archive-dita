@@ -129,16 +129,19 @@
       <dlentry>
         <dt>ID-defining element overrides</dt>
         <dd>
-          <p>This section declares any element in the document type that uses an <xmlatt>id</xmlatt>
-            attribute with an XML data type of "ID". This is required in order to avoid errors from
-            RELAX NG parsers that would otherwise complain about different types of
-              <xmlatt>id</xmlatt> attributes in the document type. Typically, this section lists
-            only a few elements, such as topic types, but could include specializations that
-            constrain <xmlatt>id</xmlatt> or foreign elements that have attributes with type ID.</p>
+          <p>This section must declare any element in the document type that uses an
+              <xmlatt>id</xmlatt> attribute with an XML data type of "ID". This is required in order
+            to avoid errors from RELAX NG parsers that would otherwise complain about different uses
+            of the <xmlatt>id</xmlatt> attribute. Typically, this section lists only a few elements,
+            such as topic types or the <xmlelement>anchor</xmlelement> element, but could include
+            specializations that constrain <xmlatt>id</xmlatt>. In addition, foreign vocabularies
+            require you to include exclusions for the namespaces used by those domains.</p>
           <p otherprops="examples">For example, this section declares that
               <xmlelement>topic</xmlelement> and <xmlelement>task</xmlelement> use this type of ID,
-            along with any elements in the SVG or MathML
-            namespaces:<codeblock>  &lt;div&gt;
+            along with any elements in the SVG or MathML namespaces. Each of these is excluded from
+            the "any" pattern by placing them within the <xmlelement>except</xmlelement> rule as
+            shown
+            below:<codeblock>  &lt;div&gt;
       &lt;a:documentation&gt; ID-DEFINING-ELEMENT OVERRIDES &lt;/a:documentation&gt;
       &lt;define name="any"&gt;
          &lt;zeroOrMore&gt;
@@ -168,39 +171,7 @@
 </codeblock></p>
         </dd>
       </dlentry>
-      <dlentry>
-        <dt>Override of "any" patterns</dt>
-        <dd>
-          <p>The "any" pattern is used as content for the <xmlelement>foreign</xmlelement>,
-              <xmlelement>unknown</xmlelement> and <xmlelement>required-cleanup</xmlelement>
-            elements. The "any" pattern should accept any element with any content or attributes.
-            The RELAX NG DTD compatibility processing rules require that any elements that match two
-            or more patterns have consistent declarations for all attributes with respect to their
-            ID type. In DITA, <xmlelement>topic</xmlelement>, <xmlelement>map</xmlelement>,
-              <xmlelement>anchor</xmlelement>, and all specializations of those element declare the
-              <xmlatt>id</xmlatt> attribute as an XML ID (datatype "ID"). This requires that shells
-            override the "any" pattern to exclude these element types from the pattern that matches
-            any element name with any attributes and any content, because this pattern will match
-            the <xmlatt>id</xmlatt> attribute without specifying that it is an XML ID, thus
-            resulting in an ID type conflict. These elements should be added explicitly to the
-            choice group that defines the "any" pattern, and this is done by contributing these
-            elements to the "idElements" pattern. The set of element types that have to be reflected
-            in this pattern depends on the set of map or topic types and domains integrated by the
-            shell, but at a minimum, any topic types or map types have to be listed. For maps, the
-              <xmlelement>anchor</xmlelement> element and any specializations of
-              <xmlelement>anchor</xmlelement> have to be listed. In addition, foreign vocabularies
-            intregrated through specializations of <xmlelement>foreign</xmlelement> may also define
-            similar patterns that require the same accommodation (see <xref
-              href="specialization-including-non-dita-content.dita"/>).<draft-comment author="Kristen Eberlein"
-              time="15 February 2014" disposition="open">How do we want to markup a specific
-              pattern? <xmlelement>markupname</xmlelement> element with an
-                <xmlatt>outputclass</xmlatt> value?</draft-comment></p>
-          <p>The pattern "idElements" is defined in the <filepath>commonElementsMod.rng</filepath>
-            module as an empty pattern. Modules that define element types with <xmlatt>id</xmlatt>
-            attributes of type ID then contribute to this pattern (see <xref
-              href="relax-ng-element-type-coding-requirements.dita"/>).</p>
-          <p>The general structure of this pattern
-            is:<codeblock>&lt;div>
+      <!--<dlentry><dt>Override of "any" patterns</dt><dd><p>The "any" pattern is used as content for the <xmlelement>foreign</xmlelement>, <xmlelement>unknown</xmlelement> and <xmlelement>required-cleanup</xmlelement> elements. The "any" pattern should accept any element with any content or attributes. The RELAX NG DTD compatibility processing rules require that any elements that match two or more patterns have consistent declarations for all attributes with respect to their ID type. In DITA, <xmlelement>topic</xmlelement>, <xmlelement>map</xmlelement>, <xmlelement>anchor</xmlelement>, and all specializations of those element declare the <xmlatt>id</xmlatt> attribute as an XML ID (datatype "ID"). This requires that shells override the "any" pattern to exclude these element types from the pattern that matches any element name with any attributes and any content, because this pattern will match the <xmlatt>id</xmlatt> attribute without specifying that it is an XML ID, thus resulting in an ID type conflict. These elements should be added explicitly to the choice group that defines the "any" pattern, and this is done by contributing these elements to the "idElements" pattern. The set of element types that have to be reflected in this pattern depends on the set of map or topic types and domains integrated by the shell, but at a minimum, any topic types or map types have to be listed. For maps, the <xmlelement>anchor</xmlelement> element and any specializations of <xmlelement>anchor</xmlelement> have to be listed. In addition, foreign vocabularies intregrated through specializations of <xmlelement>foreign</xmlelement> may also define similar patterns that require the same accommodation (see <xref href="specialization-including-non-dita-content.dita"/>).<draft-comment author="Kristen Eberlein" time="15 February 2014" disposition="open">How do we want to markup a specific pattern? <xmlelement>markupname</xmlelement> element with an <xmlatt>outputclass</xmlatt> value?</draft-comment></p><p>The pattern "idElements" is defined in the <filepath>commonElementsMod.rng</filepath> module as an empty pattern. Modules that define element types with <xmlatt>id</xmlatt> attributes of type ID then contribute to this pattern (see <xref href="relax-ng-element-type-coding-requirements.dita"/>).</p><p>The general structure of this pattern is:<codeblock>&lt;div>
   &lt;a:documentation>OVERRIDE OF "any" PATTERNS&lt;/a:documentation>
   &lt;define name="any">
     &lt;zeroOrMore>
@@ -223,21 +194,7 @@
       &lt;/choice>
     &lt;/zeroOrMore>
   &lt;/define>
-&lt;/div></codeblock></p>
-          <p>Where the <xmlelement>name</xmlelement> element within the
-              <xmlelement>except</xmlelement> element is repeated for each element type that is used
-            from the document type shell that defines the <xmlatt>id</xmlatt> attribute as type
-            "ID".</p>
-          <draft-comment author="Kristen Eberlein" time="6 April 2014" disposition="open">
-            <p>Comments from review #1: </p>
-            <p>"Eliot Kimber: "We may need to say something about providing for foreign domains,
-              which require you to include excusions for the namespaces used by those domains."</p>
-            <p>Rewrite suggested by Dick Hamilton: "Repeat the <xmlelement>name</xmlelement> element
-              within the <xmlelement>except</xmlelement> for each element type in the document type
-              shell that defines the @id attribute as type "ID".</p>
-          </draft-comment>
-        </dd>
-      </dlentry>
+&lt;/div></codeblock></p><p>Where the <xmlelement>name</xmlelement> element within the <xmlelement>except</xmlelement> element is repeated for each element type that is used from the document type shell that defines the <xmlatt>id</xmlatt> attribute as type "ID".</p><draft-comment author="Kristen Eberlein" time="6 April 2014" disposition="open"><p>Comments from review #1: </p><p>"Eliot Kimber: "We may need to say something about providing for foreign domains, which require you to include excusions for the namespaces used by those domains."</p><p>Rewrite suggested by Dick Hamilton: "Repeat the <xmlelement>name</xmlelement> element within the <xmlelement>except</xmlelement> for each element type in the document type shell that defines the @id attribute as type "ID".</p></draft-comment></dd></dlentry>-->
     </dl>
     <example id="example-shell">
       <title>Example: Document type shell for a topic information type</title>
