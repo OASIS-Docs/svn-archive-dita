@@ -23,10 +23,10 @@
    for relating two element types to say "element type B is a subtype of element type A".
    <!--However, in most documentation-focused XML applications there is often a clear hierarchy of types. For example, in a technical manual, there might be generic sections and more specialized sections, e.g. "Troubleshooting" or "Assembly Procedures". The presentation of the generic and specialized sections might be identical, but the more specialized sections might have more restrictive <ph rev="review-2">content models</ph> or include additional element types relevant only to those section types. While these relationships might be understood by authors and system implementers, the XML standard provides no direct way to express the relationship, to say explicitly "A Troubleshooting section is a generic section and must conform to all requirements of generic sections". --><!--Having created the element type <xmlelement>section</xmlelement> and implemented presentation processing for it and then having later created the element type <xmlelement>troubleshooting</xmlelement>, there is no obvious mechanism for having all <xmlelement>troubleshooting</xmlelement> elements <i>automatically</i> get the processing associated with <xmlelement>section</xmlelement> elements. To get that behavior someone has to explicitly update all processors involved to apply <xmlelement>section</xmlelement> processing to <xmlelement>troubleshooting</xmlelement>.--></p>
   <p>In contrast, the DITA specialization mechanism provides a standard mechanism for defining that
-   an element type or attribute is derived from an ancestor type. This means that processing
-   behaviour that is associated with the ancestor type automatically is inherited from the ancestor
-   type. Additional processing behavior optionally can be associated wtih the specialized descendant
-   type.</p>
+   an element type or attribute is derived from an ancestor type. This means that the semantics and
+   default processing behaviour that is associated with the ancestor type automatically is inherited
+   from the ancestor type. Additional processing behavior optionally can be associated with the
+   specialized descendant type.</p>
   <p otherprops="examples">For example, the <xmlelement>section</xmlelement> element type is part of
    the DITA base or core. It represents an organizational division in a topic. Within the task
    information type (itself a specialization of <xmlelement>topic</xmlelement>), the
@@ -34,6 +34,26 @@
    provide more precise semantics about the type of organizational division that they represent. The
    specialized element types inherit both semantic meaning and default processing from the ancestor
    elements.</p>
+  <p>The are two types of DITA specializations:</p>
+  <dl>
+   <dlentry>
+    <dt>Structural specialization</dt>
+    <dd>Structural specializations are developed from either topic or map. They define structures
+     that often apply across subject areas. For example; concept, task, and reference are
+     specialized from topic, whereas bookmap is specialized from map.</dd>
+   </dlentry>
+   <dlentry>
+    <dt>Domain specialization</dt>
+    <dd>Domain specializations are developed from elements defined with topic or map, or from the
+      <xmlatt>props</xmlatt> or <xmlatt>base</xmlatt> attributes. They define markup for a specific
+     information domain or subject area.</dd>
+   </dlentry>
+  </dl>
+  <p>Each type of specialization module represents an “is a” hierarchy, in object-oriented terms,
+   with each structural type or domain being a subclass of its parent. For example, a specialization
+   of task is still a task, and a specialization of the user interface domain is still part of the
+   user interface domain. A given domain can be used with any map or topic type. In addition,
+   specific structural types might require the use of specific domains.</p>
   <p>Specialization should be used when new structural types or domains are needed. Specialization
    is appropriate in the following circumstances:</p>
   <ul>
