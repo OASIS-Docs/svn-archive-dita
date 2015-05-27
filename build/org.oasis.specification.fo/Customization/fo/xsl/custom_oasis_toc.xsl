@@ -13,6 +13,9 @@
     match="*[(contains(@class, ' topic/topic ')) and not(contains(@class, ' bkinfo/bkinfo '))]"
     mode="toc">
     <xsl:param name="include"/>
+    <xsl:param name="tocMaximumLevel" select="5">
+      <!-- "5" shows n.n.n.n -->
+    </xsl:param>
     <xsl:variable name="topicLevel"
       select="count(ancestor-or-self::*[(contains(@class, ' topic/topic '))])"/>
     <xsl:if test="$topicLevel &lt; $tocMaximumLevel">

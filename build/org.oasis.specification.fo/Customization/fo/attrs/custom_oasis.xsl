@@ -6,7 +6,12 @@
 <!-- s.park: see http://color.shawnolson.net/ for help with deciphering colors -->
     
     <!-- Eberlein: Is this necessary? -->
-    <xsl:variable name="page-margin-top">26mm</xsl:variable>
+    <xsl:variable name="default-inline-monospace-size">11pt</xsl:variable>
+
+  <!-- s.park: see http://color.shawnolson.net/ for help with deciphering colors -->
+
+  <!-- Eberlein: Is this necessary? -->
+  <xsl:variable name="page-margin-top">26mm</xsl:variable>
 
   <!-- s.park: see http://color.shawnolson.net/ for help with deciphering colors -->
 
@@ -137,7 +142,7 @@
         <xsl:attribute name="font-size">8pt</xsl:attribute>
     </xsl:attribute-set>
     
-    <xsl:attribute-set name="codeph">
+    <xsl:attribute-set name="inline_monospace">
         <xsl:attribute name="font-style">normal</xsl:attribute>
     <xsl:attribute name="font-family">
       <xsl:choose>
@@ -149,13 +154,52 @@
       <xsl:choose>
         <xsl:when test="ancestor-or-self::*[contains(@class, ' topic/title ')]">inherit</xsl:when>
         <xsl:otherwise>
-          <xsl:value-of select="$default-font-size"/>
+          <xsl:value-of select="$default-inline-monospace-size"/>
         </xsl:otherwise>
       </xsl:choose>
     </xsl:attribute>
   </xsl:attribute-set>
     
-    <xsl:attribute-set name="cmd">
+    <xsl:attribute-set name="codeph" use-attribute-sets="inline_monospace">
+  </xsl:attribute-set>
+  
+  <xsl:attribute-set name="tt" use-attribute-sets="inline_monospace">
+  </xsl:attribute-set>
+  
+  <xsl:attribute-set name="oper" use-attribute-sets="inline_monospace">
+  </xsl:attribute-set>
+  
+  <xsl:attribute-set name="delim" use-attribute-sets="inline_monospace">
+  </xsl:attribute-set>
+  
+  <xsl:attribute-set name="sep" use-attribute-sets="inline_monospace">
+  </xsl:attribute-set>
+  
+  <xsl:attribute-set name="apiname" use-attribute-sets="inline_monospace">
+  </xsl:attribute-set>
+  
+  <xsl:attribute-set name="kwd" use-attribute-sets="inline_monospace">
+  </xsl:attribute-set>
+  
+  <xsl:attribute-set name="fragref" use-attribute-sets="inline_monospace">
+  </xsl:attribute-set>
+  
+  <xsl:attribute-set name="msgph" use-attribute-sets="inline_monospace">
+  </xsl:attribute-set>
+  
+  <xsl:attribute-set name="cmdname" use-attribute-sets="inline_monospace">
+  </xsl:attribute-set>
+  
+  <xsl:attribute-set name="filepath" use-attribute-sets="inline_monospace">
+  </xsl:attribute-set>
+  
+  <xsl:attribute-set name="userinput" use-attribute-sets="inline_monospace">
+  </xsl:attribute-set>
+  
+  <xsl:attribute-set name="systemoutput" use-attribute-sets="inline_monospace">
+  </xsl:attribute-set>
+
+  <xsl:attribute-set name="cmd">
         <xsl:attribute name="keep-with-next">5</xsl:attribute>
     </xsl:attribute-set>
     
