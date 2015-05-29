@@ -23,86 +23,95 @@
   </metadata>
  </prolog>
  <conbody>
-  <draft-comment author="Kristen Eberlein" time="15 February 2014" disposition="open">The short
-   description is very generic. If this is a unique topic about coding requirements for constraint
-   modules that are implemented using RELAX NG, then the short description should say
-   so.</draft-comment>
-  <section>
-   <title>Structural constraint modules</title>
-   <p>Structural constraint modules have the following requirements:</p>
-   <dl>
-    <dlentry>
-     <dt>File names</dt>
-     <dd>
-      <p conref="../../common/conref_file.dita#reuse_file/see-file-naming-conventions"/>
-      <!--<draft-comment author="Kristen Eberlein" time="24 January 2015"><p>I changed the <term outputclass="RFC-2119" rev="terminology">SHOULD</term> to "should". File naming conventions are best practices; they are not normative. The <varname>qualifier</varname> variable is completely arbitrary and cannot be enforced. I suggest that we move this content to a non-normative appendix.</p></draft-comment>-->
-     </dd>
-    </dlentry>
-    <dlentry>
-     <dt rev="review-2">Contribution to the <xmlatt>domains</xmlatt> attribute</dt>
-     <dd>The contribution to the <xmlatt>domains</xmlatt> attribute <term outputclass="RFC-2119"
-       rev="terminology targeted-review">SHOULD</term> take the following form:<codeblock>(<varname>inheritance-hierarchy</varname> <varname>qualifier</varname><varname>Tagname</varname>-c)</codeblock>where:<ul>
-       <li conref="../../common/conref_file.dita#reuse_file/inheritance-hierarchy-li"/>
-       <li conref="../../common/conref_file.dita#reuse_file/qualifier-li"/>
-       <li conref="../../common/conref_file.dita#reuse_file/Tagname-li"/>
-      </ul></dd>
-     <dd outputclass="example">For example, the following code fragment specifies the contribution
-      to the <xmlatt>domains</xmlatt> attribute as <codeph>(topic task
-      strictTaskbody-c)</codeph>:<codeblock>&lt;moduleDesc>
+  <p conref="../../common/conref_file.dita#reuse_file/rng-domains-documentation"/>
+  <p>Constraint modules are implemented by importing the constraint module into a document type
+   shell in place of the module that the constraint modifies. The constraint module itself imports
+   the base module to be constrained; within the import, the module redefines patterns as needed to
+   implement the constraint.</p>
+  <p otherprops="examples">For example, a constraint module that modifies the
+    <xmlelement>section</xmlelement> element needs to import the base module
+    <filepath>topicMod.rng</filepath>. Within that import, it will constrain the
+    <codeph>section.content</codeph>
+   pattern:<codeblock>&lt;include href="topicMod.rng"&gt;
+  &lt;define name="section.content"&gt;
+    &lt;!-- Define constrained model here -->
+  &lt;/define>
+&lt;/include>
+</codeblock></p>
+  <p otherprops="examples">For a more complete example, see
+    <filepath>strictTaskbodyConstraintMod.rng</filepath>, delivered with the DITA 1.3 grammar
+   files.</p>
+  <p>Because the constraint module imports the module that it modifies, only one constraint module
+   can be used per vocabulary module (otherwise the module being constrained would be imported
+   multiple times). If multiple constraints are combined for a single vocabulary module, they must
+   be implemented in one of the following ways:<ul>
+    <li>The constraints may be combined into a single module. For example, when combining separate
+     constraints for <xmlelement>section</xmlelement> and <xmlelement>shortdesc</xmlelement>, a
+     single module may be defined as
+     follows:<codeblock>&lt;include href="topicMod.rng"&gt;
+  &lt;define name="section.content"&gt;
+    &lt;!-- Constrained model for section -->
+  &lt;/define>
+  &lt;define name="shortdesc.content">
+    &lt;!-- Constrained model for shortdesc -->
+  &lt;/define>
+&lt;/include>
+</codeblock></li>
+    <li>Constraints may be chained so that each constraint imports another, until the final
+     constraint imports the base vocabulary module. For example, when combining separate constraints
+     for <xmlelement>section</xmlelement>, <xmlelement>shortdesc</xmlelement>, and
+      <xmlelement>li</xmlelement> from the base vocabulary, the <xmlelement>section</xmlelement>
+     constraint can import the <xmlelement>shortdesc</xmlelement> constraint, which in turn imports
+     the <xmlelement>li</xmlelement> constraint, which finally imports
+      <filepath>topicMod.rng</filepath>.</li>
+   </ul>
+  </p>
+  <section id="structural-constraint-contribution">
+   <title>Structural constraint modules: contribution to the <xmlatt>domains</xmlatt>
+    attribute</title>
+   <p>The contribution to the <xmlatt>domains</xmlatt> attribute <term outputclass="RFC-2119"
+     rev="terminology targeted-review">SHOULD</term> take the following form:<codeblock>(<varname>inheritance-hierarchy</varname> <varname>qualifier</varname><varname>Tagname</varname>-c)</codeblock>where:<ul>
+     <li conref="../../common/conref_file.dita#reuse_file/inheritance-hierarchy-li"/>
+     <li conref="../../common/conref_file.dita#reuse_file/qualifier-li"/>
+     <li conref="../../common/conref_file.dita#reuse_file/Tagname-li"/>
+    </ul></p>
+   <p otherprops="examples">For example, the following code fragment specifies the contribution to
+    the <xmlatt>domains</xmlatt> attribute as <codeph>(topic task
+    strictTaskbody-c)</codeph>:<codeblock>&lt;moduleDesc>
   &lt;!-- ... -->
   &lt;moduleMetadata>
     &lt;!-- ... -->  
     &lt;domainsContribution>(topic task strictTaskbody-c)&lt;/domainsContribution>
   &lt;/moduleMetadata>
-&lt;/moduleDesc></codeblock></dd>
-     <dd rev="targeted-review"
-      ><!--<p>The <xmlelement>domainsContribution</xmlelement> element contains the contribution to the <xmlatt>domains</xmlatt> attribute for the constraint module. This contribution is added to the value of the <xmlatt>domains</xmlatt> attribute for document type shells that integrate the constraint module. The element also be used to automate the declaration of the <xmlatt>domains</xmlatt> attribute in document type shells. </p>--></dd>
-     <dd>
-      <p rev="targeted-review" id="indicating-strong-constraint">Optionally, a domains contribution
-       can indicate a strong constraint by preceding the domains contribution with the letter "s".
-       For example, <codeph>"s(topic task strictTaskbody-c)"</codeph> indicates a strong
-       constraint.</p>
-     </dd>
-    </dlentry>
-   </dl>
+&lt;/moduleDesc></codeblock></p>
+   <p rev="targeted-review" id="indicating-strong-constraint">Optionally, a domains contribution can
+    indicate a strong constraint by preceding the domains contribution with the letter "s". For
+    example, <codeph>"s(topic task strictTaskbody-c)"</codeph> indicates a strong constraint.</p>
   </section>
-  <section>
-   <title>Domain constraint modules</title>
+  <section id="domain-constraint-contribution">
+   <title>Domain constraint modules: contribution to the <xmlatt>domains</xmlatt> attribute</title>
    <p>A domain constraint module defines the constraints for exactly one element or attribute domain
-    module. Domain constraint modules have the following requirements:</p>
-   <dl>
-    <dlentry>
-     <dt>File names</dt>
-     <dd>
-      <p conref="../../common/conref_file.dita#reuse_file/see-file-naming-conventions"/>
-     </dd>
-    </dlentry>
-    <dlentry>
-     <dt rev="targeted-review">Contribution to the <xmlatt>domains</xmlatt> attribute</dt>
-     <dd><ph rev="targeted-review">The contribution to the <xmlatt>domains</xmlatt> attribute</ph>
-      <term outputclass="RFC-2119" rev="terminology targeted-review">SHOULD</term> take the
-      following form:<codeblock>(<varname>domain</varname> <varname>qualifier</varname><varname>DomainName</varname>-c)</codeblock>where:<ul>
-       <li><varname>domain</varname> is the short name of the domain to which the constraints apply
-        (for example, hi-d", "pr-d", "mydomain-d", or "deliveryTargetAtt-d"), preceded by the topic
-        or map type specialization hierarchy to which the domain applies (for example, "topic
-        task").</li>
-       <li><varname>qualifier</varname> is a string that is specific to the constraints module and
-        characterizes it, for example, strict" or "required" or "requiredReqconds".</li>
-       <li><varname>DomainName</varname> is the domain name with an initial capital, for example,
-        "Taskreq".</li>
-      </ul></dd>
-     <dd outputclass="example">The following code fragment illustrates the domains contribution for
-      a constraint module <ph rev="targeted-review">that restricts the task requirements
-       domain:</ph><codeblock>&lt;moduleDesc>
+    module. For domain constraint modules, <ph rev="targeted-review">he contribution to the
+      <xmlatt>domains</xmlatt> attribute</ph> takes the following form:<codeblock>(<varname>domain</varname> <varname>qualifier</varname><varname>DomainName</varname>-c)</codeblock>where:<ul>
+     <li><varname>domain</varname> is the short name of the domain to which the constraints apply
+      (for example, hi-d", "pr-d", "mydomain-d", or "deliveryTargetAtt-d"), preceded by the topic or
+      map type specialization hierarchy to which the domain applies (for example, "topic
+      task").</li>
+     <li><varname>qualifier</varname> is a string that is specific to the constraints module and
+      characterizes it, for example, strict" or "required" or "requiredReqconds".</li>
+     <li><varname>DomainName</varname> is the domain name with an initial capital, for example,
+      "Taskreq".</li>
+    </ul>
+   </p>
+   <p otherprops="examples">The following code fragment illustrates the domains contribution for a
+    constraint module <ph rev="targeted-review">that restricts the task requirements
+    domain:</ph><codeblock>&lt;moduleDesc>
   &lt;!-- ... -->
   &lt;moduleMetadata>
     &lt;!-- ... -->   
     &lt;domainsContribution>(topic task taskreq-d requiredReqcondsTaskreq-c)&lt;/domainsContribution>
   &lt;/moduleMetadata>
-&lt;/moduleDesc></codeblock></dd>
-     <!--<dd rev="targeted-review"><p>The <xmlelement>domainsContribution</xmlelement> element contains the contribution to the <xmlatt>domains</xmlatt> attribute for the constraint module. This contribution is added to the value of the <xmlatt>domains</xmlatt> attribute for document type shells that integrate the constraint module. The element also be used to automate the declaration of the <xmlatt>domains</xmlatt> attribute in document type shells. </p></dd>-->
-    </dlentry>
-   </dl>
+&lt;/moduleDesc></codeblock></p>
   </section>
   <section rev="review-2">
    <title>Integrating constraint modules into document type shells </title>
