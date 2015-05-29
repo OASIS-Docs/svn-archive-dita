@@ -3,28 +3,31 @@
 <concept id="relax-ng-structural-module-coding-requirements">
  <title>RELAX NG: Coding requirements for structural modules</title>
  <shortdesc>A structural vocabulary module defines a new topic or map type as a specialization of a
-  base topic or map type.
-  <!--The purpose is usually to enhance the user's interaction by adapting the topic or map type to its particular purposes.--></shortdesc>
+    base topic or map type.</shortdesc>
  <conbody>
-  <p>A structural type module <term outputclass="RFC-2119" rev="terminology">MUST</term> conform to the following
-   coding requirements in addition to the general coding requirements for modules and the rules
-   defined in <xref href="using-relax-ng.dita"/>.</p>
-  <section>
-   <title>Architecture attributes</title>
-   <p>The topic or map element type <term outputclass="RFC-2119" rev="terminology">MUST</term> declare the
-     <xmlatt>DITAArchVersion</xmlatt> attribute and set its value to "1.3". This attribute gives
-    processors a reliable way to check the architecture version. In addition, because the
-     <xmlatt>DITAArchVersion</xmlatt> attribute is in a DITA-defined namespace, it serves as an
-    unambiguous signal that the element is a DITA element. </p>
-   <p>The architectural attributes pattern <term outputclass="RFC-2119" rev="terminology">MUST</term> have the name
-    "arch-atts" and <term outputclass="RFC-2119" rev="terminology">MUST</term> declare the
-     <xmlatt>DITAArchVersion</xmlatt> attribute in the DITA architecture namespace, which is by
-    convention bound to the prefix
-    "ditaarch":<codeblock>&lt;define name="arch-atts">
-  &lt;optional>
-    &lt;attribute name="ditaarch:DITAArchVersion" a:defaultValue="1.3"/>
-  &lt;/optional>
-&lt;/define></codeblock></p>
-  </section>
+  <section id="architectural-attributes">
+      <title>Required topic and map element attributes</title>
+      <p>The topic or map element type must reference the <codeph>arch-atts</codeph> pattern, which
+        defines the <xmlatt>DITAArchVersion</xmlatt> attribute in the DITA architecture namespace,
+        and sets the attribute to the version of DITA in use. In addition, the topic or map element
+        type must reference the <codeph>domains-att</codeph> pattern, which will pull in a
+        definition for the <xmlatt>domains</xmlatt> attribute. These attributes give processors a
+        reliable way to check the architecture version and list of available domains.</p>
+      <p otherprops="examples" outputclass="example">For example, the following definition
+        references the <codeph>arch-atts</codeph> and <codeph>domains-att</codeph> patterns as part
+        of the definition for the <xmlelement>concept</xmlelement>
+        element.<codeblock>&lt;div&gt;
+  &lt;a:documentation&gt; LONG NAME: Concept &lt;/a:documentation&gt;
+  &lt;!-- ... -->
+  &lt;define name="concept.attlist" combine="interleave"&gt;
+    &lt;ref name="concept.attributes"/&gt;
+    &lt;ref name="arch-atts"/&gt;
+    &lt;ref name="domains-att"/&gt;
+  &lt;/define&gt;
+  &lt;!-- ... -->
+&lt;/div>
+</codeblock></p>
+    </section>
+    <section/>
  </conbody>
 </concept>
