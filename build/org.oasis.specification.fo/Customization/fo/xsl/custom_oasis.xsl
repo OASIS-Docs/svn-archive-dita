@@ -12,6 +12,10 @@
 
   <!-- BASIC avoids pushing the chapter and appendix topics to the right
        half of the page and creating a mini-toc. -->
+  <xsl:import href="xml-d2fo.xsl"/>
+
+  <!-- BASIC avoids pushing the chapter and appendix topics to the right
+       half of the page and creating a mini-toc. -->
   <xsl:param name="chapterLayout">BASIC</xsl:param>
   <!-- Include reltable based links and hard-coded links, but not family links. -->
   <xsl:param name="includeRelatedLinks">nofamily</xsl:param>
@@ -22,54 +26,67 @@
   <xsl:include href="custom_oasis_toc.xsl"/>
   <!-- The following variables store content captured in the oasis cover topic in data elements. 
        The variable names correspond to the type attributes of the data elements in the oasis cover topic. -->
+  <xsl:variable name="table.rowsep-default" select="'1'"/>
+  <!-- XML Exchange Table Model Document Type Definition default is 1 -->
+  <xsl:variable name="table.colsep-default" select="'1'"/>
+
+  <!-- The following variables store content captured in the oasis cover topic in data elements. 
+       The variable names correspond to the type attributes of the data elements in the oasis cover topic. -->
   <xsl:variable name="hwDocumentTitle">
     <xsl:value-of
-      select="/*[contains(@class,' bookmap/bookmap ')]/*
-                          /*[contains(@class,' bookmap/booktitle ')]/*[contains(@class,' bookmap/mainbooktitle ')]"
+      select="
+        /*[contains(@class, ' bookmap/bookmap ')]/*
+        /*[contains(@class, ' bookmap/booktitle ')]/*[contains(@class, ' bookmap/mainbooktitle ')]"
     />
   </xsl:variable>
   <xsl:variable name="short-title">
     <xsl:value-of
-      select="/*[contains(@class,' bookmap/bookmap ')]/*
-              /*[contains(@class,' bookmap/booktitle ')]
-              /*[contains(@class,' bookmap/booktitlealt ')][@outputclass='specificationShorttitle']"
+      select="
+        /*[contains(@class, ' bookmap/bookmap ')]/*
+        /*[contains(@class, ' bookmap/booktitle ')]
+        /*[contains(@class, ' bookmap/booktitlealt ')][@outputclass = 'specificationShorttitle']"
     />
   </xsl:variable>
   <xsl:variable name="tc-shortname">
     <xsl:value-of
-      select="/*[contains(@class,' bookmap/bookmap ')]/*
-              /*[contains(@class,' bookmap/bookmeta ')]
-              /*[contains(@class,' topic/data ')][@outputclass='tcShortName']"
+      select="
+        /*[contains(@class, ' bookmap/bookmap ')]/*
+        /*[contains(@class, ' bookmap/bookmeta ')]
+        /*[contains(@class, ' topic/data ')][@outputclass = 'tcShortName']"
     />
   </xsl:variable>
   <xsl:variable name="copyright-year">
     <xsl:value-of
-      select="/*[contains(@class,' bookmap/bookmap ')]/*
-                          /*[contains(@class,' bookmap/bookmeta ')]
-                          /*[contains(@class,' bookmap/bookrights ')]
-                          /*[contains(@class,' bookmap/copyrfirst ')]
-                          /*[contains(@class,' bookmap/year ')]"/>
+      select="
+        /*[contains(@class, ' bookmap/bookmap ')]/*
+        /*[contains(@class, ' bookmap/bookmeta ')]
+        /*[contains(@class, ' bookmap/bookrights ')]
+        /*[contains(@class, ' bookmap/copyrfirst ')]
+        /*[contains(@class, ' bookmap/year ')]"/>
     <xsl:if
-      test="/*[contains(@class,' bookmap/bookmap ')]/*/*[contains(@class,' bookmap/bookmeta ')]
-                          /*[contains(@class,' bookmap/bookrights ')]/*[contains(@class,' bookmap/copyrfirst ')]/*[contains(@class,' bookmap/year ')]
-                  and
-                  /*[contains(@class,' bookmap/bookmap ')]/*/*[contains(@class,' bookmap/bookmeta ')]
-                          /*[contains(@class,' bookmap/bookrights ')]/*[contains(@class,' bookmap/copyrlast ')]/*[contains(@class,' bookmap/year ')]">
+      test="
+        /*[contains(@class, ' bookmap/bookmap ')]/*/*[contains(@class, ' bookmap/bookmeta ')]
+        /*[contains(@class, ' bookmap/bookrights ')]/*[contains(@class, ' bookmap/copyrfirst ')]/*[contains(@class, ' bookmap/year ')]
+        and
+        /*[contains(@class, ' bookmap/bookmap ')]/*/*[contains(@class, ' bookmap/bookmeta ')]
+        /*[contains(@class, ' bookmap/bookrights ')]/*[contains(@class, ' bookmap/copyrlast ')]/*[contains(@class, ' bookmap/year ')]">
       <xsl:text>, </xsl:text>
     </xsl:if>
     <xsl:value-of
-      select="/*[contains(@class,' bookmap/bookmap ')]/*
-                          /*[contains(@class,' bookmap/bookmeta ')]
-                          /*[contains(@class,' bookmap/bookrights ')]
-                          /*[contains(@class,' bookmap/copyrlast ')]
-                          /*[contains(@class,' bookmap/year ')]"
+      select="
+        /*[contains(@class, ' bookmap/bookmap ')]/*
+        /*[contains(@class, ' bookmap/bookmeta ')]
+        /*[contains(@class, ' bookmap/bookrights ')]
+        /*[contains(@class, ' bookmap/copyrlast ')]
+        /*[contains(@class, ' bookmap/year ')]"
     />
   </xsl:variable>
   <xsl:variable name="oasis-date">
     <xsl:value-of
-      select="/*[contains(@class,' bookmap/bookmap ')]/*
-              /*[contains(@class,' bookmap/booktitle ')]
-              /*[contains(@class,' bookmap/booktitlealt ')][@outputclass='specificationApproved']"
+      select="
+        /*[contains(@class, ' bookmap/bookmap ')]/*
+        /*[contains(@class, ' bookmap/booktitle ')]
+        /*[contains(@class, ' bookmap/booktitlealt ')][@outputclass = 'specificationApproved']"
     />
   </xsl:variable>
 
@@ -77,12 +94,13 @@
        to adjust its chapter count. -29oct13 -->
   <xsl:variable name="ditaversion">
     <xsl:value-of
-      select="/*[contains(@class,' bookmap/bookmap ')]/*
-              /*[contains(@class,' bookmap/bookmeta ')]
-              /*[contains(@class,' topic/prodinfo ')]
-              /*[contains(@class,' topic/vrmlist ')]
-              /*[contains(@class,' topic/vrm ')]
-              /@version"
+      select="
+        /*[contains(@class, ' bookmap/bookmap ')]/*
+        /*[contains(@class, ' bookmap/bookmeta ')]
+        /*[contains(@class, ' topic/prodinfo ')]
+        /*[contains(@class, ' topic/vrmlist ')]
+        /*[contains(@class, ' topic/vrm ')]
+        /@version"
     />
   </xsl:variable>
   
@@ -94,10 +112,11 @@
        to adjust its chapter count. -29oct13 -->
   <xsl:variable name="numberOfNoticeTopics">
     <xsl:value-of
-      select="count(/*[contains(@class,' bookmap/bookmap ')]/*
-     /*[contains(@class,' bookmap/frontmatter ')]
-     /*[contains(@class,' bookmap/notices ')]
-     /*)"
+      select="
+        count(/*[contains(@class, ' bookmap/bookmap ')]/*
+        /*[contains(@class, ' bookmap/frontmatter ')]
+        /*[contains(@class, ' bookmap/notices ')]
+        /*)"
     />
   </xsl:variable>
 
@@ -126,9 +145,11 @@
   <!-- Tagsmiths: The next several templates with mode="cover" are responsible for outputting
     the cover topic -29oct13 -->
   <xsl:template
-    match="*[contains(@class,' bookmap/bookmap ')]/*[contains(@class,' topic/topic ')][@outputclass='cover']" priority="10"/>
+    match="*[contains(@class, ' bookmap/bookmap ')]/*[contains(@class, ' topic/topic ')][@outputclass = 'cover']"
+    priority="10"/>
   <xsl:template
-    match="*[contains(@class,' bookmap/bookmap ')]/*[contains(@class,' topic/topic ')][@outputclass='notices']" priority="10"/>
+    match="*[contains(@class, ' bookmap/bookmap ')]/*[contains(@class, ' topic/topic ')][@outputclass = 'notices']"
+    priority="10"/>
 
   <!-- Tagsmiths: The next several templates with mode="cover" are responsible for outputting
     the cover topic -29oct13 -->
@@ -183,12 +204,12 @@
   </xsl:template>
 
   <!-- Tagsmiths: Need to override italics on link for cover-page -29oct13 -->
-  <xsl:template match="*[contains(@class,' topic/xref ')]" name="topic.xref">
+  <xsl:template match="*[contains(@class, ' topic/xref ')]" name="topic.xref">
     <fo:inline>
       <xsl:call-template name="commonattributes"/>
     </fo:inline>
     <xsl:variable name="destination" select="opentopic-func:getDestinationId(@href)"/>
-    <xsl:variable name="element" select="key('key_anchor',$destination)[1]"/>
+    <xsl:variable name="element" select="key('key_anchor', $destination)[1]"/>
     <xsl:variable name="referenceTitle">
       <xsl:apply-templates select="." mode="insertReferenceTitle">
         <xsl:with-param name="href" select="@href"/>
@@ -222,8 +243,7 @@
       test="not(@scope = 'external' or @format = 'html') and not($referenceTitle = '') and not($element[contains(@class, ' topic/fn ')])">
       <!-- SourceForge bug 1880097: should not include page number when xref includes author specified text -->
       <!-- Tagsmiths: Suppress page number for xref to dlentry. 28may14 -->
-      <xsl:if test="not(processing-instruction()[name()='ditaot'][.='usertext']) and
-        not(contains($element/@class, ' topic/dlentry '))">
+      <xsl:if test="not(contains($element/@class, ' topic/dlentry '))">
         <xsl:call-template name="insertPageNumberCitation">
           <xsl:with-param name="destination" select="$destination"/>
           <xsl:with-param name="element" select="$element"/>
@@ -255,8 +275,8 @@
       </xsl:when>
       <xsl:otherwise>
         <xsl:choose>
-          <xsl:when test="*[not(contains(@class,' topic/desc '))] | text()">
-            <xsl:apply-templates select="*[not(contains(@class,' topic/desc '))] | text()"/>
+          <xsl:when test="*[not(contains(@class, ' topic/desc '))] | text()">
+            <xsl:apply-templates select="*[not(contains(@class, ' topic/desc '))] | text()"/>
           </xsl:when>
           <xsl:otherwise>
             <xsl:value-of select="@href"/>
@@ -268,9 +288,74 @@
 
   <!-- Tagsmiths override sl for outputclass=no-indent used in cover. Also, fire keep
     rule when sl is in cover. -30oct13 -->
+  <xsl:template name="insertPageNumberCitation">
+    <xsl:param name="isTitleEmpty"/>
+    <xsl:param name="destination"/>
+    <xsl:param name="element"/>
+    
+    <xsl:choose>
+      <xsl:when test="not($element) or ($destination = '')"/>
+      <xsl:when test="$isTitleEmpty">
+        <fo:inline>
+          <xsl:call-template name="insertVariable">
+            <xsl:with-param name="theVariableID" select="'Page'"/>
+            <xsl:with-param name="theParameters">
+              <pagenum>
+                <fo:inline>
+                  <fo:page-number-citation ref-id="{$destination}"/>
+                </fo:inline>
+              </pagenum>
+            </xsl:with-param>
+          </xsl:call-template>
+        </fo:inline>
+      </xsl:when>
+      <xsl:otherwise>
+        <fo:inline xsl:use-attribute-sets="pagenum">
+          <xsl:call-template name="insertVariable">
+            <xsl:with-param name="theVariableID" select="'On the page'"/>
+            <xsl:with-param name="theParameters">
+              <pagenum>
+                <fo:inline>
+                  <fo:page-number-citation ref-id="{$destination}"/>
+                </fo:inline>
+              </pagenum>
+            </xsl:with-param>
+          </xsl:call-template>
+        </fo:inline>
+      </xsl:otherwise>
+    </xsl:choose>
+  </xsl:template>
+
+  <!-- Tagsmiths override p for outputclass=no-space-before used on cover. -30oct13 -->
+  <xsl:template match="*[contains(@class,' topic/xref ')][@type='fn']" priority="2">
+    <xsl:variable name="href-fragment" select="substring-after(@href, '#')"/>
+    <xsl:variable name="footnote-target" select="//*[contains(@class, ' topic/fn ')]
+      [@id = substring-after($href-fragment, '/')]
+      [ancestor::*[contains(@class, ' topic/topic ')]
+      [1]/@id = substring-before($href-fragment, '/')]"/>
+    <xsl:apply-templates select="$footnote-target" mode="footnote-callout"/>
+  </xsl:template>
+  
+  <xsl:template match="*[contains(@class, ' topic/fn ')]" mode="footnote-callout">
+    <fo:inline xsl:use-attribute-sets="fn__callout">
+      <xsl:comment>custom_oasis.xsl: flag1</xsl:comment>
+      <xsl:choose>
+        <xsl:when test="@callout">
+          <xsl:value-of select="@callout"/>
+        </xsl:when>
+        <xsl:otherwise>
+          <xsl:number level="any" count="*[contains(@class,' topic/fn ') and not(@callout)]"/>
+        </xsl:otherwise>
+      </xsl:choose>
+      
+    </fo:inline>
+  </xsl:template>
+
+  <!-- Tagsmiths override sl for outputclass=no-indent used in cover. Also, fire keep
+    rule when sl is in cover. -30oct13 -->
   <xsl:template match="*[contains(@class, ' topic/sl ')]">
     <xsl:choose>
-      <xsl:when test="@outputclass='no-indent'">
+      <xsl:when test="@outputclass = 'no-indent'">
         <fo:list-block xsl:use-attribute-sets="cover_sl">
           <xsl:call-template name="commonattributes"/>
           <xsl:apply-templates/>
@@ -278,7 +363,7 @@
       </xsl:when>
       <xsl:otherwise>
         <fo:list-block xsl:use-attribute-sets="sl">
-          <xsl:if test="ancestor::*[@outputclass='cover']">
+          <xsl:if test="ancestor::*[@outputclass = 'cover']">
             <xsl:attribute name="keep-with-previous.within-page">always</xsl:attribute>
           </xsl:if>
           <xsl:call-template name="commonattributes"/>
@@ -291,8 +376,10 @@
   <!-- Tagsmiths override p for outputclass=no-space-before used on cover. -30oct13 -->
   <xsl:template match="*[contains(@class, ' topic/p ')]">
     <xsl:choose>
-      <xsl:when test="ancestor::*[contains(@class, ' topic/topic ')][@outputclass='cover'] and
-        preceding-sibling::*[contains(@class, ' topic/title ')]">
+      <xsl:when
+        test="
+          ancestor::*[contains(@class, ' topic/topic ')][@outputclass = 'cover'] and
+          preceding-sibling::*[contains(@class, ' topic/title ')]">
         <fo:block xsl:use-attribute-sets="cover_p">
           <xsl:call-template name="commonattributes"/>
           <xsl:apply-templates/>
@@ -332,13 +419,15 @@
     <xsl:variable name="tcPage">
       <xsl:choose>
         <xsl:when
-          test="/*[contains(@class,' bookmap/bookmap ')]/*
-                        /*[contains(@class,' bookmap/bookmeta ')]
-                        /*[contains(@class,' topic/data ')][@outputclass='technicalCommittee']/@href">
+          test="
+            /*[contains(@class, ' bookmap/bookmap ')]/*
+            /*[contains(@class, ' bookmap/bookmeta ')]
+            /*[contains(@class, ' topic/data ')][@outputclass = 'technicalCommittee']/@href">
           <xsl:value-of
-            select="/*[contains(@class,' bookmap/bookmap ')]/*
-                                /*[contains(@class,' bookmap/bookmeta ')]
-                                /*[contains(@class,' topic/data ')][@outputclass='technicalCommittee']/@href"
+            select="
+              /*[contains(@class, ' bookmap/bookmap ')]/*
+              /*[contains(@class, ' bookmap/bookmeta ')]
+              /*[contains(@class, ' topic/data ')][@outputclass = 'technicalCommittee']/@href"
           />
         </xsl:when>
         <xsl:otherwise>http://www.oasis-open.org/committees/<xsl:value-of select="$tc-shortname"
@@ -348,13 +437,15 @@
     <xsl:variable name="tcIpr">
       <xsl:choose>
         <xsl:when
-          test="/*[contains(@class,' bookmap/bookmap ')]/*
-                        /*[contains(@class,' bookmap/bookmeta ')]
-                        /*[contains(@class,' topic/data ')][@outputclass='iprPolicy']/@href">
+          test="
+            /*[contains(@class, ' bookmap/bookmap ')]/*
+            /*[contains(@class, ' bookmap/bookmeta ')]
+            /*[contains(@class, ' topic/data ')][@outputclass = 'iprPolicy']/@href">
           <xsl:value-of
-            select="/*[contains(@class,' bookmap/bookmap ')]/*
-                        /*[contains(@class,' bookmap/bookmeta ')]
-                        /*[contains(@class,' topic/data ')][@outputclass='iprPolicy']/@href"
+            select="
+              /*[contains(@class, ' bookmap/bookmap ')]/*
+              /*[contains(@class, ' bookmap/bookmeta ')]
+              /*[contains(@class, ' topic/data ')][@outputclass = 'iprPolicy']/@href"
           />
         </xsl:when>
         <xsl:otherwise>http://www.oasis-open.org/committees/<xsl:value-of select="$tc-shortname"
@@ -390,29 +481,31 @@
         <!-- committe draft (h2)-->
         <fo:block xsl:use-attribute-sets="cover_category_label oasis-head oasis-h2">
           <xsl:value-of
-            select="/*[contains(@class,' bookmap/bookmap ')]/*
-                    /*[contains(@class,' bookmap/booktitle ')]
-                    /*[contains(@class,' bookmap/booktitlealt ')][@outputclass='specificationLevel']"
+            select="
+              /*[contains(@class, ' bookmap/bookmap ')]/*
+              /*[contains(@class, ' bookmap/booktitle ')]
+              /*[contains(@class, ' bookmap/booktitlealt ')][@outputclass = 'specificationLevel']"
           />
         </fo:block>
         <!-- date (h2)-->
         <fo:block xsl:use-attribute-sets="cover_category_label oasis-head oasis-h2">
           <xsl:value-of
-            select="/*[contains(@class,' bookmap/bookmap ')]/*
-                    /*[contains(@class,' bookmap/booktitle ')]
-                    /*[contains(@class,' bookmap/booktitlealt ')][@outputclass='specificationApproved']"
+            select="
+              /*[contains(@class, ' bookmap/bookmap ')]/*
+              /*[contains(@class, ' bookmap/booktitle ')]
+              /*[contains(@class, ' bookmap/booktitlealt ')][@outputclass = 'specificationApproved']"
           />
         </fo:block>
         <!-- Tagsmiths: Process the cover topic. -29oct13 -->
         <fo:block>
           <xsl:apply-templates
-            select="/*[contains(@class,' bookmap/bookmap ')]/*[contains(@class,' topic/topic ')][@outputclass='cover']"
+            select="/*[contains(@class, ' bookmap/bookmap ')]/*[contains(@class, ' topic/topic ')][@outputclass = 'cover']"
             mode="cover"/>
         </fo:block>
         <!-- Tagsmiths: Process the notices  topic. -29oct13 -->
         <fo:block page-break-before="always">
           <xsl:apply-templates
-            select="/*[contains(@class,' bookmap/bookmap ')]/*[contains(@class,' topic/topic ')][@outputclass='notices']"
+            select="/*[contains(@class, ' bookmap/bookmap ')]/*[contains(@class, ' topic/topic ')][@outputclass = 'notices']"
             mode="notices"/>
         </fo:block>
       </fo:flow>
@@ -638,7 +731,7 @@
     Maximum level to which Topic titles are numbered.
     See "getTitleNumber" template below
   -->
-  <xsl:key name="topicref-ids" match="*[contains(@class,' map/topicref ')][@id]" use="@id"/>
+  <xsl:key name="topicref-ids" match="*[contains(@class, ' map/topicref ')][@id]" use="@id"/>
   <xsl:variable name="topicTitle.numLevel">8</xsl:variable>
   <!-- getTitle template override. See demo\fo\xsl\fo\commons.xsl -->
 
@@ -652,21 +745,23 @@
       <!-- UPDATED BY RDA: Grab the number that was generated during pre-processing;
            ensures a match with XHTML, and avoids repeating the logic. -->
       <xsl:choose>
-        <xsl:when test="not(parent::*[contains(@class,'topic/topic')])">
+        <xsl:when test="not(parent::*[contains(@class, 'topic/topic')])">
           <!-- Not working on a topic title, no number -->
         </xsl:when>
         <xsl:when
-          test="key('topicref-ids',$uniqueid)[1]
-             /*[contains(@class,' map/topicmeta ')]
-             /*[contains(@class,' topic/data ')][@name='topicid']
-             /*[contains(@class,' topic/data ')][@name='number']">
+          test="
+            key('topicref-ids', $uniqueid)[1]
+            /*[contains(@class, ' map/topicmeta ')]
+            /*[contains(@class, ' topic/data ')][@name = 'topicid']
+            /*[contains(@class, ' topic/data ')][@name = 'number']">
           <!-- Found the pre-generated number -->
           <xsl:value-of
-            select="key('topicref-ids',$uniqueid)[1]
-             /*[contains(@class,' map/topicmeta ')]
-             /*[contains(@class,' topic/data ')][@name='topicid']
-             /*[contains(@class,' topic/data ')][@name='number']
-             /@value"/>
+            select="
+              key('topicref-ids', $uniqueid)[1]
+              /*[contains(@class, ' map/topicmeta ')]
+              /*[contains(@class, ' topic/data ')][@name = 'topicid']
+              /*[contains(@class, ' topic/data ')][@name = 'number']
+              /@value"/>
           <xsl:text> </xsl:text>
         </xsl:when>
         <!-- If number could not be found, fall back to original processing -->
@@ -747,16 +842,16 @@
   <!-- When you are of appendix blood, your ancestor count should be one less than the sum of your topic ancestors. Your number should be prefixed by the word "Appendix", and the format numbering for descendants must be alpha.num.num.num..... -->
   <!-- Tagsmiths: Reworked this template. -03oct13 -->
   <xsl:template name="getAppendixNumber">
-    <xsl:variable name="level" select="ancestor-or-self::*[contains(@class,' topic/topic ')]"/>
+    <xsl:variable name="level" select="ancestor-or-self::*[contains(@class, ' topic/topic ')]"/>
     <xsl:if test="not(count($level) &gt; $topicTitle.numLevel)">
       <xsl:choose>
-        <xsl:when test="count($level)=1">
+        <xsl:when test="count($level) = 1">
           <xsl:text>Appendix </xsl:text>
-          <xsl:number count="*[@outputclass='appendix']" level="single" format="A "/>
+          <xsl:number count="*[@outputclass = 'appendix']" level="single" format="A "/>
         </xsl:when>
         <xsl:otherwise>
           <xsl:number
-            count="*[ancestor-or-self::*[@outputclass='appendix']][contains(@class,' topic/topic ')]"
+            count="*[ancestor-or-self::*[@outputclass = 'appendix']][contains(@class, ' topic/topic ')]"
             level="multiple" format="A.1"/>
         </xsl:otherwise>
       </xsl:choose>
@@ -766,9 +861,9 @@
 
   <xsl:template name="getTitleNumber">
     <xsl:variable name="level"
-      select="ancestor::*[contains(@class,' topic/topic ') and not(contains(@otherprops, 'frontmatter'))]"/>
+      select="ancestor::*[contains(@class, ' topic/topic ') and not(contains(@otherprops, 'frontmatter'))]"/>
     <xsl:choose>
-      <xsl:when test="count($level)=0">
+      <xsl:when test="count($level) = 0">
         <!-- Tagsmiths: Eliminated logic error by removing:
              <xsl:for-each select="$level"> surround from the following preceding-sibling count.
              The problem was that if count($level)=0, then by definition, there were
@@ -776,12 +871,12 @@
         -->
         <!-- Tagsmiths: Adjust topic count to subtract the cover and notices topics from the count. -30oct13 -->
         <xsl:value-of
-          select="count(preceding-sibling::*[contains(@class,' topic/topic ')]) + 1 - $numberOfNoticeTopics "/>
+          select="count(preceding-sibling::*[contains(@class, ' topic/topic ')]) + 1 - $numberOfNoticeTopics"/>
         <xsl:text> </xsl:text>
       </xsl:when>
       <xsl:when test="not(count($level) &gt; $topicTitle.numLevel)">
         <xsl:number
-          count="*[contains(@class,' topic/topic ') and not(contains(@otherprops, 'frontmatter'))]"
+          count="*[contains(@class, ' topic/topic ') and not(contains(@otherprops, 'frontmatter'))]"
           level="multiple" format="1.1 "/>
         <xsl:text> </xsl:text>
       </xsl:when>
@@ -797,10 +892,10 @@
           <xsl:apply-templates select="*[contains(@class, ' topic/dlhead ')]"/>
           <fo:table-body xsl:use-attribute-sets="dl__body">
             <xsl:choose>
-              <xsl:when test="contains(@otherprops,'sortable')">
+              <xsl:when test="contains(@otherprops, 'sortable')">
                 <xsl:apply-templates select="*[contains(@class, ' topic/dlentry ')]">
                   <xsl:sort
-                    select="opentopic-func:getSortString(normalize-space( opentopic-func:fetchValueableText(*[contains(@class, ' topic/dt ')]) ))"
+                    select="opentopic-func:getSortString(normalize-space(opentopic-func:fetchValueableText(*[contains(@class, ' topic/dt ')])))"
                     lang="{$locale}"/>
                 </xsl:apply-templates>
               </xsl:when>
@@ -855,6 +950,7 @@
       </xsl:when>
       <xsl:otherwise>
         <fo:block>
+          <xsl:call-template name="commonattributes"/>
           <xsl:apply-templates/>
         </fo:block>
       </xsl:otherwise>
@@ -862,13 +958,14 @@
   </xsl:template>
   <xsl:template match="*[contains(@class, ' topic/dt ')]">
     <fo:block xsl:use-attribute-sets="dlentry.dt__content">
+      <xsl:attribute name="keep-with-next">always</xsl:attribute>
       <xsl:apply-templates/>
     </fo:block>
   </xsl:template>
   <xsl:template match="*[contains(@class, ' topic/dd ')]">
     <fo:block xsl:use-attribute-sets="dlentry.dd__content">
       <xsl:choose>
-        <xsl:when test="../preceding-sibling::*[           contains(@class, ' topic/dlhead ')]"/>
+        <xsl:when test="../preceding-sibling::*[contains(@class, ' topic/dlhead ')]"/>
         <xsl:otherwise>
           <xsl:attribute name="margin-left">.15in</xsl:attribute>
         </xsl:otherwise>
@@ -879,7 +976,7 @@
   <!-- end definition list handling override -->
 
   <!-- Tagsmiths: Override topic/note from DITA OT 1.8M2 -03oct13 -->
-  <xsl:template match="*[contains(@class,' topic/note ')]">
+  <xsl:template match="*[contains(@class, ' topic/note ')]">
     <xsl:variable name="noteType">
       <xsl:choose>
         <!-- Tagsmiths: DITA OT was attempting to look up a non-existent Note Image Path
@@ -933,84 +1030,84 @@
       <xsl:call-template name="commonattributes"/>
       <fo:inline xsl:use-attribute-sets="note__label">
         <xsl:choose>
-          <xsl:when test="@type='note' or not(@type)">
+          <xsl:when test="@type = 'note' or not(@type)">
             <fo:inline xsl:use-attribute-sets="note__label__note">
               <xsl:call-template name="insertVariable">
                 <xsl:with-param name="theVariableID" select="'Note'"/>
               </xsl:call-template>
             </fo:inline>
           </xsl:when>
-          <xsl:when test="@type='notice'">
+          <xsl:when test="@type = 'notice'">
             <fo:inline xsl:use-attribute-sets="note__label__notice">
               <xsl:call-template name="insertVariable">
                 <xsl:with-param name="theVariableID" select="'Notice'"/>
               </xsl:call-template>
             </fo:inline>
           </xsl:when>
-          <xsl:when test="@type='tip'">
+          <xsl:when test="@type = 'tip'">
             <fo:inline xsl:use-attribute-sets="note__label__tip">
               <xsl:call-template name="insertVariable">
                 <xsl:with-param name="theVariableID" select="'Tip'"/>
               </xsl:call-template>
             </fo:inline>
           </xsl:when>
-          <xsl:when test="@type='fastpath'">
+          <xsl:when test="@type = 'fastpath'">
             <fo:inline xsl:use-attribute-sets="note__label__fastpath">
               <xsl:call-template name="insertVariable">
                 <xsl:with-param name="theVariableID" select="'Fastpath'"/>
               </xsl:call-template>
             </fo:inline>
           </xsl:when>
-          <xsl:when test="@type='restriction'">
+          <xsl:when test="@type = 'restriction'">
             <fo:inline xsl:use-attribute-sets="note__label__restriction">
               <xsl:call-template name="insertVariable">
                 <xsl:with-param name="theVariableID" select="'Restriction'"/>
               </xsl:call-template>
             </fo:inline>
           </xsl:when>
-          <xsl:when test="@type='important'">
+          <xsl:when test="@type = 'important'">
             <fo:inline xsl:use-attribute-sets="note__label__important">
               <xsl:call-template name="insertVariable">
                 <xsl:with-param name="theVariableID" select="'Important'"/>
               </xsl:call-template>
             </fo:inline>
           </xsl:when>
-          <xsl:when test="@type='remember'">
+          <xsl:when test="@type = 'remember'">
             <fo:inline xsl:use-attribute-sets="note__label__remember">
               <xsl:call-template name="insertVariable">
                 <xsl:with-param name="theVariableID" select="'Remember'"/>
               </xsl:call-template>
             </fo:inline>
           </xsl:when>
-          <xsl:when test="@type='attention'">
+          <xsl:when test="@type = 'attention'">
             <fo:inline xsl:use-attribute-sets="note__label__attention">
               <xsl:call-template name="insertVariable">
                 <xsl:with-param name="theVariableID" select="'Attention'"/>
               </xsl:call-template>
             </fo:inline>
           </xsl:when>
-          <xsl:when test="@type='caution'">
+          <xsl:when test="@type = 'caution'">
             <fo:inline xsl:use-attribute-sets="note__label__caution">
               <xsl:call-template name="insertVariable">
                 <xsl:with-param name="theVariableID" select="'Caution'"/>
               </xsl:call-template>
             </fo:inline>
           </xsl:when>
-          <xsl:when test="@type='danger'">
+          <xsl:when test="@type = 'danger'">
             <fo:inline xsl:use-attribute-sets="note__label__danger">
               <xsl:call-template name="insertVariable">
                 <xsl:with-param name="theVariableID" select="'Danger'"/>
               </xsl:call-template>
             </fo:inline>
           </xsl:when>
-          <xsl:when test="@type='warning'">
+          <xsl:when test="@type = 'warning'">
             <fo:inline xsl:use-attribute-sets="note__label__danger">
               <xsl:call-template name="insertVariable">
                 <xsl:with-param name="theVariableID" select="'Warning'"/>
               </xsl:call-template>
             </fo:inline>
           </xsl:when>
-          <xsl:when test="@type='other'">
+          <xsl:when test="@type = 'other'">
             <fo:inline xsl:use-attribute-sets="note__label__other">
               <xsl:choose>
                 <xsl:when test="@othertype">
@@ -1040,13 +1137,13 @@
     <xsl:param name="element"/>
     <xsl:param name="linkScope"/>
     <xsl:choose>
-      <xsl:when test="*[contains(@class,' topic/desc ')]">
+      <xsl:when test="*[contains(@class, ' topic/desc ')]">
         <fo:block xsl:use-attribute-sets="link__shortdesc">
           <xsl:apply-templates select="*[contains(@class, ' topic/desc ')]"/>
         </fo:block>
       </xsl:when>
       <!-- External: do not attempt to retrieve. -->
-      <xsl:when test="$linkScope='external'"> </xsl:when>
+      <xsl:when test="$linkScope = 'external'"> </xsl:when>
       <!-- When the target has a short description and no local override, use the target -->
       <xsl:when test="$element/*[contains(@class, ' topic/shortdesc ')]">
         <fo:block xsl:use-attribute-sets="link__shortdesc">
@@ -1072,25 +1169,25 @@
               <xsl:number format="1"/>
             </fo:marker>
             <fo:marker marker-class-name="current-header">
-              <xsl:for-each select="child::*[contains(@class,' topic/title ')]">
+              <xsl:for-each select="child::*[contains(@class, ' topic/title ')]">
                 <!--<xsl:apply-templates select="." mode="getTitle"/>-->
                 <xsl:call-template name="getTitle"/>
               </xsl:for-each>
             </fo:marker>
           </xsl:if>
-          <xsl:apply-templates select="*[contains(@class,' topic/prolog ')]"/>
+          <xsl:apply-templates select="*[contains(@class, ' topic/prolog ')]"/>
           <xsl:call-template name="insertChapterFirstpageStaticContent">
             <xsl:with-param name="type" select="'chapter'"/>
           </xsl:call-template>
           <fo:block xsl:use-attribute-sets="topic.title">
             <xsl:call-template name="pullPrologIndexTerms"/>
-            <xsl:for-each select="child::*[contains(@class,' topic/title ')]">
+            <xsl:for-each select="child::*[contains(@class, ' topic/title ')]">
               <!--<xsl:apply-templates select="." mode="getTitle"/>-->
               <xsl:call-template name="getTitle"/>
             </xsl:for-each>
           </fo:block>
           <xsl:choose>
-            <xsl:when test="$chapterLayout='BASIC'">
+            <xsl:when test="$chapterLayout = 'BASIC'">
               <xsl:apply-templates
                 select="*[not(contains(@class, ' topic/topic ') or contains(@class, ' topic/title ') or
                 contains(@class, ' topic/prolog '))]"/>
@@ -1100,7 +1197,7 @@
               <xsl:apply-templates select="." mode="createMiniToc"/>
             </xsl:otherwise>
           </xsl:choose>
-          <xsl:apply-templates select="*[contains(@class,' topic/topic ')]"/>
+          <xsl:apply-templates select="*[contains(@class, ' topic/topic ')]"/>
           <xsl:call-template name="pullPrologIndexTerms.end-range"/>
         </fo:block>
       </fo:flow>
@@ -1122,29 +1219,29 @@
               <xsl:variable name="topicref"
                 select="key('map-id', ancestor-or-self::*[contains(@class, ' topic/topic ')][1]/@id)"/>
               <xsl:for-each select="$topicref">
-                <xsl:number count="*[contains(@class,' bookmap/appendix ')]" format="1"/>
+                <xsl:number count="*[contains(@class, ' bookmap/appendix ')]" format="1"/>
               </xsl:for-each>
             </fo:marker>
             <fo:marker marker-class-name="current-header">
-              <xsl:for-each select="child::*[contains(@class,' topic/title ')]">
+              <xsl:for-each select="child::*[contains(@class, ' topic/title ')]">
                 <!--<xsl:apply-templates select="." mode="getTitle"/>-->
                 <xsl:call-template name="getTitle"/>
               </xsl:for-each>
             </fo:marker>
           </xsl:if>
-          <xsl:apply-templates select="*[contains(@class,' topic/prolog ')]"/>
+          <xsl:apply-templates select="*[contains(@class, ' topic/prolog ')]"/>
           <xsl:call-template name="insertChapterFirstpageStaticContent">
             <xsl:with-param name="type" select="'appendix'"/>
           </xsl:call-template>
           <fo:block xsl:use-attribute-sets="topic.title">
             <xsl:call-template name="pullPrologIndexTerms"/>
-            <xsl:for-each select="child::*[contains(@class,' topic/title ')]">
+            <xsl:for-each select="child::*[contains(@class, ' topic/title ')]">
               <!--<xsl:apply-templates select="." mode="getTitle"/>-->
               <xsl:call-template name="getTitle"/>
             </xsl:for-each>
           </fo:block>
           <xsl:choose>
-            <xsl:when test="$appendixLayout='BASIC'">
+            <xsl:when test="$appendixLayout = 'BASIC'">
               <xsl:apply-templates
                 select="*[not(contains(@class, ' topic/topic ') or contains(@class, ' topic/title ') or
                 contains(@class, ' topic/prolog '))]"/>
@@ -1154,7 +1251,7 @@
               <xsl:apply-templates select="." mode="createMiniToc"/>
             </xsl:otherwise>
           </xsl:choose>
-          <xsl:apply-templates select="*[contains(@class,' topic/topic ')]"/>
+          <xsl:apply-templates select="*[contains(@class, ' topic/topic ')]"/>
           <xsl:call-template name="pullPrologIndexTerms.end-range"/>
         </fo:block>
       </fo:flow>
@@ -1168,17 +1265,17 @@
   </xsl:template>
   
   <!-- 2 March 2104, Eberlein: Added to include author and date info in draft comments -->
-  <xsl:template match="*[contains(@class,' topic/draft-comment ')]">
-    <xsl:if test="$DRAFT='yes'">
+  <xsl:template match="*[contains(@class, ' topic/draft-comment ')]">
+    <xsl:if test="$DRAFT = 'yes'">
       <fo:block xsl:use-attribute-sets="draft-comment">
         <xsl:call-template name="commonattributes"/>
         <fo:block xsl:use-attribute-sets="draft-comment__label">
           <xsl:choose>
-            <xsl:when test="normalize-space(@author)!=''">
+            <xsl:when test="normalize-space(@author) != ''">
               Comment by 
               <xsl:value-of select="@author"/>
               <xsl:choose>
-                <xsl:when test="normalize-space(@time)!=''">
+                <xsl:when test="normalize-space(@time) != ''">
                   ,  
                   <xsl:value-of select="@time"/>  
                 </xsl:when>
@@ -1191,6 +1288,87 @@
         <xsl:apply-templates/>
       </fo:block>
     </xsl:if>
+  </xsl:template>
+
+<xsl:template match="*[contains(@class, ' topic/ul ')]">
+    <fo:list-block xsl:use-attribute-sets="ul">
+      <xsl:call-template name="commonattributes"/>
+      <xsl:call-template name="setListIndentAttrs"/>
+      <xsl:apply-templates/>
+    </fo:list-block>
+  </xsl:template>
+  
+  <xsl:template match="*[contains(@class, ' topic/ul ')]/*[contains(@class, ' topic/li ')]">
+    <fo:list-item xsl:use-attribute-sets="ul.li">
+      <fo:list-item-label xsl:use-attribute-sets="ul.li__label">
+        <fo:block xsl:use-attribute-sets="ul.li__label__content">
+          <fo:inline>
+            <xsl:call-template name="commonattributes"/>
+          </fo:inline>
+          <xsl:choose>
+            <!-- Thomas: The modulo 2 arithmetic is used to alternate between bullet and
+                 dash as the dingbat for nested unordered lists. The only time dash gets used
+                 is when one of its ancestors is a higher level unordered list item.
+            -->
+            <xsl:when test="(count(ancestor-or-self::*[contains(@class, ' topic/ul ')])) mod 2 = 1">
+              <xsl:call-template name="insertVariable">
+                <xsl:with-param name="theVariableID" select="'Unordered List bullet'"/>
+              </xsl:call-template>
+            </xsl:when>
+            <xsl:otherwise>
+              <xsl:call-template name="insertVariable">
+                <xsl:with-param name="theVariableID" select="'Unordered List bullet 2'"/>
+              </xsl:call-template>
+            </xsl:otherwise>
+          </xsl:choose>
+        </fo:block>
+      </fo:list-item-label>      
+      <fo:list-item-body xsl:use-attribute-sets="ul.li__body">
+        <fo:block xsl:use-attribute-sets="ul.li__content">
+          <xsl:apply-templates/>
+        </fo:block>
+      </fo:list-item-body>
+      
+    </fo:list-item>
+  </xsl:template>
+  
+  <xsl:template match="*[contains(@class, ' topic/ol ')]">
+    <fo:list-block xsl:use-attribute-sets="ol">
+      <xsl:call-template name="commonattributes"/>
+      <xsl:call-template name="setListIndentAttrs"/>
+      <xsl:apply-templates/>
+    </fo:list-block>
+  </xsl:template>
+  
+  <xsl:template name="setListIndentAttrs">
+    <xsl:variable name="listIndentValue">
+      <xsl:choose>
+        <xsl:when
+          test="ancestor::*[contains (@class, ' topic/ul ') or contains (@class, ' topic/ol ')]"
+          >1pt</xsl:when>
+        <xsl:otherwise>4pt</xsl:otherwise>
+      </xsl:choose>
+    </xsl:variable>
+    <xsl:choose>      
+      <xsl:when test="ancestor::*[contains (@class, ' topic/table ')]">
+        <xsl:attribute name="margin-left">0pt</xsl:attribute>
+        <xsl:attribute name="margin-right">0pt</xsl:attribute>
+      </xsl:when>
+      <xsl:when test="ancestor::*[contains (@class, ' topic/simpletable ')]">
+        <xsl:attribute name="margin-left">0pt</xsl:attribute>
+        <xsl:attribute name="margin-right">0pt</xsl:attribute>
+      </xsl:when>
+      <xsl:when test="ancestor::*[contains (@class, ' topic/dl ')]">
+        <xsl:attribute name="margin-left">0pt</xsl:attribute>
+        <xsl:attribute name="margin-right">0pt</xsl:attribute>
+      </xsl:when>
+      <xsl:otherwise>
+        <xsl:attribute name="margin-left">
+          <xsl:value-of select="$listIndentValue"/>
+        </xsl:attribute>
+        <xsl:attribute name="margin-right">0pt</xsl:attribute>
+      </xsl:otherwise>
+    </xsl:choose>
   </xsl:template>
 
 </xsl:stylesheet>

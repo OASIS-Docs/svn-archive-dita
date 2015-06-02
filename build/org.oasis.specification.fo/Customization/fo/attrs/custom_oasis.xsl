@@ -6,7 +6,7 @@
 <!-- s.park: see http://color.shawnolson.net/ for help with deciphering colors -->
     
     <!-- Eberlein: Is this necessary? -->
-    <xsl:variable name="default-inline-monospace-size">11pt</xsl:variable>
+    <xsl:variable name="default-inline-monospace-size">10.5pt</xsl:variable>
 
   <!-- s.park: see http://color.shawnolson.net/ for help with deciphering colors -->
 
@@ -14,6 +14,9 @@
   <xsl:variable name="page-margin-top">26mm</xsl:variable>
 
   <!-- s.park: see http://color.shawnolson.net/ for help with deciphering colors -->
+
+  <!-- Eberlein: Is this necessary? -->
+  <xsl:variable name="tableHeaderCellHighlightBGColor">#E8E8E8</xsl:variable>
 
   <!-- Eberlein: Is this necessary? -->
   <xsl:variable name="toc.text-indent">14pt</xsl:variable>
@@ -152,7 +155,11 @@
     </xsl:attribute>
     <xsl:attribute name="font-size">
       <xsl:choose>
-        <xsl:when test="ancestor-or-self::*[contains(@class, ' topic/title ')]">inherit</xsl:when>
+        <xsl:when test="ancestor::*[contains(@class, ' topic/title ')]">inherit</xsl:when>
+        <xsl:when
+          test="ancestor::*[contains(@class, ' topic/table ') or contains(@class, ' topic/simpletable ')]">
+          <xsl:text>9.5pt</xsl:text>
+        </xsl:when>
         <xsl:otherwise>
           <xsl:value-of select="$default-inline-monospace-size"/>
         </xsl:otherwise>
@@ -259,8 +266,8 @@
     
     <xsl:attribute-set name="fig.title">
         <xsl:attribute name="font-family">Sans</xsl:attribute>
-        <xsl:attribute name="font-size">10pt</xsl:attribute>
-        <xsl:attribute name="font-style">italic</xsl:attribute>
+        <xsl:attribute name="font-size">9.5pt</xsl:attribute>
+        <xsl:attribute name="font-style">normal</xsl:attribute>
         <xsl:attribute name="font-weight">bold</xsl:attribute> 
         <xsl:attribute name="keep-with-previous.within-page">always</xsl:attribute>
         <xsl:attribute name="space-after.optimum">10pt</xsl:attribute>
@@ -290,7 +297,13 @@
         <xsl:attribute name="text-indent">0em</xsl:attribute>
     </xsl:attribute-set>  
     
-    <xsl:attribute-set name="pre" use-attribute-sets="base-font common.block">
+    <xsl:attribute-set name="pagenum">
+    <xsl:attribute name="font-style">italic</xsl:attribute>
+    <xsl:attribute name="font-weight">normal</xsl:attribute>
+  <xsl:attribute name="font-size">smaller</xsl:attribute>
+  </xsl:attribute-set>
+
+  <xsl:attribute-set name="pre" use-attribute-sets="base-font common.block">
     <xsl:attribute name="white-space-treatment">preserve</xsl:attribute>
     <xsl:attribute name="white-space-collapse">false</xsl:attribute>
     <xsl:attribute name="linefeed-treatment">preserve</xsl:attribute>
@@ -317,7 +330,7 @@
   <xsl:attribute-set name="section.title">
         <xsl:attribute name="color">#66116D</xsl:attribute>
     <xsl:attribute name="font-family">Sans</xsl:attribute>
-        <xsl:attribute name="font-size">10pt</xsl:attribute>
+        <xsl:attribute name="font-size">11.5pt</xsl:attribute>
         <xsl:attribute name="font-style">normal</xsl:attribute>
         <xsl:attribute name="font-weight">bold</xsl:attribute>
         <xsl:attribute name="keep-with-next.within-column">always</xsl:attribute>
@@ -342,9 +355,8 @@
     <xsl:attribute-set name="term">
     <xsl:attribute name="border-left-width">0pt</xsl:attribute>
     <xsl:attribute name="border-right-width">0pt</xsl:attribute>
-    <xsl:attribute name="font-weight">bold</xsl:attribute>
-    <xsl:attribute name="font-style">normal</xsl:attribute>
-  </xsl:attribute-set>
+    <xsl:attribute name="font-style">italic</xsl:attribute>
+    </xsl:attribute-set>
 
   <!-- Eberlein: Is this necessary? -->
   <xsl:attribute-set name="topic">
@@ -425,7 +437,7 @@
     <xsl:attribute-set name="topic.topic.topic.topic.topic.topic.title">
         <xsl:attribute name="color">#66116D</xsl:attribute>
         <xsl:attribute name="font-family">Sans</xsl:attribute>
-        <xsl:attribute name="font-size">11pt</xsl:attribute>
+        <xsl:attribute name="font-size">11.5pt</xsl:attribute>
         <xsl:attribute name="font-style">italic</xsl:attribute>
         <xsl:attribute name="keep-with-next.within-column">always</xsl:attribute>
         <xsl:attribute name="margin-bottom">2pt</xsl:attribute>
@@ -438,7 +450,7 @@
     <xsl:attribute-set name="topic.topic.topic.topic.topic.topic.topic.title">
         <xsl:attribute name="color">#66116D</xsl:attribute>
         <xsl:attribute name="font-family">Sans</xsl:attribute>
-        <xsl:attribute name="font-size">11pt</xsl:attribute>
+        <xsl:attribute name="font-size">11.5pt</xsl:attribute>
         <xsl:attribute name="font-style">italic</xsl:attribute>
         <xsl:attribute name="keep-with-next.within-column">always</xsl:attribute>
         <xsl:attribute name="margin-bottom">2pt</xsl:attribute>
@@ -451,7 +463,7 @@
     <xsl:attribute-set name="topic.topic.topic.topic.topic.topic.topic.topic.title">
         <xsl:attribute name="color">#66116D</xsl:attribute>
         <xsl:attribute name="font-family">Sans</xsl:attribute>
-        <xsl:attribute name="font-size">11pt</xsl:attribute>
+        <xsl:attribute name="font-size">11.5pt</xsl:attribute>
         <xsl:attribute name="font-style">italic</xsl:attribute>
         <xsl:attribute name="keep-with-next.within-column">always</xsl:attribute>
         <xsl:attribute name="margin-bottom">2pt</xsl:attribute>
@@ -464,7 +476,7 @@
     <xsl:attribute-set name="topic.topic.topic.topic.topic.topic.topic.topic.topic.title">
         <xsl:attribute name="color">#66116D</xsl:attribute>
         <xsl:attribute name="font-family">Sans</xsl:attribute>
-        <xsl:attribute name="font-size">11pt</xsl:attribute>
+        <xsl:attribute name="font-size">11.5pt</xsl:attribute>
         <xsl:attribute name="font-style">italic</xsl:attribute>
         <xsl:attribute name="keep-with-next.within-column">always</xsl:attribute>
         <xsl:attribute name="margin-bottom">2pt</xsl:attribute>
@@ -738,8 +750,23 @@
     </xsl:attribute-set>
     
     <!-- 29 May 2012, Eberlein: Modifying to override default plug-in -->
-    <xsl:attribute-set name="sthead.stentry__keycol-content">
-        <xsl:attribute name="background-color">white</xsl:attribute>
+    <xsl:attribute-set name="simpletable">
+    <xsl:attribute name="font-size">9.5pt</xsl:attribute>
+    <!--It is a table container -->
+    <xsl:attribute name="width">100%</xsl:attribute>
+    <xsl:attribute name="space-before">8pt</xsl:attribute>
+    <xsl:attribute name="space-after">10pt</xsl:attribute>
+  </xsl:attribute-set>
+
+  <xsl:attribute-set name="sthead.stentry">
+    <xsl:attribute name="background-color">
+      <xsl:value-of select="$tableHeaderCellHighlightBGColor"/>
+    </xsl:attribute>
+  </xsl:attribute-set>
+
+  <!-- 29 May 2012, Eberlein: Modifying to override default plug-in -->
+  <xsl:attribute-set name="sthead.stentry__keycol-content">
+        <xsl:attribute name="background-color">inherit</xsl:attribute>
         <xsl:attribute name="end-indent">3pt</xsl:attribute>
         <xsl:attribute name="font-weight">bold</xsl:attribute>
         <xsl:attribute name="space-after">3pt</xsl:attribute>
@@ -767,6 +794,80 @@
         <xsl:attribute name="background-color">white</xsl:attribute>
     </xsl:attribute-set>
     
-    <xsl:attribute-set name="strow.stentry"> </xsl:attribute-set>
+    <xsl:attribute-set name="tbody.row">
+    <xsl:attribute name="keep-together.within-page">1</xsl:attribute>
+  </xsl:attribute-set>
     
+<xsl:attribute-set name="common.table.body.entry">
+    <xsl:attribute name="space-before">3pt</xsl:attribute>
+    <xsl:attribute name="space-before.conditionality">retain</xsl:attribute>
+    <xsl:attribute name="space-after">3pt</xsl:attribute>
+    <xsl:attribute name="space-after.conditionality">retain</xsl:attribute>
+    <xsl:attribute name="start-indent">3pt</xsl:attribute>
+    <xsl:attribute name="end-indent">3pt</xsl:attribute>
+    <xsl:attribute name="font-size">9.5pt</xsl:attribute>
+  </xsl:attribute-set>
+
+  <xsl:attribute-set name="thead.row.entry">
+    <xsl:attribute name="background-color">
+      <xsl:value-of select="$tableHeaderCellHighlightBGColor"/>
+    </xsl:attribute>
+  </xsl:attribute-set>
+
+  <xsl:attribute-set name="common.table.head.entry">
+    <xsl:attribute name="font-weight">bold</xsl:attribute>
+  </xsl:attribute-set>
+
+  <xsl:attribute-set name="table.title">
+    <xsl:attribute name="font-family">Sans</xsl:attribute>
+    <xsl:attribute name="font-size">9.5pt</xsl:attribute>
+    <xsl:attribute name="font-style">normal</xsl:attribute>
+    <xsl:attribute name="font-weight">bold</xsl:attribute>
+    <xsl:attribute name="keep-with-next.within-column">always</xsl:attribute>
+    <xsl:attribute name="space-after.optimum">10pt</xsl:attribute>
+    <xsl:attribute name="space-before.optimum">5pt</xsl:attribute>
+  </xsl:attribute-set>
+  
+  <!--Unordered list-->
+  <xsl:attribute-set name="ul" use-attribute-sets="common.block">
+    <xsl:attribute name="provisional-distance-between-starts"
+      >3mm</xsl:attribute>
+    <xsl:attribute name="provisional-label-separation">1mm</xsl:attribute>
+    <xsl:attribute name="space-after.optimum">6pt</xsl:attribute>
+    <xsl:attribute name="space-before.optimum">6pt</xsl:attribute>
+    <xsl:attribute name="keep-with-previous.within-column">always</xsl:attribute>
+  </xsl:attribute-set>
+  
+  <xsl:attribute-set name="ul.li">
+    <xsl:attribute name="space-after.optimum">6pt</xsl:attribute>
+    <xsl:attribute name="space-before.optimum">6pt</xsl:attribute>
+  </xsl:attribute-set>
+  
+  <xsl:attribute-set name="ul.li__label">
+    <xsl:attribute name="keep-together.within-line">always</xsl:attribute>
+    <xsl:attribute name="keep-with-next.within-line">always</xsl:attribute>
+    <xsl:attribute name="end-indent">label-end()</xsl:attribute>
+  </xsl:attribute-set>
+  
+  <!--Ordered list-->
+  <xsl:attribute-set name="ol" use-attribute-sets="common.block">
+    <xsl:attribute name="provisional-distance-between-starts"
+      >7mm</xsl:attribute>
+    <xsl:attribute name="provisional-label-separation">2mm</xsl:attribute>
+    <xsl:attribute name="space-after.optimum">6pt</xsl:attribute>
+    <xsl:attribute name="space-before.optimum">6pt</xsl:attribute>
+    <xsl:attribute name="keep-with-previous.within-column">always</xsl:attribute>
+  </xsl:attribute-set>
+  
+  
+  <xsl:attribute-set name="ol.li">
+    <xsl:attribute name="space-after.optimum">6pt</xsl:attribute>
+    <xsl:attribute name="space-before.optimum">6pt</xsl:attribute>
+  </xsl:attribute-set>
+  
+  <xsl:attribute-set name="ol.li__label__content">
+    <xsl:attribute name="text-align">right</xsl:attribute>
+    <xsl:attribute name="font-weight">normal</xsl:attribute>
+  </xsl:attribute-set>
+
 </xsl:stylesheet>
