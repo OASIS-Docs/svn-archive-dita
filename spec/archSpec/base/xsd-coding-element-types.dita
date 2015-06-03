@@ -3,18 +3,9 @@
  "concept.dtd">
 <concept id="xsdGeneralCodingReq" xml:lang="en-us">
   <title>XML Schema: Coding requirements for element type declarations</title>
-  <shortdesc/>
+  <shortdesc>Structural and domain vocabulary modules have the same XSD coding requirements for
+    element type declarations.</shortdesc>
   <conbody>
-    <p>
-      <draft-comment author="sethpark" id="commentf2" disposition="open">[Jeff, 3 Jan 2010] I don't
-        think it makes sense to have both a section for "General element type declaration coding
-        requirements" and another for "Element domain module coding requirements". We should either
-        combine them or give them better titles and otherwise reword them to make it clear what they
-        are about what how they differ from each other. I'd favor combining them. I'm none too sure
-        about the differences between the other sections on "Structural" and "Topic type" module
-        coding requirements either. There seems as if there is a good deal over overlap between the
-        sections, which I find confusing</draft-comment>
-    </p>
     <section>
       <title>Module names</title>
       <draft-comment author="robander" time="June 2 2015">RNG also has a copy of this info. It
@@ -43,25 +34,45 @@
       <p>Domain modules consist of a single XSD document. Structural modules consist of two modules;
         one module contains all element name groups, and the other contains all other declarations
         for the module.</p>
-      <p>For each element type declared in the vocabulary module there must be an
-          <xmlelement>xs:group</xmlelement> element whose name is the element type name, and whose
-        one member is a reference to the element type. For example, the
-          <xmlelement>codeph</xmlelement> element is defined as
-        follows:<codeblock>&lt;xs:group name="codeph">
+      <p>For each element type that is declared in the vocabulary module, the following set of
+        groups and declarations must be used to define the content model and attributes for the
+        element type. These groups are typically placed together within the module for clarity.</p>
+      <ul>
+        <li>For each element type declared in the vocabulary module there must be an
+            <xmlelement>xs:group</xmlelement> element whose name is the element type name, and whose
+          one member is a reference to the element type. This element name group provides a layer of
+          abstraction that facilitates redefinition. A document type shell can redefine an element
+          group to add domain-specialized elements or to replace a base element type with one or
+          more specializations of that type.</li>
+        <li>Each element type must have a corresponding content model group named
+              <codeph><i>tagname</i>.content</codeph>. The value of the group is the complete
+          content model definition; the content model group can be overridden in constraint modules
+          to further constrain the content model.</li>
+        <li>Each element type must have a corresponding attribute group named
+            <codeph><i>tagname</i>.attributes</codeph>. The value of the group is the complete
+          attribute set for the element type, except for the <xmlatt>class</xmlatt> attribute. Like
+          the content model, this group can be overridden in a constraint module to constrain the
+          attribute set.</li>
+        <li>Each element type must have a complex type definition named
+              <codeph><varname>tagname</varname>.class</codeph>, which references the
+              <codeph><varname>tagname</varname>.content</codeph> and
+              <codeph><varname>tagname</varname>.attributes</codeph> groups.</li>
+        <li>Each element type must have an <xmlelement>xs:element</xmlelement> declaration named
+              <codeph><varname>tagname</varname></codeph>, that uses as its type the
+              <codeph><varname>tagname</varname>.class</codeph> complex type and extends that
+          complex type to add the <xmlatt>class</xmlatt> attribute for the element.</li>
+      </ul>
+      <p otherprops="examples">For example, the following set of declarations shows each of the
+        required groups and definitions for the specialized <xmlelement>codeph</xmlelement>
+        element.<codeblock>&lt;xs:group name="codeph">
   &lt;xs:sequence>
     &lt;xs:choice>
       &lt;xs:element ref="codeph"/>
     &lt;/xs:choice>
   &lt;/xs:sequence>
-&lt;/xs:group></codeblock></p>
-      <p>The element name group provides a layer of abstraction that facilitates redefinition. A
-        document type shell can redefine an element group to add domain-specialized elements or to
-        replace a base element type with one or more specializations of that type.</p>
-      <p>Each element type must have a corresponding content model group named
-            <codeph><i>tagname</i>.content</codeph>. The value of the group is the complete content
-        model definition. For example, the <xmlelement>codeph</xmlelement> content model is defined
-        as follows:</p>
-      <codeblock>&lt;xs:group name="codeph.content"&gt;
+&lt;/xs:group>
+
+&lt;xs:group name="codeph.content"&gt;
   &lt;xs:sequence&gt;
     &lt;xs:choice minOccurs="0" maxOccurs="unbounded"&gt;
       &lt;xs:group ref="basic.ph.notm"/&gt;
@@ -71,41 +82,24 @@
       &lt;xs:group ref="required-cleanup"/&gt;
     &lt;/xs:choice&gt;
   &lt;/xs:sequence&gt;
-&lt;/xs:group&gt;</codeblock>
-      <draft-comment author="robander">STOPPING POINT WITH LATEST EDIT</draft-comment>
-      <p>The content model group can be overridden in constraint modules to further constrain the
-        content model for the element type.</p>
-      <p>Each element type <term>must</term> have a corresponding attribute group named
-            <codeph><i>tagname</i>.attributes</codeph>. The group must declare all attributes used
-        by the element type except for the <xmlatt>class</xmlatt> attribute. For
-        example:<codeblock>&lt;xs:attributeGroup name="codeph.attributes">
+&lt;/xs:group&gt;
+
+&lt;xs:attributeGroup name="codeph.attributes">
+  &lt;xs:attributeGroup ref="univ-atts"/>
   &lt;xs:attribute name="outputclass" type="xs:string"/>
   &lt;xs:attributeGroup ref="global-atts"/>
-  &lt;xs:attributeGroup ref="univ-atts"/>
-&lt;/xs:attributeGroup></codeblock></p>
-      <p>Each element type <term>must</term> have a complex type definition named
-            <codeph><varname>tagname</varname>.class</codeph>, which references the
-            <codeph><varname>tagname</varname>.content</codeph> and
-            <codeph><varname>tagname</varname>.attributes</codeph> groups. For
-        example:<codeblock>&lt;xs:complexType name="codeph.class" mixed="true">
+&lt;/xs:attributeGroup>
+
+&lt;xs:complexType name="codeph.class" mixed="true">
   &lt;xs:sequence>  
     &lt;xs:group ref="codeph.content"/>
   &lt;/xs:sequence>        
   &lt;xs:attributeGroup ref="codeph.attributes"/>
-&lt;/xs:complexType></codeblock></p>
-      <p>Each element type must have an xs:element declaration named
-            <codeph><varname>tagname</varname></codeph>, that uses as its type the
-            <codeph><varname>tagname</varname>.class</codeph> complex type and extends that complex
-        type to add the <xmlatt>class</xmlatt> attribute for the element. For
-        example:<codeblock>&lt;xs:element name="codeph">
+&lt;/xs:complexType>
+
+&lt;xs:element name="codeph">
   &lt;xs:annotation>
-    &lt;xs:documentation>
-      The code phrase (&amp;lt;&lt;keyword>codeph&lt;/keyword>&amp;gt;) element represents a snippet
-      of code within the main flow of text. The code phrase may be displayed in
-      a monospaced font for emphasis. This element is part of the DITA programming
-      domain, a special set of DITA elements designed to document programming tasks,
-      concepts and reference information.
-    &lt;/xs:documentation>
+    &lt;xs:documentation> &lt;!-- documentation for codeph --> &lt;/xs:documentation>
   &lt;/xs:annotation>
   &lt;xs:complexType mixed="true">
     &lt;xs:complexContent>
@@ -115,60 +109,11 @@
     &lt;/xs:complexContent>
   &lt;/xs:complexType>
 &lt;/xs:element></codeblock></p>
-      <p>The content model group, attribute group, complex type, and element type definition for an
-        element <term outputclass="RFC-2119" rev="terminology">SHOULD</term> be grouped together
-        within the module. Each such group of declarations may occur in any order within the module.
-        It is recommended to sort the element type definitions alphabetically or group them into
-        categories. Here is an example declaration for the <xmlelement>codeblock</xmlelement>
-        element:<codeblock>  &lt;xs:element name="codeblock">
-    &lt;xs:annotation>
-      &lt;xs:documentation>
-        The &amp;lt;&lt;keyword>codeblock&lt;/keyword>&amp;gt; element represents lines of
-        program code. Like the &lt;ph>
-          &lt;xref href="xref.xml">&amp;lt;&lt;keyword>pre&lt;/keyword>&amp;gt;&lt;/xref>
-        &lt;/ph> element,
-        content of this element has preserved line endings and is output in a monospaced
-        font. This element is part of the DITA programming domain, a special set of
-        DITA elements designed to document programming tasks, concepts and reference
-        information.
-      &lt;/xs:documentation>
-    &lt;/xs:annotation>
-    &lt;xs:complexType mixed="true">
-      &lt;xs:complexContent>
-        &lt;xs:extension base="codeblock.class">
-          &lt;xs:attribute ref="class" default="+ topic/pre pr-d/codeblock "/>
-        &lt;/xs:extension>
-      &lt;/xs:complexContent>
-    &lt;/xs:complexType>
-  &lt;/xs:element>
-  
-  &lt;xs:complexType name="codeblock.class" mixed="true">
-        &lt;xs:sequence>
-          &lt;xs:group ref="codeblock.content"/>
-        &lt;/xs:sequence>
-        &lt;xs:attributeGroup ref="codeblock.attributes"/>
-  &lt;/xs:complexType>
-  
-  &lt;xs:group name="codeblock.content">
-    &lt;xs:sequence>
-      &lt;xs:choice minOccurs="0" maxOccurs="unbounded">
-          &lt;xs:group ref="basic.ph.notm" minOccurs="0"/>
-          &lt;xs:group ref="coderef" minOccurs="0"/>
-          &lt;xs:group ref="txt.incl" minOccurs="0"/>
-          &lt;xs:group ref="data.elements.incl" minOccurs="0"/>
-          &lt;xs:group ref="foreign.unknown.incl" minOccurs="0"/>
-        &lt;/xs:choice>
-    &lt;/xs:sequence>
-  &lt;/xs:group>
-  
-  &lt;xs:attributeGroup name="codeblock.attributes">
-    &lt;xs:attribute name="outputclass" type="xs:string"/>
-        &lt;xs:attribute name="spectitle" type="xs:string"/>
-        &lt;xs:attributeGroup ref="display-atts"/>
-        &lt;xs:attributeGroup ref="univ-atts"/>
-        &lt;xs:attribute ref="xml:space" fixed="preserve"/>
-        &lt;xs:attributeGroup ref="global-atts"/>
-  &lt;/xs:attributeGroup></codeblock></p>
+      <p otherprops="examples">For example, the <xmlelement>codeph</xmlelement> attribute set is
+        defined as follows:<codeblock/></p>
+      <p otherprops="examples">For example, <xmlelement>codeph</xmlelement> is declared
+        u<codeblock/></p>
+      <p> For example:<codeblock/></p>
     </section>
   </conbody>
 </concept>
