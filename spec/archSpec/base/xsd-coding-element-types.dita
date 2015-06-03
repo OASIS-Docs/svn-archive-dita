@@ -3,9 +3,7 @@
  "concept.dtd">
 <concept id="xsdGeneralCodingReq" xml:lang="en-us">
   <title>XML Schema: Coding requirements for element type declarations</title>
-  <shortdesc>Structural and element domain vocabulary modules <term outputclass="RFC-2119"
-      rev="terminology">MUST</term> reflect the same coding requirements for element type
-    declarations.</shortdesc>
+  <shortdesc/>
   <conbody>
     <p>
       <draft-comment author="sethpark" id="commentf2" disposition="open">[Jeff, 3 Jan 2010] I don't
@@ -16,12 +14,12 @@
         about the differences between the other sections on "Structural" and "Topic type" module
         coding requirements either. There seems as if there is a good deal over overlap between the
         sections, which I find confusing</draft-comment>
-      <draft-comment author="Kristen Eberlein" time="5 April 2014" disposition="open">Comment from
-        Eliot Kimber during review #1: "Looks like the normative terms have not been updated in this
-        topic."</draft-comment>
     </p>
     <section>
       <title>Module names</title>
+      <draft-comment author="robander" time="June 2 2015">RNG also has a copy of this info. It
+        should be moved to a common area under "Specialziation" or in an intro to this coding
+        section.</draft-comment>
       <p>Each vocabulary module has a short name that is used to construct group names and other
         names used in associated declarations.</p>
       <p>For structural modules, the module name <term>must</term> be the element type name of the
@@ -34,22 +32,22 @@
         attribute defined by the module plus "Att" (to avoid conflict with similarly-named
         structural types or element domains).</p>
     </section>
-    <section id="section_AF5B8ABA77DA4474A0AF0DF0AFD8E018">
+    <section id="element-definitions">
       <title>Element definitions</title>
-      <p>A structural or domain vocabulary module <term>must</term> contain a declaration for each
-        specialized element type named by the module. While the XSD standard allows content models
-        to refer to undeclared element types, all element types named in content models within a
-        vocabulary module <term>must</term> have an xs:element declaration, either in the vocabulary
-        module, in a base module of which the vocabulary module is a direct or indirect
-        specialization, or, for structural modules, in a required domain module. The specialized
-        elements <term>must</term> follow the rules of the architecture in defining content models
-        and attributes.</p>
-      <p>Domain modules <term>must</term> consist of a single XSD document. Structural modules
-          <term>must</term> consist of two modules; one module contains all element name groups, and
-        the other contains all other declarations for the module.</p>
-      <p>For each element type declared in the vocabulary module there must be an xs:group whose
-        name is the element type name and whose one member is a reference to the element type,
-        e.g.:<codeblock>&lt;xs:group name="codeph">
+      <p>A structural or domain vocabulary module must contain a declaration for each specialized
+        element type named by the module. While the XSD standard allows content models to refer to
+        undeclared element types, all element types named in content models within a vocabulary
+        module must have an <xmlelement>xs:element</xmlelement> declaration, either in the
+        vocabulary module, in a base module from which the vocabulary module is specialized, or in a
+        required domain module.</p>
+      <p>Domain modules consist of a single XSD document. Structural modules consist of two modules;
+        one module contains all element name groups, and the other contains all other declarations
+        for the module.</p>
+      <p>For each element type declared in the vocabulary module there must be an
+          <xmlelement>xs:group</xmlelement> element whose name is the element type name, and whose
+        one member is a reference to the element type. For example, the
+          <xmlelement>codeph</xmlelement> element is defined as
+        follows:<codeblock>&lt;xs:group name="codeph">
   &lt;xs:sequence>
     &lt;xs:choice>
       &lt;xs:element ref="codeph"/>
@@ -57,22 +55,24 @@
   &lt;/xs:sequence>
 &lt;/xs:group></codeblock></p>
       <p>The element name group provides a layer of abstraction that facilitates redefinition. A
-        document type shell can redefine an element group to add domain-specialized elements or
+        document type shell can redefine an element group to add domain-specialized elements or to
         replace a base element type with one or more specializations of that type.</p>
-      <p>For domain modules, the group definitions <term>should</term> be grouped together at the
-        start of the domain's XSD document. The definitions can occur in any order.</p>
-      <p>Each element type <term>must</term> have a corresponding content model group named
-            <codeph><i>tagname</i>.content</codeph>. The value of the group <term>must</term> be the
-        complete content model definition. For
-        example:<codeblock>&lt;xs:group name="codeph.content">
-  &lt;xs:sequence>
-    &lt;xs:choice minOccurs="0" maxOccurs="unbounded">
-      &lt;xs:group ref="basic.ph.notm" minOccurs="0"/>
-      &lt;xs:group ref="data.elements.incl" minOccurs="0"/>
-      &lt;xs:group ref="foreign.unknown.incl" minOccurs="0"/>
-    &lt;/xs:choice>
-  &lt;/xs:sequence>
-&lt;/xs:group></codeblock></p>
+      <p>Each element type must have a corresponding content model group named
+            <codeph><i>tagname</i>.content</codeph>. The value of the group is the complete content
+        model definition. For example, the <xmlelement>codeph</xmlelement> content model is defined
+        as follows:</p>
+      <codeblock>&lt;xs:group name="codeph.content"&gt;
+  &lt;xs:sequence&gt;
+    &lt;xs:choice minOccurs="0" maxOccurs="unbounded"&gt;
+      &lt;xs:group ref="basic.ph.notm"/&gt;
+      &lt;xs:group ref="data.elements.incl"/&gt;
+      &lt;xs:group ref="draft-comment"/&gt;
+      &lt;xs:group ref="foreign.unknown.incl"/&gt;
+      &lt;xs:group ref="required-cleanup"/&gt;
+    &lt;/xs:choice&gt;
+  &lt;/xs:sequence&gt;
+&lt;/xs:group&gt;</codeblock>
+      <draft-comment author="robander">STOPPING POINT WITH LATEST EDIT</draft-comment>
       <p>The content model group can be overridden in constraint modules to further constrain the
         content model for the element type.</p>
       <p>Each element type <term>must</term> have a corresponding attribute group named
