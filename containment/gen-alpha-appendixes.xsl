@@ -350,7 +350,7 @@
     <xsl:param name="package-shortname">full</xsl:param>
     <xsl:result-document href="{$generate-in-directory}commonNavLibraryTable.dita">
       <reference id="models">
-        <title>All the containment sections</title>
+        <title>All the content model sections</title>
         <refbody/>
         <xsl:for-each select="$elements//element">
           <xsl:variable name="firstletter" select="substring(@name,1,1)"/>
@@ -376,7 +376,8 @@
     <xsl:result-document href="{$generate-in-directory}{$appendix-prefix}{$package-shortname}.dita">
       <reference id="{$appendix-prefix}{$package-shortname}">
         <title>Content models for <xsl:value-of select="$package"/> package</title>
-        <shortdesc>Containment models for all elements in the <xsl:value-of select="$package"/> package.</shortdesc>
+        <shortdesc>For each element in the <xsl:value-of select="$package"/> package, this section
+presents the content model and a list of parent elements that can contain that element.</shortdesc>
         <refbody>
         </refbody>
       </reference>
@@ -387,7 +388,7 @@
         <xsl:result-document href="{$generate-in-directory}{$appendix-prefix}{$package-shortname}{.}.dita">
           <reference id="{$appendix-prefix}{$package-shortname}{.}">
             <title><xsl:value-of select="translate(.,'abcdefghijklmnopqrstuvwxyz','ABCDEFGHIJKLMNOPQRSTUVWXYZ')"/> elements</title>
-            <shortdesc>Containment models for elements beginning with "<xsl:value-of select="."/>".</shortdesc>
+            <shortdesc>Content models for elements beginning with "<xsl:value-of select="."/>".</shortdesc>
             <refbody>
               <xsl:for-each select="$elements//element[starts-with(@name,current())]">
                 <xsl:sort select="@name"/>
@@ -859,7 +860,7 @@
          <xmlelement><xsl:value-of select="@name"/></xmlelement>
          <desc><xsl:value-of select="@name"/> element reference topic</desc>
        </xref></ph></title>
-      <simpletable relcolwidth="6* 21*" keycol="1">
+      <simpletable relcolwidth="6* 21*" keycol="1" outputclass="models">
         <sthead>
           <stentry>In this document type</stentry>
           <stentry><xmlelement><xsl:value-of select="@name"/></xmlelement> contains</stentry>
@@ -884,7 +885,7 @@
         </xsl:choose>
       </simpletable>
 
-      <simpletable relcolwidth="6* 21*" keycol="1">
+      <simpletable relcolwidth="6* 21*" keycol="1" outputclass="models">
         <sthead>
           <stentry>In this document type</stentry>
           <stentry><xmlelement><xsl:value-of select="@name"/></xmlelement> is contained by</stentry>

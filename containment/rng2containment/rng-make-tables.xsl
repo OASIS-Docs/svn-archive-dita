@@ -10,6 +10,42 @@
   xmlns:rngfunc="http://dita.oasis-open.org/dita/rngfunctions" 
   exclude-result-prefixes="xs xd rng rnga relpath str ditaarch rngfunc" 
   version="2.0">
+
+
+  <!-- Use "English" or "regex" -->
+  <xsl:param name="model-syntax">regex</xsl:param>
+
+  <!-- Tokens to use within models -->
+  <xsl:variable name="token-zero-to-many">
+    <xsl:choose>
+      <xsl:when test="$model-syntax='regex'">*</xsl:when>
+      <xsl:when test="$model-syntax='English'"> (zero to many)</xsl:when>
+    </xsl:choose>
+  </xsl:variable>
+  <xsl:variable name="token-one-to-many">
+    <xsl:choose>
+      <xsl:when test="$model-syntax='regex'">+</xsl:when>
+      <xsl:when test="$model-syntax='English'"> (one to many)</xsl:when>
+    </xsl:choose>
+  </xsl:variable>
+  <xsl:variable name="token-optional">
+    <xsl:choose>
+      <xsl:when test="$model-syntax='regex'">?</xsl:when>
+      <xsl:when test="$model-syntax='English'"> (optional) </xsl:when>
+    </xsl:choose>
+  </xsl:variable>
+  <xsl:variable name="token-or">
+    <xsl:choose>
+      <xsl:when test="$model-syntax='regex'"> | </xsl:when>
+      <xsl:when test="$model-syntax='English'"> or </xsl:when>
+    </xsl:choose>
+  </xsl:variable>
+  <xsl:variable name="token-followed-by">
+    <xsl:choose>
+      <xsl:when test="$model-syntax='regex'">, </xsl:when>
+      <xsl:when test="$model-syntax='English'"> then </xsl:when>
+    </xsl:choose>
+  </xsl:variable>
   
   <xsl:template match="/" mode="make-tables">
     <xsl:apply-templates mode="#current"/>
@@ -106,7 +142,7 @@
         <section id="contains">
           <title>Contains</title>
           <!--<note conref="#models/disclaimer"/>-->
-          <simpletable relcolwidth="6* 21*" keycol="1">
+          <simpletable relcolwidth="6* 21*" keycol="1" outputclass="models">
             <sthead>
               <stentry>Doctype</stentry>
               <stentry>Content model</stentry>
@@ -120,7 +156,7 @@
         </section>
         <section id="containedby">
           <title>Contained by</title>
-          <simpletable relcolwidth="6* 21*" keycol="1">
+          <simpletable relcolwidth="6* 21*" keycol="1" outputclass="models">
             <sthead>
               <stentry>Doctype</stentry>
               <stentry>Content model</stentry>
@@ -236,8 +272,10 @@
   <xsl:template match="*" mode="add-connector-between-items">
     <xsl:if test="following-sibling::*[not(name()='empty')]">
       <xsl:choose>
-        <xsl:when test="parent::rng:choice"> or </xsl:when>
-        <xsl:otherwise> then </xsl:otherwise>
+        <!--<xsl:when test="parent::rng:choice"> or </xsl:when>
+        <xsl:otherwise> then </xsl:otherwise>-->
+        <xsl:when test="parent::rng:choice"><xsl:value-of select="$token-or"/></xsl:when>
+        <xsl:otherwise><xsl:value-of select="$token-followed-by"/></xsl:otherwise>
       </xsl:choose>
     </xsl:if>
   </xsl:template>
@@ -256,10 +294,12 @@
     <xsl:text>(</xsl:text>
     <xsl:choose>  <!-- Ensure root element of each foreign vocabulary appears -->
       <xsl:when test="parent::rng:zeroOrMore/parent::rng:element/@name='svg-container'">
-        <xsl:text>svg:svg or </xsl:text>
+        <xsl:text>svg:svg</xsl:text>
+        <xsl:value-of select="$token-or"/>
       </xsl:when>
       <xsl:when test="parent::rng:zeroOrMore/parent::rng:element/@name='mathml'">
-        <xsl:text>m:math or </xsl:text>
+        <xsl:text>m:math</xsl:text>
+        <xsl:value-of select="$token-or"/>
       </xsl:when>
     </xsl:choose>
     <xsl:apply-templates select="*[1]" mode="construct-content-model-revised"/>
@@ -273,7 +313,8 @@
       <!-- glossentry has <zeroOrMore><empty/></zeroOrMore> -->
       <xsl:when test="*[not(name()='empty')]">
         <xsl:apply-templates mode="construct-content-model-revised"/>
-        <xsl:text> (zero to many)</xsl:text>
+        <!--<xsl:text> (zero to many)</xsl:text>-->
+        <xsl:value-of select="$token-zero-to-many"/>
       </xsl:when>
       <xsl:otherwise>(<xsl:comment>No elements, empty zero-or-more group</xsl:comment>)</xsl:otherwise>
     </xsl:choose>
@@ -283,13 +324,15 @@
   <xsl:template match="rng:oneOrMore" mode="construct-content-model-revised">
     <xsl:param name="goto-next" select="'true'"/>
     <xsl:apply-templates mode="construct-content-model-revised"/>
-    <xsl:text> (one to many)</xsl:text>
+    <!--<xsl:text> (one to many)</xsl:text>-->
+    <xsl:value-of select="$token-one-to-many"/>
     <xsl:apply-templates select="." mode="add-connector-between-items"/>
     <xsl:apply-templates select="following-sibling::*[1]" mode="construct-content-model-revised"/>
   </xsl:template>
   <xsl:template match="rng:optional" mode="construct-content-model-revised">
     <xsl:apply-templates mode="construct-content-model-revised"/>
-    <xsl:text> (optional)</xsl:text>
+    <!--<xsl:text> (optional)</xsl:text>-->
+    <xsl:value-of select="$token-optional"/>
     <xsl:apply-templates select="." mode="add-connector-between-items"/>
     <xsl:apply-templates select="following-sibling::*[1]" mode="construct-content-model-revised"/>
   </xsl:template>
@@ -340,13 +383,15 @@
   <xsl:template mode="construct-content-model" match="rng:optional">
     <xsl:apply-templates mode="#current"/>
     <xsl:if test="count(* except (rng:ref, rng:text)) = 0">
-      <xsl:text> (optional)</xsl:text>
+      <!--<xsl:text> (optional)</xsl:text>-->
+      <xsl:value-of select="$token-optional"/>
     </xsl:if>
   </xsl:template>
 
   <xsl:template mode="construct-content-model" match="rng:zeroOrMore">
     <xsl:apply-templates mode="#current"/>
-    <xsl:text> (any number)</xsl:text>
+    <!--<xsl:text> (any number)</xsl:text>-->
+    <xsl:value-of select="$token-zero-to-many"/>
   </xsl:template>
 
   <xsl:template mode="construct-content-model" match="rng:choice">
@@ -354,7 +399,8 @@
       <xsl:text>(</xsl:text>
     </xsl:if>
     <xsl:apply-templates mode="#current">
-      <xsl:with-param name="sep" select="' or '"/>
+      <!--<xsl:with-param name="sep" select="' or '"/>-->
+      <xsl:with-param name="sep" select="$token-or"/>
     </xsl:apply-templates>
     <xsl:if test="count(* except (rng:ref, rng:text)) = 0">
       <xsl:text>)</xsl:text>
@@ -363,7 +409,8 @@
   
   <xsl:template mode="construct-content-model" match="rng:oneOrMore">
     <xsl:apply-templates mode="#current"/>
-    <xsl:text> (one or more)</xsl:text>
+    <!--<xsl:text> (one or more)</xsl:text>-->
+    <xsl:value-of select="$token-one-to-many"/>
   </xsl:template>
 
 </xsl:stylesheet>
