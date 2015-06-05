@@ -47,17 +47,6 @@
     </condition>
 
     <!-- Tagsmiths: Changed ${out.ext} to  ${args.outext} -01nov13 -->
-    <condition property="args.oasis.coverpage.filename"
-      value="${dita.map.filename.root}${args.outext}">
-      <and>
-        <isset property="args.outext"/>
-        <not>
-          <isset property="args.oasis.coverpage.filename"/>
-        </not>
-      </and>
-    </condition>
-
-    <!-- Tagsmiths: Added this. -01nov13-->
     <condition property="args.oasis.coverpage.source" value="oasis_cover${args.outext}">
       <not>
         <isset property="args.oasis.coverpage.source"/>
@@ -97,7 +86,7 @@
   <target name="build_oasis_xhtml_coverpage">
     <xslt processor="trax" basedir="${dita.temp.dir}"
       in="${dita.temp.dir}${file.separator}${user.input.file}"
-      out="${args.oasis.xhtml.output.dir}${file.separator}${args.oasis.coverpage.filename}"
+      out="${args.oasis.xhtml.output.dir}${file.separator}${outputFile.base}${args.outext}"
       classpathref="dost.class.path"
       style="${oasis.xhtml.plugin.location}xsl${file.separator}oasis_coverpage.xsl">
       <excludesfile name="${dita.temp.dir}${file.separator}${resourceonlyfile}"
@@ -127,7 +116,7 @@
       in="${dita.temp.dir}${file.separator}${user.input.file}" out="${oasis.generated.ftr}"
       classpathref="dost.class.path"
       style="${oasis.xhtml.plugin.location}xsl${file.separator}oasis_footer.xsl">
-      <param name="COVERPAGE" expression="${args.oasis.coverpage.filename}"/>
+      <param name="COVERPAGE" expression="${outputFile.base}${args.outext}"/>
       <param name="LINKS" expression="${args.oasis.footerlinks}"/>
     </xslt>
   </target>

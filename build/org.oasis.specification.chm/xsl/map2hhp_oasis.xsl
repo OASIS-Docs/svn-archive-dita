@@ -3,6 +3,8 @@
   <xsl:import href="../../org.dita.htmlhelp/xsl/map2hhp.xsl"/>
   <xsl:param name="OASIS-COVERPAGE" select="''"/>
 
+  <xsl:param name="OUTEXT"/>
+
   <xsl:template name="setup-options">
 <xsl:param name="target-language">
   <xsl:choose>
@@ -17,7 +19,7 @@
 </xsl:param>
 
 <xsl:text>[OPTIONS]
-Compiled file=</xsl:text><xsl:value-of select="substring-before($HHCNAME,'.hhc')"/><xsl:text>.chm
+Compiled file=</xsl:text><xsl:value-of select="substring-before($OASIS-COVERPAGE, $OUTEXT)"/><xsl:text>.chm
 </xsl:text>
 <xsl:if test="/*[contains(@class, ' map/map ')]">   <!-- Only reference HHC if there is valid navigation -->
   <xsl:text>Contents file=</xsl:text><xsl:value-of select="$HHCNAME"/><xsl:text>

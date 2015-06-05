@@ -158,6 +158,59 @@ By which I mean: <xsl:value-of select="$section-number"/></xsl:message>-->
     </xsl:attribute>
   </xsl:template>
 
+  <xsl:template match="*[contains(@class, ' xml-d/xmlelement ')]" priority="20">
+    <code class="xmlelement">
+      <xsl:text>&lt;</xsl:text>
+      <xsl:apply-templates/>
+      <xsl:text>&gt;</xsl:text>
+    </code>
+  </xsl:template>
+  
+  <xsl:template match="*[contains(@class, ' xml-d/xmlatt ')]" priority="10">
+    <code class="xmlatt">
+      <xsl:text>@</xsl:text>
+      <xsl:apply-templates/>
+    </code>
+  </xsl:template>
+  
+  <xsl:template match="*[contains(@class, ' xml-d/textentity ')]" priority="10">
+    <code class="textentity">
+      <xsl:text>&amp;</xsl:text>
+      <xsl:apply-templates/>
+      <xsl:text>;</xsl:text>
+    </code>
+  </xsl:template>
+  
+  <xsl:template match="*[contains(@class, ' xml-d/parameterentity ')]" priority="10">
+    <code class="parameterentity">
+      <xsl:text>%</xsl:text>
+      <xsl:apply-templates/>
+      <xsl:text>;</xsl:text>
+    </code>
+  </xsl:template>
+  
+  <xsl:template match="*[contains(@class, ' xml-d/numcharref ')]" priority="10">
+    <code class="numcharref">
+      <xsl:text>&amp;#</xsl:text>
+      <xsl:apply-templates/>
+      <xsl:text>;</xsl:text>
+    </code>
+  </xsl:template>
+  
+  <xsl:template match="*[contains(@class, ' xml-d/xmlpi ')]" priority="10">
+    <code class="xmlpi">
+      <xsl:text>&lt;?</xsl:text>
+      <xsl:apply-templates/>
+      <xsl:text> ?&gt;</xsl:text>
+    </code>
+  </xsl:template>
+  
+  <xsl:template match="*[contains(@class, ' markup-d/markupname ')]" priority="9">
+    <code class="xsdsimpletype">
+      <xsl:apply-templates/>
+    </code>
+  </xsl:template>
+
   <xsl:template match="*[contains(@class, ' topic/keyword ')]" name="topic.keyword">
     <xsl:choose>
       <xsl:when test="@keyref">

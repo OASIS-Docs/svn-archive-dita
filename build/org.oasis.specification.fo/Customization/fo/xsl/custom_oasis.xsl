@@ -227,6 +227,7 @@
             <xsl:with-param name="element" select="$element"/>
             <xsl:with-param name="referenceTitle" select="$referenceTitle"/>
           </xsl:call-template>
+        <xsl:comment>custom-oasis.xsl: Flag2</xsl:comment>
         </fo:basic-link>
       </xsl:when>
       <xsl:otherwise>
@@ -236,19 +237,23 @@
             <xsl:with-param name="element" select="$element"/>
             <xsl:with-param name="referenceTitle" select="$referenceTitle"/>
           </xsl:call-template>
+        <xsl:comment>custom-oasis.xsl: Flag3</xsl:comment>
         </fo:basic-link>
       </xsl:otherwise>
     </xsl:choose>
     <xsl:if
-      test="not(@scope = 'external' or @format = 'html') and not($referenceTitle = '') and not($element[contains(@class, ' topic/fn ')])">
+      test="
+        not(@scope = 'external' or @format = 'html')
+        and not($referenceTitle = '')
+        and not($element[contains(@class, ' topic/fn ')])
+        and not(contains($element/@class, ' topic/dlentry '))
+        and not(ancestor::*[@outputclass = 'models'])">
       <!-- SourceForge bug 1880097: should not include page number when xref includes author specified text -->
       <!-- Tagsmiths: Suppress page number for xref to dlentry. 28may14 -->
-      <xsl:if test="not(contains($element/@class, ' topic/dlentry '))">
-        <xsl:call-template name="insertPageNumberCitation">
-          <xsl:with-param name="destination" select="$destination"/>
-          <xsl:with-param name="element" select="$element"/>
-        </xsl:call-template>
-      </xsl:if>
+      <xsl:call-template name="insertPageNumberCitation">
+        <xsl:with-param name="destination" select="$destination"/>
+      <xsl:with-param name="element" select="$element"/>
+      </xsl:call-template>
     </xsl:if>
   </xsl:template>
 
@@ -266,7 +271,7 @@
       <xsl:when test="not(@scope = 'external' or @format = 'html') and not($referenceTitle = '')">
         <xsl:copy-of select="$referenceTitle"/>
       </xsl:when>
-      <xsl:when test="not(@scope = 'external' or @format = 'html')">
+      <xsl:when test="not(@scope = 'external' or @format = 'html' or ancestor::*[@outputclass = 'models'])">
         <xsl:call-template name="insertPageNumberCitation">
           <xsl:with-param name="isTitleEmpty" select="'yes'"/>
           <xsl:with-param name="destination" select="$destination"/>
@@ -327,24 +332,37 @@
   </xsl:template>
 
   <!-- Tagsmiths override p for outputclass=no-space-before used on cover. -30oct13 -->
-  <xsl:template match="*[contains(@class,' topic/xref ')][@type='fn']" priority="2">
+  <xsl:template match="*[contains(@class, ' topic/xref ')][@type = 'fn']" priority="2">
     <xsl:variable name="href-fragment" select="substring-after(@href, '#')"/>
-    <xsl:variable name="footnote-target" select="//*[contains(@class, ' topic/fn ')]
-      [@id = substring-after($href-fragment, '/')]
-      [ancestor::*[contains(@class, ' topic/topic ')]
-      [1]/@id = substring-before($href-fragment, '/')]"/>
-    <xsl:apply-templates select="$footnote-target" mode="footnote-callout"/>
+    <xsl:variable name="footnote-target"
+      select="
+        //*[contains(@class, ' topic/fn ')]
+        [@id = substring-after($href-fragment, '/')]
+        [ancestor::*[contains(@class, ' topic/topic ')]
+        [1]/@id = substring-before($href-fragment, '/')]"/>
+    <xsl:variable name="destination" select="opentopic-func:getDestinationId(@href)"/>
+    <xsl:variable name="element" select="key('key_anchor', $destination)[1]"/>
+    <xsl:variable name="referenceTitle">
+      <xsl:apply-templates select="$footnote-target" mode="footnote-callout"/>
+    </xsl:variable>
+    <!-- Tagsmiths: Make callout an active link. 05jun15 -->
+    <fo:basic-link xsl:use-attribute-sets="xref">
+      <xsl:call-template name="xref_guts">
+        <xsl:with-param name="destination" select="$destination"/>
+        <xsl:with-param name="element" select="$element"/>
+        <xsl:with-param name="referenceTitle" select="$referenceTitle"/>
+      </xsl:call-template>
+    </fo:basic-link>
   </xsl:template>
   
   <xsl:template match="*[contains(@class, ' topic/fn ')]" mode="footnote-callout">
     <fo:inline xsl:use-attribute-sets="fn__callout">
-      <xsl:comment>custom_oasis.xsl: flag1</xsl:comment>
       <xsl:choose>
         <xsl:when test="@callout">
           <xsl:value-of select="@callout"/>
         </xsl:when>
         <xsl:otherwise>
-          <xsl:number level="any" count="*[contains(@class,' topic/fn ') and not(@callout)]"/>
+          <xsl:number level="any" count="*[contains(@class, ' topic/fn ') and not(@callout)]"/>
         </xsl:otherwise>
       </xsl:choose>
       
@@ -1343,22 +1361,20 @@
   <xsl:template name="setListIndentAttrs">
     <xsl:variable name="listIndentValue">
       <xsl:choose>
-        <xsl:when
-          test="ancestor::*[contains (@class, ' topic/ul ') or contains (@class, ' topic/ol ')]"
-          >1pt</xsl:when>
+        <xsl:when test="ancestor::*[contains(@class, ' topic/ul ') or contains(@class, ' topic/ol ')]">1pt</xsl:when>
         <xsl:otherwise>4pt</xsl:otherwise>
       </xsl:choose>
     </xsl:variable>
     <xsl:choose>      
-      <xsl:when test="ancestor::*[contains (@class, ' topic/table ')]">
+      <xsl:when test="ancestor::*[contains(@class, ' topic/table ')]">
         <xsl:attribute name="margin-left">0pt</xsl:attribute>
         <xsl:attribute name="margin-right">0pt</xsl:attribute>
       </xsl:when>
-      <xsl:when test="ancestor::*[contains (@class, ' topic/simpletable ')]">
+      <xsl:when test="ancestor::*[contains(@class, ' topic/simpletable ')]">
         <xsl:attribute name="margin-left">0pt</xsl:attribute>
         <xsl:attribute name="margin-right">0pt</xsl:attribute>
       </xsl:when>
-      <xsl:when test="ancestor::*[contains (@class, ' topic/dl ')]">
+      <xsl:when test="ancestor::*[contains(@class, ' topic/dl ')]">
         <xsl:attribute name="margin-left">0pt</xsl:attribute>
         <xsl:attribute name="margin-right">0pt</xsl:attribute>
       </xsl:when>
