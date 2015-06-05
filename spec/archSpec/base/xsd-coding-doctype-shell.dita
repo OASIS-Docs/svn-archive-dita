@@ -135,36 +135,68 @@
       <dlentry>
         <dt>Info-types definition</dt>
         <dd>
-          <!--<draft-comment author="robander" time="10 February 2015">Checked with Eric: this redefinition really is required for topics to make the XSD work, but if you add it to a map XSD then it's not going to cause problems. So we should relax the language - indicate only needed for topics, remove the MUST NOT for maps.</draft-comment>-->
-          <!--<p>Each topic type defines an info types group that defines the default set of allowed subordinate topics for that topic type. Topic shells may redefine this group to change the effective set of allowed subordinate topics.</p>-->
-          <!--<p>The info types section contains the definition of the effective value of the info types groups for topics used by the shell.</p>-->
-          <!--<p>This section <term outputclass="RFC-2119" rev="terminology">MUST NOT</term> be included in map shells.</p>-->
-          <!--<p>The shell <term outputclass="RFC-2119" rev="terminology">MUST</term> define a model group with the name <codeph>info-types</codeph>. This model group can define a list of allowed subordinate topics. If the topic type should not allow subordinate topics, then the default value for the <codeph>info-types</codeph> model group <term outputclass="RFC-2119" rev="terminology">MUST</term> be defined as an empty group, as follows:</p>-->
-          <!--<codeblock>&lt;xs:group name="info-types"&gt;
-  &lt;xs:sequence/&gt;
-&lt;/xs:group&gt;</codeblock>-->
-          <!--<p>The document type shell can control how topics are allowed to nest within specific topic types by redefining the topic-type-specific info types group, named <codeph><varname>topictype</varname>-info-types</codeph>. The info-types group is declared in the module XSD file for a given topic type. For example, in a shell for the concept topic type, allowing concept or generic topic to nest within concept:</p>-->
           <p>This section defines whether and how topics can nest by redefining the
               <codeph>info-types</codeph> group. That group is referenced but undefined in the
             module files, so it must be defined in the shell. Topic testing can be disallowed by
-            defining a group as empty.</p>
+            setting the <codeph>info-types</codeph> group to reference the
+              <xmlelement>no-topic-nesting</xmlelement> element, with the <xmlatt>maxOccurs</xmlatt>
+            and <xmlatt>minOccurs</xmlatt> attributes each set to "0".</p>
           <p>Optionally, <codeph><varname>topictype</varname>-info-types</codeph> groups can be
             redefined to provide more fine grained control of nesting with specialized topic types.
             As with domain extensions, this is done by redefining the group while importing the
             module that defines the group.</p>
-          <p outputclass="example">In the following example, the definition specifies that
-              <xmlelement>concept</xmlelement> can nest any number of
-              <xmlelement>concept</xmlelement> or <xmlelement>topic</xmlelement> elements, in any
-            order:<codeblock>&lt;xs:redefine schemaLocation="urn:oasis:names:tc:dita:xsd:conceptMod.xsd:1.2" >
+          <p otherprops="examples">For example, in the concept vocabulary module delivered by OASIS,
+            the <codeph>concept-info-types</codeph> group controls which topics can nest inside the
+              <xmlelement>concept</xmlelement> element. That group is defined as including
+              <xmlelement>concept</xmlelement> plus the <codeph>info-types</codeph> group. The
+            following examples demonstrate how to control topic nesting within
+              <xmlelement>concept</xmlelement> using a document type shell.</p>
+          <ul otherprops="examples">
+            <li>To have <xmlelement>concept</xmlelement> only nest itself, the
+                <codeph>info-types</codeph> group must be defined so that it does not add any
+              additional
+              topics:<codeblock>&lt;xs:group name="info-types">
+  &lt;xs:choice>
+    &lt;xs:element ref="no-topic-nesting" maxOccurs="0" minOccurs="0"/>
+  &lt;/xs:choice>
+&lt;/xs:group></codeblock></li>
+            <li>In order to turn off topic nesting entirely within <xmlelement>concept</xmlelement>,
+              the <codeph>concept-info-types</codeph> group must be redefined to remove
+                <xmlelement>concept</xmlelement>, and the <codeph>info-types</codeph> group must be
+              defined as
+              above:<codeblock>&lt;xs:group name="info-types">
+  &lt;xs:choice>
+    &lt;xs:element ref="no-topic-nesting" maxOccurs="0" minOccurs="0"/>
+  &lt;/xs:choice>
+&lt;/xs:group>
+
+&lt;xs:redefine schemaLocation="urn:oasis:names:tc:dita:xsd:conceptMod.xsd:1.3" >
   &lt;xs:group name="concept-info-types">
     &lt;xs:choice>
-      &lt;xs:group ref="concept-info-types"/>
-      &lt;xs:group ref="topic"/>
+      &lt;xs:group ref="info-types"/>
     &lt;/xs:choice>
   &lt;/xs:group>
-&lt;/xs:redefine></codeblock></p>
-          <note>XSD rules require that the redefined group include a reference to itself in addition
-            to any other components that are specified for the redefined group.</note>
+&lt;/xs:redefine></codeblock></li>
+            <li>In order to add <xmlelement>topic</xmlelement> as a nesting topic within
+                <xmlelement>concept</xmlelement>, define <codeph>info-types</codeph> to allow any
+              number of <xmlelement>topic</xmlelement>
+              elements:<codeblock>&lt;xs:group name="info-types">
+  &lt;xs:choice>
+    &lt;xs:element ref="topic" maxOccurs="unbounded" minOccurs="0"/>
+  &lt;/xs:choice>
+&lt;/xs:group></codeblock></li>
+            <li>With the preceding example, <xmlelement>concept</xmlelement> is allowed to nest
+              either <xmlelement>concept</xmlelement> or <xmlelement>topic</xmlelement>. In order to
+              make <xmlelement>topic</xmlelement> the <i>only</i> valid child topic, the
+                <codeph>concept-info-types</codeph> must be redefined as
+              follows:<codeblock>&lt;xs:redefine schemaLocation="urn:oasis:names:tc:dita:xsd:conceptMod.xsd:1.3" >
+  &lt;xs:group name="concept-info-types">
+    &lt;xs:choice>
+      &lt;xs:group ref="info-types"/>
+    &lt;/xs:choice>
+  &lt;/xs:group>
+&lt;/xs:redefine></codeblock></li>
+          </ul>
         </dd>
       </dlentry>
     </dl>
