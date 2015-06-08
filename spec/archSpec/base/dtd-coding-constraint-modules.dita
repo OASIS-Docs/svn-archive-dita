@@ -24,27 +24,19 @@
     </metadata>
   </prolog>
   <conbody>
-    <section>
+    <section id="structural">
       <title>Structural constraint modules</title>
       <p>Structural constraint modules have the following requirements:</p>
       <dl>
         <dlentry>
-          <dt>File names</dt>
-          <dd>
-            <p conref="../../common/conref_file.dita#reuse_file/see-file-naming-conventions"/>
-            <!--<draft-comment author="Kristen Eberlein" time="24 January 2015"><p>I changed the <term outputclass="RFC-2119" rev="terminology">SHOULD</term> to "should". File naming conventions are best practices; they are not normative. The <varname>qualifier</varname> variable is completely arbitrary and cannot be enforced. I suggest that we move this content to a non-normative appendix.</p></draft-comment>-->
-          </dd>
-        </dlentry>
-        <dlentry>
           <dt>Entity name and value</dt>
           <dd>
-            <p>The constraint module <term outputclass="RFC-2119" rev="terminology targeted-review">SHOULD</term>
-              contain a declaration for a text entity with the following name:</p>
+            <p>The constraint module should contain a declaration for a text entity with the
+              following name:</p>
             <codeblock rev="review-2"><varname>tagname</varname>-constraints</codeblock>
             <p>where <varname>tagname</varname> is the name of the element type to which the
               constraints apply.</p>
-            <p>The value of the text entity <term outputclass="RFC-2119"
-                rev="terminology targeted-review">SHOULD</term> use the following format:</p>
+            <p>The value of the text entity uses the following format:</p>
             <codeblock>"(<varname>inheritance-hierarchy</varname> <varname>qualifier</varname><varname>Tagname</varname>-c)"</codeblock>
             <p>where:</p>
             <ul conref="../../common/conref_file.dita#reuse_file/dtd-domains-contribution">
@@ -61,35 +53,37 @@
           </dd>
         </dlentry>
         <dlentry rev="targeted-review">
-          <dt>The <parameterentity>tagname.attributes</parameterentity> parameter entity</dt>
+          <dt>The <codeph><varname>tagname</varname>.attributes</codeph> parameter entity</dt>
           <dd>
-            <p>When the attributes for an element are restricted, there <ph rev="targeted-review"
+            <p>When the attribute set for an element is constrained, there <ph rev="targeted-review"
                 >must</ph> be a declaration of the
-                <parameterentity>tagname.attributes</parameterentity> parameter entity that defines
+                <codeph><varname>tagname</varname>.attributes</codeph> parameter entity that defines
               the constrained attributes.</p>
-            <p outputclass="example">For example, the following parameter entity defines a more
-              restricted set of attributes for the <xmlelement>note</xmlelement> element:</p>
-            <draft-comment author="Kristen Eberlein" time="12 January 2015">
-              <codeblock>Content needed here</codeblock>
-            </draft-comment>
+            <p outputclass="example" otherprops="examples">For example, the following parameter
+              entity defines a constrained set of attributes for the <xmlelement>note</xmlelement>
+              element that removes most of the values defined for <xmlatt>type</xmlatt>, and also
+              removes <xmlatt>spectitle</xmlatt> and <xmlatt>othertype</xmlatt>:</p>
+            <codeblock>&lt;!ENTITY % note.attributes  
+       "type  (attention | caution | note ) #IMPLIED
+        %univ-atts;
+        outputclass  CDATA  #IMPLIED"&gt;</codeblock>
           </dd>
         </dlentry>
         <dlentry>
-          <dt>The <parameterentity>tagname.content</parameterentity> parameter entity</dt>
+          <dt>The <codeph><varname>tagname</varname>.content</codeph> parameter entity</dt>
           <dd>
-            <p><ph rev="targeted-review">When the content model is constrained,</ph> there also <ph
-                rev="targeted-review">must</ph> be a declaration of the
-                <parameterentity>tagname.content</parameterentity> parameter entity that defines the
-              constrained content model.</p>
+            <p><ph rev="targeted-review">When the content model for an element is constrained,</ph>
+              there <ph rev="targeted-review">must</ph> be a declaration of the
+                  <codeph><varname>tagname</varname>.content</codeph> parameter entity that defines
+              the constrained content model.</p>
             <p outputclass="example">For example, the following parameter entity defines a more
-              restricted content model for <xmlelement>topic</xmlelement>, in which either the
-                <xmlelement>abstract</xmlelement> or <xmlelement>shortdesc</xmlelement> element is
+              restricted content model for <xmlelement>topic</xmlelement>, in which the
+                <xmlelement>shortdesc</xmlelement> element is
               required.<codeblock>&lt;!ENTITY % topic.content 
 
   "((%title;), 
     (%titlealts;)?, 
-    (%shortdesc;|
-     %abstract;), 
+    (%shortdesc;), 
     (%prolog;)?, 
     (%body;)?, 
     (%topic-info-types;)*)"
@@ -98,26 +92,18 @@
         </dlentry>
       </dl>
     </section>
-    <section>
+    <section id="domain">
       <title>Domain constraint modules</title>
       <p>Domain constraint modules have the following requirements:</p>
       <dl>
         <dlentry>
-          <dt>File names</dt>
-          <dd>
-            <p conref="../../common/conref_file.dita#reuse_file/see-file-naming-conventions"/>
-            <!--<draft-comment author="Kristen Eberlein" time="24 January 2015"><p>I changed the <term outputclass="RFC-2119" rev="terminology">SHOULD</term> to "should". File naming conventions are best practices; they are not normative. The <varname>qualifier</varname> variable is completely arbitrary and cannot be enforced. I suggest that we move this content to a non-normative appendix.</p></draft-comment>-->
-          </dd>
-        </dlentry>
-        <dlentry>
           <dt>Entity name and value</dt>
           <dd>
-            <p>The constraint module <term outputclass="RFC-2119" rev="terminology targeted-review"
-                >SHOULD</term> contain a declaration for a text entity with the following name:</p>
-            <codeblock rev="review-2"> <varname>domain</varname>Domain-constraints</codeblock>
+            <p>The constraint module should contain a declaration for a text entity with the
+              following name:</p>
+            <codeblock rev="review-2"><varname>domain</varname>Domain-constraints</codeblock>
             <p>where <ph conref="../../common/conref_file.dita#reuse_file/domain-variable-ph"/></p>
-            <p>The value of the text entity <term outputclass="RFC-2119"
-                rev="terminology targeted-review">SHOULD</term> use the following format:</p>
+            <p>The value of the text entity uses the following format:</p>
             <codeblock>"(<varname>inheritance-hierachy</varname> <varname>qualifier</varname><varname>domain</varname>Domain-c)"</codeblock>
             <p>where:</p>
             <ul
@@ -136,8 +122,8 @@
           <dd>
             <p><ph rev="targeted-review">When the set of extension elements are restricted, there
                 must</ph> be a parameter entity that defines the constrained content model.</p>
-            <p outputclass="example" rev="review-2">For example, the following parameter entity
-              restricts the highlighting domain to <xmlelement>b</xmlelement> and
+            <p outputclass="example" rev="review-2" otherprops="examples">For example, the following
+              parameter entity restricts the highlighting domain to <xmlelement>b</xmlelement> and
                 <xmlelement>i</xmlelement>:</p>
             <codeblock rev="review-2">
 &lt;!ENTITY % HighlightingDomain-c-ph     "b | i"                 ></codeblock>
@@ -145,11 +131,10 @@
         </dlentry>
       </dl>
     </section>
-    <section rev="review-2">
-      <title>Integrating constraint modules into document-type shells </title>
-      <p>For information about how to integrate constraint modules into DTD-based, document type
-        shells, see <xref href="dtd-coding-doctype-shell.dita"/>.</p>
-    </section>
+    <!--RDA June 8 2015: Commented out the following section, even though it came from review 2. None of our other topics contain similar language,
+and we should be consistent. I don't think we need to have this in every DTD coding topic:
+ "For info on integrating an attribute domain, or a structural module, or ..., see XREF".-->
+    <!--<section rev="review-2"><title>Integrating constraint modules into document-type shells </title><p>For information about how to integrate constraint modules into DTD-based, document type shells, see <xref href="dtd-coding-doctype-shell.dita"/>.</p></section>-->
   </conbody>
 </concept>
 

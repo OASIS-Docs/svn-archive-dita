@@ -31,28 +31,28 @@
         <dlentry>
           <dt>Parameter entity name</dt>
           <dd>
-            <p>The name of the parameter entity <term outputclass="RFC-2119" rev="terminology"
-                >MUST</term> be the topic element name plus the <codeph>-info-types</codeph>
-              suffix.</p>
-            <p outputclass="example">For example, the name of the parameter entity for the concept
-              topic is <codeph>concept-info-types</codeph>. </p>
+            <p>The name of the parameter entity is the topic element name plus the
+                <codeph>-info-types</codeph> suffix.</p>
+            <p outputclass="example" otherprops="examples">For example, the name of the parameter
+              entity for the concept topic is <codeph>concept-info-types</codeph>. </p>
           </dd>
         </dlentry>
         <dlentry>
           <dt>Parameter entity value</dt>
-          <dd outputclass="example">
+          <dd>
             <p>To set up default topic nesting rules, set the entity to the desired topic elements.
               The default topic nesting will be used when a document-type shell does not set up
-              different rules. For example, the following parameter entity sets up default nesting
-              so that <xmlelement>concept</xmlelement> will nest only other
+              different rules. </p>
+            <p otherprops="examples">For example, the following parameter entity sets up default
+              nesting so that <xmlelement>concept</xmlelement> will nest only other
                 <xmlelement>concept</xmlelement> topics:</p>
-            <codeblock><![CDATA[<!ENTITY % concept-info-types "%concept;">]]></codeblock>
-            <p>As an additional example, the following parameter entity sets up a default that will
-              not allow any nesting:</p>
-            <codeblock><![CDATA[<!ENTITY % glossentry-info-types "no-topic-nesting">]]></codeblock>
-            <p>The <codeph>info-types</codeph> parameter entity can also be used to refer to common
-              nesting rules across the document-type shell. For example:</p>
-            <codeblock><![CDATA[<!ENTITY % concept-info-types "%info-types;">]]></codeblock>
+            <codeblock otherprops="examples"><![CDATA[<!ENTITY % concept-info-types "%concept;">]]></codeblock>
+            <p otherprops="examples">As an additional example, the following parameter entity sets
+              up a default that will not allow any nesting:</p>
+            <codeblock otherprops="examples"><![CDATA[<!ENTITY % glossentry-info-types "no-topic-nesting">]]></codeblock>
+            <p otherprops="examples">The <codeph>info-types</codeph> parameter entity can also be
+              used to refer to common nesting rules across the document-type shell. For example:</p>
+            <codeblock otherprops="examples"><![CDATA[<!ENTITY % concept-info-types "%info-types;">]]></codeblock>
           </dd>
         </dlentry>
         <dlentry>
@@ -66,20 +66,20 @@
               entity for each topic type. If default nesting rules reference the
                 <codeph>info-types</codeph> parameter entity, a shell can efficiently create common
               nesting rules by redefining the <codeph>info-types</codeph> entity.</p>
-            <p outputclass="example">For example, with the following content model defined for
-                <xmlelement>concept</xmlelement>, a document-type shell that uses the concept
-              specialization can control which topics are nested in <xmlelement>concept</xmlelement>
-              by redefining the <codeph>concept-info-types</codeph> parameter
-              entity:<codeblock>&lt;!ENTITY % concept.content
+            <p outputclass="example" otherprops="examples">For example, with the following content
+              model defined for <xmlelement>concept</xmlelement>, a document-type shell that uses
+              the concept specialization can control which topics are nested in
+                <xmlelement>concept</xmlelement> by redefining the
+                <codeph>concept-info-types</codeph> parameter entity:</p>
+            <codeblock otherprops="examples">&lt;!ENTITY % concept.content
   "((%title;), 
     (%titlealts;)?,
-    (%abstract; | 
-     %shortdesc;)?, 
+    (%abstract; | %shortdesc;)?, 
     (%prolog;)?, 
     (%conbody;)?, 
     (%related-links;)?,
     <b>(%concept-info-types;)*</b>)"
-></codeblock></p>
+></codeblock>
           </dd>
         </dlentry>
       </dl>
