@@ -2,12 +2,12 @@
 <!DOCTYPE concept PUBLIC "-//OASIS//DTD DITA Concept//EN"
  "concept.dtd">
 <concept id="topicShellPattern" xml:lang="en-us">
-  <title>XML Schema: Coding requirements for document type shells</title>
+  <title>XML Schema: Coding requirements for document-type shells</title>
   <shortdesc>XSD-based document-type shells are organized into sections; each section contains a
     specific type of declaration.</shortdesc>
   <conbody>
-    <!--<p>XSD document type shells <term outputclass="RFC-2119" rev="terminology">MUST NOT</term> directly declare element types or attributes (except for the <xmlatt>domains</xmlatt> attribute, which always reflects the details of the domains and structural types integrated by the shell).</p>-->
-    <!--<draft-comment author="robander" time="20 February 2014">Maybe we can get consistent here? Use conref? Or does the use of @domains for XSD cause problems?<ul><li>Text from DTD doctype:<p>Each section of the document type shell <ph rev="review-2">must</ph> occur in the following order. The modular DTD approach to specialization and constraints relies heavily upon parameter entities. Parameter entities must be declared before they are used, so the order defined below is necessary in order to support those features while complying with more basic XML parsing rules.</p></li><li>Text from RNG:<p>RELAX NG document-type shells <term outputclass="RFC-2119" rev="terminology">MUST NOT</term> directly declare element types or attributes. A RELAX NG document-type shell <term outputclass="RFC-2119" rev="terminology">MUST</term> conform to the following coding requirements, as well as the requirements defined in <xref href="using-relax-ng.dita"/>.</p></li><li>Text from XSD:<p>XSD document type shells <term outputclass="RFC-2119" rev="terminology">MUST NOT</term> directly declare element types or attributes (except for the <xmlatt>domains</xmlatt> attribute, which always reflects the details of the domains and structural types integrated by the shell).</p></li></ul></draft-comment>-->
+    <!--<p>XSD document-type shells <term outputclass="RFC-2119" rev="terminology">MUST NOT</term> directly declare element types or attributes (except for the <xmlatt>domains</xmlatt> attribute, which always reflects the details of the domains and structural types integrated by the shell).</p>-->
+    <!--<draft-comment author="robander" time="20 February 2014">Maybe we can get consistent here? Use conref? Or does the use of @domains for XSD cause problems?<ul><li>Text from DTD doctype:<p>Each section of the document-type shell <ph rev="review-2">must</ph> occur in the following order. The modular DTD approach to specialization and constraints relies heavily upon parameter entities. Parameter entities must be declared before they are used, so the order defined below is necessary in order to support those features while complying with more basic XML parsing rules.</p></li><li>Text from RNG:<p>RELAX NG document-type shells <term outputclass="RFC-2119" rev="terminology">MUST NOT</term> directly declare element types or attributes. A RELAX NG document-type shell <term outputclass="RFC-2119" rev="terminology">MUST</term> conform to the following coding requirements, as well as the requirements defined in <xref href="using-relax-ng.dita"/>.</p></li><li>Text from XSD:<p>XSD document-type shells <term outputclass="RFC-2119" rev="terminology">MUST NOT</term> directly declare element types or attributes (except for the <xmlatt>domains</xmlatt> attribute, which always reflects the details of the domains and structural types integrated by the shell).</p></li></ul></draft-comment>-->
     <p>XSD-based document-type shells use the XML Schema redefine feature
         (<xmlelement>xs:redefine</xmlelement>) to override base group definitions for content models
       and attribute lists. This facility is analogous to the parameter entities that are used for
@@ -23,7 +23,7 @@
       <dlentry>
         <dt>Topic or map domains</dt>
         <dd>
-          <p>For each element or attribute domain that is integrated into the document type shell,
+          <p>For each element or attribute domain that is integrated into the document-type shell,
             this section uses an <xmlelement>xs:include</xmlelement> element to include the XSD
             module for that domain. </p>
           <p outputclass="example">For
@@ -51,21 +51,21 @@
                 <filepath>tblDeclMod.xsd</filepath>)</li>
           </ul>
           <p>The group files and the module files for base groups can be specified in any order.</p>
-          <p>For each element extended by one or more domains, the document type shell must redefine
+          <p>For each element extended by one or more domains, the document-type shell must redefine
             the model group for the element to a list of alternatives including the literal name of
             the element and the element extension model group from each domain that is providing
-            specializations. To integrate a new domain in the document type shell, use the schema
+            specializations. To integrate a new domain in the document-type shell, use the schema
               <xmlelement>xs:redefine</xmlelement> mechanism to import a group definition file while
             redefining and extending an element from that group. The model group requires a
             reference to itself to extend the base model group.</p>
-          <p>For each attribute extended by one or more domains, the document type shell must
+          <p>For each attribute extended by one or more domains, the document-type shell must
             redefine the attribute extension model group for the attribute to a list of alternatives
             including the literal name of the attribute and the attribute extension model group from
             each domain that is providing specializations. To integrate a new attribute domain in
-            the document type shell, use the schema <xmlelement>xs:redefine</xmlelement> mechanism
+            the document-type shell, use the schema <xmlelement>xs:redefine</xmlelement> mechanism
             to import the <filepath>commonElementGrp.xsd</filepath> group file while redefining and
             extending the base attribute.</p>
-          <p otherprops="examples">For example, the following portion of a document type shell
+          <p otherprops="examples">For example, the following portion of a document-type shell
             includes the common metadata module and then adds a domain extension of the
               <xmlelement>metadata</xmlelement> element from the metadata group. It also extends the
               <xmlatt>props</xmlatt> attribute from the common element module to add the specialized
@@ -99,10 +99,10 @@
               troubleshooting specialization is specialized from topic but includes elements from
               task, then the task structural module must be included in the document shell.</ph></p>
           <p>If a structural type is constrained, that constraint will be included rather than the
-            module itself; for example, in a document type shell that constrains the task
+            module itself; for example, in a document-type shell that constrains the task
             specialization, the task constraint module will be included rather than the task
             module.</p>
-          <p otherprops="examples">For example, the following portion of a document type shell
+          <p otherprops="examples">For example, the following portion of a document-type shell
             includes the structural modules for topic and
             concept:.<codeblock>&lt;xs:include schemaLocation="urn:oasis:names:tc:dita:xsd:topicMod.xsd:1.3"/&gt;
 &lt;xs:include schemaLocation="urn:oasis:names:tc:dita:xsd:conceptMod.xsd:1.3"/&gt;</codeblock></p>
@@ -150,7 +150,7 @@
               <xmlelement>concept</xmlelement> element. That group is defined as including
               <xmlelement>concept</xmlelement> plus the <codeph>info-types</codeph> group. The
             following examples demonstrate how to control topic nesting within
-              <xmlelement>concept</xmlelement> using a document type shell.</p>
+              <xmlelement>concept</xmlelement> using a document-type shell.</p>
           <ul otherprops="examples">
             <li>To have <xmlelement>concept</xmlelement> only nest itself, the
                 <codeph>info-types</codeph> group must be defined so that it does not add any

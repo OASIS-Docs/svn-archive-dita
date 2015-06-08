@@ -2,19 +2,19 @@
 <!DOCTYPE concept PUBLIC "-//OASIS//DTD DITA Concept//EN" "concept.dtd">
 <concept id="concept_rrq_p45_dn" rev="DITA1.3 proposal-13112">
   <title>RELAX NG: Coding requirements for document-type shells</title>
-  <shortdesc>A document type shell integrates one or more topic type or map type modules, zero or
+  <shortdesc>A document-type shell integrates one or more topic type or map type modules, zero or
     more domain modules, and zero or more constraint modules.</shortdesc>
   <conbody>
-    <p>Because RELAX NG modules are self-integrating, document type shells only need to include
+    <p>Because RELAX NG modules are self-integrating, document-type shells only need to include
       vocabulary modules. Unlike DTDs, there is no separate specification required in order to
       integrate domain and nested topic elements into the base content models. Also, constraint
       modules simply override the patterns that they constrain directly in the constraint module
       itself. However, the default value for the <xmlatt>domains</xmlatt> attribute cannot
       automatically be constructed using RELAX NG facilities. Thus, the <xmlatt>domains</xmlatt>
-      attribute value has to be directly specified in the document type shell. In addition, the
+      attribute value has to be directly specified in the document-type shell. In addition, the
       names of element types that define <xmlatt>id</xmlatt> attributes of type "ID" must be listed
-      in the redefinition of the "any" pattern that is required in each document type shell.</p>
-    <!--<note>For modules that use the <xmlelement>moduleDesc</xmlelement> element, the <xmlatt>domains</xmlatt> attribute contribution <term outputclass="RFC-2119" rev="terminology">SHOULD</term> be in the <xmlelement>domainsContribution</xmlelement> element. This enables tools to automatically construct the <xmlatt>domains</xmlatt> attribute value in document type shells as an aid to authoring or automatically generating document type shells.<draft-comment author="Kristen Eberlein" time="15 February 2014" disposition="open">Why is this a note?</draft-comment><draft-comment author="robander" time="16 February 2015">Also: after encountering dubious language in DTD/RNG topics about auto-assembly, do we really need to continue making or highlighting rules that are there to enable automatic generation of shells? Existing rules for DTD/XSD were never as useful as originally imagined, and I don't think the rules designed to aid in auto-assembly actually did so.</draft-comment></note>-->
+      in the redefinition of the "any" pattern that is required in each document-type shell.</p>
+    <!--<note>For modules that use the <xmlelement>moduleDesc</xmlelement> element, the <xmlatt>domains</xmlatt> attribute contribution <term outputclass="RFC-2119" rev="terminology">SHOULD</term> be in the <xmlelement>domainsContribution</xmlelement> element. This enables tools to automatically construct the <xmlatt>domains</xmlatt> attribute value in document-type shells as an aid to authoring or automatically generating document-type shells.<draft-comment author="Kristen Eberlein" time="15 February 2014" disposition="open">Why is this a note?</draft-comment><draft-comment author="robander" time="16 February 2015">Also: after encountering dubious language in DTD/RNG topics about auto-assembly, do we really need to continue making or highlighting rules that are there to enable automatic generation of shells? Existing rules for DTD/XSD were never as useful as originally imagined, and I don't think the rules designed to aid in auto-assembly actually did so.</draft-comment></note>-->
     <dl>
       <dlentry>
         <dt>Root element declaration</dt>
@@ -34,7 +34,7 @@
       <dlentry>
         <dt>DITA domains attribute</dt>
         <dd>
-          <p>The document type shell must list the domain or structural modules that are named as
+          <p>The document-type shell must list the domain or structural modules that are named as
             dependencies in the <xmlatt>domains</xmlatt> attribute value. The values are taken from
             each vocabulary and constraint module, in addition to any domains contributions based on
             constraints implemented within the shell.</p>
@@ -58,7 +58,7 @@
       <dlentry id="content-constraint">
         <dt>Content constraint integration</dt>
         <dd>
-          <p>The document type shell must include any constraint modules. Any module that is
+          <p>The document-type shell must include any constraint modules. Any module that is
             constrained in this section (including the base topic or map modules) will be left out
             of the following section. </p>
           <p outputclass="example" otherprops="examples">For example, when the following constraint
@@ -82,8 +82,8 @@
             type shell within the reference to the domain module for the domain. In this case, the
             constraint represented by the pattern redefinition still must be declared in the
               <xmlatt>domains</xmlatt> attribute; the <xmlatt>domains</xmlatt> contribution should
-            be documented in the document type shell with the constraint. There is not a designated
-            section of the document type shell for this type of constraint; it can be placed either
+            be documented in the document-type shell with the constraint. There is not a designated
+            section of the document-type shell for this type of constraint; it can be placed either
             in <xref href="#concept_rrq_p45_dn/content-constraint" format="dita"/> or <xref
               href="#concept_rrq_p45_dn/module-inclusion" format="dita"/>.</p>
           <p otherprops="examples">The following example demonstrates the portion of a document type
@@ -112,7 +112,7 @@
       <dlentry id="module-inclusion">
         <dt>Module inclusions</dt>
         <dd>
-          <p>The document type shell must include any unconstrained domain or structural module. If
+          <p>The document-type shell must include any unconstrained domain or structural module. If
             the top-level map or topic type is unconstrained, it is also included in this
             section.</p>
           <p outputclass="example">For
@@ -194,11 +194,11 @@
       &lt;/choice>
     &lt;/zeroOrMore>
   &lt;/define>
-&lt;/div></codeblock></p><p>Where the <xmlelement>name</xmlelement> element within the <xmlelement>except</xmlelement> element is repeated for each element type that is used from the document type shell that defines the <xmlatt>id</xmlatt> attribute as type "ID".</p><draft-comment author="Kristen Eberlein" time="6 April 2014" disposition="open"><p>Comments from review #1: </p><p>"Eliot Kimber: "We may need to say something about providing for foreign domains, which require you to include excusions for the namespaces used by those domains."</p><p>Rewrite suggested by Dick Hamilton: "Repeat the <xmlelement>name</xmlelement> element within the <xmlelement>except</xmlelement> for each element type in the document type shell that defines the @id attribute as type "ID".</p></draft-comment></dd></dlentry>-->
+&lt;/div></codeblock></p><p>Where the <xmlelement>name</xmlelement> element within the <xmlelement>except</xmlelement> element is repeated for each element type that is used from the document-type shell that defines the <xmlatt>id</xmlatt> attribute as type "ID".</p><draft-comment author="Kristen Eberlein" time="6 April 2014" disposition="open"><p>Comments from review #1: </p><p>"Eliot Kimber: "We may need to say something about providing for foreign domains, which require you to include excusions for the namespaces used by those domains."</p><p>Rewrite suggested by Dick Hamilton: "Repeat the <xmlelement>name</xmlelement> element within the <xmlelement>except</xmlelement> for each element type in the document-type shell that defines the @id attribute as type "ID".</p></draft-comment></dd></dlentry>-->
     </dl>
     <example id="example-shell">
       <title>Example: Document type shell for a topic information type</title>
-      <p>For an example of the RELAX NG markup that is used to construct a document type shell, see
+      <p>For an example of the RELAX NG markup that is used to construct a document-type shell, see
         any of the RNG-based document-type shells that are distributed with the DITA
         specification..</p>
     </example>
