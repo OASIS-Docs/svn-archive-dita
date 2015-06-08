@@ -17,29 +17,27 @@
       combine multiple <ph rev="targeted-review">module</ph> types in a single document without
       complicating transformation logic.</p>
     <p>The sequence of values in the <xmlatt>class</xmlatt> attribute is important because it tells
-      processors which value is the most general and which is most specific. This is especially
-      important for "specializing" transformations, where you can apply a general rule that says: if
-      the element doesn't have a mapping to the target topic type, simply use the last value of the
-        <xmlatt>class</xmlatt> attribute (and assume that the specialized topic type is reusing some
-      general element declarations, which only have mappings for the level at which they were
-      declared).</p>
+      processors which value is the most general and which is most specific.
+        <!--This is especially important for "specializing" transformations, where you can apply a general rule that says: if the element doesn't have a mapping to the target topic type, simply use the last value of the <xmlatt>class</xmlatt> attribute (and assume that the specialized topic type is reusing some general element declarations, which only have mappings for the level at which they were declared).--><ph
+        rev="targeted-review">This sequence is what enables both specialization aware processing and
+        generalization.</ph></p>
     <section>
       <title>Syntax</title>
       <p>Values for the <xmlatt>class</xmlatt> attribute have the following syntax requirements:<ul>
           <li>An initial "-" or "+" character followed by one or more spaces. Use "-" for element
             types that are defined in structural vocabulary modules, and use "+" for element types
             that are defined in domain modules.</li>
-          <li>A sequence of one or more pair tokens of the form
+          <li>A sequence of one or more tokens of the form
                 <codeph>"<varname>modulename</varname>/<varname>typename</varname>",</codeph> with
-            each pair of tokens separated by one or more spaces, where <varname>modulename</varname>
-            is the short name of the vocabulary module and <varname>typename</varname> is the
-            element type name. Tokens are ordered left to right from most general to most
-              specialized.<p>These pair tokens provide a mapping for every structural type or domain
-              in the ancestry of the specialized element. The specialization hierarchy for a given
-              element type must reflect any intermediate modules between the base type and the
-              specialization type, even those in which no element renaming occurs.</p></li>
+            each taoken separated by one or more spaces, where <varname>modulename</varname> is the
+            short name of the vocabulary module and <varname>typename</varname> is the element type
+            name. Tokens are ordered left to right from most general to most specialized.<p>These
+              tokens provide a mapping for every structural type or domain in the ancestry of the
+              specialized element. The specialization hierarchy for a given element type must
+              reflect any intermediate modules between the base type and the specialization type,
+              even those in which no element renaming occurs.</p></li>
           <li>At least one trailing space character (" "). The trailing space ensures that string
-            matches on the pair tokens can always include a leading and trailing space in order to
+            matches on the tokens can always include a leading and trailing space in order to
             reliably match full tokens. </li>
         </ul></p>
     </section>

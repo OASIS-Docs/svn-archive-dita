@@ -3,17 +3,19 @@
 <concept id="generalization-processor-expectations">
  <title>Processor expectations when generalizing elements</title>
  <shortdesc>Generalization processors convert elements from one or more modules into their less
-  specialized form. The list of modules can be supplied by a generalizer running the process, or it
-  can be inferred based on knowledge of a target document-type shell.</shortdesc>
+  specialized form. The list of modules <ph rev="targeted-review">can be supplied to a
+   generalization processor</ph>, or it can be inferred based on knowledge of a target document-type
+  shell.</shortdesc>
  <conbody>
-  <p>The generalizer can supply the source and target modules for each generalization, for example,
-   "generalize from reference to topic". The generalizer can specify multiple target modules, for
-   example, "generalize from reference to topic and from ui-d to topic". When the source and target
-   modules are not supplied, generalization is assumed to be from all structural types to the base
-   (topic or map), and no generalization is performed for domains. </p>
-  <p>The generalizer also can supply the target document-type shell. When the target document-type
-   shell is not supplied, the generalized document will not contain a reference to a document type
-   shell.</p>
+  <p>The person or application initiating a generalization process can supply the source and target
+   modules for each generalization, for example, "generalize from reference to topic". Multiple
+   target modules can be specified, for example, "generalize from reference to topic and from ui-d
+   to topic". When the source and target modules are not supplied, the generalization process is
+   assumed to be from all structural types to the base (topic or map), and no generalization is
+   performed for domains. </p>
+  <p>The person or application initiating a generalization process also can supply the target
+   document-type shell. When the target document-type shell is not supplied, the generalized
+   document will not contain a reference to a document type shell.</p>
   <draft-comment author="robander" time="16 February 2015">Note: all of this content has changed
    little since DITA 1.0, but seems to contain a lot of rules-by-example, with examples showing how
    a user (generalizer) interacts with the process. I'm a little uncomfortable that we define rules
@@ -26,17 +28,17 @@
     "processor expectations".</p><p>For reference, the topic in DITA 1.0: <xref
      href="http://docs.oasis-open.org/dita/v1.0/archspec/generalize.html" format="html"
      scope="external"/></p></draft-comment>
-  <p>A generalization process <term outputclass="RFC-2119" rev="terminology">SHOULD</term> be able
+  <p>A generalization processor <term outputclass="RFC-2119" rev="terminology">SHOULD</term> be able
    to handle cases where it is given:</p>
   <ul>
    <li>Only source modules for generalization (in which case the designated source types are
     generalized to topic or map)</li>
-   <li>Only target modules for generalization (in which case all descendants of the target are
+   <li>Only target modules for generalization (in which case all descendants of each target are
     generalized to that target)</li>
-   <li>Both (in which case only the specified descendants of the target are generalized to that
+   <li>Both (in which case only the specified descendants of each target are generalized to that
     target)</li>
   </ul>
-  <p>For each structural type instance, the generalization process checks whether the structural
+  <p>For each structural type instance, the generalization processor checks whether the structural
    type instance is a candidate for generalization, or whether it has domains that are candidates
    for generalization. It is important to be selective about which structural type instances to
    process; if the process simply generalizes every element based on its <xmlatt>class</xmlatt>
@@ -124,7 +126,7 @@
      Otherwise, ignore the element.</stentry>
    </strow>
   </simpletable>
-  <p>When renaming elements during round-trip generalization, the generalization process <term
+  <p>When renaming elements during round-trip generalization, the generalization processor <term
     outputclass="RFC-2119" rev="terminology">SHOULD</term> preserve the values of all attributes.
    When renaming elements during one-way or migration generalization, the process <term
     outputclass="RFC-2119" rev="terminology">SHOULD</term> preserve the values of all attributes
