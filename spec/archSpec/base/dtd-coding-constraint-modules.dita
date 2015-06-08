@@ -131,6 +131,29 @@
         </dlentry>
       </dl>
     </section>
+    <section id="remove-base-element">
+      <title>Constraining to replace a base element with domain extensions</title>
+      <p>When element domains are used to extend a base element, those extensions can be used to
+        replace the base element. This form of constraint is done inside the document-type
+        shell.</p>
+      <p>Within a document-type shell, <xref
+          href="dtd-coding-doctype-shell.dita#shell-dtd-coding-reqs/domain-extensions">domain
+          extensions</xref> are implemented by declaring an entity for a base element. The value of
+        the entity can omit any base element types from which the other element types that are
+        listed are specialized. Omitting a base type constitutes a form of constraint; as with any
+        other constraint, this form of constraint must contribute a token to the
+          <xmlatt>domains</xmlatt> attribute. That token can be defined a module file (which does
+        not define any other entities or values), or the token can be placed directly into the
+        document-type shell definition for the <codeph>included-domains</codeph> entity.</p>
+      <p otherprops="examples">In the following example, the <xmlelement>pre</xmlelement> base type
+        is removed from the entity declaration, effectively allowing only specializations of
+          <xmlelement>pre</xmlelement> but not <xmlelement>pre</xmlelement> itself. This omission
+        would require the use of a <xmlatt>domains</xmlatt> contribution token within the
+          <codeph>included-domains</codeph> entity.<codeblock otherprops="examples"><![CDATA[<!ENTITY % pre
+    "%pr-d-pre; | 
+     %sw-d-pre; | 
+     %ui-d-pre;">]]></codeblock></p>
+    </section>
   </conbody>
 </concept>
 
