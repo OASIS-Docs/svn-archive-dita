@@ -30,7 +30,7 @@
       </fig>
       <p>This markup is functionally equivalent to applying the conditions in
           <filepath>some.ditaval</filepath> to the topics that are referenced in the nested map. For
-        the purposes of filtering, it could be rewritten in the following way; the extra
+        the purposes of filtering, it could be rewritten in the following way. The extra
           <xmlelement>topicgroup</xmlelement> container is used here to ensure filtering is not
         applied to <filepath>parent.dita</filepath>, as it would not be in the original
         example:<codeblock>&lt;topicref href="parent.dita">
@@ -71,14 +71,20 @@
     ... This one is not in the filtered branch ...
   &lt;/topicref>
 &lt;/topicref></codeblock><p>Chris Nitchie suggested rewriting as <xmlelement>topicgroup</xmlelement> which I've done.</p></draft-comment>--></p>
-      <p>For the purposes of filtering, this map could also be rewritten
-        as:<codeblock>&lt;topicref href="parent.dita">
+      <p>For the purposes of filtering, this map could also be rewritten as follows. <ph
+          rev="targeted-review">Filtering based on <xmlelement>ditavalref</xmlelement> applies to
+          the containing element and its children, so in each case, the files
+            <filepath>nestedTopic1.dita</filepath>, <filepath>nestedTopic2.dita</filepath>, and
+            <filepath>nestedTopic3.dita</filepath> are filtered against the conditions in
+            <filepath>some.ditaval</filepath>. In each version, <filepath>parent.dita</filepath> is
+          not a parent for the <xmlelement>ditavalref</xmlelement>, so it is not
+        filtered.</ph><codeblock>&lt;topicref href="parent.dita">
   &lt;topicref href="nestedTopic1.dita">
-    &lt;ditavalref href="some.ditaval"/>
+    <b>&lt;ditavalref href="some.ditaval"/></b>
     &lt;topicref href="nestedTopic2.dita"/>
   &lt;/topicref>
   &lt;topicref href="nestedTopic3.dita">
-    &lt;ditavalref href="some.ditaval"/>
+    <b>&lt;ditavalref href="some.ditaval"/></b>
   &lt;/topicref>
 &lt;/topicref>
 </codeblock></p>

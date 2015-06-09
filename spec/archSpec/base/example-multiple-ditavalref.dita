@@ -1,15 +1,18 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE concept PUBLIC "-//OASIS//DTD DITA Concept//EN" "concept.dtd">
 <concept id="example-multiple-ditavalref">
-  <title>Example: Multiple <xmlelement>ditavalref</xmlelement> on a branch</title>
+  <title>Example: Multiple <xmlelement>ditavalref</xmlelement> elements on a branch</title>
   <shortdesc>Multiple <xmlelement>ditavalref</xmlelement> elements may be used on a single map
     branch to create multiple distinct copies of the branch.</shortdesc>
   <conbody>
     <example id="mutltiple-ditavalref-create-multiple-branches">
       <p>Consider the following DITA map that contains a branch with three peer
-          <xmlelement>ditavalref</xmlelement> elements; two of the
-          <xmlelement>ditavalref</xmlelement> elements contain sub-elements that specify how
-        effective resource names are constructed:</p>
+          <xmlelement>ditavalref</xmlelement> elements. <ph rev="targeted-review">Because topics in
+          the original branch are filtered in three different ways, processors are effectively
+          required to handle three copies of the entire branch. Sub-elements within the
+            <xmlelement>ditavalref</xmlelement> elements are used to control how new resource names
+          are constructed for two copies of the branch; one copy (based on the conditions in
+            <filepath>win.ditaval</filepath>) is left with the original file names.</ph></p>
       <fig id="fig_gmm_phj_ln">
         <title><filepath>input.ditamap</filepath></title>
         <codeblock>
@@ -40,10 +43,6 @@
   &lt;prop att="platform" action="exclude"/>
 &lt;/val></codeblock>
       </fig>
-      <!--<draft-comment author="Kristen Eberlein" time="8 February 2014">Jarno Elvirta suggests that we change the DITAVAL file to the following:<codeblock>&lt;val>
-  &lt;prop att="platform" val="win" action="include"/>
-  &lt;prop att="platform" action="exclude"/>
-&lt;/val></codeblock>He thinks that this would height the fact that everyone other than the one value is excluded. Same for the other DITAVAL files.</draft-comment><draft-comment author="robander" time="14 March 2014">Done, as suggested.</draft-comment>-->
       <fig id="fig_dym_phj_ln">
         <title>Contents of <filepath>mac.ditaval</filepath></title>
         <codeblock>&lt;val>
