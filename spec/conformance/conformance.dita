@@ -29,8 +29,9 @@
           specification</li>
       </ul>
       <p>Implementations that include some (but not all) DITA features are considered conforming as
+        long as
         <!--long as all <term outputclass="RFC-2119" rev="terminology">REQUIRED</term> features relevant to the implementation are included, and -->all
-        of the features that are included follow the requirements given in the DITA
+        of the features that are included follow the requirements that are given in the DITA
         specification.</p>
       <p>An implementation that does not include a particular optional feature <term
           outputclass="RFC-2119" rev="terminology">MUST</term> be prepared to interoperate with other implementations
@@ -64,25 +65,25 @@
     <!--<section><title>Conformation of document types and modules</title><p>A <term>conforming document type</term> is a document type that consists only of conforming DITA vocabulary and constraint modules. </p><p>A <term>conforming document-type shell</term> is a document type shell that represents a conforming DITA document type and conforms to the requirements for DITA document-type shells.</p><p>A <term>conforming vocabulary module</term> is a vocabulary module that conforms to the requirements for its module type.</p><p>A <term>conforming constraint module</term> is a constraint module that conforms to the requirements for its module type.</p></section>-->
     <section>
       <title>Conformance of processors</title>
-      <p>The conformance of processors can only be determined for <term>DITA aware
-        processors</term>. We define three types of DITA aware processors.</p>
+      <p>The conformance of processors can only be determined for <term>DITA-aware
+        processors</term>. We define three types of DITA-aware processors.</p>
       <dl>
         <dlentry>
-          <dt>DITA aware processor</dt>
+          <dt>DITA-aware processor</dt>
           <dd>A processor that implements all required processing relevant to the vocabulary modules
             that it claims to support. A DITA-aware processor <term outputclass="RFC-2119"
               rev="terminology">MUST</term> support at least one map or topic type, whether defined
             by the DITA standard or defined as a custom vocabulary module.</dd>
         </dlentry>
         <dlentry>
-          <dt>Specialization aware processor</dt>
-          <dd>A DITA aware processor that can handle any document specialized from some set of DITA
+          <dt>Specialization-aware processor</dt>
+          <dd>A DITA-aware processor that can handle any document specialized from some set of DITA
             vocabulary modules, though it might not be able to support all base topic or map
             elements.</dd>
         </dlentry>
         <dlentry>
           <dt>Fully aware processor</dt>
-          <dd>A DITA aware processor that unconditionally supports all base vocabulary modules,
+          <dd>A DITA-aware processor that unconditionally supports all base vocabulary modules,
             which implies support for all non-vocabulary-specific DITA features, such as content
             references and key references. It applies relevant processing to all DITA elements based
             on their <xmlatt>class</xmlatt> and <xmlatt>domains</xmlatt> attribute values.</dd>
@@ -91,21 +92,22 @@
       <p>For example, a general-purpose processor that can process XML documents to produce a
         particular output using user-created configurations or scripts is not itself DITA-aware.
         However, that same processor packaged with a DITA-specific configuration or script would be
-        a DITA aware processor. A script or configuration for this processor that only operates on
+        a DITA-aware processor. A script or configuration for this processor that only operates on
         tag names as defined in specific DITA vocabulary modules would make the tool DITA aware but
-        not specialization aware. A script or configuration that operated on DITA <xmlatt>class</xmlatt> attribute
-        values would be both DITA aware and specialization aware.</p>
+        not specialization aware. A script or configuration that operated on DITA
+          <xmlatt>class</xmlatt> attribute values would be both DITA aware and specialization
+        aware.</p>
       <!--<note>A processor that does not claim to be DITA-aware can be neither a conforming nor a non-conforming DITA processor. In particular, processors that process XML generally but do not claim to be DITA aware cannot be described as non-conforming DITA processors. Such processors are simply DITA unaware.</note>-->
       <!--<p>A <term>conforming DITA processor</term> is a DITA aware <draft-comment author="Kristen Eberlein" time="16 November 2013">Should this be changed to read "that applies relevant processing for the vocabulary modules that it claims to support"? Parallelism with the next term definition.</draft-comment></p>-->
       <!--<p>A <term>conforming specialization-aware processor</term> is </p>-->
-      <p>In general, specialization aware processors will be able to reliably process all conforming
-        DITA documents, providing at least some default behavior for all DITA elements, while DITA
-        aware processors might only be able to reliably process documents that use the vocabulary
-        modules that those processors support.</p>
+      <p>In general, specialization-aware processors will be able to reliably process all conforming
+        DITA documents, providing at least some default behavior for all DITA elements, while
+        DITA-aware processors might only be able to reliably process documents that use the
+        vocabulary modules that those processors support.</p>
     </section>
     <section>
       <title>Functional support</title>
-      <p>DITA aware processors support the following functional areas:</p>
+      <p>DITA-aware processors support the following functional areas:</p>
       <dl>
         <dlentry>
           <dt>Production of output</dt>
@@ -117,10 +119,10 @@
           <dt>Editing, managing, and storage</dt>
           <dd>The editing, managing, and storage of DITA documents. Examples of processors that
             perform this function are authoring tools and component content management systems
-            (CCMs).</dd>
+            (CCMS).</dd>
         </dlentry>
       </dl>
-      <p>A given processor might provide some or all of this function. For example, a DITA aware
+      <p>A given processor might provide some or all of this function. For example, a DITA-aware
         editor that includes the ability to generate print versions of DITA documents represents
         both a final-form processor and an editing processor. Likewise, a content or component
         management system might tightly integrate final-form DITA processors. Each processor type
@@ -133,7 +135,7 @@
           rev="terminology">MUST</term> implement address resolution and content reference
         resolution. Such processors <term outputclass="RFC-2119" rev="terminology">SHOULD</term>
         implement filtering.</p>
-      <p>For example, a specialization aware processor that produces final-form output need not
+      <p>For example, a specialization-aware processor that produces final-form output need not
         provide special presentation results for glossary entry topics, but it must implement
         resolution of key-based references to glossary entry topics from
           <xmlelement>keyword</xmlelement> or <xmlelement>term</xmlelement> elements, because
@@ -143,7 +145,7 @@
           <term outputclass="RFC-2119" rev="terminology">MUST</term> enable the creation or storage
         of DITA documents that use all DITA features, even if the processor is not aware of the DITA
         semantics for those features. </p>
-      <p>For example, a DITA aware editor need not provide specific support for creating or
+      <p>For example, a DITA-aware editor need not provide specific support for creating or
         resolving content references, but it must allow, using normal XML editing methods, the
         creation and editing of content references. A content management system that supports map
         types that allow relationship tables but does not directly support relationship table
