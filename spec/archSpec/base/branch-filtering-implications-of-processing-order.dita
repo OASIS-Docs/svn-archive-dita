@@ -22,28 +22,31 @@
       in the process. Because externally-specified "exclude" conditions always take precedence over
       branch-specific conditions, content excluded based on external conditions will always be
       removed, regardless of the order in which processors evaluate conditions.</p>
-  <p>Processors should consider the following points when determining a processing order:<ul>
-    <li>If links are generated based on the map hierarchy, those links should be created using the
-          renamed keys and URIs that result from evaluating <xmlelement>ditavalref</xmlelement>, to
-          ensure that the links are consistent within the modified branches. For example, sequential
-          links based on a map hierarchy should remain within the appropriate modified branch.</li>
-    <li>If conrefs are resolved in topics before the <xmlelement>ditavalref</xmlelement> filter
-          conditions are evaluated, content that applies to multiple audiences can be brought in and
-          (later in the process) selectively filtered by branch. For example, if a set of
-          installation steps is pulled in with conref (from outside the branch), it might contain
-          information that is later filtered by platform based on
-            <xmlelement>ditavalref</xmlelement>. This results in copies of the steps that are
-          specific to each operating system. If conref is processed after the
-            <xmlelement>ditavalref</xmlelement>, content might be pulled in that has not been
-          appropriately filtered for the new context.</li>
-    <li>The same scenario applies to conref values that push content into the branch; pushing
-     content prior to resolving the <xmlelement>ditavalref</xmlelement> conditions allows content
-     for multiple conditions to be pushed into the branch, and then filtered by branch based on the
-      <xmlelement>ditavalref</xmlelement> conditions. If the branch using
-      <xmlelement>ditavalref</xmlelement> pushes content elsewhere, resolving
-      <xmlelement>ditavalref</xmlelement> first could result in multiple copies of the content to be
-     pushed (one for each branch), resulting in multiple potentially conflicting copies pushed to
-     the new destination.</li>
-   </ul></p>
+  <p>Processors should consider the following points when determining a processing order:</p>
+    <ul>
+      <li>If links are generated based on the map hierarchy, those links should be created using the
+        renamed keys and URIs that result from evaluating <xmlelement>ditavalref</xmlelement>, to
+        ensure that the links are consistent within the modified branches. For example, sequential
+        links based on a map hierarchy should remain within the appropriate modified branch.</li>
+      <li>If conrefs are resolved in topics before the <xmlelement>ditavalref</xmlelement> filter
+        conditions are evaluated, content that applies to multiple audiences can be brought in and
+        (later in the process) selectively filtered by branch. For example, if a set of installation
+        steps is pulled in with conref (from outside the branch), it might contain information that
+        is later filtered by platform based on <xmlelement>ditavalref</xmlelement>. This results in
+        copies of the steps that are specific to each operating system. If conref is processed after
+        the <xmlelement>ditavalref</xmlelement>, content might be pulled in that has not been
+        appropriately filtered for the new context.</li>
+      <li>The same scenario applies to conref values that push content into the branch.<ul>
+          <li>Pushing content into a branch prior to resolving the
+              <xmlelement>ditavalref</xmlelement> conditions allows content for multiple conditions
+            to be pushed and then filtered by branch based on the
+              <xmlelement>ditavalref</xmlelement> conditions.</li>
+          <li>If the branch using <xmlelement>ditavalref</xmlelement> pushes content elsewhere,
+            resolving <xmlelement>ditavalref</xmlelement> first could result in multiple copies of
+            the content to be pushed (one for each branch), resulting in multiple potentially
+            conflicting copies pushed to the new destination.</li>
+        </ul>
+      </li>
+    </ul>
  </conbody>
 </concept>
