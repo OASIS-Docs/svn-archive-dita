@@ -1,0 +1,128 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE concept PUBLIC "-//OASIS//DTD DITA Concept//EN"
+ "concept.dtd">
+<concept id="resource-names" xml:lang="en-us" rev="DITA1.3 proposal-13059a">
+    <title>Branch filtering: Impact on resource and key names</title>
+    <shortdesc>When map branches are cloned by a processor in order to support multiple condition
+        sets, processors must manage conflicting resource names and key names. The
+            <xmlelement>ditavalref</xmlelement> element allows the specification of metadata to
+        allow authors to control how resource and key names are renamed.</shortdesc>
+    <prolog>
+        <metadata>
+            <keywords>
+                <indexterm>branch filtering</indexterm>
+            </keywords>
+        </metadata>
+    </prolog>
+    <conbody>
+        <note>While the processing controls described here are primarily intended for use with map
+            branches that specify multiple condition sets, they can also be used with map branches
+            that only include a single <xmlelement>ditavalref</xmlelement> element.</note>
+        <p>When a map branch uses multiple condition sets, processors must create multiple effective
+            copies of the branch to support the different conditions. This results in potential
+            conflicts for resource names, key names, and key scopes. Metadata inside of the
+                <xmlelement>ditavalref</xmlelement> element is available to provide control over
+            these values, so that keys, key scopes, and URIs can be individually referenced within a
+            branch.</p>
+        <p>For example, the following branch uses two condition sets for one map branch:</p>
+        <codeblock>&lt;topicref href="productFeatures.dita" keys="features" keyscope="prodFeatures">
+  &lt;ditavalref href="novice.ditaval"/>
+  &lt;ditavalref href="admin.ditaval"/>
+  &lt;topicref href="newFeature.dita" keys="newThing"/>
+&lt;/topicref></codeblock>
+        <p>In this case, a processor will have two effective copies of
+                <filepath>productFeatures.dita</filepath> and <filepath>newFeature.dita</filepath>.
+            One copy of each topic will be filtered using the conditions in
+                <filepath>novice.ditaval</filepath>, and another copy will be filtered using the
+            conditions in <filepath>admin.ditaval</filepath>. In this case each copy of
+                <filepath>productFeatures.dita</filepath> will use the same key name and key scope,
+            so it is only possible to reference a single filtered version.</p>
+        <p>Metadata within the <xmlelement>ditavalref</xmlelement> element makes it possible to
+            control changes to resource names and key scope names, making it possible to reference
+            distinct filtered copies in a predictable manner.</p>
+        <ul>
+            <li><xmlelement>dvrResourcePrefix</xmlelement> allows a map author to specify a prefix
+                that is added to the start of resource names for each resource in the branch.</li>
+            <li><xmlelement>dvrResourceSuffix</xmlelement> allows a map author to specify a suffix
+                that is added to the end of resource names (before any extension) for each resource
+                in the branch.</li>
+            <li><xmlelement>dvrKeyscopePrefix</xmlelement> allows a map author to specify a prefix
+                that is added to the start of key scope names for each key scope in the branch.</li>
+            <li><xmlelement>dvrKeyscopeSuffix</xmlelement> allows a map author to specify a suffix
+                that is added to the end of key scope names for each key scope in the branch.</li>
+        </ul>
+        <p>For example, the earlier code sample can be modified as follows to create predictable
+            resource names and key scopes for the admin copy of the branch.</p>
+        <codeblock>&lt;topicref href="productFeatures.dita" keys="features" keyscope="prodFeatures">
+  &lt;ditavalref href="novice.ditaval"/>
+  &lt;ditavalref href="admin.ditaval">
+    &lt;ditavalmeta>
+      &lt;dvrResourcePrefix>admin-&lt;/dvrResourcePrefix>
+      &lt;dvrKeyscopePrefix>adminscope-&lt;/dvrKeyscopePrefix>
+    &lt;/ditavalmeta>
+  &lt;/ditavalref>
+  &lt;topicref href="newFeature.dita" keys="newThing"/>
+&lt;/topicref></codeblock>
+        <p>The novice branch does not use any renaming - this allows it to be treated as the default
+            copy of the branch. This means when the topics are filtered using the conditions in
+                <filepath>novice.ditaval</filepath>, resource names and key names are unmodified, so
+            that references to the original resource name and key name will resolve to topics in the
+            novice copy of the branch. This has the following effect on topics filtered using the
+            conditions in <filepath>admin.ditaval</filepath>:</p>
+        <ul>
+            <li>The prefix "admin-" is added to the beginning of each resource name in the admin branch.<ul>
+                    <li>The resource <filepath>productFeatures.dita</filepath> becomes
+                            <filepath>admin-productFeatures.dita</filepath></li>
+                    <li>The resource <filepath>newFeature.dita</filepath> becomes
+                            <filepath>admin-newFeature.dita</filepath></li>
+                </ul></li>
+            <li>The prefix "adminscope-" is added to the existing key scope "prodFeatures".<ul>
+                    <li>Using <codeph>keyref="adminscope-prodFeatures.features"</codeph> refers
+                        explicitly to the admin copy of
+                        <filepath>productFeatures.dita</filepath></li>
+                    <li>Using <codeph>keyref="adminscope-prodFeatures.newThing"</codeph> refers
+                        explicitly to the admin copy of <filepath>newFeature.dita</filepath></li>
+                </ul></li>
+        </ul>
+        <section id="ditavalref-on-subbranch">
+            <title>Reaming based on multiple <xmlelement>ditavalref</xmlelement> elements</title>
+            <p>It is possible for a branch with <xmlelement>ditavalref</xmlelement> already in
+                effect to specify an additional <xmlelement>ditavalref</xmlelement>, where each
+                    <xmlelement>ditavalref</xmlelement> includes renaming metadata. For example:</p>
+            <codeblock>&lt;topicref href="branchParent.dita">
+  &lt;ditavalref href="parent.ditaval">
+    &lt;ditavalmeta>&lt;dvrResourcePrefix>parentPrefix-&lt;/dvrResourcePrefix>&lt;/ditavalmeta>
+  &lt;/ditavalref>
+    &lt;!-- additional topics or layers of nesting -->
+    &lt;topicref href="branchChild.dita">
+      &lt;ditavalref href="child.ditaval">
+        &lt;ditavalmeta>&lt;dvrResourcePrefix>childPrefix-&lt;/dvrResourcePrefix>&lt;/ditavalmeta>
+      &lt;/ditavalref>
+    &lt;/topicref>
+&lt;/topicref></codeblock>
+            <p>In this situation, the resource <filepath>branchChild.dita</filepath> is given a
+                prefix based on both the reference to <filepath>parent.ditaval</filepath> and the
+                reference to <filepath>child.ditaval</filepath>. Suffixes and Prefixes are added
+                using an outer-to-inner approach. In the example above, the resource
+                    <filepath>branchChild.dita</filepath> would result in
+                    <filepath>parentPrefix-childPrefix-branchChild.dita</filepath>. Note that the
+                hyphens are part of the specified prefix (they are not added automatically).</p>
+        </section>
+        <section id="conflicts">
+            <title>Handling resource name conflicts</title>
+            <p>It is an error if <xmlelement>ditavalref</xmlelement>-driven branch cloning results
+                in multiple copies of a topic that has the same resolved name. Processors <term
+                    outputclass="RFC-2119" rev="terminology">SHOULD</term> report an error in such
+                cases. Processors <term outputclass="RFC-2119" rev="terminology">MAY</term> recover
+                by using an alternate naming scheme for the conflicting topics.</p>
+            <p rev="review-2">It is possible for a single topic to appear in different branches that
+                set different conditions, yet still produce the same result. For example, a topic
+                may appear in both the admin and novice copies of a branch, but not contain content
+                tailored to either audience; in that case, the filtered copies would match. A
+                processor <term outputclass="RFC-2119" rev="terminology">MAY</term> consider this
+                form of equivalence when determining if two references to the same resource should
+                be reported as an error.</p>
+        </section>
+    </conbody>
+</concept>
+

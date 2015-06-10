@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE concept PUBLIC "-//OASIS//DTD DITA Concept//EN"
+ "concept.dtd">
+<concept id="branch-filter-overview" xml:lang="en-us" rev="DITA1.3 proposal-13059a targeted-review">
+    <title>Overview of branch filtering</title>
+    <shortdesc rev="review-2">Maps or map branches can be filtered independently by adding a
+            <xmlelement>ditavalref</xmlelement> element that identifies the DITAVAL rules to use for
+        that map or map branch.</shortdesc>
+    <prolog>
+        <metadata>
+            <keywords>
+                <indexterm>branch filtering</indexterm>
+            </keywords>
+        </metadata>
+    </prolog>
+    <conbody>
+        <p rev="review-2">The <xmlelement>ditavalref</xmlelement> element is primarily intended to
+            help manage conditional processing in the following use cases.</p>
+        <ol>
+            <li>One map branch needs to be filtered using conditions that do not apply to the rest
+                of the map. <ph otherprops="examples">For example, a map branch might reuse content
+                    written for multiple audiences, but in a context that is only appropriate for
+                    novices. In that case the map branch can be filtered for novices, while the rest
+                    of the map remains appropriate for multiple audiences.</ph></li>
+            <li>One map branch needs to be presented differently for different audiences. <ph
+                    otherprops="examples">For example, a set software documentation might contain
+                    installation instructions that between operating systems. In that case, the map
+                    branch with install instructions needs to be filtered multiple times with
+                    distinct sets of conditions, while the rest of the map remains common to all
+                    operating systems.</ph></li>
+        </ol>
+        <p>Conditions specified using <xmlelement>ditavalref</xmlelement> are used to filter the map
+            branch itself (map elements used to create the branch) as well as local maps or topics
+            referenced by that branch.</p>
+        <p>Filtering rules are often specified globally, outside of the content. When global
+            conditions set a property value to "exclude", that setting overrides any other settings
+            for the same property that may be specified at a branch level. Global conditions that
+            set a conditional property to "include" or "flag" do not override branch level
+            conditions that explicitly set the same property to "exclude".</p>
+        <p>Using <xmlelement>ditavalref</xmlelement> elements, it is possible to specify one set of
+            conditions for a branch, and another set of conditions for a subset of the branch. As
+            with global conditions, properties set to "exclude" for a map or map branch override any
+            other settings for the same property specified for a subset of the branch. Branch
+            conditions that set a conditional property to "include" or "flag" do not override
+            conditions on a subset of the branch that explicitly set the same property to
+            "exclude".</p>
+        <p>In addition to filtering, applications <term outputclass="RFC-2119"
+                rev="terminology review-2">MAY</term> support flagging at the branch level based on
+            conditions that are specified in referenced DITAVAL documents.</p>
+    </conbody>
+</concept>
+
