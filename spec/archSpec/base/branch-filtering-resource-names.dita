@@ -47,7 +47,10 @@
                 that is added to the end of resource names (before any extension) for each resource
                 in the branch.</li>
             <li><xmlelement>dvrKeyscopePrefix</xmlelement> allows a map author to specify a prefix
-                that is added to the start of key scope names for each key scope in the branch.</li>
+                that is added to the start of key scope names for each key scope in the branch. If
+                no key scope is specified for the branch, this can be used to establish a new key
+                scope, optionally combined with a value specified in
+                    <xmlelement>dvrKeyscopeSuffix</xmlelement>.</li>
             <li><xmlelement>dvrKeyscopeSuffix</xmlelement> allows a map author to specify a suffix
                 that is added to the end of key scope names for each key scope in the branch.</li>
         </ul>
@@ -84,6 +87,18 @@
                         explicitly to the admin copy of <filepath>newFeature.dita</filepath></li>
                 </ul></li>
         </ul>
+        <note>In general, the best way to unambiguously reference a topic that will be modified
+            based on branch filtering is to use a key rather than a URI. Key scopes and key names
+            (including those modified based on the elements above) must be calculated by processors
+            before other processing. This means that in the example above, a key reference to
+                <codeph>adminscope-prodFeatures.features</codeph> will always refer explicitly to
+            the instance of <filepath>productFeatures.dita</filepath> filtered against the
+            conditions in <filepath>admin.ditaval</filepath>, regardless of whether a processor has
+            performed the filtering yet. References that use the URI
+                <filepath>productFeatures.dita</filepath> or
+                <filepath>admin-productFeatures.dita</filepath> could resolve differently (or fail
+            to resolve), as discussed in <xref
+                href="branch-filtering-implications-of-processing-order.dita"/>.</note>
         <section id="ditavalref-on-subbranch">
             <title>Reaming based on multiple <xmlelement>ditavalref</xmlelement> elements</title>
             <p>It is possible for a branch with <xmlelement>ditavalref</xmlelement> already in
@@ -105,7 +120,9 @@
                 reference to <filepath>child.ditaval</filepath>. Suffixes and Prefixes are added
                 using an outer-to-inner approach. In the example above, the resource
                     <filepath>branchChild.dita</filepath> would result in
-                    <filepath>parentPrefix-childPrefix-branchChild.dita</filepath>. Note that the
+                    <filepath>parentPrefix-childPrefix-branchChild.dita</filepath>. Suffixes (if
+                specified) would be added in a similar manner, resulting in a name like
+                    <filepath>branchChild-childPrefix-parentPrefix.dita</filepath>. Note that the
                 hyphens are part of the specified prefix (they are not added automatically).</p>
         </section>
         <section id="conflicts">
@@ -115,7 +132,7 @@
                     outputclass="RFC-2119" rev="terminology">SHOULD</term> report an error in such
                 cases. Processors <term outputclass="RFC-2119" rev="terminology">MAY</term> recover
                 by using an alternate naming scheme for the conflicting topics.</p>
-            <p rev="review-2">It is possible for a single topic to appear in different branches that
+            <p rev="review-2">In rare cases, a single topic might appear in different branches that
                 set different conditions, yet still produce the same result. For example, a topic
                 may appear in both the admin and novice copies of a branch, but not contain content
                 tailored to either audience; in that case, the filtered copies would match. A
