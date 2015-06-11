@@ -2,14 +2,14 @@
 <!DOCTYPE concept PUBLIC "-//OASIS//DTD DITA Concept//EN" "concept.dtd">
 <concept id="example-ditavalref-with-mapref">
   <title>Example: Single <xmlelement>ditavalref</xmlelement> in a reference to a map</title>
-  <shortdesc>Using <xmlelement>ditavalref</xmlelement> in a reference to a map is equivalent to
-    setting filter conditions for the referenced map.</shortdesc>
+  <shortdesc>Using a <xmlelement>ditavalref</xmlelement> element in a reference to a map is
+    equivalent to setting filtering conditions for the referenced map.</shortdesc>
   <conbody>
     <example id="ditavalref-in-reference-to-map">
       <p>In the following example, <filepath>other.ditamap</filepath> is pulled into another map.
-        The <xmlelement>ditavalref</xmlelement> indicates that all of the content in
-          <filepath>other.ditamap</filepath> should be filtered using the conditions in
-          <filepath>some.ditaval</filepath>.</p>
+        The <xmlelement>ditavalref</xmlelement> element indicates that all of the content in
+          <filepath>other.ditamap</filepath> should be filtered using the conditions specified in
+        the <filepath>some.ditaval</filepath> document.</p>
       <fig>
         <title>Map fragment</title>
         <codeblock>&lt;topicref href="parent.dita">
@@ -20,8 +20,7 @@
       </fig>
       <fig>
         <title>Contents of <filepath>other.ditamap</filepath></title>
-        <codeblock>
-&lt;map>
+        <codeblock>&lt;map>
   &lt;topicref href="nestedTopic1.dita">
     &lt;topicref href="nestedTopic2.dita"/>
   &lt;/topicref>
@@ -71,14 +70,8 @@
     ... This one is not in the filtered branch ...
   &lt;/topicref>
 &lt;/topicref></codeblock><p>Chris Nitchie suggested rewriting as <xmlelement>topicgroup</xmlelement> which I've done.</p></draft-comment>--></p>
-      <p>For the purposes of filtering, this map could also be rewritten as follows. <ph
-          rev="targeted-review">Filtering based on <xmlelement>ditavalref</xmlelement> applies to
-          the containing element and its children, so in each case, the files
-            <filepath>nestedTopic1.dita</filepath>, <filepath>nestedTopic2.dita</filepath>, and
-            <filepath>nestedTopic3.dita</filepath> are filtered against the conditions in
-            <filepath>some.ditaval</filepath>. In each version, <filepath>parent.dita</filepath> is
-          not a parent for the <xmlelement>ditavalref</xmlelement>, so it is not
-        filtered.</ph><codeblock>&lt;topicref href="parent.dita">
+      <p>For the purposes of filtering, this map also could be rewritten as follows. </p>
+      <codeblock>&lt;topicref href="parent.dita">
   &lt;topicref href="nestedTopic1.dita">
     <b>&lt;ditavalref href="some.ditaval"/></b>
     &lt;topicref href="nestedTopic2.dita"/>
@@ -87,7 +80,13 @@
     <b>&lt;ditavalref href="some.ditaval"/></b>
   &lt;/topicref>
 &lt;/topicref>
-</codeblock></p>
+</codeblock>
+      <p rev="targeted-review">Filtering based on the <xmlelement>ditavalref</xmlelement> element
+        applies to the containing element and its children, so in each case, the files
+          <filepath>nestedTopic1.dita</filepath>, <filepath>nestedTopic2.dita</filepath>, and
+          <filepath>nestedTopic3.dita</filepath> are filtered against the conditions specified in
+          <filepath>some.ditaval</filepath>. In each version, <filepath>parent.dita</filepath> is
+        not a parent for the <xmlelement>ditavalref</xmlelement>, so it is not filtered.</p>
     </example>
   </conbody>
 </concept>
