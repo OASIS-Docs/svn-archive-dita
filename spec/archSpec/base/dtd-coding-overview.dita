@@ -7,8 +7,8 @@
   with DTD document-type shells, vocabulary modules, or constraint modules.</shortdesc>
  <conbody>
   <p>Entities can be defined multiple times within a single document type, but only the first
-   definition is effective. The DITA DTD coding practices rely on this rule in many ways; some of
-   the most important are listed below.</p>
+   definition is effective. How entities work shapes DTD coding practices. The following list
+   describes a few of the more important entities that are used in DITA DTDs:</p>
   <dl>
    <dlentry>
     <dt>Elements defined as entities</dt>
@@ -17,9 +17,8 @@
      example, the entity <codeph>%ph;</codeph> usually just means "the ph element", but can be
      (pre)defined in a document-type shell to mean "ph plus several elements from the highlighting
      domain". Because the document-type shell places that entity definition before the usual
-     definition, every content model that included <codeph>%ph;</codeph> in the content model now
-     includes <xmlelement>ph</xmlelement> plus every phrase specialization in the highlighting
-     domain.</dd>
+     definition, every element that included <codeph>%ph;</codeph> in its content model now includes
+      <xmlelement>ph</xmlelement> plus every phrase specialization in the highlighting domain.</dd>
    </dlentry>
    <dlentry>
     <dt>Content models defined as entities</dt>
@@ -36,10 +35,6 @@
      using the <codeph>%ph.attributes;</codeph> entity; that entity defines the actual attributes.
      As above, this is done to enable constraints; a constraint module can (pre)define the
       <codeph>%ph.attributes;</codeph> model to remove selected attributes.</dd>
-   </dlentry>
-   <dlentry>
-    <dt>Other entities</dt>
-    <dd>Entity use is not limited to </dd>
    </dlentry>
   </dl>
   <note>When constructing a constraint module or document-type shell, new entities are usually
