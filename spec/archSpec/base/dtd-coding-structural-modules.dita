@@ -4,8 +4,7 @@
 <concept id="dtdStructuralCoding" xml:lang="en-us">
   <title>DTD: Coding requirements for structural modules</title>
   <shortdesc>A structural vocabulary module defines a new topic or map type as a specialization of a
-    base topic or map type. The purpose is usually to enhance the user's interaction by adapting the
-    topic or map type to its particular purposes.</shortdesc>
+    topic or map type.</shortdesc>
   <conbody>
     <section id="architectural-attributes">
       <title>Required topic and map element attributes</title>
@@ -50,8 +49,12 @@
             <p otherprops="examples">As an additional example, the following parameter entity sets
               up a default that will not allow any nesting:</p>
             <codeblock otherprops="examples"><![CDATA[<!ENTITY % glossentry-info-types "no-topic-nesting">]]></codeblock>
-            <p otherprops="examples">The <codeph>info-types</codeph> parameter entity can also be
-              used to refer to common nesting rules across the document-type shell. For example:</p>
+            <p otherprops="examples">Default topic nesting in a structural module often set up to
+              use the <codeph>%info-types;</codeph> parameter entity rather than using a specific
+              element. When this is done consistently, a shell that includes multiple structural
+              modules can set common nesting rules for all topic types by setting
+                <codeph>%info-types;</codeph> entity. The following example shows a structural
+              module that uses <codeph>%info-types;</codeph> for default topic nesting:</p>
             <codeblock otherprops="examples"><![CDATA[<!ENTITY % concept-info-types "%info-types;">]]></codeblock>
           </dd>
         </dlentry>
