@@ -27,21 +27,7 @@
         <xmlelement>note</xmlelement> element when the content reference is resolved.</p>
     <section>
       <title>Syntax and rules</title>
-      <draft-comment author="Kristen Eberlein" time="16 May 2015" disposition="open">
-        <p>The code blocks within this section that outline the syntax are confusing. They do not
-          use any defined markup for syntax, nor are they explained. Robert and I are at a loss as
-          how best to remedy this quickly.</p>
-        <p>This design has grown in a less than optimal way; see the corresponding topics from the
-          1.1 and 1.2 specs:</p>
-        <ul>
-          <li><xref href="http://docs.oasis-open.org/dita/v1.1/CS01/archspec/domainsatt.html"
-              format="html" scope="external">The domains attribute</xref></li>
-          <li><xref
-              href="http://docs.oasis-open.org/dita/v1.2/os/spec/archSpec/domainsatt.html#domainsattl"
-              format="html" scope="external">2.1.4.3.4 Domain usage declaration (the @domains
-              attribute)</xref></li>
-        </ul>
-      </draft-comment>
+      <!--<draft-comment author="Kristen Eberlein" time="16 May 2015" disposition="open"><p>The code blocks within this section that outline the syntax are confusing. They do not use any defined markup for syntax, nor are they explained. Robert and I are at a loss as how best to remedy this quickly.</p><p>This design has grown in a less than optimal way; see the corresponding topics from the 1.1 and 1.2 specs:</p><ul><li><xref href="http://docs.oasis-open.org/dita/v1.1/CS01/archspec/domainsatt.html" format="html" scope="external">The domains attribute</xref></li><li><xref href="http://docs.oasis-open.org/dita/v1.2/os/spec/archSpec/domainsatt.html#domainsattl" format="html" scope="external">2.1.4.3.4 Domain usage declaration (the @domains attribute)</xref></li></ul></draft-comment>-->
       <p>Each domain and constraint module <term outputclass="RFC-2119" rev="terminology"
           >MUST</term> provide a value for use by the <xmlatt>domains</xmlatt> attribute. Each
         structural vocabulary module <term outputclass="RFC-2119" rev="terminology">SHOULD</term>
@@ -51,20 +37,20 @@
       <p rev="targeted-review">Values provided for the <xmlatt>domains</xmlatt> attribute values are
         specified from root module (map or topic) to the provided module.</p>
       <dl>
-        <dlentry>
+        <dlentry id="structural-modules">
           <dt>structural modules</dt>
           <dd>
             <p>The value of the <xmlatt>domains</xmlatt> attribute includes each module in the
               specialization ancestry:</p>
             <codeblock> '(', <varname>topic-or-map</varname>, (' ', <varname>module</varname>)+, ')'</codeblock>
             <p otherprops="examples">For example, consider the <xmlelement>glossentry</xmlelement>
-              specialization, in which the topic type  is specialized to the concept type, and the
+              specialization, in which the topic type is specialized to the concept type, and the
               concept type is specialized to glossentry. The structural module contribution to the
               value of the <xmlatt>domains</xmlatt> attribute for the glossentry structural module
               is <codeph>(topic concept glossentry)</codeph>.</p>
           </dd>
         </dlentry>
-        <dlentry rev="DITA1.3 proposal-13121">
+        <dlentry rev="DITA1.3 proposal-13121" id="structural-modules-with-dependencies">
           <dt>structural modules with dependencies</dt>
           <dd>
             <p>Structural modules can directly reference or specialize elements from modules that
@@ -100,7 +86,7 @@
               <codeblock>(topic reference codeChecklist+pr-d++task) (topic pr-d) (topic task)</codeblock></p>
           </dd>
         </dlentry>
-        <dlentry>
+        <dlentry id="element-domains">
           <dt>element domains</dt>
           <dd>
             <p>The value includes the structural type ancestry and, if applicable, the domain module
@@ -112,17 +98,56 @@
             specialized from the programming domain, which in turn is specialized from topic,
             supplies the following value: <codeph>(topic pr-d cpp-d)</codeph>.</dd>
         </dlentry>
-        <dlentry>
-          <dt>constraint modules</dt>
+        <dlentry id="structural-constraint-modules">
+          <dt>structural constraint modules</dt>
           <dd>
             <p>The value includes the structural type ancestry followed by the name of the
-              constraint domain.</p>
+              constraint domain:</p>
+            <codeblock> '(', <varname>inheritance-hierarchy</varname> <varname>qualifier</varname><varname>Tagname</varname>-c, ')'</codeblock>
+            <p>where:</p>
+            <ul>
+              <li id="inheritance-hierarchy-li"><varname>inheritance-hierarchy</varname> is the
+                specialization hierarchy, for example, <codeph>topic task</codeph>.</li>
+              <li id="qualifier-li"><varname>qualifier</varname> is a string that is specific to the
+                constraints module and characterizes it, for example, "strict" or "requiredTitle" or
+                "myCompany-".</li>
+              <li id="Tagname-li"><varname>Tagname</varname> is the element type name with an
+                initial capital, for example, "Taskbody"<ph rev="targeted-review"> or
+                "Topic"</ph>.</li>
+              <li id="literal-c-li">The literal "-c" indicates that the name is the name of a
+                constraint.</li>
+            </ul>
             <p otherprops="examples">For example, the strictTaskbody constraint applies to the task
               module, which is specialized from topic, resulting in the following value:
                 <codeph>(topic task strictTaskbody-c)</codeph>. </p>
+            <p rev="targeted-review" id="indicating-strong-constraint">Optionally, a domains
+              contribution can indicate a strong constraint by preceding the domains contribution
+              with the letter "s". For example, <codeph>s(topic task strictTaskbody-c)</codeph>
+              indicates a strong constraint.</p>
           </dd>
         </dlentry>
-        <dlentry>
+        <dlentry id="domain-constraint-modules">
+          <dt>domain constraint modules</dt>
+          <dd>
+            <p>The value includes the specialization ancestry followed by the name of the constraint
+              domain:</p>
+            <codeblock> '(', <varname>inheritance-hierachy</varname> <varname>qualifier</varname><varname>domain</varname>Domain-c ')'</codeblock>
+            <p>where:</p>
+            <ul>
+              <li><varname>inheritance-hierarchy</varname> is the specialization hierarchy, for
+                example, <codeph>topic hi-d</codeph>.</li>
+              <li><varname>qualifier</varname> is a string that is specific to the constraints
+                module and characterizes it, for example, "noSyntaxDiagram" or "myCompany-".</li>
+              <li><varname>domain</varname> is the name of the domain to which the constraints
+                apply, for example, "Highlighting" or "Programming".</li>
+              <li>The literal "-c" indicates that the name is the name of a constraint.</li>
+            </ul>
+            <p outputclass="example" rev="review-2">For example, a domain constraint module that
+              restricts the highlighting domain includes a value like the following: <codeph>(topic
+                hi-d basic-HighlightingDomain-c)</codeph></p>
+          </dd>
+        </dlentry>
+        <dlentry id="attribute-domains">
           <dt>attribute domains</dt>
           <dd>
             <p>The value uses an "a" before the initial parenthesis to indicate an attribute domain.
