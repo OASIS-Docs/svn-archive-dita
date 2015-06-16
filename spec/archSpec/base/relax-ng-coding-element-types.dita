@@ -59,27 +59,24 @@
             patterns must be used to define the content model and attributes for the element type.
             Each set of patterns is typically grouped within a <xmlelement>div</xmlelement> element
             for clarity.<ul>
-              <li>The content model is defined with a pattern named
-                    <codeph><varname>tagname</varname>.content</codeph>. The value of the pattern is
-                the complete content model definition. The content model pattern <ph rev="review-2"
-                  >can</ph> be overridden in constraint modules to further constrain the content
-                model for the element type.</li>
-              <li>The attribute list is defined with a pattern named
-                    <codeph><varname>tagname</varname>.attributes</codeph>. The pattern declares all
-                attributes that are used by the element type (except for <xmlatt>class</xmlatt> and
-                the attributes provided by the <codeph>global-atts</codeph> pattern. The attribute
-                list declaration <ph rev="review-2">can</ph> be overridden in constraint modules to
-                further constrain the attribute list for the element type.</li>
-              <li>An additional attribute list pattern named
-                  <codeph><varname>tagname</varname>.attlist</codeph> is specified with a
-                  <xmlatt>combine</xmlatt> attribute set to the value "interleave". This pattern
-                contains only a reference to the
-                  <codeph><varname>tagname</varname>.attributes</codeph> pattern.</li>
-              <li>The element type is created with a pattern named
-                    <codeph><varname>tagname</varname>.element</codeph>. This pattern contains an
-                  <xmlelement>element</xmlelement> element whose <xmlatt>name</xmlatt> value is the
-                element type name and whose content is a reference to the
-                    <codeph><varname>tagname</varname>.content</codeph> and
+              <li><codeph><varname>tagname</varname>.content</codeph> defines the complete content
+                model for the element <varname>tagname</varname>. The content model pattern <ph
+                  rev="review-2">can</ph> be overridden in constraint modules to further constrain
+                the content model for the element type.</li>
+              <li><codeph><varname>tagname</varname>.attributes</codeph> defines the complete
+                attribute list for the element <varname>tagname</varname>, except for
+                  <xmlatt>class</xmlatt> and the attributes provided by the
+                  <codeph>global-atts</codeph> pattern. The attribute list declaration <ph
+                  rev="review-2">can</ph> be overridden in constraint modules to further constrain
+                the attribute list for the element type.</li>
+              <li><codeph><varname>tagname</varname>.attlist</codeph> is an additional attribute
+                list pattern with a <xmlatt>combine</xmlatt> attribute set to the value
+                "interleave". This pattern contains only a reference to the
+                    <codeph><varname>tagname</varname>.attributes</codeph> pattern.</li>
+              <li><codeph><varname>tagname</varname>.element</codeph> is the actual element type
+                definition. It contains an <xmlelement>element</xmlelement> element whose
+                  <xmlatt>name</xmlatt> value is the element type name and whose content is a
+                reference to the <codeph><varname>tagname</varname>.content</codeph> and
                     <codeph><varname>tagname</varname>.attlist</codeph> patterns. In OASIS grammar
                 files, the <xmlatt>longName</xmlatt> attribute in the DITA architecture namespace is
                 also used to help enable generation of DTD and XSD grammar files.</li>
@@ -138,7 +135,7 @@
               <codeph>idElements</codeph> pattern. This is needed to correctly configure the "any"
             pattern override in document-type shells and avoid errors from RELAX NG parsers. The
             declaration is specified with a <xmlatt>combine</xmlatt> attribute set to the value
-            "interleave". For
+            "choice". For
             example:<codeblock>&lt;div>
   &lt;a:documentation>LONG NAME: Map&lt;/a:documentation>
   &lt;!-- ... -->
