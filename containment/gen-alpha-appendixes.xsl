@@ -322,7 +322,7 @@
     <xsl:param name="package-shortname">base</xsl:param>
     <xsl:message> ++++ write out <xsl:value-of select="concat($generate-in-directory,'contentmodels-',$package-shortname,'.ditamap')"/> ++++ </xsl:message>
     <xsl:result-document href="{$generate-in-directory}contentmodels-{$package-shortname}.ditamap" format="ditamap">
-      <map>
+      <map xml:lang="en-us">
         <title>Content models for <xsl:value-of select="$package"/> package</title>
         <topicref href="{$appendix-prefix}{$package-shortname}.dita" keys="cm">
           <xsl:for-each select="tokenize($alpha,' ')">
@@ -349,7 +349,7 @@
     <xsl:param name="package">full</xsl:param>
     <xsl:param name="package-shortname">full</xsl:param>
     <xsl:result-document href="{$generate-in-directory}commonNavLibraryTable.dita">
-      <reference id="models">
+      <reference id="models" xml:lang="en-us">
         <title>All the content model sections</title>
         <refbody/>
         <xsl:for-each select="$elements//element">
@@ -374,7 +374,7 @@
     <xsl:param name="package">base</xsl:param>
     <xsl:param name="package-shortname">base</xsl:param>
     <xsl:result-document href="{$generate-in-directory}{$appendix-prefix}{$package-shortname}.dita">
-      <reference id="{$appendix-prefix}{$package-shortname}">
+      <reference id="{$appendix-prefix}{$package-shortname}" xml:lang="en-us">
         <title>Content models for <xsl:value-of select="$package"/> package</title>
         <shortdesc>For each element in the <xsl:value-of select="$package"/> package, this section
 presents the content model and a list of parent elements that can contain that element.</shortdesc>
@@ -386,7 +386,7 @@ presents the content model and a list of parent elements that can contain that e
     <xsl:for-each select="tokenize($alpha,' ')">
       <xsl:if test="$elements//element[starts-with(@name,current())]">
         <xsl:result-document href="{$generate-in-directory}{$appendix-prefix}{$package-shortname}{.}.dita">
-          <reference id="{$appendix-prefix}{$package-shortname}{.}">
+          <reference id="{$appendix-prefix}{$package-shortname}{.}" xml:lang="en-us">
             <title><xsl:value-of select="translate(.,'abcdefghijklmnopqrstuvwxyz','ABCDEFGHIJKLMNOPQRSTUVWXYZ')"/> elements</title>
             <shortdesc>Content models for elements beginning with "<xsl:value-of select="."/>".</shortdesc>
             <refbody>
