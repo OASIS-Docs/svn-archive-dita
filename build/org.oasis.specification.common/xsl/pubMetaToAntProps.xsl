@@ -6,30 +6,61 @@
 
   <xsl:template match="/">
     <!-- args.oasis.coverpage.filenam -->
+    <xsl:variable name="version"
+      select="
+        /*[contains(@class, ' bookmap/bookmap ')]
+        /*[contains(@class, ' bookmap/bookmeta')]
+        /*[contains(@class, ' topic/prodinfo ')]
+        /*[contains(@class, ' topic/vrmlist ')]
+        /*[contains(@class, ' topic/vrm ')]/@version"/>
+    <xsl:variable name="scope"
+      select="
+        /*[contains(@class, ' bookmap/bookmap ')]
+        /*[contains(@class, ' bookmap/booktitle')]
+        /*[contains(@class, ' bookmap/booktitlealt ')][matches(@outputclass, 'specificationScope')]"/>
     <args>
       <oasis>
         <!-- Will be available as ant property args.oasis.bookmeta.version -->
         <bookmeta>
           <version>
-            <xsl:value-of
-              select="
-                /*[contains(@class, ' bookmap/bookmap ')]
-                /*[contains(@class, ' bookmap/bookmeta')]
-                /*[contains(@class, ' topic/prodinfo ')]
-                /*[contains(@class, ' topic/vrmlist ')]
-                /*[contains(@class, ' topic/vrm ')]/@version"
-            />
+            <xsl:value-of select="$version"/>
           </version>
         <!-- Will be available as ant property args.oasis.bookmeta.scope -->
+          <level>
+            <xsl:call-template name="createSpecLevel"/>
+          </level>
+
+          <!-- Will be available as ant property args.oasis.bookmeta.scope -->
           <scope>
-            <xsl:value-of
-              select="
-                /*[contains(@class, ' bookmap/bookmap ')]
-                /*[contains(@class, ' bookmap/booktitle')]
-                /*[contains(@class, ' bookmap/booktitlealt ')][matches(@outputclass, 'specificationScope')]"
-            /></scope>
+            <xsl:value-of select="$scope"/></scope>
+        <outputfilebasename>
+            <xsl:text>dita-v</xsl:text>
+            <xsl:value-of select="$version"/>
+            <xsl:text>-</xsl:text>
+            <xsl:call-template name="createSpecLevel"/>
+            <xsl:if test="$scope != ''">
+              <xsl:text>-</xsl:text>
+              <xsl:value-of select="$scope"/>
+            </xsl:if>
+          </outputfilebasename>
         </bookmeta>
       </oasis>
     </args>
   </xsl:template>
+<xsl:template name="createSpecLevel">
+    <xsl:variable name="rawLevel"
+      select="
+      /*[contains(@class, ' bookmap/bookmap ')]
+      /*[contains(@class, ' bookmap/booktitle')]
+      /*[contains(@class, ' bookmap/booktitlealt ')][matches(@outputclass, 'specificationLevel')]"/>
+    <xsl:choose>
+      <xsl:when test="($rawLevel castable as xs:double) and number($rawLevel) > 0">
+        <xsl:text>csd</xsl:text>
+        <xsl:number value="number($rawLevel)" format="01"/>
+      </xsl:when>
+      <xsl:when test="($rawLevel castable as xs:double) and number($rawLevel) = 0">spec</xsl:when>
+      <xsl:otherwise>ERROR: specificationLevel must be a number</xsl:otherwise>
+    </xsl:choose>
+  </xsl:template>
+
 </xsl:stylesheet>

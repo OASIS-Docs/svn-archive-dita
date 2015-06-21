@@ -5,6 +5,9 @@
   <!-- Valid link values: online, local -->
   <xsl:param name="LINKS" select="'online'"/>
 
+  <xsl:param name="OUTFILE_BASENAME"/>
+  
+
   <xsl:output 
     method="xml"
     indent="no"/>
@@ -39,25 +42,9 @@
         </colgroup>
         <tr>
         <td class="footer-left">
-            <xsl:choose>
-          <xsl:when
-                test="/*/*[@outputclass = 'specificationTitles']/*[@outputclass = 'specificationFooterTitle']">
-            <xsl:apply-templates
-                  select="/*/*[@outputclass = 'specificationTitles']/*[@outputclass = 'specificationFooterTitle']"
-                />
-          </xsl:when>
-          <xsl:when
-                test="/*/*[@outputclass = 'specificationTitles']/*[@outputclass = 'specificationShorttitle']">
-            <xsl:apply-templates
-                  select="/*/*[@outputclass = 'specificationTitles']/*[@outputclass = 'specificationShorttitle']"
-                />
-          </xsl:when>
-          <xsl:otherwise>
-            <xsl:apply-templates select="/*/*[@outputclass='specificationTitles']/*[@outputclass='specificationTitle']"/>
-          </xsl:otherwise>
-        </xsl:choose>
-        <xsl:text> -- </xsl:text>
-        <xsl:apply-templates select="/*/*[@outputclass='specificationTitles']/*[@outputclass='specificationLevel']"/>
+            <xsl:value-of select="$OUTFILE_BASENAME"/>
+            <br/>
+          <xsl:text>Standards Track Work Product</xsl:text>
         </td>
         <td class="footer-center">
         <xsl:text>

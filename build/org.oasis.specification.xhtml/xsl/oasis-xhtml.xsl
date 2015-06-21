@@ -1,5 +1,6 @@
 ﻿<?xml version="1.0"?>
-<xsl:stylesheet version="1.0" xmlns:xsl="http://www.w3.org/1999/XSL/Transform">
+<xsl:stylesheet xmlns:xsl="http://www.w3.org/1999/XSL/Transform"
+  xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" version="1.0">
 
   <xsl:param name="INPUTMAP"/>
   <xsl:param name="PATH2PROJ">
@@ -85,7 +86,50 @@ By which I mean: <xsl:value-of select="$section-number"/></xsl:message>-->
   <xsl:apply-templates select="* | text()"/>
 </xsl:template>
 
-<xsl:template name="ol-child-links">
+<xsl:template match="*[contains(@class, ' topic/dt ')]">
+    <xsl:variable name="dtcount">
+      <xsl:number count="*[contains(@class, ' topic/dt ')]"/>
+    </xsl:variable>
+    <xsl:variable name="dt-class">
+      <xsl:choose>
+        <!-- Is the dt enclosed with [ ... ]? The substring stuff is used to see whether
+           the string ends with ']' (ends-with is not available in XPath 1.0). -->
+        <xsl:when
+          test="starts-with(normalize-space(.), '[') and substring(normalize-space(.), (string-length(normalize-space(.)) - 1) + 1) = ']'">
+          <xsl:text>dlterm oasis-style-reference</xsl:text>
+        </xsl:when>
+        <xsl:otherwise>
+          <xsl:text>dlterm</xsl:text>
+        </xsl:otherwise>
+      </xsl:choose>
+    </xsl:variable>
+    <dt class="{$dt-class}">
+      <!-- Get xml:lang and ditaval styling from DLENTRY, then override with local -->
+      <xsl:apply-templates select="../@xml:lang"/>
+      <xsl:apply-templates select="../*[contains(@class, ' ditaot-d/ditaval-startprop ')]/@outputclass"
+        mode="add-ditaval-style"/>
+      <xsl:call-template name="commonattributes">
+        <xsl:with-param name="default-output-class" select="$dt-class"/>
+      </xsl:call-template>
+      <xsl:call-template name="setidaname"/>
+      <!-- handle ID on a DLENTRY -->
+      <xsl:if test="$dtcount = 1 and parent::*/@id">
+        <xsl:call-template name="parent-id"/>
+      </xsl:if>
+      <!-- Use flags from parent dlentry, if present -->
+      <xsl:apply-templates select="../*[contains(@class, ' ditaot-d/ditaval-startprop ')]" mode="out-of-line"/>
+      <xsl:apply-templates/>
+      <xsl:apply-templates select="../*[contains(@class, ' ditaot-d/ditaval-endprop ')]" mode="out-of-line"/>
+      <xsl:apply-templates select="." mode="pull-in-title">
+        <xsl:with-param name="type" select="' dt '"/>
+        <xsl:with-param name="displaytext">
+          <xsl:apply-templates select="." mode="dita-ot:text-only"/>
+        </xsl:with-param>
+      </xsl:apply-templates>
+    </dt>
+  </xsl:template>
+
+  <xsl:template name="ol-child-links">
   <xsl:if
       test="descendant::*[contains(@class, ' topic/link ')][@role = 'child' or @role = 'descendant'][not(ancestor::*[contains(@class, ' topic/linklist ')])]">
   <xsl:value-of select="$newline"/><xsl:variable name="theseLinks">
@@ -100,7 +144,7 @@ By which I mean: <xsl:value-of select="$section-number"/></xsl:message>-->
             [not(ancestor-or-self::*[contains(@class, ' topic/linklist ')])]"
         />
   </xsl:variable>
-      <xsl:if test="$theseLinks!=''">
+      <xsl:if test="$theseLinks != ''">
         <ul class="linkpreviews">
           <xsl:value-of select="$newline"/>
           <!--once you've tested that at least one child/descendant exists, apply templates to only the unique ones-->
@@ -232,4 +276,61 @@ By which I mean: <xsl:value-of select="$section-number"/></xsl:message>-->
     </xsl:choose>
   </xsl:template>
 
+<xsl:template name="place-fig-lbl">
+    <xsl:param name="stringName"/>
+    <!-- Number of fig/title's including this one -->
+    <xsl:variable name="fig-count-actual"
+      select="count(preceding::*[contains(@class, ' topic/fig ')]/*[contains(@class, ' topic/title ')]) + 1"/>
+    <xsl:variable name="ancestorlang">
+      <xsl:call-template name="getLowerCaseLang"/>
+    </xsl:variable>
+    <div class="figcapblock">
+      <xsl:choose>
+        <!-- title -or- title & desc -->
+        <xsl:when test="*[contains(@class, ' topic/title ')]">
+          <span class="figcap">
+            <xsl:choose>
+              <!-- Hungarian: "1. Figure " -->
+              <xsl:when
+                test="((string-length($ancestorlang) = 5 and contains($ancestorlang, 'hu-hu')) or (string-length($ancestorlang) = 2 and contains($ancestorlang, 'hu')))">
+                <xsl:value-of select="$fig-count-actual"/>
+                <xsl:text>. </xsl:text>
+                <xsl:call-template name="getString">
+                  <xsl:with-param name="stringName" select="'Figure'"/>
+                </xsl:call-template>
+                <xsl:text> </xsl:text>
+              </xsl:when>
+              <xsl:otherwise>
+                <xsl:call-template name="getString">
+                  <xsl:with-param name="stringName" select="'Figure'"/>
+                </xsl:call-template>
+                <xsl:text> </xsl:text>
+                <xsl:value-of select="$fig-count-actual"/>
+                <xsl:text>. </xsl:text>
+              </xsl:otherwise>
+            </xsl:choose>
+            <xsl:apply-templates select="*[contains(@class, ' topic/title ')]" mode="figtitle"/>
+          </span>
+          <xsl:if test="*[contains(@class, ' topic/desc ')]">
+            <xsl:text>. </xsl:text>
+            <span class="figdesc">
+              <xsl:for-each select="*[contains(@class, ' topic/desc ')]">
+                <xsl:call-template name="commonattributes"/>
+              </xsl:for-each>
+              <xsl:apply-templates select="*[contains(@class, ' topic/desc ')]" mode="figdesc"/>
+            </span>
+          </xsl:if>
+        </xsl:when>
+        <!-- desc -->
+        <xsl:when test="*[contains(@class, ' topic/desc ')]">
+          <span class="figdesc">
+            <xsl:for-each select="*[contains(@class, ' topic/desc ')]">
+              <xsl:call-template name="commonattributes"/>
+            </xsl:for-each>
+            <xsl:apply-templates select="*[contains(@class, ' topic/desc ')]" mode="figdesc"/>
+          </span>
+        </xsl:when>
+      </xsl:choose>
+    </div>
+  </xsl:template>
 </xsl:stylesheet>

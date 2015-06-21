@@ -23,9 +23,35 @@
   <!-- The following attribute sets define they presentation of content on the cover. 
     The attribute set name corresponds to the outputclass value in the oasis cover topic. 
     The OASIS cover topic is any topic referenced from the map with @otherprops="frontmatter". -->
+  <xsl:param name="oasisDitaUri">http://docs.oasis-open.org/dita/dita</xsl:param>
+
+
+
+  <!-- The following attribute sets define they presentation of content on the cover. 
+    The attribute set name corresponds to the outputclass value in the oasis cover topic. 
+    The OASIS cover topic is any topic referenced from the map with @otherprops="frontmatter". -->
   <xsl:include href="custom_oasis_toc.xsl"/>
   <!-- The following variables store content captured in the oasis cover topic in data elements. 
        The variable names correspond to the type attributes of the data elements in the oasis cover topic. -->
+  <xsl:variable name="specLevel"
+    select="
+      /*[contains(@class, ' bookmap/bookmap ')]/*
+      /*[contains(@class, ' bookmap/booktitle ')]
+      /*[contains(@class, ' bookmap/booktitlealt ')][@outputclass = 'specificationLevel']"/>
+  <xsl:variable name="specScope"
+    select="
+      /*[contains(@class, ' bookmap/bookmap ')]/*
+      /*[contains(@class, ' bookmap/booktitle')]
+      /*[contains(@class, ' bookmap/booktitlealt ')][matches(@outputclass, 'specificationScope')]"/>
+  <xsl:variable name="specVersion"
+    select="
+      /*[contains(@class, ' bookmap/bookmap ')]/*
+      /*[contains(@class, ' bookmap/bookmeta')]
+      /*[contains(@class, ' topic/prodinfo ')]
+      /*[contains(@class, ' topic/vrmlist ')]
+      /*[contains(@class, ' topic/vrm ')]/@version"/> 
+
+  <!-- XML Exchange Table Model Document Type Definition default is 1 -->
   <xsl:variable name="table.rowsep-default" select="'1'"/>
   <!-- XML Exchange Table Model Document Type Definition default is 1 -->
   <xsl:variable name="table.colsep-default" select="'1'"/>
@@ -93,15 +119,18 @@
   <!-- Tagsmiths: The getTitleNumber template uses this global variable
        to adjust its chapter count. -29oct13 -->
   <xsl:variable name="ditaversion">
-    <xsl:value-of
-      select="
-        /*[contains(@class, ' bookmap/bookmap ')]/*
-        /*[contains(@class, ' bookmap/bookmeta ')]
-        /*[contains(@class, ' topic/prodinfo ')]
-        /*[contains(@class, ' topic/vrmlist ')]
-        /*[contains(@class, ' topic/vrm ')]
-        /@version"
-    />
+    <xsl:text>WP-dita-v</xsl:text>
+    <xsl:value-of select="$specVersion"/>
+    <xsl:text>-</xsl:text>
+    <xsl:choose>
+      <xsl:when test="($specLevel castable as xs:double) and number($specLevel) > 0">
+        <xsl:text>csd</xsl:text>
+        <xsl:number value="number($specLevel)" format="01"/>
+      </xsl:when>
+      <xsl:otherwise>spec</xsl:otherwise>
+    </xsl:choose>
+    <xsl:text>-</xsl:text>
+    <xsl:value-of select="$specScope"/>
   </xsl:variable>
   
   <xsl:variable name="ditaproduct">
@@ -159,7 +188,7 @@
     <xsl:apply-templates mode="cover"/>
   </xsl:template>
 
-  <xsl:template match="*[contains(@class, ' topic/author ')]" mode="cover">
+  <xsl:template match="*[contains(@class, ' topic/author ')]" mode="cover notices">
     <!-- Suppress the cover topic's title -->
   </xsl:template>
 
@@ -171,7 +200,7 @@
     </fo:block>
   </xsl:template>
 
-  <xsl:template match="*[contains(@class, ' topic/section ')]" mode="cover notices">
+  <xsl:template match="*[contains(@class, ' topic/section ')]" mode="cover">
     <xsl:for-each select="*">
       <xsl:choose>
         <xsl:when test="contains(@class, ' topic/title ')">
@@ -190,6 +219,23 @@
 
   <!-- Tagsmiths: The next several templates with mode="notices" are responsible for outputting
     the notices topic -29oct13 -->
+  <xsl:template match="*[contains(@class, ' topic/section ')]" mode="notices">
+    <xsl:for-each select="*">
+      <xsl:choose>
+        <xsl:when test="contains(@class, ' topic/title ')">
+          <fo:block
+            xsl:use-attribute-sets="cover_category_label cover_category_label_spacing oasis-head"
+            ><xsl:apply-templates/>:</fo:block>
+        </xsl:when>
+        <xsl:otherwise>
+          <fo:block>
+            <xsl:apply-templates select="."/>
+          </fo:block>
+        </xsl:otherwise>
+      </xsl:choose>
+    </xsl:for-each>
+  </xsl:template>
+
   <xsl:template match="*[contains(@class, ' topic/topic ') and contains(@outputclass, 'notices')]"
     mode="notices">
     <xsl:apply-templates mode="notices"/>
@@ -227,7 +273,6 @@
             <xsl:with-param name="element" select="$element"/>
             <xsl:with-param name="referenceTitle" select="$referenceTitle"/>
           </xsl:call-template>
-        <xsl:comment>custom-oasis.xsl: Flag2</xsl:comment>
         </fo:basic-link>
       </xsl:when>
       <xsl:otherwise>
@@ -237,7 +282,6 @@
             <xsl:with-param name="element" select="$element"/>
             <xsl:with-param name="referenceTitle" select="$referenceTitle"/>
           </xsl:call-template>
-        <xsl:comment>custom-oasis.xsl: Flag3</xsl:comment>
         </fo:basic-link>
       </xsl:otherwise>
     </xsl:choose>
@@ -371,6 +415,19 @@
 
   <!-- Tagsmiths override sl for outputclass=no-indent used in cover. Also, fire keep
     rule when sl is in cover. -30oct13 -->
+  <xsl:template match="*[contains(@class,' ut-d/imagemap ')]">
+    <fo:inline>
+      <xsl:call-template name="commonattributes"/>
+    </fo:inline>
+    <xsl:apply-templates select="*[contains(@class,' topic/image ')]"/>
+    <!-- Tagsmiths: Suppress the numbered list for xrefs in the imagemap. 17jun15 -->
+    <!--<fo:list-block xsl:use-attribute-sets="ol">
+      <xsl:apply-templates select="*[contains(@class,' ut-d/area ')]"/>
+    </fo:list-block>-->
+  </xsl:template>
+
+  <!-- Tagsmiths override sl for outputclass=no-indent used in cover. Also, fire keep
+    rule when sl is in cover. -30oct13 -->
   <xsl:template match="*[contains(@class, ' topic/sl ')]">
     <xsl:choose>
       <xsl:when test="@outputclass = 'no-indent'">
@@ -497,13 +554,31 @@
           <xsl:value-of select="$hwDocumentTitle"/>
         </fo:block>
         <!-- committe draft (h2)-->
-        <fo:block xsl:use-attribute-sets="cover_category_label oasis-head oasis-h2">
-          <xsl:value-of
-            select="
-              /*[contains(@class, ' bookmap/bookmap ')]/*
-              /*[contains(@class, ' bookmap/booktitle ')]
-              /*[contains(@class, ' bookmap/booktitlealt ')][@outputclass = 'specificationLevel']"
-          />
+        <fo:block xsl:use-attribute-sets="oasis-head oasis-h2">
+          <xsl:choose>
+            <xsl:when test="$specLevel castable as xs:double">
+              <xsl:variable name="level" select="$specLevel" as="xs:double"/>
+              <xsl:choose>
+                <xsl:when test="$level = 0">
+                  <xsl:text>OASIS Standard</xsl:text>
+                </xsl:when>
+                <xsl:when test="$level > 0">
+                  <xsl:text>Committee Specification Draft </xsl:text>
+                  <xsl:number value="$level" format="01"/>
+                </xsl:when>
+              </xsl:choose>
+            </xsl:when>
+            <xsl:otherwise>
+              <fo:block>
+                <xsl:text>specLevel=</xsl:text>
+                <xsl:value-of select="$specLevel"/>
+              </fo:block>
+              <fo:block>
+                <xsl:text>bookmap/booktitlealt[@outputclass='specificationLevel'] must be a number.
+                  The number 0 indicates an OASIS Standard</xsl:text>
+              </fo:block>
+            </xsl:otherwise>
+          </xsl:choose>
         </fo:block>
         <!-- date (h2)-->
         <fo:block xsl:use-attribute-sets="cover_category_label oasis-head oasis-h2">
