@@ -14,6 +14,7 @@
   <property name="args.oasis.footerlinks" value="local"/>
   <property name="ah.dir" value="C:\Program Files\Antenna House\AHFormatterV61"/>
   <property name="out.dir" value="${specification.dir}\out"/>
+  <property name="overview.map" value="${specification.dir}${file.separator}dita-1.3-specification-overview.ditamap"/>
   <property name="base.map" value="${specification.dir}${file.separator}dita-1.3-specification-base.ditamap"/>
   <property name="technicalContent.map" value="${specification.dir}${file.separator}dita-1.3-specification-technicalContent.ditamap"/>
   <property name="learningTraining.map" value="${specification.dir}${file.separator}dita-1.3-specification-learningTraining.ditamap"/>
@@ -27,15 +28,31 @@
 
   <!-- Aggregated targets -->
   <target name="all" depends="xhtml, chm, pdf, xhtml-zip"/>
-  <target name="xhtml" depends="xhtml.base, xhtml.technicalContent, xhtml.learningTraining"/>
-  <target name="chm" depends="chm.base, chm.technicalContent, chm.learningTraining"/>
-  <target name="pdf" depends="pdf.base, pdf.technicalContent, pdf.learningTraining"/>
+  <target name="xhtml" depends="xhtml.overview, xhtml.base, xhtml.technicalContent, xhtml.learningTraining"/>
+  <target name="chm" depends="chm.overview, chm.base, chm.technicalContent, chm.learningTraining"/>
+  <target name="pdf" depends="pdf.overview, pdf.base, pdf.technicalContent, pdf.learningTraining"/>
   <target name="xhtml-zip" depends="xhtml-zip.base, xhtml-zip.technicalContent, xhtml-zip.learningTraining"/>
+  <target name="overview" depends="xhtml.overview, chm.overview, pdf.overview, xhtml-zip.overview"/>
   <target name="base" depends="xhtml.base, chm.base, pdf.base, xhtml-zip.base"/>
   <target name="technicalContent" depends="xhtml.technicalContent, chm.technicalContent, pdf.technicalContent, xhtml-zip.technicalContent"/>
   <target name="learningTrainingf" depends="xhtml.learningTraining, chm.learningTraining, pdf.technicalContent, xhtml-zip.learningTraining"/>
    
   <!-- XHTML targets -->
+  
+  <target name="xhtml.overview" depends="integrate" description="DITA 1.3 Spec XHTML Overview">
+    <ant antfile="${dita.dir}${file.separator}build.xml" target="init">
+      <property name="args.input" value="${overview.map}"/>
+      <property name="args.logdir" value="${out.dir}${file.separator}overview${file.separator}xhtml"/>
+      <property name="args.filter" value="${specification.dir}\resources\DITA1.3-spec-overview.ditaval"/>
+      <property name="transtype" value="xhtml_oasis"/>
+      <property name="clean.temp" value="no"/>
+      <property name="args.css" value="oasis.css"/>
+      <property name="args.cssroot" value="plugins${file.separator}org.oasis.specification.xhtml${file.separator}resources"/>
+      <property name="args.copycss" value="yes"/> 
+      <property name="args.draft" value="no"/> 
+      <property name="args.oasis.specification.zip" value="no"/>
+    </ant>
+  </target>
   
   <target name="xhtml.base" depends="integrate" description="DITA 1.3 Spec XHTML Base">
     <ant antfile="${dita.dir}${file.separator}build.xml" target="init">
@@ -86,6 +103,21 @@
   
   <!-- CHM targets -->
   
+  <target name="chm.overview" depends="integrate">
+    <ant antfile="${dita.dir}${file.separator}build.xml" target="init">
+      <property name="args.input" value="${overview.map}"/>
+      <property name="output.dir" value="${out.dir}${file.separator}overview${file.separator}chm"/>
+      <property name="args.logdir" value="${out.dir}${file.separator}overview${file.separator}chm"/>
+      <property name="args.filter" value="${specification.dir}\resources\DITA1.3-spec-overview.ditaval"/>
+      <property name="transtype" value="htmlhelp_oasis"/>
+      <property name="clean.temp" value="no"/>
+      <property name="args.css" value="oasis.css"/>
+      <property name="args.cssroot" value="plugins${file.separator}org.oasis.specification.xhtml${file.separator}resources"/>
+      <property name="args.copycss" value="yes"/>  
+      <property name="args.draft" value="no"/> 
+    </ant>
+  </target>
+  
   <target name="chm.base" depends="integrate">
     <ant antfile="${dita.dir}${file.separator}build.xml" target="init">
       <property name="args.input" value="${base.map}"/>
@@ -132,6 +164,22 @@
   </target>
   
     <!-- PDF targets -->
+  
+  <target name="pdf.overview" depends="integrate" description="DITA 1.3 Spec PDF Overview">
+    <ant antfile="${dita.dir}${file.separator}build.xml" target="init">
+      <property name="args.input" value="${overview.map}"/>
+      <property name="output.dir" value="${out.dir}${file.separator}overview${file.separator}pdf"/>
+      <property name="args.logdir" value="${out.dir}${file.separator}overview${file.separator}pdf"/>
+      <property name="args.filter" value="${specification.dir}\resources\DITA1.3-spec-overview.ditaval"/>
+      <property name="transtype"       value="pdf_oasis"/>
+      <property name="clean.temp"      value="no"/>
+      <property name="pdf.formatter"   value="ah"/>
+      <property name="axf.path" value="${ah.dir}"/>
+      <property name="args.rellinks" value="nofamily"/>
+      <property name="retain.topic.fo" value="yes"/>
+      <property name="args.draft" value="no"/> 
+    </ant>
+  </target>
   
   <target name="pdf.base" depends="integrate" description="DITA 1.3 Spec PDF Base">
     <ant antfile="${dita.dir}${file.separator}build.xml" target="init">
@@ -182,6 +230,22 @@
   </target>
   
   <!-- XHTML ZIP targets -->
+  
+  <target name="xhtml-zip.overview" depends="integrate">
+    <ant antfile="${dita.dir}${file.separator}build.xml" target="init">
+      <property name="args.input" value="${overview.map}"/>
+      <property name="output.dir" value="${out.dir}${file.separator}overview${file.separator}xhtml-zip"/>
+      <property name="args.logdir" value="${out.dir}${file.separator}overview${file.separator}xhtml-zip"/>
+      <property name="args.filter" value="${specification.dir}\resources\DITA1.3-spec-overview.ditaval"/>
+      <property name="transtype" value="xhtml_oasis"/>
+      <property name="clean.temp" value="no"/>
+      <property name="args.css" value="oasis.css"/>
+      <property name="args.cssroot" value="plugins${file.separator}org.oasis.specification.xhtml${file.separator}resources"/>
+      <property name="args.copycss" value="yes"/>
+      <property name="args.draft" value="no"/> 
+      <property name="args.oasis.specification.zip" value="yes"/>
+    </ant>
+  </target>
   
   <target name="xhtml-zip.base" depends="integrate">
     <ant antfile="${dita.dir}${file.separator}build.xml" target="init">
