@@ -870,4 +870,10 @@
     <xsl:attribute name="font-weight">normal</xsl:attribute>
   </xsl:attribute-set>
 
+<xsl:attribute-set name="dlentry.dt__content.cover">
+    <xsl:attribute name="font-weight">bold</xsl:attribute>
+    <xsl:attribute name="keep-with-next">always</xsl:attribute>
+    <xsl:attribute name="margin-left">0in</xsl:attribute>
+  </xsl:attribute-set>
+
 </xsl:stylesheet>

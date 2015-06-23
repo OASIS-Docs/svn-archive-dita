@@ -208,6 +208,9 @@
             xsl:use-attribute-sets="cover_category_label cover_category_label_spacing oasis-head"
             ><xsl:apply-templates/>:</fo:block>
         </xsl:when>
+        <xsl:when test="contains(@class, ' topic/dl ')">
+          <xsl:apply-templates select="." mode="cover"/>
+        </xsl:when>
         <xsl:otherwise>
           <fo:block xsl:use-attribute-sets="frontmatter-indent">
             <xsl:apply-templates select="."/>
@@ -219,6 +222,29 @@
 
   <!-- Tagsmiths: The next several templates with mode="notices" are responsible for outputting
     the notices topic -29oct13 -->
+  <xsl:template match="*[contains(@class, ' topic/dl ')]" mode="cover">
+    <xsl:apply-templates mode="cover"/>
+  </xsl:template>
+
+  <xsl:template match="*[contains(@class, ' topic/dlentry ')]" mode="cover">
+    <fo:block xsl:use-attribute-sets="frontmatter-indent">
+      <xsl:apply-templates mode="cover"/>
+    </fo:block>
+  </xsl:template>
+
+  <xsl:template match="*[contains(@class, ' topic/dt ')]" mode="cover">
+    <fo:block xsl:use-attribute-sets="dlentry.dt__content.cover">
+      <xsl:apply-templates/>
+    </fo:block>
+  </xsl:template>
+
+  <xsl:template match="*[contains(@class, ' topic/dd ')]" mode="cover">
+    <fo:block>
+      <xsl:attribute name="margin-left">.15in</xsl:attribute>
+      <xsl:apply-templates/>
+    </fo:block>
+  </xsl:template>
+
   <xsl:template match="*[contains(@class, ' topic/section ')]" mode="notices">
     <xsl:for-each select="*">
       <xsl:choose>
