@@ -1,8 +1,9 @@
 ﻿<?xml version="1.0"?>
 <!-- Tagsmiths: Changed XSLT to version 2.0 -04oct13-->
-<xsl:stylesheet version="2.0" xmlns:xs="http://www.w3.org/2001/XMLSchema" exclude-result-prefixes="xs"
-  xmlns:xsl="http://www.w3.org/1999/XSL/Transform">
+<xsl:stylesheet version="2.0" xmlns:oa="http://www.oasis-open.org" xmlns:xs="http://www.w3.org/2001/XMLSchema"
+  exclude-result-prefixes="xs oa" xmlns:xsl="http://www.w3.org/1999/XSL/Transform">
   <!-- Tagsmiths: Eliminated DITAEXT parameter. Now using 2.0 replace() function to capture basename. -04oct13-->
+  <xsl:param name="DITAEXT" select="'.dita'"/>
   <xsl:param name="OUTEXT" select="'.html'"/>
   <!-- Valid format values: xhtml, htmlhelp -->
   <xsl:param name="FORMAT" select="'xhtml'"/>
@@ -18,6 +19,8 @@
 </xsl:text>
   </xsl:variable>
   
+  <xsl:variable name="pubWorkdir" select="/processing-instruction('workdir-uri')[1]"/>
+
   <xsl:variable name="specLevel"
     select="
       /*[contains(@class, ' bookmap/bookmap ')]
@@ -272,19 +275,24 @@
     </p>
     </xsl:template>
   <xsl:template match="*[contains(@class, ' topic/xref ')]" mode="#default cover">
-    <a href="{@href}">
-      <xsl:choose>
-        <xsl:when test="normalize-space(.) != ''">
-          <xsl:apply-templates/>
-        </xsl:when>
-        <xsl:otherwise>
-          <xsl:value-of select="@href"/>
-        </xsl:otherwise>
-      </xsl:choose>
+    <xsl:variable name="topicWorkdir" select="/processing-instruction('workdir-uri')[1]"/>
+  <a>
+      <xsl:attribute name="href">
+        <xsl:variable name="absHref" select="resolve-uri(@href, $topicWorkdir)"/>
+        <xsl:variable name="hrefRelativeToPub" select="oa:abspathToRelpath($absHref, $pubWorkdir)"/>
+        <xsl:value-of select="replace($hrefRelativeToPub, concat($DITAEXT, '#'), concat($OUTEXT, '#'), 'i')"/>
+      </xsl:attribute>
+      <xsl:apply-templates/>
     </a>
   </xsl:template>
 
   <!-- Tagsmiths: Add rendering for tm. -01nov13-->
+  <xsl:function name="oa:abspathToRelpath">
+    <xsl:param name="abspath" as="xs:string"/>
+    <xsl:param name="baseDirectory" as="xs:string"/>
+    <xsl:value-of select="replace($abspath, $baseDirectory, '')"/>
+  </xsl:function>
+
   <xsl:template match="*[contains(@class, ' topic/tm ')]">
     <xsl:apply-templates/>
     <xsl:choose>
