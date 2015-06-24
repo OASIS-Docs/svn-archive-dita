@@ -167,17 +167,10 @@
   <!-- have to deal with xrefs in data elements ??-->
   <!-- The following template escapes default handling of the oasis cover topic, which removes it from the output document  -->
   <xsl:template
-    match="*[contains(@class, ' topic/topic ') and contains(@otherprops, 'frontmatter')]">
-    <!--s.park: caught cover topic-->
-  </xsl:template>
-
-  <!-- Tagsmiths: The next several templates with mode="cover" are responsible for outputting
-    the cover topic -29oct13 -->
-  <xsl:template
     match="*[contains(@class, ' bookmap/bookmap ')]/*[contains(@class, ' topic/topic ')][@outputclass = 'cover']"
     priority="10"/>
   <xsl:template
-    match="*[contains(@class, ' bookmap/bookmap ')]/*[contains(@class, ' topic/topic ')][@outputclass = 'notices']"
+    match="*[contains(@class, ' bookmap/bookmap ')]/*[contains(@class, ' topic/topic ')][@outputclass = 'frontmatternotices']"
     priority="10"/>
 
   <!-- Tagsmiths: The next several templates with mode="cover" are responsible for outputting
@@ -262,12 +255,11 @@
     </xsl:for-each>
   </xsl:template>
 
-  <xsl:template match="*[contains(@class, ' topic/topic ') and contains(@outputclass, 'notices')]"
-    mode="notices">
+  <xsl:template match="*[contains(@class, ' topic/topic ') and contains(@outputclass, 'frontmatternotices')]" mode="notices">
     <xsl:apply-templates mode="notices"/>
   </xsl:template>
   <xsl:template
-    match="*[contains(@class, ' topic/topic ') and contains(@outputclass, 'notices')]/*[contains(@class, ' topic/title ')]"
+    match="*[contains(@class, ' topic/topic ') and contains(@outputclass, 'frontmatternotices')]/*[contains(@class, ' topic/title ')]"
     mode="notices">
     <fo:block xsl:use-attribute-sets="oasis-h2">
       <xsl:apply-templates/>
@@ -441,11 +433,11 @@
 
   <!-- Tagsmiths override sl for outputclass=no-indent used in cover. Also, fire keep
     rule when sl is in cover. -30oct13 -->
-  <xsl:template match="*[contains(@class,' ut-d/imagemap ')]">
+  <xsl:template match="*[contains(@class, ' ut-d/imagemap ')]">
     <fo:inline>
       <xsl:call-template name="commonattributes"/>
     </fo:inline>
-    <xsl:apply-templates select="*[contains(@class,' topic/image ')]"/>
+    <xsl:apply-templates select="*[contains(@class, ' topic/image ')]"/>
     <!-- Tagsmiths: Suppress the numbered list for xrefs in the imagemap. 17jun15 -->
     <!--<fo:list-block xsl:use-attribute-sets="ol">
       <xsl:apply-templates select="*[contains(@class,' ut-d/area ')]"/>
@@ -624,7 +616,7 @@
         <!-- Tagsmiths: Process the notices  topic. -29oct13 -->
         <fo:block page-break-before="always">
           <xsl:apply-templates
-            select="/*[contains(@class, ' bookmap/bookmap ')]/*[contains(@class, ' topic/topic ')][@outputclass = 'notices']"
+            select="/*[contains(@class, ' bookmap/bookmap ')]/*[contains(@class, ' topic/topic ')][@outputclass = 'frontmatternotices']"
             mode="notices"/>
         </fo:block>
       </fo:flow>
@@ -790,8 +782,12 @@
       @outputclass="appendix" (appendix topics will be handled separately)
     -->
     <xsl:choose>
-      <xsl:when test=".[contains(@otherprops, 'frontmatter')]"><!-- Ignore it --></xsl:when>
-      <xsl:when test=".[contains(@outputclass, 'appendix')]"><!-- Ingore it --></xsl:when>
+      <xsl:when
+        test="
+          .[contains(@outputclass, 'cover') or
+          contains(@outputclass, 'frontmatternotices') or
+          contains(@outputclass, 'appendix')]"
+        ><!-- Ignore it --></xsl:when>
       <xsl:otherwise>
         <xsl:variable name="level" as="xs:integer">
           <xsl:apply-templates select="." mode="get-topic-level"/>
@@ -980,7 +976,7 @@
 
   <xsl:template name="getTitleNumber">
     <xsl:variable name="level"
-      select="ancestor::*[contains(@class, ' topic/topic ') and not(contains(@otherprops, 'frontmatter'))]"/>
+      select="ancestor::*[contains(@class, ' topic/topic ') and not(contains(@outputclass, 'cover') or contains(@outputclass, 'frontmatternotices'))]"/>
     <xsl:choose>
       <xsl:when test="count($level) = 0">
         <!-- Tagsmiths: Eliminated logic error by removing:
@@ -994,8 +990,7 @@
         <xsl:text> </xsl:text>
       </xsl:when>
       <xsl:when test="not(count($level) &gt; $topicTitle.numLevel)">
-        <xsl:number
-          count="*[contains(@class, ' topic/topic ') and not(contains(@otherprops, 'frontmatter'))]"
+        <xsl:number count="*[contains(@class, ' topic/topic ') and not(contains(@outputclass, 'cover') or contains(@outputclass, 'frontmatternotices'))]"
           level="multiple" format="1.1 "/>
         <xsl:text> </xsl:text>
       </xsl:when>

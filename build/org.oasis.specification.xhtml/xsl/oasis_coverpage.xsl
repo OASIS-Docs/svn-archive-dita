@@ -133,7 +133,7 @@
           <!-- Tagsmiths: Output the cover topic and the notices topic. -31oct13 -->
           <xsl:for-each select="/bookmap/frontmatter/notices/topicref">
             <!-- Tagsmiths: Process these topics as frontmatter -->
-            <xsl:apply-templates select="document(@href)" mode="frontmatter"/>
+            <xsl:apply-templates select="document(@href)" mode="process-frontmatter"/>
           </xsl:for-each>
         </div>
         <xsl:value-of select="$newline"/>
@@ -189,12 +189,12 @@
   </xsl:template>
 
   <!-- Tagsmiths: Begining of several templates for rendering cover and notices. -31oct13 -->
-  <xsl:template match="/" mode="frontmatter">
+  <xsl:template match="/" mode="process-frontmatter">
     <xsl:choose>
       <xsl:when test="*[@outputclass = 'cover']">
         <xsl:apply-templates mode="cover"/>
       </xsl:when>
-      <xsl:when test="*[@outputclass = 'notices']">
+      <xsl:when test="*[@outputclass = 'frontmatternotices']">
         <xsl:apply-templates mode="notices"/>
       </xsl:when>
     </xsl:choose>
