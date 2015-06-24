@@ -10,6 +10,8 @@
 
   <xsl:param name="oasisDitaUri">http://docs.oasis-open.org/dita/dita</xsl:param>
 
+  <xsl:param name="FOOTER"/>
+
   <xsl:output doctype-public="-//W3C//DTD XHTML 1.0 Transitional//EN"
     doctype-system="http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd" method="xhtml"
     indent="no"/>
@@ -183,6 +185,10 @@
           <xsl:value-of select="$newline"/>
         </div>
         <xsl:value-of select="$newline"/>
+      <div class="footer">
+          <p></p>
+          <xsl:copy-of select="document($FOOTER)//table"/>
+        </div>
       </body>
       <xsl:value-of select="$newline"/>
     </html>

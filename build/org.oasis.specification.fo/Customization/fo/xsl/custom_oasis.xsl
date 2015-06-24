@@ -33,6 +33,9 @@
   <xsl:include href="custom_oasis_toc.xsl"/>
   <!-- The following variables store content captured in the oasis cover topic in data elements. 
        The variable names correspond to the type attributes of the data elements in the oasis cover topic. -->
+  <xsl:include href="../layout-masters_oasis.xsl"/>
+
+
   <xsl:variable name="specLevel"
     select="
       /*[contains(@class, ' bookmap/bookmap ')]/*
@@ -82,30 +85,35 @@
     />
   </xsl:variable>
   <xsl:variable name="copyright-year">
-    <xsl:value-of
-      select="
-        /*[contains(@class, ' bookmap/bookmap ')]/*
-        /*[contains(@class, ' bookmap/bookmeta ')]
-        /*[contains(@class, ' bookmap/bookrights ')]
-        /*[contains(@class, ' bookmap/copyrfirst ')]
-        /*[contains(@class, ' bookmap/year ')]"/>
-    <xsl:if
-      test="
-        /*[contains(@class, ' bookmap/bookmap ')]/*/*[contains(@class, ' bookmap/bookmeta ')]
-        /*[contains(@class, ' bookmap/bookrights ')]/*[contains(@class, ' bookmap/copyrfirst ')]/*[contains(@class, ' bookmap/year ')]
-        and
-        /*[contains(@class, ' bookmap/bookmap ')]/*/*[contains(@class, ' bookmap/bookmeta ')]
-        /*[contains(@class, ' bookmap/bookrights ')]/*[contains(@class, ' bookmap/copyrlast ')]/*[contains(@class, ' bookmap/year ')]">
-      <xsl:text>, </xsl:text>
-    </xsl:if>
-    <xsl:value-of
-      select="
-        /*[contains(@class, ' bookmap/bookmap ')]/*
-        /*[contains(@class, ' bookmap/bookmeta ')]
-        /*[contains(@class, ' bookmap/bookrights ')]
-        /*[contains(@class, ' bookmap/copyrlast ')]
-        /*[contains(@class, ' bookmap/year ')]"
-    />
+    <xsl:choose>
+      <xsl:when
+        test="
+          normalize-space((
+          /*[contains(@class, ' bookmap/bookmap ')]/*
+          /*[contains(@class, ' bookmap/bookmeta ')]
+          /*[contains(@class, ' bookmap/bookrights ')]
+          /*[contains(@class, ' bookmap/copyrlast ')]
+          /*[contains(@class, ' bookmap/year ')])) = ''">
+        <xsl:value-of
+          select="
+            /*[contains(@class, ' bookmap/bookmap ')]/*
+            /*[contains(@class, ' bookmap/bookmeta ')]
+            /*[contains(@class, ' bookmap/bookrights ')]
+            /*[contains(@class, ' bookmap/copyrfirst ')]
+            /*[contains(@class, ' bookmap/year ')]"
+        />
+      </xsl:when>
+      <xsl:otherwise>
+        <xsl:value-of
+          select="
+            /*[contains(@class, ' bookmap/bookmap ')]/*
+            /*[contains(@class, ' bookmap/bookmeta ')]
+            /*[contains(@class, ' bookmap/bookrights ')]
+            /*[contains(@class, ' bookmap/copyrlast ')]
+            /*[contains(@class, ' bookmap/year ')]"
+        />
+      </xsl:otherwise>
+    </xsl:choose>
   </xsl:variable>
   <xsl:variable name="oasis-date">
     <xsl:value-of
@@ -119,7 +127,7 @@
   <!-- Tagsmiths: The getTitleNumber template uses this global variable
        to adjust its chapter count. -29oct13 -->
   <xsl:variable name="ditaversion">
-    <xsl:text>WP-dita-v</xsl:text>
+    <xsl:text>dita-v</xsl:text>
     <xsl:value-of select="$specVersion"/>
     <xsl:text>-</xsl:text>
     <xsl:choose>
@@ -758,6 +766,11 @@
       <xsl:call-template name="defaultFooter"/>
     </fo:static-content>
   </xsl:template>
+  <xsl:template name="insertFrontMatterFirstFooter">
+    <fo:static-content flow-name="first-frontmatter-footer">
+      <xsl:call-template name="defaultFooter"/>
+    </fo:static-content>
+  </xsl:template>
   <xsl:template name="insertFrontMatterLastFooter">
     <fo:static-content flow-name="last-frontmatter-footer">
       <xsl:call-template name="defaultFooter"/>
@@ -768,6 +781,10 @@
       <xsl:call-template name="defaultFooter"/>
     </fo:static-content>
   </xsl:template>
+
+  <!-- Tagsmiths: Replaced mode="processTopicTitle" with an override
+       of the commons.xsl template that exists in OT 1.8M2 -02oct13
+  -->
   <xsl:template name="insertFrontMatterEvenFooter">
     <fo:static-content flow-name="even-frontmatter-footer">
       <xsl:call-template name="defaultFooter"/>

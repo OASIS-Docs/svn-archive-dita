@@ -20,10 +20,13 @@
         <a>
           <xsl:attribute name="href">
             <xsl:choose>
-              <xsl:when test="$LINKS='online'">
-                <xsl:value-of select="/*/*[contains(@class,' bookmap/bookmeta ')]
-                                        /*[@outputclass='thisVersion']
-                                        /*[@format='html']/@href"/>
+              <xsl:when test="$LINKS = 'online'">
+                <xsl:value-of
+                  select="
+                    /*/*[contains(@class, ' bookmap/bookmeta ')]
+                    /*[@outputclass = 'thisVersion']
+                    /*[@format = 'html']/@href"
+                />
               </xsl:when>
               <xsl:otherwise>
                 <xsl:value-of select="$COVERPAGE"/>
@@ -42,28 +45,38 @@
         </colgroup>
         <tr>
         <td class="footer-left">
-            <xsl:value-of select="$OUTFILE_BASENAME"/>
-            <br/>
-          <xsl:text>Standards Track Work Product</xsl:text>
+            <p><xsl:value-of select="$OUTFILE_BASENAME"/></p>
+            <p><xsl:text>Standards Track Work Product</xsl:text></p>
         </td>
         <td class="footer-center">
         <xsl:text>
 Copyright © OASIS Open </xsl:text>
-        <xsl:apply-templates select="/*/*[contains(@class,' bookmap/bookmeta ')]
-                                       /*[contains(@class,' bookmap/bookrights ')]
-                                       /*[contains(@class,' bookmap/copyrfirst ')]
-                                       /*[contains(@class,' bookmap/year ')]"/>
-        <xsl:if test="/*/*[contains(@class,' bookmap/bookmeta ')]
-                                       /*[contains(@class,' bookmap/bookrights ')]
-                                       /*[contains(@class,' bookmap/copyrlast ')]
-                                       /*[contains(@class,' bookmap/year ')]">
-          <xsl:text>, </xsl:text>
-          <xsl:apply-templates select="/*/*[contains(@class,' bookmap/bookmeta ')]
-                                         /*[contains(@class,' bookmap/bookrights ')]
-                                         /*[contains(@class,' bookmap/copyrlast ')]
-                                         /*[contains(@class,' bookmap/year ')]"/>
-        </xsl:if>
-        <xsl:text>. All Rights Reserved.</xsl:text>
+        <xsl:choose>
+              <xsl:when
+                test="
+                  normalize-space((/*/*[contains(@class, ' bookmap/bookmeta ')]
+                  /*[contains(@class, ' bookmap/bookrights ')]
+                  /*[contains(@class, ' bookmap/copyrlast ')]
+                  /*[contains(@class, ' bookmap/year ')])) = ''">
+        <xsl:value-of
+                  select="
+                    /*/*[contains(@class, ' bookmap/bookmeta ')]
+                    /*[contains(@class, ' bookmap/bookrights ')]
+                    /*[contains(@class, ' bookmap/copyrlast ')]
+                    /*[contains(@class, ' bookmap/year ')]"
+                />
+          </xsl:when>
+              <xsl:otherwise>
+          <xsl:value-of
+                  select="
+                    /*/*[contains(@class, ' bookmap/bookmeta ')]
+                    /*[contains(@class, ' bookmap/bookrights ')]
+                    /*[contains(@class, ' bookmap/copyrfirst ')]
+                    /*[contains(@class, ' bookmap/year ')]"
+                />
+        </xsl:otherwise>
+        </xsl:choose>
+            <xsl:text>. All Rights Reserved.</xsl:text>
       </td>
           <td class="footer-right">
             <xsl:apply-templates
@@ -80,10 +93,10 @@ Copyright © OASIS Open </xsl:text>
     <xsl:apply-templates/>
   </xsl:template>
 
-  <xsl:template match="*[contains(@class,' topic/xref ')]">
+  <xsl:template match="*[contains(@class, ' topic/xref ')]">
     <a href="{@href}">
       <xsl:choose>
-        <xsl:when test="normalize-space(.)!=''"><xsl:apply-templates/></xsl:when>
+        <xsl:when test="normalize-space(.) != ''"><xsl:apply-templates/></xsl:when>
         <xsl:otherwise><xsl:value-of select="@href"/></xsl:otherwise>
       </xsl:choose>
     </a>
@@ -91,7 +104,7 @@ Copyright © OASIS Open </xsl:text>
 
   <xsl:template match="text()">
     <xsl:choose>
-      <xsl:when test="normalize-space(.)=''"/>
+      <xsl:when test="normalize-space(.) = ''"/>
       <xsl:otherwise><xsl:value-of select="."/></xsl:otherwise>
     </xsl:choose>
   </xsl:template>

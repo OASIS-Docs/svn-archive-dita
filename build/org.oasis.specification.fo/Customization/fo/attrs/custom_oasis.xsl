@@ -876,4 +876,14 @@
     <xsl:attribute name="margin-left">0in</xsl:attribute>
   </xsl:attribute-set>
 
+<xsl:attribute-set name="xref">
+    <xsl:attribute name="color">blue</xsl:attribute>
+    <xsl:attribute name="font-style">
+      <xsl:choose>
+        <xsl:when test="ancestor::*[@outputclass='cover']">normal</xsl:when>
+        <xsl:otherwise>italic</xsl:otherwise>
+      </xsl:choose>
+    </xsl:attribute>
+  </xsl:attribute-set>
+
 </xsl:stylesheet>
