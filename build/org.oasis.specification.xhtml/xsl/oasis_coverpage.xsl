@@ -438,7 +438,7 @@
   </xsl:template>
 
   <xsl:template match="*[contains(@class, ' topic/dl ')]" mode="cover notices #default">
-    <dl>
+    <dl class="cover">
       <xsl:apply-templates/>
     </dl>
   </xsl:template>
@@ -454,7 +454,7 @@
   </xsl:template>
 
   <xsl:template match="*[contains(@class, ' topic/dd ')]">
-    <dd>
+    <dd class="oasis-style-reference">
       <xsl:apply-templates/>
     </dd>
   </xsl:template>

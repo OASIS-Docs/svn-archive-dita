@@ -129,12 +129,49 @@ By which I mean: <xsl:value-of select="$section-number"/></xsl:message>-->
     </dt>
   </xsl:template>
 
+  <xsl:template match="*[contains(@class, ' topic/p ')]" name="topic.p">
+    <!-- To ensure XHTML validity, need to determine whether the DITA kids are block elements.
+      If so, use div_class="p" instead of p -->
+    <xsl:choose>
+      <xsl:when
+        test="
+          descendant::*[contains(@class, ' topic/pre ')] or
+          descendant::*[contains(@class, ' topic/ul ')] or
+          descendant::*[contains(@class, ' topic/sl ')] or
+          descendant::*[contains(@class, ' topic/ol ')] or
+          descendant::*[contains(@class, ' topic/lq ')] or
+          descendant::*[contains(@class, ' topic/dl ')] or
+          descendant::*[contains(@class, ' topic/note ')] or
+          descendant::*[contains(@class, ' topic/lines ')] or
+          descendant::*[contains(@class, ' topic/fig ')] or
+          descendant::*[contains(@class, ' topic/table ')] or
+          descendant::*[contains(@class, ' topic/simpletable ')]">
+        <div class="p">
+          <xsl:call-template name="commonattributes"/>
+          <xsl:call-template name="setid"/>
+          <xsl:apply-templates/>
+        </div>
+      </xsl:when>
+      <xsl:when test="parent::*[contains(@class, ' topic/dd ')] and count(preceding-sibling::*) = 0">
+        <xsl:apply-templates/>
+      </xsl:when>
+      <xsl:otherwise>
+        <p>
+          <xsl:call-template name="commonattributes"/>
+          <xsl:call-template name="setid"/>
+          <xsl:apply-templates/>
+        </p>
+      </xsl:otherwise>
+    </xsl:choose>
+    <xsl:value-of select="$newline"/>
+  </xsl:template>
+
   <xsl:template name="ol-child-links">
   <xsl:if
       test="descendant::*[contains(@class, ' topic/link ')][@role = 'child' or @role = 'descendant'][not(ancestor::*[contains(@class, ' topic/linklist ')])]">
   <xsl:value-of select="$newline"/><xsl:variable name="theseLinks">
-    <!--once you've tested that at least one child/descendant exists, apply templates to only the unique ones-->
-       <xsl:apply-templates
+        <!--once you've tested that at least one child/descendant exists, apply templates to only the unique ones-->
+        <xsl:apply-templates
           select="
             descendant::*
             [generate-id(.) = generate-id(key('link', concat(ancestor::*[contains(@class, ' topic/related-links ')]/parent::*[contains(@class, ' topic/topic ')]/@id, ' ', @href, @type, @role, @platform, @audience, @importance, @outputclass, @keyref, @scope, @format, @otherrole, @product, @otherprops, @rev, @class, child::*))[1])]

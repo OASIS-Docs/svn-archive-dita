@@ -54,10 +54,10 @@ Copyright © OASIS Open </xsl:text>
         <xsl:choose>
               <xsl:when
                 test="
-                  normalize-space((/*/*[contains(@class, ' bookmap/bookmeta ')]
+                  not(normalize-space((/*/*[contains(@class, ' bookmap/bookmeta ')]
                   /*[contains(@class, ' bookmap/bookrights ')]
                   /*[contains(@class, ' bookmap/copyrlast ')]
-                  /*[contains(@class, ' bookmap/year ')])) = ''">
+                  /*[contains(@class, ' bookmap/year ')]))) = ''">
         <xsl:value-of
                   select="
                     /*/*[contains(@class, ' bookmap/bookmeta ')]

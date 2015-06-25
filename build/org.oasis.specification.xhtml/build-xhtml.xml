@@ -60,8 +60,7 @@
       </not>
     </condition>
 
-    <property name="args.oasis.xhtmlzip.filename" value="${dita.map.filename.root}-xhtml.zip"/>
-  </target>
+    </target>
 
   <!-- Mimic normal XHTML processing, but add in the cover page and adjust maplink -->
   <!-- Tagsmiths: Added delete_frontmatter_topics. 01nov13 -->
@@ -76,6 +75,7 @@
   </target>
 
   <target name="zip_oasis_output" if="args.oasis.createzip">
+    <property name="args.oasis.xhtmlzip.filename" value="${outputFile.base}-html.zip"/>
     <delete file="${args.oasis.xhtml.output.dir}${file.separator}${args.oasis.xhtmlzip.filename}"
       failonerror="false"/>
     <zip destfile="${args.oasis.xhtml.output.dir}${file.separator}${args.oasis.xhtmlzip.filename}"

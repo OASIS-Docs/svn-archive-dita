@@ -293,7 +293,12 @@
         <xsl:attribute name="font-size">10pt</xsl:attribute>
         <xsl:attribute name="space-after">0.6em</xsl:attribute>
         <xsl:attribute name="space-after.optimum">3pt</xsl:attribute>
-        <xsl:attribute name="space-before">0.6em</xsl:attribute>
+        <xsl:attribute name="space-before">
+      <xsl:choose>
+        <xsl:when test="parent::*[contains(@class, ' topic/dd ')] and count(preceding-sibling::*) = 0">0em</xsl:when>
+        <xsl:otherwise>0.6em</xsl:otherwise>
+      </xsl:choose>
+    </xsl:attribute>
         <xsl:attribute name="text-indent">0em</xsl:attribute>
     </xsl:attribute-set>  
     
