@@ -149,7 +149,8 @@
         <xsl:attribute name="font-style">normal</xsl:attribute>
     <xsl:attribute name="font-family">
       <xsl:choose>
-        <xsl:when test="ancestor-or-self::*[contains(@class, ' topic/title ')]">inherit</xsl:when>
+        <xsl:when test="ancestor-or-self::*[contains(@class, ' topic/title ') or contains(@class, ' topic/dt ')]"
+          >inherit</xsl:when>
         <xsl:otherwise>monospace</xsl:otherwise>
       </xsl:choose>
     </xsl:attribute>
@@ -316,13 +317,15 @@
     <xsl:attribute name="background-color">#f0f0f0</xsl:attribute>
     <xsl:attribute name="font-family">
       <xsl:choose>
-        <xsl:when test="ancestor-or-self::*[contains(@class, ' topic/title ')]">inherit</xsl:when>
+        <xsl:when test="ancestor-or-self::*[contains(@class, ' topic/title ') or contains(@class, ' topic/dt ')]"
+          >inherit</xsl:when>
         <xsl:otherwise>monospace</xsl:otherwise>
       </xsl:choose>
     </xsl:attribute>
     <xsl:attribute name="font-size">
       <xsl:choose>
-        <xsl:when test="ancestor-or-self::*[contains(@class, ' topic/title ')]">inherit</xsl:when>
+        <xsl:when test="ancestor-or-self::*[contains(@class, ' topic/title ') or contains(@class, ' topic/dt ')]"
+          >inherit</xsl:when>
         <xsl:otherwise>
           <xsl:value-of select="$default-font-size"/>
         </xsl:otherwise>
@@ -885,7 +888,7 @@
     <xsl:attribute name="color">blue</xsl:attribute>
     <xsl:attribute name="font-style">
       <xsl:choose>
-        <xsl:when test="ancestor::*[@outputclass='cover']">normal</xsl:when>
+        <xsl:when test="ancestor::*[@outputclass = 'cover']">normal</xsl:when>
         <xsl:otherwise>italic</xsl:otherwise>
       </xsl:choose>
     </xsl:attribute>

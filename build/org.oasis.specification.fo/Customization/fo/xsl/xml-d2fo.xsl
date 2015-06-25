@@ -6,13 +6,15 @@
   <xsl:attribute-set name="xmlmention">
     <xsl:attribute name="font-size">
       <xsl:choose>
-        <xsl:when test="ancestor::*[contains(@class, ' topic/title ')]">inherit</xsl:when>
+        <xsl:when test="ancestor::*[contains(@class, ' topic/title ') or contains(@class, ' topic/dt ')]"
+          >inherit</xsl:when>
         <xsl:otherwise>95%</xsl:otherwise>
       </xsl:choose>
     </xsl:attribute>
     <xsl:attribute name="font-family">
       <xsl:choose>
-        <xsl:when test="ancestor::*[contains(@class, ' topic/title ')]">inherit</xsl:when>
+        <xsl:when test="ancestor::*[contains(@class, ' topic/title ') or contains(@class, ' topic/dt ')]"
+          >inherit</xsl:when>
         <xsl:otherwise>Monospaced</xsl:otherwise>
       </xsl:choose>
     </xsl:attribute>

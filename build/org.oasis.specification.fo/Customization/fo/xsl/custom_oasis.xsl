@@ -41,6 +41,21 @@
       /*[contains(@class, ' bookmap/bookmap ')]/*
       /*[contains(@class, ' bookmap/booktitle ')]
       /*[contains(@class, ' bookmap/booktitlealt ')][@outputclass = 'specificationLevel']"/>
+  <xsl:variable name="specSubtitle1"
+    select="
+    /*[contains(@class, ' bookmap/bookmap ')]/*
+    /*[contains(@class, ' bookmap/booktitle ')]
+    /*[contains(@class, ' bookmap/booktitlealt ')][@outputclass = 'specificationSubtitle1']"/>
+  <xsl:variable name="specSubtitle2"
+    select="
+    /*[contains(@class, ' bookmap/bookmap ')]/*
+    /*[contains(@class, ' bookmap/booktitle ')]
+    /*[contains(@class, ' bookmap/booktitlealt ')][@outputclass = 'specificationSubtitle2']"/>
+  <xsl:variable name="specPrefix"
+    select="
+    /*[contains(@class, ' bookmap/bookmap ')]/*
+    /*[contains(@class, ' bookmap/booktitle')]
+    /*[contains(@class, ' bookmap/booktitlealt ')][matches(@outputclass, 'specificationPrefix')]"/>
   <xsl:variable name="specScope"
     select="
       /*[contains(@class, ' bookmap/bookmap ')]/*
@@ -132,7 +147,7 @@
     <xsl:text>-</xsl:text>
     <xsl:choose>
       <xsl:when test="($specLevel castable as xs:double) and number($specLevel) > 0">
-        <xsl:text>csd</xsl:text>
+        <xsl:value-of select="$specPrefix"/>
         <xsl:number value="number($specLevel)" format="01"/>
       </xsl:when>
       <xsl:otherwise>spec</xsl:otherwise>
@@ -581,30 +596,12 @@
         </fo:block>
         <!-- committe draft (h2)-->
         <fo:block xsl:use-attribute-sets="oasis-head oasis-h2">
-          <xsl:choose>
-            <xsl:when test="$specLevel castable as xs:double">
-              <xsl:variable name="level" select="$specLevel" as="xs:double"/>
-              <xsl:choose>
-                <xsl:when test="$level = 0">
-                  <xsl:text>OASIS Standard</xsl:text>
-                </xsl:when>
-                <xsl:when test="$level > 0">
-                  <xsl:text>Committee Specification Draft </xsl:text>
-                  <xsl:number value="$level" format="01"/>
-                </xsl:when>
-              </xsl:choose>
-            </xsl:when>
-            <xsl:otherwise>
-              <fo:block>
-                <xsl:text>specLevel=</xsl:text>
-                <xsl:value-of select="$specLevel"/>
-              </fo:block>
-              <fo:block>
-                <xsl:text>bookmap/booktitlealt[@outputclass='specificationLevel'] must be a number.
-                  The number 0 indicates an OASIS Standard</xsl:text>
-              </fo:block>
-            </xsl:otherwise>
-          </xsl:choose>
+          <fo:block>
+            <xsl:value-of select="$specSubtitle1"/>
+            </fo:block>
+        <fo:block>
+            <xsl:value-of select="$specSubtitle2"/>
+          </fo:block>
         </fo:block>
         <!-- date (h2)-->
         <fo:block xsl:use-attribute-sets="cover_category_label oasis-head oasis-h2">
