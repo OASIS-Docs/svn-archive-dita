@@ -23,11 +23,26 @@
   
   <xsl:variable name="pubWorkdir" select="/processing-instruction('workdir-uri')[1]"/>
 
+  <xsl:variable name="specSubtitle1"
+    select="
+    /*[contains(@class, ' bookmap/bookmap ')]
+    /*[contains(@class, ' bookmap/booktitle ')]
+    /*[contains(@class, ' bookmap/booktitlealt ')][@outputclass = 'specificationSubtitle1']"/>  
+  <xsl:variable name="specSubtitle2"
+    select="
+    /*[contains(@class, ' bookmap/bookmap ')]
+    /*[contains(@class, ' bookmap/booktitle ')]
+    /*[contains(@class, ' bookmap/booktitlealt ')][@outputclass = 'specificationSubtitle2']"/>
   <xsl:variable name="specLevel"
     select="
       /*[contains(@class, ' bookmap/bookmap ')]
       /*[contains(@class, ' bookmap/booktitle ')]
       /*[contains(@class, ' bookmap/booktitlealt ')][@outputclass = 'specificationLevel']"/>
+  <xsl:variable name="specPrefix"
+        select="
+        /*[contains(@class, ' bookmap/bookmap ')]
+        /*[contains(@class, ' bookmap/booktitle ')]
+        /*[contains(@class, ' bookmap/booktitlealt ')][@outputclass = 'specificationPrefix']"/>
   <xsl:variable name="specScope"
     select="
       /*[contains(@class, ' bookmap/bookmap ')]
@@ -97,34 +112,14 @@
           </p>
           <!-- Tagsmiths: Output the cover topic and the notices topic. -31oct13 -->
           <p class="subtitle">
-            <xsl:choose>
-              <xsl:when test="$specLevel castable as xs:double">
-                <xsl:variable name="level" select="$specLevel" as="xs:double"/>
-                <xsl:choose>
-                  <xsl:when test="$level = 0">
-                    <xsl:text>OASIS Standard</xsl:text>
-                  </xsl:when>
-                  <xsl:when test="$level > 0">
-                    <xsl:text>Committee Specification Draft </xsl:text>
-                    <xsl:number value="$level" format="01"/>
-                  </xsl:when>
-                </xsl:choose>
-              </xsl:when>
-              <xsl:otherwise>
-                <!-- Put an error message on the cover -->
-                <p>
-                  <xsl:text>specLevel=</xsl:text>
-                  <xsl:value-of select="$specLevel"/>
-                </p>
-                <p>
-                  <xsl:text>bookmap/booktitlealt[@outputclass='specificationLevel'] must be a number.
-                  The number 0 indicates an OASIS Standard</xsl:text>
-                </p>
-              </xsl:otherwise>
-            </xsl:choose>
+            <xsl:value-of select="$specSubtitle1"/>
           </p>
           <!-- Date -->
           <p class="subtitle">
+            <xsl:value-of select="$specSubtitle2"/>
+          </p>
+          <!-- Tagsmiths: Output the cover topic and the notices topic. -31oct13 -->
+          <p class="subtitle topmargin">
             <xsl:value-of
               select="
                 /*[contains(@class, ' bookmap/bookmap ')]
