@@ -115,9 +115,11 @@
             <xsl:value-of select="$specSubtitle1"/>
           </p>
           <!-- Date -->
-          <p class="subtitle">
-            <xsl:value-of select="$specSubtitle2"/>
-          </p>
+          <xsl:if test="not(normalize-space($specSubtitle2) = '')">
+            <p class="subtitle">
+              <xsl:value-of select="$specSubtitle2"/>
+            </p>
+          </xsl:if>
           <!-- Tagsmiths: Output the cover topic and the notices topic. -31oct13 -->
           <p class="subtitle topmargin">
             <xsl:value-of

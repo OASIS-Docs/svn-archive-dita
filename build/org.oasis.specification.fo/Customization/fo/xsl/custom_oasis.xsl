@@ -599,9 +599,11 @@
           <fo:block>
             <xsl:value-of select="$specSubtitle1"/>
             </fo:block>
-        <fo:block>
-            <xsl:value-of select="$specSubtitle2"/>
-          </fo:block>
+        <xsl:if test="not(normalize-space($specSubtitle2) = '')">
+            <fo:block>
+              <xsl:value-of select="$specSubtitle2"/>
+            </fo:block>
+          </xsl:if>
         </fo:block>
         <!-- date (h2)-->
         <fo:block xsl:use-attribute-sets="cover_category_label oasis-head oasis-h2">
