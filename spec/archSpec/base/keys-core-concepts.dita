@@ -5,17 +5,17 @@
  <shortdesc> The concepts described below are critical for a full understanding of keys and key
   processing.</shortdesc>
  <conbody>
-    <section>
+    <section id="section">
       <p rev="targeted-review">The use of the phases "<xmlelement>map</xmlelement> element" or
           "<xmlelement>topicref</xmlelement> element" should be interpreted as
           "<xmlelement>map</xmlelement> element and any specialization of
           <xmlelement>map</xmlelement> element " or " <xmlelement>topicref</xmlelement> element or
         any specialization of <xmlelement>topicref</xmlelement> element."</p>
     </section>
-  <section>
+  <section id="definitions">
    <title>Definitions related to keys</title>
    <dl>
-    <dlentry rev="review-2">
+    <dlentry rev="review-2" id="resource">
      <dt>resource</dt>
      <dd rev="targeted-review">For the purposes of keys and key resolution, one of the following:<ul>
               <li>An object addressed by URI</li>
@@ -24,39 +24,39 @@
               <li>Text or metadata located within a <xmlelement>topicmeta</xmlelement> element</li>
             </ul></dd>
     </dlentry>
-    <dlentry>
+    <dlentry id="key">
      <dt>key</dt>
      <dd>A name for a resource. <ph rev="review-2">See <xref href="using-keys-for-addressing.dita"/>
               for more information.</ph></dd>
     </dlentry>
-    <dlentry>
+    <dlentry id="key-definition">
      <dt>key definition</dt>
      <dd>A <xmlelement>topicref</xmlelement> element that binds one or more key names to <ph
               rev="targeted-review">zero or more</ph> resources.</dd>
     </dlentry>
-    <dlentry>
+    <dlentry id="key-reference">
      <dt>key reference</dt>
      <dd>An attribute that references a key, such as <xmlatt>keyref</xmlatt> or
               <xmlatt>conkeyref</xmlatt>.<!--<draft-comment author="chris.nitchie" disposition="accepted">Look for places where we talk about elements as key references to make sure we're being consistent - in some older content we referred to things like &lt;topicref> as a key reference, and need to clean it up.<p>Update April 16 2015: Kris will scan content to ensure this is complete.</p></draft-comment>--></dd>
     </dlentry>
-    <dlentry>
+    <dlentry id="key-space">
      <dt>key space</dt>
      <dd>A list of key definitions that are used to resolve key references.</dd>
     </dlentry>
-    <dlentry>
+    <dlentry id="effective-key-definition">
      <dt>effective key definition</dt>
      <dd>The definition for a key within a key space that is used to resolve references to that key.
       A key might have multiple definitions within a key space, but only one of those definitions is
       effective.</dd>
     </dlentry>
-    <dlentry>
+    <dlentry id="key-scope">
      <dt>key scope</dt>
      <dd>A map or section of a map that defines its own key space and serves as the resolution
       context for its key references.</dd>
     </dlentry>
    </dl>
   </section>
-  <section>
+  <section id="key-definition-full">
    <title>Key definitions</title>
    <p><ph rev="review-2">A key definition binds one or more keys to zero or more resources. <ph
             rev="targeted-review">Resources can be:</ph></ph></p>
@@ -77,7 +77,7 @@
         definition are considered resolvable, but no linking or content <ph rev="targeted-review"
           >transclusion</ph> occurs.</p>
   </section>
-  <section>
+  <section id="key-scope-full">
    <title>Key scopes</title>
       <p>All key definitions and key references exist within a key scope. <ph rev="targeted-review"
           >If the <xmlatt>keyscope</xmlatt> attribute is never specified within the map hierarchy,
@@ -94,7 +94,7 @@
           attribute</li>
    </ul>
   </section>
-  <section>
+  <section id="key-space-full">
    <title>Key spaces</title>
       <p>The key space associated with a key scope is used to resolve all key references that occur
         immediately within that scope. Key references in child scopes are resolved using the key
@@ -119,7 +119,7 @@
         scope-qualified copies of its own keys that are inherited from the key space of the parent
         scope, as well as those from other "sibling" scopes.</note>
   </section>
-  <section>
+  <section id="effective-key-definition-full">
       <title>Effective key definitions</title>
       <p>A key space can contain many definitions for a given key, but only one definition is
         effective for the purpose of resolving key references.</p>
