@@ -277,6 +277,14 @@
       <xsl:apply-templates/>
     </p>
     </xsl:template>
+  <xsl:template match="*[contains(@class, ' topic/cite ')]">
+    <cite>
+      <xsl:apply-templates/>
+    </cite>
+  </xsl:template>
+  <!-- Tagsmiths: End of several templates for rendering cover and notices. -31oct13 -->
+
+
   <xsl:template match="*[contains(@class, ' topic/xref ')]" mode="#default cover">
     <xsl:variable name="topicWorkdir" select="/processing-instruction('workdir-uri')[1]"/>
   <a>
