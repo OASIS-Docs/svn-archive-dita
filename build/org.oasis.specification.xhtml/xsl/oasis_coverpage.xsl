@@ -289,10 +289,17 @@
     <xsl:variable name="topicWorkdir" select="/processing-instruction('workdir-uri')[1]"/>
   <a>
       <xsl:attribute name="href">
-        <xsl:variable name="absHref" select="resolve-uri(@href, $topicWorkdir)"/>
-        <xsl:variable name="hrefRelativeToPub" select="oa:abspathToRelpath($absHref, $pubWorkdir)"/>
-        <xsl:value-of select="replace($hrefRelativeToPub, concat($DITAEXT, '#'), concat($OUTEXT, '#'), 'i')"/>
-      </xsl:attribute>
+        <xsl:choose>
+          <xsl:when test="matches(@scope, 'external')">
+            <xsl:value-of select="@href"/>
+          </xsl:when>
+          <xsl:otherwise>
+            <xsl:variable name="absHref" select="resolve-uri(@href, $topicWorkdir)"/>
+            <xsl:variable name="hrefRelativeToPub" select="oa:abspathToRelpath($absHref, $pubWorkdir)"/>
+            <xsl:value-of select="replace($hrefRelativeToPub, concat($DITAEXT, '#'), concat($OUTEXT, '#'), 'i')"/>
+          </xsl:otherwise>
+        </xsl:choose>
+        </xsl:attribute>
       <xsl:apply-templates/>
     </a>
   </xsl:template>
