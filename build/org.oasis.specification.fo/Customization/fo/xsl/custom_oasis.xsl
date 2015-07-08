@@ -1499,4 +1499,6 @@
     </xsl:choose>
   </xsl:template>
 
+<xsl:variable name="index.continued-enabled" select="false()"/>
+
 </xsl:stylesheet>
