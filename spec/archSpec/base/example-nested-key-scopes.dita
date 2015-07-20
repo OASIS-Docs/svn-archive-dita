@@ -10,36 +10,36 @@
   <codeblock>&lt;map>
   &lt;title>Root map&lt;/title>
   &lt;!-- Root scope -->
-  &lt;keydef keys="a"/>
+  &lt;keydef keys="a" <ph rev="public-review-1">href="topic-1.dita"</ph>/>
   
   &lt;!-- Key scope A -->
   &lt;topicgroup keyscope="A">
-    &lt;keydef keys="b"/>
+    &lt;keydef keys="b" <ph rev="public-review-1">href="topic-2.dita"</ph>/>
     
     &lt;!-- Key scope A-1 -->
     &lt;topicgroup keyscope="A-1">
-      &lt;keydef keys="c"/>
+      &lt;keydef keys="c" <ph rev="public-review-1">href="topic-3.dita"</ph>/>
     &lt;/topicgroup>
 
     &lt;!-- Key scope A-2 -->    
     &lt;topicgroup keyscope="A-2">
-      &lt;keydef keys="d"/>
+      &lt;keydef keys="d" <ph rev="public-review-1">href="topic-4.dita"</ph>/>
     &lt;/topicgroup>
   &lt;/topicgroup> 
 
   &lt;!-- Key scope B -->  
   &lt;topicgroup keyscope="B">
-    &lt;keydef keys="a"/>
-    &lt;keydef keys="e"/>
+    &lt;keydef keys="a" <ph rev="public-review-1">href="topic-5.dita"</ph>/>
+    &lt;keydef keys="e" <ph rev="public-review-1">href="topic-6.dita"</ph>/>
 
     &lt;!-- Key scope B-1 -->     
     &lt;topicgroup keyscope="B-1">
-      &lt;keydef keys="f"/>
+      &lt;keydef keys="f" <ph rev="public-review-1">href="topic-7.dita"</ph>/>
     &lt;/topicgroup>
 
     &lt;!-- Key scope B-2 -->
     &lt;topicgroup keyscope="B-2">
-      &lt;keydef keys="g"/>
+      &lt;keydef keys="g" <ph rev="public-review-1">href="topic-8.dita"</ph>/>
     &lt;/topicgroup>
   &lt;/topicgroup>
 &lt;/map></codeblock>
@@ -91,15 +91,19 @@
     <tbody>
      <row>
       <entry>a</entry>
-      <entry>"a", defined in the root map</entry>
+      <entry>"a", defined in the root map<ph rev="public-review-1">:
+                  <filepath>topic-1.dita</filepath></ph></entry>
      </row>
      <row>
       <entry>d</entry>
-      <entry>"d", as defined in the immediate key scope </entry>
+      <entry>"d", as defined in the immediate key scope<ph rev="public-review-1">:
+                  <filepath>topic-4.dita</filepath></ph></entry>
      </row>
      <row>
       <entry>A-2.d</entry>
-      <entry>"d", as defined in the immediate key scope </entry>
+      <entry>"d", as defined in the immediate key scope<ph rev="public-review-1">:
+                  <filepath>topic-4.dita</filepath></ph>
+            </entry>
      </row>
      <row>
       <entry>c</entry>
@@ -108,12 +112,14 @@
      <row>
       <entry>A-1.c</entry>
       <entry>"A-1.c", as defined in key scope A-1. This key name is available because it exists in
-       the parent scope, key scope A.</entry>
+              the parent scope, key scope A. <ph rev="public-review-1">The key name resolves to
+                  <filepath>topic-3.dita</filepath></ph></entry>
      </row>
      <row>
       <entry>A.A-1.c</entry>
       <entry>"A-1.c", as defined in key scope A-1. This key name is available because it exists in
-       the root key scope.</entry>
+              the root key scope. <ph rev="public-review-1">The key name resolves to
+                  <filepath>topic-3.dita</filepath></ph></entry>
      </row>
 
     </tbody>
@@ -133,19 +139,23 @@
     <tbody>
      <row>
       <entry>e</entry>
-      <entry>"e", defined in the immediate key scope</entry>
+      <entry>"e", defined in the immediate key scope<ph rev="public-review-1">:
+                  <filepath>topic-6.dita</filepath></ph></entry>
      </row>
      <row>
       <entry>a</entry>
       <entry>"a", as defined in the <i>root key scope</i>. (While a key definition for "a" exists in
               the immediate key scope, it is overriden by the key definition that occurs in the
-              parent key scope.)</entry>
+              parent key scope.) <ph rev="public-review-1">The key name resolves to
+                  <filepath>topic-1.dita</filepath></ph></entry>
      </row>
      <row>
       <entry>B.a</entry>
       <entry>
               <p>"a", as defined in the <i>immediate key scope</i>. Because the key reference uses
-                the scope-qualified names, it resolves to the key "a" in scope B.</p>
+                the scope-qualified names, it resolves to the key "a" in scope B. <ph
+                  rev="public-review-1">The key name resolves to
+                  <filepath>topic-1.dita</filepath></ph></p>
             </entry>
      </row>
      <row>
@@ -155,7 +165,8 @@
      </row>
      <row>
       <entry>B-2.g</entry>
-      <entry>"g", as defined in key scope B-2.</entry>
+      <entry>"g", as defined in key scope B-2<ph rev="public-review-1">:
+                  <filepath>topic-8.dita</filepath></ph>.</entry>
      </row>
      
     </tbody>
