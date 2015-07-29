@@ -14,12 +14,12 @@
     <p>The <xmlatt>class</xmlatt> attribute tells a processor what general classes of elements the
       current element belongs to. DITA scopes elements by module type (for example topic type,
       domain type, or map type) instead of document type, which lets document type developers
-      combine multiple <ph rev="targeted-review">module</ph> types in a single document without
+      combine multiple <ph >module</ph> types in a single document without
       complicating transformation logic.</p>
     <p>The sequence of values in the <xmlatt>class</xmlatt> attribute is important because it tells
       processors which value is the most general and which is most specific.
         <!--This is especially important for "specializing" transformations, where you can apply a general rule that says: if the element doesn't have a mapping to the target topic type, simply use the last value of the <xmlatt>class</xmlatt> attribute (and assume that the specialized topic type is reusing some general element declarations, which only have mappings for the level at which they were declared).--><ph
-        rev="targeted-review">This sequence is what enables both specialization aware processing and
+        >This sequence is what enables both specialization aware processing and
         generalization.</ph></p>
     <section id="syntax">
       <title>Syntax</title>
@@ -43,20 +43,20 @@
     </section>
     <section id="rules">
       <title>Rules</title>
-      <p>When the <xmlatt>class</xmlatt> attribute is declared in an <ph rev="xml-grammars">XML
-          grammar</ph>, it <term outputclass="RFC-2119" rev="terminology">MUST</term> be declared
+      <p>When the <xmlatt>class</xmlatt> attribute is declared in an <ph >XML
+          grammar</ph>, it <term outputclass="RFC-2119">MUST</term> be declared
         with a default value. In order to support generalization round-tripping (generalizing
         specialized content into a generic form and then returning it to the specialized form) the
-        default value <term outputclass="RFC-2119" rev="terminology">MUST NOT</term> be fixed. This
+        default value <term outputclass="RFC-2119">MUST NOT</term> be fixed. This
         allows a generalization process to overwrite the default values that are defined by a
         general document type with specialized values taken from the document being generalized.</p>
-      <p>A vocabulary module <term outputclass="RFC-2119" rev="terminology">MUST NOT</term> change
+      <p>A vocabulary module <term outputclass="RFC-2119">MUST NOT</term> change
         the <xmlatt>class</xmlatt> attribute for elements that it does not specialize, but simply
         reuses by reference from more generic levels. For example, if <xmlelement>task</xmlelement>,
           <xmlelement>bctask</xmlelement>, and <xmlelement>guitask</xmlelement> use the
           <xmlelement>p</xmlelement> element without specializing it, they <term
-          outputclass="RFC-2119" rev="terminology">MUST NOT</term> declare mappings for it. </p>
-      <p>Authors <term outputclass="RFC-2119" rev="terminology">SHOULD NOT</term> modify the
+          outputclass="RFC-2119">MUST NOT</term> declare mappings for it. </p>
+      <p>Authors <term outputclass="RFC-2119">SHOULD NOT</term> modify the
           <xmlatt>class</xmlatt> attribute.</p>
     </section>
     <example id="example" otherprops="examples">

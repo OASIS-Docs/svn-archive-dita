@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE concept PUBLIC "-//OASIS//DTD DITA Concept//EN" "concept.dtd">
-<concept xml:lang="en-us" id="handling-xref-and-conref-within-topics" rev="proposal-13001">
- <title><ph rev="review-2">Processing</ph> xrefs and conrefs within a conref</title>
+<concept xml:lang="en-us" id="handling-xref-and-conref-within-topics" >
+ <title><ph >Processing</ph> xrefs and conrefs within a conref</title>
  <shortdesc>When referenced content contains a content reference or cross reference, the effective
     target of the reference depends on the form of address that is used in the referenced content.
     It also might depend on the map context, especially when key scopes are present.</shortdesc>
@@ -33,40 +33,40 @@
       <dlentry>
         <dt>Direct URI reference (but not a same-topic fragment identifier )</dt>
         <dd>When the address is a direct URI reference of any form other than a same-topic fragment
-          identifier, processors <term outputclass="RFC-2119" rev="terminology">MUST</term> resolve
-          it relative to <ph rev="review-2">the source document that contains the original URI
+          identifier, processors <term outputclass="RFC-2119">MUST</term> resolve
+          it relative to <ph >the source document that contains the original URI
             reference</ph>.</dd>
       </dlentry>
       <dlentry>
         <dt>Same-topic fragment identifier</dt>
         <dd>When the address is a same-topic fragment identifier, processors <term
-            outputclass="RFC-2119" rev="terminology">MUST</term> resolve it relative to the location
+            outputclass="RFC-2119">MUST</term> resolve it relative to the location
           of the content reference (referencing context). </dd>
       </dlentry>
       <dlentry>
         <dt>Key reference</dt>
         <dd>When the address is a key reference, processors <term outputclass="RFC-2119"
-            rev="terminology">MUST</term> resolve it relative to the location of the content
+            >MUST</term> resolve it relative to the location of the content
           reference (referencing context). </dd>
       </dlentry>
     </dl>
-    <p rev="review-2">When resolving key references or same-topic fragment identifiers, the phrase
+    <p >When resolving key references or same-topic fragment identifiers, the phrase
         <term>location of the content reference</term> means the final resolved context. For
       example, in a case where content references are chained (topic A pulls from topic B, which in
       turn pulls a reference from topic C), the reference is resolved relative to the topic that is
       rendered. When topic B is rendered, the reference is resolved relative to the content
       reference in topic B; when topic A is rendered, the reference is resolved relative to topic A.
-        <ph rev="targeted-review">If content is pushed from topic A to topic B to topic C, then the
+        <ph >If content is pushed from topic A to topic B to topic C, then the
         same-topic fragment identifier is resolved in the context of topic C.</ph></p>
-    <p rev="review-2">The implication is that a content reference or cross reference can resolve to
+    <p >The implication is that a content reference or cross reference can resolve to
       different targets in different use contexts. This is because a URI reference that contains a
       same-topic fragment identifier is resolved in the context of the topic that contains the
       content reference, and a key reference is resolved in the context of the key scope that is in
       effect for each use of the topic that contains the content reference. </p>
     <note>In the case of same-topic fragment identifiers, it is the responsibility of the author of
       the content reference to ensure that any element IDs that are specified in same-topic fragment
-      identifiers in the referenced content will also <ph rev="review-2">be available</ph> in the
-      referencing topic <ph rev="review-2">at resolution time</ph>.</note>
+      identifiers in the referenced content will also <ph >be available</ph> in the
+      referencing topic <ph >at resolution time</ph>.</note>
   <example id="example" otherprops="examples">
       <title>Example: Resolving conrefs to elements that contain cross references</title>
       <p>Consider the following paragraphs in <filepath>paras-01.dita</filepath> that are intended
@@ -93,7 +93,7 @@
 &lt;/topic></codeblock>
       <p>Following resolution of the content references and processing of the
           <xmlelement>xref</xmlelement> elements in the referenced paragraphs, the rendered cross
-        references in <filepath>using-topic-01.dita</filepath> are <ph rev="targeted-review">shown
+        references in <filepath>using-topic-01.dita</filepath> are <ph >shown
           in the following table</ph>.</p>
       <simpletable frame="all" relcolwidth="1.0* 1.0* 2.0* 3.0*">
         <sthead>
@@ -145,7 +145,7 @@
     </example>
     <example id="example-w-scoped-keys" otherprops="examples">
       <title>Example: Resolving conrefs to elements that contain key-based cross references </title>
-      <p rev="targeted-review">Consider the following map, which uses the topics from the previous
+      <p >Consider the following map, which uses the topics from the previous
         example:</p>
       <codeblock>&lt;map>
   &lt;topicgroup keyscope="product-1">

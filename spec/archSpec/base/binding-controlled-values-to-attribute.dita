@@ -3,7 +3,7 @@
 <concept xml:lang="en-us" id="concept_fpj_jlx_54">
  <title>Binding controlled values to an attribute</title>
  <shortdesc> The controlled values defined in a subject scheme map can be bound to an attribute or
-        an element and attribute pair. This <ph rev="targeted-review">affects</ph> the expected
+        an element and attribute pair. This <ph >affects</ph> the expected
         behavior for processors and authoring tools.</shortdesc>
     <prolog>
         <metadata>
@@ -28,22 +28,22 @@
     </prolog>
  <conbody>
         <p>The <xmlelement>enumerationdef</xmlelement> element binds the set of controlled values to
-            an attribute. <ph rev="targeted-review">Valid attribute values are those that are
+            an attribute. <ph >Valid attribute values are those that are
                 defined in the set of controlled values; invalid attribute values are those that are
                 not defined in the set of controlled values.</ph> An enumeration can specify an
             empty <xmlelement>subjectdef</xmlelement> element. In that case, no value is valid for
             the attribute. An enumeration also can specify an optional default value by using the
                 <xmlelement>defaultSubject</xmlelement> element.</p>
         <!--<draft-comment author="Kristen Eberlein" time="5 February 2015"><p>Comment by Dick Harrison in the targeted review:</p><p>Between this paragraph and the next one, I can't tell whether an attribute that has been bound to an enumeration is considered invalid if it has a value that is not in the enumeration. In this paragraph, you clearly state that in the case of an empty enumeration, no value is valid, but in the next paragraph you say tools SHOULD validate, not MUST. </p><p>Is the intent that an attribute that has a value outside a bound enumeration is invalid, but it's ok for tools to ignore that? Or does it mean that the enumeration is advisory, and that the attribute is valid even if it has a value outside the enumeration? </p><p>Whichever it is, I think the situation should be stated clearly.</p></draft-comment>-->
-        <p>If an enumeration is bound, processors <term outputclass="RFC-2119" rev="terminology"
+        <p>If an enumeration is bound, processors <term outputclass="RFC-2119" 
                 >SHOULD</term> validate attribute values against the controlled values that are
             defined in the subject scheme map. For authoring tools, this validation prevents users
-            from entering misspelled or undefined values. <ph rev="review-2">Recovery from
+            from entering misspelled or undefined values. <ph >Recovery from
                 validation errors is implementation specific.</ph></p>
-        <p>The default attribute values that are specified in a <ph rev="targeted-review">subject
+        <p>The default attribute values that are specified in a <ph >subject
                 scheme map</ph> apply only if a value is not otherwise specified in the DITA source
             or as a default value by the XML grammar. </p>
-        <p rev="targeted-review">To determine the effective value for a DITA attribute, processors
+        <p >To determine the effective value for a DITA attribute, processors
             check for the following in the order outlined:</p>
         <ol>
             <li>An explicit value in the element instance</li>
@@ -97,13 +97,13 @@
     &lt;subjectdef keyref="users"/>
   &lt;/enumerationdef>
 &lt;/subjectScheme></codeblock>
-            <p rev="targeted-review">When the above subject scheme map is used, the only valid
+            <p >When the above subject scheme map is used, the only valid
                 values for the <xmlatt>audience</xmlatt> attribute are "therapist", "oncologist",
                 "physicist", and "radiologist". Note that "users" is not a valid value for the
                     <xmlatt>audience</xmlatt> attribute; it merely identifies the parent or
                 container subject.</p>
         </example>
-        <example rev="targeted-review" id="example-binding-empty-set" otherprops="examples">
+        <example  id="example-binding-empty-set" otherprops="examples">
             <title>Example: Binding an attribute to an empty set</title>
             <p>The following code fragment declares that there are no valid values for the
                     <xmlatt>outputclass</xmlatt> attribute.</p>
