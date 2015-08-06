@@ -4,16 +4,17 @@
 <concept id="chunkingdetails" xml:lang="en-us">
    <title>Using the <xmlatt>chunk</xmlatt> attribute</title>
    <shortdesc>The specification defines tokens for the <xmlatt>chunk</xmlatt> attribute that cover
-      the most common chunking scenarios. These tokens may be used to override whatever default
-      chunking behavior is set by a processor. Chunking is necessarily format specific, with chunked
-      output required for some and not supported for other rendered formats. Chunking is also
-      implementation specific with some implementations supporting some, but not all, chunking
-      methods, or adding new methods to the standard ones described in this specification.  </shortdesc>
+      the most common chunking scenarios. These tokens <ph rev="public-review-1">can</ph> be used to
+      override whatever default chunking behavior is set by a processor. Chunking is necessarily
+      format specific, with chunked output required for some and not supported for other rendered
+      formats. Chunking is also implementation specific with some implementations supporting some,
+      but not all, chunking methods, or adding new methods to the standard ones described in this
+      specification. </shortdesc>
    <conbody>
-      <section id="section1"><p>The value of the <xmlatt>chunk</xmlatt> attribute consists of one or more space
-            delimited tokens. Tokens are defined in three categories: for selecting topics, for
-            setting chunking policies, and for defining how the chunk values impact rendering. It is
-            an error to use two tokens from the same category on a single
+      <section id="section1"><p>The value of the <xmlatt>chunk</xmlatt> attribute consists of one or
+            more space delimited tokens. Tokens are defined in three categories: for selecting
+            topics, for setting chunking policies, and for defining how the chunk values impact
+            rendering. It is an error to use two tokens from the same category on a single
                <xmlelement>topicref</xmlelement> element.</p><dl>
             <dlentry>
                <dt id="chunking-select-topic">Selecting topics</dt>
@@ -31,12 +32,12 @@
             </dlentry>
             <dlentry>
                <dt id="chunking-policy">Policies for splitting or combining documents</dt>
-               <dd >The chunking policy tokens determine how source topics are chunked
-                  to produce different output chunks, for output formats where that makes sense.
-                  When specified on a <xmlelement>map</xmlelement> element, the policy becomes the
-                  default policy for all topic references. When specified on a topic reference, the
-                  policy applies only to that <xmlelement>topicref</xmlelement> and not to any
-                  descendant <xmlelement>topicref</xmlelement> elements.<ul
+               <dd>The chunking policy tokens determine how source topics are chunked to produce
+                  different output chunks, for output formats where that makes sense. When specified
+                  on a <xmlelement>map</xmlelement> element, the policy becomes the default policy
+                  for all topic references. When specified on a topic reference, the policy applies
+                  only to that <xmlelement>topicref</xmlelement> and not to any descendant
+                     <xmlelement>topicref</xmlelement> elements.<ul
                      id="ul_32c4e9a4-a3ed-4338-9ffb-d3a2d52fa563">
                      <li><b><codeph>by-topic</codeph></b>: A separate output chunk is produced for
                         each of the selected topics. In particular, topics that are part of
@@ -61,9 +62,9 @@
                               be rendered as a single document.</li>
                            <li>When specified on a <xmlelement>topicref</xmlelement> that contains a
                               title but no target, this indicates that processors <term
-                                 outputclass="RFC-2119">MUST</term> generate a
-                              title-only topic in the rendered result, along with any topics
-                              referenced by child <xmlelement>topicref</xmlelement> elements of this
+                                 outputclass="RFC-2119">MUST</term> generate a title-only topic in
+                              the rendered result, along with any topics referenced by child
+                                 <xmlelement>topicref</xmlelement> elements of this
                                  <xmlelement>topicref</xmlelement>. The rendition address of the
                               generated topic is determined as defined for the
                                  <xmlatt>copy-to</xmlatt> attribute. If the <xmlatt>copy-to</xmlatt>
@@ -95,13 +96,13 @@
             </dlentry>
          </dl><p>Some tokens or combinations of tokens might not be appropriate for all output
             types. When unsupported or conflicting tokens are encountered during output processing,
-            processors <term outputclass="RFC-2119">SHOULD</term> produce warning
-            or error messages. Recovery from such conflicts or other errors is implementation
-            dependent. </p><p>There is no default value for the <xmlatt>chunk</xmlatt> attribute on
-            most elements and the <xmlatt>chunk</xmlatt> attribute does not cascade from container
-            elements, meaning that the <xmlatt>chunk</xmlatt> value on one
-               <xmlelement>topicref</xmlelement> is not passed to its children. A default by-xxx
-            policy for an entire map may be established by setting the <xmlatt>chunk</xmlatt>
+            processors <term outputclass="RFC-2119">SHOULD</term> produce warning or error messages.
+            Recovery from such conflicts or other errors is implementation dependent. </p><p>There
+            is no default value for the <xmlatt>chunk</xmlatt> attribute on most elements and the
+               <xmlatt>chunk</xmlatt> attribute does not cascade from container elements, meaning
+            that the <xmlatt>chunk</xmlatt> value on one <xmlelement>topicref</xmlelement> is not
+            passed to its children. A default by-xxx policy for an entire map <ph
+               rev="public-review-1">can</ph> be established by setting the <xmlatt>chunk</xmlatt>
             attribute on the <xmlelement>map</xmlelement> element, which will apply to any
                <xmlelement>topicref</xmlelement> that does not specify its own by-xxx
             policy.</p><p>When no <xmlatt>chunk</xmlatt> attribute values are specified or
@@ -114,30 +115,27 @@
             <ol id="chunk-resource-naming-steps">
                <li>If an entire map is used to generate a single chunk (by placing to-content on the
                      <xmlelement>map</xmlelement> element), the resource name <term
-                     outputclass="RFC-2119">SHOULD</term> be taken from the
-                  resource name of the map.</li>
+                     outputclass="RFC-2119">SHOULD</term> be taken from the resource name of the
+                  map.</li>
                <li>If the <xmlatt>copy-to</xmlatt> attribute is specified, the resource name <term
-                     outputclass="RFC-2119">MUST</term> taken from the
-                     <xmlatt>copy-to</xmlatt> attribute.</li>
-               <li >If the <xmlatt>copy-to</xmlatt> attribute is not specified
-                  and one or more keys are specified on the <xmlelement>topicref</xmlelement>, the
-                  resource name <term outputclass="RFC-2119">SHOULD</term> be
-                  constructed using one of the keys.</li>
-               <li>If <xmlatt>copy-to</xmlatt>  and <xmlatt>keys</xmlatt> are not specified and the
+                     outputclass="RFC-2119">MUST</term> taken from the <xmlatt>copy-to</xmlatt>
+                  attribute.</li>
+               <li>If the <xmlatt>copy-to</xmlatt> attribute is not specified and one or more keys
+                  are specified on the <xmlelement>topicref</xmlelement>, the resource name <term
+                     outputclass="RFC-2119">SHOULD</term> be constructed using one of the keys.</li>
+               <li>If <xmlatt>copy-to</xmlatt> and <xmlatt>keys</xmlatt> are not specified and the
                   by-topic policy is in effect, the resource name <term outputclass="RFC-2119"
-                     >SHOULD</term> be taken from the <xmlatt>id</xmlatt> attribute
-                  of the topic.</li>
+                     >SHOULD</term> be taken from the <xmlatt>id</xmlatt> attribute of the
+                  topic.</li>
                <li>If <xmlatt>copy-to</xmlatt> and <xmlatt>keys</xmlatt> are not specified and the
                   by-document policy is in effect, the resource name <term outputclass="RFC-2119"
-                     >SHOULD</term> be taken from the resource name of the
-                  referenced document.</li>
+                     >SHOULD</term> be taken from the resource name of the referenced document.</li>
             </ol>
             <p>When following these steps results in resource name clashes, processors <term
-                  outputclass="RFC-2119">MAY</term> recover by generating
-               alternate resource identifiers. For example, when two chunked topics use the same
-                  <xmlatt>id</xmlatt> attribute, a processor could recover by combining the original
-               resource name with the <xmlatt>id</xmlatt> value instead of using only the
-                  <xmlatt>id</xmlatt> value.</p>
+                  outputclass="RFC-2119">MAY</term> recover by generating alternate resource
+               identifiers. For example, when two chunked topics use the same <xmlatt>id</xmlatt>
+               attribute, a processor could recover by combining the original resource name with the
+                  <xmlatt>id</xmlatt> value instead of using only the <xmlatt>id</xmlatt> value.</p>
          </sectiondiv></section>
       <section id="implementation-tokens">
          <title>Implementation-specific tokens and future considerations </title>
