@@ -84,7 +84,7 @@
              class CDATA "- topic/ph ">
 
 <!--                    LONG NAME: Topic or Map Reference  -->
-<!ELEMENT topicref	(topicmeta, topicref*)        >
+<!ELEMENT topicref	(topicmeta?, topicref*)        >
 <!ATTLIST topicref
              locktitle CDATA      			 #FIXED 'yes'
 	     %reuse;
