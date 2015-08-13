@@ -55,7 +55,7 @@
                           %txt.incl;)*)"
 >
 <!ENTITY % lcInteractionBase2.attributes
-               %univ-atts;
+              "%univ-atts;
                outputclass
                           CDATA
                                     #IMPLIED"
