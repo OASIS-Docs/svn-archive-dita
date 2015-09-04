@@ -1,0 +1,27 @@
+<?xml version='1.0'?>
+<xsl:stylesheet xmlns:xsl="http://www.w3.org/1999/XSL/Transform"
+                xmlns:fo="http://www.w3.org/1999/XSL/Format" version="2.0">
+ 
+ <!-- IMPORT OVERRIDES TO DITA-OT ATTRIBUTE FILES -->
+ <xsl:import href="oasis-cn-basic-settings.xsl"/>
+ <xsl:import href="oasis-cn-commons-attr.xsl"/>
+ <xsl:import href="oasis-cn-static-content-attr.xsl"/>
+ <xsl:import href="oasis-cn-tables-attr.xsl"/>
+ <xsl:import href="oasis-cn-toc-attr.xsl"/>
+ 
+ <!-- IMPORT CUSTOM OASIS ATTRIBUTE FILES -->
+ <xsl:import href="oasis-cn-cover-attrs.xsl"/>
+ 
+ <xsl:attribute-set name="__fo__root">
+  <xsl:attribute name="font-family">Sans</xsl:attribute>
+  <xsl:attribute name="font-size">11pt</xsl:attribute>
+  <xsl:attribute name="id">fo-root-do-not-change</xsl:attribute>
+ </xsl:attribute-set>
+ 
+ <xsl:attribute-set name="horizontal-rule">
+  <xsl:attribute name="border-top-color">#888888</xsl:attribute>
+  <xsl:attribute name="border-top-style">solid</xsl:attribute>
+  <xsl:attribute name="border-top-width">1px</xsl:attribute>
+ </xsl:attribute-set>
+ 
+</xsl:stylesheet>

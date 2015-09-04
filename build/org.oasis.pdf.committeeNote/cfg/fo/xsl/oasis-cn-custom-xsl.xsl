@@ -1,0 +1,20 @@
+<?xml version='1.0'?>
+<xsl:stylesheet xmlns:xsl="http://www.w3.org/1999/XSL/Transform"
+                xmlns:xs="http://www.w3.org/2001/XMLSchema" 
+                xmlns:fo="http://www.w3.org/1999/XSL/Format" 
+                xmlns:opentopic-func="http://www.idiominc.com/opentopic/exsl/function" version="2.0">
+
+
+ <!-- IMPORT OVERRIDES TO DITA-OT XSL FILES -->
+ <xsl:import href="oasis-cn-commons.xsl"/>
+ <xsl:import href="oasis-cn-front-matter.xsl"/>
+ <xsl:import href="oasis-cn-static-content.xsl"/>
+ <xsl:import href="oasis-cn-tables.xsl"/>
+ 
+ <!-- IMPORT CUSTOM OASIS XSL FILES -->
+ <xsl:import href="oasis-cn-cover-notices-xsl.xsl"/>
+ <xsl:import href="oasis-cn-footers-xsl.xsl"/>
+<!-- <xsl:import href="plugin:org.oasis.outputs.common:xsl/fo/oa-numbering.xsl" />  -->           
+  
+</xsl:stylesheet>
+
