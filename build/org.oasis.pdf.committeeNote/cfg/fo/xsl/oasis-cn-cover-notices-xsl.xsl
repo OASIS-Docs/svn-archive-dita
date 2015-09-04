@@ -110,9 +110,7 @@
   <!-- Thomas, 4 Sep 2015: Added template -->
   <xsl:template
     match="*[contains(@class, ' topic/xref ') and contains(@outputclass, 'no-italics')]/*[contains(@class, ' topic/keyword ')]">
-    <fo:inline xsl:use-attribute-sets="no-italics">
-      <xsl:apply-templates/>
-    </fo:inline>
+    <xsl:apply-templates/>
   </xsl:template>
   <!--
   <!-\- Tagsmiths: Need to override italics on link for cover-page -29oct13 -\->
