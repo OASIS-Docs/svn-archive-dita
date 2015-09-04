@@ -2,6 +2,9 @@
 <xsl:stylesheet xmlns:xsl="http://www.w3.org/1999/XSL/Transform"
                 xmlns:fo="http://www.w3.org/1999/XSL/Format" version="2.0">
  
+ <!--                   CHANGE LOG                                      -->
+ <!-- 4 Sept 2015: Eberlein, added "no-italics" attribute set.          -->
+ 
  <!-- Cover page  -->
  <!-- Eberlein, 31 August 2015: Check to see if some attributes could be specified -->
  <!--                           in a common set. Currently as-is from 1.8.5 plug-in -->
@@ -78,6 +81,10 @@
  <xsl:attribute-set name="cover_p">
   <xsl:attribute name="text-indent">0em</xsl:attribute>
   <xsl:attribute name="space-after">0.6em</xsl:attribute>
+ </xsl:attribute-set>
+ 
+ <xsl:attribute-set name="no-italics" use-attribute-sets="common.link">
+  <xsl:attribute name="font-style">normal</xsl:attribute>
  </xsl:attribute-set>
 
 </xsl:stylesheet>
