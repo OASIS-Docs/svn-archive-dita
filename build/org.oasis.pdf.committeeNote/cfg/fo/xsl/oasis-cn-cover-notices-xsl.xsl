@@ -1,22 +1,20 @@
 <?xml version='1.0'?>
-<xsl:stylesheet xmlns:xsl="http://www.w3.org/1999/XSL/Transform"
-                xmlns:xs="http://www.w3.org/2001/XMLSchema" 
-                xmlns:fo="http://www.w3.org/1999/XSL/Format" 
-                xmlns:opentopic-func="http://www.idiominc.com/opentopic/exsl/function" version="2.0">
-  
+<xsl:stylesheet xmlns:xsl="http://www.w3.org/1999/XSL/Transform" xmlns:xs="http://www.w3.org/2001/XMLSchema"
+  xmlns:fo="http://www.w3.org/1999/XSL/Format" xmlns:opentopic-func="http://www.idiominc.com/opentopic/exsl/function"
+  version="2.0">
+
   <!--                   CHANGE LOG                                                -->
   <!-- 4 Sept 2015: Eberlein, Commented out complicated processing for <xref>.     -->
   <!--              Eberlein, Added template for xref outputclass="no-italics".    -->
   <!--              Note: Works for xref within p, but not dli or ul or dd.        -->
 
- <!-- Tagsmiths: The next several templates with mode="cover" are responsible for outputting
+  <!-- Tagsmiths: The next several templates with mode="cover" are responsible for outputting
     the cover topic -29oct13 -->
 
-  <xsl:template match="*[contains(@class, ' topic/topic ') and contains(@outputclass, 'cover')]"
-    mode="cover">
+  <xsl:template match="*[contains(@class, ' topic/topic ') and contains(@outputclass, 'cover')]" mode="cover">
     <xsl:apply-templates mode="cover"/>
   </xsl:template>
-  
+
   <xsl:template match="*[contains(@class, ' topic/author ')]" mode="cover notices">
     <!-- Suppress the cover topic's title -->
   </xsl:template>
@@ -33,8 +31,7 @@
     <xsl:for-each select="*">
       <xsl:choose>
         <xsl:when test="contains(@class, ' topic/title ')">
-          <fo:block
-            xsl:use-attribute-sets="cover_category_label cover_category_label_spacing"
+          <fo:block xsl:use-attribute-sets="cover_category_label cover_category_label_spacing"
             ><xsl:apply-templates/>:</fo:block>
         </xsl:when>
         <xsl:when test="contains(@class, ' topic/dl ')">
@@ -71,7 +68,7 @@
       <xsl:apply-templates/>
     </fo:block>
   </xsl:template>
-  
+
   <!-- Tagsmiths: The next several templates with mode="notices" are responsible for outputting
     the notices topic -29oct13 -->
 
@@ -79,8 +76,7 @@
     <xsl:for-each select="*">
       <xsl:choose>
         <xsl:when test="contains(@class, ' topic/title ')">
-          <fo:block
-            xsl:use-attribute-sets="cover_category_label cover_category_label_spacing oasis-head"
+          <fo:block xsl:use-attribute-sets="cover_category_label cover_category_label_spacing oasis-head"
             ><xsl:apply-templates/>:</fo:block>
         </xsl:when>
         <xsl:otherwise>
@@ -92,7 +88,8 @@
     </xsl:for-each>
   </xsl:template>
 
-  <xsl:template match="*[contains(@class, ' topic/topic ') and contains(@outputclass, 'frontmatternotices')]" mode="notices">
+  <xsl:template match="*[contains(@class, ' topic/topic ') and contains(@outputclass, 'frontmatternotices')]"
+    mode="notices">
     <xsl:apply-templates mode="notices"/>
   </xsl:template>
   <xsl:template
@@ -102,15 +99,22 @@
       <xsl:apply-templates/>
     </fo:block>
   </xsl:template>
-  
+
   <!-- Eberlein, 4 Sep 2015: Added template -->
-  <xsl:template
-    match="*[contains(@class, ' topic/xref ') and contains(@outputclass, 'no-italics')]">
+  <xsl:template match="*[contains(@class, ' topic/xref ') and contains(@outputclass, 'no-italics')]">
     <fo:inline xsl:use-attribute-sets="no-italics">
       <xsl:apply-templates/>
     </fo:inline>
   </xsl:template>
-<!--
+
+  <!-- Thomas, 4 Sep 2015: Added template -->
+  <xsl:template
+    match="*[contains(@class, ' topic/xref ') and contains(@outputclass, 'no-italics')]/*[contains(@class, ' topic/keyword ')]">
+    <fo:inline xsl:use-attribute-sets="no-italics">
+      <xsl:apply-templates/>
+    </fo:inline>
+  </xsl:template>
+  <!--
   <!-\- Tagsmiths: Need to override italics on link for cover-page -29oct13 -\->
   <xsl:template match="*[contains(@class, ' topic/xref ')]" name="topic.xref">
     <fo:inline>
@@ -196,14 +200,14 @@
       </xsl:otherwise>
     </xsl:choose>
   </xsl:template>-->
-  
+
   <!-- Tagsmiths override sl for outputclass=no-indent used in cover. Also, fire keep
     rule when sl is in cover. -30oct13 -->
   <xsl:template name="insertPageNumberCitation">
     <xsl:param name="isTitleEmpty"/>
     <xsl:param name="destination"/>
     <xsl:param name="element"/>
-    
+
     <xsl:choose>
       <xsl:when test="not($element) or ($destination = '')"/>
       <xsl:when test="$isTitleEmpty">
@@ -238,7 +242,7 @@
   </xsl:template>
 
   <!-- Tagsmiths override p for outputclass=no-space-before used on cover. -30oct13 -->
- <!-- <xsl:template match="*[contains(@class, ' topic/xref ')][@type = 'fn']" priority="2">
+  <!-- <xsl:template match="*[contains(@class, ' topic/xref ')][@type = 'fn']" priority="2">
     <xsl:variable name="href-fragment" select="substring-after(@href, '#')"/>
     <xsl:variable name="footnote-target"
       select="
@@ -260,7 +264,7 @@
       </xsl:call-template>
     </fo:basic-link>
   </xsl:template>-->
-  
+
   <xsl:template match="*[contains(@class, ' topic/fn ')]" mode="footnote-callout">
     <fo:inline xsl:use-attribute-sets="fn__callout">
       <xsl:choose>
@@ -271,7 +275,7 @@
           <xsl:number level="any" count="*[contains(@class, ' topic/fn ') and not(@callout)]"/>
         </xsl:otherwise>
       </xsl:choose>
-      
+
     </fo:inline>
   </xsl:template>
 
@@ -330,6 +334,6 @@
       </xsl:otherwise>
     </xsl:choose>
   </xsl:template>
-  
+
 </xsl:stylesheet>
 
