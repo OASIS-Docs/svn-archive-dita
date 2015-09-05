@@ -7,7 +7,7 @@
  <!-- 5 Sept 2015: Eberlein, consolidated attribute sets.               -->
  <!-- ================================================================= -->
  
- <xsl:attribute-set name="main-document-title">
+ <xsl:attribute-set name="main-document-title" use-attribute-sets="oasis_header_font">
   <xsl:attribute name="text-align">left</xsl:attribute>
   <xsl:attribute name="font-size">24pt</xsl:attribute>
   <xsl:attribute name="padding-before">4pt</xsl:attribute>

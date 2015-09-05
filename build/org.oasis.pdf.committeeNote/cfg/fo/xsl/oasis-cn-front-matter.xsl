@@ -8,7 +8,8 @@
   <!-- ===================== CHANGE LOG ================================ -->
   <!--                                                                   -->
   <!-- 5 Sept 2015: Kimber, modified to generate sidebar on cover.       -->
-  <!-- 5 Sept 2015: Eberlein, changed side bar font, size of graphic.    -->
+  <!-- 5 Sept 2015: Eberlein, reworked code to generate OASIS styling.   -->
+  <!--                                                                   -->
   <!-- ================================================================= -->
   
   <xsl:template name="createFrontMatter">    
@@ -16,6 +17,7 @@
       xsl:use-attribute-sets="__force__page__count">
       <xsl:call-template name="insertFrontMatterStaticContents"/>
       <fo:static-content flow-name="xsl-region-start">
+        <xsl:comment>====== Cover ======</xsl:comment>
         <fo:block-container 
           background-color="#3B006F"
           width="100%"
@@ -39,36 +41,57 @@ apply.</fo:block>
       </fo:static-content>
       <fo:flow flow-name="xsl-region-body">
         <fo:block>          
-          <fo:block space-after="0.25in">
-            <fo:external-graphic content-height="0.40in"
-              
-              src="url({concat($customizationDir.url,
-                      '/common/artwork/oasis.tif')})"/>
+          <fo:block>
+            <fo:external-graphic content-width="5cm">
+              <xsl:attribute name="src">
+                <xsl:call-template name="insertVariable">
+                  <xsl:with-param name="theVariableID">logo Image Path</xsl:with-param>
+                </xsl:call-template>
+              </xsl:attribute>
+            </fo:external-graphic>
           </fo:block>
-          <xsl:apply-templates select="/*/opentopic:map/*[contains(@class,' bookmap/booktitle ')]/*[contains(@class,' bookmap/mainbooktitle ')][1]"/>
-          <!-- WEK: Not sure this is the best way to do this but it 
-                    is expedient. There doesn't seem to be a more general
-                    set of templates for handling topicrefs in the map-driven
-                    page sequence generation approach, but I may have simply
-                    missed it in my haste.
-            -->
-          <!-- Process all the topicrefs within the notices section. -->
-          <xsl:for-each select="opentopic:map/*[contains(@class, ' bookmap/frontmatter ')]/*[contains(@class, ' bookmap/notices ')]/*[contains(@class, ' map/topicref ')]">
-            
-            <xsl:for-each select="key('topic-id', @id)">
-              <xsl:apply-templates select="." mode="processTopic"/>
-            </xsl:for-each>
-          </xsl:for-each>
           
+          <fo:block xsl:use-attribute-sets="main-document-title">
+            <xsl:value-of select="$hwDocumentTitle"/>
+          </fo:block>
+          
+          <!-- committee draft (h2)-->
+          
+          <fo:block xsl:use-attribute-sets="oasis-h2">
+            <fo:block>
+              <xsl:value-of select="$specSubtitle1"/>
+            </fo:block>
+            <xsl:if test="not(normalize-space($specSubtitle2) = '')">
+              <fo:block>
+                <xsl:value-of select="$specSubtitle2"/>
+              </fo:block>
+            </xsl:if>
+          </fo:block>
+          
+          <!-- date (h2)-->
+          <fo:block xsl:use-attribute-sets="oasis-h2">
+            <xsl:value-of
+              select="
+              /*[contains(@class, ' bookmap/bookmap ')]/*
+              /*[contains(@class, ' bookmap/booktitle ')]
+              /*[contains(@class, ' bookmap/booktitlealt ')][@outputclass = 'specificationApproved']"
+            />
+          </fo:block>
+          <!-- Process the cover topic. -->
+          <fo:block>
+            <xsl:apply-templates
+              select="/*[contains(@class, ' bookmap/bookmap ')]/*[contains(@class, ' topic/topic ')][@outputclass = 'cover']"
+              mode="cover"/>
+          </fo:block>
+          <!-- Process the notices topic. -->
+          <fo:block padding-top="10pt">
+            <xsl:apply-templates
+              select="/*[contains(@class, ' bookmap/bookmap ')]/*[contains(@class, ' topic/topic ')][@outputclass = 'frontmatternotices']"
+              mode="notices"/>
+          </fo:block>
         </fo:block>
       </fo:flow>
     </fo:page-sequence>
-  </xsl:template>
-  
-  <xsl:template match="*[contains(@class,' bookmap/mainbooktitle ')]">
-    <fo:block xsl:use-attribute-sets="oasis_header_font main-document-title">
-      <xsl:apply-templates/>
-    </fo:block>
   </xsl:template>
   
   <xsl:template name="insertChapterFirstpageStaticContent">
@@ -95,7 +118,7 @@ apply.</fo:block>
       <fo:simple-page-master master-name="front-matter-first" xsl:use-attribute-sets="simple-page-master">
         <fo:region-body
           margin-top="1.0in"
-          margin-bottom="1.25in"
+          margin-bottom="1.0in"
           margin-left="2.125in"
           margin-right="1.25in"
         />
