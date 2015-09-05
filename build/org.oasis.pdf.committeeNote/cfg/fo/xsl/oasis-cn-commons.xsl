@@ -10,6 +10,11 @@
     xmlns:ot-placeholder="http://suite-sol.com/namespaces/ot-placeholder"
     exclude-result-prefixes="ot-placeholder opentopic opentopic-index opentopic-func dita2xslfo xs"
     version="2.0">
+    
+    <!-- ===================== CHANGE LOG ================================ -->
+    <!--                                                                   -->
+    <!-- 5 Sept 2015: Eberlein, added change log.                          -->
+    <!-- ================================================================= --> 
 
     <!-- OVERRIDE FOR DRAFT COMMENTS -->
     

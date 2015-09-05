@@ -4,6 +4,11 @@
     xmlns:fo="http://www.w3.org/1999/XSL/Format"
     version="2.0">
     
+    <!-- ===================== CHANGE LOG ================================ -->
+    <!--                                                                   -->
+    <!-- 5 Sept 2015: Eberlein, added change log.                          -->
+    <!-- ================================================================= --> 
+    
     <!-- Common formatting for many items in the TOC -->  
     <xsl:attribute-set name="default-TOC">
         <xsl:attribute name="font-size">11pt</xsl:attribute>

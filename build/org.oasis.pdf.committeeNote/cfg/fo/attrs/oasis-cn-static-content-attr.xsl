@@ -4,6 +4,11 @@
     xmlns:fo="http://www.w3.org/1999/XSL/Format"
     version="2.0">
   
+  <!-- ===================== CHANGE LOG ================================ -->
+  <!--                                                                   -->
+  <!-- 5 Sept 2015: Eberlein, added change log.                          -->
+  <!-- ================================================================= --> 
+  
   <!-- MISCELLANEOUS -->
   <xsl:attribute-set name="pagenum">
     <xsl:attribute name="font-weight">bold</xsl:attribute>

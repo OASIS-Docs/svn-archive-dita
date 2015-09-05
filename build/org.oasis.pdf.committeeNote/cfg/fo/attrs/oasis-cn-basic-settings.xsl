@@ -5,6 +5,11 @@
                 version="2.0"
                 exclude-result-prefixes="xs">
 
+ <!-- ===================== CHANGE LOG ================================ -->
+ <!--                                                                   -->
+ <!-- 5 Sept 2015: Eberlein, added change log.                          -->
+ <!-- ================================================================= --> 
+              
   <!-- Page size -->
   <xsl:variable name="page-width">8.5in</xsl:variable>
   <xsl:variable name="page-height">11.0in</xsl:variable>

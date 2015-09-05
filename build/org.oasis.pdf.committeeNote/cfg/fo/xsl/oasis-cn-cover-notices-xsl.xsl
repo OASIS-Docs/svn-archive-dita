@@ -3,10 +3,10 @@
   xmlns:fo="http://www.w3.org/1999/XSL/Format" xmlns:opentopic-func="http://www.idiominc.com/opentopic/exsl/function"
   version="2.0">
 
-  <!--                   CHANGE LOG                                                -->
-  <!-- 4 Sept 2015: Eberlein, Commented out complicated processing for <xref>.     -->
-  <!--              Eberlein, Added template for xref outputclass="no-italics".    -->
-  <!--              Note: Works for xref within p, but not dli or ul or dd.        -->
+  <!-- ===================== CHANGE LOG ================================ -->
+  <!--                                                                   -->
+  <!-- 5 Sept 2015: Eberlein, added change log.                          -->
+  <!-- ================================================================= --> 
 
   <!-- Tagsmiths: The next several templates with mode="cover" are responsible for outputting
     the cover topic -29oct13 -->

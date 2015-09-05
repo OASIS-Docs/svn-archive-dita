@@ -5,12 +5,19 @@
     xmlns:rx="http://www.renderx.com/XSL/Extensions"
     version="2.0">
     
+    <!-- ===================== CHANGE LOG ================================ -->
+    <!--                                                                   -->
+    <!-- 5 Sept 2015: Eberlein, added change log.                          -->
+    <!-- ================================================================= -->    
+    
     <!-- VARIABLES -->
     <xsl:variable name="default-title-color">#A1985A</xsl:variable>  
 
     <!-- BASIC FONT -->
     <xsl:attribute-set name="__fo__root" use-attribute-sets="base-font">
         <xsl:attribute name="font-family">sans-serif</xsl:attribute>
+        <xsl:attribute name="font-size">11pt</xsl:attribute>
+        <xsl:attribute name="id">fo-root-do-not-change</xsl:attribute>
     </xsl:attribute-set>
    
     <!-- TITLES -->

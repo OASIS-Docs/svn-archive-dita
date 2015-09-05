@@ -2,6 +2,11 @@
 <xsl:stylesheet xmlns:xsl="http://www.w3.org/1999/XSL/Transform"
                 xmlns:fo="http://www.w3.org/1999/XSL/Format" version="2.0">
  
+ <!-- ===================== CHANGE LOG ================================ -->
+ <!--                                                                   -->
+ <!-- 5 Sept 2015: Eberlein, added change log.                          -->
+ <!-- ================================================================= -->
+ 
  <!-- IMPORT OVERRIDES TO DITA-OT ATTRIBUTE FILES -->
  <xsl:import href="oasis-cn-basic-settings.xsl"/>
  <xsl:import href="oasis-cn-commons-attr.xsl"/>
@@ -12,12 +17,8 @@
  <!-- IMPORT CUSTOM OASIS ATTRIBUTE FILES -->
  <xsl:import href="oasis-cn-cover-attrs.xsl"/>
  
- <xsl:attribute-set name="__fo__root">
-  <xsl:attribute name="font-family">Sans</xsl:attribute>
-  <xsl:attribute name="font-size">11pt</xsl:attribute>
-  <xsl:attribute name="id">fo-root-do-not-change</xsl:attribute>
- </xsl:attribute-set>
  
+ <!-- Used in the topic.title and __toc__header attribute sets -->
  <xsl:attribute-set name="horizontal-rule">
   <xsl:attribute name="border-top-color">#888888</xsl:attribute>
   <xsl:attribute name="border-top-style">solid</xsl:attribute>

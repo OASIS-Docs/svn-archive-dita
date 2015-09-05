@@ -1,6 +1,13 @@
 <?xml version="1.0"?>
 
-<xsl:stylesheet xmlns:xsl="http://www.w3.org/1999/XSL/Transform" xmlns:fo="http://www.w3.org/1999/XSL/Format" version="2.0">
+<xsl:stylesheet 
+  xmlns:xsl="http://www.w3.org/1999/XSL/Transform" 
+  xmlns:fo="http://www.w3.org/1999/XSL/Format" version="2.0">
+  
+  <!-- ===================== CHANGE LOG ================================ -->
+  <!--                                                                   -->
+  <!-- 5 Sept 2015: Eberlein, added change log.                          -->
+  <!-- ================================================================= --> 
   
   <!-- VARIABLES -->
   <xsl:variable name="default-table-header-color">#f5f4ee</xsl:variable>

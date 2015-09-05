@@ -6,6 +6,11 @@
   xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot"
   exclude-result-prefixes="opentopic-func xs dita2xslfo dita-ot"
   version="2.0">
+    
+    <!-- ===================== CHANGE LOG ================================ -->
+    <!--                                                                   -->
+    <!-- 5 Sept 2015: Eberlein, added change log.                          -->
+    <!-- ================================================================= --> 
 
     <!-- OVERRIDE TO RENDER COLUMN AND ROW SEPARATORS BY DEFAULT -->
     <xsl:variable name="table.rowsep-default" select="'1'"/>

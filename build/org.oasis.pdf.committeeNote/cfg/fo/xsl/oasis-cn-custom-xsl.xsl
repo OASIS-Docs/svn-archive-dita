@@ -4,7 +4,11 @@
                 xmlns:fo="http://www.w3.org/1999/XSL/Format" 
                 xmlns:opentopic-func="http://www.idiominc.com/opentopic/exsl/function" version="2.0">
 
-
+  <!-- ===================== CHANGE LOG ================================ -->
+  <!--                                                                   -->
+  <!-- 5 Sept 2015: Eberlein, added change log.                          -->
+  <!-- ================================================================= --> 
+               
  <!-- IMPORT OVERRIDES TO DITA-OT XSL FILES -->
  <xsl:import href="oasis-cn-commons.xsl"/>
  <xsl:import href="oasis-cn-front-matter.xsl"/>

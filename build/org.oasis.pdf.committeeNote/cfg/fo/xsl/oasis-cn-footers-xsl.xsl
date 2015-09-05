@@ -4,6 +4,10 @@
                 xmlns:fo="http://www.w3.org/1999/XSL/Format" 
                 xmlns:opentopic-func="http://www.idiominc.com/opentopic/exsl/function" version="2.0">
 
+ <!-- ===================== CHANGE LOG ================================ -->
+ <!--                                                                   -->
+ <!-- 5 Sept 2015: Eberlein, added change log.                          -->
+ <!-- ================================================================= --> 
  
  <!-- VARIABLES: METADATA --> 
  <!-- Based on metadata from root DITA map -->
