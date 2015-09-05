@@ -6,8 +6,11 @@
     
     <!-- ===================== CHANGE LOG ================================ -->
     <!--                                                                   -->
-    <!-- 5 Sept 2015: Eberlein, added change log.                          -->
+    <!-- 5 Sept 2015: Eberlein, added change log. Added $toc.toc-indent.   -->
     <!-- ================================================================= --> 
+    
+    <!-- Controls indentation within the TOC -->
+    <xsl:variable name="toc.toc-indent" select="'.2in'"/>
     
     <!-- Common formatting for many items in the TOC -->  
     <xsl:attribute-set name="default-TOC">
