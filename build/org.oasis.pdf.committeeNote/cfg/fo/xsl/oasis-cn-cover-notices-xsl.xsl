@@ -31,7 +31,7 @@
     <xsl:for-each select="*">
       <xsl:choose>
         <xsl:when test="contains(@class, ' topic/title ')">
-          <fo:block xsl:use-attribute-sets="cover_category_label cover_category_label_spacing"
+          <fo:block xsl:use-attribute-sets="cover_category_label"
             ><xsl:apply-templates/>:</fo:block>
         </xsl:when>
         <xsl:when test="contains(@class, ' topic/dl ')">
@@ -57,7 +57,7 @@
   </xsl:template>
 
   <xsl:template match="*[contains(@class, ' topic/dt ')]" mode="cover">
-    <fo:block xsl:use-attribute-sets="dlentry.dt__content.cover">
+    <fo:block>
       <xsl:apply-templates/>
     </fo:block>
   </xsl:template>
@@ -76,7 +76,7 @@
     <xsl:for-each select="*">
       <xsl:choose>
         <xsl:when test="contains(@class, ' topic/title ')">
-          <fo:block xsl:use-attribute-sets="cover_category_label cover_category_label_spacing oasis-head"
+          <fo:block xsl:use-attribute-sets="cover_category_label"
             ><xsl:apply-templates/>:</fo:block>
         </xsl:when>
         <xsl:otherwise>
@@ -102,7 +102,7 @@
 
   <!-- Eberlein, 4 Sep 2015: Added template -->
   <xsl:template match="*[contains(@class, ' topic/xref ') and contains(@outputclass, 'no-italics')]">
-    <fo:inline xsl:use-attribute-sets="no-italics">
+    <fo:inline xsl:use-attribute-sets="cover_xref">
       <xsl:apply-templates/>
     </fo:inline>
   </xsl:template>

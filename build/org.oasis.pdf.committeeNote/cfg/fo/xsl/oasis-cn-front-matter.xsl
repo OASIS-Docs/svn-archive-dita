@@ -5,13 +5,18 @@
     exclude-result-prefixes="opentopic"
     version="2.0">
 
-
+  <!-- ===================== CHANGE LOG ================================ -->
+  <!--                                                                   -->
+  <!-- 5 Sept 2015: Kimber, modified to generate sidebar on cover.       -->
+  <!-- ================================================================= -->
+  
   <xsl:template name="createFrontMatter">    
     <fo:page-sequence master-reference="front-matter" format="1"
       xsl:use-attribute-sets="__force__page__count">
       <xsl:call-template name="insertFrontMatterStaticContents"/>
       <fo:static-content flow-name="xsl-region-start">
-        <fo:block-container background-color="#3B006F"
+        <fo:block-container 
+          background-color="#3B006F"
           width="100%"
           height="100%"
           display-align="center"
@@ -60,7 +65,7 @@ apply.</fo:block>
   </xsl:template>
   
   <xsl:template match="*[contains(@class,' bookmap/mainbooktitle ')]">
-    <fo:block xsl:use-attribute-sets="oasis-head main-document-title">
+    <fo:block xsl:use-attribute-sets="oasis_header_font main-document-title">
       <xsl:apply-templates/>
     </fo:block>
   </xsl:template>
