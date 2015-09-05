@@ -100,104 +100,17 @@
     </fo:block>
   </xsl:template>
 
-  <!-- Eberlein, 4 Sep 2015: Added template -->
+  <!-- Apply styling for xrefs on cover page -->
   <xsl:template match="*[contains(@class, ' topic/xref ') and contains(@outputclass, 'no-italics')]">
     <fo:inline xsl:use-attribute-sets="cover_xref">
       <xsl:apply-templates/>
     </fo:inline>
   </xsl:template>
 
-  <!-- Thomas, 4 Sep 2015: Added template -->
   <xsl:template
     match="*[contains(@class, ' topic/xref ') and contains(@outputclass, 'no-italics')]/*[contains(@class, ' topic/keyword ')]">
     <xsl:apply-templates/>
   </xsl:template>
-  <!--
-  <!-\- Tagsmiths: Need to override italics on link for cover-page -29oct13 -\->
-  <xsl:template match="*[contains(@class, ' topic/xref ')]" name="topic.xref">
-    <fo:inline>
-      <xsl:call-template name="commonattributes"/>
-    </fo:inline>
-    <xsl:variable name="destination" select="opentopic-func:getDestinationId(@href)"/>
-    <xsl:variable name="element" select="key('key_anchor', $destination)[1]"/>
-    <xsl:variable name="referenceTitle">
-      <xsl:apply-templates select="." mode="insertReferenceTitle">
-        <xsl:with-param name="href" select="@href"/>
-        <xsl:with-param name="titlePrefix" select="''"/>
-        <xsl:with-param name="destination" select="$destination"/>
-        <xsl:with-param name="element" select="$element"/>
-      </xsl:apply-templates>
-    </xsl:variable>
-    <!-\- Tagsmiths: Assign different attribute set when processing cover. -30oct13-\->
-    <xsl:choose>
-      <xsl:when test="ancestor::*[contains(@outputclass, 'cover')]">
-        <fo:basic-link xsl:use-attribute-sets="cover_xref">
-          <xsl:call-template name="xref_guts">
-            <xsl:with-param name="destination" select="$destination"/>
-            <xsl:with-param name="element" select="$element"/>
-            <xsl:with-param name="referenceTitle" select="$referenceTitle"/>
-          </xsl:call-template>
-        </fo:basic-link>
-      </xsl:when>
-      <xsl:otherwise>
-        <fo:basic-link xsl:use-attribute-sets="xref">
-          <xsl:call-template name="xref_guts">
-            <xsl:with-param name="destination" select="$destination"/>
-            <xsl:with-param name="element" select="$element"/>
-            <xsl:with-param name="referenceTitle" select="$referenceTitle"/>
-          </xsl:call-template>
-        </fo:basic-link>
-      </xsl:otherwise>
-    </xsl:choose>
-    <xsl:if
-      test="
-        not(@scope = 'external' or @format = 'html')
-        and not($referenceTitle = '')
-        and not($element[contains(@class, ' topic/fn ')])
-        and not(contains($element/@class, ' topic/dlentry '))
-        and not(ancestor::*[@outputclass = 'models'])">
-      <!-\- SourceForge bug 1880097: should not include page number when xref includes author specified text -\->
-      <!-\- Tagsmiths: Suppress page number for xref to dlentry. 28may14 -\->
-      <xsl:call-template name="insertPageNumberCitation">
-        <xsl:with-param name="destination" select="$destination"/>
-      <xsl:with-param name="element" select="$element"/>
-      </xsl:call-template>
-    </xsl:if>
-  </xsl:template>
-
-  <!-\- Tagsmiths: Factored out this code to support conditional assignment of attribute set in xref. -30oct13-\->
-  <xsl:template name="xref_guts">
-    <xsl:param name="destination"/>
-    <xsl:param name="element"/>
-    <xsl:param name="referenceTitle"/>
-    <xsl:call-template name="buildBasicLinkDestination">
-      <xsl:with-param name="scope" select="@scope"/>
-      <xsl:with-param name="format" select="@format"/>
-      <xsl:with-param name="href" select="@href"/>
-    </xsl:call-template>
-    <xsl:choose>
-      <xsl:when test="not(@scope = 'external' or @format = 'html') and not($referenceTitle = '')">
-        <xsl:copy-of select="$referenceTitle"/>
-      </xsl:when>
-      <xsl:when test="not(@scope = 'external' or @format = 'html' or ancestor::*[@outputclass = 'models'])">
-        <xsl:call-template name="insertPageNumberCitation">
-          <xsl:with-param name="isTitleEmpty" select="'yes'"/>
-          <xsl:with-param name="destination" select="$destination"/>
-          <xsl:with-param name="element" select="$element"/>
-        </xsl:call-template>
-      </xsl:when>
-      <xsl:otherwise>
-        <xsl:choose>
-          <xsl:when test="*[not(contains(@class, ' topic/desc '))] | text()">
-            <xsl:apply-templates select="*[not(contains(@class, ' topic/desc '))] | text()"/>
-          </xsl:when>
-          <xsl:otherwise>
-            <xsl:value-of select="@href"/>
-          </xsl:otherwise>
-        </xsl:choose>
-      </xsl:otherwise>
-    </xsl:choose>
-  </xsl:template>-->
 
   <!-- Tagsmiths override sl for outputclass=no-indent used in cover. Also, fire keep
     rule when sl is in cover. -30oct13 -->

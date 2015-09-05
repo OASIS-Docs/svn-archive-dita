@@ -12,6 +12,7 @@
   <xsl:attribute name="font-size">24pt</xsl:attribute>
   <xsl:attribute name="padding-before">4pt</xsl:attribute>
   <xsl:attribute name="margin-bottom">10pt</xsl:attribute>
+  <xsl:attribute name="border">none</xsl:attribute>
  </xsl:attribute-set>
  
  <xsl:attribute-set name="oasis_header_font">

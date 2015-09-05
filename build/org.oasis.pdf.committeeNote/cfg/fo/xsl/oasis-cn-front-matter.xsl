@@ -8,6 +8,7 @@
   <!-- ===================== CHANGE LOG ================================ -->
   <!--                                                                   -->
   <!-- 5 Sept 2015: Kimber, modified to generate sidebar on cover.       -->
+  <!-- 5 Sept 2015: Eberlein, changed side bar font, size of graphic.    -->
   <!-- ================================================================= -->
   
   <xsl:template name="createFrontMatter">    
@@ -22,7 +23,7 @@
           display-align="center"
           >
           <fo:block 
-            font-size="10pt"
+            font-size="11pt"
             line-height="150%"
             color="white"
             text-align="justify"
@@ -39,7 +40,7 @@ apply.</fo:block>
       <fo:flow flow-name="xsl-region-body">
         <fo:block>          
           <fo:block space-after="0.25in">
-            <fo:external-graphic content-height="0.25in"
+            <fo:external-graphic content-height="0.40in"
               
               src="url({concat($customizationDir.url,
                       '/common/artwork/oasis.tif')})"/>
@@ -91,8 +92,7 @@ apply.</fo:block>
       
       <!-- Frontmatter simple masters -->
       <!-- Master for the cover page with left-side bar. -->
-      <fo:simple-page-master master-name="front-matter-first" xsl:use-attribute-sets="simple-page-master"
-        >
+      <fo:simple-page-master master-name="front-matter-first" xsl:use-attribute-sets="simple-page-master">
         <fo:region-body
           margin-top="1.0in"
           margin-bottom="1.25in"
