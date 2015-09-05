@@ -6,12 +6,15 @@
 
   <!-- ===================== CHANGE LOG ================================ -->
   <!--                                                                   -->
-  <!-- 5 Sept 2015: Eberlein, added change log.                          -->
+  <!-- 5 Sept 2015: Eberlein, added change log. Added import statement   -->
+  <!--              for layout-masters.xsl.                              -->
+  <!--                                                                   -->
   <!-- ================================================================= --> 
                
  <!-- IMPORT OVERRIDES TO DITA-OT XSL FILES -->
  <xsl:import href="oasis-cn-commons.xsl"/>
  <xsl:import href="oasis-cn-front-matter.xsl"/>
+ <xsl:import href="oasis-cn-layout-masters.xsl"/>
  <xsl:import href="oasis-cn-static-content.xsl"/>
  <xsl:import href="oasis-cn-tables.xsl"/>
  
