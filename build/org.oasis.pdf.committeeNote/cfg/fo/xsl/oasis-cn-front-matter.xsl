@@ -9,6 +9,7 @@
   <!--                                                                   -->
   <!-- 5 Sept 2015: Kimber, modified to generate sidebar on cover.       -->
   <!-- 5 Sept 2015: Eberlein, reworked code to generate OASIS styling.   -->
+  <!--              Moved formatting to attribute sets.                  -->
   <!--                                                                   -->
   <!-- ================================================================= -->
   
@@ -17,26 +18,14 @@
       xsl:use-attribute-sets="__force__page__count">
       <xsl:call-template name="insertFrontMatterStaticContents"/>
       <fo:static-content flow-name="xsl-region-start">
-        <xsl:comment>====== Cover ======</xsl:comment>
-        <fo:block-container 
-          background-color="#3B006F"
-          width="100%"
-          height="100%"
-          display-align="center"
-          >
-          <fo:block 
-            font-size="11pt"
-            line-height="150%"
-            color="white"
-            text-align="justify"
-            font-family="sans-serif"
-            margin-left="0.125in" 
-            margin-right="0.375in">
-This is a Non-Standards 
-Track Work Product. The
-patent provisions of the
-OASIS IPR Policy do not 
-apply.</fo:block>
+        <xsl:comment>====== Cover ======</xsl:comment>       
+        <fo:block-container xsl:use-attribute-sets="cover-sidebar">
+          <fo:block xsl:use-attribute-sets="cover-sidebar-text">
+            This is a Non-Standards 
+            Track Work Product. The
+            patent provisions of the
+            OASIS IPR Policy do not 
+            apply.</fo:block>
         </fo:block-container>
       </fo:static-content>
       <fo:flow flow-name="xsl-region-body">

@@ -4,9 +4,27 @@
  
  <!-- ===================== CHANGE LOG ================================ -->
  <!--                                                                   -->
- <!-- 5 Sept 2015: Eberlein, consolidated attribute sets.               -->
+ <!-- 5 Sept 2015: Eberlein, consolidated attribute sets. Added         -->
+ <!--              attribute sets for the left flow on the coverr.      -->
  <!-- ================================================================= -->
  
+ <!-- LEFT FLOW -->
+ <xsl:attribute-set name="cover-sidebar">
+  <xsl:attribute name="background-color">#3B006F</xsl:attribute>
+  <xsl:attribute name="display-align">center</xsl:attribute>
+  <xsl:attribute name="height">100%</xsl:attribute>
+  <xsl:attribute name="width">100%</xsl:attribute>
+ </xsl:attribute-set>
+ 
+ <xsl:attribute-set name="cover-sidebar-text">
+  <xsl:attribute name="color">white</xsl:attribute>
+  <xsl:attribute name="line-height">150%</xsl:attribute>
+  <xsl:attribute name="margin-left">0.125in</xsl:attribute>
+  <xsl:attribute name="margin-right">0.375in</xsl:attribute>
+  <xsl:attribute name="text-align">justify</xsl:attribute>
+ </xsl:attribute-set>
+ 
+ <!-- RIGHT FLOW -->
  <xsl:attribute-set name="main-document-title" use-attribute-sets="oasis_header_font">
   <xsl:attribute name="text-align">left</xsl:attribute>
   <xsl:attribute name="font-size">24pt</xsl:attribute>
