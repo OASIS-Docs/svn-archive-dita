@@ -6,7 +6,7 @@
 
  <!-- ===================== CHANGE LOG ================================ -->
  <!--                                                                   -->
- <!-- 5 Sept 2015: Eberlein, added change log.                          -->
+ <!-- 5 Sept 2015: Eberlein, added change log. Moved text to en.xml.    -->
  <!-- ================================================================= --> 
  
  <!-- VARIABLES: METADATA --> 
@@ -106,7 +106,10 @@
  
  <!-- Variable: Work product level -->  
  <xsl:variable name="ditaproduct">
-  <xsl:text>Non-Standards Track</xsl:text>
+  <!--<xsl:text>Non-Standards Track</xsl:text>-->
+  <xsl:call-template name="insertVariable">
+   <xsl:with-param name="theVariableID" select="'Work product track'" />
+  </xsl:call-template>
  </xsl:variable>
  
  <!-- Variable: Work product metadata -->   

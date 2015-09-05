@@ -9,7 +9,8 @@
   <!--                                                                   -->
   <!-- 5 Sept 2015: Kimber, modified to generate sidebar on cover.       -->
   <!-- 5 Sept 2015: Eberlein, reworked code to generate OASIS styling.   -->
-  <!--              Moved formatting to attribute sets.                  -->
+  <!--              Moved formatting to attribute sets. Moved text to    -->
+  <!--              en.xml file.                                         -->
   <!--                                                                   -->
   <!-- ================================================================= -->
   
@@ -22,11 +23,18 @@
       <fo:static-content flow-name="xsl-region-start">     
         <fo:block-container xsl:use-attribute-sets="cover-sidebar">
           <fo:block xsl:use-attribute-sets="cover-sidebar-text">
-            This is a Non-Standards 
-            Track Work Product. The
-            patent provisions of the
-            OASIS IPR Policy do not 
-            apply.</fo:block>
+            <fo:inline>
+              <xsl:call-template name="insertVariable">
+                <xsl:with-param name="theVariableID" select="'Statement 1'" />
+              </xsl:call-template>
+            </fo:inline>
+            <xsl:text> </xsl:text>
+            <fo:inline>
+              <xsl:call-template name="insertVariable">
+                <xsl:with-param name="theVariableID" select="'Statement 2'" />
+              </xsl:call-template>
+            </fo:inline>
+          </fo:block>
         </fo:block-container>
       </fo:static-content>
       <xsl:comment>====== Right flow ======</xsl:comment>
