@@ -17,11 +17,12 @@
  <xsl:import href="oasis-cn-layout-masters.xsl"/>
  <xsl:import href="oasis-cn-static-content.xsl"/>
  <xsl:import href="oasis-cn-tables.xsl"/>
+ <xsl:import href="oasis-cn-toc.xsl"/>
  
  <!-- IMPORT CUSTOM OASIS XSL FILES -->
  <xsl:import href="oasis-cn-cover-notices-xsl.xsl"/>
  <xsl:import href="oasis-cn-footers-xsl.xsl"/>
-<!-- <xsl:import href="plugin:org.oasis.outputs.common:xsl/fo/oa-numbering.xsl" />  -->           
+ <xsl:import href="oasis-cn-numbering.xsl"/>        
   
 </xsl:stylesheet>
 
