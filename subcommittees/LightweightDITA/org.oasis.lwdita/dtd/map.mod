@@ -58,7 +58,7 @@
 
 
 <!--                    LONG NAME: Metadata-->
-<!ELEMENT topicmeta     (navtitle, data*) >
+<!ELEMENT topicmeta     (navtitle?, data*) >
 <!ATTLIST topicmeta  
              class CDATA "- map/topicmeta ">
 

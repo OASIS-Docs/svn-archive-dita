@@ -7,17 +7,20 @@
 <!ENTITY excluded-attributes "">
   
 <!-- ============================================================= -->
-<!--                    EXTENSION POINTS                 -->
+<!--                    EXTENSION POINTS                           -->
 <!-- ============================================================= -->
 
-<!ENTITY % ph  "ph">
+<!ENTITY % ph    "ph">
 <!ENTITY % data  "data">
+<!ENTITY % fig   "fig">
+
+<!-- remove below -->
 <!ENTITY % object "object">
 
 <!ENTITY % filter-adds " ">
 
 <!-- ============================================================= -->
-<!--                    COMMON DECLARATIONS                       -->
+<!--                    COMMON DECLARATIONS                        -->
 <!-- ============================================================= -->
 
 <!--common content models-->
@@ -26,7 +29,7 @@
 <!ENTITY % all-inline  "#PCDATA|%ph;|image|xref|%data;">
 
 <!ENTITY % common-blocks  "p|ul|ol|dl|pre|%object;">
-<!ENTITY % all-blocks  "p|ul|ol|dl|pre|%object;|simpletable">
+<!ENTITY % all-blocks  "p|ul|ol|dl|pre|fig|%object;|simpletable">
 
 <!ENTITY % nested-blocks "p|ul|ol|dl|pre|%object;|simpletable">
 
@@ -46,6 +49,43 @@
             'dir         CDATA                              #IMPLIED
              xml:lang    CDATA                              #IMPLIED
              translate   CDATA                            #IMPLIED '>
+
+<!ENTITY % display-atts 
+             "scale 
+                        (50 |
+                         60 |
+                         70 |
+                         80 |
+                         90 |
+                         100 |
+                         110 |
+                         120 |
+                         140 |
+                         160 |
+                         180 |
+                         200 )
+                                  #IMPLIED
+              frame 
+                        (all |
+                         bottom |
+                         none | 
+                         sides | 
+                         top | 
+                         topbot ) 
+                                  #IMPLIED
+              expanse 
+                        (column | 
+                         page |
+                         spread | 
+                         textline ) 
+                                  #IMPLIED"
+>
+<!ENTITY % fig.attributes
+             "%display-atts;
+              %localization;
+              outputclass CDATA #IMPLIED"
+>
+
 
 <!-- ============================================================= -->
 <!--                    ELEMENT DECLARATIONS                       -->
@@ -205,7 +245,14 @@
              %reuse;
              class CDATA "- topic/stentry ">
 
+<!ELEMENT fig   (title?, desc?, 
+                (p|ul|ol|dl|pre|%object;|image|data|simpletable|xref)*)>
+<!ATTLIST fig    %fig.attributes;
+                 class CDATA "- topic/fig " >
 
+
+
+<!-- {{mg:}} object will be removed very soon -->
 <!--                    LONG NAME: Object-->
 <!ELEMENT object (desc?, param*)        >
 <!ATTLIST object
@@ -219,6 +266,8 @@
              %filters;
              %reuse;
              class CDATA "- topic/object ">
+
+
 
 
 
@@ -241,6 +290,10 @@
              %localization;
              %variable-content;
              class CDATA "- topic/ph ">
+
+
+
+
 
 <!--                    LONG NAME: Image  -->
 <!ELEMENT image             (alt?)        >
