@@ -28,11 +28,12 @@
 <!ENTITY % common-inline  "#PCDATA|%ph;|image|%data;">
 <!ENTITY % all-inline  "#PCDATA|%ph;|image|xref|%data;">
 
-<!ENTITY % common-blocks  "p|ul|ol|dl|pre|%object;">
-<!ENTITY % all-blocks  "p|ul|ol|dl|pre|fig|%object;|simpletable">
+<!ENTITY % table-blocks  "p|ul|ol|dl|pre|%object;">
+<!ENTITY % all-blocks  "p|ul|ol|dl|pre|%object;|simpletable|fig">
 
-<!ENTITY % nested-blocks "p|ul|ol|dl|pre|%object;|simpletable">
+<!ENTITY % list-blocks "p|ul|ol|dl|pre|%object;|simpletable|fig">
 
+<!ENTITY % fig-blocks  "p|ul|ol|dl|pre|%object;|simpletable"> 
 
 <!--common attributes-->
 <!ENTITY % filters
@@ -162,7 +163,7 @@
 
 
 <!--                    LONG NAME: List item -->
-<!ELEMENT li            (%nested-blocks;)*        >
+<!ELEMENT li            (%list-blocks;)*        >
 <!ATTLIST li
              %localization;
              %filters;
@@ -194,7 +195,7 @@
              class CDATA "- topic/dt ">
 
 <!--                    LONG NAME: Description   -->
-<!ELEMENT dd             (%nested-blocks;)*        >
+<!ELEMENT dd             (%list-blocks;)*        >
 <!ATTLIST dd
              %localization;
              %filters;
@@ -238,15 +239,16 @@
              class CDATA "- topic/strow ">
 
 <!--                    LONG NAME: Table cell -->
-<!ELEMENT stentry (%common-blocks;)*        >
+<!ELEMENT stentry (%table-blocks;)*        >
 <!ATTLIST stentry
              %localization;
              %filters;
              %reuse;
              class CDATA "- topic/stentry ">
 
-<!ELEMENT fig   (title?, desc?, 
-                (p|ul|ol|dl|pre|%object;|image|data|simpletable|xref)*)>
+<!ELEMENT fig   (title?, desc?, (%fig-blocks;|image|data|xref)*)    >
+                <!-- fig-blocks: "p|ul|ol|dl|pre|%object;|simpletable">
+                     plus (image|data|xref)) -->
 <!ATTLIST fig    %fig.attributes;
                  class CDATA "- topic/fig " >
 
