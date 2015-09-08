@@ -69,11 +69,20 @@
       <include name="jing.jar"/>
       <include name="resolver.jar"/>
     </fileset>
+  </path>  
+  
+  <path id="resolverClasspath">
+    <fileset dir="${javaLibDir}" >
+      <include name="resolver.jar"/>
+    </fileset>
   </path>
   
   <record name="test-all.log" description="Log file for the entire test run."/>
 
   <target name="init">
+    <property name="saxcp" refid="saxonClasspath"/>
+    <echo>saxonClasspath=${saxcp}</echo>
+    <echoproperties/>
     <buildnumber/>
     <tstamp/>
   </target>
@@ -183,6 +192,7 @@
       <arg line="-xsl:${basedir}/tools/xsl/validator/validator.xsl"/>
       <arg line="-catalog:${resultCatalogPath}"/>
       <arg line="basedocsSubdir=${basedocsSubdir}"/>
+      <arg line="-t"/>
     </java>
     <record name="validate-dtds-using-xslt.log" action="stop"/>
   </target>
@@ -192,7 +202,7 @@
     >
     <record name="validate-dtds-using-xmlvalidate.log"/>
     
-    <xmlvalidate failonerror="no" warn="yes" classpathref="saxonClasspath">
+    <xmlvalidate failonerror="no" warn="yes">
       <attribute name="http://xml.org/sax/features/namespaces" value="true"/>
       <fileset dir="${docsToValidateDir}/valid/dtd">
         <include name="**/*.xml"/>
