@@ -7,6 +7,8 @@
   <!-- ===================== CHANGE LOG ================================ -->
   <!--                                                                   -->
   <!-- 5 Sept 2015: Eberlein, added change log.                          -->
+  <!-- 10 Sept 2015: Eberlein, added override for @keycol                -->
+  <!--                                                                   -->
   <!-- ================================================================= --> 
   
   <!-- VARIABLES -->
@@ -30,6 +32,10 @@
     <xsl:attribute name="background-color">
       <xsl:value-of select="$default-table-header-color"/>
     </xsl:attribute>
+  </xsl:attribute-set>
+  
+  <xsl:attribute-set name="strow.stentry__keycol-content" use-attribute-sets="common.table.body.entry common.table.head.entry">
+    <xsl:attribute name="background-color">white</xsl:attribute>
   </xsl:attribute-set>
   
 </xsl:stylesheet>
