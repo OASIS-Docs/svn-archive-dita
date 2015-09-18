@@ -8,6 +8,7 @@
   <!--                                                                   -->
   <!-- 5 Sept 2015: Eberlein, added change log. Added import statement   -->
   <!--              for layout-masters.xsl.                              -->
+  <!-- 7 Sept 2015: Thomas, added import statement for oasis-cn-numbering.xsl  -->
   <!--                                                                   -->
   <!-- ================================================================= --> 
                
