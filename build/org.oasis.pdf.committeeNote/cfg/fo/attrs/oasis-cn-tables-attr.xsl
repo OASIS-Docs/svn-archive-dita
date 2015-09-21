@@ -8,6 +8,7 @@
   <!--                                                                   -->
   <!-- 5 Sept 2015: Eberlein, added change log.                          -->
   <!-- 10 Sept 2015: Eberlein, added override for @keycol                -->
+  <!-- 21 Sept 2015: Eberlein, added override for @keycol in header row  -->
   <!--                                                                   -->
   <!-- ================================================================= --> 
   
@@ -29,6 +30,12 @@
   <!-- SIMPLE TABLES -->
 
   <xsl:attribute-set name="sthead.stentry">
+    <xsl:attribute name="background-color">
+      <xsl:value-of select="$default-table-header-color"/>
+    </xsl:attribute>
+  </xsl:attribute-set>
+  
+  <xsl:attribute-set name="sthead.stentry__keycol-content" use-attribute-sets="common.table.body.entry common.table.head.entry">
     <xsl:attribute name="background-color">
       <xsl:value-of select="$default-table-header-color"/>
     </xsl:attribute>
