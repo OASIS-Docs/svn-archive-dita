@@ -10,6 +10,7 @@
     <!-- 5 Sept 2015: Eberlein, added change log.                          -->
     <!-- 18 Sept 2015: Eberlein, added styling for draft comments and      -->
     <!--               section titles                                      -->
+    <!-- 5 October 2015: Eberlein, increased font size for section titles  -->
     <!--                                                                   -->
     <!-- ================================================================= -->    
     
@@ -63,7 +64,7 @@
     
     <!-- SECTION TITLES -->  
     <xsl:attribute-set name="section.title" use-attribute-sets="common.title">
-        <xsl:attribute name="font-size">12pt</xsl:attribute>
+        <xsl:attribute name="font-size">13pt</xsl:attribute>
         <xsl:attribute name="font-style">italic</xsl:attribute>
         <xsl:attribute name="font-weight">normal</xsl:attribute>
         <xsl:attribute name="keep-with-next.within-column">always</xsl:attribute>
