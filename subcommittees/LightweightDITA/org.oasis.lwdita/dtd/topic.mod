@@ -28,12 +28,12 @@
 <!ENTITY % common-inline  "#PCDATA|%ph;|image|%data;">
 <!ENTITY % all-inline  "#PCDATA|%ph;|image|xref|%data;">
 
-<!ENTITY % table-blocks  "p|ul|ol|dl|pre|%object;">
-<!ENTITY % all-blocks  "p|ul|ol|dl|pre|%object;|simpletable|fig">
+<!ENTITY % table-blocks  "p|ul|ol|dl|pre|audio|video">
+<!ENTITY % all-blocks  "p|ul|ol|dl|pre|audio|video|simpletable|fig">
 
-<!ENTITY % list-blocks "p|ul|ol|dl|pre|%object;|simpletable|fig">
+<!ENTITY % list-blocks "p|ul|ol|dl|pre|audio|video|simpletable|fig">
 
-<!ENTITY % fig-blocks  "p|ul|ol|dl|pre|%object;|simpletable"> 
+<!ENTITY % fig-blocks  "p|ul|ol|dl|pre|audio|video|simpletable"> 
 
 <!--common attributes-->
 <!ENTITY % filters
@@ -247,7 +247,7 @@
              class CDATA "- topic/stentry ">
 
 <!ELEMENT fig   (title?, desc?, (%fig-blocks;|image|data|xref)*)    >
-                <!-- fig-blocks: "p|ul|ol|dl|pre|%object;|simpletable">
+                <!-- fig-blocks: "p|ul|ol|dl|pre|audio|video|simpletable">
                      plus (image|data|xref)) -->
 <!ATTLIST fig    %fig.attributes;
                  class CDATA "- topic/fig " >
@@ -331,6 +331,57 @@
              %localization;
              %variable-links;
              class CDATA "- topic/xref ">       
+
+
+
+<!--                    LONG NAME: Audio -->
+<!ELEMENT audio (fallback?, controls?, source*, track*)        >
+<!ATTLIST audio
+             %filters;
+             %reuse;
+             class CDATA "+ topic/object h5m-d/audio ">
+
+<!--                    LONG NAME: Video -->
+<!ELEMENT video (fallback?, controls?, poster?, source*, track*)        >
+<!ATTLIST video
+             %filters;
+             %reuse;
+             class CDATA "+ topic/object h5m-d/video ">
+
+<!--                    LONG NAME: Fallback -->
+<!ELEMENT fallback		(%common-inline;)*        >
+<!ATTLIST fallback
+             %localization;
+             class CDATA "+ topic/desc h5m-d/fallback ">
+
+<!--                    LONG NAME: Display controls  -->
+<!ELEMENT controls 	EMPTY        >
+<!ATTLIST controls
+             name       CDATA   			#FIXED "controls"
+             
+             class CDATA "+ topic/param h5m-d/controls ">
+<!-- value      CDATA         (y|n)  "y" -->
+
+<!--                    LONG NAME: Poster image  -->
+<!ELEMENT poster		EMPTY        >
+<!ATTLIST poster	
+             name       CDATA         #FIXED "poster"
+             value      CDATA         #IMPLIED
+             class CDATA "- topic/param h5m-d/poster ">
+
+<!--                    LONG NAME: Source  -->
+<!ELEMENT source		EMPTY        >
+<!ATTLIST source	
+             name       CDATA           #FIXED "source"
+             value      CDATA           #IMPLIED
+             class CDATA "- topic/param h5m-d/source ">
+
+<!--                    LONG NAME: Track for captions  -->
+<!ELEMENT track		EMPTY        >
+<!ATTLIST track	
+             name       CDATA           #FIXED "track"
+             value      CDATA           #IMPLIED
+             class CDATA "- topic/param h5m-d/track ">
 
 
 
