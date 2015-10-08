@@ -9,6 +9,7 @@
   <!-- 5 Sept 2015: Eberlein, added change log.                          -->
   <!-- 10 Sept 2015: Eberlein, added override for @keycol                -->
   <!-- 21 Sept 2015: Eberlein, added override for @keycol in header row  -->
+  <!-- 8 Oct 2015: Thomas, added strow.stentry override                  -->
   <!--                                                                   -->
   <!-- ================================================================= --> 
   
@@ -43,6 +44,15 @@
   
   <xsl:attribute-set name="strow.stentry__keycol-content" use-attribute-sets="common.table.body.entry common.table.head.entry">
     <xsl:attribute name="background-color">white</xsl:attribute>
+  </xsl:attribute-set>
+  
+  <!-- This override ensures that a top-border is output whenever a page break occurs
+       within a strow element. -->
+  <xsl:attribute-set name="strow.stentry">
+    <xsl:attribute name="border-before-color">black</xsl:attribute>
+    <xsl:attribute name="border-before-style">solid</xsl:attribute>
+    <xsl:attribute name="border-before-width">1pt</xsl:attribute>
+    <xsl:attribute name="border-before-width.conditionality">retain</xsl:attribute>
   </xsl:attribute-set>
   
 </xsl:stylesheet>
