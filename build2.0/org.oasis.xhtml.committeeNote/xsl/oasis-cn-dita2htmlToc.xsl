@@ -10,16 +10,15 @@
   xmlns:ditamsg="http://dita-ot.sourceforge.net/ns/200704/ditamsg"
   xmlns:oa-cn="org.oasis.committeenote" exclude-result-prefixes="xs dita-ot dita2html ditamsg">
 
-
-  <xsl:variable name="temp.bookmap"
-    select="replace($ARGS.INPUT, '.*[/\\]', concat($DITA.TEMP.DIR, '/'))"/>
-  <xsl:variable name="bookmap" select="doc($temp.bookmap)"/>
+    <xsl:variable name="bookmap">
+        <xsl:variable name="filenameonly" select="replace($ARGS.INPUT, '.*[/\\]', '')"/>
+        <xsl:value-of select="encode-for-uri(concat(DITA.TEMP.DIR, '/', $filenameonly))"/>
+    </xsl:variable>
 
   <xsl:template name="gen-toc">
     <div class="toc">
       <xsl:value-of select="$newline"/>
-      <xsl:comment><xsl:value-of select="name($bookmap/*[1])"/>
-      <xsl:value-of select="$temp.bookmap"/></xsl:comment>
+      <xsl:comment><xsl:value-of select="name($bookmap/*[1])"/></xsl:comment>
       <xsl:value-of select="$newline"/>
 
       <xsl:value-of select="$newline"/>
