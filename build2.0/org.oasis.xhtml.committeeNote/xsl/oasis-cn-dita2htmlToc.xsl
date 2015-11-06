@@ -12,7 +12,8 @@
 
     <xsl:variable name="bookmap">
         <xsl:variable name="filenameonly" select="replace($ARGS.INPUT, '.*[/\\]', '')"/>
-        <xsl:value-of select="encode-for-uri(concat(DITA.TEMP.DIR, '/', $filenameonly))"/>
+        <xsl:variable name="fullpathTempBookmap" select="concat($DITA.TEMP.DIR, '/', $filenameonly)"/>
+    <xsl:copy-of select="doc($fullpathTempBookmap)"/>
     </xsl:variable>
 
   <xsl:template name="gen-toc">
