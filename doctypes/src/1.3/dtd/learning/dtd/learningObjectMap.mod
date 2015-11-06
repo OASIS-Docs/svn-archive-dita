@@ -44,7 +44,7 @@
                           (normal |
                            resource-only |
                            -dita-use-conref-target)
-                                    'resource-only'
+                                    #IMPLIED
                scope
                           (external |
                            local |
@@ -70,7 +70,7 @@
                           (no |
                            yes |
                            -dita-use-conref-target)
-                                    'no'
+                                    #IMPLIED
                print
                           (no |
                            printonly |
