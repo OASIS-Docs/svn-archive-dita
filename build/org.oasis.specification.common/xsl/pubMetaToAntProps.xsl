@@ -67,7 +67,9 @@
         <xsl:value-of select="$prefix"/>
         <xsl:number value="number($rawLevel)" format="01"/>
       </xsl:when>
-      <xsl:when test="($rawLevel castable as xs:double) and number($rawLevel) = 0">spec</xsl:when>
+      <xsl:when test="($rawLevel castable as xs:double) and number($rawLevel) = 0">
+        <xsl:value-of select="$prefix"/>
+      </xsl:when>
       <xsl:otherwise>ERROR: specificationLevel must be a number</xsl:otherwise>
     </xsl:choose>
   </xsl:template>
