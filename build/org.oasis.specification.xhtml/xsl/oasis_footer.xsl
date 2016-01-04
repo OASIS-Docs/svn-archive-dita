@@ -5,7 +5,7 @@
   <!-- Valid link values: online, local -->
   <xsl:param name="LINKS" select="'online'"/>
 
-  <xsl:param name="OUTFILE_BASENAME"/>
+  <xsl:param name="outputfilebasename"/>
   
 
   <xsl:output 
@@ -45,7 +45,7 @@
         </colgroup>
         <tr>
         <td class="footer-left">
-            <p><xsl:value-of select="$OUTFILE_BASENAME"/></p>
+            <p><xsl:value-of select="$outputfilebasename"/></p>
             <p><xsl:text>Standards Track Work Product</xsl:text></p>
         </td>
         <td class="footer-center">

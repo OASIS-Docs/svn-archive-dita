@@ -142,18 +142,7 @@
   <!-- Tagsmiths: The getTitleNumber template uses this global variable
        to adjust its chapter count. -29oct13 -->
   <xsl:variable name="ditaversion">
-    <xsl:text>dita-v</xsl:text>
-    <xsl:value-of select="$specVersion"/>
-    <xsl:text>-</xsl:text>
-    <xsl:choose>
-      <xsl:when test="($specLevel castable as xs:double) and number($specLevel) > 0">
-        <xsl:value-of select="$specPrefix"/>
-        <xsl:number value="number($specLevel)" format="01"/>
-      </xsl:when>
-      <xsl:otherwise>spec</xsl:otherwise>
-    </xsl:choose>
-    <xsl:text>-</xsl:text>
-    <xsl:value-of select="$specScope"/>
+    <xsl:value-of select="$outputfilebasename"/>
   </xsl:variable>
   
   <xsl:variable name="ditaproduct">
