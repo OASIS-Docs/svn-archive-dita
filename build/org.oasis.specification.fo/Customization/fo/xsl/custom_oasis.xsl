@@ -30,6 +30,12 @@
   <!-- The following attribute sets define they presentation of content on the cover. 
     The attribute set name corresponds to the outputclass value in the oasis cover topic. 
     The OASIS cover topic is any topic referenced from the map with @otherprops="frontmatter". -->
+  <xsl:param name="outputfilebasename"/>
+
+
+
+  <!-- The following attribute sets define they presentation of content on the cover. 
+    The attribute set name corresponds to the outputclass value in the oasis cover topic. -->
   <xsl:include href="custom_oasis_toc.xsl"/>
   <!-- The following variables store content captured in the oasis cover topic in data elements. 
        The variable names correspond to the type attributes of the data elements in the oasis cover topic. -->
