@@ -59,6 +59,13 @@
   /*[contains(@class, ' topic/vrmlist ')]
   /*[contains(@class, ' topic/vrm ')]/@version"/> 
  
+ <xsl:variable name="cnVersion"
+  select="
+   /*[contains(@class, ' bookmap/bookmap ')]/*
+   /*[contains(@class, ' bookmap/bookmeta')]
+   /*[contains(@class, ' bookmap/bookid ')]
+   /*[contains(@class, ' bookmap/edition ')]"/>
+
  <!-- VARIABLES: FOOTERS -->
  
  <!-- Variable: Approval date --> 
@@ -114,8 +121,12 @@
  
  <!-- Variable: Work product metadata -->   
  <xsl:variable name="ditaversion">
-  <xsl:text>dita-v</xsl:text>
+  <xsl:text>dita-</xsl:text>
   <xsl:value-of select="$specVersion"/>
+  <xsl:text>-</xsl:text>
+  <xsl:value-of select="$specScope"/>
+  <xsl:text>-v</xsl:text>
+  <xsl:value-of select="$cnVersion"/>
   <xsl:text>-</xsl:text>
   <xsl:choose>
    <xsl:when test="($specLevel castable as xs:double) and number($specLevel) > 0">
@@ -124,8 +135,6 @@
    </xsl:when>
    <xsl:otherwise>spec</xsl:otherwise>
   </xsl:choose>
-  <xsl:text>-</xsl:text>
-  <xsl:value-of select="$specScope"/>
  </xsl:variable>
  
  <!-- Variable: Work product status --> 
