@@ -6,7 +6,9 @@
 
  <!-- ===================== CHANGE LOG ================================ -->
  <!--                                                                   -->
- <!-- 5 Sept 2015: Eberlein, added change log. Moved text to en.xml.    -->
+ <!-- 5 Sep 2015: Eberlein, added change log. Moved text to en.xml.     -->
+ <!-- 5 Jan 2016: Thomas, added cnVersion variable. Modified footers.   -->
+ <!--                                                                   -->
  <!-- ================================================================= --> 
  
  <!-- VARIABLES: METADATA --> 
