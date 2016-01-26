@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE topic PUBLIC "-//OASIS//DTD DITA Topic//EN" "topic.dtd">
+<topic id="l5yerus" xmlns:ditaarch="http://dita.oasis-open.org/architecture/2005/">
+  <title>Handling multiple sources of reset</title>
+  <body>
+    <p>Only one reset value can be provided at the register level, but bit fields can take multiple reset values. That is, at the bit field level, there can be multiple sources of reset, each represented as a row in the register table. </p>
+    <p>In the following example, the register reset row is retained and a new row is added for the trigger, POR. Asterisks are placed in the affected bit fields. The field corresponding to bits 4 and 3 contains a &lt;bitFieldResetValueSource&gt; and a &lt;bitFieldResetTrig&gt;.  Therefore, the register reset value is valid for the "system" reset and the additional information should be supplied as a note. Because there is no &lt;bitFieldResetValue&gt;, no value can be passed. Only a note is known.</p>
+    <p>Although the example shows only one additional row (for POR), there is no limit on the number of triggers and rows that can be added. There could be another row for an LVD reset trigger, for instance.  You can mix and match value/trigger pairs, footnotes, non-numeric entries, and so on. Business rules may be needed to prevent chaos, but the design is not limited.</p>
+    <fig>
+      <title>Reset Trigger and Value (ResetTest_OPTION3a) Before POR</title>
+      <image href="../images/reset-trigger-and-value-source.png"/>
+    </fig>
+    <p>When this example is processed into a PDF output file, the results are as shown in the following figure.</p>
+    <fig>
+      <title>Reset Trigger and Value (ResetTest_OPTION3a) After POR</title>
+      <image href="../images/reset-process-images/option-3a-pdf.png"/>
+    </fig>
+  </body>
+</topic>

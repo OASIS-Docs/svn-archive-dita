@@ -1,0 +1,144 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<project name="oasis_spec_formatting">
+
+  <!-- Mimic normal XHTML processing, but add in the cover page and adjust maplink -->
+  <target name="dita2xhtml_oasis"
+    depends="build-init, oasis_init_xhtml, dita2xhtml.init, preprocess_oasis, dita.map.xhtml, copy-revflag, 
+                   copy-css, xhtml.topics,
+                   build_oasis_coverpage">
+    <copy file="${oasis-local-css}" todir="${dita.map.output.dir}"/>
+  </target>
+
+  <!-- Mimic normal HTML Help processing, but add in the cover page and adjust maplink -->
+  <!--<target name="dita2htmlhelp_oasis"
+          unless="noMap"
+      depends="build-init, oasis_init_xhtml, preprocess_oasis, copy-css, 
+                   dita.topics.html, dita.inner.topics.html, dita.outer.topics.html, 
+                   build_oasis_coverpage">
+      <antcall target="dita.map.htmlhelp_oasis"></antcall>
+      <copy file="${oasis-local-css}" todir="${dita.map.output.dir}"/>
+      <copy file="${oasisStyle-plugin-location}resources${file.separator}DITA1.2-spec-chm-readme.txt" todir="${dita.map.output.dir}"/>
+      <antcall target="compile.HTML.Help"></antcall>
+      <zip destfile="${dita.map.output.dir}${file.separator}${chm-zip-filename}">
+        <zipfileset dir="${dita.map.output.dir}" includes="DITA1.2-spec-chm-readme.txt"/>
+        <zipfileset dir="${dita.map.output.dir}" includes="${dita.map.filename.root}.chm"/>
+      </zip>
+  </target>-->
+
+  <!-- Tagsmiths: changed target name from oasis_init to oasis_init_xhtml because plugin
+       org.oasis.specification.common already has target oasis_init -02oct13 -->
+  <target name="oasis_init_xhtml" depends="check-arg">
+    <property name="oasisStyle-plugin-location" value="${dita.dir}${file.separator}plugins${file.separator}oasisStyle${file.separator}"/>
+    <property name="oasis-local-css" value="${oasisStyle-plugin-location}resources${file.separator}oasis.css"/>
+    <!--<property name="chm-zip-filename" value="${dita.map.filename.root}-chm.zip"/>-->
+    <condition property="oasis.coverpage.filename" value="${dita.map.filename.root}${out.ext}">
+      <and>
+        <isset property="args.outext" />
+        <not>
+          <isset property="oasis.coverpage.filename"></isset>
+        </not>
+      </and>
+    </condition>
+    <condition property="oasis.coverpage.filename" value="${dita.map.filename.root}.html">
+      <not>
+        <isset property="oasis.coverpage.filename"></isset>
+      </not>
+    </condition>
+  </target>
+
+  <!-- Tagsmiths: removed target start-preprocess from depends because it no longer exists
+       in the DITA OT -02oct13 -->
+  <target name="preprocess_oasis" depends="gen-list,debug-filter,copy-files,conrefpush,conref,move-meta-entries,keyref,coderef,mapref,mappull,chunk,maplink_oasis-DITA-OT2.0,topicpull" description="Preprocessing ended"></target>
+
+  <!-- maplink
+    Collect all links from maps and push them into topics. -->
+  <target name="maplink_oasis-DITA-OT2.0"
+    unless="preprocess.maplink.skip"
+    description="Find and generate related link information">
+    <condition property="dita.preprocess.reloadstylesheet.maplink" value="${dita.preprocess.reloadstylesheet}">
+      <not><isset property="dita.preprocess.reloadstylesheet.maplink"/></not>
+    </condition>
+    <pipeline message="Move related links" taskname="maplink"
+              inputmap="${user.input.file}" tempdir="${dita.temp.dir}">
+      <module class="org.dita.dost.module.MoveLinksModule">
+        <param name="style" location="${dita.plugin.org.dita.base.dir}/xsl/preprocess/maplink.xsl"/>
+        <param name="include.rellinks" expression="${include.rellinks}" if="include.rellinks"/>
+        <param name="OASIS-COVERPAGE" expression="${args.oasis.coverpage.filename}" />
+      </module>
+    </pipeline>
+  </target>
+  <!-- DITA-OT 2.0 REMOVED "move-links" THAT FOLLOWED THIS. Now combined to single "maplink" target as above.-->
+  <target name="maplink_oasis-DITA-OT1.8" depends="chunk,maplink-check" unless="preprocess.maplink.skip" description="Find and generate related link information">
+    <dirname property="maplink.workdir" file="${dita.temp.dir}/${user.input.file}"></dirname>
+    <condition property="dita.preprocess.reloadstylesheet.maplink" value="${dita.preprocess.reloadstylesheet}">
+      <not><isset property="dita.preprocess.reloadstylesheet.maplink"></isset></not>
+    </condition>
+    <!-- Tagsmiths: Changed path to maplink.xsl to current location in the DITA OT -02oct13 -->
+    <xslt processor="trax" in="${dita.temp.dir}${file.separator}${user.input.file}" out="${maplink.workdir}${file.separator}maplinks.unordered" classpathref="dost.class.path" reloadstylesheet="${dita.preprocess.reloadstylesheet.maplink}" style="${dita.dir}${file.separator}xsl${file.separator}preprocess${file.separator}maplink.xsl">
+      <param name="DITAEXT" expression="${dita.ext}" if="dita.ext"></param>
+      <param name="INPUTMAP" expression="${user.input.file}"></param>
+      <param name="OASIS-COVERPAGE" expression="${oasis.coverpage.filename}" />
+    </xslt>
+  </target>
+
+  <target name="build_oasis_coverpage">
+    <xslt processor="trax"
+          basedir="${dita.temp.dir}"
+          in="${dita.temp.dir}${file.separator}${user.input.file}"
+          out="${dita.map.output.dir}${file.separator}${oasis.coverpage.filename}" 
+          classpathref="dost.class.path"
+          style="${oasisStyle-plugin-location}xsl${file.separator}oasis_coverpage.xsl">
+        <excludesfile name="${dita.temp.dir}${file.separator}${resourceonlyfile}" if="resourceonlyfile"/>
+        <param name="DITAEXT" expression="${dita.ext}" if="dita.ext" />      
+        <!-- Tagsmiths: Eliminated DITAEXT parameter. Now using XSLT 2.0 replace() function to capture basename. -04oct13-->
+        <!--<param name="FORMAT" expression="${oasis.output.format}" if="oasis.output.format" />-->
+    </xslt>
+  </target>
+
+  <!--<target name="dita.map.htmlhelp_oasis"
+      depends="dita.map.htmlhelp.init, dita.map.htmlhelp.hhp_oasis, dita.map.htmlhelp.hhc, dita.map.htmlhelp.hhk, dita.out.map.htmlhelp.hhp_oasis, dita.out.map.htmlhelp.hhc, dita.out.map.htmlhelp.hhk">
+  </target>
+
+  <target name="dita.map.htmlhelp.hhp_oasis"
+          depends="dita.map.htmlhelp.init" if="old.transform"
+          description="Build HTMLHelp HHP file">
+      <xslt processor="trax"
+            basedir="${dita.temp.dir}"
+            destdir="${output.dir}"
+            includesfile="${dita.temp.dir}${file.separator}${user.input.file.listfile}"
+            extension=".hhp"
+            classpathref="dost.class.path"
+            style="${oasisStyle-plugin-location}xsl${file.separator}map2hhp_oasis.xsl">
+          <excludesfile name="${dita.temp.dir}${file.separator}${resourceonlyfile}" if="resourceonlyfile"/>
+          <param name="OASIS-COVERPAGE" expression="${oasis.coverpage.filename}" />
+          <param name="DITAEXT" expression="${dita.ext}" if="dita.ext" />
+          <param name="OUTEXT" expression="${out.ext}" if="out.ext" />
+          <param name="HHCNAME" expression="${dita.map.filename.root}.hhc" />
+          <param name="INCLUDEFILE"
+                 expression="${args.htmlhelp.includefile}"
+                 if="args.htmlhelp.includefile" />
+      </xslt>
+  </target>
+
+  <target name="dita.out.map.htmlhelp.hhp_oasis"
+      depends="dita.map.htmlhelp.init" if="inner.transform"
+      description="Build HTMLHelp HHP file">
+      <xslt processor="trax"
+          basedir="${dita.temp.dir}"
+          destdir="${output.dir}"
+          includesfile="${dita.temp.dir}${file.separator}${user.input.file.listfile}"
+          classpathref="dost.class.path"
+          style="${oasisStyle-plugin-location}xsl${file.separator}map2hhp_oasis.xsl">
+          <excludesfile name="${dita.temp.dir}${file.separator}${resourceonlyfile}" if="resourceonlyfile"/>
+          <param name="OASIS-COVERPAGE" expression="${oasis.coverpage.filename}" />
+          <param name="DITAEXT" expression="${dita.ext}" if="dita.ext" />
+          <param name="OUTEXT" expression="${out.ext}" if="out.ext" />
+          <param name="HHCNAME" expression="${dita.map.filename.root}.hhc" />
+          <param name="INCLUDEFILE"
+              expression="${args.htmlhelp.includefile}"
+              if="args.htmlhelp.includefile" />
+          <mapper type="glob" from="${user.input.file}" to="${dita.map.filename.root}.hhp"/>
+      </xslt>
+  </target>-->
+
+</project>

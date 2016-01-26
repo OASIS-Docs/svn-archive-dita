@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE topic PUBLIC "-//OASIS//DTD DITA Topic//EN" "topic.dtd">
+<topic id="topic-1" xmlns:ditaarch="http://dita.oasis-open.org/architecture/2005/">
+    <title>Design for flexibility</title>
+    <body><p>For optimal flexibility, you can design specializations with a completely arbitrary
+            ancestry. This method means throwing all generalization and processing consierations out
+            the window. Instead, use a flexible DITA base structure that allows for maximum reuse
+            and development. Consider the following example</p>
+        <example>
+            <title/>
+            <simpletable>
+                <strow>
+                    <stentry>Desired output</stentry>
+                    <stentry>
+                        <codeblock>
+* Description -- Benefit
+* Description -- Benefit
+* Descritpion -- Benefit
+                        </codeblock>
+                    </stentry>
+                </strow>
+                <strow>
+                    <stentry>Unordered list ancestor</stentry>
+                    <stentry>
+                        <codeblock>
+&lt;ul&gt;            &lt;features&gt;
+    &lt;li&gt;            &lt;feature&gt;
+        &lt;ph/&gt;            &lt;description&gt;
+        &lt;ph/&gt;            &lt;benefit&gt;
+    &lt;/li&gt;            &lt;/feature&gt;
+&lt;/ul&gt;            &lt;/features&gt;
+                  </codeblock>
+                    </stentry>
+                </strow>
+            </simpletable>
+        </example>
+        <section><title>Considerations</title>This method produces perfectly valid DITA markup,
+            however you will not get any of the short-term benefits of meaningful generalized
+            structures or implicit presentation. When taking this approach, you will have to invest
+            in providing portable processing support to enable interchange; otherwise, your content
+            will not appear to be meaningful in an environment that uses class-attribute matching
+            and fallback processing.<p>Your semantics provide business value. You should not feel
+                compelled to design your semantics around presentational expectations. If you decide
+                to specialize &lt;features&gt; from &lt;ul&gt; because features are--at some point in
+                time--presented as bullets, you are making a presentational decision. Even if you
+                convince yourself that you are not considering fallback processing, you ARE
+                establishing an explicit relationship between semantics and presentation.</p><p>If
+                you design for flexibility, most of your ancestry will be based on DITA elements
+                that do not have a presentational expectation. You will use &lt;ph&gt;, &lt;data&gt;, and
+                other elements that are essentially meaningless. In fact, &lt;data&gt; elements are not
+                presented in the DITA-OT stylesheets. However, when you create a semantic
+                vocabulary, the new vocabluary is equally disconnected from presentational
+                expectations, which is a good thing.</p><p>Moving away from traditional
+                specialization methodologies (presentation-/fit-based) is a move that honors the
+                concept of separation of content and presentation.</p></section></body>
+</topic>

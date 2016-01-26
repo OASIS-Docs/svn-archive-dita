@@ -1,0 +1,316 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+
+<project name="build_dita_spec" default="all" basedir=".">
+
+
+  <!-- Pull in local properties definitions -->
+  <property file="build.properties"/>
+  <property file="${user.home}/.build.properties"/>
+  <property file="${user.home}/build.properties"/>
+
+  <!-- Property declarations -->
+  <property name="dita.dir" value="${basedir}"/>
+  <!-- The specification.dir property may be set in the build.properties file -->
+  <property name="args.oasis.footerlinks" value="local"/>
+  <property name="ah.dir" value="C:\Program Files\Antenna House\AHFormatterV61"/>
+  <property name="out.dir" value="${specification.dir}\out"/>
+  <property name="overview.map" value="${specification.dir}${file.separator}dita-1.3-specification-overview.ditamap"/>
+  <property name="base.map" value="${specification.dir}${file.separator}dita-1.3-specification-base.ditamap"/>
+  <property name="technicalContent.map" value="${specification.dir}${file.separator}dita-1.3-specification-technicalContent.ditamap"/>
+  <property name="learningTraining.map" value="${specification.dir}${file.separator}dita-1.3-specification-learningTraining.ditamap"/>
+  <property name="plugin-deploy_target" location="${dita.dir}/plugins"/>
+  
+
+  
+  <!-- Import files -->
+  <import file="${dita.dir}${file.separator}integrator.xml"/>
+  <import file="${dita.dir}${file.separator}build.xml"/>
+
+  <!-- Aggregated targets -->
+  <target name="all" depends="xhtml, chm, pdf, xhtml-zip"/>
+  <target name="xhtml" depends="xhtml.overview, xhtml.base, xhtml.technicalContent, xhtml.learningTraining"/>
+  <target name="chm" depends="chm.overview, chm.base, chm.technicalContent, chm.learningTraining"/>
+  <target name="pdf" depends="pdf.overview, pdf.base, pdf.technicalContent, pdf.learningTraining"/>
+  <target name="xhtml-zip" depends="xhtml-zip.overview, xhtml-zip.base, xhtml-zip.technicalContent, xhtml-zip.learningTraining"/>
+  <target name="overview" depends="xhtml.overview, chm.overview, pdf.overview, xhtml-zip.overview"/>
+  <target name="base" depends="xhtml.base, chm.base, pdf.base, xhtml-zip.base"/>
+  <target name="technicalContent" depends="xhtml.technicalContent, chm.technicalContent, pdf.technicalContent, xhtml-zip.technicalContent"/>
+  <target name="learningTrainingf" depends="xhtml.learningTraining, chm.learningTraining, pdf.technicalContent, xhtml-zip.learningTraining"/>
+   
+  <!-- XHTML targets -->
+  
+  <target name="xhtml.overview" depends="integrate" description="DITA 1.3 Spec XHTML Overview">
+    <ant antfile="${dita.dir}${file.separator}build.xml" target="init">
+      <property name="args.input" value="${overview.map}"/>
+      <property name="args.logdir" value="${out.dir}${file.separator}overview${file.separator}xhtml"/>
+      <property name="args.filter" value="${specification.dir}\resources\DITA1.3-spec-overview.ditaval"/>
+      <property name="transtype" value="xhtml_oasis"/>
+      <property name="clean.temp" value="no"/>
+      <property name="args.css" value="oasis.css"/>
+      <property name="args.cssroot" value="plugins${file.separator}org.oasis.specification.xhtml${file.separator}resources"/>
+      <property name="args.copycss" value="yes"/> 
+      <property name="args.draft" value="no"/> 
+      <property name="args.oasis.specification.zip" value="no"/>
+    </ant>
+  </target>
+  
+  <target name="xhtml.base" depends="integrate" description="DITA 1.3 Spec XHTML Base">
+    <ant antfile="${dita.dir}${file.separator}build.xml" target="init">
+      <property name="args.input" value="${base.map}"/>
+      <property name="args.logdir" value="${out.dir}${file.separator}base${file.separator}xhtml"/>
+      <property name="args.filter" value="${specification.dir}\resources\DITA1.3-spec-base.ditaval"/>
+      <property name="transtype" value="xhtml_oasis"/>
+      <property name="clean.temp" value="no"/>
+      <property name="args.css.file" value="oasis.css"/>
+      <property name="args.cssroot" value="plugins${file.separator}org.oasis.specification.xhtml${file.separator}resources"/>
+      <property name="args.copycss" value="yes"/> 
+      <property name="args.draft" value="no"/> 
+      <property name="args.oasis.specification.zip" value="no"/>
+    </ant>
+  </target>
+  
+  <target name="xhtml.technicalContent" depends="integrate" description="DITA 1.3 Spec XHTML Technical Content">
+    <ant antfile="${dita.dir}${file.separator}build.xml" target="init">
+      <property name="args.input" value="${technicalContent.map}"/>
+      <property name="output.dir" value="${out.dir}${file.separator}technicalContent${file.separator}xhtml"/>
+      <property name="args.logdir" value="${out.dir}${file.separator}technicalContent${file.separator}xhtml"/>
+      <property name="args.filter" value="${specification.dir}\resources\DITA1.3-spec-technicalContent.ditaval"/>
+      <property name="transtype" value="xhtml_oasis"/>
+      <property name="clean.temp" value="no"/>
+      <property name="args.css.file" value="oasis.css"/>
+      <property name="args.cssroot" value="plugins${file.separator}org.oasis.specification.xhtml${file.separator}resources"/>
+      <property name="args.copycss" value="yes"/> 
+      <property name="args.draft" value="no"/>  
+      <property name="args.oasis.specification.zip" value="no"/>
+    </ant>
+  </target>
+  
+  <target name="xhtml.learningTraining" depends="integrate"  description="DITA 1.3 Spec XHTML Learning and Training">
+    <ant antfile="${dita.dir}${file.separator}build.xml" target="init">
+      <property name="args.input" value="${learningTraining.map}"/>
+      <property name="output.dir" value="${out.dir}${file.separator}learningTraining${file.separator}xhtml"/>
+      <property name="args.logdir" value="${out.dir}${file.separator}learningTraining${file.separator}xhtml"/>
+      <property name="args.filter" value="${specification.dir}\resources\DITA1.3-spec-learningTraining.ditaval"/>
+      <property name="transtype" value="xhtml_oasis"/>
+      <property name="clean.temp" value="no"/>
+      <property name="args.css.file" value="oasis.css"/>
+      <property name="args.cssroot" value="plugins${file.separator}org.oasis.specification.xhtml${file.separator}resources"/>
+      <property name="args.copycss" value="yes"/> 
+      <property name="args.draft" value="no"/>  
+      <property name="args.oasis.specification.zip" value="no"/>
+    </ant>
+  </target>
+  
+  <!-- CHM targets -->
+  
+  <target name="chm.overview" depends="integrate">
+    <ant antfile="${dita.dir}${file.separator}build.xml" target="init">
+      <property name="args.input" value="${overview.map}"/>
+      <property name="output.dir" value="${out.dir}${file.separator}overview${file.separator}chm"/>
+      <property name="args.logdir" value="${out.dir}${file.separator}overview${file.separator}chm"/>
+      <property name="args.filter" value="${specification.dir}\resources\DITA1.3-spec-overview.ditaval"/>
+      <property name="transtype" value="htmlhelp_oasis"/>
+      <property name="clean.temp" value="no"/>
+      <property name="args.css" value="oasis.css"/>
+      <property name="args.cssroot" value="plugins${file.separator}org.oasis.specification.xhtml${file.separator}resources"/>
+      <property name="args.copycss" value="yes"/>  
+      <property name="args.draft" value="no"/> 
+    </ant>
+  </target>
+  
+  <target name="chm.base" depends="integrate">
+    <ant antfile="${dita.dir}${file.separator}build.xml" target="init">
+      <property name="args.input" value="${base.map}"/>
+      <property name="output.dir" value="${out.dir}${file.separator}base${file.separator}chm"/>
+      <property name="args.logdir" value="${out.dir}${file.separator}base${file.separator}chm"/>
+      <property name="args.filter" value="${specification.dir}\resources\DITA1.3-spec-base.ditaval"/>
+      <property name="transtype" value="htmlhelp_oasis"/>
+      <property name="clean.temp" value="no"/>
+      <property name="args.css.file" value="oasis.css"/>
+      <property name="args.cssroot" value="plugins${file.separator}org.oasis.specification.xhtml${file.separator}resources"/>
+      <property name="args.copycss" value="yes"/>  
+      <property name="args.draft" value="no"/>  
+      </ant>
+  </target>
+  
+  <target name="chm.technicalContent" depends="integrate">
+    <ant antfile="${dita.dir}${file.separator}build.xml" target="init">
+      <property name="args.input" value="${technicalContent.map}"/>
+      <property name="output.dir" value="${out.dir}${file.separator}technicalContent${file.separator}chm"/>
+      <property name="args.logdir" value="${out.dir}${file.separator}technicalContent${file.separator}chm"/>
+      <property name="args.filter" value="${specification.dir}\resources\DITA1.3-spec-technicalContent.ditaval"/>
+      <property name="transtype" value="htmlhelp_oasis"/>
+      <property name="clean.temp" value="no"/>
+      <property name="args.css.file" value="oasis.css"/>
+      <property name="args.cssroot" value="plugins${file.separator}org.oasis.specification.xhtml${file.separator}resources"/>
+      <property name="args.copycss" value="yes"/> 
+      <property name="args.draft" value="no"/>  
+      </ant>
+  </target>
+  
+  <target name="chm.learningTraining" depends="integrate">
+    <ant antfile="${dita.dir}${file.separator}build.xml" target="init">
+      <property name="args.input" value="${learningTraining.map}"/>
+      <property name="output.dir" value="${out.dir}${file.separator}learningTraining${file.separator}chm"/>
+      <property name="args.logdir" value="${out.dir}${file.separator}learningTraining${file.separator}chm"/>
+      <property name="args.filter" value="${specification.dir}\resources\DITA1.3-spec-learningTraining.ditaval"/>
+      <property name="transtype" value="htmlhelp_oasis"/>
+      <property name="clean.temp" value="no"/>
+      <property name="args.css.file" value="oasis.css"/>
+      <property name="args.cssroot" value="plugins${file.separator}org.oasis.specification.xhtml${file.separator}resources"/>
+      <property name="args.copycss" value="yes"/> 
+      <property name="args.draft" value="no"/>  
+      </ant>
+  </target>
+  
+    <!-- PDF targets -->
+  
+  <target name="pdf.overview" depends="integrate" description="DITA 1.3 Spec PDF Overview">
+    <ant antfile="${dita.dir}${file.separator}build.xml" target="init">
+      <property name="args.input" value="${overview.map}"/>
+      <property name="output.dir" value="${out.dir}${file.separator}overview${file.separator}pdf"/>
+      <property name="args.logdir" value="${out.dir}${file.separator}overview${file.separator}pdf"/>
+      <property name="args.filter" value="${specification.dir}\resources\DITA1.3-spec-overview.ditaval"/>
+      <property name="transtype"       value="pdf_oasis"/>
+      <property name="clean.temp"      value="no"/>
+      <property name="pdf.formatter"   value="ah"/>
+      <property name="axf.path" value="${ah.dir}"/>
+      <property name="args.rellinks" value="nofamily"/>
+      <property name="retain.topic.fo" value="yes"/>
+      <property name="args.draft" value="no"/> 
+    </ant>
+  </target>
+  
+  <target name="pdf.base" depends="integrate" description="DITA 1.3 Spec PDF Base">
+    <ant antfile="${dita.dir}${file.separator}build.xml" target="init">
+      <property name="args.input" value="${base.map}"/>
+      <property name="output.dir" value="${out.dir}${file.separator}base${file.separator}pdf"/>
+      <property name="args.logdir" value="${out.dir}${file.separator}base${file.separator}pdf"/>
+      <property name="args.filter" value="${specification.dir}\resources\DITA1.3-spec-base.ditaval"/>
+      <property name="transtype"       value="pdf_oasis"/>
+      <property name="clean.temp"      value="no"/>
+      <property name="pdf.formatter"   value="ah"/>
+      <property name="axf.path" value="${ah.dir}"/>
+      <property name="args.rellinks" value="nofamily"/>
+      <property name="retain.topic.fo" value="yes"/>
+      <property name="args.draft" value="no"/>  
+    </ant>
+  </target>
+  
+  <target name="pdf.technicalContent" depends="integrate" description="DITA 1.3 Spec PDF Technical Content">
+    <ant antfile="${dita.dir}${file.separator}build.xml" target="init">
+      <property name="args.input" value="${technicalContent.map}"/>
+      <property name="output.dir" value="${out.dir}${file.separator}technicalContent${file.separator}pdf"/>
+      <property name="args.logdir" value="${out.dir}${file.separator}technicalContent${file.separator}pdf"/>
+      <property name="args.filter" value="${specification.dir}\resources\DITA1.3-spec-technicalContent.ditaval"/>
+      <property name="transtype"       value="pdf_oasis"/>
+      <property name="clean.temp"      value="no"/>
+      <property name="pdf.formatter"   value="ah"/>
+      <property name="axf.path" value="${ah.dir}"/>
+      <property name="args.rellinks" value="nofamily"/>
+      <property name="retain.topic.fo" value="yes"/>
+      <property name="args.draft" value="no"/>  
+    </ant>
+  </target>
+  
+  <target name="pdf.learningTraining" depends="integrate" description="DITA 1.3 Spec PDF Learning and Training">
+    <ant antfile="${dita.dir}${file.separator}build.xml" target="init">
+      <property name="args.input" value="${learningTraining.map}"/>
+      <property name="output.dir" value="${out.dir}${file.separator}learningTraining${file.separator}pdf"/>
+      <property name="args.logdir" value="${out.dir}${file.separator}learningTraining${file.separator}pdf"/>
+      <property name="args.filter" value="${specification.dir}\resources\DITA1.3-spec-learningTraining.ditaval"/>
+      <property name="transtype"       value="pdf_oasis"/>
+      <property name="clean.temp"      value="no"/>
+      <property name="pdf.formatter"   value="ah"/>
+      <property name="axf.path" value="${ah.dir}"/>
+      <property name="args.rellinks" value="nofamily"/>
+      <property name="retain.topic.fo" value="yes"/>
+      <property name="args.draft" value="no"/>  
+    </ant>
+  </target>
+  
+  <!-- XHTML ZIP targets -->
+  
+  <target name="xhtml-zip.overview" depends="integrate">
+    <ant antfile="${dita.dir}${file.separator}build.xml" target="init">
+      <property name="args.input" value="${overview.map}"/>
+      <property name="output.dir" value="${out.dir}${file.separator}overview${file.separator}xhtml-zip"/>
+      <property name="args.logdir" value="${out.dir}${file.separator}overview${file.separator}xhtml-zip"/>
+      <property name="args.filter" value="${specification.dir}\resources\DITA1.3-spec-overview.ditaval"/>
+      <property name="transtype" value="xhtml_oasis"/>
+      <property name="clean.temp" value="no"/>
+      <property name="args.css" value="oasis.css"/>
+      <property name="args.cssroot" value="plugins${file.separator}org.oasis.specification.xhtml${file.separator}resources"/>
+      <property name="args.copycss" value="yes"/>
+      <property name="args.draft" value="no"/> 
+      <property name="args.oasis.specification.zip" value="yes"/>
+    </ant>
+  </target>
+  
+  <target name="xhtml-zip.base" depends="integrate">
+    <ant antfile="${dita.dir}${file.separator}build.xml" target="init">
+      <property name="args.input" value="${base.map}"/>
+      <property name="output.dir" value="${out.dir}${file.separator}base${file.separator}xhtml-zip"/>
+      <property name="args.logdir" value="${out.dir}${file.separator}base${file.separator}xhtml-zip"/>
+      <property name="args.filter" value="${specification.dir}\resources\DITA1.3-spec-base.ditaval"/>
+      <property name="transtype" value="xhtml_oasis"/>
+      <property name="clean.temp" value="no"/>
+      <property name="args.css.file" value="oasis.css"/>
+      <property name="args.cssroot" value="plugins${file.separator}org.oasis.specification.xhtml${file.separator}resources"/>
+      <property name="args.copycss" value="yes"/>
+      <property name="args.draft" value="no"/>  
+      <property name="args.oasis.specification.zip" value="yes"/>
+    </ant>
+  </target>
+
+  <target name="xhtml-zip.technicalContent" depends="integrate">
+    <ant antfile="${dita.dir}${file.separator}build.xml" target="init">
+      <property name="args.input" value="${technicalContent.map}"/>
+      <property name="output.dir" value="${out.dir}${file.separator}technicalContent${file.separator}xhtml-zip"/>
+      <property name="args.logdir" value="${out.dir}${file.separator}technicalContent${file.separator}xhtml-zip"/>
+      <property name="args.filter" value="${specification.dir}\resources\DITA1.3-spec-technicalContent.ditaval"/>
+      <property name="transtype" value="xhtml_oasis"/>
+      <property name="clean.temp" value="no"/>
+      <property name="args.css.file" value="oasis.css"/>
+      <property name="args.cssroot" value="plugins${file.separator}org.oasis.specification.xhtml${file.separator}resources"/>
+      <property name="args.copycss" value="yes"/> 
+      <property name="args.draft" value="no"/>  
+      <property name="args.oasis.specification.zip" value="yes"/>
+    </ant>
+  </target>
+
+  <target name="xhtml-zip.learningTraining" depends="integrate">
+    <ant antfile="${dita.dir}${file.separator}build.xml" target="init">
+      <property name="args.input" value="${learningTraining.map}"/>
+      <property name="output.dir" value="${out.dir}${file.separator}learningTraining${file.separator}xhtml-zip"/>
+      <property name="args.logdir" value="${out.dir}${file.separator}learningTraining${file.separator}xhtml-zip"/>
+      <property name="args.filter" value="${specification.dir}\resources\DITA1.3-spec-learningTraining.ditaval"/>
+      <property name="transtype" value="xhtml_oasis"/>
+      <property name="clean.temp" value="no"/>
+      <property name="args.css.file" value="oasis.css"/>
+      <property name="args.cssroot" value="plugins${file.separator}org.oasis.specification.xhtml${file.separator}resources"/>
+      <property name="args.copycss" value="yes"/> 
+      <property name="args.draft" value="no"/>  
+      <property name="args.oasis.specification.zip" value="yes"/>
+    </ant>
+  </target>
+  
+  <target name="deploy-toolkit-plugins"
+    description="Deploy plugins to local DITA Open Toolkit">
+    <delete failonerror="true" includeemptydirs="true">
+      <fileset dir="${plugin-deploy_target}" 
+        includes="org.oasis.specification.*/**">
+      </fileset>
+    </delete>
+    <mkdir dir="${plugin-deploy_target}"/>
+    <copy todir="${plugin-deploy_target}">
+      <fileset dir="${specification.dir}/../build">
+        <include name="org.oasis.*/**"/>
+      </fileset>
+    </copy>
+    <!-- Integrate the deployed plugins: -->
+    <ant antfile="${dita.dir}/integrator.xml" />    
+  </target>
+  
+
+</project>

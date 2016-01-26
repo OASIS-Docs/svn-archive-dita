@@ -1,0 +1,116 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--Arbortext, Inc., 1988-2006, v.4002-->
+<!DOCTYPE reference PUBLIC "-//OASIS//DTD DITA Reference//EN"
+ "reference.dtd">
+<reference id="bitFieldPropset" xml:lang="en-us">
+ <title>bitFieldPropset</title>
+ <shortdesc>The &lt;<keyword>bitFieldPropset</keyword>&gt; element contains the basic set of register bit field properties.</shortdesc>
+<prolog><metadata>
+ <keywords><indexterm>bitFieldPropset</indexterm><indexterm>bitField elements<indexterm>bitFieldPropset</indexterm></indexterm>
+</keywords>
+</metadata></prolog>
+<refbody>
+ <section>
+  <title>Determining Field Position</title>
+  <p>Some businesses will provide absolute bit numbers. Others will prefer to provide a width and offest to determine bit position. The data model allows for either or both methods to be used. Providing both constitutes a duplication of purpose and is discouraged, however it may be necessary for data sharing across different companies.</p>
+ </section>
+ <section><title>Determining Field Access</title>
+ <p>The data model provides for register access and bitfield access. In general, the register access will reflect the the access of the least accessible field. For instance, a register may contain a read-write field and a read-only field. In this case, the register access will be read-write. However, it is necessary to specify the access of each field, especially when the accesses of the fields are different.</p>
+  <p>The register access can be implied from the access of it's fields, but the register access element is provided for those users that wish to specify it.</p>
+ </section>
+ <section>
+  <title>Determining Field Reset</title>
+  <p>The data model provides for register reset and bitfield reset. The register reset value is assumed to be in hexadecimal. If this is not sufficient to describe the effects of reset on a field, the bitfield reset values can be supplied to overwrite the generic register reset value. This may be useful when indicating that reset of a particular field is contingent upon other events.</p>
+ </section>
+<example><title>Example</title>
+ <codeblock>
+  &lt;bitFieldProperties>
+     &lt;bitFieldPropset>
+        &lt;bitWidth>1&lt;/bitWidth>
+        &lt;bitOffset>7&lt;/bitOffset>
+        &lt;bitFieldAccess>URZ&lt;/bitFieldAccess>
+        &lt;bitFieldRadix>binary&lt;/bitFieldRadix>
+        &lt;bitFieldReset>
+            &lt;bitFieldResetValue>0&lt;/bitFieldResetValue>
+            &lt;bitFieldResetTrig>System Reset
+            &lt;/bitFieldResetTrig>
+        &lt;/bitFieldReset>
+     &lt;/bitFieldPropset>
+  &lt;/bitFieldProperties>
+  </codeblock>
+  </example>
+<section>
+ <title>Contains</title>
+ <simpletable relcolwidth="6* 19*" keycol="1">
+  <sthead>
+   <stentry>Doctype</stentry>
+   <stentry>Content model</stentry>
+  </sthead>
+  <strow>
+   <stentry>sidsc-component</stentry>
+   <stentry><xref href="bitNumbers.dita">bitNumbers</xref> (zero or one)</stentry>
+  </strow>
+  <strow>
+   <stentry>sidsc-component</stentry>
+   <stentry><xref href="bitWidth.dita">bitWidth</xref> (one), then <xref href="bitOffset.dita">bitOffset</xref> (one)</stentry>
+  </strow>
+  <strow>
+   <stentry>sidsc-component</stentry>
+   <stentry><xref href="bitFieldAccess.dita">bitFieldAccess</xref> (zero or one)</stentry>
+  </strow>
+  <strow>
+   <stentry>sidsc-component</stentry>
+   <stentry><xref href="bitFieldRadix.dita">bitFieldRadix</xref> (zero or one)</stentry>
+  </strow>
+  <strow>
+   <stentry>sidsc-component</stentry>
+   <stentry><xref href="bitFieldReset.dita">bitFieldReset</xref> (one or more)</stentry>
+  </strow>
+  </simpletable>
+</section>
+<section>
+ <title>Contained by</title>
+ <simpletable relcolwidth="6* 19*" keycol="1">
+  <sthead>
+   <stentry>Doctype</stentry>
+   <stentry>Parents</stentry>
+  </sthead>
+  <strow>
+   <stentry>sidsc-component</stentry>
+   <stentry>
+    <xref href="bitFieldProperties.dita">bitFieldProperties</xref>
+   </stentry>
+  </strow>
+ </simpletable>
+</section>
+ <section>
+  <title>Inheritance:</title>
+  <p>- topic/strow dataTableDomain/dataRow sidsc-bitField/bitFieldPropset </p>
+ </section>
+<section id="attrs"><title>Attributes</title> <simpletable id="bitFieldPropset_attr"
+relcolwidth="2* 3* 1* 1* 1*">
+<sthead>
+<stentry>Name</stentry>
+<stentry>Description</stentry>
+<stentry>Data Type</stentry>
+<stentry>Default Value</stentry>
+<stentry>Required?</stentry>
+</sthead>
+<strow conref="../common/commonLRdefs.dita#commonLRdefs/id-atts">
+<stentry></stentry>
+<stentry></stentry>
+<stentry></stentry>
+<stentry></stentry>
+<stentry></stentry>
+</strow>
+<strow conref="../common/commonLRdefs.dita#commonLRdefs/localization-atts">
+<stentry></stentry>
+<stentry></stentry>
+<stentry></stentry>
+<stentry></stentry>
+<stentry></stentry>
+</strow>
+<strow conref="../common/commonLRdefs.dita#commonLRdefs/classandout"><stentry/><stentry/><stentry/><stentry/><stentry/></strow>
+</simpletable> </section>
+</refbody>
+</reference>

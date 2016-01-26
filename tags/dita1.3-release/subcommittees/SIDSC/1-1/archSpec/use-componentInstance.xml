@@ -1,0 +1,95 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE topic PUBLIC "-//OASIS//DTD DITA Topic//EN" "topic.dtd">
+<topic id="new-topic">
+    <title>Effects of instance parameters</title>
+    <body>
+        <p>The &lt;instanceParameters> element provides a mechanism to indicate that a component is
+            implemented on a device more than one time. Any component can use instanceParameters;
+            however, the functionality of instanceParameters assumes that the component is
+            implemented identically. </p>
+        <section><title>About the instanceParameters element
+            structure</title>&lt;instanceParameters> contains the following children:<ul
+                id="ul_92490e3b-37f7-4e86-b855-861d7f039c32">
+                <li>&lt;instancesNumber> -- the integer, decimal number of instances of the
+                    component</li>
+                <li>&lt;instanceOffsets> -- a comma-separated sequence of hexadecimal values that
+                    indicate the offset location of the component instance, relative to the
+                    component unitAddress. Processing should determine whether the number of strings
+                    in instanceOffsets is equal to the numeric value of instancesNumber. If
+                    instancesNumber is one more than the number of strings in instanceOffsets,
+                    processing should assume that the first instance offset is "0". If
+                    instancesNumber is two or more than the number of strings in instanceOffsets, an
+                    error condition must result. If the number of strings in instanceOffsets is
+                    greater than the value of instanceNumber, an error condition must result. </li>
+                <li>&lt;unitQualifier> -- a comma-separated sequence of strings that indicate how
+                    the generic component name should be modified (or "qualified") when it is
+                    repeated. The unitQualifier strings are applied in the components in the order
+                    that they appear. Processing should determine whether the number of strings in
+                    unitQualifier is equal to the integer value of dimensionValue. If the
+                    dimensionValue is one greater than the number of unitQualifier strings,
+                    processing should assume that the first dimensionValue is "0". If the
+                    dimensionValue is two or more greater than unitQualifier, an error condition
+                    must result. If the number of unitQualifier strings is greater than
+                    dimensionValue, an error condition should result.</li>
+                <li>&lt;namePattern> -- Determines the logic used to apply the unitQualifier. Legal
+                    values are "start", "end", or a decimal integer. If a decimal integer is used,
+                    the value indicates the number of characters (starting from the left) to count
+                    before inserting the value of unitQualifier. </li>
+            </ul></section>
+        <section>
+            <title>Example</title>
+            <p>Notice the following code. After the code is a description of the data meaning and an
+                example output.</p>
+            <codeblock>&lt;sidsc-component id="sidsc_SCI">
+  &lt;componentName>QSCI&lt;/componentName>
+  &lt;!-- information removed for simplicity -->
+    &lt;componentInstanceVariables>
+      &lt;componentData>
+        <b>&lt;instanceParameters>
+          &lt;instancesNumber>2&lt;/instancesNumber>
+          &lt;instanceOffsets>0,5&lt;/instanceOffsets>
+          &lt;unitQualifier>0,1&lt;/unitQualifier>
+          &lt;namePattern>end&lt;/namePattern>
+        &lt;/instanceParameters></b>
+      &lt;/componentData>
+    &lt;/componentInstanceVariables>
+  &lt;!-- information removed for simplicity -->
+  &lt;/componentBody>
+&lt;/sidsc-component></codeblock>
+            <p>This means that QSCI occurs 2 times. The effects of &lt;instannceParameters> are
+                shown in the following table.</p>
+            <simpletable>
+                <sthead>
+                    <stentry/>
+                    <stentry>Address calculation</stentry>
+                    <stentry>Name construction</stentry>
+                </sthead>
+                <strow>
+                    <stentry>First</stentry>
+                    <stentry>unitAddress (F1E0h) + instanceOffsets (0) = F1E0h</stentry>
+                    <stentry>QSCI + 0 = QSCI0</stentry>
+                </strow>
+                <strow>
+                    <stentry>Second</stentry>
+                    <stentry>unitAddress (F1E0h) + instanceOffsets (5) = F1E5h</stentry>
+                    <stentry>QSCI + 1 = QSCI1</stentry>
+                </strow>
+            </simpletable>
+            <p>The following image shows how the single instance of a component is used to create a
+                register summary. Notice that the pre-pended component name </p>
+        </section>
+        <image href="img/reg-summary-using-instanceParameters.png" placement="break"/>
+        <section>
+            <title>Combined behavior with register dimension</title>
+            <p>Component instanceParameters creates multiple, identical "virtual" components.
+                Calculations of component instances' addresses are done first. Then, the addresses
+                of registers are calculated from the resolved virtual components. If register
+                dimensions are used, those calculations are done to each "virtual" component based
+                on the resolved addresses.</p>
+            <p>Register name construction should not be affected by the use of instanceParameters.
+                The names and addresses of the virtual components should be resolved first. Then,
+                those resolved names are used to construct the fully resolved register name.</p>
+            <p> </p>
+        </section>
+    </body>
+</topic>

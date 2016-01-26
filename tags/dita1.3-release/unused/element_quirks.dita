@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE concept PUBLIC "-//OASIS//DTD DITA Concept//EN" "concept.dtd">
+<concept id="concept_dita_quirks">
+ <title>Quirks and traits of the DITA specialization architecture</title>
+ <shortdesc>Because DITA is an extensible content architecture, its content models sometimes exhibit
+  quirky behavior. </shortdesc>
+ <conbody>
+  <!--<p>The "topic" topic type is designed to generally represent nearly all the common types of discourse used by authors for various needs. This design goal means that a basic DITA topic can represent nearly any commonly observed content structure, and with the fewest possible elements. As a result, the DITA topic and some specializations may manifest some behaviors worth knowing about.</p>-->
+  <p>The <xmlelement>topic</xmlelement> document type was designed to be extremely general, in order
+   to support a wide variety of current and future specialization. For example, in the base topic,
+   paragraphs allow lists as content. In practice, some organizations might have authoring
+   guidelines that eschew lists in paragraphs, while others might require a special paragraph that
+   binds introductory content with specialized lists in order to handle both by containment in
+   processing. The topic archetype supports both use cases through the use of more specialized
+   content models that support the data model and business rules for each organization.</p>
+  <p>Whenever a new element type is specialized from an existing element type, it needs to be
+   inserted into the content model in a controlled way so that it is valid in its new contexts. This
+   is done by a step in the specialization design pattern called <term>vocabulary
+    substitution</term>. A new <xmlelement>specialpara</xmlelement> element only appears in the same
+   contexts as the <xmlelement>p</xmlelement> element type from which is was derived. Specialized
+   property attributes are likewise cloned into the same attribute contexts as their base forms.</p>
+  <p>Specialization thus can cause an expansion of the number of element types. This can be managed
+   by limiting the declared content models of specialized elements or be using constraints to make
+   the original element now longer availabe. </p>
+  <p>Some elements in the DITA base, for example, <xmlelement>figgroup</xmlelement> and
+    <xmlelement>div</xmlelement>, are intended primarily  to enable future specializations or serve
+   as a grouping structure. They are not intended to  be part of common discourse.</p>
+  <p>Rigorous identification of archetypes also leads to a reduction of tags. For example, most
+   inline phrases are basically one of a few fundamental types:</p>
+  <ul>
+   <li>Keywords and terms that are not nestable (because they are atomic types of text).</li>
+   <li>General text phrases that are nestable.</li>
+  </ul>
+  <p>The more semantically significant derivations of these basic types have been moved into
+   optional modules. The result is that the base topic document type without domains has fewer body
+   elements than HTML. Remaining phrase level elements such as <xmlelement>tm</xmlelement>,
+    <xmlelement>state</xmlelement>, and <xmlelement>data</xmlelement> are phrase types that have
+   more specific metadata and processing options.</p>
+ </conbody>
+</concept>

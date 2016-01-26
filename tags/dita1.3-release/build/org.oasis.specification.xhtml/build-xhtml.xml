@@ -1,0 +1,126 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<project name="oasis_spec_formatting">
+
+  <target name="oasis_xhtml_init" depends="check-arg, oasis_init">
+
+    <condition property="args.oasis.footerlinks" value="local">
+      <and>
+        <isset property="args.oasis.specification.zip"/>
+        <equals arg1="yes" arg2="${args.oasis.specification.zip}" casesensitive="no"/>
+      </and>
+    </condition>
+    <condition property="args.oasis.footerlinks" value="local">
+      <equals arg1="htmlhelp_oasis" arg2="${transtype}" casesensitive="yes"/>
+    </condition>
+    <condition property="args.oasis.footerlinks" value="online">
+      <not>
+        <isset property="args.oasis.footerlinks"/>
+      </not>
+    </condition>
+    <condition property="args.oasis.createzip" value="yes">
+      <and>
+        <isset property="args.oasis.specification.zip"/>
+        <equals arg1="yes" arg2="${args.oasis.specification.zip}" casesensitive="no"/>
+      </and>
+    </condition>
+
+    <condition property="args.oasis.xhtml.output.dir" value="${output.dir}">
+      <isset property="output.dir"/>
+    </condition>
+
+    <property name="oasis.xhtml.plugin.location"
+      value="${dita.dir}${file.separator}plugins${file.separator}org.oasis.specification.xhtml${file.separator}"/>
+
+    <property name="args.oasis.local.css"
+      value="${oasis.xhtml.plugin.location}resources${file.separator}oasis.css"/>
+    <condition property="args.css" value="${args.oasis.local.css}">
+      <not>
+        <isset property="args.css"/>
+      </not>
+    </condition>
+
+    <!-- Tagsmiths: args.outext was not defaulting to .html for some reason. -01nov13 -->
+    <condition property="args.outext" value=".html">
+      <not>
+        <isset property="args.outext"/>
+      </not>
+    </condition>
+
+    <!-- Tagsmiths: Changed ${out.ext} to  ${args.outext} -01nov13 -->
+    <condition property="args.oasis.coverpage.source" value="oasis_cover${args.outext}">
+      <not>
+        <isset property="args.oasis.coverpage.source"/>
+      </not>
+    </condition>
+
+    <!-- Tagsmiths: Added this. -01nov13-->
+    <condition property="args.oasis.notices.source" value="oasis_notices${args.outext}">
+      <not>
+        <isset property="args.oasis.notices.source"/>
+      </not>
+    </condition>
+
+    </target>
+
+  <!-- Mimic normal XHTML processing, but add in the cover page and adjust maplink -->
+  <!-- Tagsmiths: Added delete_frontmatter_topics. 01nov13 -->
+  <target name="dita2xhtml_oasis"
+    depends="build-init, oasis_xhtml_init, preprocess_oasis, dita.map.xhtml, 
+                   copy-css, generate-xhtml-footer, dita.topics.xhtml, dita.inner.topics.xhtml,
+                   dita.outer.topics.xhtml, build_oasis_xhtml_coverpage, delete_frontmatter_topics, zip_oasis_output">
+    <copy file="${args.oasis.local.css}" todir="${args.oasis.xhtml.output.dir}"/>
+    <delete file="${output.dir}${file.separator}dita.list"/>
+    <delete file="${output.dir}${file.separator}dita.xml.properties"/>
+    <delete file="${output.dir}${file.separator}index.html"/>
+  </target>
+
+  <target name="zip_oasis_output" if="args.oasis.createzip">
+    <property name="args.oasis.xhtmlzip.filename" value="${outputFile.base}-html.zip"/>
+    <delete file="${args.oasis.xhtml.output.dir}${file.separator}${args.oasis.xhtmlzip.filename}"
+      failonerror="false"/>
+    <zip destfile="${args.oasis.xhtml.output.dir}${file.separator}${args.oasis.xhtmlzip.filename}"
+      basedir="${args.oasis.xhtml.output.dir}"
+      excludes="dita.list, dita.xml.properties, index.html, *.log"/>
+  </target>
+
+  <target name="build_oasis_xhtml_coverpage">
+    <xslt processor="trax" basedir="${dita.temp.dir}"
+      in="${dita.temp.dir}${file.separator}${user.input.file}"
+      out="${args.oasis.xhtml.output.dir}${file.separator}${outputFile.base}${args.outext}"
+      classpathref="dost.class.path"
+      style="${oasis.xhtml.plugin.location}xsl${file.separator}oasis_coverpage.xsl">
+      <excludesfile name="${dita.temp.dir}${file.separator}${resourceonlyfile}"
+        if="resourceonlyfile"/>
+      <!-- Tagsmiths: Eliminated DITAEXT parameter. Now using XSLT 2.0 replace() function to capture basename. -04oct13-->
+      <param name="OUTEXT" expression="${out.ext}" if="out.ext"/>
+      <param name="FORMAT" expression="xhtml"/>
+      <param name="FOOTER" expression="${args.ftr}"/>
+    </xslt>
+  </target>
+
+  <!-- Tagsmiths: Added this target to get rid of frontmatter topics. This needs to occur before
+    target zip_oasis_output gets invoked. -01nov13 -->
+  <target name="delete_frontmatter_topics">
+    <delete file="${args.oasis.xhtml.output.dir}${file.separator}${args.oasis.coverpage.source}"/>
+    <delete file="${args.oasis.xhtml.output.dir}${file.separator}${args.oasis.notices.source}"/>
+  </target>
+
+  <target name="generate-xhtml-footer" unless="args.ftr">
+    <!-- Must use a URL for args.ftr, which is referenced later. Must use a relative path as
+         the output directory below. -->
+    <property name="oasis.generated.ftr"
+      value="${dita.temp.dir}${file.separator}generated-spec-ftr.xml"/>
+    <makeurl file="${dita.temp.dir}${file.separator}generated-spec-ftr.xml" property="args.ftr"
+      validate="no"/>
+    <echo>Footer is creating links to: ${args.oasis.footerlinks}</echo>
+    <xslt processor="trax" basedir="${dita.temp.dir}"
+      in="${dita.temp.dir}${file.separator}${user.input.file}" out="${oasis.generated.ftr}"
+      classpathref="dost.class.path"
+      style="${oasis.xhtml.plugin.location}xsl${file.separator}oasis_footer.xsl">
+      <param name="COVERPAGE" expression="${outputFile.base}${args.outext}"/>
+      <param name="LINKS" expression="${args.oasis.footerlinks}"/>
+      <param name="outputfilebasename" expression="${outputFile.base}"/>
+    </xslt>
+  </target>
+
+</project>

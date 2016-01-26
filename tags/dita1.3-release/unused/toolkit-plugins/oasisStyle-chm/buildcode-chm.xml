@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project name="oasis_spec_formatting">
+
+  <!-- Mimic normal HTML Help processing, but add in the cover page and adjust maplink -->
+  <target name="dita2htmlhelp_oasis"
+          unless="noMap"
+      depends="build-init, oasis_init_chm, preprocess_oasis, copy-css, 
+                   dita.topics.html, dita.inner.topics.html, dita.outer.topics.html, 
+                   build_oasis_coverpage">
+      <antcall target="dita.map.htmlhelp_oasis"></antcall>
+      <copy file="${oasis-local-css}" todir="${dita.map.output.dir}"/>
+      <copy file="${oasisStyle-plugin-location}resources${file.separator}DITA1.2-spec-chm-readme.txt" todir="${dita.map.output.dir}"/>
+      <antcall target="compile.HTML.Help"></antcall>
+      <zip destfile="${dita.map.output.dir}${file.separator}${chm-zip-filename}">
+        <zipfileset dir="${dita.map.output.dir}" includes="DITA1.2-spec-chm-readme.txt"/>
+        <zipfileset dir="${dita.map.output.dir}" includes="${dita.map.filename.root}.chm"/>
+      </zip>
+  </target>
+
+  <target name="oasis_init_chm" depends="check-arg, oasis_init">
+    <property name="chm-zip-filename" value="${dita.map.filename.root}-chm.zip"/>
+  </target>
+
+  <target name="dita.map.htmlhelp_oasis"
+      depends="dita.map.htmlhelp.init, dita.map.htmlhelp.hhp_oasis, dita.map.htmlhelp.hhc, dita.map.htmlhelp.hhk, dita.out.map.htmlhelp.hhp_oasis, dita.out.map.htmlhelp.hhc, dita.out.map.htmlhelp.hhk">
+  </target>
+
+  <target name="dita.map.htmlhelp.hhp_oasis"
+          depends="dita.map.htmlhelp.init" if="old.transform"
+          description="Build HTMLHelp HHP file">
+      <xslt processor="trax"
+            basedir="${dita.temp.dir}"
+            destdir="${output.dir}"
+            includesfile="${dita.temp.dir}${file.separator}${user.input.file.listfile}"
+            extension=".hhp"
+            classpathref="dost.class.path"
+            style="${oasisStyle-plugin-location}xsl${file.separator}map2hhp_oasis.xsl">
+          <excludesfile name="${dita.temp.dir}${file.separator}${resourceonlyfile}" if="resourceonlyfile"/>
+          <param name="OASIS-COVERPAGE" expression="${oasis.coverpage.filename}" />
+          <param name="DITAEXT" expression="${dita.ext}" if="dita.ext" />
+          <param name="OUTEXT" expression="${out.ext}" if="out.ext" />
+          <param name="HHCNAME" expression="${dita.map.filename.root}.hhc" />
+          <param name="INCLUDEFILE"
+                 expression="${args.htmlhelp.includefile}"
+                 if="args.htmlhelp.includefile" />
+      </xslt>
+  </target>
+
+  <target name="dita.out.map.htmlhelp.hhp_oasis"
+      depends="dita.map.htmlhelp.init" if="inner.transform"
+      description="Build HTMLHelp HHP file">
+      <xslt processor="trax"
+          basedir="${dita.temp.dir}"
+          destdir="${output.dir}"
+          includesfile="${dita.temp.dir}${file.separator}${user.input.file.listfile}"
+          classpathref="dost.class.path"
+          style="${oasisStyle-plugin-location}xsl${file.separator}map2hhp_oasis.xsl">
+          <excludesfile name="${dita.temp.dir}${file.separator}${resourceonlyfile}" if="resourceonlyfile"/>
+          <param name="OASIS-COVERPAGE" expression="${oasis.coverpage.filename}" />
+          <param name="DITAEXT" expression="${dita.ext}" if="dita.ext" />
+          <param name="OUTEXT" expression="${out.ext}" if="out.ext" />
+          <param name="HHCNAME" expression="${dita.map.filename.root}.hhc" />
+          <param name="INCLUDEFILE"
+              expression="${args.htmlhelp.includefile}"
+              if="args.htmlhelp.includefile" />
+          <mapper type="glob" from="${user.input.file}" to="${dita.map.filename.root}.hhp"/>
+      </xslt>
+  </target>
+
+</project>
