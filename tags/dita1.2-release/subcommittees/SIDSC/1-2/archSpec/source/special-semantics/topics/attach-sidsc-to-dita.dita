@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE topic PUBLIC "-//OASIS//DTD DITA Topic//EN" "topic.dtd">
+<topic id="attach-sidsc-to-dita" xmlns:ditaarch="http://dita.oasis-open.org/architecture/2005/">
+  <title>Attaching SIDSC content to DITA content for processing</title>
+  <body>
+    <p>The SIDSC component file contains the content of the memory map and registers section of a
+      chapter documenting a component (also called a "block" on an SoC). In this discussion, the
+      component chapter is called a "block guide." You cannot generate the PDF or HTML output of the
+      SIDSC component file until it is linked to the block guide. It is a good practice to establish
+      this linkage early in the process of creating the component file so that you can see the
+      output when the style sheet is applied. This practice enables you to proof the file and
+      correct it as you go. </p>
+    <p>The SIDSC component file is linked into the block guide DITA map at the appropriate place for
+      the memory map and registers section to appear. It is linked by means of a specialized topic
+      reference called a <uicontrol>&lt;dil-reference&gt;</uicontrol> element. The
+        <i>outputclass</i> attribute value on this element takes one of two possible values
+      depending on whether you want a detailed register summary presentation or a high-level memory
+      map presentation at the beginning of the section. The register summary presentation includes
+      details of the register down to the bit level. The memory map presentation gives a much more
+      generalized view of the registers, and this format is recommended when there are registers of
+      differing widths.</p>
+    <p>For comparison of these two presentation formats, the following two figures show the
+      registers section of the block guide for the Programmable Interval Timer (PIT) opening first
+      with a register summary format and then with a memory map format. This decision has nothing to
+      do with the individual register figures in the main body of the section, only with the format
+      of the summary that opens the section.<fig>
+        <title>PIT Register Summary Presentation</title>
+        <image placement="break" href="../images/pit-register-summary.png"/>
+      </fig></p>
+    <fig>
+      <title>PIT Memory Map Presentation</title>
+      <image height="180px" width="440px" placement="break" href="../images/pit-memory-map.png"/>
+    </fig>
+    <p>It is necessary to put the <uicontrol>&lt;dil-reference&gt;</uicontrol> information into the
+      DITA map using a text editor. </p>
+    <p>Following is an example using the <i>outputclass</i> attribute value for a register summary
+      presentation. Notice that the <uicontrol>&lt;dil-reference&gt;</uicontrol> is enclosed in a
+        <uicontrol>&lt;topichead&gt;</uicontrol> element with a <i>navtitle</i> attribute value that
+      supplies the title of the section in the
+      document.<codeblock>&lt;topichead navtitle="Memory Map and Registers"&gt;
+    &lt;dil-reference href="dil/PIT.xml" outputclass="register-section"&gt;
+    &lt;/dil-reference&gt;
+&lt;/topichead&gt;</codeblock></p>
+    <p>Of course, the <codeph>href</codeph> here assumes the sidsc-component file is in a
+        <codeph>dil</codeph> directory at the same level as the map file. Modify the
+        <codeph>href</codeph> path as needed for your specific case.</p>
+    <p>If your CMS expects the <uicontrol>&lt;dil-reference&gt;</uicontrol> to be "empty," simply
+      changing the <uicontrol>&lt;dil-reference&gt;</uicontrol> as follows corrects the
+      problem:<codeblock>&lt;topichead navtitle="Memory Map and Registers"&gt;&lt;dil-reference href="dil/PIT.xml" outputclass="register-section"/&gt;&lt;/topichead&gt;</codeblock></p>
+    <p>Following is an example using the <i>outputclass</i> attribute value for a memory map
+      presentation:<codeblock>&lt;topichead navtitle="Memory Map and Registers"&gt;
+    &lt;dil-reference href="dil/PIT.xml" outputclass="register-section-mmap"&gt;
+    &lt;/dil-reference&gt;
+&lt;/topichead&gt;</codeblock></p>
+  </body>
+</topic>

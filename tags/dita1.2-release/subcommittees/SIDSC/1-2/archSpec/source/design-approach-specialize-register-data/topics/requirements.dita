@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE topic PUBLIC "-//OASIS//DTD DITA Topic//EN" "topic.dtd">
+<topic id="new-topic" xmlns:ditaarch="http://dita.oasis-open.org/architecture/2005/">
+  <title>Requirements of the register data model</title>
+  <body>
+    <p>While  determining how the register data model can be used, the SIDSC considered several scope options. Would the specialization be used only for presenting register data effectively in documentation, or should its scope be expanded to include other purposes, such as generating component design artifacts. These considerations led to the two key requirements of  the register data model:<ul>
+        <li>Support component reuse</li>
+        <li>Align with existing register data models</li>
+      </ul></p>
+    <section>
+      <title>Support component reuse</title>
+      <p>In the semiconductor industry, standard components are created and often integrated into
+                more than one integrated circuit device. Typical semiconductor documentation
+                strategies attempt to reuse the component documentation (block guide) in many reference manuals for  many different devices and possibly device families. </p>
+      <p>For example, a reference manual map that represents a  device reference manual typically  includes 
+                the   block guide maps  for several
+                components. A different reference manual book map might reference one or more of
+                the same component block guide maps.</p>
+      <p>This kind of reuse is needed because semiconductor
+                companies are held to strict quality requirements, and the  ability to align the
+                actual component and its documentation reduces the opportunity for defect. Therefore, if
+                there is a 1:1 correlation between a component and its documentation, the reuse
+                requirement of the component becomes a reuse requirement of  the documentation.</p>
+      <p>This is a challenging requirement for documentation because components are typically
+                configurable. That is, a component is designed to support a range of functionality so that  it can be reused for a common purpose in devices of varying price, size,
+                performance, and even core architectures. Information designers use  conditional processing  to make
+                the documentation output reflect the component functionality that is appropriate for
+                the device-specific configuration of each component.</p>
+    </section>
+    <section>
+      <title>Align with existing register data models</title>
+      <p>For companies that use other industry-standard data models,   alignment with these models is crucial. How alignment is achieved is up to the company, but rich
+                semantics should make it possible to transform SIDSC register data to and/or from
+                other standards. In a more mature information strategy, SIDSC provides a way to
+                author and manage documentation-specific information independently of data-centric
+                information. Then, the company's information strategy provides a way to aggregate
+                the independently-developed content into a complete informational representation of
+                the component. Of course, this "distributed information architecture" is beyond the
+                scope of DITA 1.2, but the SIDSC supports the semantics if a company desires to support
+                the supplemental processing.</p>
+      <p>Here are some example use cases for alignment between the SIDSC register model and a popular register
+                model, called "IP-XACT":</p>
+      <ul>
+        <li>
+          <p>
+                        <b>Generate SIDSC from IP-XACT</b>
+                    </p>
+          <p>Companies that create IP-XACT as a natural output of working in an
+                        engineering design automation (EDA) enviroment may have IP-XACT available
+                        before documentation begins. Assuming the IP-XACT contains a significant
+                        amount of information required by SIDSC to present the data appropriately,
+                        the company may decide to generate SIDSC from IP-XACT. Then  information
+                        developers can "flesh out" the data framework with documentation support.
+                        When IP-XACT is updated, processing can attempt to preserve SIDSC
+                        content.</p>
+        </li>
+        <li>
+          <p>
+                        <b>Generate IP-XACT from SIDSC</b>
+                    </p>
+          <p>If IP-XACT is not generated from an EDA environment, but it is required, a
+                        company can  make  SIDSC creation the method for
+                        information developers to capture register data. In desktop publishing
+                        environments, information developers already perform this task; however, if
+                        SIDSC is used as the original content creation mechanism, it will not only fully
+                        satisfy the information development requirements but also  provide enough data to
+                        produce IP-XACT (and other design artifacts that are typically generated
+                        from IP-XACT or hardware description languages).</p>
+        </li>
+        <li>
+          <p>
+                        <b>Develop a distributed information architecture strategy</b>
+                    </p>
+          <p>For companies with  a reasonable process for creating IP-XACT who want 
+                        technical documentation to be developed independently, SIDSC provides the
+                        requisite semantics. Future releases of DITA may enable this strategy more effectively,
+                        but as of DITA 1.2, the responsibility of integrating distributed data
+                        models belongs to the company's information strategy developers.</p>
+        </li>
+      </ul>
+    </section>
+  </body>
+</topic>

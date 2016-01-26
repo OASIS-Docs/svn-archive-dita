@@ -1,0 +1,147 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE topic PUBLIC "-//OASIS//DTD DITA Topic//EN" "topic.dtd">
+<topic id="design-atts" xmlns:ditaarch="http://dita.oasis-open.org/architecture/2005/">
+  <title>SIDSC Design attributes</title>
+  <body>
+    <p>This topic describes the attributes available to elements in an SIDSC Design map.</p>
+    <section>
+      <title>IP Data (ip-data) attributes</title>
+      <p>Two SIDSC Design elements, &lt;sidsc-design/&gt; and &lt;component-ref/&gt;, allow
+        attributes that correspond to the &lt;ip-data/&gt; elements found in the SIDSC component
+        files. The following table describes these attributes.<simpletable frame="all">
+          <sthead>
+            <stentry>Name</stentry>
+            <stentry>Use</stentry>
+            <stentry>Required?</stentry>
+          </sthead>
+          <strow>
+            <stentry>ip-name</stentry>
+            <stentry>Name of IP. When an IP cataloging system is available, the IP catalog name is
+              preferred. <i>ip-name</i> can be used for matching &lt;component-ref&gt; elements with
+              components, so it is important that this information be reliable and reasonably
+              distinct. When used on the &lt;sidsc-design/&gt; element, <i>ip-name</i> refers to the
+              name of the integrated device. When used on the &lt;component-ref/&gt; element, the
+              value of <i>ip-name</i> should match the value of the &lt;ip-name/&gt; element in the
+              corresponding component. </stentry>
+            <stentry conref="conref.dita#ipdata-rules"/>
+          </strow>
+          <strow>
+            <stentry>ip-version</stentry>
+            <stentry>Version of IP. When an IP cataloging system is available, the IP catalog
+              version is preferred. <i>ip-version</i> can be used for matching &lt;component-ref&gt;
+              elements with components, so it is important that this information be reliable and
+              reasonably distinct. When used on the &lt;sidsc-design/&gt; element, <i>ip-version</i>
+              refers to the name of the integrated device. When used on the &lt;component-ref/&gt;
+              element, the value of <i>ip-version</i> should match the value of the
+              &lt;ip-version/&gt; element in the corresponding component. </stentry>
+            <stentry conref="conref.dita#ipdata-rules"/>
+          </strow>
+          <strow>
+            <stentry>ip-uid</stentry>
+            <stentry>Unique identifier. When an IP cataloging system is available, the IP catalog
+              UID is preferred. <i>ip-uid </i>can be used for matching &lt;component-ref&gt;
+              elements with components, so it is important that this information be reliable and
+              reasonably distinct. When used on the &lt;sidsc-design/&gt; element, <i>ip-uid</i>
+              refers to the UID of the integrated device. When used on the &lt;component-ref/&gt;
+              element, the value of <i>ip-version</i> should match the value of the &lt;ip-uid/&gt;
+              element in the corresponding component. </stentry>
+            <stentry conref="conref.dita#ipdata-rules"/>
+          </strow>
+          <strow>
+            <stentry>ip-system-name</stentry>
+            <stentry>Name of the system that manages the <i>ip-uid</i>. When no system manages
+                <i>ip-uid</i>, some value must be provided in <i>ip-system-name</i> so that the
+              combination of <i>ip-uid</i> and <i>ip-system-name</i> can provide further assurance
+              of a unique constructed name token. <i>ip-uid</i>can be used for matching
+              &lt;component-ref&gt; elements with components, so it is important that this
+              information be reliable and reasonably distinct. When used on the
+              &lt;sidsc-design/&gt; element, <i>ip-system-name</i> refers to the UID of the
+              integrated device. When used on the &lt;component-ref/&gt; element, the value of
+                <i>ip-system-name</i> should match the value of the &lt;ip-system-name/&gt; element
+              in the corresponding component. </stentry>
+            <stentry conref="conref.dita#ipdata-rules"/>
+          </strow>
+          <strow>
+            <stentry>registerIncrement</stentry>
+            <stentry>This attribute allows users to pass an integer value as a multiplier to change
+              the pattern at which register addresses increment. If no value is supplied, the
+              default value of 1 is used and the resolved address of the register (component unit
+              address + address block base address + register offset). If a value greater than 1 is
+              provided, the resolved address of the register is multiplied by the registerIncrement
+              value. Currently, this attribute has no effect on &lt;sidsc-design/&gt; and must be
+              supplied on each &lt;component-ref/&gt; element. Future releases may allow
+              registerIncrement to be supplied globally (at the &lt;sidsc-design/&gt;
+              element).</stentry>
+            <stentry>No</stentry>
+          </strow>
+        </simpletable></p>
+    </section>
+    <section>
+      <title>SIDSC Design attributes</title>
+      <p>In addition to the common attributes, the SIDSC design map must have an ID attribute if
+        sub-elements of the structure are link targets.</p>
+    </section>
+    <section>
+      <title>Component reference attributes</title>
+      <p>Component reference elements have all common attributes and the following additional
+          attributes.<simpletable frame="all">
+          <sthead>
+            <stentry>Name</stentry>
+            <stentry>Use</stentry>
+            <stentry>Required?</stentry>
+          </sthead>
+          <strow>
+            <stentry>base-address</stentry>
+            <stentry>The base address of the component. If a component &lt;unitAddress/&gt; is
+              supplied in the component, the <i>base-address</i> attribute on the
+              &lt;component-ref/&gt; overrides the value in the component.</stentry>
+            <stentry>Yes</stentry>
+          </strow>
+          <strow>
+            <stentry>slot-number</stentry>
+            <stentry>If the component resides in a named memory range, that "slot" number can be
+              recorded in <i>slot-number</i>. When an "IPS" map is generated, the value in this
+              attribute appears in the "slot number" column for the corresponding component
+              row.</stentry>
+            <stentry>No</stentry>
+          </strow>
+          <strow>
+            <stentry>slot-range</stentry>
+            <stentry>If the component resides in a named memory range, that "slot" range can be
+              recorded in <i>slot-range</i>. When an "IPS" map is generated, the value in this
+              attribute appears in the "slot range" column for the corresponding component
+              row.</stentry>
+            <stentry>No</stentry>
+          </strow>
+          <strow>
+            <stentry>instancesNumber</stentry>
+            <stentry>Over-writes the &lt;instancesNumber/&gt; element value in the referenced
+              component. See <xref href="use-componentinstance.dita#instanceParameters"/> for a
+              description of all &lt;instanceParameters&gt; elements.</stentry>
+            <stentry>No</stentry>
+          </strow>
+          <strow>
+            <stentry>instanceOffsets</stentry>
+            <stentry>Over-writes the &lt;instanceOffsets/&gt; element value in the referenced
+              component. see <xref href="use-componentinstance.dita#instanceParameters"/> for a
+              description of all &lt;instanceParameters&gt; elements.</stentry>
+            <stentry>No</stentry>
+          </strow>
+          <strow>
+            <stentry>namePattern</stentry>
+            <stentry>Over-writes the &lt;namePattern/&gt; element value in the referenced component.
+              See <xref href="use-componentinstance.dita#instanceParameters"/> for a description of
+              all &lt;instanceParameters&gt; elements.</stentry>
+            <stentry>No</stentry>
+          </strow>
+          <strow>
+            <stentry>unitQualifier</stentry>
+            <stentry>Over-writes the &lt;unitQualifier/&gt; element value in the referenced
+              component. See <xref href="use-componentinstance.dita#instanceParameters"/> for a
+              description of all &lt;instanceParameters&gt; elements.</stentry>
+            <stentry>No</stentry>
+          </strow>
+        </simpletable></p>
+    </section>
+  </body>
+</topic>

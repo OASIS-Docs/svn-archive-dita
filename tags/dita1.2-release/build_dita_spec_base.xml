@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<project
+  name="dita.build.spec.pdf"
+	default="deploy-toolkit-plugins"
+  basedir=".">
+  <description>Base Ant script for building the various packagings of the DITA specification to PDF.</description>
+
+  <!-- Create the file .build.properties or build.properties in your home directory
+    and in it set the property dita-ot-dir to be wherever you have the Open Toolkit
+    installed.
+    
+    You can also use that file to override any other properties set here.
+  -->
+  
+
+  <property
+    file="${user.home}/.build.properties"/>
+  <property
+    file="${user.home}/build.properties"/>
+  <property
+    file="${basedir}/build.properties"/>
+
+  <property
+    environment="env"/>
+	
+	<property name="dita-ot-dir"
+	  location="C:\DITA-OT1.5-M25"/>
+	
+  <echo message="dita-ot-dir=${dita-ot-dir}"/>
+  
+  <property name="plugins.dir"
+	  location="${basedir}/toolkit-plugins"/>
+
+	<property name="plugin-deploy_target" location="${dita-ot-dir}/plugins"/>
+
+	 <property name="spec.fo.plugin.name"
+	    value="org.oasis.dita.oasisspec.fo"
+   />
+	
+	 <property name="spec.fo.plugin.dir"
+	    location="${plugin-deploy_target}/${spec.fo.plugin.name}"/>
+	
+   <property
+      name="draft"
+      value="true"/>
+ 
+  <!-- Toolkit build files: -->
+  <import
+    file="${dita-ot-dir}/build.xml"/>
+  
+	<import file="${dita-ot-dir}/integrator.xml"/>
+
+  <target name="deploy-toolkit-plugins" 
+    description="Deploy plugins to local DITA Open Toolkit">
+    <delete failonerror="true" includeemptydirs="true">
+      <fileset dir="${plugin-deploy_target}" includes="org.oasis.dita.*/**"/>
+    </delete>
+    <mkdir dir="${plugin-deploy_target}"/>
+    <copy todir="${plugin-deploy_target}">
+      <fileset dir="${plugins.dir}">
+        <include name="**/*"/>
+        <exclude name="**/CVS"/>
+      </fileset>
+    </copy>
+    <!-- Itegrate the deployed plugins: -->
+    <antcall target="integrate"/>
+
+  </target>
+
+
+</project>

@@ -1,0 +1,89 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE concept PUBLIC "-//OASIS//DTD DITA Concept//EN" "concept.dtd">
+<concept
+  id="conceptId"
+  rev="1.2">
+  <title>Specialization-aware processing</title>
+  <prolog>
+    <author>Eliot Kimber</author>
+  </prolog>
+  <conbody>
+    <p
+      rev="1.2">[Non-normative]</p>
+    <p
+      rev="1.2">Processors that operate on DITA documents should always use class attribute values
+      to map elements to processing and behavior, ignoring local tagnames. Processors that use the
+      class attribute exclusively and that provide processing for all base DITA-defined types are
+      inherently capable of processing <i>all possible</i> valid DITA documents to at least some
+      degree. For example, an XSLT transformation that generates HTML from base DITA types will
+      generate usable HTML for all DITA documents, no matter how specialized. Of course, the result
+      will be completely generic and will not provide specialization-specific formatting that might
+      be desired, but it will provide a usable result. By the same token, XML editors that provide
+      editing features and rendering for DITA documents based on class values will be immediately
+      usable for editing any DITA document once given access to those document's concrete document
+      type definitions with no further configuration needed.</p>
+    <p
+      rev="1.2">In addition, processors that allow modular extension make it easy to provide
+      specialization-specific processing on top of base processing for known vocabulary modules
+      (e.g., the base DITA-defined modules). For example, the open source DITA Open Toolkit provides
+      a general plugin-based extension mechanism by which out-of-the-box DITA processors can be
+      quickly extended to support new specializations.</p>
+    <p>DITA-aware processors should be engineered as much as possible to reflect the following
+        characteristics:<ul>
+        <li>All processing, behavior, and configuration associated with individual element types
+          should be definable in terms of any step along an element's specialization hierarchy as
+          defined in the element's class attribute value. Ideally DITA-aware processors express such
+          association directly in terms of vocabulary module names and element type names,
+          abstracted from the details of the class attribute syntax, but at a minimum it means that
+          association must be via element attributes rather than element tagnames.<fig>
+            <title>Class-based CSS Selectors</title>
+            <p>For example, CSS style sheets can use selectors of the form "<codeph
+                  >*[@class~='<varname>module</varname>/<varname>typename</varname>']</codeph>":</p>
+            <pre>*[class~=&quot;topic/section&quot;]   {
+  margin-top: 12pt;
+  display: block;
+}</pre>
+          </fig></li>
+        <li>Functionality can be added to the system to support new vocabulary modules without the
+          need to modify existing functionality, either through some sort of "plug-in" mechanism, as
+          implemented in the DITA Open Toolkit, through inclusion of base processing into an
+          extending processor, or through other extension mechanisms (e.g., extending base object
+          classes in an object-oriented language like Java or C#).</li>
+        <li>Binding of elements to governing DTDs or XSD schemas should make the use of local
+          concrete shells as easy as possible, e.g., by minimizing dependencies on the use of
+          specific DTD or schema files and by making it easy to add public ID-to-file mappings
+          (e.g., XML entity catalogs). Because the production use of DITA effectively requires the
+          use of local concrete shell document types, processors that are tightly bound to specific
+          top-level DTD or XSD files are severely limited in their ability to accommodate normal
+          DITA practice.<note>The open-source DITA Open Toolkit provides a simple plugin facility
+            that manages the integration of custom shell document types and vocabulary modules into
+            a common processing context, including management of a master entity resolution catalog
+            that can be used by any tools that can use XML entity catalogs. </note></li>
+      </ul></p>
+    <section>
+      <title>Specialization-aware XSLT processing</title>
+      <p>XSLT match and select expressions should select elements based on class values like
+        so:<codeblock>&lt;xsl:template match="*[contains(@class, ' topic/p ')]"></codeblock></p>
+      <p>Which matches all elements that are a specialization of "topic/p" (including topic/p
+        itself). Note the leading and trailing space around the element class token.</p>
+    </section>
+    <section>
+      <title>Specialization-aware CSS processing</title>
+      <p>CSS stylesheets can be used to directly style DITA documents. To match on class values, use
+        selectors of the form:<codeblock>*[class~='topic/p']</codeblock></p>
+      <p>Note that the "~=" operator matches full words only, so leading and trailing space is not
+        required.</p>
+    </section>
+    <section>
+      <title>Specialization-aware DOM processing</title>
+      <p>DOM processors can select elements by inspecting the value of class attribute on Element
+        nodes, e.g., in
+        Java:<codeblock>for (int i=0;i &lt; nl.length();i++} {
+   Element elem = (Element)nl.item(i);
+   if (elem.getAttribute("class").contains(' topic/p ')) {
+      handleP(elem);
+   }
+}</codeblock></p>
+    </section>
+  </conbody>
+</concept>

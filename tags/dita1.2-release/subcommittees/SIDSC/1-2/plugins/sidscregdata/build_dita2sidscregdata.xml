@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- generates an xml package for communicating
+register data to third parties
+
+Authors: David Bacher, Seth Park, Derek Saldana 
+
+(c) Copyright OASIS 2010. All Rights Reserved. -->
+<!-- note, the input file must be ".ditamap". If not, add a task to normalize the extension -->
+<project name="dita2sidscregdata" default="dita2sidscregdata">
+     <property name="transtype" value="sidscregdata"/>
+     <import file="build_init.xml"/>
+     <import file="build_preprocess.xml"/>
+     <!-- Build sidsc register data package from sidsc-design 
+          1. merge into a temp directory
+          2. expand components
+          3. expand registers
+          4. break out design and components to private directory structure
+          5. cleanup design into public directory structure
+          6. cleanup components into public structure
+     -->
+     <target name="dita2sidscregdata"
+          description="Build sidsc register package from sidsc-design map"
+          depends="build-init, preprocess">
+          <!-- step 1: merge sidsc data (similar to topicmerge) -->
+          <mkdir dir="${output.dir}${file.separator}temp"/>
+          <mkdir dir="${output.dir}${file.separator}private"/>
+          <mkdir dir="${output.dir}${file.separator}private${file.separator}components"/>
+          <mkdir dir="${output.dir}${file.separator}public"/>
+          <mkdir dir="${output.dir}${file.separator}public${file.separator}components"/>
+          <xslt processor="trax" in="${dita.temp.dir}${file.separator}${user.input.file}"
+               out="${output.dir}${file.separator}temp${file.separator}${dita.map.filename.root}_MERGED.xml"
+               style="xsl${file.separator}merge-components.xsl"
+               classpath="${dita.dir}${file.separator}lib${file.separator}saxon9.jar">
+               <xmlcatalog refid="dita.catalog"/>
+               <factory name="net.sf.saxon.TransformerFactoryImpl"/>
+          </xslt>
+          <!-- step 2: expand multiple instances components -->
+          <xslt processor="trax"
+               in="${output.dir}${file.separator}temp${file.separator}${dita.map.filename.root}_MERGED.xml"
+               out="${output.dir}${file.separator}temp${file.separator}${dita.map.filename.root}_SIDSC_CMPNNT.xml"
+               style="xsl${file.separator}sidsc-component-generation.xsl"
+               classpath="${dita.dir}${file.separator}lib${file.separator}saxon9.jar">
+               <xmlcatalog refid="dita.catalog"/>
+               <factory name="net.sf.saxon.TransformerFactoryImpl"/>
+          </xslt>
+          <!-- step 3: expand dimensioned registers -->
+          <xslt processor="trax"
+               in="${output.dir}${file.separator}temp${file.separator}${dita.map.filename.root}_SIDSC_CMPNNT.xml"
+               out="${output.dir}${file.separator}temp${file.separator}${dita.map.filename.root}_SIDSC_RGSTR.xml"
+               style="${dita.script.dir}${file.separator}FreescaleXSL2${file.separator}sidsc-register-generation.xsl"
+               classpath="${dita.dir}${file.separator}lib${file.separator}saxon9.jar">
+               <xmlcatalog refid="dita.catalog"/>
+               <factory name="net.sf.saxon.TransformerFactoryImpl"/>
+          </xslt>
+          <!-- step 4: break out the design and component files into the desired private directory structure -->
+          <xslt processor="trax" basedir="${output.dir}${file.separator}temp"
+               includes="${dita.map.filename.root}_SIDSC_RGSTR.xml"
+               destdir="${output.dir}${file.separator}private"
+               style="xsl/${file.separator}generate-package.xsl" extension=".xml"
+               classpath="${dita.dir}${file.separator}lib${file.separator}saxon9.jar">
+               <xmlcatalog refid="dita.catalog"/>
+               <factory name="net.sf.saxon.TransformerFactoryImpl"/>
+          </xslt>
+          <!-- step 5: strip private design to public -->
+          <xslt processor="trax" basedir="${output.dir}${file.separator}private"
+               destdir="${output.dir}${file.separator}public" includes="**/*.ditamap"
+               extension=".xml" style="xsl${file.separator}cleanup-sidsc-design.xsl"
+               classpath="${dita.dir}${file.separator}lib${file.separator}saxon9.jar">
+               <xmlcatalog refid="dita.catalog"/>
+               <factory name="net.sf.saxon.TransformerFactoryImpl"/>
+          </xslt>
+          <!-- step 6: strip private components to public -->
+          <xslt processor="trax" extension=".xml"
+               basedir="${output.dir}${file.separator}private${file.separator}components"
+               destdir="${output.dir}${file.separator}public${file.separator}components"
+               includes="**/*.xml"
+               style="xsl${file.separator}strip-private-data.xsl"
+               classpath="${dita.dir}${file.separator}lib${file.separator}saxon9.jar">
+               <factory name="net.sf.saxon.TransformerFactoryImpl"/>
+          </xslt>
+     </target>
+</project>

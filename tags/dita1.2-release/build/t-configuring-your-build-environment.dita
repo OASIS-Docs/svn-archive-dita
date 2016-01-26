@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--Arbortext, Inc., 1988-2008, v.4002-->
+<!DOCTYPE task PUBLIC "-//OASIS//DTD DITA Task//EN"
+ "task.dtd">
+<?Pub Inc?>
+<task id="t-configuring-your-build-environment" xml:lang="en-us">
+<title>Configuring your build environment to generate OASIS-styled
+<?Pub Caret?>PDFs</title>
+<shortdesc>Before you can successfully generate PDF files of the DITA
+1.2 specification, you must configure your build environment. This
+involves installing a patched <filepath>build.xml</filepath> file
+for the Idiom plug-in, integrating a plug-in that contains the OASIS
+style sheets, increasing the Java memory, and creating a <filepath>build.properties</filepath> file.</shortdesc>
+<taskbody>
+<prereq>You must have the following software installed:<ul>
+<li>DITA Open Toolkit, version 1.5 or later</li>
+<li>RenderX XEP</li>
+</ul></prereq>
+<steps>
+<step><cmd>Ensure that your Subversion working copy includes the most
+recent files in the SVN repository.</cmd></step>
+<step><cmd>Copy the following file to the <filepath><varname>Toolkit</varname>/demo/fo</filepath> directory:</cmd>
+<info><p><filepath><varname>basedir</varname>/toolkit-plugins/patches/fo/build.xml</filepath></p>where:<ul>
+<li><varname>basedir</varname> is the root directory of your Subversion
+working copy.</li>
+<li><varname>Toolkit</varname> is the directory where the DITA Open
+Toolkit is installed.</li>
+</ul></info></step>
+<step><cmd>Copy the following plug-in to the <varname>Toolkit</varname>/plugins
+directory:</cmd><info><p><filepath><varname>basedir</varname>/toolkit-plugins/org.oasis.dita.oasisspec.fo</filepath></p></info>
+</step>
+<step><cmd>To increase the Java memory, modify the<filepath> startcmd.bat</filepath> file
+so that it contains the following content:</cmd><info><codeblock>set ANT_OPTS=-Xmx1500m %ANT_OPTS%
+set ANT_OPTS=%ANT_OPTS% 
+-Djavax.xml.transform.TransformerFactory=net.sf.saxon.TransformerFactoryImpl</codeblock></info>
+</step>
+<step><cmd>Run the <filepath>startcmd.bat</filepath> file.</cmd></step>
+<step><cmd>From the command prompt, run the following command and
+press Enter:</cmd><info><p><codeph>ant -f integrator.xml</codeph></p></info>
+</step>
+<step><cmd>Create a <filepath>build.properties</filepath> file that
+contains the following content:</cmd><info><codeblock>dita-ot-dir=<varname>Toolkit</varname>
+max.java.memory=1500m</codeblock>where <varname>Toolkit</varname> is
+the directory where the DITA Open Toolkit is installed, for example, <filepath>C:\\DITA-OT1.5.1-Test</filepath>.
+(Note that an extra backspace is required to escape the backspace
+character.)</info></step>
+<step><cmd>Save the <filepath>build.properties</filepath> file to
+either the <varname>basedir</varname> or the <varname>user.home</varname> directory,
+where <varname>basedir</varname> is the root directory of your Subversion
+working copy, and <varname>user.home</varname> is your user home directory,
+for example, <filepath>C:\Documents and Settings\keberlein</filepath>.</cmd>
+</step>
+<step><cmd>Change to the <filepath>basedir</filepath> directory.</cmd>
+</step>
+<step><cmd>From the command prompt, type the following command and
+press Enter:</cmd><info><p><codeph>ant -f build_archspec_pdf.xml deploy-toolkit-plugins</codeph></p></info>
+</step>
+</steps>
+</taskbody>
+</task>
+<?Pub *0000003302?>

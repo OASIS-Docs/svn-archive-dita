@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE topic PUBLIC "-//OASIS//DTD DITA Topic//EN" "topic.dtd">
+<topic id="new-topic" xmlns:ditaarch="http://dita.oasis-open.org/architecture/2005/">
+  <title>Constructing component and register names</title>
+  <body>
+    <p>Component and register names are constructed for different purposes. This topic describes
+            how names are authored and constructed for presentation.</p>
+    <note>The constructions shown here are relative to the resolved components, as determined by the optional use of &lt;instanceParameters&gt;), and the resolved registers, as determined by the optional use of &lt;dimension&gt;. </note>
+    <section><title>Component names</title>The &lt;componentName&gt; element contains the short form of the component name, typically a mnemonic or acronym. Unless it is affected by the presence/definition of other nodes, it is presented verbatim. The following table shows how different nodes affect component name construction.</section>
+    <simpletable frame="none" id="simpletable_f8ab861e-3173-4187-baac-770cd80fa134">
+      <sthead>
+        <stentry>Node</stentry>
+        <stentry>Effect</stentry>
+        <stentry>Example</stentry>
+      </sthead>
+      <strow>
+        <stentry>
+          <i>(none)</i>
+        </stentry>
+        <stentry>
+          <i>(none)</i>
+        </stentry>
+        <stentry>TPM</stentry>
+      </strow>
+      <strow>
+        <stentry>/component//instanceParameters</stentry>
+        <stentry>Applies the rules defined by ./unitQualifier and ./namePattern</stentry>
+        <stentry>TPM0</stentry>
+      </strow>
+    </simpletable>
+    <section>
+      <title>Register names</title>
+      <p>The &lt;registerName&gt; element contains the short form of the register  name,
+                typically a mnemonic or acronym. The register name presentation is always
+                constructed. The following table shows how different nodes affect register name
+                construction.</p>
+      <simpletable frame="none" id="simpletable_4a2c7007-8c1b-445c-8fac-5ba061d8b744">
+        <sthead>
+          <stentry>Node</stentry>
+          <stentry>Effect</stentry>
+          <stentry>Example</stentry>
+        </sthead>
+        <strow>
+          <stentry>
+            <i>(none)</i>
+          </stentry>
+          <stentry>concat($componentName, '_', $registerName)</stentry>
+          <stentry>TPM_REG</stentry>
+        </strow>
+        <strow>
+          <stentry>/component//instanceParameters</stentry>
+          <stentry>Applies the rules defined by ./unitQulifier and ./namePattern</stentry>
+          <stentry>TPM0_REG</stentry>
+        </strow>
+        <strow>
+          <stentry>//register//dimension</stentry>
+          <stentry>Applies the rules defined by ./unitQulifier and ./namePattern</stentry>
+          <stentry>TPM0_REG0</stentry>
+        </strow>
+      </simpletable>
+    </section>
+  </body>
+</topic>
