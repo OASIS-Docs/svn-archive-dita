@@ -5,7 +5,8 @@
 
   <!-- ===================== CHANGE LOG ================================ -->
   <!--                                                                   -->
-  <!-- 5 Sept 2015: Eberlein, added change log.                          -->
+  <!-- 05 Sep 2015 KJE: Added change log.                                -->
+  <!-- 31 Jan 2016 KJE: Replaced call to deprecated template             -->
   <!-- ================================================================= --> 
 
   <!-- Tagsmiths: The next several templates with mode="cover" are responsible for outputting
@@ -123,9 +124,9 @@
       <xsl:when test="not($element) or ($destination = '')"/>
       <xsl:when test="$isTitleEmpty">
         <fo:inline>
-          <xsl:call-template name="insertVariable">
-            <xsl:with-param name="theVariableID" select="'Page'"/>
-            <xsl:with-param name="theParameters">
+          <xsl:call-template name="getVariable">
+            <xsl:with-param name="id" select="'Page'"/>
+            <xsl:with-param name="params">
               <pagenum>
                 <fo:inline>
                   <fo:page-number-citation ref-id="{$destination}"/>
@@ -137,9 +138,9 @@
       </xsl:when>
       <xsl:otherwise>
         <fo:inline xsl:use-attribute-sets="pagenum">
-          <xsl:call-template name="insertVariable">
-            <xsl:with-param name="theVariableID" select="'On the page'"/>
-            <xsl:with-param name="theParameters">
+          <xsl:call-template name="getVariable">
+            <xsl:with-param name="id" select="'On the page'"/>
+            <xsl:with-param name="params">
               <pagenum>
                 <fo:inline>
                   <fo:page-number-citation ref-id="{$destination}"/>

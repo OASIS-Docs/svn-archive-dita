@@ -7,6 +7,7 @@
     <!-- ===================== CHANGE LOG ================================ -->
     <!--                                                                   -->
     <!-- 5 Sept 2015: Eberlein, added change log.                          -->
+    <!-- 31 Jan 2016 KJE: Replaced call to deprecated template             -->
     <!-- ================================================================= --> 
     
     <!-- HEADERS -->
@@ -14,20 +15,20 @@
     <!-- Headers: Default header -->
     <xsl:template name="defaultHeader">
         <fo:block xsl:use-attribute-sets="default_header">
-            <xsl:call-template name="insertVariable">
-                <xsl:with-param name="theVariableID" select="'Header'"/>
-                <xsl:with-param name="theParameters">
+            <xsl:call-template name="getVariable">
+                <xsl:with-param name="id" select="'Header'"/>
+                <xsl:with-param name="params">
                     <header-line-1>
                         <fo:block>
-                            <xsl:call-template name="insertVariable">
-                                <xsl:with-param name="theVariableID" select="'Statement 1'"/>
+                            <xsl:call-template name="getVariable">
+                                <xsl:with-param name="id" select="'Statement 1'"/>
                             </xsl:call-template>
                         </fo:block>
                     </header-line-1>
                     <header-line-2>
                         <fo:block>
-                            <xsl:call-template name="insertVariable">
-                                <xsl:with-param name="theVariableID" select="'Statement 2'"/>
+                            <xsl:call-template name="getVariable">
+                                <xsl:with-param name="id" select="'Statement 2'"/>
                             </xsl:call-template>
                         </fo:block>
                     </header-line-2>

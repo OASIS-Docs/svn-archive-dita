@@ -9,6 +9,13 @@
   <!-- This stylesheet overrides the plugin:org.dita.pdf2:/xsl/fo/commons.xsl getTitle template.
        It was placed in its own file so that this override would be reusable across multiple
        customizations. Thomas, 07sep15 -->
+  
+  <!-- ===================== CHANGE LOG ================================ -->
+  <!--                                                                   -->
+  <!-- 07 Sep 2015 Thomas: Created file.                                 -->
+  <!-- 31 Jan 2016 KJE: Replaced call to deprecated template             -->
+  <!--                                                                   -->
+  <!-- ================================================================= --> 
 
   <!--title numbering-->
   <xsl:variable name="oa:number-levels"
@@ -41,8 +48,8 @@
             <xsl:when
               test="ancestor-or-self::*[contains(@class, ' bookmap/appendix ')] and $oa:number-levels[$depth]">
               <!-- Insert the "Appendix" autogen label as a prefix to the title -->
-              <xsl:call-template name="insertVariable">
-                <xsl:with-param name="theVariableID" select="'Table of Contents Appendix'"/>
+              <xsl:call-template name="getVariable">
+                <xsl:with-param name="id" select="'Table of Contents Appendix'"/>
               </xsl:call-template>
               <xsl:number
                 count="*[contains(@class, ' map/topicref ')][ancestor-or-self::*[contains(@class, ' bookmap/appendix ')]]"

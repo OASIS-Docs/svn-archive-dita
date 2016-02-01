@@ -6,8 +6,9 @@
 
  <!-- ===================== CHANGE LOG ================================ -->
  <!--                                                                   -->
- <!-- 5 Sep 2015: Eberlein, added change log. Moved text to en.xml.     -->
- <!-- 5 Jan 2016: Thomas, added cnVersion variable. Modified footers.   -->
+ <!-- 05 Sep 2015 KJE: Added change log. Moved text to en.xml.          -->
+ <!-- o5 Jan 2016 BT: Added cnVersion variable. Modified footers.       -->
+ <!-- 31 Jan 2016 KJE: Replaced call to deprecated template             -->
  <!--                                                                   -->
  <!-- ================================================================= --> 
  
@@ -116,8 +117,8 @@
  <!-- Variable: Work product level -->  
  <xsl:variable name="ditaproduct">
   <!--<xsl:text>Non-Standards Track</xsl:text>-->
-  <xsl:call-template name="insertVariable">
-   <xsl:with-param name="theVariableID" select="'Work product track'" />
+  <xsl:call-template name="getVariable">
+   <xsl:with-param name="id" select="'Work product track'" />
   </xsl:call-template>
  </xsl:variable>
  

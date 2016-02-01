@@ -11,6 +11,7 @@
   <!-- 5 Sept 2015: Eberlein, reworked code to generate OASIS styling.   -->
   <!--              Moved formatting to attribute sets. Moved text to    -->
   <!--              en.xml file.                                         -->
+  <!-- 31 Jan 2016 KJE: Replaced call to deprecated template             -->
   <!--                                                                   -->
   <!-- ================================================================= -->
   
@@ -24,14 +25,14 @@
         <fo:block-container xsl:use-attribute-sets="cover-sidebar">
           <fo:block xsl:use-attribute-sets="cover-sidebar-text">
             <fo:inline>
-              <xsl:call-template name="insertVariable">
-                <xsl:with-param name="theVariableID" select="'Statement 1'" />
+              <xsl:call-template name="getVariable">
+                <xsl:with-param name="id" select="'Statement 1'" />
               </xsl:call-template>
             </fo:inline>
             <xsl:text> </xsl:text>
             <fo:inline>
-              <xsl:call-template name="insertVariable">
-                <xsl:with-param name="theVariableID" select="'Statement 2'" />
+              <xsl:call-template name="getVariable">
+                <xsl:with-param name="id" select="'Statement 2'" />
               </xsl:call-template>
             </fo:inline>
           </fo:block>
@@ -43,8 +44,8 @@
           <fo:block>
             <fo:external-graphic content-width="5cm">
               <xsl:attribute name="src">
-                <xsl:call-template name="insertVariable">
-                  <xsl:with-param name="theVariableID">logo Image Path</xsl:with-param>
+                <xsl:call-template name="getVariable">
+                  <xsl:with-param name="id">logo Image Path</xsl:with-param>
                 </xsl:call-template>
               </xsl:attribute>
             </fo:external-graphic>
