@@ -9,7 +9,7 @@
   <pattern id="checkDomainsDefault">
     <rule context="rng:grammar">
       <assert test="rng:div/rng:define[@name='domains-att']">
-        The domains-att pattern should de defined.
+        The domains-att pattern should be defined.
       </assert>            
     </rule>
     <rule context="rng:div/rng:define[@name='domains-att']">
