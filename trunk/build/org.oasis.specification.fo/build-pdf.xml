@@ -55,13 +55,66 @@
 
   <!-- Mimic normal XHTML processing, but add in the cover page and adjust maplink -->
   <target name="dita2pdf_oasis"
-    depends="build-init, oasis_pdf_init, preprocess_oasis, map2pdf2">
+    depends="build-init, oasis_pdf_init, preprocess_oasis, oasis_map2pdf2">
     <!-- Perform a normal PDF build, with OASIS common processing.
          Then delete the extra Customization and Configuration directories. -->
     <delete dir="${output.dir}${file.separator}Configuration"/>
     <delete dir="${output.dir}${file.separator}Customization"/>
     <delete file="${output.dir}${file.separator}dita.list"/>
     <delete file="${output.dir}${file.separator}dita.xml.properties"/>
+  </target>
+
+<target name="oasis_map2pdf2" unless="noMap">
+    <dirname property="dita.temp.dir.fullpath" file="${dita.temp.dir}${file.separator}dummy.file"></dirname>
+    <pipeline message="topicmerge" inputmap="${dita.temp.dir.fullpath}${file.separator}${user.input.file}" tempdir="${dita.temp.dir.fullpath}">
+      <module class="org.dita.dost.module.TopicMergeModule">
+        <param name="output" location="${dita.temp.dir.fullpath}${file.separator}${dita.map.filename.root}_MERGED.xml"></param>
+        <param name="style" location="${dita.plugin.org.dita.pdf2.dir}/xsl/common/topicmerge.xsl"></param>
+      </module>
+    </pipeline>
+    <replace file="${dita.temp.dir.fullpath}${file.separator}${dita.map.filename.root}_MERGED.xml" token="TOKEN_editions-topic-in-overview" value="${args.oasis.bookmeta.editions-topic-in-overview}"/>
+    <replace file="${dita.temp.dir.fullpath}${file.separator}${dita.map.filename.root}_MERGED.xml" token="TOKEN_part-0-html" value="${args.oasis.bookmeta.part-0-html}"/>
+    <replace file="${dita.temp.dir.fullpath}${file.separator}${dita.map.filename.root}_MERGED.xml" token="TOKEN_part-0-pdf" value="${args.oasis.bookmeta.part-0-pdf}"/>
+    <replace file="${dita.temp.dir.fullpath}${file.separator}${dita.map.filename.root}_MERGED.xml" token="TOKEN_part-0-dita-zip" value="${args.oasis.bookmeta.part-0-dita-zip}"/>
+    <replace file="${dita.temp.dir.fullpath}${file.separator}${dita.map.filename.root}_MERGED.xml" token="TOKEN_part-1-html" value="${args.oasis.bookmeta.part-1-html}"/>
+    <replace file="${dita.temp.dir.fullpath}${file.separator}${dita.map.filename.root}_MERGED.xml" token="TOKEN_part-1-pdf" value="${args.oasis.bookmeta.part-1-pdf}"/>
+    <replace file="${dita.temp.dir.fullpath}${file.separator}${dita.map.filename.root}_MERGED.xml" token="TOKEN_part-1-chm" value="${args.oasis.bookmeta.part-1-chm}"/>
+    <replace file="${dita.temp.dir.fullpath}${file.separator}${dita.map.filename.root}_MERGED.xml" token="TOKEN_part-1-html-zip" value="${args.oasis.bookmeta.part-1-html-zip}"/>
+    <replace file="${dita.temp.dir.fullpath}${file.separator}${dita.map.filename.root}_MERGED.xml" token="TOKEN_part-1-grammars" value="${args.oasis.bookmeta.part-1-grammars}"/>
+    <replace file="${dita.temp.dir.fullpath}${file.separator}${dita.map.filename.root}_MERGED.xml" token="TOKEN_part-1-dita" value="${args.oasis.bookmeta.part-1-dita}"/>
+    <replace file="${dita.temp.dir.fullpath}${file.separator}${dita.map.filename.root}_MERGED.xml" token="TOKEN_part-2-html" value="${args.oasis.bookmeta.part-2-html}"/>
+    <replace file="${dita.temp.dir.fullpath}${file.separator}${dita.map.filename.root}_MERGED.xml" token="TOKEN_part-2-pdf" value="${args.oasis.bookmeta.part-2-pdf}"/>
+    <replace file="${dita.temp.dir.fullpath}${file.separator}${dita.map.filename.root}_MERGED.xml" token="TOKEN_part-2-chm" value="${args.oasis.bookmeta.part-2-chm}"/>
+    <replace file="${dita.temp.dir.fullpath}${file.separator}${dita.map.filename.root}_MERGED.xml" token="TOKEN_part-2-html-zip" value="${args.oasis.bookmeta.part-2-html-zip}"/>
+    <replace file="${dita.temp.dir.fullpath}${file.separator}${dita.map.filename.root}_MERGED.xml" token="TOKEN_part-2-grammars" value="${args.oasis.bookmeta.part-2-grammars}"/>
+    <replace file="${dita.temp.dir.fullpath}${file.separator}${dita.map.filename.root}_MERGED.xml" token="TOKEN_part-2-dita" value="${args.oasis.bookmeta.part-2-dita}"/>
+    <replace file="${dita.temp.dir.fullpath}${file.separator}${dita.map.filename.root}_MERGED.xml" token="TOKEN_part-3-html" value="${args.oasis.bookmeta.part-3-html}"/>
+    <replace file="${dita.temp.dir.fullpath}${file.separator}${dita.map.filename.root}_MERGED.xml" token="TOKEN_part-3-pdf" value="${args.oasis.bookmeta.part-3-pdf}"/>
+    <replace file="${dita.temp.dir.fullpath}${file.separator}${dita.map.filename.root}_MERGED.xml" token="TOKEN_part-3-chm" value="${args.oasis.bookmeta.part-3-chm}"/>
+    <replace file="${dita.temp.dir.fullpath}${file.separator}${dita.map.filename.root}_MERGED.xml" token="TOKEN_part-3-html-zip" value="${args.oasis.bookmeta.part-3-html-zip}"/>
+    <replace file="${dita.temp.dir.fullpath}${file.separator}${dita.map.filename.root}_MERGED.xml" token="TOKEN_part-3-grammars" value="${args.oasis.bookmeta.part-3-grammars}"/>
+    <replace file="${dita.temp.dir.fullpath}${file.separator}${dita.map.filename.root}_MERGED.xml" token="TOKEN_part-3-dita" value="${args.oasis.bookmeta.part-3-dita}"/>
+    <replace file="${dita.temp.dir.fullpath}${file.separator}${dita.map.filename.root}_MERGED.xml" token="TOKEN_previous-part-0-html" value="${args.oasis.bookmeta.previous-part-0-html}"/>
+    <replace file="${dita.temp.dir.fullpath}${file.separator}${dita.map.filename.root}_MERGED.xml" token="TOKEN_previous-part-0-pdf" value="${args.oasis.bookmeta.previous-part-0-pdf}"/>
+    <replace file="${dita.temp.dir.fullpath}${file.separator}${dita.map.filename.root}_MERGED.xml" token="TOKEN_previous-part-1-html" value="${args.oasis.bookmeta.previous-part-1-html}"/>
+    <replace file="${dita.temp.dir.fullpath}${file.separator}${dita.map.filename.root}_MERGED.xml" token="TOKEN_previous-part-1-pdf" value="${args.oasis.bookmeta.previous-part-1-pdf}"/>
+    <replace file="${dita.temp.dir.fullpath}${file.separator}${dita.map.filename.root}_MERGED.xml" token="TOKEN_previous-part-2-html" value="${args.oasis.bookmeta.previous-part-2-html}"/>
+    <replace file="${dita.temp.dir.fullpath}${file.separator}${dita.map.filename.root}_MERGED.xml" token="TOKEN_previous-part-2-pdf" value="${args.oasis.bookmeta.previous-part-2-pdf}"/>
+    <replace file="${dita.temp.dir.fullpath}${file.separator}${dita.map.filename.root}_MERGED.xml" token="TOKEN_previous-part-3-html" value="${args.oasis.bookmeta.previous-part-3-html}"/>
+    <replace file="${dita.temp.dir.fullpath}${file.separator}${dita.map.filename.root}_MERGED.xml" token="TOKEN_previous-part-3-pdf" value="${args.oasis.bookmeta.previous-part-3-pdf}"/>
+    <replace file="${dita.temp.dir.fullpath}${file.separator}${dita.map.filename.root}_MERGED.xml" token="TOKEN_latest-part-0-html" value="${args.oasis.bookmeta.latest-part-0-html}"/>
+    <replace file="${dita.temp.dir.fullpath}${file.separator}${dita.map.filename.root}_MERGED.xml" token="TOKEN_latest-part-0-pdf" value="${args.oasis.bookmeta.latest-part-0-pdf}"/>
+    <replace file="${dita.temp.dir.fullpath}${file.separator}${dita.map.filename.root}_MERGED.xml" token="TOKEN_latest-part-1-html" value="${args.oasis.bookmeta.latest-part-1-html}"/>
+    <replace file="${dita.temp.dir.fullpath}${file.separator}${dita.map.filename.root}_MERGED.xml" token="TOKEN_latest-part-1-pdf" value="${args.oasis.bookmeta.latest-part-1-pdf}"/>
+    <replace file="${dita.temp.dir.fullpath}${file.separator}${dita.map.filename.root}_MERGED.xml" token="TOKEN_latest-part-2-html" value="${args.oasis.bookmeta.latest-part-2-html}"/>
+    <replace file="${dita.temp.dir.fullpath}${file.separator}${dita.map.filename.root}_MERGED.xml" token="TOKEN_latest-part-2-pdf" value="${args.oasis.bookmeta.latest-part-2-pdf}"/>
+    <replace file="${dita.temp.dir.fullpath}${file.separator}${dita.map.filename.root}_MERGED.xml" token="TOKEN_latest-part-3-html" value="${args.oasis.bookmeta.latest-part-3-html}"/>
+    <replace file="${dita.temp.dir.fullpath}${file.separator}${dita.map.filename.root}_MERGED.xml" token="TOKEN_latest-part-3-pdf" value="${args.oasis.bookmeta.latest-part-3-pdf}"/>
+    <replace file="${dita.temp.dir.fullpath}${file.separator}${dita.map.filename.root}_MERGED.xml" token="TOKEN_related-work-0-html" value="${args.oasis.bookmeta.related-work-0-html}"/>
+    <replace file="${dita.temp.dir.fullpath}${file.separator}${dita.map.filename.root}_MERGED.xml" token="TOKEN_related-work-1-html" value="${args.oasis.bookmeta.related-work-1-html}"/>
+    <replace file="${dita.temp.dir.fullpath}${file.separator}${dita.map.filename.root}_MERGED.xml" token="TOKEN_related-work-2-html" value="${args.oasis.bookmeta.related-work-2-html}"/>
+    <replace file="${dita.temp.dir.fullpath}${file.separator}${dita.map.filename.root}_MERGED.xml" token="TOKEN_related-work-3-html" value="${args.oasis.bookmeta.related-work-3-html}"/>
+    <antcall target="publish.map.pdf"></antcall>
   </target>
 
 </project>

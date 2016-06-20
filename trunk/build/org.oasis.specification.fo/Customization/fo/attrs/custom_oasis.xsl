@@ -894,4 +894,8 @@
     </xsl:attribute>
   </xsl:attribute-set>
 
+<xsl:attribute-set name="revised">
+    <xsl:attribute name="color">red</xsl:attribute>
+  </xsl:attribute-set>
+
 </xsl:stylesheet>
