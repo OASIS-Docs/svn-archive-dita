@@ -7,6 +7,7 @@
   <!--                                                                   -->
   <!-- 05 Sep 2015 KJE: Added change log.                                -->
   <!-- 31 Jan 2016 KJE: Replaced call to deprecated template             -->
+  <!-- 12 Jul 2016 Thomas: Changed xref from fo:inline to fo:basic-link  -->
   <!-- ================================================================= --> 
 
   <!-- Tagsmiths: The next several templates with mode="cover" are responsible for outputting
@@ -103,9 +104,14 @@
 
   <!-- Apply styling for xrefs on cover page -->
   <xsl:template match="*[contains(@class, ' topic/xref ') and contains(@outputclass, 'no-italics')]">
-    <fo:inline xsl:use-attribute-sets="cover_xref">
+    <fo:basic-link xsl:use-attribute-sets="cover_xref">
+      <xsl:call-template name="buildBasicLinkDestination">
+        <xsl:with-param name="scope" select="@scope"/>
+        <xsl:with-param name="format" select="@format"/>
+        <xsl:with-param name="href" select="@href"/>
+      </xsl:call-template>
       <xsl:apply-templates/>
-    </fo:inline>
+    </fo:basic-link>
   </xsl:template>
 
   <xsl:template
