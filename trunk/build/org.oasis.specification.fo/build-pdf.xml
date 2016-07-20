@@ -58,40 +58,53 @@
     depends="build-init, oasis_pdf_init, preprocess_oasis, oasis_map2pdf2">
     <!-- Perform a normal PDF build, with OASIS common processing.
          Then delete the extra Customization and Configuration directories. -->
-    <delete dir="${output.dir}${file.separator}Configuration"/>
-    <delete dir="${output.dir}${file.separator}Customization"/>
-    <delete file="${output.dir}${file.separator}dita.list"/>
-    <delete file="${output.dir}${file.separator}dita.xml.properties"/>
+    <dirname property="part.dir" file="${output.dir}"/>
+    <dirname property="outputstub" file="${part.dir}"/>
+    <property name="finaloutput.dir"
+      value="${outputstub}${file.separator}v${args.oasis.bookmeta.version-id}${file.separator}errata${args.oasis.bookmeta.errata-num}${file.separator}${args.oasis.bookmeta.stage-abbrev}${args.oasis.bookmeta.revision-num}${file.separator}${args.oasis.bookmeta.errata-artifact-type}${file.separator}part${args.oasis.bookmeta.part-number}-${args.oasis.bookmeta.abbrev-part-name}"/>
+    <move todir="${finaloutput.dir}">
+      <fileset dir="${output.dir}">
+        <include name="*.pdf"/>
+      </fileset>
+    </move>
+  <delete dir="${part.dir}"/>
   </target>
 
 <target name="oasis_map2pdf2" unless="noMap">
-    <dirname property="dita.temp.dir.fullpath" file="${dita.temp.dir}${file.separator}dummy.file"></dirname>
+    <dirname property="dita.temp.dir.fullpath" file="${dita.temp.dir}${file.separator}dummy.file"/>
     <pipeline message="topicmerge" inputmap="${dita.temp.dir.fullpath}${file.separator}${user.input.file}" tempdir="${dita.temp.dir.fullpath}">
       <module class="org.dita.dost.module.TopicMergeModule">
-        <param name="output" location="${dita.temp.dir.fullpath}${file.separator}${dita.map.filename.root}_MERGED.xml"></param>
-        <param name="style" location="${dita.plugin.org.dita.pdf2.dir}/xsl/common/topicmerge.xsl"></param>
+        <param name="output"
+          location="${dita.temp.dir.fullpath}${file.separator}${dita.map.filename.root}_MERGED.xml"/>
+        <param name="style" location="${dita.plugin.org.dita.pdf2.dir}/xsl/common/topicmerge.xsl"/>
       </module>
     </pipeline>
     <replace file="${dita.temp.dir.fullpath}${file.separator}${dita.map.filename.root}_MERGED.xml" token="TOKEN_editions-topic-in-overview" value="${args.oasis.bookmeta.editions-topic-in-overview}"/>
     <replace file="${dita.temp.dir.fullpath}${file.separator}${dita.map.filename.root}_MERGED.xml" token="TOKEN_part-0-html" value="${args.oasis.bookmeta.part-0-html}"/>
     <replace file="${dita.temp.dir.fullpath}${file.separator}${dita.map.filename.root}_MERGED.xml" token="TOKEN_part-0-pdf" value="${args.oasis.bookmeta.part-0-pdf}"/>
     <replace file="${dita.temp.dir.fullpath}${file.separator}${dita.map.filename.root}_MERGED.xml" token="TOKEN_part-0-dita-zip" value="${args.oasis.bookmeta.part-0-dita-zip}"/>
+    <!-- These next two must be in this order because TOKEN_part-1-html is a substring of TOKEN_part-1-html-zip -->
+    <replace file="${dita.temp.dir.fullpath}${file.separator}${dita.map.filename.root}_MERGED.xml"
+      token="TOKEN_part-1-html-zip" value="${args.oasis.bookmeta.part-1-html-zip}"/>
     <replace file="${dita.temp.dir.fullpath}${file.separator}${dita.map.filename.root}_MERGED.xml" token="TOKEN_part-1-html" value="${args.oasis.bookmeta.part-1-html}"/>
     <replace file="${dita.temp.dir.fullpath}${file.separator}${dita.map.filename.root}_MERGED.xml" token="TOKEN_part-1-pdf" value="${args.oasis.bookmeta.part-1-pdf}"/>
     <replace file="${dita.temp.dir.fullpath}${file.separator}${dita.map.filename.root}_MERGED.xml" token="TOKEN_part-1-chm" value="${args.oasis.bookmeta.part-1-chm}"/>
-    <replace file="${dita.temp.dir.fullpath}${file.separator}${dita.map.filename.root}_MERGED.xml" token="TOKEN_part-1-html-zip" value="${args.oasis.bookmeta.part-1-html-zip}"/>
     <replace file="${dita.temp.dir.fullpath}${file.separator}${dita.map.filename.root}_MERGED.xml" token="TOKEN_part-1-grammars" value="${args.oasis.bookmeta.part-1-grammars}"/>
     <replace file="${dita.temp.dir.fullpath}${file.separator}${dita.map.filename.root}_MERGED.xml" token="TOKEN_part-1-dita" value="${args.oasis.bookmeta.part-1-dita}"/>
+    <!-- These next two must be in this order because TOKEN_part-2-html is a substring of TOKEN_part-2-html-zip -->
+    <replace file="${dita.temp.dir.fullpath}${file.separator}${dita.map.filename.root}_MERGED.xml"
+      token="TOKEN_part-2-html-zip" value="${args.oasis.bookmeta.part-2-html-zip}"/>
     <replace file="${dita.temp.dir.fullpath}${file.separator}${dita.map.filename.root}_MERGED.xml" token="TOKEN_part-2-html" value="${args.oasis.bookmeta.part-2-html}"/>
     <replace file="${dita.temp.dir.fullpath}${file.separator}${dita.map.filename.root}_MERGED.xml" token="TOKEN_part-2-pdf" value="${args.oasis.bookmeta.part-2-pdf}"/>
     <replace file="${dita.temp.dir.fullpath}${file.separator}${dita.map.filename.root}_MERGED.xml" token="TOKEN_part-2-chm" value="${args.oasis.bookmeta.part-2-chm}"/>
-    <replace file="${dita.temp.dir.fullpath}${file.separator}${dita.map.filename.root}_MERGED.xml" token="TOKEN_part-2-html-zip" value="${args.oasis.bookmeta.part-2-html-zip}"/>
     <replace file="${dita.temp.dir.fullpath}${file.separator}${dita.map.filename.root}_MERGED.xml" token="TOKEN_part-2-grammars" value="${args.oasis.bookmeta.part-2-grammars}"/>
     <replace file="${dita.temp.dir.fullpath}${file.separator}${dita.map.filename.root}_MERGED.xml" token="TOKEN_part-2-dita" value="${args.oasis.bookmeta.part-2-dita}"/>
+    <!-- These next two must be in this order because TOKEN_part-3-html is a substring of TOKEN_part-3-html-zip -->
+    <replace file="${dita.temp.dir.fullpath}${file.separator}${dita.map.filename.root}_MERGED.xml"
+      token="TOKEN_part-3-html-zip" value="${args.oasis.bookmeta.part-3-html-zip}"/>
     <replace file="${dita.temp.dir.fullpath}${file.separator}${dita.map.filename.root}_MERGED.xml" token="TOKEN_part-3-html" value="${args.oasis.bookmeta.part-3-html}"/>
     <replace file="${dita.temp.dir.fullpath}${file.separator}${dita.map.filename.root}_MERGED.xml" token="TOKEN_part-3-pdf" value="${args.oasis.bookmeta.part-3-pdf}"/>
     <replace file="${dita.temp.dir.fullpath}${file.separator}${dita.map.filename.root}_MERGED.xml" token="TOKEN_part-3-chm" value="${args.oasis.bookmeta.part-3-chm}"/>
-    <replace file="${dita.temp.dir.fullpath}${file.separator}${dita.map.filename.root}_MERGED.xml" token="TOKEN_part-3-html-zip" value="${args.oasis.bookmeta.part-3-html-zip}"/>
     <replace file="${dita.temp.dir.fullpath}${file.separator}${dita.map.filename.root}_MERGED.xml" token="TOKEN_part-3-grammars" value="${args.oasis.bookmeta.part-3-grammars}"/>
     <replace file="${dita.temp.dir.fullpath}${file.separator}${dita.map.filename.root}_MERGED.xml" token="TOKEN_part-3-dita" value="${args.oasis.bookmeta.part-3-dita}"/>
     <replace file="${dita.temp.dir.fullpath}${file.separator}${dita.map.filename.root}_MERGED.xml" token="TOKEN_previous-part-0-html" value="${args.oasis.bookmeta.previous-part-0-html}"/>
@@ -114,7 +127,7 @@
     <replace file="${dita.temp.dir.fullpath}${file.separator}${dita.map.filename.root}_MERGED.xml" token="TOKEN_related-work-1-html" value="${args.oasis.bookmeta.related-work-1-html}"/>
     <replace file="${dita.temp.dir.fullpath}${file.separator}${dita.map.filename.root}_MERGED.xml" token="TOKEN_related-work-2-html" value="${args.oasis.bookmeta.related-work-2-html}"/>
     <replace file="${dita.temp.dir.fullpath}${file.separator}${dita.map.filename.root}_MERGED.xml" token="TOKEN_related-work-3-html" value="${args.oasis.bookmeta.related-work-3-html}"/>
-    <antcall target="publish.map.pdf"></antcall>
+    <antcall target="publish.map.pdf"/>
   </target>
 
 </project>
