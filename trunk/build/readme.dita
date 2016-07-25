@@ -1,97 +1,99 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE task PUBLIC "-//OASIS//DTD DITA Task//EN" "task.dtd">
 <task id="task_ftj_hkl_sp">
-    <title>Setting up a build environment for the DITA 1.3 specification</title>
-    <shortdesc>In order to build the DITA 1.3 specification, you need to set up a build environment
-        that include the appropriate DITA-OT plug-ins and document-type shells.</shortdesc>
-    <taskbody>
-        <prereq>
-            <ul>
-                <li>You will need a local copy of the DITA TC SVN repository.</li>
-                <li>The builds use Antenna House to generate PDF; if you plan to generate PDF with
-                    the default build script, AH need to be installed.</li>
-            </ul>
-        </prereq>
-        <steps>
-            <step>
-                <cmd>Download and install DITA-OT 1.8.5.</cmd>
-            </step>
-            <step>
-                <cmd>Install the following DITA-OT plug-ins that are located in the build
-                    directory:</cmd>
-                <info>
-                    <ul>
-                        <li>org.oasis.specification.chm</li>
-                        <li>org.oasis.specification.common</li>
-                        <li>org.oasis.specification.fo</li>
-                        <li>org.oasis.specification.xhtml</li>
-                    </ul>
-                </info>
-            </step>
-            <step>
-                <cmd>Install the following DITA-OT plug-ins that are located in the
-                    build/temp-authoring-publishing directory:</cmd>
-                <info>
-                    <ul>
-                        <li>org.oasis-open.dita.markupdomain.doctypes</li>
-                        <li>org.oasis-open.dita.xmldomain.doctypes</li>
-                        <li>org.oasis-open.dita.xmldomain.fo</li>
-                        <li>org.oasis-open.dita.xmldomain.html</li>
-                    </ul>
-                </info>
-            </step>
-            <step>
-                <cmd>Integrate the OASIS plug-ins.</cmd>
-            </step>
-            <step>
-                <cmd>Copy the following files from the
-                        <filepath>build/temp-authoring-publishing/</filepath> directory to the
-                    DITA-OT <filepath>dtd/technicalContent/dtd/</filepath> directory:</cmd>
-                <info>
-                    <ul>
-                        <li>concept.dtd</li>
-                        <li>reference.dtd</li>
-                    </ul>
-                    <p>The markup and XML mention domains are integrated into these document-type
-                        shells.</p>
-                </info>
-            </step>
-            <step>
-                <cmd>Copy <filepath>build/dita-1.3-spec.xml</filepath> in to your
-                        <filepath>DITA-OT1.8.5\</filepath> directory.</cmd>
-            </step>
-            <step>
-                <cmd>Edit <filepath>dita-1.3-spec.xml</filepath> to set your SVN and AH
-                    directories.</cmd>
-                <substeps>
-                    <substep>
-                        <cmd>By default the build file assumes SVN is located in
-                                <filepath>C:\dita\</filepath>, with the specification files in
-                                <filepath>C:\dita\spec\</filepath>. If this does not match your
-                            local copy of SVN, edit the following line in
-                                <filepath>dita-1.3-spec.xml</filepath> to give the proper
-                            directory.</cmd>
-                        <info>
-                            <codeblock> &lt;property name="specification.dir" value="C:\dita\spec"/&gt;</codeblock>
-                        </info>
-                    </substep>
-                    <substep>
-                        <cmd>By default the build file assumes Antenna House is installed in
-                                <filepath>C:\Program Files\Antenna House\AHFormatterV61</filepath>.
-                            If you have Antenna House installed in a different directory, edit the
-                            following line in <filepath>dita-1.3-spec.xml</filepath> to give the
-                            proper directory.</cmd>
-                        <info>
-                            <codeblock>  &lt;property name="ah.dir" value="C:\Program Files\Antenna House\AHFormatterV61"/&gt;</codeblock>
-                        </info>
-                    </substep>
-                </substeps>
-            </step>
-            <step>
-                <cmd>Use the <filepath>dita-1.3-spec.xml</filepath> build script in your DITA-OT
-                    directory to generate the DITA 1.3 spec. By default, the generated files are
-                    placed in an "out" subdirectory within the specification directory.</cmd>
-            </step>
-        </steps>
-    </taskbody>
+  <title>Setting up a build environment for the DITA 1.3 specification</title>
+  <shortdesc>In order to build the DITA 1.3 specification, you need to set up a build environment
+    that include the appropriate DITA-OT plug-ins and document-type shells.</shortdesc>
+  <taskbody>
+    <prereq>
+      <ul>
+        <li>You will need a local copy of the DITA TC SVN repository.</li>
+        <li>The builds use Antenna House to generate PDF; if you plan to generate PDF with the
+          default build script, AH need to be installed.</li>
+      </ul>
+    </prereq>
+    <steps>
+      <step>
+        <cmd>Download and install DITA-OT 1.8.5.</cmd>
+      </step>
+      <step>
+        <cmd>Delete everything except for dtd.properties from DITA-OT1.8.5/dtd</cmd>
+      </step>
+      <step>
+        <cmd>Copy the contents of [OASIS SVN]/dita/trunk/doctypes/src/1.3/dtd to
+          DITA-OT1.8.5/dtd</cmd>
+      </step>
+      <step>
+        <cmd>Copy the following directories to DITA-OT1.8.5/plugins:</cmd>
+        <info><ul>
+            <li>[OASIS SVN]/dita/trunk/build/org.oasis.specification.chm</li>
+            <li>[OASIS SVN]/dita/trunk/build/org.oasis.specification.common</li>
+            <li>[OASIS SVN]/dita/trunk/build/org.oasis.specification.fo</li>
+            <li>[OASIS SVN]/dita/trunk/build/org.oasis.specification.xhtml</li>
+          </ul></info>
+      </step>
+      <step>
+        <cmd>Open a command prompt at DITA-OT1.8.5 install directory</cmd>
+      </step>
+      <step>
+        <cmd>Type <userinput>startcmd</userinput> then press Enter</cmd>
+      </step>
+      <step>
+        <cmd>In the newly opened startcmd window, enter the following command: <userinput>ant -f
+            integrator.xml</userinput></cmd>
+        <info>Leave the startcmd window open. You will need it again in a later step.</info>
+      </step>
+      <step>
+        <cmd>Copy [OASIS SVN]/dita/trunk/spec to a directory of your choosing</cmd>
+      </step>
+      <step>
+        <cmd>Copy the following files to your new spec directory:</cmd>
+        <info><ul>
+            <li>[OASIS SVN]/dita/trunk/build/dita-1.3-spec.xml</li>
+            <li>[OASIS SVN]/dita/trunk/build/build.properties</li>
+          </ul></info>
+      </step>
+      <step>
+        <cmd>Edit lines 3 and 4 in build.properties so that they point to the locations where you
+          installed DITA-OT1.8.5 and you copied [OASIS SVN]/dita/trunk/spec.</cmd>
+      </step>
+      <step>
+        <cmd>Edit line 3 in dita-1.3-spec.xml changing the default target from
+            <userinput>all</userinput> to <userinput>pdf.overview</userinput></cmd>
+        <info>This temporary change limits production to the overview PDF.</info>
+      </step>
+      <step>
+        <cmd>In the startcmd window, change locations to the directory where you copied [OASIS
+          SVN]/dita/trunk/spec</cmd>
+      </step>
+      <step>
+        <cmd>In the startcmd window, enter the following command:</cmd>
+        <choices>
+          <choice>Windows: <userinput>set ANT_OPTS=-Xmx2048m
+              -Djavax.xml.transform.TransformerFactory=net.sf.saxon.TransformerFactoryImpl</userinput></choice>
+          <choice>OS/X or Linux: <userinput>ANT_OPTS="-Xmx2048m
+              -Djavax.xml.transform.TransformerFactory=net.sf.saxon.TransformerFactoryImpl"; export
+              ANT_OPTS</userinput></choice>
+        </choices>
+        <info>You will run out of mememory during the full build if you don't do this.
+          Alternatively, you could edit the ANT_OPTs line in startcmd.bat or startcmd.sh in your
+          copy of the DITA-OT1.8.5. If you do that, you will need to open a new startmd window
+          before the change will be in effect.</info>
+      </step>
+      <step>
+        <cmd>In the startcmd window, enter the following command: <userinput>ant -f
+            dita-1.3-spec.xml</userinput></cmd>
+        <stepresult>The output directory should contain a PDF file and .zip archive containg the
+          dita source files</stepresult>
+      </step>
+      <step>
+        <cmd>Change the default target in dita-1.3-spec.xml back to <userinput>all</userinput></cmd>
+      </step>
+      <step>
+        <cmd>In the startcmd window, enter the following command: <userinput>ant -f
+            dita-1.3-spec.xml</userinput> (same as last time)</cmd>
+        <stepresult>The output directory should contain all of the build artifacts</stepresult>
+      </step>
+    </steps>
+  </taskbody>
 </task>
