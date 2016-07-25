@@ -25,21 +25,12 @@
 
 
   <!-- Tagsmiths: The following paramaters are components used for oasis naming conventions. 15jun16 -->
-  <xsl:param name="wp-abbrev"/>
-
-
-
-  <xsl:param name="version-id"/>
   <xsl:param name="errata-num"/>
   <xsl:param name="stage-abbrev"/>
   <xsl:param name="revision-num"/>
 
 
-  <xsl:param name="part-number"/>
-  <xsl:param name="abbrev-part-name"/>
-  <xsl:param name="errata-artifact-type"/>
   <xsl:param name="outputfilebasename"/>
-  <xsl:param name="oasis-dita-uri-base"/>
   <xsl:include href="custom_oasis_toc.xsl"/> 
 
   <xsl:include href="../layout-masters_oasis.xsl"/>
@@ -591,12 +582,13 @@
             <xsl:if test="($errata-num castable as xs:double) and number($errata-num) > 0">
               <xsl:if test="($revision-num castable as xs:double) and number($revision-num) > 0">
                 <fo:inline xsl:use-attribute-sets="revised">
-                  <xsl:text> incorporating </xsl:text>
+                  <xsl:text>► incorporating </xsl:text>
                   <xsl:value-of select="$stage-abbrev"/>
-                  <xsl:text> Draft </xsl:text>
+                  <xsl:text> Draft&#xa0;</xsl:text>
                   <xsl:value-of select="$revision-num"/>
-                  <xsl:text> of Errata </xsl:text>
+                  <xsl:text> of Errata&#xa0;</xsl:text>
                   <xsl:value-of select="$errata-num"/>
+                <xsl:text>◄</xsl:text>
                 </fo:inline>
               </xsl:if>
             </xsl:if>            

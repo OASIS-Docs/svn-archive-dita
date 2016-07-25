@@ -31,14 +31,7 @@
     <property name="oasis.xhtml.plugin.location"
       value="${dita.dir}${file.separator}plugins${file.separator}org.oasis.specification.xhtml${file.separator}"/>
 
-    <property name="args.oasis.local.css"
-      value="${oasis.xhtml.plugin.location}resources${file.separator}oasis.css"/>
-    <condition property="args.css" value="${args.oasis.local.css}">
-      <not>
-        <isset property="args.css"/>
-      </not>
-    </condition>
-
+    <property name="args.cssroot" value="${oasis.xhtml.plugin.location}${file.separator}resources"/>
     <!-- Tagsmiths: args.outext was not defaulting to .html for some reason. -01nov13 -->
     <condition property="args.outext" value=".html">
       <not>
@@ -68,10 +61,15 @@
     depends="build-init, oasis_xhtml_init, preprocess_oasis, dita.map.xhtml, 
                    copy-css, generate-xhtml-footer, dita.topics.xhtml, dita.inner.topics.xhtml,
                    dita.outer.topics.xhtml, build_oasis_xhtml_coverpage, delete_frontmatter_topics, zip_oasis_output">
-    <copy file="${args.oasis.local.css}" todir="${args.oasis.xhtml.output.dir}"/>
     <delete file="${output.dir}${file.separator}dita.list"/>
     <delete file="${output.dir}${file.separator}dita.xml.properties"/>
     <delete file="${output.dir}${file.separator}index.html"/>
+  <!-- Tagsmiths: These next two targets are mutually exclusive. 22jul16 -->
+    <property name="oasis_output_dir"
+      value="${output.dir}${file.separator}v${args.oasis.bookmeta.version-id}${file.separator}errata${args.oasis.bookmeta.errata-num}${file.separator}${args.oasis.bookmeta.stage-abbrev}${args.oasis.bookmeta.revision-num}${file.separator}${args.oasis.bookmeta.errata-artifact-type}${file.separator}part${args.oasis.bookmeta.part-number}-${args.oasis.bookmeta.abbrev-part-name}"/>
+    <echoproperties/>
+    <antcall target="move_output"/>
+    <antcall target="move_output_zip"/>
   </target>
 
   <target name="zip_oasis_output" if="args.oasis.createzip">
@@ -80,7 +78,8 @@
       failonerror="false"/>
     <zip destfile="${args.oasis.xhtml.output.dir}${file.separator}${args.oasis.xhtmlzip.filename}"
       basedir="${args.oasis.xhtml.output.dir}"
-      excludes="dita.list, dita.xml.properties, index.html, *.log"/>
+      excludes="dita.list, dita.xml.properties, index.html, *.log, v${args.oasis.bookmeta.version-id}/"
+    />
   </target>
 
   <target name="build_oasis_xhtml_coverpage">
@@ -95,14 +94,104 @@
       <param name="OUTEXT" expression="${out.ext}" if="out.ext"/>
       <param name="FORMAT" expression="xhtml"/>
       <param name="FOOTER" expression="${args.ftr}"/>
+    <param name="version-id" expression="${args.oasis.bookmeta.version-id}"/>
+      <param name="errata-num" expression="${args.oasis.bookmeta.errata-num}"/>
+      <param name="stage-abbrev" expression="${args.oasis.bookmeta.stage-abbrev}"/>
+      <param name="revision-num" expression="${args.oasis.bookmeta.revision-num}"/>
     </xslt>
+  <!-- Tagsmiths: These "replace" tasks use ant properties set by org.oasis.specification.common.
+         Those properties are derived from key definitions associated with the root map. 25jul16-->
+    <replace file="${args.oasis.xhtml.output.dir}${file.separator}${outputFile.base}${args.outext}"
+      token="^TOKEN_editions-topic-in-overview^"
+      value="${args.oasis.bookmeta.editions-topic-in-overview}"/>
+    <replace file="${args.oasis.xhtml.output.dir}${file.separator}${outputFile.base}${args.outext}"
+      token="^TOKEN_part-0-html^" value="${args.oasis.bookmeta.part-0-html}"/>
+    <replace file="${args.oasis.xhtml.output.dir}${file.separator}${outputFile.base}${args.outext}"
+      token="^TOKEN_part-0-pdf^" value="${args.oasis.bookmeta.part-0-pdf}"/>
+    <replace file="${args.oasis.xhtml.output.dir}${file.separator}${outputFile.base}${args.outext}"
+      token="^TOKEN_part-0-dita-zip^" value="${args.oasis.bookmeta.part-0-dita-zip}"/>
+    <replace file="${args.oasis.xhtml.output.dir}${file.separator}${outputFile.base}${args.outext}"
+      token="^TOKEN_part-1-html-zip^" value="${args.oasis.bookmeta.part-1-html-zip}"/>
+    <replace file="${args.oasis.xhtml.output.dir}${file.separator}${outputFile.base}${args.outext}"
+      token="^TOKEN_part-1-html^" value="${args.oasis.bookmeta.part-1-html}"/>
+    <replace file="${args.oasis.xhtml.output.dir}${file.separator}${outputFile.base}${args.outext}"
+      token="^TOKEN_part-1-pdf^" value="${args.oasis.bookmeta.part-1-pdf}"/>
+    <replace file="${args.oasis.xhtml.output.dir}${file.separator}${outputFile.base}${args.outext}"
+      token="^TOKEN_part-1-chm^" value="${args.oasis.bookmeta.part-1-chm}"/>
+    <replace file="${args.oasis.xhtml.output.dir}${file.separator}${outputFile.base}${args.outext}"
+      token="^TOKEN_part-1-grammars^" value="${args.oasis.bookmeta.part-1-grammars}"/>
+    <replace file="${args.oasis.xhtml.output.dir}${file.separator}${outputFile.base}${args.outext}"
+      token="^TOKEN_part-1-dita^" value="${args.oasis.bookmeta.part-1-dita}"/>
+    <replace file="${args.oasis.xhtml.output.dir}${file.separator}${outputFile.base}${args.outext}"
+      token="^TOKEN_part-2-html-zip^" value="${args.oasis.bookmeta.part-2-html-zip}"/>
+    <replace file="${args.oasis.xhtml.output.dir}${file.separator}${outputFile.base}${args.outext}"
+      token="^TOKEN_part-2-html^" value="${args.oasis.bookmeta.part-2-html}"/>
+    <replace file="${args.oasis.xhtml.output.dir}${file.separator}${outputFile.base}${args.outext}"
+      token="^TOKEN_part-2-pdf^" value="${args.oasis.bookmeta.part-2-pdf}"/>
+    <replace file="${args.oasis.xhtml.output.dir}${file.separator}${outputFile.base}${args.outext}"
+      token="^TOKEN_part-2-chm^" value="${args.oasis.bookmeta.part-2-chm}"/>
+    <replace file="${args.oasis.xhtml.output.dir}${file.separator}${outputFile.base}${args.outext}"
+      token="^TOKEN_part-2-grammars^" value="${args.oasis.bookmeta.part-2-grammars}"/>
+    <replace file="${args.oasis.xhtml.output.dir}${file.separator}${outputFile.base}${args.outext}"
+      token="^TOKEN_part-2-dita^" value="${args.oasis.bookmeta.part-2-dita}"/>
+    <replace file="${args.oasis.xhtml.output.dir}${file.separator}${outputFile.base}${args.outext}"
+      token="^TOKEN_part-3-html-zip^" value="${args.oasis.bookmeta.part-3-html-zip}"/>
+    <replace file="${args.oasis.xhtml.output.dir}${file.separator}${outputFile.base}${args.outext}"
+      token="^TOKEN_part-3-html^" value="${args.oasis.bookmeta.part-3-html}"/>
+    <replace file="${args.oasis.xhtml.output.dir}${file.separator}${outputFile.base}${args.outext}"
+      token="^TOKEN_part-3-pdf^" value="${args.oasis.bookmeta.part-3-pdf}"/>
+    <replace file="${args.oasis.xhtml.output.dir}${file.separator}${outputFile.base}${args.outext}"
+      token="^TOKEN_part-3-chm^" value="${args.oasis.bookmeta.part-3-chm}"/>
+    <replace file="${args.oasis.xhtml.output.dir}${file.separator}${outputFile.base}${args.outext}"
+      token="^TOKEN_part-3-grammars^" value="${args.oasis.bookmeta.part-3-grammars}"/>
+    <replace file="${args.oasis.xhtml.output.dir}${file.separator}${outputFile.base}${args.outext}"
+      token="^TOKEN_part-3-dita^" value="${args.oasis.bookmeta.part-3-dita}"/>
+    <replace file="${args.oasis.xhtml.output.dir}${file.separator}${outputFile.base}${args.outext}"
+      token="^TOKEN_previous-part-0-html^" value="${args.oasis.bookmeta.previous-part-0-html}"/>
+    <replace file="${args.oasis.xhtml.output.dir}${file.separator}${outputFile.base}${args.outext}"
+      token="^TOKEN_previous-part-0-pdf^" value="${args.oasis.bookmeta.previous-part-0-pdf}"/>
+    <replace file="${args.oasis.xhtml.output.dir}${file.separator}${outputFile.base}${args.outext}"
+      token="^TOKEN_previous-part-1-html^" value="${args.oasis.bookmeta.previous-part-1-html}"/>
+    <replace file="${args.oasis.xhtml.output.dir}${file.separator}${outputFile.base}${args.outext}"
+      token="^TOKEN_previous-part-1-pdf^" value="${args.oasis.bookmeta.previous-part-1-pdf}"/>
+    <replace file="${args.oasis.xhtml.output.dir}${file.separator}${outputFile.base}${args.outext}"
+      token="^TOKEN_previous-part-2-html^" value="${args.oasis.bookmeta.previous-part-2-html}"/>
+    <replace file="${args.oasis.xhtml.output.dir}${file.separator}${outputFile.base}${args.outext}"
+      token="^TOKEN_previous-part-2-pdf^" value="${args.oasis.bookmeta.previous-part-2-pdf}"/>
+    <replace file="${args.oasis.xhtml.output.dir}${file.separator}${outputFile.base}${args.outext}"
+      token="^TOKEN_previous-part-3-html^" value="${args.oasis.bookmeta.previous-part-3-html}"/>
+    <replace file="${args.oasis.xhtml.output.dir}${file.separator}${outputFile.base}${args.outext}"
+      token="^TOKEN_previous-part-3-pdf^" value="${args.oasis.bookmeta.previous-part-3-pdf}"/>
+    <replace file="${args.oasis.xhtml.output.dir}${file.separator}${outputFile.base}${args.outext}"
+      token="^TOKEN_latest-part-0-html^" value="${args.oasis.bookmeta.latest-part-0-html}"/>
+    <replace file="${args.oasis.xhtml.output.dir}${file.separator}${outputFile.base}${args.outext}"
+      token="^TOKEN_latest-part-0-pdf^" value="${args.oasis.bookmeta.latest-part-0-pdf}"/>
+    <replace file="${args.oasis.xhtml.output.dir}${file.separator}${outputFile.base}${args.outext}"
+      token="^TOKEN_latest-part-1-html^" value="${args.oasis.bookmeta.latest-part-1-html}"/>
+    <replace file="${args.oasis.xhtml.output.dir}${file.separator}${outputFile.base}${args.outext}"
+      token="^TOKEN_latest-part-1-pdf^" value="${args.oasis.bookmeta.latest-part-1-pdf}"/>
+    <replace file="${args.oasis.xhtml.output.dir}${file.separator}${outputFile.base}${args.outext}"
+      token="^TOKEN_latest-part-2-html^" value="${args.oasis.bookmeta.latest-part-2-html}"/>
+    <replace file="${args.oasis.xhtml.output.dir}${file.separator}${outputFile.base}${args.outext}"
+      token="^TOKEN_latest-part-2-pdf^" value="${args.oasis.bookmeta.latest-part-2-pdf}"/>
+    <replace file="${args.oasis.xhtml.output.dir}${file.separator}${outputFile.base}${args.outext}"
+      token="^TOKEN_latest-part-3-html^" value="${args.oasis.bookmeta.latest-part-3-html}"/>
+    <replace file="${args.oasis.xhtml.output.dir}${file.separator}${outputFile.base}${args.outext}"
+      token="^TOKEN_latest-part-3-pdf^" value="${args.oasis.bookmeta.latest-part-3-pdf}"/>
+    <replace file="${args.oasis.xhtml.output.dir}${file.separator}${outputFile.base}${args.outext}"
+      token="^TOKEN_related-work-0-html^" value="${args.oasis.bookmeta.related-work-0-html}"/>
+    <replace file="${args.oasis.xhtml.output.dir}${file.separator}${outputFile.base}${args.outext}"
+      token="^TOKEN_related-work-1-html^" value="${args.oasis.bookmeta.related-work-1-html}"/>
+    <replace file="${args.oasis.xhtml.output.dir}${file.separator}${outputFile.base}${args.outext}"
+      token="^TOKEN_related-work-2-html^" value="${args.oasis.bookmeta.related-work-2-html}"/>
+    <replace file="${args.oasis.xhtml.output.dir}${file.separator}${outputFile.base}${args.outext}"
+      token="^TOKEN_related-work-3-html^" value="${args.oasis.bookmeta.related-work-3-html}"/>
   </target>
 
   <!-- Tagsmiths: Added this target to get rid of frontmatter topics. This needs to occur before
     target zip_oasis_output gets invoked. -01nov13 -->
   <target name="delete_frontmatter_topics">
-    <delete file="${args.oasis.xhtml.output.dir}${file.separator}${args.oasis.coverpage.source}"/>
-    <delete file="${args.oasis.xhtml.output.dir}${file.separator}${args.oasis.notices.source}"/>
+    <delete dir="${output.dir}${file.separator}resources/" includeemptydirs="yes"/>
   </target>
 
   <target name="generate-xhtml-footer" unless="args.ftr">
@@ -123,4 +212,29 @@
     </xslt>
   </target>
 
+<target name="move_output" unless="args.oasis.createzip">
+    <!-- Tagsmiths: Move the all xhtml output files into an OASIS prescibed folder structure. 21jul16-->
+    <property name="finaloutput.dir" value="${oasis_output_dir}"/>
+    <move todir="${finaloutput.dir}">
+      <fileset dir="${output.dir}">
+        <include name="**/*"/>
+        <exclude name="v${args.oasis.bookmeta.version-id}/"/>
+      </fileset>
+    </move>
+  </target>
+
+  <target name="move_output_zip" if="args.oasis.createzip">
+    <!-- Tagsmiths: Move the .zip output file into an OASIS prescibed folder structure. 21jul16-->
+    <property name="finaloutput.dir" value="${oasis_output_dir}"/>
+    <move todir="${finaloutput.dir}">
+      <fileset dir="${output.dir}">
+        <include name="**/*.zip"/>
+        <exclude name="v${args.oasis.bookmeta.version-id}/"/>
+      </fileset>
+    </move>
+    <delete dir="${output.dir}" includeemptydirs="true">
+      <include name="**/*"/>
+      <exclude name="v${args.oasis.bookmeta.version-id}/"/>
+    </delete>
+  </target>
 </project>

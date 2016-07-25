@@ -56,18 +56,25 @@
   <!-- Mimic normal XHTML processing, but add in the cover page and adjust maplink -->
   <target name="dita2pdf_oasis"
     depends="build-init, oasis_pdf_init, preprocess_oasis, oasis_map2pdf2">
-    <!-- Perform a normal PDF build, with OASIS common processing.
-         Then delete the extra Customization and Configuration directories. -->
-    <dirname property="part.dir" file="${output.dir}"/>
-    <dirname property="outputstub" file="${part.dir}"/>
-    <property name="finaloutput.dir"
-      value="${outputstub}${file.separator}v${args.oasis.bookmeta.version-id}${file.separator}errata${args.oasis.bookmeta.errata-num}${file.separator}${args.oasis.bookmeta.stage-abbrev}${args.oasis.bookmeta.revision-num}${file.separator}${args.oasis.bookmeta.errata-artifact-type}${file.separator}part${args.oasis.bookmeta.part-number}-${args.oasis.bookmeta.abbrev-part-name}"/>
-    <move todir="${finaloutput.dir}">
+    <!-- Tagsmiths: Move the .pdf file into an OASIS prescibed folder structure,
+         delete everything else in the output folder. 20jul16-->
+    <property name="oasis_output_dir"
+      value="${output.dir}${file.separator}v${args.oasis.bookmeta.version-id}${file.separator}errata${args.oasis.bookmeta.errata-num}${file.separator}${args.oasis.bookmeta.stage-abbrev}${args.oasis.bookmeta.revision-num}${file.separator}${args.oasis.bookmeta.errata-artifact-type}${file.separator}part${args.oasis.bookmeta.part-number}-${args.oasis.bookmeta.abbrev-part-name}"/>
+    <move todir="${oasis_output_dir}">
       <fileset dir="${output.dir}">
         <include name="*.pdf"/>
+        <exclude name="v${args.oasis.bookmeta.version-id}/"/>
       </fileset>
     </move>
-  <delete dir="${part.dir}"/>
+    <delete dir="${output.dir}" includeemptydirs="true">
+      <include name="**/"/>
+      <exclude name="v${args.oasis.bookmeta.version-id}/"/>
+    </delete>
+    <property name="svn_grammar_root"
+      value="${svn_root}${file.separator}doctypes${file.separator}src${file.separator}1.3"/>
+  <property name="svn_spec_root" value="${svn_root}${file.separator}spec"/>
+  <antcall target="package_files"/>
+    <echoproperties/>
   </target>
 
 <target name="oasis_map2pdf2" unless="noMap">
@@ -79,55 +86,355 @@
         <param name="style" location="${dita.plugin.org.dita.pdf2.dir}/xsl/common/topicmerge.xsl"/>
       </module>
     </pipeline>
-    <replace file="${dita.temp.dir.fullpath}${file.separator}${dita.map.filename.root}_MERGED.xml" token="TOKEN_editions-topic-in-overview" value="${args.oasis.bookmeta.editions-topic-in-overview}"/>
-    <replace file="${dita.temp.dir.fullpath}${file.separator}${dita.map.filename.root}_MERGED.xml" token="TOKEN_part-0-html" value="${args.oasis.bookmeta.part-0-html}"/>
-    <replace file="${dita.temp.dir.fullpath}${file.separator}${dita.map.filename.root}_MERGED.xml" token="TOKEN_part-0-pdf" value="${args.oasis.bookmeta.part-0-pdf}"/>
-    <replace file="${dita.temp.dir.fullpath}${file.separator}${dita.map.filename.root}_MERGED.xml" token="TOKEN_part-0-dita-zip" value="${args.oasis.bookmeta.part-0-dita-zip}"/>
-    <!-- These next two must be in this order because TOKEN_part-1-html is a substring of TOKEN_part-1-html-zip -->
+    <!-- Tagsmiths: These "replace" tasks use ant properties set by org.oasis.specification.common.
+         Those properties are derived from key definitions associated with the root map. 25jul16-->
     <replace file="${dita.temp.dir.fullpath}${file.separator}${dita.map.filename.root}_MERGED.xml"
-      token="TOKEN_part-1-html-zip" value="${args.oasis.bookmeta.part-1-html-zip}"/>
-    <replace file="${dita.temp.dir.fullpath}${file.separator}${dita.map.filename.root}_MERGED.xml" token="TOKEN_part-1-html" value="${args.oasis.bookmeta.part-1-html}"/>
-    <replace file="${dita.temp.dir.fullpath}${file.separator}${dita.map.filename.root}_MERGED.xml" token="TOKEN_part-1-pdf" value="${args.oasis.bookmeta.part-1-pdf}"/>
-    <replace file="${dita.temp.dir.fullpath}${file.separator}${dita.map.filename.root}_MERGED.xml" token="TOKEN_part-1-chm" value="${args.oasis.bookmeta.part-1-chm}"/>
-    <replace file="${dita.temp.dir.fullpath}${file.separator}${dita.map.filename.root}_MERGED.xml" token="TOKEN_part-1-grammars" value="${args.oasis.bookmeta.part-1-grammars}"/>
-    <replace file="${dita.temp.dir.fullpath}${file.separator}${dita.map.filename.root}_MERGED.xml" token="TOKEN_part-1-dita" value="${args.oasis.bookmeta.part-1-dita}"/>
-    <!-- These next two must be in this order because TOKEN_part-2-html is a substring of TOKEN_part-2-html-zip -->
+      token="^TOKEN_editions-topic-in-overview^"
+      value="${args.oasis.bookmeta.editions-topic-in-overview}"/>
     <replace file="${dita.temp.dir.fullpath}${file.separator}${dita.map.filename.root}_MERGED.xml"
-      token="TOKEN_part-2-html-zip" value="${args.oasis.bookmeta.part-2-html-zip}"/>
-    <replace file="${dita.temp.dir.fullpath}${file.separator}${dita.map.filename.root}_MERGED.xml" token="TOKEN_part-2-html" value="${args.oasis.bookmeta.part-2-html}"/>
-    <replace file="${dita.temp.dir.fullpath}${file.separator}${dita.map.filename.root}_MERGED.xml" token="TOKEN_part-2-pdf" value="${args.oasis.bookmeta.part-2-pdf}"/>
-    <replace file="${dita.temp.dir.fullpath}${file.separator}${dita.map.filename.root}_MERGED.xml" token="TOKEN_part-2-chm" value="${args.oasis.bookmeta.part-2-chm}"/>
-    <replace file="${dita.temp.dir.fullpath}${file.separator}${dita.map.filename.root}_MERGED.xml" token="TOKEN_part-2-grammars" value="${args.oasis.bookmeta.part-2-grammars}"/>
-    <replace file="${dita.temp.dir.fullpath}${file.separator}${dita.map.filename.root}_MERGED.xml" token="TOKEN_part-2-dita" value="${args.oasis.bookmeta.part-2-dita}"/>
-    <!-- These next two must be in this order because TOKEN_part-3-html is a substring of TOKEN_part-3-html-zip -->
+      token="^TOKEN_part-0-html^" value="${args.oasis.bookmeta.part-0-html}"/>
     <replace file="${dita.temp.dir.fullpath}${file.separator}${dita.map.filename.root}_MERGED.xml"
-      token="TOKEN_part-3-html-zip" value="${args.oasis.bookmeta.part-3-html-zip}"/>
-    <replace file="${dita.temp.dir.fullpath}${file.separator}${dita.map.filename.root}_MERGED.xml" token="TOKEN_part-3-html" value="${args.oasis.bookmeta.part-3-html}"/>
-    <replace file="${dita.temp.dir.fullpath}${file.separator}${dita.map.filename.root}_MERGED.xml" token="TOKEN_part-3-pdf" value="${args.oasis.bookmeta.part-3-pdf}"/>
-    <replace file="${dita.temp.dir.fullpath}${file.separator}${dita.map.filename.root}_MERGED.xml" token="TOKEN_part-3-chm" value="${args.oasis.bookmeta.part-3-chm}"/>
-    <replace file="${dita.temp.dir.fullpath}${file.separator}${dita.map.filename.root}_MERGED.xml" token="TOKEN_part-3-grammars" value="${args.oasis.bookmeta.part-3-grammars}"/>
-    <replace file="${dita.temp.dir.fullpath}${file.separator}${dita.map.filename.root}_MERGED.xml" token="TOKEN_part-3-dita" value="${args.oasis.bookmeta.part-3-dita}"/>
-    <replace file="${dita.temp.dir.fullpath}${file.separator}${dita.map.filename.root}_MERGED.xml" token="TOKEN_previous-part-0-html" value="${args.oasis.bookmeta.previous-part-0-html}"/>
-    <replace file="${dita.temp.dir.fullpath}${file.separator}${dita.map.filename.root}_MERGED.xml" token="TOKEN_previous-part-0-pdf" value="${args.oasis.bookmeta.previous-part-0-pdf}"/>
-    <replace file="${dita.temp.dir.fullpath}${file.separator}${dita.map.filename.root}_MERGED.xml" token="TOKEN_previous-part-1-html" value="${args.oasis.bookmeta.previous-part-1-html}"/>
-    <replace file="${dita.temp.dir.fullpath}${file.separator}${dita.map.filename.root}_MERGED.xml" token="TOKEN_previous-part-1-pdf" value="${args.oasis.bookmeta.previous-part-1-pdf}"/>
-    <replace file="${dita.temp.dir.fullpath}${file.separator}${dita.map.filename.root}_MERGED.xml" token="TOKEN_previous-part-2-html" value="${args.oasis.bookmeta.previous-part-2-html}"/>
-    <replace file="${dita.temp.dir.fullpath}${file.separator}${dita.map.filename.root}_MERGED.xml" token="TOKEN_previous-part-2-pdf" value="${args.oasis.bookmeta.previous-part-2-pdf}"/>
-    <replace file="${dita.temp.dir.fullpath}${file.separator}${dita.map.filename.root}_MERGED.xml" token="TOKEN_previous-part-3-html" value="${args.oasis.bookmeta.previous-part-3-html}"/>
-    <replace file="${dita.temp.dir.fullpath}${file.separator}${dita.map.filename.root}_MERGED.xml" token="TOKEN_previous-part-3-pdf" value="${args.oasis.bookmeta.previous-part-3-pdf}"/>
-    <replace file="${dita.temp.dir.fullpath}${file.separator}${dita.map.filename.root}_MERGED.xml" token="TOKEN_latest-part-0-html" value="${args.oasis.bookmeta.latest-part-0-html}"/>
-    <replace file="${dita.temp.dir.fullpath}${file.separator}${dita.map.filename.root}_MERGED.xml" token="TOKEN_latest-part-0-pdf" value="${args.oasis.bookmeta.latest-part-0-pdf}"/>
-    <replace file="${dita.temp.dir.fullpath}${file.separator}${dita.map.filename.root}_MERGED.xml" token="TOKEN_latest-part-1-html" value="${args.oasis.bookmeta.latest-part-1-html}"/>
-    <replace file="${dita.temp.dir.fullpath}${file.separator}${dita.map.filename.root}_MERGED.xml" token="TOKEN_latest-part-1-pdf" value="${args.oasis.bookmeta.latest-part-1-pdf}"/>
-    <replace file="${dita.temp.dir.fullpath}${file.separator}${dita.map.filename.root}_MERGED.xml" token="TOKEN_latest-part-2-html" value="${args.oasis.bookmeta.latest-part-2-html}"/>
-    <replace file="${dita.temp.dir.fullpath}${file.separator}${dita.map.filename.root}_MERGED.xml" token="TOKEN_latest-part-2-pdf" value="${args.oasis.bookmeta.latest-part-2-pdf}"/>
-    <replace file="${dita.temp.dir.fullpath}${file.separator}${dita.map.filename.root}_MERGED.xml" token="TOKEN_latest-part-3-html" value="${args.oasis.bookmeta.latest-part-3-html}"/>
-    <replace file="${dita.temp.dir.fullpath}${file.separator}${dita.map.filename.root}_MERGED.xml" token="TOKEN_latest-part-3-pdf" value="${args.oasis.bookmeta.latest-part-3-pdf}"/>
-    <replace file="${dita.temp.dir.fullpath}${file.separator}${dita.map.filename.root}_MERGED.xml" token="TOKEN_related-work-0-html" value="${args.oasis.bookmeta.related-work-0-html}"/>
-    <replace file="${dita.temp.dir.fullpath}${file.separator}${dita.map.filename.root}_MERGED.xml" token="TOKEN_related-work-1-html" value="${args.oasis.bookmeta.related-work-1-html}"/>
-    <replace file="${dita.temp.dir.fullpath}${file.separator}${dita.map.filename.root}_MERGED.xml" token="TOKEN_related-work-2-html" value="${args.oasis.bookmeta.related-work-2-html}"/>
-    <replace file="${dita.temp.dir.fullpath}${file.separator}${dita.map.filename.root}_MERGED.xml" token="TOKEN_related-work-3-html" value="${args.oasis.bookmeta.related-work-3-html}"/>
+      token="^TOKEN_part-0-pdf^" value="${args.oasis.bookmeta.part-0-pdf}"/>
+    <replace file="${dita.temp.dir.fullpath}${file.separator}${dita.map.filename.root}_MERGED.xml"
+      token="^TOKEN_part-0-dita-zip^" value="${args.oasis.bookmeta.part-0-dita-zip}"/>
+    <replace file="${dita.temp.dir.fullpath}${file.separator}${dita.map.filename.root}_MERGED.xml"
+      token="^TOKEN_part-1-html-zip^" value="${args.oasis.bookmeta.part-1-html-zip}"/>
+    <replace file="${dita.temp.dir.fullpath}${file.separator}${dita.map.filename.root}_MERGED.xml"
+      token="^TOKEN_part-1-html^" value="${args.oasis.bookmeta.part-1-html}"/>
+    <replace file="${dita.temp.dir.fullpath}${file.separator}${dita.map.filename.root}_MERGED.xml"
+      token="^TOKEN_part-1-pdf^" value="${args.oasis.bookmeta.part-1-pdf}"/>
+    <replace file="${dita.temp.dir.fullpath}${file.separator}${dita.map.filename.root}_MERGED.xml"
+      token="^TOKEN_part-1-chm^" value="${args.oasis.bookmeta.part-1-chm}"/>
+    <replace file="${dita.temp.dir.fullpath}${file.separator}${dita.map.filename.root}_MERGED.xml"
+      token="^TOKEN_part-1-grammars^" value="${args.oasis.bookmeta.part-1-grammars}"/>
+    <replace file="${dita.temp.dir.fullpath}${file.separator}${dita.map.filename.root}_MERGED.xml"
+      token="^TOKEN_part-1-dita^" value="${args.oasis.bookmeta.part-1-dita}"/>
+    <replace file="${dita.temp.dir.fullpath}${file.separator}${dita.map.filename.root}_MERGED.xml"
+      token="^TOKEN_part-2-html-zip^" value="${args.oasis.bookmeta.part-2-html-zip}"/>
+    <replace file="${dita.temp.dir.fullpath}${file.separator}${dita.map.filename.root}_MERGED.xml"
+      token="^TOKEN_part-2-html^" value="${args.oasis.bookmeta.part-2-html}"/>
+    <replace file="${dita.temp.dir.fullpath}${file.separator}${dita.map.filename.root}_MERGED.xml"
+      token="^TOKEN_part-2-pdf^" value="${args.oasis.bookmeta.part-2-pdf}"/>
+    <replace file="${dita.temp.dir.fullpath}${file.separator}${dita.map.filename.root}_MERGED.xml"
+      token="^TOKEN_part-2-chm^" value="${args.oasis.bookmeta.part-2-chm}"/>
+    <replace file="${dita.temp.dir.fullpath}${file.separator}${dita.map.filename.root}_MERGED.xml"
+      token="^TOKEN_part-2-grammars^" value="${args.oasis.bookmeta.part-2-grammars}"/>
+    <replace file="${dita.temp.dir.fullpath}${file.separator}${dita.map.filename.root}_MERGED.xml"
+      token="^TOKEN_part-2-dita^" value="${args.oasis.bookmeta.part-2-dita}"/>
+    <replace file="${dita.temp.dir.fullpath}${file.separator}${dita.map.filename.root}_MERGED.xml"
+      token="^TOKEN_part-3-html-zip^" value="${args.oasis.bookmeta.part-3-html-zip}"/>
+    <replace file="${dita.temp.dir.fullpath}${file.separator}${dita.map.filename.root}_MERGED.xml"
+      token="^TOKEN_part-3-html^" value="${args.oasis.bookmeta.part-3-html}"/>
+    <replace file="${dita.temp.dir.fullpath}${file.separator}${dita.map.filename.root}_MERGED.xml"
+      token="^TOKEN_part-3-pdf^" value="${args.oasis.bookmeta.part-3-pdf}"/>
+    <replace file="${dita.temp.dir.fullpath}${file.separator}${dita.map.filename.root}_MERGED.xml"
+      token="^TOKEN_part-3-chm^" value="${args.oasis.bookmeta.part-3-chm}"/>
+    <replace file="${dita.temp.dir.fullpath}${file.separator}${dita.map.filename.root}_MERGED.xml"
+      token="^TOKEN_part-3-grammars^" value="${args.oasis.bookmeta.part-3-grammars}"/>
+    <replace file="${dita.temp.dir.fullpath}${file.separator}${dita.map.filename.root}_MERGED.xml"
+      token="^TOKEN_part-3-dita^" value="${args.oasis.bookmeta.part-3-dita}"/>
+    <replace file="${dita.temp.dir.fullpath}${file.separator}${dita.map.filename.root}_MERGED.xml"
+      token="^TOKEN_previous-part-0-html^" value="${args.oasis.bookmeta.previous-part-0-html}"/>
+    <replace file="${dita.temp.dir.fullpath}${file.separator}${dita.map.filename.root}_MERGED.xml"
+      token="^TOKEN_previous-part-0-pdf^" value="${args.oasis.bookmeta.previous-part-0-pdf}"/>
+    <replace file="${dita.temp.dir.fullpath}${file.separator}${dita.map.filename.root}_MERGED.xml"
+      token="^TOKEN_previous-part-1-html^" value="${args.oasis.bookmeta.previous-part-1-html}"/>
+    <replace file="${dita.temp.dir.fullpath}${file.separator}${dita.map.filename.root}_MERGED.xml"
+      token="^TOKEN_previous-part-1-pdf^" value="${args.oasis.bookmeta.previous-part-1-pdf}"/>
+    <replace file="${dita.temp.dir.fullpath}${file.separator}${dita.map.filename.root}_MERGED.xml"
+      token="^TOKEN_previous-part-2-html^" value="${args.oasis.bookmeta.previous-part-2-html}"/>
+    <replace file="${dita.temp.dir.fullpath}${file.separator}${dita.map.filename.root}_MERGED.xml"
+      token="^TOKEN_previous-part-2-pdf^" value="${args.oasis.bookmeta.previous-part-2-pdf}"/>
+    <replace file="${dita.temp.dir.fullpath}${file.separator}${dita.map.filename.root}_MERGED.xml"
+      token="^TOKEN_previous-part-3-html^" value="${args.oasis.bookmeta.previous-part-3-html}"/>
+    <replace file="${dita.temp.dir.fullpath}${file.separator}${dita.map.filename.root}_MERGED.xml"
+      token="^TOKEN_previous-part-3-pdf^" value="${args.oasis.bookmeta.previous-part-3-pdf}"/>
+    <replace file="${dita.temp.dir.fullpath}${file.separator}${dita.map.filename.root}_MERGED.xml"
+      token="^TOKEN_latest-part-0-html^" value="${args.oasis.bookmeta.latest-part-0-html}"/>
+    <replace file="${dita.temp.dir.fullpath}${file.separator}${dita.map.filename.root}_MERGED.xml"
+      token="^TOKEN_latest-part-0-pdf^" value="${args.oasis.bookmeta.latest-part-0-pdf}"/>
+    <replace file="${dita.temp.dir.fullpath}${file.separator}${dita.map.filename.root}_MERGED.xml"
+      token="^TOKEN_latest-part-1-html^" value="${args.oasis.bookmeta.latest-part-1-html}"/>
+    <replace file="${dita.temp.dir.fullpath}${file.separator}${dita.map.filename.root}_MERGED.xml"
+      token="^TOKEN_latest-part-1-pdf^" value="${args.oasis.bookmeta.latest-part-1-pdf}"/>
+    <replace file="${dita.temp.dir.fullpath}${file.separator}${dita.map.filename.root}_MERGED.xml"
+      token="^TOKEN_latest-part-2-html^" value="${args.oasis.bookmeta.latest-part-2-html}"/>
+    <replace file="${dita.temp.dir.fullpath}${file.separator}${dita.map.filename.root}_MERGED.xml"
+      token="^TOKEN_latest-part-2-pdf^" value="${args.oasis.bookmeta.latest-part-2-pdf}"/>
+    <replace file="${dita.temp.dir.fullpath}${file.separator}${dita.map.filename.root}_MERGED.xml"
+      token="^TOKEN_latest-part-3-html^" value="${args.oasis.bookmeta.latest-part-3-html}"/>
+    <replace file="${dita.temp.dir.fullpath}${file.separator}${dita.map.filename.root}_MERGED.xml"
+      token="^TOKEN_latest-part-3-pdf^" value="${args.oasis.bookmeta.latest-part-3-pdf}"/>
+    <replace file="${dita.temp.dir.fullpath}${file.separator}${dita.map.filename.root}_MERGED.xml"
+      token="^TOKEN_related-work-0-html^" value="${args.oasis.bookmeta.related-work-0-html}"/>
+    <replace file="${dita.temp.dir.fullpath}${file.separator}${dita.map.filename.root}_MERGED.xml"
+      token="^TOKEN_related-work-1-html^" value="${args.oasis.bookmeta.related-work-1-html}"/>
+    <replace file="${dita.temp.dir.fullpath}${file.separator}${dita.map.filename.root}_MERGED.xml"
+      token="^TOKEN_related-work-2-html^" value="${args.oasis.bookmeta.related-work-2-html}"/>
+    <replace file="${dita.temp.dir.fullpath}${file.separator}${dita.map.filename.root}_MERGED.xml"
+      token="^TOKEN_related-work-3-html^" value="${args.oasis.bookmeta.related-work-3-html}"/>
     <antcall target="publish.map.pdf"/>
+    </target>
+
+<!-- Tagsmiths: Property "svn_root" should point to the dita/trunk directory in your local
+       OASIS SVN instance. This property is typically set from a local build.properties file.
+       To suppress packaging, simply leave svn_root undefined in your build environment. 25jul16 -->
+  <target name="package_files" depends="
+    overview_source, 
+    base_grammar, 
+    base_source, 
+    tech_grammar, 
+    tech_source,
+    lt_grammar,
+    lt_source"
+    if="svn_root"/>
+
+  <!-- Tagsmiths: the "base" property gets passed from the build environment
+       (e.g., dita-1.3-spec.xml). 25jul16-->
+  <target name="base_grammar" if="base">
+    <copy todir="${dita.temp.dir}${file.separator}base-grammars">
+      <fileset dir="${svn_grammar_root}">
+        <include name="catalog.xml"/>
+        <include name="dtd/base/"/>
+        <include name="dtd/ditaval/"/>
+        <include name="dtd/subjectScheme/"/>
+        <include name="rng/base/"/>
+        <include name="rng/ditaval/"/>
+        <include name="rng/subjectScheme/"/>
+        <include name="schema/base/"/>
+        <include name="schema/ditaval/"/>
+        <include name="schema/subjectScheme/"/>
+        <include name="schema-url/base/"/>
+        <include name="schema-url/ditaval/"/>
+        <include name="schema-url/subjectScheme/"/>
+      </fileset>
+    </copy>
+    <copy file="${svn_grammar_root}${file.separator}dtd${file.separator}catalog-base.xml"
+      tofile="${dita.temp.dir}${file.separator}base-grammars${file.separator}dtd${file.separator}catalog.xml"/>
+    <copy file="${svn_grammar_root}${file.separator}rng${file.separator}catalog-base.xml"
+      tofile="${dita.temp.dir}${file.separator}base-grammars${file.separator}rng${file.separator}catalog.xml"/>
+    <copy file="${svn_grammar_root}${file.separator}schema${file.separator}catalog-base.xml"
+      tofile="${dita.temp.dir}${file.separator}base-grammars${file.separator}schema${file.separator}catalog.xml"/>
+    <copy file="${svn_grammar_root}${file.separator}schema-url${file.separator}catalog-base.xml"
+      tofile="${dita.temp.dir}${file.separator}base-grammars${file.separator}schema-url${file.separator}catalog.xml"/>
+    <replace dir="${dita.temp.dir}${file.separator}base-grammars${file.separator}"
+      token="^SPEC_RELEASE_TYPE^" value="${args.oasis.bookmeta.spec-release-type}"/>
+    <replace dir="${dita.temp.dir}${file.separator}base-grammars${file.separator}"
+      token="^DOC_APPROVAL_DATE^" value="${args.oasis.bookmeta.approval-date}"/>
+    <replace dir="${dita.temp.dir}${file.separator}base-grammars${file.separator}"
+      token="^GRAMMAR_FILE_ZIP_URL^" value="${args.oasis.bookmeta.part-0-html}"/>
+    <zip destfile="${oasis_output_dir}${file.separator}${args.oasis.bookmeta.grammarfilename}">
+      <fileset dir="${dita.temp.dir}">
+        <include name="base-grammars/"/>
+      </fileset>
+    </zip>
+  </target>
+  
+  <!-- Tagsmiths: the "technical-content" property gets passed from the build environment
+       (e.g., dita-1.3-spec.xml). 25jul16-->
+  <target name="tech_grammar" if="technical-content">
+    <copy todir="${dita.temp.dir}${file.separator}technical-content">
+      <fileset dir="${svn_grammar_root}">
+        <include name="catalog.xml"/>
+        <include name="dtd/base/"/>
+        <include name="dtd/bookmap/"/>
+        <include name="dtd/ditaval/"/>
+        <include name="dtd/machineryIndustry/"/>
+        <include name="dtd/subjectScheme/"/>
+        <include name="dtd/technicalContent/"/>
+        <include name="dtd/xnal/"/>
+        <include name="rng/base/"/>
+        <include name="rng/bookmap/"/>
+        <include name="rng/ditaval/"/>
+        <include name="rng/machineryIndustry/"/>
+        <include name="rng/subjectScheme/"/>
+        <include name="rng/technicalContent/"/>
+        <include name="rng/xnal/"/>
+        <include name="schema/base/"/>
+        <include name="schema/bookmap/"/>
+        <include name="schema/ditaval/"/>
+        <include name="schema/machineryIndustry/"/>
+        <include name="schema/subjectScheme/"/>
+        <include name="schema/technicalContent/"/>
+        <include name="schema/xnal/"/>
+        <include name="schema-url/base/"/>
+        <include name="schema-url/bookmap/"/>
+        <include name="schema-url/ditaval/"/>
+        <include name="schema-url/machineryIndustry/"/>
+        <include name="schema-url/subjectScheme/"/>
+        <include name="schema-url/technicalContent/"/>
+        <include name="schema-url/xnal/"/>
+      </fileset>
+    </copy>
+    <copy
+      file="${svn_grammar_root}${file.separator}dtd${file.separator}catalog-technical-content.xml"
+      tofile="${dita.temp.dir}${file.separator}technical-content${file.separator}dtd${file.separator}catalog.xml"/>
+    <copy
+      file="${svn_grammar_root}${file.separator}rng${file.separator}catalog-technical-content.xml"
+      tofile="${dita.temp.dir}${file.separator}technical-content${file.separator}rng${file.separator}catalog.xml"/>
+    <copy
+      file="${svn_grammar_root}${file.separator}schema${file.separator}catalog-technical-content.xml"
+      tofile="${dita.temp.dir}${file.separator}technical-content${file.separator}schema${file.separator}catalog.xml"/>
+    <copy
+      file="${svn_grammar_root}${file.separator}schema-url${file.separator}catalog-technical-content.xml"
+      tofile="${dita.temp.dir}${file.separator}technical-content${file.separator}schema-url${file.separator}catalog.xml"/>
+    <replace dir="${dita.temp.dir}${file.separator}technical-content${file.separator}"
+      token="^SPEC_RELEASE_TYPE^" value="${args.oasis.bookmeta.spec-release-type}"/>
+    <replace dir="${dita.temp.dir}${file.separator}technical-content${file.separator}"
+      token="^DOC_APPROVAL_DATE^" value="${args.oasis.bookmeta.approval-date}"/>
+    <replace dir="${dita.temp.dir}${file.separator}technical-content${file.separator}"
+      token="^GRAMMAR_FILE_ZIP_URL^" value="${args.oasis.bookmeta.part-0-html}"/>
+    <zip destfile="${oasis_output_dir}${file.separator}${args.oasis.bookmeta.grammarfilename}">
+      <fileset dir="${dita.temp.dir}">
+        <include name="technical-content/"/>
+      </fileset>
+    </zip>
+  </target>
+  
+  <!-- Tagsmiths: the "learning-training" property gets passed from the build environment
+       (e.g., dita-1.3-spec.xml). 25jul16-->
+  <target name="lt_grammar" if="learning-training">
+    <copy todir="${dita.temp.dir}${file.separator}all-inclusive">
+      <fileset dir="${svn_grammar_root}">
+        <include name="catalog.xml"/>
+        <include name="dtd/base/"/>
+        <include name="dtd/bookmap/"/>
+        <include name="dtd/ditaval/"/>
+        <include name="dtd/learning/"/>
+        <include name="dtd/machineryIndustry/"/>
+        <include name="dtd/subjectScheme/"/>
+        <include name="dtd/technicalContent/"/>
+        <include name="dtd/xnal/"/>
+        <include name="rng/base/"/>
+        <include name="rng/bookmap/"/>
+        <include name="rng/ditaval/"/>
+        <include name="rng/learning/"/>
+        <include name="rng/machineryIndustry/"/>
+        <include name="rng/subjectScheme/"/>
+        <include name="rng/technicalContent/"/>
+        <include name="rng/xnal/"/>
+        <include name="schema/base/"/>
+        <include name="schema/bookmap/"/>
+        <include name="schema/ditaval/"/>
+        <include name="schema/learning/"/>
+        <include name="schema/machineryIndustry/"/>
+        <include name="schema/subjectScheme/"/>
+        <include name="schema/technicalContent/"/>
+        <include name="schema/xnal/"/>
+        <include name="schema-url/base/"/>
+        <include name="schema-url/bookmap/"/>
+        <include name="schema-url/ditaval/"/>
+        <include name="schema-url/ditaval/"/>
+        <include name="schema-url/machineryIndustry/"/>
+        <include name="schema-url/subjectScheme/"/>
+        <include name="schema-url/technicalContent/"/>
+        <include name="schema-url/xnal/"/>
+      </fileset>
+    </copy>
+    <copy file="${svn_grammar_root}${file.separator}dtd${file.separator}catalog-all-inclusive.xml"
+      tofile="${dita.temp.dir}${file.separator}all-inclusive${file.separator}dtd${file.separator}catalog.xml"/>
+    <copy file="${svn_grammar_root}${file.separator}rng${file.separator}catalog-all-inclusive.xml"
+      tofile="${dita.temp.dir}${file.separator}all-inclusive${file.separator}rng${file.separator}catalog.xml"/>
+    <copy
+      file="${svn_grammar_root}${file.separator}schema${file.separator}catalog-all-inclusive.xml"
+      tofile="${dita.temp.dir}${file.separator}all-inclusive${file.separator}schema${file.separator}catalog.xml"/>
+    <copy
+      file="${svn_grammar_root}${file.separator}schema-url${file.separator}catalog-all-inclusive.xml"
+      tofile="${dita.temp.dir}${file.separator}all-inclusive${file.separator}schema-url${file.separator}catalog.xml"/>
+    <replace dir="${dita.temp.dir}${file.separator}all-inclusive${file.separator}"
+      token="^SPEC_RELEASE_TYPE^" value="${args.oasis.bookmeta.spec-release-type}"/>
+    <replace dir="${dita.temp.dir}${file.separator}all-inclusive${file.separator}"
+      token="^DOC_APPROVAL_DATE^" value="${args.oasis.bookmeta.approval-date}"/>
+    <replace dir="${dita.temp.dir}${file.separator}all-inclusive${file.separator}"
+      token="^GRAMMAR_FILE_ZIP_URL^" value="${args.oasis.bookmeta.part-0-html}"/>
+    <zip destfile="${oasis_output_dir}${file.separator}${args.oasis.bookmeta.grammarfilename}">
+      <fileset dir="${dita.temp.dir}">
+        <include name="all-inclusive/"/>
+      </fileset>
+    </zip>
+  </target>
+  
+  <!-- Tagsmiths: the "overview" property gets passed from the build environment
+       (e.g., dita-1.3-spec.xml). 25jul16-->
+  <target name="overview_source" if="overview">
+    <!-- Tagsmiths: From the current PDF build temp directory, process .job.xml
+         to obtain a list of all files that participtate in the publication. 25jul16-->
+    <xslt processor="trax" basedir="${dita.temp.dir}" destdir="${dita.temp.dir}"
+      in="${dita.temp.dir}${file.separator}.job.xml"
+      out="${dita.temp.dir}${file.separator}package.list"
+      style="${dita.dir}${file.separator}plugins${file.separator}org.oasis.specification.fo${file.separator}xsl${file.separator}package-list.xsl"
+    />
+    <!-- Tagsmiths: Use package.list to copy the corresponding files from the local SVN spec to
+         a staging directory in the temp directory. 25jul16-->
+    <copy todir="${dita.temp.dir}${file.separator}overview-dita-source">
+      <fileset dir="${svn_spec_root}" includesfile="${dita.temp.dir}${file.separator}package.list"/>
+    </copy>
+    <!-- Tagsmiths: Zip up the staging directory and the .ditaval file needed to produce the part. -->
+    <zip destfile="${oasis_output_dir}${file.separator}${args.oasis.bookmeta.sourcefilename}">
+      <fileset dir="${dita.temp.dir}">
+        <include name="overview-dita-source/"/>
+      </fileset>
+      <fileset dir="${svn_spec_root}${file.separator}resources">
+        <include name="DITA1.3-spec-overview.ditaval"/>
+      </fileset>
+    </zip>
+  </target>
+  
+  <target name="base_source" if="base">
+    <xslt processor="trax" basedir="${dita.temp.dir}" destdir="${dita.temp.dir}"
+      in="${dita.temp.dir}${file.separator}.job.xml"
+      out="${dita.temp.dir}${file.separator}package.list"
+      style="${dita.dir}${file.separator}plugins${file.separator}org.oasis.specification.fo${file.separator}xsl${file.separator}package-list.xsl"
+    /> 
+    <copy todir="${dita.temp.dir}${file.separator}base-dita-source">
+      <fileset dir="${svn_spec_root}" includesfile="${dita.temp.dir}${file.separator}package.list"/>
+    </copy>
+    <zip destfile="${oasis_output_dir}${file.separator}${args.oasis.bookmeta.sourcefilename}">
+      <fileset dir="${dita.temp.dir}">
+        <include name="base-dita-source/"/>
+      </fileset>
+      <fileset dir="${svn_spec_root}${file.separator}resources">
+        <include name="DITA1.3-spec-base.ditaval"/>
+      </fileset>
+    </zip>
+  </target>
+  
+  <target name="tech_source" if="technical-content">
+    <xslt processor="trax" basedir="${dita.temp.dir}" destdir="${dita.temp.dir}"
+      in="${dita.temp.dir}${file.separator}.job.xml"
+      out="${dita.temp.dir}${file.separator}package.list"
+      style="${dita.dir}${file.separator}plugins${file.separator}org.oasis.specification.fo${file.separator}xsl${file.separator}package-list.xsl"
+    /> 
+    <copy todir="${dita.temp.dir}${file.separator}technical-content-dita-source">
+      <fileset dir="${svn_spec_root}" includesfile="${dita.temp.dir}${file.separator}package.list"/>
+    </copy>
+    <zip destfile="${oasis_output_dir}${file.separator}${args.oasis.bookmeta.sourcefilename}">
+      <fileset dir="${dita.temp.dir}">
+        <include name="technical-content-dita-source/"/>
+      </fileset>
+      <fileset dir="${svn_spec_root}${file.separator}resources">
+        <include name="DITA1.3-spec-technicalContent.ditaval"/>
+      </fileset>
+    </zip>
+  </target>
+  
+  <target name="lt_source" if="learning-training">
+    <xslt processor="trax" basedir="${dita.temp.dir}" destdir="${dita.temp.dir}"
+      in="${dita.temp.dir}${file.separator}.job.xml"
+      out="${dita.temp.dir}${file.separator}package.list"
+      style="${dita.dir}${file.separator}plugins${file.separator}org.oasis.specification.fo${file.separator}xsl${file.separator}package-list.xsl"
+    /> 
+    <copy todir="${dita.temp.dir}${file.separator}all-inclusive-dita-source">
+      <fileset dir="${svn_spec_root}" includesfile="${dita.temp.dir}${file.separator}package.list"/>
+    </copy>
+    <zip destfile="${oasis_output_dir}${file.separator}${args.oasis.bookmeta.sourcefilename}">
+      <fileset dir="${dita.temp.dir}">
+        <include name="all-inclusive-dita-source/"/>
+      </fileset>
+      <fileset dir="${svn_spec_root}${file.separator}resources">
+        <include name="DITA1.3-spec-learningTraining.ditaval"/>
+      </fileset>
+    </zip>
   </target>
 
 </project>

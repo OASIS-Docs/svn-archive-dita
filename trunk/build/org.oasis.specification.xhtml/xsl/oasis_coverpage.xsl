@@ -12,6 +12,12 @@
 
   <xsl:param name="FOOTER"/>
 
+  <!-- Tagsmiths: The following paramaters are components used for oasis naming conventions. 21jul16 -->
+  <xsl:param name="version-id"/>
+  <xsl:param name="errata-num"/>
+  <xsl:param name="stage-abbrev"/>
+  <xsl:param name="revision-num"/>
+
   <xsl:output doctype-public="-//W3C//DTD XHTML 1.0 Transitional//EN"
     doctype-system="http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd" method="xhtml"
     indent="no"/>
@@ -56,6 +62,15 @@
       /*[contains(@class, ' topic/vrmlist ')]
       /*[contains(@class, ' topic/vrm ')]/@version"/>
 
+  <xsl:variable name="revName">
+    <!--    concat('dita-v', $version-id, 'errata')-->
+    <xsl:text>dita-</xsl:text>
+    <xsl:value-of select="$version-id"/>
+    <xsl:if test="($errata-num castable as xs:double) and number($errata-num) &gt; 0">
+      <xsl:text>-errata</xsl:text>
+    </xsl:if>
+  </xsl:variable>
+
   <xsl:template match="/">
     <html>
       <xsl:value-of select="$newline"/>
@@ -63,9 +78,9 @@
         <xsl:value-of select="$newline"/>
         <meta http-equiv="Content-Type" content="text/html; charset=utf-8"/>
         <xsl:value-of select="$newline"/>
-        <meta content="Copyright © OASIS Open 2010" name="copyright"/>
+        <meta content="Copyright © OASIS Open 2016" name="copyright"/>
         <xsl:value-of select="$newline"/>
-        <meta content=" Copyright © OASIS 2010" name="DC.rights.owner"/>
+        <meta content=" Copyright © OASIS 2016" name="DC.rights.owner"/>
         <xsl:value-of select="$newline"/>
         <link href="http://docs.oasis-open.org/templates/css/OASIS_Specification_Template_v1-0.css"
           rel="stylesheet" type="text/css"/>
@@ -113,6 +128,19 @@
           <!-- Tagsmiths: Output the cover topic and the notices topic. -31oct13 -->
           <p class="subtitle">
             <xsl:value-of select="$specSubtitle1"/>
+          <!-- If this is an errata and the revision number is non-zero ... -->
+            <xsl:if test="($errata-num castable as xs:double) and number($errata-num) > 0">
+              <xsl:if test="($revision-num castable as xs:double) and number($revision-num) > 0">
+                <span class="revised">
+                  <xsl:text> incorporating </xsl:text>
+                  <xsl:value-of select="$stage-abbrev"/>
+                  <xsl:text> Draft </xsl:text>
+                  <xsl:value-of select="$revision-num"/>
+                  <xsl:text> of Errata </xsl:text>
+                  <xsl:value-of select="$errata-num"/>
+                </span>
+              </xsl:if>
+            </xsl:if>
           </p>
           <!-- Date -->
           <xsl:if test="not(normalize-space($specSubtitle2) = '')">
@@ -183,7 +211,7 @@
         </div>
         <xsl:value-of select="$newline"/>
       <div class="footer">
-          <p></p>
+          <p/>
           <xsl:copy-of select="document($FOOTER)//table"/>
         </div>
       </body>
@@ -304,13 +332,13 @@
     </a>
   </xsl:template>
 
-  <!-- Tagsmiths: Add rendering for tm. -01nov13-->
   <xsl:function name="oa:abspathToRelpath">
     <xsl:param name="abspath" as="xs:string"/>
     <xsl:param name="baseDirectory" as="xs:string"/>
     <xsl:value-of select="replace($abspath, $baseDirectory, '')"/>
   </xsl:function>
 
+  <!-- Tagsmiths: Add rendering for tm. -01nov13-->
   <xsl:template match="*[contains(@class, ' topic/tm ')]">
     <xsl:apply-templates/>
     <xsl:choose>
@@ -319,6 +347,22 @@
       <xsl:when test="@tmtype = 'reg'"><sup>&#xAE;</sup></xsl:when>
       <xsl:otherwise/>
     </xsl:choose>
+  </xsl:template>
+
+  <xsl:template match="*[contains(@class, ' topic/ph ')]">
+
+    <xsl:choose>
+      <xsl:when test="@rev = $revName">
+        <span>
+          <xsl:attribute name="class">revised</xsl:attribute>
+          <xsl:apply-templates/>
+        </span>
+      </xsl:when>
+      <xsl:otherwise>
+        <xsl:apply-templates/>
+      </xsl:otherwise>
+    </xsl:choose>
+
   </xsl:template>
 
   <xsl:template match="*" mode="getTitle">

@@ -14,11 +14,19 @@
   <!-- Mimic normal HTML Help processing, but add in the cover page and adjust maplink -->
   <!-- Tagsmiths: Added depends targets use-init.envhhcdir and use-init.hhcdir -04oct13-->
   <target name="dita2htmlhelp_oasis" unless="noMap"
-    depends="build-init, oasis_init_chm, preprocess_oasis, copy-css, generate-xhtml-footer, 
-                   dita.topics.html, dita.inner.topics.html, dita.outer.topics.html, 
-                   build_oasis_xhtml_coverpage, use-init.envhhcdir, use-init.hhcdir">
+    depends="build-init,
+             oasis_init_chm,
+             preprocess_oasis,
+             copy-css,
+             generate-xhtml-footer, 
+             dita.topics.html,
+             dita.inner.topics.html,
+             dita.outer.topics.html, 
+             build_oasis_xhtml_coverpage,
+             delete_frontmatter_topics,
+             use-init.envhhcdir,
+             use-init.hhcdir">
     <antcall target="dita.map.htmlhelp_oasis"/>
-    <copy file="${args.oasis.local.css}" todir="${args.oasis.chm.output.dir}"/>
     <copy file="${oasis.chm.plugin.location}resources${file.separator}DITA-spec-chm-readme.txt"
       todir="${args.oasis.chm.output.dir}"/>
     <antcall target="compile.HTML.Help"/>
@@ -27,9 +35,10 @@
       <zipfileset dir="${args.oasis.chm.output.dir}" includes="DITA-spec-chm-readme.txt"/>
       <zipfileset dir="${args.oasis.chm.output.dir}" includes="${outputFile.base}.chm"/>
     </zip>
-    <delete file="${output.dir}${file.separator}dita.list"/>
-    <delete file="${output.dir}${file.separator}dita.xml.properties"/>
-    <delete file="${output.dir}${file.separator}index.html"/>
+    <!-- Tagsmiths: Move the .chm .zip archive into an OASIS prescibed folder structure. 22jul16-->
+    <antcall target="move_output_zip">
+    <param name="args.oasis.createzip" value="yes"/>
+  </antcall>
   </target>
 
   <target name="build_oasis_htmlhelp_coverpage">

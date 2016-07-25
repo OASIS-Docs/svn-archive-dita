@@ -59,6 +59,23 @@
       select="spec:getBaseFilename($errata-num, $errata-artifact-type, $stage-abbrev, $revision-num, $part-number, $abbrev-part-name)"/>
   </xsl:variable>
 
+  <xsl:variable name="grammarfilename">
+    <xsl:value-of select="replace($outputbasefilename, '-complete', '-grammars.zip')"/>
+  </xsl:variable>
+  <xsl:variable name="sourcefilename">
+    <xsl:value-of select="replace($outputbasefilename, '-complete', '-dita.zip')"/>
+  </xsl:variable>
+  <xsl:variable name="approval-date">
+    <xsl:value-of
+      select="normalize-space(/bookmap/frontmatter/topichead/keydef[@keys = 'approval-date'])"/>
+  </xsl:variable>
+  <xsl:variable name="spec-release-type">
+    <xsl:choose>
+      <xsl:when test="$stage-abbrev = 'csd'">OASIS Committee Specification Draft</xsl:when>
+      <xsl:when test="$stage-abbrev = 'os'">OASIS Standard</xsl:when>
+    </xsl:choose>
+  </xsl:variable>
+
   <xsl:template match="/">
     <args>
       <oasis>
@@ -91,7 +108,21 @@
             <xsl:value-of select="$outputbasefilename"/>
           </outputfilebasename>
 
-          <!-- The remaining elements containt content used for Token substitions -->
+          <grammarfilename>
+            <xsl:value-of select="$grammarfilename"/>
+          </grammarfilename>
+
+          <sourcefilename>
+            <xsl:value-of select="$sourcefilename"/>
+          </sourcefilename>
+          <approval-date>
+            <xsl:value-of select="$approval-date"/>
+          </approval-date>
+          <spec-release-type>
+            <xsl:value-of select="$spec-release-type"/>
+          </spec-release-type>
+
+          <!-- The remaining elements contain content used for Token substitions -->
 
           <editions-topic-in-overview>
             <xsl:value-of select="spec:getUriStub($errata-num, $errata-artifact-type, $stage-abbrev, $revision-num, 0, 'overview')"/>
@@ -383,25 +414,18 @@
       <xsl:text>/</xsl:text>
       <xsl:value-of select="$local-errata-artifact-type"/>
     </xsl:if>
-    <xsl:text>/part</xsl:text>
-    <xsl:value-of select="$local-part-number"/>
-    <xsl:text>-</xsl:text>
-    <xsl:value-of select="$local-abbrev-part-name"/>
+    <xsl:if test="$local-abbrev-part-name != ''">
+      <xsl:text>/part</xsl:text>
+      <xsl:value-of select="$local-part-number"/>
+      <xsl:text>-</xsl:text>
+      <xsl:value-of select="$local-abbrev-part-name"/>
+    </xsl:if>
     <xsl:text>/</xsl:text>
   </xsl:function>
   
   <xsl:function name="spec:getUriStubLatest">
-    <xsl:value-of select="$oasis-dita-uri-base"/>
-    <xsl:value-of select="$wp-abbrev"/>
-    <xsl:text>/v</xsl:text>
-    <xsl:value-of select="$version-id"/>
-    <xsl:if test="($errata-num castable as xs:double) and number($errata-num) > 0">
-      <xsl:text>/</xsl:text>
-      <xsl:text>errata</xsl:text>
-      <xsl:number value="number($errata-num)" format="01"/>
-    </xsl:if>
-    <xsl:text>/</xsl:text>
-  </xsl:function>
+    <xsl:value-of select="spec:getUriStub($errata-num, $errata-artifact-type, '', '', 0, '')"/>
+    </xsl:function>
 
   <xsl:function name="spec:getBaseFilename">
     <xsl:param name="local-errata-num"/>
