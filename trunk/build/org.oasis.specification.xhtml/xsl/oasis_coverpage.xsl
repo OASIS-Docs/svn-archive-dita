@@ -1,7 +1,8 @@
 ﻿<?xml version="1.0"?>
 <!-- Tagsmiths: Changed XSLT to version 2.0 -04oct13-->
-<xsl:stylesheet version="2.0" xmlns:oa="http://www.oasis-open.org" xmlns:xs="http://www.w3.org/2001/XMLSchema"
-  exclude-result-prefixes="xs oa" xmlns:xsl="http://www.w3.org/1999/XSL/Transform">
+<xsl:stylesheet version="2.0" xmlns:oa="http://www.oasis-open.org"
+  xmlns:xs="http://www.w3.org/2001/XMLSchema" exclude-result-prefixes="xs oa"
+  xmlns:xsl="http://www.w3.org/1999/XSL/Transform">
   <!-- Tagsmiths: Eliminated DITAEXT parameter. Now using 2.0 replace() function to capture basename. -04oct13-->
   <xsl:param name="DITAEXT" select="'.dita'"/>
   <xsl:param name="OUTEXT" select="'.html'"/>
@@ -26,29 +27,29 @@
     <xsl:text>
 </xsl:text>
   </xsl:variable>
-  
+
   <xsl:variable name="pubWorkdir" select="/processing-instruction('workdir-uri')[1]"/>
 
   <xsl:variable name="specSubtitle1"
     select="
-    /*[contains(@class, ' bookmap/bookmap ')]
-    /*[contains(@class, ' bookmap/booktitle ')]
-    /*[contains(@class, ' bookmap/booktitlealt ')][@outputclass = 'specificationSubtitle1']"/>  
+      /*[contains(@class, ' bookmap/bookmap ')]
+      /*[contains(@class, ' bookmap/booktitle ')]
+      /*[contains(@class, ' bookmap/booktitlealt ')][@outputclass = 'specificationSubtitle1']"/>
   <xsl:variable name="specSubtitle2"
     select="
-    /*[contains(@class, ' bookmap/bookmap ')]
-    /*[contains(@class, ' bookmap/booktitle ')]
-    /*[contains(@class, ' bookmap/booktitlealt ')][@outputclass = 'specificationSubtitle2']"/>
+      /*[contains(@class, ' bookmap/bookmap ')]
+      /*[contains(@class, ' bookmap/booktitle ')]
+      /*[contains(@class, ' bookmap/booktitlealt ')][@outputclass = 'specificationSubtitle2']"/>
   <xsl:variable name="specLevel"
     select="
       /*[contains(@class, ' bookmap/bookmap ')]
       /*[contains(@class, ' bookmap/booktitle ')]
       /*[contains(@class, ' bookmap/booktitlealt ')][@outputclass = 'specificationLevel']"/>
   <xsl:variable name="specPrefix"
-        select="
-        /*[contains(@class, ' bookmap/bookmap ')]
-        /*[contains(@class, ' bookmap/booktitle ')]
-        /*[contains(@class, ' bookmap/booktitlealt ')][@outputclass = 'specificationPrefix']"/>
+    select="
+      /*[contains(@class, ' bookmap/bookmap ')]
+      /*[contains(@class, ' bookmap/booktitle ')]
+      /*[contains(@class, ' bookmap/booktitlealt ')][@outputclass = 'specificationPrefix']"/>
   <xsl:variable name="specScope"
     select="
       /*[contains(@class, ' bookmap/bookmap ')]
@@ -105,6 +106,14 @@
             </base><xsl:value-of select="$newline"/>-->
           </xsl:if>
         </xsl:if>
+        <script type="text/javascript">
+          (function(i,s,o,g,r,a,m){i['GoogleAnalyticsObject']=r;i[r]=i[r]||function(){
+          (i[r].q=i[r].q||[]).push(arguments)},i[r].l=1*new Date();a=s.createElement(o),
+          m=s.getElementsByTagName(o)[0];a.async=1;a.src=g;m.parentNode.insertBefore(a,m)
+          })(window,document,'script','https://www.google-analytics.com/analytics.js','ga');      
+          ga('create', 'UA-82127846-1', 'auto');
+          ga('send', 'pageview');      
+        </script>
       </head>
       <xsl:value-of select="$newline"/>
       <body>
@@ -128,7 +137,7 @@
           <!-- Tagsmiths: Output the cover topic and the notices topic. -31oct13 -->
           <p class="subtitle">
             <xsl:value-of select="$specSubtitle1"/>
-          <!-- If this is an errata and the revision number is non-zero ... -->
+            <!-- If this is an errata and the revision number is non-zero ... -->
             <xsl:if test="($errata-num castable as xs:double) and number($errata-num) > 0">
               <xsl:if test="($revision-num castable as xs:double) and number($revision-num) > 0">
                 <span class="revised">
@@ -199,9 +208,11 @@
                   <xsl:attribute name="title">
                     <xsl:value-of select="normalize-space($hoverHelp)"/>
                   </xsl:attribute>
-                  <xsl:apply-templates select="/*/*[contains(@class, ' bookmap/chapter ')][@href][1]" mode="getNum"/>
+                  <xsl:apply-templates
+                    select="/*/*[contains(@class, ' bookmap/chapter ')][@href][1]" mode="getNum"/>
                   <xsl:text> </xsl:text>
-                  <xsl:apply-templates select="/*/*[contains(@class, ' bookmap/chapter ')][@href][1]" mode="getTitle"/>
+                  <xsl:apply-templates
+                    select="/*/*[contains(@class, ' bookmap/chapter ')][@href][1]" mode="getTitle"/>
                 </xsl:if>
               </a>
             </div>
@@ -210,7 +221,7 @@
           <xsl:value-of select="$newline"/>
         </div>
         <xsl:value-of select="$newline"/>
-      <div class="footer">
+        <div class="footer">
           <p/>
           <xsl:copy-of select="document($FOOTER)//table"/>
         </div>
@@ -232,7 +243,8 @@
   </xsl:template>
 
   <!-- Tagsmiths: Process the cover topic. -31oct13 -->
-  <xsl:template match="*[contains(@class, ' topic/topic ')]/*[contains(@class, ' topic/title ')]" mode="cover">
+  <xsl:template match="*[contains(@class, ' topic/topic ')]/*[contains(@class, ' topic/title ')]"
+    mode="cover">
     <p class="heading4">
       <xsl:apply-templates/>
     </p>
@@ -300,11 +312,12 @@
       <xsl:apply-templates/>
     </p>
   </xsl:template>
-  <xsl:template match="*[contains(@class, ' topic/topic ')]/*[contains(@class, ' topic/title ')]" mode="notices">
+  <xsl:template match="*[contains(@class, ' topic/topic ')]/*[contains(@class, ' topic/title ')]"
+    mode="notices">
     <p class="notices">
       <xsl:apply-templates/>
     </p>
-    </xsl:template>
+  </xsl:template>
   <xsl:template match="*[contains(@class, ' topic/cite ')]">
     <cite>
       <xsl:apply-templates/>
@@ -315,7 +328,7 @@
 
   <xsl:template match="*[contains(@class, ' topic/xref ')]" mode="#default cover">
     <xsl:variable name="topicWorkdir" select="/processing-instruction('workdir-uri')[1]"/>
-  <a>
+    <a>
       <xsl:attribute name="href">
         <xsl:choose>
           <xsl:when test="matches(@scope, 'external')">
@@ -323,11 +336,14 @@
           </xsl:when>
           <xsl:otherwise>
             <xsl:variable name="absHref" select="resolve-uri(@href, $topicWorkdir)"/>
-            <xsl:variable name="hrefRelativeToPub" select="oa:abspathToRelpath($absHref, $pubWorkdir)"/>
-            <xsl:value-of select="replace($hrefRelativeToPub, concat($DITAEXT, '#'), concat($OUTEXT, '#'), 'i')"/>
+            <xsl:variable name="hrefRelativeToPub"
+              select="oa:abspathToRelpath($absHref, $pubWorkdir)"/>
+            <xsl:value-of
+              select="replace($hrefRelativeToPub, concat($DITAEXT, '#'), concat($OUTEXT, '#'), 'i')"
+            />
           </xsl:otherwise>
         </xsl:choose>
-        </xsl:attribute>
+      </xsl:attribute>
       <xsl:apply-templates/>
     </a>
   </xsl:template>
@@ -344,7 +360,9 @@
     <xsl:choose>
       <!-- ignore @tmtype=service or anything else -->
       <xsl:when test="@tmtype = 'tm'">&#x2122;</xsl:when>
-      <xsl:when test="@tmtype = 'reg'"><sup>&#xAE;</sup></xsl:when>
+      <xsl:when test="@tmtype = 'reg'">
+        <sup>&#xAE;</sup>
+      </xsl:when>
       <xsl:otherwise/>
     </xsl:choose>
   </xsl:template>
@@ -367,8 +385,10 @@
 
   <xsl:template match="*" mode="getTitle">
     <xsl:choose>
-      <xsl:when test="*[contains(@class, ' map/topicmeta ')]/*[contains(@class, ' topic/navtitle ')]">
-        <xsl:apply-templates select="*[contains(@class, ' map/topicmeta ')]/*[contains(@class, ' topic/navtitle ')]"/>
+      <xsl:when
+        test="*[contains(@class, ' map/topicmeta ')]/*[contains(@class, ' topic/navtitle ')]">
+        <xsl:apply-templates
+          select="*[contains(@class, ' map/topicmeta ')]/*[contains(@class, ' topic/navtitle ')]"/>
       </xsl:when>
       <xsl:when test="@navtitle">
         <xsl:value-of select="@navtitle"/>
@@ -489,7 +509,7 @@
     </xsl:choose>
   </xsl:template>
 
-<xsl:template match="*[contains(@class, ' topic/author ')]" mode="cover notices #default">
+  <xsl:template match="*[contains(@class, ' topic/author ')]" mode="cover notices #default">
     <!-- Suppress it -->
   </xsl:template>
 

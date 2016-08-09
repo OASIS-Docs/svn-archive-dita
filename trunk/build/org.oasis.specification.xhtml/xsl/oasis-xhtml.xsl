@@ -1,6 +1,6 @@
 ﻿<?xml version="1.0"?>
 <xsl:stylesheet xmlns:xsl="http://www.w3.org/1999/XSL/Transform"
-  xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" version="1.0">
+  xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" exclude-result-prefixes="dita-ot" version="1.0">
 
   <xsl:param name="INPUTMAP"/>
   <xsl:param name="PATH2PROJ">
@@ -369,5 +369,17 @@ By which I mean: <xsl:value-of select="$section-number"/></xsl:message>-->
         </xsl:when>
       </xsl:choose>
     </div>
+  </xsl:template>
+  
+  <!-- Tagsmiths: Insert Google Analytics tracking script. 09aug16 -->
+  <xsl:template match="/|node()|@*" mode="gen-user-head">
+    <script type="text/javascript">
+      (function(i,s,o,g,r,a,m){i['GoogleAnalyticsObject']=r;i[r]=i[r]||function(){
+      (i[r].q=i[r].q||[]).push(arguments)},i[r].l=1*new Date();a=s.createElement(o),
+      m=s.getElementsByTagName(o)[0];a.async=1;a.src=g;m.parentNode.insertBefore(a,m)
+      })(window,document,'script','https://www.google-analytics.com/analytics.js','ga');      
+      ga('create', 'UA-82127846-1', 'auto');
+      ga('send', 'pageview');      
+    </script>
   </xsl:template>
 </xsl:stylesheet>
