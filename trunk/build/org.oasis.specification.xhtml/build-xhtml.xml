@@ -9,6 +9,7 @@
         <equals arg1="yes" arg2="${args.oasis.specification.zip}" casesensitive="no"/>
       </and>
     </condition>
+
     <condition property="args.oasis.footerlinks" value="local">
       <equals arg1="htmlhelp_oasis" arg2="${transtype}" casesensitive="yes"/>
     </condition>
@@ -32,6 +33,7 @@
       value="${dita.dir}${file.separator}plugins${file.separator}org.oasis.specification.xhtml${file.separator}"/>
 
     <property name="args.cssroot" value="${oasis.xhtml.plugin.location}${file.separator}resources"/>
+
     <!-- Tagsmiths: args.outext was not defaulting to .html for some reason. -01nov13 -->
     <condition property="args.outext" value=".html">
       <not>
@@ -53,20 +55,38 @@
       </not>
     </condition>
 
-    </target>
+
+  </target>
 
   <!-- Mimic normal XHTML processing, but add in the cover page and adjust maplink -->
   <!-- Tagsmiths: Added delete_frontmatter_topics. 01nov13 -->
   <target name="dita2xhtml_oasis"
-    depends="build-init, oasis_xhtml_init, preprocess_oasis, dita.map.xhtml, 
-                   copy-css, generate-xhtml-footer, dita.topics.xhtml, dita.inner.topics.xhtml,
-                   dita.outer.topics.xhtml, build_oasis_xhtml_coverpage, delete_frontmatter_topics, zip_oasis_output">
+    depends="build-init,
+             oasis_xhtml_init,
+             preprocess_oasis,
+             dita.map.xhtml, 
+             copy-css,
+             generate-xhtml-footer,
+             dita.topics.xhtml,
+             dita.inner.topics.xhtml,
+             dita.outer.topics.xhtml,
+             build_oasis_xhtml_coverpage,
+             delete_frontmatter_topics,
+             zip_oasis_output">
     <delete file="${output.dir}${file.separator}dita.list"/>
     <delete file="${output.dir}${file.separator}dita.xml.properties"/>
     <delete file="${output.dir}${file.separator}index.html"/>
-  <!-- Tagsmiths: These next two targets are mutually exclusive. 22jul16 -->
-    <property name="oasis_output_dir"
-      value="${output.dir}${file.separator}v${args.oasis.bookmeta.version-id}${file.separator}errata${args.oasis.bookmeta.errata-num}${file.separator}${args.oasis.bookmeta.stage-abbrev}${args.oasis.bookmeta.revision-num}${file.separator}${args.oasis.bookmeta.errata-artifact-type}${file.separator}part${args.oasis.bookmeta.part-number}-${args.oasis.bookmeta.abbrev-part-name}"/>
+    <!-- Tagsmiths: These next two targets are mutually exclusive. 22jul16 -->
+    <condition property="oasis_output_dir"
+      value="${output.dir}${file.separator}v${args.oasis.bookmeta.version-id}${file.separator}errata${args.oasis.bookmeta.errata-num}${file.separator}${args.oasis.bookmeta.stage-abbrev}${args.oasis.bookmeta.revision-num}${file.separator}${args.oasis.bookmeta.errata-artifact-type}${file.separator}part${args.oasis.bookmeta.part-number}-${args.oasis.bookmeta.abbrev-part-name}">
+      <not>
+        <isset property="errata"/>
+      </not>
+    </condition>
+    <condition property="oasis_output_dir"
+      value="${output.dir}${file.separator}v${args.oasis.bookmeta.version-id}${file.separator}errata${args.oasis.bookmeta.errata-num}${file.separator}${args.oasis.bookmeta.stage-abbrev}${args.oasis.bookmeta.revision-num}${file.separator}${args.oasis.bookmeta.errata-artifact-type}">
+      <isset property="errata"/>
+    </condition>
     <antcall target="move_output"/>
     <antcall target="move_output_zip"/>
   </target>
@@ -93,13 +113,19 @@
       <param name="OUTEXT" expression="${out.ext}" if="out.ext"/>
       <param name="FORMAT" expression="xhtml"/>
       <param name="FOOTER" expression="${args.ftr}"/>
-    <param name="version-id" expression="${args.oasis.bookmeta.version-id}"/>
+      <param name="version-id" expression="${args.oasis.bookmeta.version-id}"/>
       <param name="errata-num" expression="${args.oasis.bookmeta.errata-num}"/>
       <param name="stage-abbrev" expression="${args.oasis.bookmeta.stage-abbrev}"/>
       <param name="revision-num" expression="${args.oasis.bookmeta.revision-num}"/>
+      <param name="part-number" expression="${args.oasis.bookmeta.part-number}"/>
+      <param name="spec-release-type" expression="${args.oasis.bookmeta.spec-release-type}"/>
     </xslt>
-  <!-- Tagsmiths: These "replace" tasks use ant properties set by org.oasis.specification.common.
+    <!-- Tagsmiths: These "replace" tasks use ant properties set by org.oasis.specification.common.
          Those properties are derived from key definitions associated with the root map. 25jul16-->
+    <replace file="${args.oasis.xhtml.output.dir}${file.separator}${outputFile.base}${args.outext}"
+      token="^TOKEN_errata-html^" value="${args.oasis.bookmeta.errata-html}"/>
+    <replace file="${args.oasis.xhtml.output.dir}${file.separator}${outputFile.base}${args.outext}"
+      token="^TOKEN_errata-pdf^" value="${args.oasis.bookmeta.errata-pdf}"/>
     <replace file="${args.oasis.xhtml.output.dir}${file.separator}${outputFile.base}${args.outext}"
       token="^TOKEN_editions-topic-in-overview^"
       value="${args.oasis.bookmeta.editions-topic-in-overview}"/>
@@ -146,6 +172,10 @@
     <replace file="${args.oasis.xhtml.output.dir}${file.separator}${outputFile.base}${args.outext}"
       token="^TOKEN_part-3-dita^" value="${args.oasis.bookmeta.part-3-dita}"/>
     <replace file="${args.oasis.xhtml.output.dir}${file.separator}${outputFile.base}${args.outext}"
+      token="^TOKEN_previous-errata-html^" value="${args.oasis.bookmeta.previous-errata-html}"/>
+    <replace file="${args.oasis.xhtml.output.dir}${file.separator}${outputFile.base}${args.outext}"
+      token="^TOKEN_previous-errata-pdf^" value="${args.oasis.bookmeta.previous-errata-pdf}"/>
+    <replace file="${args.oasis.xhtml.output.dir}${file.separator}${outputFile.base}${args.outext}"
       token="^TOKEN_previous-part-0-html^" value="${args.oasis.bookmeta.previous-part-0-html}"/>
     <replace file="${args.oasis.xhtml.output.dir}${file.separator}${outputFile.base}${args.outext}"
       token="^TOKEN_previous-part-0-pdf^" value="${args.oasis.bookmeta.previous-part-0-pdf}"/>
@@ -161,6 +191,12 @@
       token="^TOKEN_previous-part-3-html^" value="${args.oasis.bookmeta.previous-part-3-html}"/>
     <replace file="${args.oasis.xhtml.output.dir}${file.separator}${outputFile.base}${args.outext}"
       token="^TOKEN_previous-part-3-pdf^" value="${args.oasis.bookmeta.previous-part-3-pdf}"/>
+    <replace file="${args.oasis.xhtml.output.dir}${file.separator}${outputFile.base}${args.outext}"
+      token="^TOKEN_latest-errata-html^" value="${args.oasis.bookmeta.latest-errata-html}"/>
+    <replace file="${args.oasis.xhtml.output.dir}${file.separator}${outputFile.base}${args.outext}"
+      token="^TOKEN_latest-errata-pdf^" value="${args.oasis.bookmeta.latest-errata-pdf}"/>
+    <replace file="${args.oasis.xhtml.output.dir}${file.separator}${outputFile.base}${args.outext}"
+      token="^TOKEN_errata-dita-zip^" value="${args.oasis.bookmeta.errata-dita-zip}"/>
     <replace file="${args.oasis.xhtml.output.dir}${file.separator}${outputFile.base}${args.outext}"
       token="^TOKEN_latest-part-0-html^" value="${args.oasis.bookmeta.latest-part-0-html}"/>
     <replace file="${args.oasis.xhtml.output.dir}${file.separator}${outputFile.base}${args.outext}"
@@ -211,7 +247,7 @@
     </xslt>
   </target>
 
-<target name="move_output" unless="args.oasis.createzip">
+  <target name="move_output" unless="args.oasis.createzip">
     <!-- Tagsmiths: Move the all xhtml output files into an OASIS prescibed folder structure. 21jul16-->
     <property name="finaloutput.dir" value="${oasis_output_dir}"/>
     <move todir="${finaloutput.dir}">

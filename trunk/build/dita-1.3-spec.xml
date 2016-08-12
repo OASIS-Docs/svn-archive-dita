@@ -19,7 +19,7 @@
   <property name="base.map" value="${specification.dir}${file.separator}dita-1.3-specification-base.ditamap"/>
   <property name="technicalContent.map" value="${specification.dir}${file.separator}dita-1.3-specification-technicalContent.ditamap"/>
   <property name="learningTraining.map" value="${specification.dir}${file.separator}dita-1.3-specification-learningTraining.ditamap"/>
-  <property name="plugin-deploy_target" location="${dita.dir}/plugins"/>
+  <!--  <property name="plugin-deploy_target" location="${dita.dir}/plugins"/>-->
   
 
   
@@ -30,10 +30,12 @@
   <!-- Aggregated targets -->
   <target name="all" depends="xhtml, chm, pdf, xhtml-zip"/>
   <target name="all.no.chm" depends="xhtml, pdf, xhtml-zip"/>
-  <target name="xhtml" depends="xhtml.overview, xhtml.base, xhtml.technicalContent, xhtml.learningTraining"/>
+  <target name="xhtml"
+    depends="xhtml.errata, xhtml.overview, xhtml.base, xhtml.technicalContent, xhtml.learningTraining"/>
   <target name="chm" depends="chm.overview, chm.base, chm.technicalContent, chm.learningTraining"/>
-  <target name="pdf" depends="pdf.overview, pdf.base, pdf.technicalContent, pdf.learningTraining"/>
-  <target name="xhtml-zip" depends="xhtml-zip.overview, xhtml-zip.base, xhtml-zip.technicalContent, xhtml-zip.learningTraining"/>
+  <target name="pdf" depends="pdf.errata, pdf.overview, pdf.base, pdf.technicalContent, pdf.learningTraining"/>
+  <target name="xhtml-zip"
+    depends="xhtml-zip.errata, xhtml-zip.overview, xhtml-zip.base, xhtml-zip.technicalContent, xhtml-zip.learningTraining"/>
   <target name="overview" depends="xhtml.overview, chm.overview, pdf.overview, xhtml-zip.overview"/>
   <target name="base" depends="xhtml.base, chm.base, pdf.base, xhtml-zip.base"/>
   <target name="technicalContent" depends="xhtml.technicalContent, chm.technicalContent, pdf.technicalContent, xhtml-zip.technicalContent"/>
@@ -42,6 +44,23 @@
    
   <!-- XHTML targets -->
   
+  <target name="xhtml.errata" depends="integrate" description="DITA 1.3 Spec XHTML Errata">
+    <ant antfile="${dita.dir}${file.separator}build.xml" target="init">
+      <property name="args.input" value="${errata.map}"/>
+      <property name="args.filter"
+        value="${specification.dir}${file.separator}resources${file.separator}DITA1.3-spec-errata.ditaval"/>
+      <property name="transtype" value="xhtml_oasis"/>
+      <property name="clean.temp" value="no"/>
+      <property name="args.css" value="oasis.css"/>
+      <property name="args.cssroot"
+        value="${dita.dir}${file.separator}plugins${file.separator}org.oasis.specification.xhtml${file.separator}resources"/>
+      <property name="args.copycss" value="yes"/>
+      <property name="args.draft" value="no"/>
+      <property name="args.oasis.specification.zip" value="no"/>
+      <property name="errata" value="yes"/>
+    </ant>
+  </target>
+
   <target name="xhtml.overview" depends="integrate" description="DITA 1.3 Spec XHTML Overview">
     <ant antfile="${dita.dir}${file.separator}build.xml" target="init">
       <property name="args.input" value="${overview.map}"/>
@@ -188,6 +207,25 @@
     </ant>
   </target>
   
+  <target name="pdf.errata" depends="integrate" description="DITA 1.3 Spec PDF Overview">
+    <ant antfile="${dita.dir}${file.separator}build.xml" target="init">
+      <property name="args.input" value="${errata.map}"/>
+      <property name="args.logdir" value="${out.dir}${file.separator}overview${file.separator}pdf"/>
+      <property name="args.filter"
+        value="${specification.dir}${file.separator}resources${file.separator}DITA1.3-spec-errata.ditaval"/>
+      <property name="transtype" value="pdf_oasis"/>
+      <property name="clean.temp" value="no"/>
+      <property name="pdf.formatter" value="ah"/>
+      <property name="axf.path" value="${ah.dir}"/>
+      <property name="args.rellinks" value="nofamily"/>
+      <property name="retain.topic.fo" value="yes"/>
+      <property name="args.draft" value="no"/>
+      <!-- Tagsmiths: The presence of svn_root (from build.properties) and base trigger
+           grammar file packaging. 23jul16-->
+      <property name="errata" value="yes"/>
+    </ant>
+  </target>
+
   <target name="pdf.base" depends="integrate" description="DITA 1.3 Spec PDF Base">
     <ant antfile="${dita.dir}${file.separator}build.xml" target="init">
       <property name="args.input" value="${base.map}"/>
@@ -244,6 +282,24 @@
   
   <!-- XHTML ZIP targets -->
   
+  <target name="xhtml-zip.errata" depends="integrate" description="DITA 1.3 Spec XHTML Errata">
+    <ant antfile="${dita.dir}${file.separator}build.xml" target="init">
+      <property name="args.input" value="${errata.map}"/>
+      <property name="args.filter"
+        value="${specification.dir}${file.separator}resources${file.separator}DITA1.3-spec-errata.ditaval"/>
+      <property name="transtype" value="xhtml_oasis"/>
+      <property name="clean.temp" value="no"/>
+      <property name="args.css" value="oasis.css"/>
+      <property name="args.cssroot"
+        value="${dita.dir}${file.separator}plugins${file.separator}org.oasis.specification.xhtml${file.separator}resources"/>
+      <property name="args.copycss" value="yes"/>
+      <property name="args.draft" value="no"/>
+      <property name="args.oasis.specification.zip" value="no"/>
+      <property name="args.oasis.specification.zip" value="yes"/>
+      <property name="errata" value="yes"/>
+    </ant>
+  </target>
+
   <target name="xhtml-zip.overview" depends="integrate">
     <ant antfile="${dita.dir}${file.separator}build.xml" target="init">
       <property name="args.input" value="${overview.map}"/>
@@ -308,7 +364,7 @@
     </ant>
   </target>
   
-  <target name="deploy-toolkit-plugins"
+  <!--<target name="deploy-toolkit-plugins"
     description="Deploy plugins to local DITA Open Toolkit">
     <delete failonerror="true" includeemptydirs="true">
       <fileset dir="${plugin-deploy_target}" 
@@ -321,9 +377,9 @@
         <include name="org.oasis.*/**"/>
       </fileset>
     </copy>
-    <!-- Integrate the deployed plugins: -->
+    <!-\- Integrate the deployed plugins: -\->
     <ant antfile="${dita.dir}/integrator.xml" />    
-  </target>
+  </target>-->
   
 
 </project>

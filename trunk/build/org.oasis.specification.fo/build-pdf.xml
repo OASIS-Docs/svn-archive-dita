@@ -3,17 +3,12 @@
   <!-- Tagsmiths: removed check-arg from depends because oasis_init already calls it. 03oct13-->
   <target name="oasis_pdf_init" depends="oasis_init">
 
-    <property 
-      name="oasis.pdf.plugin.location" 
+    <property name="oasis.pdf.plugin.location"
       value="${dita.dir}${file.separator}plugins${file.separator}org.oasis.specification.fo${file.separator}"/>
 
-    <property
-      name="oasis.pdf.customization.dir"
-      value="${oasis.pdf.plugin.location}Customization"/>
+    <property name="oasis.pdf.customization.dir" value="${oasis.pdf.plugin.location}Customization"/>
 
-    <property
-      name="customization.dir"
-      value="${oasis.pdf.customization.dir}"/>
+    <property name="customization.dir" value="${oasis.pdf.customization.dir}"/>
 
     <condition property="args.draft" value="no">
       <not>
@@ -56,29 +51,28 @@
   <!-- Mimic normal XHTML processing, but add in the cover page and adjust maplink -->
   <target name="dita2pdf_oasis"
     depends="build-init, oasis_pdf_init, preprocess_oasis, oasis_map2pdf2">
-    <!-- Tagsmiths: Move the .pdf file into an OASIS prescibed folder structure,
-         delete everything else in the output folder. 20jul16-->
-    <property name="oasis_output_dir"
-      value="${output.dir}${file.separator}v${args.oasis.bookmeta.version-id}${file.separator}errata${args.oasis.bookmeta.errata-num}${file.separator}${args.oasis.bookmeta.stage-abbrev}${args.oasis.bookmeta.revision-num}${file.separator}${args.oasis.bookmeta.errata-artifact-type}${file.separator}part${args.oasis.bookmeta.part-number}-${args.oasis.bookmeta.abbrev-part-name}"/>
-    <move todir="${oasis_output_dir}">
-      <fileset dir="${output.dir}">
-        <include name="*.pdf"/>
-        <exclude name="v${args.oasis.bookmeta.version-id}/"/>
-      </fileset>
-    </move>
-    <delete dir="${output.dir}" includeemptydirs="true">
-      <include name="**/"/>
-      <exclude name="v${args.oasis.bookmeta.version-id}/"/>
-    </delete>
     <property name="svn_grammar_root"
       value="${svn_root}${file.separator}doctypes${file.separator}src${file.separator}1.3"/>
     <property name="svn_spec_root" value="${svn_root}${file.separator}spec"/>
+    <condition property="oasis_output_dir"
+      value="${output.dir}${file.separator}v${args.oasis.bookmeta.version-id}${file.separator}errata${args.oasis.bookmeta.errata-num}${file.separator}${args.oasis.bookmeta.stage-abbrev}${args.oasis.bookmeta.revision-num}${file.separator}${args.oasis.bookmeta.errata-artifact-type}${file.separator}part${args.oasis.bookmeta.part-number}-${args.oasis.bookmeta.abbrev-part-name}">
+      <not>
+        <isset property="errata"/>
+      </not>
+    </condition>
+    <condition property="oasis_output_dir"
+      value="${output.dir}${file.separator}v${args.oasis.bookmeta.version-id}${file.separator}errata${args.oasis.bookmeta.errata-num}${file.separator}${args.oasis.bookmeta.stage-abbrev}${args.oasis.bookmeta.revision-num}${file.separator}${args.oasis.bookmeta.errata-artifact-type}">
+      <isset property="errata"/>
+    </condition>
+    <antcall target="move_files"/>
     <antcall target="package_files"/>
   </target>
 
-<target name="oasis_map2pdf2" unless="noMap">
+  <target name="oasis_map2pdf2" unless="noMap">
     <dirname property="dita.temp.dir.fullpath" file="${dita.temp.dir}${file.separator}dummy.file"/>
-    <pipeline message="topicmerge" inputmap="${dita.temp.dir.fullpath}${file.separator}${user.input.file}" tempdir="${dita.temp.dir.fullpath}">
+    <pipeline message="topicmerge"
+      inputmap="${dita.temp.dir.fullpath}${file.separator}${user.input.file}"
+      tempdir="${dita.temp.dir.fullpath}">
       <module class="org.dita.dost.module.TopicMergeModule">
         <param name="output"
           location="${dita.temp.dir.fullpath}${file.separator}${dita.map.filename.root}_MERGED.xml"/>
@@ -90,6 +84,10 @@
     <replace file="${dita.temp.dir.fullpath}${file.separator}${dita.map.filename.root}_MERGED.xml"
       token="^TOKEN_editions-topic-in-overview^"
       value="${args.oasis.bookmeta.editions-topic-in-overview}"/>
+    <replace file="${dita.temp.dir.fullpath}${file.separator}${dita.map.filename.root}_MERGED.xml"
+      token="^TOKEN_errata-html^" value="${args.oasis.bookmeta.errata-html}"/>
+    <replace file="${dita.temp.dir.fullpath}${file.separator}${dita.map.filename.root}_MERGED.xml"
+      token="^TOKEN_errata-pdf^" value="${args.oasis.bookmeta.errata-pdf}"/>
     <replace file="${dita.temp.dir.fullpath}${file.separator}${dita.map.filename.root}_MERGED.xml"
       token="^TOKEN_part-0-html^" value="${args.oasis.bookmeta.part-0-html}"/>
     <replace file="${dita.temp.dir.fullpath}${file.separator}${dita.map.filename.root}_MERGED.xml"
@@ -133,6 +131,10 @@
     <replace file="${dita.temp.dir.fullpath}${file.separator}${dita.map.filename.root}_MERGED.xml"
       token="^TOKEN_part-3-dita^" value="${args.oasis.bookmeta.part-3-dita}"/>
     <replace file="${dita.temp.dir.fullpath}${file.separator}${dita.map.filename.root}_MERGED.xml"
+      token="^TOKEN_previous-errata-html^" value="${args.oasis.bookmeta.previous-errata-html}"/>
+    <replace file="${dita.temp.dir.fullpath}${file.separator}${dita.map.filename.root}_MERGED.xml"
+      token="^TOKEN_previous-errata-pdf^" value="${args.oasis.bookmeta.previous-errata-pdf}"/>
+    <replace file="${dita.temp.dir.fullpath}${file.separator}${dita.map.filename.root}_MERGED.xml"
       token="^TOKEN_previous-part-0-html^" value="${args.oasis.bookmeta.previous-part-0-html}"/>
     <replace file="${dita.temp.dir.fullpath}${file.separator}${dita.map.filename.root}_MERGED.xml"
       token="^TOKEN_previous-part-0-pdf^" value="${args.oasis.bookmeta.previous-part-0-pdf}"/>
@@ -148,6 +150,12 @@
       token="^TOKEN_previous-part-3-html^" value="${args.oasis.bookmeta.previous-part-3-html}"/>
     <replace file="${dita.temp.dir.fullpath}${file.separator}${dita.map.filename.root}_MERGED.xml"
       token="^TOKEN_previous-part-3-pdf^" value="${args.oasis.bookmeta.previous-part-3-pdf}"/>
+    <replace file="${dita.temp.dir.fullpath}${file.separator}${dita.map.filename.root}_MERGED.xml"
+      token="^TOKEN_latest-errata-html^" value="${args.oasis.bookmeta.latest-errata-html}"/>
+    <replace file="${dita.temp.dir.fullpath}${file.separator}${dita.map.filename.root}_MERGED.xml"
+      token="^TOKEN_latest-errata-pdf^" value="${args.oasis.bookmeta.latest-errata-pdf}"/>
+    <replace file="${dita.temp.dir.fullpath}${file.separator}${dita.map.filename.root}_MERGED.xml"
+      token="^TOKEN_errata-dita-zip^" value="${args.oasis.bookmeta.errata-dita-zip}"/>
     <replace file="${dita.temp.dir.fullpath}${file.separator}${dita.map.filename.root}_MERGED.xml"
       token="^TOKEN_latest-part-0-html^" value="${args.oasis.bookmeta.latest-part-0-html}"/>
     <replace file="${dita.temp.dir.fullpath}${file.separator}${dita.map.filename.root}_MERGED.xml"
@@ -173,12 +181,15 @@
     <replace file="${dita.temp.dir.fullpath}${file.separator}${dita.map.filename.root}_MERGED.xml"
       token="^TOKEN_related-work-3-html^" value="${args.oasis.bookmeta.related-work-3-html}"/>
     <antcall target="publish.map.pdf"/>
-    </target>
+  </target>
 
-<!-- Tagsmiths: Property "svn_root" should point to the dita/trunk directory in your local
+
+  <!-- Tagsmiths: Property "svn_root" should point to the dita/trunk directory in your local
        OASIS SVN instance. This property is typically set from a local build.properties file.
        To suppress packaging, simply leave svn_root undefined in your build environment. 25jul16 -->
-  <target name="package_files" depends="
+  <target name="package_files"
+    depends=" 
+    errata_source, 
     overview_source, 
     base_grammar, 
     base_source, 
@@ -228,7 +239,7 @@
       </fileset>
     </zip>
   </target>
-  
+
   <!-- Tagsmiths: the "technical-content" property gets passed from the build environment
        (e.g., dita-1.3-spec.xml). 25jul16-->
   <target name="tech_grammar" if="technical-content">
@@ -289,7 +300,7 @@
       </fileset>
     </zip>
   </target>
-  
+
   <!-- Tagsmiths: the "learning-training" property gets passed from the build environment
        (e.g., dita-1.3-spec.xml). 25jul16-->
   <target name="lt_grammar" if="learning-training">
@@ -352,17 +363,29 @@
       </fileset>
     </zip>
   </target>
-  
+
+  <!-- Tagsmiths: the "errata" property gets passed from the build environment
+       (e.g., dita-1.3-spec.xml). 25jul16-->
+  <target name="errata_source" depends="create_package_list" if="errata">
+    <!-- Tagsmiths: Use package.list to copy the corresponding files from the local SVN spec to
+         a staging directory in the temp directory. 25jul16-->
+    <copy todir="${dita.temp.dir}${file.separator}errata-dita-source">
+      <fileset dir="${svn_spec_root}" includesfile="${dita.temp.dir}${file.separator}package.list"/>
+    </copy>
+    <!-- Tagsmiths: Zip up the staging directory and the .ditaval file needed to produce the part. -->
+    <zip destfile="${oasis_output_dir}${file.separator}${args.oasis.bookmeta.sourcefilename}">
+      <fileset dir="${dita.temp.dir}">
+        <include name="errata-dita-source/"/>
+      </fileset>
+      <fileset dir="${svn_spec_root}${file.separator}resources">
+        <include name="DITA1.3-spec-errata.ditaval"/>
+      </fileset>
+    </zip>
+  </target>
+
   <!-- Tagsmiths: the "overview" property gets passed from the build environment
        (e.g., dita-1.3-spec.xml). 25jul16-->
-  <target name="overview_source" if="overview">
-    <!-- Tagsmiths: From the current PDF build temp directory, process .job.xml
-         to obtain a list of all files that participtate in the publication. 25jul16-->
-    <xslt processor="trax" basedir="${dita.temp.dir}" destdir="${dita.temp.dir}"
-      in="${dita.temp.dir}${file.separator}.job.xml"
-      out="${dita.temp.dir}${file.separator}package.list"
-      style="${dita.dir}${file.separator}plugins${file.separator}org.oasis.specification.fo${file.separator}xsl${file.separator}package-list.xsl"
-    />
+  <target name="overview_source" depends="create_package_list" if="overview">
     <!-- Tagsmiths: Use package.list to copy the corresponding files from the local SVN spec to
          a staging directory in the temp directory. 25jul16-->
     <copy todir="${dita.temp.dir}${file.separator}overview-dita-source">
@@ -378,13 +401,8 @@
       </fileset>
     </zip>
   </target>
-  
-  <target name="base_source" if="base">
-    <xslt processor="trax" basedir="${dita.temp.dir}" destdir="${dita.temp.dir}"
-      in="${dita.temp.dir}${file.separator}.job.xml"
-      out="${dita.temp.dir}${file.separator}package.list"
-      style="${dita.dir}${file.separator}plugins${file.separator}org.oasis.specification.fo${file.separator}xsl${file.separator}package-list.xsl"
-    /> 
+
+  <target name="base_source" depends="create_package_list" if="base">
     <copy todir="${dita.temp.dir}${file.separator}base-dita-source">
       <fileset dir="${svn_spec_root}" includesfile="${dita.temp.dir}${file.separator}package.list"/>
     </copy>
@@ -397,13 +415,8 @@
       </fileset>
     </zip>
   </target>
-  
-  <target name="tech_source" if="technical-content">
-    <xslt processor="trax" basedir="${dita.temp.dir}" destdir="${dita.temp.dir}"
-      in="${dita.temp.dir}${file.separator}.job.xml"
-      out="${dita.temp.dir}${file.separator}package.list"
-      style="${dita.dir}${file.separator}plugins${file.separator}org.oasis.specification.fo${file.separator}xsl${file.separator}package-list.xsl"
-    /> 
+
+  <target name="tech_source" depends="create_package_list" if="technical-content">
     <copy todir="${dita.temp.dir}${file.separator}technical-content-dita-source">
       <fileset dir="${svn_spec_root}" includesfile="${dita.temp.dir}${file.separator}package.list"/>
     </copy>
@@ -416,13 +429,8 @@
       </fileset>
     </zip>
   </target>
-  
-  <target name="lt_source" if="learning-training">
-    <xslt processor="trax" basedir="${dita.temp.dir}" destdir="${dita.temp.dir}"
-      in="${dita.temp.dir}${file.separator}.job.xml"
-      out="${dita.temp.dir}${file.separator}package.list"
-      style="${dita.dir}${file.separator}plugins${file.separator}org.oasis.specification.fo${file.separator}xsl${file.separator}package-list.xsl"
-    /> 
+
+  <target name="lt_source" depends="create_package_list" if="learning-training">
     <copy todir="${dita.temp.dir}${file.separator}all-inclusive-dita-source">
       <fileset dir="${svn_spec_root}" includesfile="${dita.temp.dir}${file.separator}package.list"/>
     </copy>
@@ -434,6 +442,31 @@
         <include name="DITA1.3-spec-learningTraining.ditaval"/>
       </fileset>
     </zip>
+  </target>
+
+  <target name="create_package_list">
+    <!-- Tagsmiths: From the current PDF build temp directory, process .job.xml
+         to obtain a list of all files that participtate in the publication. 25jul16-->
+    <xslt processor="trax" basedir="${dita.temp.dir}" destdir="${dita.temp.dir}"
+      in="${dita.temp.dir}${file.separator}.job.xml"
+      out="${dita.temp.dir}${file.separator}package.list"
+      style="${dita.dir}${file.separator}plugins${file.separator}org.oasis.specification.fo${file.separator}xsl${file.separator}package-list.xsl"
+    />
+  </target>
+  
+  <target name="move_files">
+    <!-- Tagsmiths: Move the .pdf file into an OASIS prescibed folder structure,
+         delete everything else in the output folder. 20jul16-->
+    <move todir="${oasis_output_dir}">
+      <fileset dir="${output.dir}">
+        <include name="*.pdf"/>
+        <exclude name="v${args.oasis.bookmeta.version-id}/"/>
+      </fileset>
+    </move>
+    <delete dir="${output.dir}" includeemptydirs="true">
+      <include name="**/"/>
+      <exclude name="v${args.oasis.bookmeta.version-id}/"/>
+    </delete>
   </target>
 
 </project>

@@ -22,16 +22,16 @@
 
   <xsl:param name="oasisDitaUri">http://docs.oasis-open.org/dita/dita</xsl:param>
 
-
-
   <!-- Tagsmiths: The following paramaters are components used for oasis naming conventions. 15jun16 -->
   <xsl:param name="errata-num"/>
   <xsl:param name="stage-abbrev"/>
   <xsl:param name="revision-num"/>
-
-
   <xsl:param name="outputfilebasename"/>
-  <xsl:include href="custom_oasis_toc.xsl"/> 
+  <xsl:param name="part-number"/>
+  <xsl:param name="spec-release-type"/>
+
+
+  <xsl:include href="custom_oasis_toc.xsl"/>
 
   <xsl:include href="../layout-masters_oasis.xsl"/>
 
@@ -50,6 +50,7 @@
 
   <!-- The following variables store content captured in the oasis cover topic in data elements. 
        The variable names correspond to the type attributes of the data elements in the oasis cover topic. -->
+
   <xsl:variable name="short-title">
     <xsl:value-of
       select="
@@ -109,7 +110,7 @@
   <xsl:variable name="ditaversion">
     <xsl:value-of select="$outputfilebasename"/>
   </xsl:variable>
-  
+
   <xsl:variable name="ditaproduct">
     <xsl:text>Standards Track Work Product</xsl:text>
   </xsl:variable>
@@ -232,7 +233,9 @@
     </xsl:for-each>
   </xsl:template>
 
-  <xsl:template match="*[contains(@class, ' topic/topic ') and contains(@outputclass, 'frontmatternotices')]" mode="notices">
+  <xsl:template
+    match="*[contains(@class, ' topic/topic ') and contains(@outputclass, 'frontmatternotices')]"
+    mode="notices">
     <xsl:apply-templates mode="notices"/>
   </xsl:template>
   <xsl:template
@@ -291,7 +294,7 @@
       <!-- Tagsmiths: Suppress page number for xref to dlentry. 28may14 -->
       <xsl:call-template name="insertPageNumberCitation">
         <xsl:with-param name="destination" select="$destination"/>
-      <xsl:with-param name="element" select="$element"/>
+        <xsl:with-param name="element" select="$element"/>
       </xsl:call-template>
     </xsl:if>
   </xsl:template>
@@ -310,7 +313,8 @@
       <xsl:when test="not(@scope = 'external' or @format = 'html') and not($referenceTitle = '')">
         <xsl:copy-of select="$referenceTitle"/>
       </xsl:when>
-      <xsl:when test="not(@scope = 'external' or @format = 'html' or ancestor::*[@outputclass = 'models'])">
+      <xsl:when
+        test="not(@scope = 'external' or @format = 'html' or ancestor::*[@outputclass = 'models'])">
         <xsl:call-template name="insertPageNumberCitation">
           <xsl:with-param name="isTitleEmpty" select="'yes'"/>
           <xsl:with-param name="destination" select="$destination"/>
@@ -336,7 +340,7 @@
     <xsl:param name="isTitleEmpty"/>
     <xsl:param name="destination"/>
     <xsl:param name="element"/>
-    
+
     <xsl:choose>
       <xsl:when test="not($element) or ($destination = '')"/>
       <xsl:when test="$isTitleEmpty">
@@ -393,7 +397,7 @@
       </xsl:call-template>
     </fo:basic-link>
   </xsl:template>
-  
+
   <xsl:template match="*[contains(@class, ' topic/ph ')]">
     <xsl:choose>
       <xsl:when test="contains(@outputclass, 'revised')">
@@ -411,6 +415,22 @@
     </xsl:choose>
   </xsl:template>
 
+  <!-- Tagsmiths: Add line-through. 11aug16 -->
+  <xsl:template match="*[contains(@class, ' hi-d/line-through ')]">
+    <fo:inline xsl:use-attribute-sets="line-through">
+      <xsl:call-template name="commonattributes"/>
+      <xsl:apply-templates/>
+    </fo:inline>
+  </xsl:template>
+
+  <!-- Tagsmiths: Copy this template from hi-domain.xsl so that
+       it will have greater precedence than the topic/ph template. 11aug16-->
+  <xsl:template match="*[contains(@class, ' hi-d/u ')]">
+    <fo:inline xsl:use-attribute-sets="u">
+      <xsl:call-template name="commonattributes"/>
+      <xsl:apply-templates/>
+    </fo:inline>
+  </xsl:template>
 
   <xsl:template match="*[contains(@class, ' topic/fn ')]" mode="footnote-callout">
     <fo:inline xsl:use-attribute-sets="fn__callout">
@@ -422,7 +442,7 @@
           <xsl:number level="any" count="*[contains(@class, ' topic/fn ') and not(@callout)]"/>
         </xsl:otherwise>
       </xsl:choose>
-      
+
     </fo:inline>
   </xsl:template>
 
@@ -575,25 +595,45 @@
           <fo:block>
             <xsl:value-of
               select="
-              /*[contains(@class, ' bookmap/bookmap ')]/*
-              /*[contains(@class, ' bookmap/booktitle ')]
-              /*[contains(@class, ' bookmap/booktitlealt ')][@outputclass = 'specificationSubtitle1']"/>
+                /*[contains(@class, ' bookmap/bookmap ')]/*
+                /*[contains(@class, ' bookmap/booktitle ')]
+                /*[contains(@class, ' bookmap/booktitlealt ')][@outputclass = 'specificationSubtitle1']"/>
+            <xsl:choose>
+              <!-- Part number less than zero means that this is the errata summary document. 11aug16 -->
+              <xsl:when test="($part-number castable as xs:double) and number($part-number) &lt; 0">
+                <xsl:choose>
+                  <!-- It's a draft -->
+                  <xsl:when
+                    test="($revision-num castable as xs:double) and number($revision-num) > 0">
+                    <fo:inline>
+                      <xsl:value-of select="$spec-release-type"/>
+                      <xsl:text>&#xa0;</xsl:text>
+                      <xsl:value-of select="$revision-num"/>
+                    </fo:inline>
+                  </xsl:when>
+                  <!-- It's final -->
+                  <xsl:otherwise/>
+                </xsl:choose>
+              </xsl:when>
+              <xsl:otherwise>
+                <xsl:if test="($errata-num castable as xs:double) and number($errata-num) > 0">
+                  <xsl:if test="($revision-num castable as xs:double) and number($revision-num) > 0">
+                    <fo:inline xsl:use-attribute-sets="revised">
+                      <xsl:text>► incorporating</xsl:text>
+                      <xsl:text> Draft&#xa0;</xsl:text>
+                      <xsl:value-of select="$revision-num"/>
+                      <xsl:text> of Errata&#xa0;</xsl:text>
+                      <xsl:value-of select="$errata-num"/>
+                      <xsl:text>◄</xsl:text>
+                    </fo:inline>
+                  </xsl:if>
+                </xsl:if>
+              </xsl:otherwise>
+            </xsl:choose>
             <!-- If this is an errata and the revision number is non-zero ... -->
-            <xsl:if test="($errata-num castable as xs:double) and number($errata-num) > 0">
-              <xsl:if test="($revision-num castable as xs:double) and number($revision-num) > 0">
-                <fo:inline xsl:use-attribute-sets="revised">
-                  <xsl:text>► incorporating </xsl:text>
-                  <xsl:value-of select="$stage-abbrev"/>
-                  <xsl:text> Draft&#xa0;</xsl:text>
-                  <xsl:value-of select="$revision-num"/>
-                  <xsl:text> of Errata&#xa0;</xsl:text>
-                  <xsl:value-of select="$errata-num"/>
-                <xsl:text>◄</xsl:text>
-                </fo:inline>
-              </xsl:if>
-            </xsl:if>            
+
           </fo:block>
-        <xsl:if test="not(normalize-space($specSubtitle2) = '')">
+          <xsl:if test="not(normalize-space($specSubtitle2) = '')">
             <fo:block>
               <xsl:value-of select="$specSubtitle2"/>
             </fo:block>
@@ -673,7 +713,7 @@
               <!-- approval date -->
               <fo:block/>
             </fo:table-cell>
-          <fo:table-cell>
+            <fo:table-cell>
               <!-- approval date -->
               <fo:block xsl:use-attribute-sets="__body__even__footer" text-align="right">
                 <xsl:value-of select="$oasis-date"/>
@@ -1000,7 +1040,8 @@
         <xsl:text> </xsl:text>
       </xsl:when>
       <xsl:when test="not(count($level) &gt; $topicTitle.numLevel)">
-        <xsl:number count="*[contains(@class, ' topic/topic ') and not(contains(@outputclass, 'cover') or contains(@outputclass, 'frontmatternotices'))]"
+        <xsl:number
+          count="*[contains(@class, ' topic/topic ') and not(contains(@outputclass, 'cover') or contains(@outputclass, 'frontmatternotices'))]"
           level="multiple" format="1.1 "/>
         <xsl:text> </xsl:text>
       </xsl:when>
@@ -1313,8 +1354,9 @@
           <xsl:choose>
             <xsl:when test="$chapterLayout = 'BASIC'">
               <xsl:apply-templates
-                select="*[not(contains(@class, ' topic/topic ') or contains(@class, ' topic/title ') or
-                contains(@class, ' topic/prolog '))]"/>
+                select="
+                  *[not(contains(@class, ' topic/topic ') or contains(@class, ' topic/title ') or
+                  contains(@class, ' topic/prolog '))]"/>
               <xsl:apply-templates select="." mode="buildRelationships"/>
             </xsl:when>
             <xsl:otherwise>
@@ -1367,8 +1409,9 @@
           <xsl:choose>
             <xsl:when test="$appendixLayout = 'BASIC'">
               <xsl:apply-templates
-                select="*[not(contains(@class, ' topic/topic ') or contains(@class, ' topic/title ') or
-                contains(@class, ' topic/prolog '))]"/>
+                select="
+                  *[not(contains(@class, ' topic/topic ') or contains(@class, ' topic/title ') or
+                  contains(@class, ' topic/prolog '))]"/>
               <xsl:apply-templates select="." mode="buildRelationships"/>
             </xsl:when>
             <xsl:otherwise>
@@ -1387,7 +1430,7 @@
       <xsl:call-template name="defaultFooter"/>
     </fo:static-content>
   </xsl:template>
-  
+
   <!-- 2 March 2104, Eberlein: Added to include author and date info in draft comments -->
   <xsl:template match="*[contains(@class, ' topic/draft-comment ')]">
     <xsl:if test="$DRAFT = 'yes'">
@@ -1395,13 +1438,10 @@
         <xsl:call-template name="commonattributes"/>
         <fo:block xsl:use-attribute-sets="draft-comment__label">
           <xsl:choose>
-            <xsl:when test="normalize-space(@author) != ''">
-              Comment by 
-              <xsl:value-of select="@author"/>
+            <xsl:when test="normalize-space(@author) != ''"> Comment by <xsl:value-of
+                select="@author"/>
               <xsl:choose>
-                <xsl:when test="normalize-space(@time) != ''">
-                  ,  
-                  <xsl:value-of select="@time"/>  
+                <xsl:when test="normalize-space(@time) != ''"> , <xsl:value-of select="@time"/>
                 </xsl:when>
                 <xsl:otherwise/>
               </xsl:choose>
@@ -1414,14 +1454,14 @@
     </xsl:if>
   </xsl:template>
 
-<xsl:template match="*[contains(@class, ' topic/ul ')]">
+  <xsl:template match="*[contains(@class, ' topic/ul ')]">
     <fo:list-block xsl:use-attribute-sets="ul">
       <xsl:call-template name="commonattributes"/>
       <xsl:call-template name="setListIndentAttrs"/>
       <xsl:apply-templates/>
     </fo:list-block>
   </xsl:template>
-  
+
   <xsl:template match="*[contains(@class, ' topic/ul ')]/*[contains(@class, ' topic/li ')]">
     <fo:list-item xsl:use-attribute-sets="ul.li">
       <fo:list-item-label xsl:use-attribute-sets="ul.li__label">
@@ -1446,16 +1486,16 @@
             </xsl:otherwise>
           </xsl:choose>
         </fo:block>
-      </fo:list-item-label>      
+      </fo:list-item-label>
       <fo:list-item-body xsl:use-attribute-sets="ul.li__body">
         <fo:block xsl:use-attribute-sets="ul.li__content">
           <xsl:apply-templates/>
         </fo:block>
       </fo:list-item-body>
-      
+
     </fo:list-item>
   </xsl:template>
-  
+
   <xsl:template match="*[contains(@class, ' topic/ol ')]">
     <fo:list-block xsl:use-attribute-sets="ol">
       <xsl:call-template name="commonattributes"/>
@@ -1463,15 +1503,17 @@
       <xsl:apply-templates/>
     </fo:list-block>
   </xsl:template>
-  
+
   <xsl:template name="setListIndentAttrs">
     <xsl:variable name="listIndentValue">
       <xsl:choose>
-        <xsl:when test="ancestor::*[contains(@class, ' topic/ul ') or contains(@class, ' topic/ol ')]">1pt</xsl:when>
+        <xsl:when
+          test="ancestor::*[contains(@class, ' topic/ul ') or contains(@class, ' topic/ol ')]"
+          >1pt</xsl:when>
         <xsl:otherwise>4pt</xsl:otherwise>
       </xsl:choose>
     </xsl:variable>
-    <xsl:choose>      
+    <xsl:choose>
       <xsl:when test="ancestor::*[contains(@class, ' topic/table ')]">
         <xsl:attribute name="margin-left">0pt</xsl:attribute>
         <xsl:attribute name="margin-right">0pt</xsl:attribute>
@@ -1493,6 +1535,6 @@
     </xsl:choose>
   </xsl:template>
 
-<xsl:variable name="index.continued-enabled" select="false()"/>
+  <xsl:variable name="index.continued-enabled" select="false()"/>
 
 </xsl:stylesheet>

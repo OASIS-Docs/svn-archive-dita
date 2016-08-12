@@ -18,6 +18,8 @@
   <xsl:param name="errata-num"/>
   <xsl:param name="stage-abbrev"/>
   <xsl:param name="revision-num"/>
+  <xsl:param name="part-number"/>
+  <xsl:param name="spec-release-type"/>
 
   <xsl:output doctype-public="-//W3C//DTD XHTML 1.0 Transitional//EN"
     doctype-system="http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd" method="xhtml"
@@ -137,19 +139,38 @@
           <!-- Tagsmiths: Output the cover topic and the notices topic. -31oct13 -->
           <p class="subtitle">
             <xsl:value-of select="$specSubtitle1"/>
-            <!-- If this is an errata and the revision number is non-zero ... -->
-            <xsl:if test="($errata-num castable as xs:double) and number($errata-num) > 0">
-              <xsl:if test="($revision-num castable as xs:double) and number($revision-num) > 0">
-                <span class="revised">
-                  <xsl:text> incorporating </xsl:text>
-                  <xsl:value-of select="$stage-abbrev"/>
-                  <xsl:text> Draft </xsl:text>
-                  <xsl:value-of select="$revision-num"/>
-                  <xsl:text> of Errata </xsl:text>
-                  <xsl:value-of select="$errata-num"/>
-                </span>
-              </xsl:if>
-            </xsl:if>
+            <xsl:choose>
+              <xsl:when test="($part-number castable as xs:double) and number($part-number) &lt; 0">
+                <xsl:choose>
+                  <!-- It's a draft -->
+                  <xsl:when
+                    test="($revision-num castable as xs:double) and number($revision-num) > 0">
+                    <span>
+                      <xsl:value-of select="$spec-release-type"/>
+                      <xsl:text>&#xa0;</xsl:text>
+                      <xsl:value-of select="$revision-num"/>
+                    </span>
+                  </xsl:when>
+                  <!-- It's final -->
+                  <xsl:otherwise/>
+                </xsl:choose>
+              </xsl:when>
+              <xsl:otherwise>
+                <!-- If this is an errata and the revision number is non-zero ... -->
+                <xsl:if test="($errata-num castable as xs:double) and number($errata-num) > 0">
+                  <xsl:if test="($revision-num castable as xs:double) and number($revision-num) > 0">
+                    <span class="revised">
+                      <xsl:text> incorporating </xsl:text>
+                      <xsl:value-of select="$stage-abbrev"/>
+                      <xsl:text> Draft </xsl:text>
+                      <xsl:value-of select="$revision-num"/>
+                      <xsl:text> of Errata </xsl:text>
+                      <xsl:value-of select="$errata-num"/>
+                    </span>
+                  </xsl:if>
+                </xsl:if>
+              </xsl:otherwise>
+            </xsl:choose>
           </p>
           <!-- Date -->
           <xsl:if test="not(normalize-space($specSubtitle2) = '')">

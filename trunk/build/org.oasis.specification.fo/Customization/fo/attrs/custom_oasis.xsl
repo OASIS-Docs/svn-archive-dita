@@ -893,8 +893,19 @@
       </xsl:choose>
     </xsl:attribute>
   </xsl:attribute-set>
-
-<xsl:attribute-set name="revised">
+  
+  <xsl:attribute-set name="revised">
+    <xsl:attribute name="color">red</xsl:attribute>
+  </xsl:attribute-set>
+  
+  <!-- Tagsmiths: Override attrs for u. 11aug16 -->
+  <xsl:attribute-set name="u">
+    <xsl:attribute name="color">green</xsl:attribute>
+  </xsl:attribute-set>
+    
+  <!-- Tagsmiths: Specify attrs for line-through. 11aug16 -->
+  <xsl:attribute-set name="line-through">
+    <xsl:attribute name="text-decoration">line-through</xsl:attribute>
     <xsl:attribute name="color">red</xsl:attribute>
   </xsl:attribute-set>
 
