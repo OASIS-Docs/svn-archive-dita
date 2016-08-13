@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE reference PUBLIC "-//OASIS//DTD DITA Reference//EN" "reference.dtd">
+<reference id="example-subjectScheme-bound-attributes" rev="errata-01">
+  <title>Example: How a processor determines the set of controlled values </title>
+  <shortdesc>This scenario demonstrates how a processor determines the set of controlled
+      values.<draft-comment author="Kristen Eberlein" time="13 August 2016">
+      <p>New title and short description needed</p>
+    </draft-comment></shortdesc>
+  <refbody>
+    <section>
+      <p>Division A of a company uses the <xmlatt>outputclass</xmlatt> attribute extensively; they
+        maintain a subject scheme map that lists the attribute values that are supported by their
+        style sheets.</p>
+      <codeblock>&lt;subjectScheme>
+  &lt;subjectdef keys="style-sheet-triggers">
+    &lt;subjectdef keys="font-color"/>
+      &lt;subjectdef keys="red"/>
+      &lt;subjectdef keys="blue"/>
+      &lt;subjectdef keys="green/>
+    &lt;/subjectdef>
+    &lt;!-- Values removed to keep example short. -->
+  &lt;/subjectdef>
+  &lt;enumerationdef>
+    &lt;attributedef name="outputclass"/>
+    &lt;subjectdef keyref="style-sheet-triggers"/>
+  &lt;/enumerationdef>
+&lt;/subjectScheme></codeblock>
+      <p>Division B of the same company needs to reuse a set of content developed by division A that
+          includes<xmlatt>outputclass</xmlatt> attributes that are set to control font colors;
+        however, division B uses the <xmlatt>outputclass</xmlatt> attribute for other purposes.
+        Division B modifies their subject scheme map to reference the values that are defined by
+        division A for font colors:</p>
+    </section>
+    <section>
+      <codeblock>&lt;subjectScheme>
+  &lt;subjectdef keys="division-b-values">
+    &lt;subjectdef keys="A"/>
+    &lt;subjectdef keys="B"/>
+    &lt;!-- Values removed to keep example short. -->
+    &lt;subjectdef keyref="font-color"/>
+  &lt;/subjectdef>
+  &lt;enumerationdef>
+    &lt;attributedef name="outputclass"/>
+    &lt;subjectdef keyref="division-b-values"/>
+  &lt;/enumerationdef>
+&lt;/subjectScheme></codeblock>
+      <p>Assume that the subject scheme map for division B is referenced <i>before</i> the subject
+        scheme map for division A in the root map. This ensures that the set of division B values
+        (rather than the division A values) are bound to the <xmlatt>outputclass</xmlatt>
+        attribute.</p>
+      <p>The effective result is the same as the following subject scheme map:</p>
+      <codeblock>&lt;subjectScheme>
+  &lt;subjectdef keys="division-b-values">
+    &lt;subjectdef keys="A"/>
+    &lt;subjectdef keys="B"/>
+    &lt;!-- Values removed to keep example short. -->   
+    &lt;subjectdef keys="font-color"/>
+      &lt;subjectdef keys="red"/>
+      &lt;subjectdef keys="blue"/>
+      &lt;subjectdef keys="green/>
+    &lt;/subjectdef>
+  &lt;/subjectdef>
+  &lt;enumerationdef>
+    &lt;attributedef name="outputclass"/>
+    &lt;subjectdef keyref="division-b-values"/>
+  &lt;/enumerationdef>
+&lt;/subjectScheme></codeblock>
+      <p>The following values then are permitted for the <xmlatt>outputclass</xmlatt> attribute:</p>
+      <ul>
+        <li>A</li>
+        <li>B</li>
+        <li>[Values removed from example to keep it short]</li>
+        <li>font-color</li>
+        <li>red</li>
+        <li>blue</li>
+        <li>green</li>
+      </ul>
+    </section>
+  </refbody>
+</reference>
