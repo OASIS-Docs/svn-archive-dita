@@ -6,8 +6,11 @@
   xmlns:axf="http://www.antennahouse.com/names/XSL/Extensions"
   xmlns:dita2xslfo="http://dita-ot.sourceforge.net/ns/200910/dita2xslfo"
   xmlns:exsl="http://exslt.org/common" xmlns:exslf="http://exslt.org/functions"
+  xmlns:suitesol="http://suite-sol.com/namespaces/mapcounts"
   xmlns:opentopic-func="http://www.idiominc.com/opentopic/exsl/function"
-  extension-element-prefixes="exsl" exclude-result-prefixes="opentopic-func exslf exsl dita2xslfo"
+  xmlns:ot-placeholder="http://suite-sol.com/namespaces/ot-placeholder"
+  extension-element-prefixes="exsl"
+  exclude-result-prefixes="ot-placeholder opentopic-func exslf exsl dita2xslfo suitesol"
   version="2.0">
 
   <!-- BASIC avoids pushing the chapter and appendix topics to the right
@@ -398,7 +401,12 @@
     </fo:basic-link>
   </xsl:template>
 
-  <xsl:template match="*[contains(@class, ' topic/ph ')]">
+
+  <!-- Tagsmiths: Overriding topic/ph here was causing templates in the highlights
+       domain to loose precedence to this template. Using the ph element name here
+       prevents that from happening. The topic/ph match in commons.xsl will still fire
+       for specializations of ph that depend upon it. 22aug16-->
+  <xsl:template match="ph">
     <xsl:choose>
       <xsl:when test="contains(@outputclass, 'revised')">
         <fo:inline xsl:use-attribute-sets="ph revised">
@@ -418,15 +426,6 @@
   <!-- Tagsmiths: Add line-through. 11aug16 -->
   <xsl:template match="*[contains(@class, ' hi-d/line-through ')]">
     <fo:inline xsl:use-attribute-sets="line-through">
-      <xsl:call-template name="commonattributes"/>
-      <xsl:apply-templates/>
-    </fo:inline>
-  </xsl:template>
-
-  <!-- Tagsmiths: Copy this template from hi-domain.xsl so that
-       it will have greater precedence than the topic/ph template. 11aug16-->
-  <xsl:template match="*[contains(@class, ' hi-d/u ')]">
-    <fo:inline xsl:use-attribute-sets="u">
       <xsl:call-template name="commonattributes"/>
       <xsl:apply-templates/>
     </fo:inline>
@@ -1072,7 +1071,9 @@
         </fo:table>
       </xsl:when>
       <xsl:otherwise>
-        <xsl:apply-templates/>
+        <fo:block>
+          <xsl:apply-templates/>
+        </fo:block>
       </xsl:otherwise>
     </xsl:choose>
   </xsl:template>
@@ -1121,20 +1122,15 @@
       </xsl:otherwise>
     </xsl:choose>
   </xsl:template>
+
   <xsl:template match="*[contains(@class, ' topic/dt ')]">
-    <fo:block xsl:use-attribute-sets="dlentry.dt__content">
-      <xsl:attribute name="keep-with-next">always</xsl:attribute>
+    <fo:block xsl:use-attribute-sets="dt__block">
       <xsl:apply-templates/>
     </fo:block>
   </xsl:template>
+
   <xsl:template match="*[contains(@class, ' topic/dd ')]">
-    <fo:block xsl:use-attribute-sets="dlentry.dd__content">
-      <xsl:choose>
-        <xsl:when test="../preceding-sibling::*[contains(@class, ' topic/dlhead ')]"/>
-        <xsl:otherwise>
-          <xsl:attribute name="margin-left">.15in</xsl:attribute>
-        </xsl:otherwise>
-      </xsl:choose>
+    <fo:block xsl:use-attribute-sets="dd__block">
       <xsl:apply-templates/>
     </fo:block>
   </xsl:template>
@@ -1536,5 +1532,107 @@
   </xsl:template>
 
   <xsl:variable name="index.continued-enabled" select="false()"/>
+
+  <!-- Tagsmiths: Revision flagging triggers inclusion of related links even when
+       normal link processing suppresses the link. The result is open and close
+       revision flags with no content. This template suppresses that behavior.
+       The flagging-preprocess.xsl transform ought not to allow this. However, that
+       XSLT contains no extension points. Consequently, we have this hack.  20aug16-->
+  <xsl:template
+    match="suitesol:flagging-outside-inline/text()[ancestor::*[contains(@class, ' topic/linkpool ')]]"/>
+
+  <!-- Tagsmiths: This match indicates that flagging has been specified this topic. Wrap the topic
+    content with an fo:block that uses the "revised" attribute-set. 22aug16 -->
+  <xsl:template
+    match="*[contains(@class, ' topic/topic ')][child::ditaval-startprop[count(preceding-sibling::*) = 0]]">
+    <fo:block xsl:use-attribute-sets="revised">
+      <xsl:text>►</xsl:text>
+      <xsl:variable name="topicType">
+        <xsl:call-template name="determineTopicType"/>
+      </xsl:variable>
+      <xsl:choose>
+        <xsl:when test="$topicType = 'topicChapter'">
+          <xsl:call-template name="processTopicChapter"/>
+        </xsl:when>
+        <xsl:when test="$topicType = 'topicAppendix'">
+          <xsl:call-template name="processTopicAppendix"/>
+        </xsl:when>
+        <xsl:when test="$topicType = 'topicAppendices'">
+          <xsl:call-template name="processTopicAppendices"/>
+        </xsl:when>
+        <xsl:when test="$topicType = 'topicPart'">
+          <xsl:call-template name="processTopicPart"/>
+        </xsl:when>
+        <xsl:when test="$topicType = 'topicPreface'">
+          <xsl:call-template name="processTopicPreface"/>
+        </xsl:when>
+        <xsl:when test="$topicType = 'topicNotices'">
+          <xsl:if test="$retain-bookmap-order">
+            <xsl:call-template name="processTopicNotices"/>
+          </xsl:if>
+        </xsl:when>
+        <xsl:when test="$topicType = 'topicSimple'">
+          <xsl:variable name="page-sequence-reference">
+            <xsl:choose>
+              <xsl:when test="$mapType = 'bookmap'">
+                <xsl:value-of select="'body-sequence'"/>
+              </xsl:when>
+              <xsl:otherwise>
+                <xsl:value-of select="'ditamap-body-sequence'"/>
+              </xsl:otherwise>
+            </xsl:choose>
+          </xsl:variable>
+          <xsl:choose>
+            <xsl:when
+              test="not(ancestor::*[contains(@class, ' topic/topic ')]) and not(ancestor::ot-placeholder:glossarylist)">
+              <fo:page-sequence master-reference="{$page-sequence-reference}"
+                xsl:use-attribute-sets="__force__page__count">
+                <xsl:call-template name="startPageNumbering"/>
+                <xsl:call-template name="insertBodyStaticContents"/>
+                <fo:flow flow-name="xsl-region-body">
+                  <xsl:choose>
+                    <xsl:when test="contains(@class, ' concept/concept ')">
+                      <xsl:apply-templates select="." mode="processConcept"/>
+                    </xsl:when>
+                    <xsl:when test="contains(@class, ' task/task ')">
+                      <xsl:apply-templates select="." mode="processTask"/>
+                    </xsl:when>
+                    <xsl:when test="contains(@class, ' reference/reference ')">
+                      <xsl:apply-templates select="." mode="processReference"/>
+                    </xsl:when>
+                    <xsl:otherwise>
+                      <xsl:apply-templates select="." mode="processTopic"/>
+                    </xsl:otherwise>
+                  </xsl:choose>
+                </fo:flow>
+              </fo:page-sequence>
+            </xsl:when>
+            <xsl:otherwise>
+              <xsl:choose>
+                <xsl:when test="contains(@class, ' concept/concept ')">
+                  <xsl:apply-templates select="." mode="processConcept"/>
+                </xsl:when>
+                <xsl:when test="contains(@class, ' task/task ')">
+                  <xsl:apply-templates select="." mode="processTask"/>
+                </xsl:when>
+                <xsl:when test="contains(@class, ' reference/reference ')">
+                  <xsl:apply-templates select="." mode="processReference"/>
+                </xsl:when>
+                <xsl:otherwise>
+                  <xsl:apply-templates select="." mode="processTopic"/>
+                </xsl:otherwise>
+              </xsl:choose>
+            </xsl:otherwise>
+          </xsl:choose>
+        </xsl:when>
+        <xsl:otherwise>
+          <xsl:apply-templates select="." mode="processUnknowTopic">
+            <xsl:with-param name="topicType" select="$topicType"/>
+          </xsl:apply-templates>
+        </xsl:otherwise>
+      </xsl:choose>
+      <xsl:text>◄</xsl:text>
+    </fo:block>
+  </xsl:template>
 
 </xsl:stylesheet>
