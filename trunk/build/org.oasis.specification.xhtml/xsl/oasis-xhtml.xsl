@@ -1,6 +1,7 @@
 ﻿<?xml version="1.0"?>
 <xsl:stylesheet xmlns:xsl="http://www.w3.org/1999/XSL/Transform"
-  xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" exclude-result-prefixes="dita-ot" version="1.0">
+  xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" exclude-result-prefixes="dita-ot"
+  version="1.0">
 
   <xsl:param name="INPUTMAP"/>
   <xsl:param name="PATH2PROJ">
@@ -11,21 +12,28 @@
     </xsl:call-template>
   </xsl:param>
   <xsl:variable name="topic-id-anchor" select="/*/@id | /dita/*[1]/@id"/>
-  
+
   <xsl:template match="*[contains(@class, ' topic/topic ')]/*[contains(@class, ' topic/title ')]">
-  <xsl:param name="headinglevel">
+    <xsl:param name="headinglevel">
       <xsl:choose>
-          <xsl:when test="count(ancestor::*[contains(@class, ' topic/topic ')]) > 6">6</xsl:when>
-          <xsl:otherwise>
+        <xsl:when test="count(ancestor::*[contains(@class, ' topic/topic ')]) > 6">6</xsl:when>
+        <xsl:otherwise>
           <xsl:value-of select="count(ancestor::*[contains(@class, ' topic/topic ')])"/>
         </xsl:otherwise>
       </xsl:choose>
-  </xsl:param>
-  <xsl:element name="h{$headinglevel}">
-      <xsl:attribute name="class">topictitle<xsl:value-of select="$headinglevel"/></xsl:attribute>
+    </xsl:param>
+    <xsl:element name="h{$headinglevel}">
       <xsl:call-template name="commonattributes">
-        <xsl:with-param name="default-output-class">topictitle<xsl:value-of select="$headinglevel"/></xsl:with-param>
+        <xsl:with-param name="default-output-class">topictitle<xsl:value-of select="$headinglevel"
+          /></xsl:with-param>
       </xsl:call-template>
+      <xsl:attribute name="class">
+        <xsl:value-of select="concat('topictitle', $headinglevel)"/>
+        <!--Tagsmiths: Put in a class to indicate that the title is part of a revised topic. 24aug16 -->
+        <xsl:if test="ancestor::*[child::ditaval-startprop]">
+          <xsl:text> red</xsl:text>
+        </xsl:if>
+      </xsl:attribute>
       <xsl:if
         test="
           generate-id(.) = generate-id(/*[contains(@class, ' topic/topic ')]/*[contains(@class, ' topic/title ')]) or
@@ -33,60 +41,61 @@
         <xsl:apply-templates select="." mode="get-section-number"/>
       </xsl:if>
       <xsl:apply-templates/>
-  </xsl:element>
-  <xsl:value-of select="$newline"/>
-</xsl:template>
+    </xsl:element>
+    <xsl:value-of select="$newline"/>
+  </xsl:template>
 
-<xsl:template match="*" mode="get-section-number">
-  <xsl:variable name="topic-id-with-xtrf">
-    <xsl:value-of select="/*[1]/@xtrf"/>
-    <xsl:text>#</xsl:text>
-    <xsl:value-of select="/*/@id | /dita/*[1]/@id"/>
-  </xsl:variable>
-  <xsl:variable name="section-number"
+  <xsl:template match="*" mode="get-section-number">
+    <xsl:variable name="topic-id-with-xtrf">
+      <xsl:value-of select="/*[1]/@xtrf"/>
+      <xsl:text>#</xsl:text>
+      <xsl:value-of select="/*/@id | /dita/*[1]/@id"/>
+    </xsl:variable>
+    <xsl:variable name="section-number"
       select="
         document(concat($PATH2PROJ, $INPUTMAP), /)
         //*[contains(@class, ' topic/data ')][@name = 'topicid'][@value = $topic-id-with-xtrf]
         /*[contains(@class, ' topic/data ')][@name = 'number']/@value"/>
 
-  <!--<xsl:message>Map: <xsl:value-of select="$PATH2PROJ"/><xsl:value-of select="$INPUTMAP"/>
+    <!--<xsl:message>Map: <xsl:value-of select="$PATH2PROJ"/><xsl:value-of select="$INPUTMAP"/>
 This topic's ID: <xsl:value-of select="$topic-id-with-xtrf"/>
 found? <xsl:if test="document(concat($PATH2PROJ,$INPUTMAP),/)//*[contains(@class,' topic/data ')][@name='topicid'][@value=$topic-id-with-xtrf]">FOUND IN THE MAP!</xsl:if>
 Section#: <xsl:value-of select="document(concat($PATH2PROJ,$INPUTMAP),/)
                             //*[contains(@class,' topic/data ')][@name='topicid'][@value=$topic-id-with-xtrf]
                              /*[contains(@class,' topic/data ')][@name='number']/@value"/>
 By which I mean: <xsl:value-of select="$section-number"/></xsl:message>-->
-  <xsl:if test="$section-number != ''">
-    <xsl:value-of select="$section-number"/><xsl:text> </xsl:text>
-  </xsl:if>
-</xsl:template>
+    <xsl:if test="$section-number != ''">
+      <xsl:value-of select="$section-number"/>
+      <xsl:text> </xsl:text>
+    </xsl:if>
+  </xsl:template>
 
-<xsl:template match="*" mode="add-section-number-to-link">
-  <xsl:if
+  <xsl:template match="*" mode="add-section-number-to-link">
+    <xsl:if
       test="
         @xtrf = /*/@xtrf and
         not(processing-instruction()[name() = 'ditaot'][. = 'usertext']) and
         not(@scope = 'external' or @scope = 'peer') and
         (not(@format) or @format = 'dita' or @format = 'DITA') and
         contains(@href, $DITAEXT)">
-    <!-- If the link was hard coded in this topic (not added by a map), 
+      <!-- If the link was hard coded in this topic (not added by a map), 
          and the linktext itself was NOT hardcoded, 
          need to get the section # from the target -->
-    <xsl:variable name="filename">
-      <xsl:value-of select="substring-before(@href, $DITAEXT)"/>
-      <xsl:value-of select="$DITAEXT"/>
-    </xsl:variable>
-    <xsl:apply-templates select="document($filename, /)" mode="get-section-number"/>
-  </xsl:if>
-</xsl:template>
+      <xsl:variable name="filename">
+        <xsl:value-of select="substring-before(@href, $DITAEXT)"/>
+        <xsl:value-of select="$DITAEXT"/>
+      </xsl:variable>
+      <xsl:apply-templates select="document($filename, /)" mode="get-section-number"/>
+    </xsl:if>
+  </xsl:template>
 
-<!-- Add section numbers to hard-coded links (unless linktext was author specified) -->
-<xsl:template match="*[contains(@class, ' topic/linktext ')]" name="topic.linktext">
-  <xsl:apply-templates select="parent::*" mode="add-section-number-to-link"/>
-  <xsl:apply-templates select="* | text()"/>
-</xsl:template>
+  <!-- Add section numbers to hard-coded links (unless linktext was author specified) -->
+  <xsl:template match="*[contains(@class, ' topic/linktext ')]" name="topic.linktext">
+    <xsl:apply-templates select="parent::*" mode="add-section-number-to-link"/>
+    <xsl:apply-templates select="* | text()"/>
+  </xsl:template>
 
-<xsl:template match="*[contains(@class, ' topic/dt ')]">
+  <xsl:template match="*[contains(@class, ' topic/dt ')]">
     <xsl:variable name="dtcount">
       <xsl:number count="*[contains(@class, ' topic/dt ')]"/>
     </xsl:variable>
@@ -106,7 +115,8 @@ By which I mean: <xsl:value-of select="$section-number"/></xsl:message>-->
     <dt class="{$dt-class}">
       <!-- Get xml:lang and ditaval styling from DLENTRY, then override with local -->
       <xsl:apply-templates select="../@xml:lang"/>
-      <xsl:apply-templates select="../*[contains(@class, ' ditaot-d/ditaval-startprop ')]/@outputclass"
+      <xsl:apply-templates
+        select="../*[contains(@class, ' ditaot-d/ditaval-startprop ')]/@outputclass"
         mode="add-ditaval-style"/>
       <xsl:call-template name="commonattributes">
         <xsl:with-param name="default-output-class" select="$dt-class"/>
@@ -117,9 +127,11 @@ By which I mean: <xsl:value-of select="$section-number"/></xsl:message>-->
         <xsl:call-template name="parent-id"/>
       </xsl:if>
       <!-- Use flags from parent dlentry, if present -->
-      <xsl:apply-templates select="../*[contains(@class, ' ditaot-d/ditaval-startprop ')]" mode="out-of-line"/>
+      <xsl:apply-templates select="../*[contains(@class, ' ditaot-d/ditaval-startprop ')]"
+        mode="out-of-line"/>
       <xsl:apply-templates/>
-      <xsl:apply-templates select="../*[contains(@class, ' ditaot-d/ditaval-endprop ')]" mode="out-of-line"/>
+      <xsl:apply-templates select="../*[contains(@class, ' ditaot-d/ditaval-endprop ')]"
+        mode="out-of-line"/>
       <xsl:apply-templates select="." mode="pull-in-title">
         <xsl:with-param name="type" select="' dt '"/>
         <xsl:with-param name="displaytext">
@@ -167,9 +179,10 @@ By which I mean: <xsl:value-of select="$section-number"/></xsl:message>-->
   </xsl:template>
 
   <xsl:template name="ol-child-links">
-  <xsl:if
+    <xsl:if
       test="descendant::*[contains(@class, ' topic/link ')][@role = 'child' or @role = 'descendant'][not(ancestor::*[contains(@class, ' topic/linklist ')])]">
-  <xsl:value-of select="$newline"/><xsl:variable name="theseLinks">
+      <xsl:value-of select="$newline"/>
+      <xsl:variable name="theseLinks">
         <!--once you've tested that at least one child/descendant exists, apply templates to only the unique ones-->
         <xsl:apply-templates
           select="
@@ -180,7 +193,7 @@ By which I mean: <xsl:value-of select="$section-number"/></xsl:message>-->
             [parent::*/@collection-type = 'sequence']
             [not(ancestor-or-self::*[contains(@class, ' topic/linklist ')])]"
         />
-  </xsl:variable>
+      </xsl:variable>
       <xsl:if test="$theseLinks != ''">
         <ul class="linkpreviews">
           <xsl:value-of select="$newline"/>
@@ -189,10 +202,10 @@ By which I mean: <xsl:value-of select="$section-number"/></xsl:message>-->
         </ul>
       </xsl:if>
       <xsl:value-of select="$newline"/>
-  </xsl:if>
-</xsl:template>
+    </xsl:if>
+  </xsl:template>
 
-<xsl:template match="*" mode="peek">
+  <xsl:template match="*" mode="peek">
     <xsl:text>&#x0a;</xsl:text>
     <xsl:text>class=</xsl:text>
     <xsl:value-of select="@class"/>
@@ -209,21 +222,21 @@ By which I mean: <xsl:value-of select="$section-number"/></xsl:message>-->
     <xsl:apply-templates mode="peek"/>
   </xsl:template>
 
-<xsl:template name="processFTR">
-  <xsl:if test="string-length($FTRFILE) > 0">
-    <xsl:apply-templates select="document($FTRFILE, /)" mode="fix-ftr"/>
-  </xsl:if>
-<xsl:text>
+  <xsl:template name="processFTR">
+    <xsl:if test="string-length($FTRFILE) > 0">
+      <xsl:apply-templates select="document($FTRFILE, /)" mode="fix-ftr"/>
+    </xsl:if>
+    <xsl:text>
 </xsl:text>
   </xsl:template>
 
-<xsl:template match="* | text() | @*" mode="fix-ftr">
-  <xsl:copy>
+  <xsl:template match="* | text() | @*" mode="fix-ftr">
+    <xsl:copy>
       <xsl:apply-templates select="@* | text() | *" mode="fix-ftr"/>
     </xsl:copy>
-</xsl:template>
+  </xsl:template>
 
-<xsl:template match="a/@href[normalize-space(../text()) = 'main page']" mode="fix-ftr">
+  <xsl:template match="a/@href[normalize-space(../text()) = 'main page']" mode="fix-ftr">
     <xsl:attribute name="href">
       <xsl:choose>
         <xsl:when test="contains(., '://')">
@@ -241,53 +254,98 @@ By which I mean: <xsl:value-of select="$section-number"/></xsl:message>-->
 
   <xsl:template match="*[contains(@class, ' xml-d/xmlelement ')]" priority="20">
     <code class="xmlelement">
-      <xsl:text>&lt;</xsl:text>
+      <!-- Tagsmiths: Call commonattributes to enable revision styling. 24aug16 -->
+      <xsl:call-template name="commonattributes"/>
       <xsl:apply-templates/>
-      <xsl:text>&gt;</xsl:text>
     </code>
   </xsl:template>
-  
+
+  <!-- Tagsmiths: Add a text node template to place < and > inside of revision flagging start/end. 24aug16 -->
+  <xsl:template match="*[contains(@class, ' xml-d/xmlelement ')]/text()" priority="10">
+    <xsl:text>&lt;</xsl:text>
+    <xsl:value-of select="."/>
+    <xsl:text>&gt;</xsl:text>
+  </xsl:template>
+
   <xsl:template match="*[contains(@class, ' xml-d/xmlatt ')]" priority="10">
     <code class="xmlatt">
-      <xsl:text>@</xsl:text>
+      <!-- Tagsmiths: Call commonattributes to enable revision styling. 24aug16 -->
+      <xsl:call-template name="commonattributes"/>
       <xsl:apply-templates/>
     </code>
   </xsl:template>
-  
+
+  <!-- Tagsmiths: Add a text node template to place @ inside of revision flagging start. 24aug16 -->
+  <xsl:template match="*[contains(@class, ' xml-d/xmlatt ')]/text()" priority="10">
+    <xsl:text>@</xsl:text>
+    <xsl:value-of select="."/>
+  </xsl:template>
+
   <xsl:template match="*[contains(@class, ' xml-d/textentity ')]" priority="10">
     <code class="textentity">
-      <xsl:text>&amp;</xsl:text>
+      <!-- Tagsmiths: Call commonattributes to enable revision styling. 24aug16 -->
+      <xsl:call-template name="commonattributes"/>
       <xsl:apply-templates/>
-      <xsl:text>;</xsl:text>
     </code>
   </xsl:template>
-  
+
+  <!-- Tagsmiths: Add a text node template to place * and ; inside of revision flagging start/end. 24aug16 -->
+  <xsl:template match="*[contains(@class, ' xml-d/textentity ')]/text()" priority="10">
+    <xsl:text>&amp;</xsl:text>
+    <xsl:value-of select="."/>
+    <xsl:text>;</xsl:text>
+  </xsl:template>
+
   <xsl:template match="*[contains(@class, ' xml-d/parameterentity ')]" priority="10">
     <code class="parameterentity">
-      <xsl:text>%</xsl:text>
+      <!-- Tagsmiths: Call commonattributes to enable revision styling. 24aug16 -->
+      <xsl:call-template name="commonattributes"/>
       <xsl:apply-templates/>
-      <xsl:text>;</xsl:text>
     </code>
   </xsl:template>
-  
+
+  <!-- Tagsmiths: Add a text node template to place % and ; inside of revision flagging start/end. 24aug16 -->
+  <xsl:template match="*[contains(@class, ' xml-d/parameterentity ')]/text()" priority="10">
+    <xsl:text>%</xsl:text>
+    <xsl:value-of select="."/>
+    <xsl:text>;</xsl:text>
+  </xsl:template>
+
   <xsl:template match="*[contains(@class, ' xml-d/numcharref ')]" priority="10">
     <code class="numcharref">
-      <xsl:text>&amp;#</xsl:text>
+      <!-- Tagsmiths: Call commonattributes to enable revision styling. 24aug16 -->
+      <xsl:call-template name="commonattributes"/>
       <xsl:apply-templates/>
-      <xsl:text>;</xsl:text>
     </code>
   </xsl:template>
-  
+
+  <!-- Tagsmiths: Add a text node template to place &# and ; inside of revision flagging start/end. 24aug16 -->
+  <xsl:template match="*[contains(@class, ' xml-d/numcharref ')]/text()" priority="10">
+    <xsl:text>&amp;#</xsl:text>
+    <xsl:value-of select="."/>
+    <xsl:text>;</xsl:text>
+  </xsl:template>
+
+
   <xsl:template match="*[contains(@class, ' xml-d/xmlpi ')]" priority="10">
     <code class="xmlpi">
-      <xsl:text>&lt;?</xsl:text>
+      <!-- Tagsmiths: Call commonattributes to enable revision styling. 24aug16 -->
+      <xsl:call-template name="commonattributes"/>
       <xsl:apply-templates/>
-      <xsl:text> ?&gt;</xsl:text>
     </code>
   </xsl:template>
-  
+
+  <!-- Tagsmiths: Add a text node template to place <? and ?> inside of revision flagging start/end. 24aug16 -->
+  <xsl:template match="*[contains(@class, ' xml-d/xmlpi ')]/text()" priority="10">
+    <xsl:text>&lt;?</xsl:text>
+    <xsl:value-of select="."/>
+    <xsl:text> ?&gt;</xsl:text>
+  </xsl:template>
+
   <xsl:template match="*[contains(@class, ' markup-d/markupname ')]" priority="9">
     <code class="xsdsimpletype">
+      <!-- Tagsmiths: Call commonattributes to enable revision styling. 24aug16 -->
+      <xsl:call-template name="commonattributes"/>
       <xsl:apply-templates/>
     </code>
   </xsl:template>
@@ -313,7 +371,7 @@ By which I mean: <xsl:value-of select="$section-number"/></xsl:message>-->
     </xsl:choose>
   </xsl:template>
 
-<xsl:template name="place-fig-lbl">
+  <xsl:template name="place-fig-lbl">
     <xsl:param name="stringName"/>
     <!-- Number of fig/title's including this one -->
     <xsl:variable name="fig-count-actual"
@@ -370,7 +428,7 @@ By which I mean: <xsl:value-of select="$section-number"/></xsl:message>-->
       </xsl:choose>
     </div>
   </xsl:template>
-  
+
   <!-- Tagsmiths: Insert Google Analytics tracking script. 09aug16 -->
   <xsl:template match="/|node()|@*" mode="gen-user-head">
     <script type="text/javascript">
@@ -382,4 +440,33 @@ By which I mean: <xsl:value-of select="$section-number"/></xsl:message>-->
       ga('send', 'pageview');      
     </script>
   </xsl:template>
+
+  <xsl:template
+    match="
+      *[contains(@class, ' topic/section ')]/*[contains(@class, ' topic/title ')] |
+      *[contains(@class, ' topic/example ')]/*[contains(@class, ' topic/title ')]"
+    name="topic.section_title">
+    <xsl:param name="headLevel">
+      <xsl:variable name="headCount">
+        <xsl:value-of select="count(ancestor::*[contains(@class, ' topic/topic ')]) + 1"/>
+      </xsl:variable>
+      <xsl:choose>
+        <xsl:when test="$headCount > 6">h6</xsl:when>
+        <xsl:otherwise>h<xsl:value-of select="$headCount"/></xsl:otherwise>
+      </xsl:choose>
+    </xsl:param>
+    <xsl:element name="{$headLevel}">
+      <xsl:call-template name="commonattributes"/>
+      <xsl:attribute name="class">
+        <xsl:text>sectiontitle</xsl:text>
+        <!--Tagsmiths: Put in a class to indicate that the title is part of a revised topic. 24aug16 -->
+        <xsl:if test="ancestor::*[child::ditaval-startprop]">
+          <xsl:text> red</xsl:text>
+        </xsl:if>
+      </xsl:attribute>
+      <xsl:apply-templates/>
+    </xsl:element>
+  </xsl:template>
+
+
 </xsl:stylesheet>
