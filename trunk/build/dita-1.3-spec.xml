@@ -15,6 +15,7 @@
   <property name="args.oasis.footerlinks" value="local"/>
   <property name="ah.dir" value="C:\Program Files\Antenna House\AHFormatterV61"/>
   <property name="out.dir" value="${specification.dir}${file.separator}out"/>
+  <property name="pkg.temp.dir" value="${specification.dir}${file.separator}pkgtemp"/>
   <property name="overview.map" value="${specification.dir}${file.separator}dita-1.3-specification-overview.ditamap"/>
   <property name="base.map" value="${specification.dir}${file.separator}dita-1.3-specification-base.ditamap"/>
   <property name="technicalContent.map" value="${specification.dir}${file.separator}dita-1.3-specification-technicalContent.ditamap"/>
@@ -189,26 +190,18 @@
   
     <!-- PDF targets -->
   
-  <target name="pdf.overview" depends="integrate" description="DITA 1.3 Spec PDF Overview">
-    <ant antfile="${dita.dir}${file.separator}build.xml" target="init">
-      <property name="args.input" value="${overview.map}"/>
-      <property name="args.logdir" value="${out.dir}${file.separator}overview${file.separator}pdf"/>
-      <property name="args.filter" value="${specification.dir}${file.separator}resources${file.separator}DITA1.3-spec-overview.ditaval"/>
-      <property name="transtype"       value="pdf_oasis"/>
-      <property name="clean.temp"      value="no"/>
-      <property name="pdf.formatter"   value="ah"/>
-      <property name="axf.path" value="${ah.dir}"/>
-      <property name="args.rellinks" value="nofamily"/>
-      <property name="retain.topic.fo" value="yes"/>
-      <property name="args.draft" value="no"/> 
-      <!-- Tagsmiths: The presence of svn_root (from build.properties) and base trigger
-           grammar file packaging. 23jul16-->
-      <property name="overview" value="yes"/>
-    </ant>
-  </target>
-  
   <target name="pdf.errata" depends="integrate" description="DITA 1.3 Spec PDF Overview">
+    <!-- Tagsmiths: This call to transtype ppi invokes a truncated preprocess build that stops
+         immediately after the preprocessor's gen-list target. The purpose is to create a .job.xml
+         where no filtering has been applied. 25aug16-->
     <ant antfile="${dita.dir}${file.separator}build.xml" target="init">
+      <property name="args.input" value="${errata.map}"/>
+      <property name="transtype" value="ppi"/>
+      <property name="clean.temp"      value="no"/>
+      <property name="dita.temp.dir" value="${pkg.temp.dir}"/>
+      <property name="out.dir" value="${pkg.temp.dir}${file.separator}pkgtemp${file.separator}out"/>
+      </ant>
+  <ant antfile="${dita.dir}${file.separator}build.xml" target="init">
       <property name="args.input" value="${errata.map}"/>
       <property name="args.logdir" value="${out.dir}${file.separator}overview${file.separator}pdf"/>
       <property name="args.filter"
@@ -220,13 +213,48 @@
       <property name="args.rellinks" value="nofamily"/>
       <property name="retain.topic.fo" value="yes"/>
       <property name="args.draft" value="no"/>
-      <!-- Tagsmiths: The presence of svn_root (from build.properties) and base trigger
+      <!-- Tagsmiths: The presence of svn_root (from build.properties) and errata trigger
            grammar file packaging. 23jul16-->
       <property name="errata" value="yes"/>
     </ant>
   </target>
+  
+  <target name="pdf.overview" depends="integrate" description="DITA 1.3 Spec PDF Overview">
+    <!-- Tagsmiths: See note in target pdf.errata 25aug16-->
+    <ant antfile="${dita.dir}${file.separator}build.xml" target="init">
+      <property name="args.input" value="${overview.map}"/>
+      <property name="transtype" value="ppi"/>
+      <property name="clean.temp" value="no"/>
+      <property name="dita.temp.dir" value="${pkg.temp.dir}"/>
+      <property name="out.dir" value="${pkg.temp.dir}${file.separator}pkgtemp${file.separator}out"/>
+      </ant>
+  <ant antfile="${dita.dir}${file.separator}build.xml" target="init">
+      <property name="args.input" value="${overview.map}"/>
+      <property name="args.logdir" value="${out.dir}${file.separator}overview${file.separator}pdf"/>
+      <property name="args.filter"
+        value="${specification.dir}${file.separator}resources${file.separator}DITA1.3-spec-overview.ditaval"/>
+      <property name="transtype" value="pdf_oasis"/>
+      <property name="clean.temp" value="no"/>
+      <property name="pdf.formatter" value="ah"/>
+      <property name="axf.path" value="${ah.dir}"/>
+      <property name="args.rellinks" value="nofamily"/>
+      <property name="retain.topic.fo" value="yes"/>
+      <property name="args.draft" value="no"/>
+      <!-- Tagsmiths: The presence of svn_root (from build.properties) and overview trigger
+           grammar file packaging. 23jul16-->
+      <property name="overview" value="yes"/>
+    </ant>
+  </target>
 
   <target name="pdf.base" depends="integrate" description="DITA 1.3 Spec PDF Base">
+    <!-- Tagsmiths: See note in target pdf.errata 25aug16-->
+    <ant antfile="${dita.dir}${file.separator}build.xml" target="init">
+      <property name="args.input" value="${base.map}"/>
+      <property name="transtype" value="ppi"/>
+      <property name="clean.temp" value="no"/>
+      <property name="dita.temp.dir" value="${pkg.temp.dir}"/>      
+      <property name="out.dir" value="${pkg.temp.dir}${file.separator}pkgtemp${file.separator}out"/>
+    </ant>
     <ant antfile="${dita.dir}${file.separator}build.xml" target="init">
       <property name="args.input" value="${base.map}"/>
       <property name="args.logdir" value="${out.dir}${file.separator}base${file.separator}pdf"/>
@@ -245,6 +273,14 @@
   </target>
   
   <target name="pdf.technicalContent" depends="integrate" description="DITA 1.3 Spec PDF Technical Content">
+    <!-- Tagsmiths: See note in target pdf.errata 25aug16-->
+    <ant antfile="${dita.dir}${file.separator}build.xml" target="init">
+      <property name="args.input" value="${technicalContent.map}"/>
+      <property name="transtype" value="ppi"/>
+      <property name="clean.temp" value="no"/>
+      <property name="dita.temp.dir" value="${pkg.temp.dir}"/>      
+      <property name="out.dir" value="${pkg.temp.dir}${file.separator}pkgtemp${file.separator}out"/>
+    </ant>
     <ant antfile="${dita.dir}${file.separator}build.xml" target="init">
       <property name="args.input" value="${technicalContent.map}"/>
       <property name="args.logdir" value="${out.dir}${file.separator}technicalContent${file.separator}pdf"/>
@@ -263,6 +299,14 @@
   </target>
   
   <target name="pdf.learningTraining" depends="integrate" description="DITA 1.3 Spec PDF Learning and Training">
+    <!-- Tagsmiths: See note in target pdf.errata 25aug16-->
+    <ant antfile="${dita.dir}${file.separator}build.xml" target="init">
+      <property name="args.input" value="${learningTraining.map}"/>
+      <property name="transtype" value="ppi"/>
+      <property name="clean.temp" value="no"/>
+      <property name="dita.temp.dir" value="${pkg.temp.dir}"/>      
+      <property name="out.dir" value="${pkg.temp.dir}${file.separator}pkgtemp${file.separator}out"/>
+    </ant>
     <ant antfile="${dita.dir}${file.separator}build.xml" target="init">
       <property name="args.input" value="${learningTraining.map}"/>
       <property name="args.logdir" value="${out.dir}${file.separator}learningTraining${file.separator}pdf"/>
