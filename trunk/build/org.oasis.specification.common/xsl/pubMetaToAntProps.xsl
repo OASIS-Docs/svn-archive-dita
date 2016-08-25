@@ -87,7 +87,16 @@
   </xsl:variable>
   <xsl:variable name="spec-release-type">
     <xsl:choose>
-      <xsl:when test="$stage-abbrev = 'csd'">Committee Specification Draft</xsl:when>
+      <xsl:when test="$stage-abbrev = 'csd'">
+        <xsl:text>Committee Specification Draft </xsl:text>
+        <xsl:value-of select="$revision-num"/>
+      </xsl:when>
+      <xsl:when test="$stage-abbrev = 'csprd'">
+        <xsl:text>Committee Specification Draft </xsl:text>
+        <xsl:value-of select="$revision-num"/>
+        <xsl:text>/ Public Review Draft </xsl:text>
+        <xsl:value-of select="$revision-num"/>
+      </xsl:when>
       <xsl:when test="$stage-abbrev = 'os'">OASIS Standard</xsl:when>
     </xsl:choose>
   </xsl:variable>
@@ -123,9 +132,9 @@
           <outputfilebasename>
             <xsl:value-of select="$outputbasefilename"/>
           </outputfilebasename>
-          <grammarfilename>
-            <xsl:value-of select="$grammarfilename"/>
-          </grammarfilename>
+          <filename-prefix>
+            <xsl:value-of select="spec:getBaseFilename($errata-num, '', 'csd', 1, -1, '')"/>
+          </filename-prefix>
           <sourcefilename>
             <xsl:value-of select="$sourcefilename"/>
           </sourcefilename>
@@ -135,6 +144,12 @@
           <spec-release-type>
             <xsl:value-of select="$spec-release-type"/>
           </spec-release-type>
+          <citation-release-type>
+            <xsl:if test="not($stage-abbrev = 'os')">
+              <xsl:text>OASIS </xsl:text>
+            </xsl:if>
+            <xsl:value-of select="$spec-release-type"/>
+          </citation-release-type>
 
           <!-- The remaining elements contain content used for Token substitions -->
 
@@ -157,7 +172,7 @@
               select="spec:getBaseFilename($errata-num, $errata-artifact-type, $stage-abbrev, $revision-num, -1, '')"/>
             <xsl:text>.pdf</xsl:text>
           </errata-pdf>
-          <errata-dita-zip>            
+          <errata-dita-zip>
             <xsl:value-of
               select="spec:getUriStub($errata-num, $errata-artifact-type, $stage-abbrev, $revision-num, -1, '')"/>
             <xsl:value-of
@@ -186,6 +201,11 @@
             <xsl:text>-dita.zip</xsl:text>
           </part-0-dita-zip>
 
+          <part-1-basename>
+            <xsl:value-of
+              select="spec:getBaseFilename($errata-num, $part-errata-artifact-type, $stage-abbrev, $revision-num, 1, 'base')"
+            />
+          </part-1-basename>
           <part-1-html>
             <xsl:value-of
               select="spec:getUriStub($errata-num, $part-errata-artifact-type, $stage-abbrev, $revision-num, 1, 'base')"/>
@@ -229,6 +249,11 @@
             <xsl:text>-dita.zip</xsl:text>
           </part-1-dita>
 
+          <part-2-basename>
+            <xsl:value-of
+              select="spec:getBaseFilename($errata-num, $part-errata-artifact-type, $stage-abbrev, $revision-num, 2, 'tech-content')"
+            />
+          </part-2-basename>
           <part-2-html>
             <xsl:value-of
               select="spec:getUriStub($errata-num, $part-errata-artifact-type, $stage-abbrev, $revision-num, 2, 'tech-content')"/>
@@ -272,6 +297,11 @@
             <xsl:text>-dita.zip</xsl:text>
           </part-2-dita>
 
+          <part-3-basename>
+            <xsl:value-of
+              select="spec:getBaseFilename($errata-num, $part-errata-artifact-type, $stage-abbrev, $revision-num, 3, 'all-inclusive')"
+            />
+          </part-3-basename>
           <part-3-html>
             <xsl:value-of
               select="spec:getUriStub($errata-num, $part-errata-artifact-type, $stage-abbrev, $revision-num, 3, 'all-inclusive')"/>
@@ -472,6 +502,34 @@
             <xsl:value-of select="spec:getBaseFilename(0, '', 'os', 0, 3, 'all-inclusive')"/>
             <xsl:text>.html</xsl:text>
           </related-work-3-html>
+
+          <parts-outputstub>
+            <xsl:variable name="fullname">
+              <xsl:value-of
+                select="spec:getUriStub($errata-num, $errata-artifact-type, $stage-abbrev, $revision-num, -1, '')"
+              />
+            </xsl:variable>
+            <!-- Typical value for $fullname: http\://docs.oasis-open.org/dita/dita/v1.3/errata01/csd01/complete/ -->
+            <xsl:value-of select="replace($fullname, '.*dita/', '')"/>
+          </parts-outputstub>
+          
+          <spec-subtitle>
+            <xsl:text>OASIS Standard</xsl:text>
+            <xsl:choose>
+              <xsl:when test="$stage-abbrev = 'csd'">
+                <xsl:text> incorporating Draft </xsl:text>
+                <xsl:value-of select="$revision-num"/>
+                <xsl:text> of Errata </xsl:text>
+                <xsl:value-of select="$errata-num"/>
+              </xsl:when>
+              <xsl:when test="$stage-abbrev = 'csprd'">
+                <xsl:text> incorporating Public Review Draft </xsl:text>
+                <xsl:value-of select="$revision-num"/>
+                <xsl:text> of Errata </xsl:text>
+                <xsl:value-of select="$errata-num"/>
+              </xsl:when>
+            </xsl:choose>
+          </spec-subtitle>
         </bookmeta>
       </oasis>
     </args>

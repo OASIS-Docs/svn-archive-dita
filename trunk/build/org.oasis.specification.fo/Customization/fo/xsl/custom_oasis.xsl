@@ -606,8 +606,6 @@
                     test="($revision-num castable as xs:double) and number($revision-num) > 0">
                     <fo:inline>
                       <xsl:value-of select="$spec-release-type"/>
-                      <xsl:text>&#xa0;</xsl:text>
-                      <xsl:value-of select="$revision-num"/>
                     </fo:inline>
                   </xsl:when>
                   <!-- It's final -->

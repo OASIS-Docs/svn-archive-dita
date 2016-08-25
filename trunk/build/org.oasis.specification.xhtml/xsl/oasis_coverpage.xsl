@@ -147,8 +147,6 @@
                     test="($revision-num castable as xs:double) and number($revision-num) > 0">
                     <span>
                       <xsl:value-of select="$spec-release-type"/>
-                      <xsl:text>&#xa0;</xsl:text>
-                      <xsl:value-of select="$revision-num"/>
                     </span>
                   </xsl:when>
                   <!-- It's final -->

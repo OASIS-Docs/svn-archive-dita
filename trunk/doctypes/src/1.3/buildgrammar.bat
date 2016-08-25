@@ -14,12 +14,15 @@ echo Example: to build open standard copy, use:
 echo buildgrammar.bat dita-v1.3-os
 
 IF [%1] == [] GOTO BAD_INPUT
+SET filename_prefix=%1
+REM Expecting either "-complete" or "" for %2
+SET complete=%2
 
-SET baseditapkg=%1-part1-base-grammars
+SET baseditapkg=%filename_prefix%-part1-base%complete%-grammars
 SET tempbaseditapkg=temp\%baseditapkg%
-SET tcditapkg=%1-part2-tech-content-grammars
+SET tcditapkg=%filename_prefix%-part2-tech-content%complete%-grammars
 SET temptcditapkg=temp\%tcditapkg%
-SET allditapkg=%1-part3-all-inclusive-grammars
+SET allditapkg=%filename_prefix%-part3-all-inclusive%complete%-grammars
 SET tempallditapkg=temp\%allditapkg%
 
 mkdir temp
