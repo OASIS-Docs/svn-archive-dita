@@ -617,6 +617,9 @@
                   <xsl:if test="($revision-num castable as xs:double) and number($revision-num) > 0">
                     <fo:inline xsl:use-attribute-sets="revised">
                       <xsl:text>► incorporating</xsl:text>
+                      <xsl:if test="$stage-abbrev='csprd'">
+                        <xsl:text> Public Review</xsl:text>
+                      </xsl:if>
                       <xsl:text> Draft&#xa0;</xsl:text>
                       <xsl:value-of select="$revision-num"/>
                       <xsl:text> of Errata&#xa0;</xsl:text>

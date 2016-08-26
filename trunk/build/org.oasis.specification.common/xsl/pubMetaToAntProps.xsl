@@ -133,7 +133,7 @@
             <xsl:value-of select="$outputbasefilename"/>
           </outputfilebasename>
           <filename-prefix>
-            <xsl:value-of select="spec:getBaseFilename($errata-num, '', 'csd', 1, -1, '')"/>
+            <xsl:value-of select="spec:getBaseFilename($errata-num, '', $stage-abbrev, 1, -1, '')"/>
           </filename-prefix>
           <sourcefilename>
             <xsl:value-of select="$sourcefilename"/>

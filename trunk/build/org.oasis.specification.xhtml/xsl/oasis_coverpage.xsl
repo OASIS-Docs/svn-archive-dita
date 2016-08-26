@@ -66,11 +66,10 @@
       /*[contains(@class, ' topic/vrm ')]/@version"/>
 
   <xsl:variable name="revName">
-    <!--    concat('dita-v', $version-id, 'errata')-->
-    <xsl:text>dita-</xsl:text>
-    <xsl:value-of select="$version-id"/>
+    <!-- errata-01-->
     <xsl:if test="($errata-num castable as xs:double) and number($errata-num) &gt; 0">
-      <xsl:text>-errata</xsl:text>
+      <xsl:text>errata-</xsl:text>
+    <xsl:value-of select="$errata-num"/>
     </xsl:if>
   </xsl:variable>
 
@@ -159,7 +158,9 @@
                   <xsl:if test="($revision-num castable as xs:double) and number($revision-num) > 0">
                     <span class="revised">
                       <xsl:text> incorporating </xsl:text>
-                      <xsl:value-of select="$stage-abbrev"/>
+                      <xsl:if test="$stage-abbrev='csprd'">
+                        <xsl:text> Public Review</xsl:text>
+                      </xsl:if>
                       <xsl:text> Draft </xsl:text>
                       <xsl:value-of select="$revision-num"/>
                       <xsl:text> of Errata </xsl:text>
