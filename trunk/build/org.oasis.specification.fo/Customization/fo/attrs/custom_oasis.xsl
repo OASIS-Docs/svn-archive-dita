@@ -225,7 +225,7 @@
     <xsl:attribute name="border-left-style">none</xsl:attribute>
     <xsl:attribute name="border-right-style">none</xsl:attribute>
     <xsl:attribute name="border-top-style">none</xsl:attribute>
-    <xsl:attribute name="color">black</xsl:attribute>
+    <xsl:attribute name="color">inherit</xsl:attribute>
     <xsl:attribute name="font-family">Arial</xsl:attribute>
     <xsl:attribute name="font-size">10pt</xsl:attribute>
     <xsl:attribute name="line-height">13pt</xsl:attribute>
