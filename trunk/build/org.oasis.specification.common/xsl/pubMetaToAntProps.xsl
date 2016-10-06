@@ -155,14 +155,14 @@
 
           <editions-topic-in-overview>
             <xsl:value-of
-              select="spec:getUriStub($errata-num, $errata-artifact-type, $stage-abbrev, $revision-num, $part-number, $abbrev-part-name)"/>
-            <xsl:text>introduction/about-the-dita-specification.html#editions</xsl:text>
+              select="spec:getUriStub($errata-num, $errata-artifact-type, $stage-abbrev, $revision-num, 0, 'overview')"/>
+            <xsl:text>introduction/about-the-dita-specification.html#about-the-dita-specification__editions</xsl:text>
           </editions-topic-in-overview>
           <errata-html>
             <xsl:value-of
-              select="spec:getUriStub($errata-num, $errata-artifact-type, $stage-abbrev, $revision-num, -1, '')"/>
+              select="spec:getUriStub($errata-num, '', $stage-abbrev, $revision-num, -1, '')"/>
             <xsl:value-of
-              select="spec:getBaseFilename($errata-num, $errata-artifact-type, $stage-abbrev, $revision-num, -1, '')"/>
+              select="spec:getBaseFilename($errata-num, '', $stage-abbrev, $revision-num, -1, '')"/>
             <xsl:text>.html</xsl:text>
           </errata-html>
           <errata-pdf>

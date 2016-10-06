@@ -158,7 +158,7 @@
                   <xsl:if test="($revision-num castable as xs:double) and number($revision-num) > 0">
                     <span class="revised">
                       <xsl:text> incorporating </xsl:text>
-                      <xsl:if test="$stage-abbrev='csprd'">
+                      <xsl:if test="$stage-abbrev = 'csprd'">
                         <xsl:text> Public Review</xsl:text>
                       </xsl:if>
                       <xsl:text> Draft </xsl:text>
@@ -358,9 +358,9 @@
             <xsl:variable name="absHref" select="resolve-uri(@href, $topicWorkdir)"/>
             <xsl:variable name="hrefRelativeToPub"
               select="oa:abspathToRelpath($absHref, $pubWorkdir)"/>
-            <xsl:value-of
-              select="replace($hrefRelativeToPub, concat($DITAEXT, '#'), concat($OUTEXT, '#'), 'i')"
-            />
+            <xsl:variable name="hrefRelativeToPubRaw"
+              select="replace($hrefRelativeToPub, concat($DITAEXT, '#'), concat($OUTEXT, '#'), 'i')"/>
+          <xsl:value-of select="replace($hrefRelativeToPubRaw, '(.*#[^/]*)/(.*)', '$1__$2')"/>
           </xsl:otherwise>
         </xsl:choose>
       </xsl:attribute>
