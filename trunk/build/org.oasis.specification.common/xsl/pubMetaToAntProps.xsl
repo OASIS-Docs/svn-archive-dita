@@ -133,7 +133,16 @@
             <xsl:value-of select="$outputbasefilename"/>
           </outputfilebasename>
           <filename-prefix>
-            <xsl:value-of select="spec:getBaseFilename($errata-num, '', $stage-abbrev, 1, -1, '')"/>
+            <xsl:value-of select="$wp-abbrev"/>
+            <xsl:text>-v</xsl:text>
+            <xsl:value-of select="$version-id"/>
+            <xsl:text>-errata</xsl:text>
+            <xsl:number value="number($errata-num)" format="01"/>
+            <xsl:text>-</xsl:text>
+            <xsl:value-of select="$stage-abbrev"/>
+            <xsl:if test="($revision-num castable as xs:double) and number($revision-num) > 0">
+              <xsl:number value="number($revision-num)" format="01"/>
+            </xsl:if>
           </filename-prefix>
           <sourcefilename>
             <xsl:value-of select="$sourcefilename"/>
@@ -359,65 +368,136 @@
             <xsl:text>.pdf</xsl:text>
           </previous-errata-pdf>
           <previous-part-0-html>
-            <xsl:value-of
-              select="spec:getUriStub($errata-num, $errata-artifact-type, $prev-stage-abbrev, $prev-revision-num, 0, 'overview')"/>
-            <xsl:value-of
-              select="spec:getBaseFilename($errata-num, $errata-artifact-type, $prev-stage-abbrev, $prev-revision-num, 0, 'overview')"/>
+            <xsl:choose>
+              <xsl:when test="$errata-num > 1">
+                <xsl:value-of
+                  select="spec:getUriStub($errata-num, $errata-artifact-type, $prev-stage-abbrev, $prev-revision-num, 0, 'overview')"/>
+                <xsl:value-of
+                  select="spec:getBaseFilename($errata-num, $errata-artifact-type, $prev-stage-abbrev, $prev-revision-num, 0, 'overview')"
+                />
+              </xsl:when>
+              <xsl:otherwise>
+                <xsl:value-of select="spec:getUriStub(0, '', 'os', 0, 0, 'overview')"/>
+                <xsl:value-of select="spec:getBaseFilename(0, '', 'os', 0, 0, 'overview')"/>
+              </xsl:otherwise>
+            </xsl:choose>
             <xsl:text>.html</xsl:text>
           </previous-part-0-html>
           <previous-part-0-pdf>
-            <xsl:value-of
-              select="spec:getUriStub($errata-num, $errata-artifact-type, $prev-stage-abbrev, $prev-revision-num, 0, 'overview')"/>
-            <xsl:value-of
-              select="spec:getBaseFilename($errata-num, $errata-artifact-type, $prev-stage-abbrev, $prev-revision-num, 0, 'overview')"/>
+            <xsl:choose>
+              <xsl:when test="$errata-num > 1">
+                <xsl:value-of
+                  select="spec:getUriStub($errata-num, $errata-artifact-type, $prev-stage-abbrev, $prev-revision-num, 0, 'overview')"/>
+                <xsl:value-of
+                  select="spec:getBaseFilename($errata-num, $errata-artifact-type, $prev-stage-abbrev, $prev-revision-num, 0, 'overview')"
+                />
+              </xsl:when>
+              <xsl:otherwise>
+                <xsl:value-of select="spec:getUriStub(0, '', 'os', 0, 0, 'overview')"/>
+                <xsl:value-of select="spec:getBaseFilename(0, '', 'os', 0, 0, 'overview')"/>
+              </xsl:otherwise>
+            </xsl:choose>
             <xsl:text>.pdf</xsl:text>
           </previous-part-0-pdf>
 
           <previous-part-1-html>
-            <xsl:value-of
-              select="spec:getUriStub($errata-num, $errata-artifact-type, $prev-stage-abbrev, $prev-revision-num, 1, 'base')"/>
-            <xsl:value-of
-              select="spec:getBaseFilename($errata-num, $errata-artifact-type, $prev-stage-abbrev, $prev-revision-num, 1, 'base')"/>
+            <xsl:choose>
+              <xsl:when test="$errata-num > 1">
+                <xsl:value-of
+                  select="spec:getUriStub($errata-num, $errata-artifact-type, $prev-stage-abbrev, $prev-revision-num, 1, 'base')"/>
+                <xsl:value-of
+                  select="spec:getBaseFilename($errata-num, $errata-artifact-type, $prev-stage-abbrev, $prev-revision-num, 1, 'base')"
+                />
+              </xsl:when>
+              <xsl:otherwise>
+                <xsl:value-of select="spec:getUriStub(0, '', 'os', 0, 1, 'base')"/>
+                <xsl:value-of select="spec:getBaseFilename(0, '', 'os', 0, 1, 'base')"/>
+              </xsl:otherwise>
+            </xsl:choose>
             <xsl:text>.html</xsl:text>
           </previous-part-1-html>
           <previous-part-1-pdf>
-            <xsl:value-of
-              select="spec:getUriStub($errata-num, $errata-artifact-type, $prev-stage-abbrev, $prev-revision-num, 1, 'base')"/>
-            <xsl:value-of
-              select="spec:getBaseFilename($errata-num, $errata-artifact-type, $prev-stage-abbrev, $prev-revision-num, 1, 'base')"/>
+            <xsl:choose>
+              <xsl:when test="$errata-num > 1">
+                <xsl:value-of
+                  select="spec:getUriStub($errata-num, $errata-artifact-type, $prev-stage-abbrev, $prev-revision-num, 1, 'base')"/>
+                <xsl:value-of
+                  select="spec:getBaseFilename($errata-num, $errata-artifact-type, $prev-stage-abbrev, $prev-revision-num, 1, 'base')"
+                />
+              </xsl:when>
+              <xsl:otherwise>
+                <xsl:value-of select="spec:getUriStub(0, '', 'os', 0, 1, 'base')"/>
+                <xsl:value-of select="spec:getBaseFilename(0, '', 'os', 0, 1, 'base')"/>
+              </xsl:otherwise>
+            </xsl:choose>
             <xsl:text>.pdf</xsl:text>
           </previous-part-1-pdf>
 
           <previous-part-2-html>
-            <xsl:value-of
-              select="spec:getUriStub($errata-num, $errata-artifact-type, $prev-stage-abbrev, $prev-revision-num, 2, 'tech-content')"/>
-            <xsl:value-of
-              select="spec:getBaseFilename($errata-num, $errata-artifact-type, $prev-stage-abbrev, $prev-revision-num, 2, 'tech-content')"/>
+            <xsl:choose>
+              <xsl:when test="$errata-num > 1">
+                <xsl:value-of
+                  select="spec:getUriStub($errata-num, $errata-artifact-type, $prev-stage-abbrev, $prev-revision-num, 2, 'tech-content')"/>
+                <xsl:value-of
+                  select="spec:getBaseFilename($errata-num, $errata-artifact-type, $prev-stage-abbrev, $prev-revision-num, 2, 'tech-content')"
+                />
+              </xsl:when>
+              <xsl:otherwise>
+                <xsl:value-of select="spec:getUriStub(0, '', 'os', 0, 2, 'tech-content')"/>
+                <xsl:value-of select="spec:getBaseFilename(0, '', 'os', 0, 2, 'tech-content')"/>
+              </xsl:otherwise>
+            </xsl:choose>
             <xsl:text>.html</xsl:text>
           </previous-part-2-html>
           <previous-part-2-pdf>
-            <xsl:value-of
-              select="spec:getUriStub($errata-num, $errata-artifact-type, $prev-stage-abbrev, $prev-revision-num, 2, 'tech-content')"/>
-            <xsl:value-of
-              select="spec:getBaseFilename($errata-num, $errata-artifact-type, $prev-stage-abbrev, $prev-revision-num, 2, 'tech-content')"/>
+            <xsl:choose>
+              <xsl:when test="$errata-num > 1">
+                <xsl:value-of
+                  select="spec:getUriStub($errata-num, $errata-artifact-type, $prev-stage-abbrev, $prev-revision-num, 2, 'tech-content')"/>
+                <xsl:value-of
+                  select="spec:getBaseFilename($errata-num, $errata-artifact-type, $prev-stage-abbrev, $prev-revision-num, 2, 'tech-content')"
+                />
+              </xsl:when>
+              <xsl:otherwise>
+                <xsl:value-of select="spec:getUriStub(0, '', 'os', 0, 2, 'tech-content')"/>
+                <xsl:value-of select="spec:getBaseFilename(0, '', 'os', 0, 2, 'tech-content')"/>
+              </xsl:otherwise>
+            </xsl:choose>
             <xsl:text>.pdf</xsl:text>
           </previous-part-2-pdf>
 
           <previous-part-3-html>
-            <xsl:value-of
-              select="spec:getUriStub($errata-num, $errata-artifact-type, $prev-stage-abbrev, $prev-revision-num, 3, 'all-inclusive')"/>
-            <xsl:value-of
-              select="spec:getBaseFilename($errata-num, $errata-artifact-type, $prev-stage-abbrev, $prev-revision-num, 3, 'all-inclusive')"/>
+            <xsl:choose>
+              <xsl:when test="$errata-num > 1">
+                <xsl:value-of
+                  select="spec:getUriStub($errata-num, $errata-artifact-type, $prev-stage-abbrev, $prev-revision-num, 3, 'all-inclusive')"/>
+                <xsl:value-of
+                  select="spec:getBaseFilename($errata-num, $errata-artifact-type, $prev-stage-abbrev, $prev-revision-num, 3, 'all-inclusive')"
+                />
+              </xsl:when>
+              <xsl:otherwise>
+                <xsl:value-of select="spec:getUriStub(0, '', 'os', 0, 3, 'all-inclusive')"/>
+                <xsl:value-of select="spec:getBaseFilename(0, '', 'os', 0, 3, 'all-inclusive')"/>
+              </xsl:otherwise>
+            </xsl:choose>
             <xsl:text>.html</xsl:text>
           </previous-part-3-html>
           <previous-part-3-pdf>
-            <xsl:value-of
-              select="spec:getUriStub($errata-num, $errata-artifact-type, $prev-stage-abbrev, $prev-revision-num, 3, 'all-inclusive')"/>
-            <xsl:value-of
-              select="spec:getBaseFilename($errata-num, $errata-artifact-type, $prev-stage-abbrev, $prev-revision-num, 3, 'all-inclusive')"/>
+            <xsl:choose>
+              <xsl:when test="$errata-num > 1">
+                <xsl:value-of
+                  select="spec:getUriStub($errata-num, $errata-artifact-type, $prev-stage-abbrev, $prev-revision-num, 3, 'all-inclusive')"/>
+                <xsl:value-of
+                  select="spec:getBaseFilename($errata-num, $errata-artifact-type, $prev-stage-abbrev, $prev-revision-num, 3, 'all-inclusive')"
+                />
+              </xsl:when>
+              <xsl:otherwise>
+                <xsl:value-of select="spec:getUriStub(0, '', 'os', 0, 3, 'all-inclusive')"/>
+                <xsl:value-of select="spec:getBaseFilename(0, '', 'os', 0, 3, 'all-inclusive')"/>
+              </xsl:otherwise>
+            </xsl:choose>
             <xsl:text>.pdf</xsl:text>
           </previous-part-3-pdf>
-
           <latest-errata-html>
             <xsl:value-of select="spec:getUriStubLatest()"/>
             <xsl:value-of
@@ -512,7 +592,7 @@
             <!-- Typical value for $fullname: http\://docs.oasis-open.org/dita/dita/v1.3/errata01/csd01/complete/ -->
             <xsl:value-of select="replace($fullname, '.*dita/', '')"/>
           </parts-outputstub>
-          
+
           <spec-subtitle>
             <xsl:text>OASIS Standard</xsl:text>
             <xsl:choose>
@@ -590,7 +670,7 @@
       <xsl:text>-errata</xsl:text>
       <xsl:number value="number($local-errata-num)" format="01"/>
     </xsl:if>
-    <xsl:if test="$local-stage-abbrev != ''">
+    <xsl:if test="$local-stage-abbrev != '' and $local-part-number > -1">
       <xsl:text>-</xsl:text>
       <xsl:value-of select="$local-stage-abbrev"/>
       <xsl:if test="($local-revision-num castable as xs:double) and number($local-revision-num) > 0">

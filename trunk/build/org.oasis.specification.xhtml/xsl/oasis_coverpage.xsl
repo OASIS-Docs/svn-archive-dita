@@ -149,13 +149,16 @@
                     </span>
                   </xsl:when>
                   <!-- It's final -->
-                  <xsl:otherwise/>
+                  <xsl:otherwise>
+                    <span>Oasis Approved Errata</span>
+                  </xsl:otherwise>
                 </xsl:choose>
               </xsl:when>
-              <xsl:otherwise>
-                <!-- If this is an errata and the revision number is non-zero ... -->
-                <xsl:if test="($errata-num castable as xs:double) and number($errata-num) > 0">
-                  <xsl:if test="($revision-num castable as xs:double) and number($revision-num) > 0">
+              <!-- If this is an errata and the revision number is non-zero ... -->
+            <xsl:when test="($errata-num castable as xs:double) and number($errata-num) > 0">
+                <xsl:choose>
+                  <xsl:when
+                    test="($revision-num castable as xs:double) and number($revision-num) > 0">
                     <span class="revised">
                       <xsl:text> incorporating </xsl:text>
                       <xsl:if test="$stage-abbrev = 'csprd'">
@@ -166,9 +169,15 @@
                       <xsl:text> of Errata </xsl:text>
                       <xsl:value-of select="$errata-num"/>
                     </span>
-                  </xsl:if>
-                </xsl:if>
-              </xsl:otherwise>
+                  </xsl:when>
+                  <xsl:otherwise>
+                    <span class="revised">
+                      <xsl:text> incorporating Approved Errata</xsl:text>
+                    </span>
+                  </xsl:otherwise>
+                </xsl:choose>
+              </xsl:when>
+
             </xsl:choose>
           </p>
           <!-- Date -->

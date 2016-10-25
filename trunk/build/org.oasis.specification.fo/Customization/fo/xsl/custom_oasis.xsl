@@ -582,7 +582,7 @@
           </fo:table-body>
         </fo:table>
         <!-- Main document title -->
-        <fo:block xsl:use-attribute-sets="oasis-head main-document-title" role="flag1">
+        <fo:block xsl:use-attribute-sets="oasis-head main-document-title">
           <xsl:apply-templates
             select="
               /*[contains(@class, ' bookmap/bookmap ')]/*
@@ -609,15 +609,18 @@
                     </fo:inline>
                   </xsl:when>
                   <!-- It's final -->
-                  <xsl:otherwise/>
+                  <xsl:otherwise>
+                    <fo:inline>Oasis Approved Errata</fo:inline>
+                  </xsl:otherwise>
                 </xsl:choose>
               </xsl:when>
-              <xsl:otherwise>
-                <xsl:if test="($errata-num castable as xs:double) and number($errata-num) > 0">
-                  <xsl:if test="($revision-num castable as xs:double) and number($revision-num) > 0">
+              <xsl:when test="($errata-num castable as xs:double) and number($errata-num) > 0">
+                <xsl:choose>
+                  <xsl:when
+                    test="($revision-num castable as xs:double) and number($revision-num) > 0">
                     <fo:inline xsl:use-attribute-sets="revised">
                       <xsl:text>► incorporating</xsl:text>
-                      <xsl:if test="$stage-abbrev='csprd'">
+                      <xsl:if test="$stage-abbrev = 'csprd'">
                         <xsl:text> Public Review</xsl:text>
                       </xsl:if>
                       <xsl:text> Draft&#xa0;</xsl:text>
@@ -626,9 +629,15 @@
                       <xsl:value-of select="$errata-num"/>
                       <xsl:text>◄</xsl:text>
                     </fo:inline>
-                  </xsl:if>
-                </xsl:if>
-              </xsl:otherwise>
+                  </xsl:when>
+                <!-- The lack of a revision number implies that this is a final. -->
+                  <xsl:otherwise>
+                    <fo:inline xsl:use-attribute-sets="revised">
+                      <xsl:text>► incorporating Approved Errata◄</xsl:text>
+                    </fo:inline>
+                  </xsl:otherwise>
+                </xsl:choose>
+              </xsl:when>
             </xsl:choose>
             <!-- If this is an errata and the revision number is non-zero ... -->
 
