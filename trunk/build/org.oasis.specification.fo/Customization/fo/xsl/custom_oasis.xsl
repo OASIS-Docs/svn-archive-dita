@@ -610,7 +610,7 @@
                   </xsl:when>
                   <!-- It's final -->
                   <xsl:otherwise>
-                    <fo:inline>Oasis Approved Errata</fo:inline>
+                    <fo:inline>OASIS Approved Errata</fo:inline>
                   </xsl:otherwise>
                 </xsl:choose>
               </xsl:when>

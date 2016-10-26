@@ -69,7 +69,7 @@
     <!-- errata-01-->
     <xsl:if test="($errata-num castable as xs:double) and number($errata-num) &gt; 0">
       <xsl:text>errata-</xsl:text>
-    <xsl:value-of select="$errata-num"/>
+      <xsl:value-of select="$errata-num"/>
     </xsl:if>
   </xsl:variable>
 
@@ -150,12 +150,12 @@
                   </xsl:when>
                   <!-- It's final -->
                   <xsl:otherwise>
-                    <span>Oasis Approved Errata</span>
+                    <span>OASIS Approved Errata</span>
                   </xsl:otherwise>
                 </xsl:choose>
               </xsl:when>
               <!-- If this is an errata and the revision number is non-zero ... -->
-            <xsl:when test="($errata-num castable as xs:double) and number($errata-num) > 0">
+              <xsl:when test="($errata-num castable as xs:double) and number($errata-num) > 0">
                 <xsl:choose>
                   <xsl:when
                     test="($revision-num castable as xs:double) and number($revision-num) > 0">
@@ -369,7 +369,7 @@
               select="oa:abspathToRelpath($absHref, $pubWorkdir)"/>
             <xsl:variable name="hrefRelativeToPubRaw"
               select="replace($hrefRelativeToPub, concat($DITAEXT, '#'), concat($OUTEXT, '#'), 'i')"/>
-          <xsl:value-of select="replace($hrefRelativeToPubRaw, '(.*#[^/]*)/(.*)', '$1__$2')"/>
+            <xsl:value-of select="replace($hrefRelativeToPubRaw, '(.*#[^/]*)/(.*)', '$1__$2')"/>
           </xsl:otherwise>
         </xsl:choose>
       </xsl:attribute>
