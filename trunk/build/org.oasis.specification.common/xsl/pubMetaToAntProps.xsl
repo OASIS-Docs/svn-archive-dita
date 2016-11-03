@@ -76,9 +76,6 @@
     <xsl:value-of select="replace($outputbasefilename, '-complete', '-complete-grammars.zip')"/>
   </xsl:variable>
   <xsl:variable name="sourcefilename">
-    <!-- $outputbasefilename for errata doesn't include '-complete'. Therefore,
-         replace() is used to remove '-complete' from the values that have it, and
-         concat() is used to append '-dita.zip' -->
     <xsl:value-of select="concat($outputbasefilename, '-dita.zip')"/>
   </xsl:variable>
   <xsl:variable name="approval-date">
@@ -681,10 +678,15 @@
       <xsl:text>-part</xsl:text>
       <xsl:value-of select="$local-part-number"/>
     </xsl:if>
-    <xsl:if test="$local-abbrev-part-name != ''">
-      <xsl:text>-</xsl:text>
-      <xsl:value-of select="$local-abbrev-part-name"/>
-    </xsl:if>
+    <xsl:text>-</xsl:text>
+    <xsl:choose>
+      <xsl:when test="$local-abbrev-part-name = ''">
+        <xsl:value-of select="concat($local-stage-abbrev, $local-revision-num)"/>
+      </xsl:when>
+      <xsl:otherwise>
+        <xsl:value-of select="$local-abbrev-part-name"/>
+      </xsl:otherwise>
+    </xsl:choose>
     <xsl:if test="$local-errata-artifact-type != ''">
       <xsl:text>-</xsl:text>
       <xsl:value-of select="$local-errata-artifact-type"/>
