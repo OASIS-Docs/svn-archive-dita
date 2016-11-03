@@ -498,13 +498,13 @@
           <latest-errata-html>
             <xsl:value-of select="spec:getUriStubLatest()"/>
             <xsl:value-of
-              select="spec:getBaseFilename($errata-num, $errata-artifact-type, '', 0, -1, '')"/>
+              select="spec:getBaseFilename($errata-num, $errata-artifact-type, '', '', -2, '')"/>
             <xsl:text>.html</xsl:text>
           </latest-errata-html>
           <latest-errata-pdf>
             <xsl:value-of select="spec:getUriStubLatest()"/>
             <xsl:value-of
-              select="spec:getBaseFilename($errata-num, $errata-artifact-type, '', 0, -1, '')"/>
+              select="spec:getBaseFilename($errata-num, $errata-artifact-type, '', '', -2, '')"/>
             <xsl:text>.pdf</xsl:text>
           </latest-errata-pdf>
           <latest-part-0-html>
@@ -617,6 +617,9 @@
     <xsl:param name="local-errata-artifact-type"/>
     <xsl:param name="local-stage-abbrev"/>
     <xsl:param name="local-revision-num"/>
+    <!-- Tagsmiths: Magic number alert for local-part-number:
+            -1 means that there is no part associated with the publication (e.g. errata summary).
+         03nov16 -->
     <xsl:param name="local-part-number"/>
     <xsl:param name="local-abbrev-part-name"/>
     <xsl:value-of select="$oasis-dita-uri-base"/>
@@ -657,6 +660,10 @@
     <xsl:param name="local-errata-artifact-type"/>
     <xsl:param name="local-stage-abbrev"/>
     <xsl:param name="local-revision-num"/>
+    <!-- Tagsmiths: Magic number alert for local-part-number:
+            -1 means that there is no part associated with the publication (e.g. errata summary)
+            -2 means to return the symlink version of the filename (e.g. symlink for errata summary).
+         03nov16 -->
     <xsl:param name="local-part-number"/>
     <xsl:param name="local-abbrev-part-name"/>
     <!-- Sample base filename: dita-v1.3-errata01-csd01-part1-base-complete -->
@@ -678,12 +685,14 @@
       <xsl:text>-part</xsl:text>
       <xsl:value-of select="$local-part-number"/>
     </xsl:if>
-    <xsl:text>-</xsl:text>
     <xsl:choose>
+      <xsl:when test="$local-part-number = -2"><!--Latest version symlink for errata filename. Output nothing.--></xsl:when>
       <xsl:when test="$local-abbrev-part-name = ''">
+        <xsl:text>-</xsl:text>
         <xsl:value-of select="concat($local-stage-abbrev, $local-revision-num)"/>
       </xsl:when>
       <xsl:otherwise>
+        <xsl:text>-</xsl:text>
         <xsl:value-of select="$local-abbrev-part-name"/>
       </xsl:otherwise>
     </xsl:choose>

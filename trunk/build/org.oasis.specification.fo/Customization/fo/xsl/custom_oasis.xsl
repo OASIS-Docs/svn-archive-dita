@@ -1541,6 +1541,42 @@
     </xsl:choose>
   </xsl:template>
 
+  <xsl:template match="*[contains(@class, ' topic/keyword ')]" name="topic.keyword">
+    <xsl:param name="keys" select="@keyref" as="attribute()?"/>
+    <xsl:param name="contents" as="node()*">
+      <xsl:variable name="target" select="key('id', substring(@href, 2))"/>
+      <xsl:choose>
+        <xsl:when
+          test="not(normalize-space(.)) and $keys and $target/self::*[contains(@class, ' topic/topic ')]">
+          <xsl:apply-templates select="$target/*[contains(@class, ' topic/title ')]/node()"/>
+        </xsl:when>
+        <xsl:otherwise>
+          <xsl:apply-templates/>
+        </xsl:otherwise>
+      </xsl:choose>
+    </xsl:param>
+    <xsl:variable name="topicref" select="key('map-id', substring(@href, 2))"/>
+    <xsl:choose>
+    <!-- Tagsmiths: Eliminate nested fo:basic-link creation by unwraping keyword when it is a child of xref. 03nov16-->
+      <xsl:when test="parent::*[contains(@class, ' topic/xref ')]">
+        <xsl:copy-of select="$contents"/>
+      </xsl:when>
+      <xsl:when
+        test="$keys and @href and not($topicref/ancestor-or-self::*[@linking][1]/@linking = ('none', 'sourceonly'))">
+        <fo:basic-link xsl:use-attribute-sets="xref keyword" role="commons.xsl-flag14">
+          <xsl:call-template name="commonattributes"/>
+          <xsl:call-template name="buildBasicLinkDestination"/>
+          <xsl:copy-of select="$contents"/>
+        </fo:basic-link>
+      </xsl:when>
+      <xsl:otherwise>
+        <fo:inline xsl:use-attribute-sets="keyword">
+          <xsl:call-template name="commonattributes"/>
+        </fo:inline>
+      </xsl:otherwise>
+    </xsl:choose>
+  </xsl:template>
+
   <xsl:variable name="index.continued-enabled" select="false()"/>
 
   <!-- Tagsmiths: Revision flagging triggers inclusion of related links even when
