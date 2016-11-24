@@ -1,23 +1,28 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE concept PUBLIC "-//OASIS//DTD DITA Concept//EN" "concept.dtd">
 <concept id="mdita-example">
- <title>What does an MDITA topic look like?</title>
- <shortdesc>An MDITA topic is authored in Markdown with a YAML front matter block.</shortdesc>
+ <title>Example of an MDITA topic</title>
+ <shortdesc>An MDITA topic is authored in Markdown; it also uses YAML front matter blocks for prolog
+    information and HDITA and XDITA elements to enable fuller interoperation with the other LwDITA
+    authoring modes.</shortdesc>
  <conbody>
-   
-<p>In the simplest MDITA workflow, a casual author can create a basic Markdown topic with any number of atx-style headers, paragraphs, and lists and either incorporate it to an existing DITA or LwDITA collection, or create a new collection with MDITA files or a combination of the different LwDITA authoring modes. More advanced authors can add YAML headers for prolog information and raw HTML5 elements from HDITA to take advantage of DITA's content structure and reuse capabilities.</p>
- 
- <pre>
-    
-
----
-id: install-and-setup
-author: Kevin Lewis
----
-
+    <draft-comment author="Kristen J Eberlein" time="24 November 2016">
+      <p>I commented out the paragraph below. I think the content is now covered in adequately
+        elsewhere – and I think we need to cover the scenarios of building MDITA topics into larger
+        aggregations of content elsewehere.</p>
+    </draft-comment>
+    <!--<p>In the simplest MDITA workflow, a casual author can create a basic Markdown topic with any number of atx-style headers, paragraphs, and lists and either incorporate it to an existing DITA or LwDITA collection, or create a new collection with MDITA files or a combination of the different LwDITA authoring modes. More advanced authors can add YAML headers for prolog information and raw HTML5 elements from HDITA to take advantage of DITA's content structure and reuse capabilities.</p>-->
+    <p>The following topic contains simple, straight-forward information structures that are readily
+      available in Markdown:</p>
+    <ul>
+      <li>Title</li>
+      <li>Paragraph</li>
+      <li>Section title</li>
+      <li>Section</li>
+      <li>Unordered list</li>
+    </ul>
+    <codeblock>
 # Installing and Setting up Remote Lighting
-
-&lt;p data-hd-class="shortdesc">Installation and setup includes several sets of tasks from physically installing the light bulbs into fixtures to programming network lighting groups.&lt;/p>
 
 Installation of your lighting kit includes installing the light bulbs into light fixtures, preparing the remote control, and programming lighting groups.
 
@@ -29,9 +34,38 @@ Installation of your lighting kit includes installing the light bulbs into light
 
 ## Example
 
-The following video demonstrates a recommended installation:
+The following video demonstrates a recommended installation:</codeblock>
+    <p>In the second version of the topic, we add additional markup (indicated in bold text) to
+      enable interoperability with HDITA and XDITA:</p>
+    <ul>
+      <li>A YAML header. This YAML header both supplies a value for the <xmlatt>id</xmlatt>
+        attribute that is required on the root element of a DITA topic; it also supplies prolog
+        metadata about who authored the DITA topic.</li>
+      <li>An HDITA element that supplies the short description for the topic.</li>
+      <li>An XDITA element that enables the topic to reference a video.</li>
+    </ul>
+    <codeblock><b>
+---
+id: install-and-setup
+author: Kevin Lewis
+---</b>
 
-&lt;video src="remote.mp4" controls poster="remote.png" />
-  </pre>
- </conbody>
+# Installing and Setting up Remote Lighting
+
+<b>&lt;p data-hd-class="shortdesc"></b>
+Installation of your lighting kit includes installing the light bulbs into light fixtures, preparing the remote control, and programming lighting groups.<b>&lt;/p></b>
+
+## Steps
+
+  1. Install light bulbs.
+  2. Prepare remote control.
+  3. Program lighting groups.
+
+## Example
+
+The following video demonstrates a recommended installation:
+<b>
+&lt;video src="remote.mp4" controls poster="remote.png" /></b>
+  </codeblock>
+  </conbody>
 </concept>
