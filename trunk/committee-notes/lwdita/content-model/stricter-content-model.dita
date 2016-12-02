@@ -2,8 +2,37 @@
 <!DOCTYPE concept PUBLIC "-//OASIS//DTD DITA Concept//EN" "concept.dtd">
 <concept id="stricter-content-model">
  <title>Stricter content model</title>
- <shortdesc></shortdesc>
+ <shortdesc>Lightweight DITA does not permit mixed content. This ensures a predictable markup
+  structure in topics and so simplifies reuse, transformations, style sheet logic, and tools
+  development. </shortdesc>
  <conbody>
-  <p></p>
+  <p>All text must be within <xmlelement>p</xmlelement> elements. Within <xmlelement>p</xmlelement>
+   elements, the following inline elements can appear:</p>
+  <ul>
+   <li><xmlelement>b</xmlelement></li>
+   <li><xmlelement>i</xmlelement></li>
+   <li><xmlelement>ph</xmlelement></li>
+   <li><xmlelement>sub</xmlelement></li>
+   <li><xmlelement>sup</xmlelement></li>
+  </ul>
+  <p>In DITA 1.3, the following markup is valid:</p>
+  <codeblock>  &lt;section>My section contains a list ...
+   &lt;ul>
+    &lt;li>List item #1&lt;/li>
+    &lt;li>List item #2&lt;/li>
+   &lt;/ul>
+  &lt;/section></codeblock>
+  <p>In Lightweight DITA, the following markup must be used:</p>
+  <codeblock>  &lt;section>
+   &lt;p>My section contains a list ...&lt;/p>
+   &lt;ul>
+    &lt;li>
+     &lt;p>List item #1&lt;/p>
+    &lt;/li>
+    &lt;li>
+     &lt;p>List item #2&lt;/p>
+    &lt;/li>
+   &lt;/ul>
+  &lt;/section></codeblock>
  </conbody>
 </concept>
