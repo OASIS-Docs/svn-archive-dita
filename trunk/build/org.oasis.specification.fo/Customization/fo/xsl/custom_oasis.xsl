@@ -1,4 +1,5 @@
 ﻿<?xml version='1.0'?>
+<!-- Eberlein: Changed spacing for cover page errata rev marking -->
 <!-- Tagsmiths: Added 'xs' namespace, changed XSLT version to 2.0 -02oct13-->
 <xsl:stylesheet xmlns:xsl="http://www.w3.org/1999/XSL/Transform"
   xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:fo="http://www.w3.org/1999/XSL/Format"
@@ -633,7 +634,7 @@
                 <!-- The lack of a revision number implies that this is a final. -->
                   <xsl:otherwise>
                     <fo:inline xsl:use-attribute-sets="revised">
-                      <xsl:text>► incorporating Approved Errata◄</xsl:text>
+                      <xsl:text> ►incorporating Approved Errata◄</xsl:text>
                     </fo:inline>
                   </xsl:otherwise>
                 </xsl:choose>
