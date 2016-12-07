@@ -171,8 +171,9 @@
                     </span>
                   </xsl:when>
                   <xsl:otherwise>
+                    <xsl:text> </xsl:text>
                     <span class="revised">
-                      <xsl:text> incorporating Approved Errata</xsl:text>
+                      <xsl:text>incorporating Approved Errata</xsl:text>
                     </span>
                   </xsl:otherwise>
                 </xsl:choose>
