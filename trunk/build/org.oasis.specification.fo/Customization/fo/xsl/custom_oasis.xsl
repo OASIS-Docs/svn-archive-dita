@@ -14,9 +14,9 @@
   exclude-result-prefixes="ot-placeholder opentopic-func exslf exsl dita2xslfo suitesol"
   version="2.0">
 
-  <!-- BASIC avoids pushing the chapter and appendix topics to the right
-       half of the page and creating a mini-toc. -->
-  <xsl:import href="xml-d2fo.xsl"/>
+  <!-- Tagsmiths: Changed import to include. The keyword template added on 03nov16
+       was taking precedence over the templates in xml-d2fo.xsl. 07dec16-->
+  <xsl:include href="xml-d2fo.xsl"/>
 
   <!-- BASIC avoids pushing the chapter and appendix topics to the right
        half of the page and creating a mini-toc. -->
@@ -1564,7 +1564,7 @@
       </xsl:when>
       <xsl:when
         test="$keys and @href and not($topicref/ancestor-or-self::*[@linking][1]/@linking = ('none', 'sourceonly'))">
-        <fo:basic-link xsl:use-attribute-sets="xref keyword" role="commons.xsl-flag14">
+        <fo:basic-link xsl:use-attribute-sets="xref keyword">
           <xsl:call-template name="commonattributes"/>
           <xsl:call-template name="buildBasicLinkDestination"/>
           <xsl:copy-of select="$contents"/>
@@ -1573,6 +1573,8 @@
       <xsl:otherwise>
         <fo:inline xsl:use-attribute-sets="keyword">
           <xsl:call-template name="commonattributes"/>
+        <!-- Tagsmiths: Restore copy $contents. 07dec16 -->
+          <xsl:copy-of select="$contents"/>
         </fo:inline>
       </xsl:otherwise>
     </xsl:choose>
