@@ -101,5 +101,22 @@
     <xsl:attribute-set name="draft-comment__label">
         <xsl:attribute name="font-weight">bold</xsl:attribute>
     </xsl:attribute-set>
+    
+    <!-- PAGE NUMBERS -->
+    <xsl:attribute-set name="page-sequence.toc">
+        <xsl:attribute name="format">1</xsl:attribute>
+    </xsl:attribute-set>
+    
+    <xsl:attribute-set name="page-sequence.frontmatter">
+        <xsl:attribute name="format">1</xsl:attribute>
+    </xsl:attribute-set>
+    
+    <xsl:attribute-set name="page-sequence.lot" use-attribute-sets="page-sequence.toc">
+        <xsl:attribute name="format">1</xsl:attribute>
+    </xsl:attribute-set>
+    
+    <xsl:attribute-set name="page-sequence.lof" use-attribute-sets="page-sequence.toc">
+        <xsl:attribute name="format">1</xsl:attribute>
+    </xsl:attribute-set>
 
 </xsl:stylesheet>

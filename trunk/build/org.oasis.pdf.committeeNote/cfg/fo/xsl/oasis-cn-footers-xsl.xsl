@@ -20,7 +20,8 @@
   <xsl:value-of
    select="
    /*[contains(@class, ' bookmap/bookmap ')]/*
-   /*[contains(@class, ' bookmap/booktitle ')]/*[contains(@class, ' bookmap/mainbooktitle ')]"
+   /*[contains(@class, ' bookmap/booktitle ')]
+   /*[contains(@class, ' bookmap/mainbooktitle ')]"
   />
  </xsl:variable>
  
