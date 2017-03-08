@@ -1,14 +1,18 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE concept PUBLIC "-//OASIS//DTD DITA Concept//EN" "concept.dtd">
 <concept id="mdita-example">
- <title>Example of an MDITA topic</title>
- <shortdesc>An MDITA topic is authored in Markdown; it can also use optional YAML front matter
-    blocks for prolog information and XDITA elements to enable fuller interoperation with the other
-    LwDITA authoring formats</shortdesc>
+ <title>Examples of MDITA topics</title>
+ <shortdesc>An MDITA topic is authored in Markdown. MDITA topics can be created following core or extended
+    profiles.</shortdesc>
  <conbody>
     <!--<draft-comment author="Kristen J Eberlein" time="24 November 2016"><p>I commented out the paragraph below. I think the content is now covered in adequately elsewhere – and I think we need to cover the scenarios of building MDITA topics into larger aggregations of content elsewehere.</p></draft-comment>-->
     <!--<p>In the simplest MDITA workflow, a casual author can create a basic Markdown topic with any number of atx-style headers, paragraphs, and lists and either incorporate it to an existing DITA or LwDITA collection, or create a new collection with MDITA files or a combination of the different LwDITA authoring modes. More advanced authors can add YAML headers for prolog information and raw HTML5 elements from HDITA to take advantage of DITA's content structure and reuse capabilities.</p>-->
-    <p>The following topic contains simple, straight-forward information structures that are readily
+   <section>
+     <title>MDITA Core Profile</title>
+     
+  
+   
+    <p>The MDITA core profile contains simple, straight-forward information structures that are readily
       available in Markdown:</p>
     <ul>
       <li>Title</li>
@@ -17,7 +21,8 @@
       <li>Section</li>
       <li>Unordered list</li>
     </ul>
-    <codeblock># Installing and Setting up Remote Lighting
+     <p>The MDITA core profile aligns with the CommonMark proposal for a Markdown standard. The following example shows an MDITA core profile topic:</p>
+<codeblock># Installing and Setting up Remote Lighting
 
 Installation of your lighting kit includes installing the light bulbs into light fixtures, preparing the remote control, and programming lighting groups.
 
@@ -30,29 +35,37 @@ Installation of your lighting kit includes installing the light bulbs into light
 ## Example
 
 A video could demonstrate a recommended installation.</codeblock>
-    <p>In the second version of the topic, we incorporate additional markup (indicated in bold text) to
-      enable interoperability with other LwDITA authoring formats and full DITA:</p>
+
+     <p>A topic created in the MDITA core profile does not have a short description, which can be provided using a <xmlelement>topicmeta</xmlelement> element in a DITA map. The required topic <xmlatt>id</xmlatt> attribute is generated following a scheme that 1) takes the topic's title, 2) replaces blank spaces with underscores, and 3) replaces characters that are not allowed in URLs with a period (.) and the required character code.</p>
+   </section>
+   <section>
+     <title>MDITA Extended Profile</title>
+  
+   
+   <p>The MDITA extended profile acknowledges the limitations of Markdown as a language for structuring content. This profile allows the following elements to enhance interoperability with other LwDITA authoring formats and full DITA:</p>
     <ul>
-      <li>An optional YAML front matter header. This YAML header supplies a value for the
-          <xmlatt>id</xmlatt> attribute that is required on the root element of a DITA topic; it
-        also determines if the topic's first paragraph should be treated as a short description and
-        includes prolog metadata about who authored the DITA topic. If included in a topic, the YAML
-        front matter header must be the first thing in the MDITA file and must be set between
-        triple-dashed lines.<draft-comment author="Carlos Evia" time="20 February 2017">The
-          subcommittee needs to evaluate the use of YAML in MDITA during our initial web
-          review</draft-comment></li>
-      <li>An XDITA element that supplies the short description for the topic.</li>
-      <li>An XDITA element that enables the topic to reference a video.</li>
+      <li>An optional YAML front matter header. This YAML header can supply a direct value for the
+            <xmlatt>id</xmlatt> attribute that is required on the root element of a DITA topic; it
+          can also provide a short description and include prolog metadata about who authored the
+          DITA topic. If included in a topic, the YAML front matter header must be the first thing
+          in the MDITA file and must be set between triple-dashed lines.<draft-comment
+            author="Carlos Evia" time="20 February 2017">The subcommittee needs to evaluate the use
+            of YAML in MDITA during our initial web review</draft-comment></li>
+       <li>Optional raw XDITA or HDITA attributes and elements. Although MDITA allows for this kind
+          of syntax extension, its validation will depend on specific implementations. The following
+          example shows an MDITA extended profile topic with a YAML header indicating its
+          <xmlatt>id</xmlatt> and short description, and an XDITA element that enables the topic to reference a
+          video (indicated in bold text)</li>
     </ul>
-    <codeblock><b>---
+<codeblock><b>---
 id: install-and-setup
-shortdesc: yes
+shortdesc: Installation of your lighting kit includes installing the light bulbs into light fixtures, preparing the remote control, and programming lighting groups.
 author: Kevin Lewis
 ---</b>
 
 # Installing and Setting up Remote Lighting
 
-Installation of your lighting kit includes installing the light bulbs into light fixtures, preparing the remote control, and programming lighting groups.
+Before you attempt to install your lighting kit, please turn off the power in your electrical circuit panel,
 
 ## Steps
 
@@ -70,9 +83,9 @@ The following video demonstrates a recommended installation:
 &lt;/video></b>
   </codeblock>
    <p>MDITA topics are designed as a compatible subset of XDITA and HDITA topics. Because of
-      Markdown's limitations as a language for structured content, an MDITA topic enhanced with a
-      YAML front matter header and raw XDITA elements and attributes will work in a LwDITA
+      Markdown's limitations as a language for structured content, an MDITA extended profile topic will work in a LwDITA
       collection; however, that same topic might not "round-trip" to other Markdown-only
       environments.</p>
+   </section>
   </conbody>
 </concept>
