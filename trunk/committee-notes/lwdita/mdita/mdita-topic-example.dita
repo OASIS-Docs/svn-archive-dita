@@ -40,9 +40,8 @@ A video could demonstrate a recommended installation.</codeblock>
 
      <p>A topic created in the MDITA core profile does not have a short description, which can be
         provided using a <xmlelement>topicmeta</xmlelement> element in a DITA map. The required
-        topic <xmlatt>id</xmlatt> attribute is generated in a process that 1) takes the topic's
-        title, 2) replaces blank spaces with underscores, and 3) replaces characters that are not
-        allowed in URLs with a period (.) and the character's escape code.</p>
+        topic <xmlatt>id</xmlatt> attribute is generated with a slug version of the topic title,
+        following a process similar to the WordPress URL creation for posts.</p>
    </section>
    <section>
      <title>MDITA Extended Profile</title>
@@ -57,11 +56,11 @@ A video could demonstrate a recommended installation.</codeblock>
           in the MDITA file and must be set between triple-dashed lines.<draft-comment
             author="Carlos Evia" time="20 February 2017">The subcommittee needs to evaluate the use
             of YAML in MDITA during our initial web review</draft-comment></li>
-       <li>Optional raw XDITA or HDITA attributes and elements. Although MDITA allows for this kind
-          of syntax extension, its validation will depend on specific implementations. The following
-          example shows an MDITA extended profile topic with a YAML header indicating its
-          <xmlatt>id</xmlatt> and short description, and an XDITA element that enables the topic to reference a
-          video (indicated in bold text)</li>
+       <li>Optional raw HDITA attributes and elements. Although MDITA allows for this kind of syntax
+          extension, its validation will depend on specific implementations. The following example
+          shows an MDITA extended profile topic with a YAML header indicating its
+            <xmlatt>id</xmlatt> and short description, and an HDITA element that enables the topic
+          to reference a video (indicated in bold text)</li>
     </ul>
 <codeblock><b>---
 id: install-and-setup
@@ -83,11 +82,8 @@ Before you attempt to install your lighting kit, please turn off the power in yo
 
 The following video demonstrates a recommended installation:
 
-<b>&lt;video>
-      &lt;controls />
-      &lt;source value="remote.mp4" />
-&lt;/video></b>
-  </codeblock>
+<b>&lt;video src="remote.mp4" controls poster="remote.png" />
+</b>  </codeblock>
    <p>MDITA topics are designed as a compatible subset of XDITA and HDITA topics. Because of
       Markdown's limitations as a language for structured content, an MDITA extended profile topic will work in a LwDITA
       collection; however, that same topic might not "round-trip" to other Markdown-only
