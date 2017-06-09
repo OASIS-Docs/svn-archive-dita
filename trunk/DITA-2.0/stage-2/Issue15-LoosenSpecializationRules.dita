@@ -1,0 +1,165 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE reference PUBLIC "-//OASIS//DTD DITA Reference//EN"
+ "reference.dtd">
+<reference id="IssueNumber00" xml:lang="en-us">
+  <title>DITA 2.0 proposed feature #15</title>
+  <shortdesc>Specialization rules in DITA 2.0 should be relaxed to permit more flexibility in
+    information modeling.</shortdesc>
+  <refbody>
+    <section>
+      <title>Date and version information</title>
+      <dl>
+        <dlentry>
+          <dt>Proposal version</dt>
+          <dd>1</dd>
+        </dlentry>
+        <dlentry>
+          <dt>Completion date</dt>
+          <dd>June 8, 2017</dd>
+        </dlentry>
+        <dlentry>
+          <dt>Proposal Champion</dt>
+          <dd><xref href="mailto:chris.nitchie@oberontech.com" format="html" scope="external">Chris
+              Nitchie</xref></dd>
+        </dlentry>
+        <dlentry>
+          <dt>Initial Suggestion</dt>
+          <dd><xref href="https://lists.oasis-open.org/archives/dita/201703/msg00035.html"
+              format="html" scope="external"/></dd>
+        </dlentry>
+        <dlentry>
+          <dt>GitHub Issue</dt>
+          <dd><xref href="https://github.com/oasis-tcs/dita/issues/15" format="html"
+              scope="external"/></dd>
+        </dlentry>
+      </dl>
+    </section>
+    <section>
+      <title>Original requirement or use case</title>
+      <p>Specialization rules in DITA 2.0 should be relaxed such that they allow specialized
+        elements to have attributes unique to that element and not present on the specialization
+        base. Any custom attribute added to any specialized element must be declared in whatever
+        DITA 2.0 will use instead of <xmlatt>domains</xmlatt> for declaring specialized
+        attributes.</p>
+      <p>It should also be possible to target a specialization of <xmlatt>base</xmlatt> (and maybe
+          <xmlatt>props</xmlatt>) to a specific element or elements. For example, pre-DITA 1.3, it
+        would have been nice to be able to add <xmlatt>orient</xmlatt> to
+          <xmlelement>entry</xmlelement> without having to also make it available on every other
+        element in the DTD.</p>
+      <p>It should also be possible to introduce new specialized elements into existing content
+        models selectively. For example, it should be possible to introduce a new
+          <xmlelement>data</xmlelement> specialization within <xmlelement>fig</xmlelement> without
+        adding it globally, all locations that <xmlelement>data</xmlelement> is valid. Currently,
+        the only way to accomplish this without running afoul of specialization rules is to add the
+        new specialization everywhere, and then constrain it from every element <i>except</i> the
+        ones where you want it to appear. This is overly onerous, and should be simplified to allow
+        affirmative inclusion of the element in specific content models, rather than requiring
+        global inclusion combined with near-global exclusion via constraints.</p>
+    </section>
+    <section>
+      <title>Use cases</title>
+      <ol id="ol_mzf_d4z_d1b">
+        <li>A company makes extensive use of complex tables to present product listings. They
+          occasionally highlight individual cells, rows, or columns for various purposes. A content
+          architect wishes to implement a semantically meaningful way to identify the
+            <xmlatt>cell-purpose</xmlatt> of <xmlelement>entry</xmlelement>,
+            <xmlelement>row</xmlelement>, and <xmlelement>colspec</xmlelement>. They'd prefer to do
+          this with enforceable grammar rules rather than forcing authors to hand-edit
+            <xmlatt>outputclass</xmlatt>, leading to potential errors. (This could be accomplished
+          via an element domain specializing form <xmlelement>table</xmlelement>, but this would
+          break their authoring tool's table editing features.) However, they want to add
+            <xmlatt>cell-purpose</xmlatt>
+          <i>only</i> to table-related tags, rather than using a <xmlatt>base</xmlatt> specializatin
+          that would have global applicability.</li>
+        <li>A content architect wishes to create a new <xmlelement>xref</xmlelement> specialization
+          for legal citations, and want to signify the location within referenced legislation using
+          new attributes (they aren't in DITA, and so specifying an element ID won't work). They
+          want the configuration attributes to appear only on their new specialization. For
+          example:<pre>&lt;legislatonref keyref="FamilyLeaveAct" legislationsubset="1.2"
+            legislationsubsettype="section"/></pre>These
+          additional attributes will be used both for styling purposes and to generate indices of
+          referenced legislation.</li>
+        <li>A content architect wishes to augment the content model of
+            <xmlelement>section</xmlelement> with a new, optional
+            <xmlelement>section-shortdesc</xmlelement> element. The
+            <xmlelement>section-shortdesc</xmlelement> element would be specialized from
+            <xmlelement>p</xmlelement>, but would only be allowed within
+            <xmlelement>section</xmlelement>.</li>
+      </ol>
+    </section>
+    <section>
+      <title>Proposed solution</title>
+      <ul id="ul_tfg_3zz_d1b">
+        <li>Specializations of <xmlatt>base</xmlatt> can be added to attributes lists for specific
+          elements without being added to
+            <parameterentity>base-attribute-extensions</parameterentity>. Such <xmlatt>base</xmlatt>
+          specializations must still be represented in <xmlatt>domains</xmlatt> and accounted for
+          when generalizing to <xmlatt>base</xmlatt>.</li>
+        <li>Specialized elements can be selectively injected into specific content models without
+          being declared as globally available anywhere its specialization base is used. Such
+          specializations must still be accounted for in the <xmlatt>domains</xmlatt>
+          attribute.</li>
+        <li>When integrated in this way, document type shells must include other
+            <xmlatt>domains</xmlatt> tokens indicating constraints, since the elements and/or
+          attributes do not follow the default global availability pattern.</li>
+      </ul>
+      <note>At the time of this writing, there is talk within the TC (though not yet any formal
+        feature proposal) of radically simplifying the requirements around <xmlatt>domains</xmlatt>.
+        As such, much of the discussion in this proposal about <xmlatt>domains</xmlatt> should be
+        considered provisional pending formalization of those changes.</note>
+    </section>
+    <section>
+      <title>Benefits</title>
+      <ul id="ul_tly_xj1_21b">
+        <li>Information architects will gain significant flexibility in their designs for
+          specializations and document type shells.</li>
+        <li>Authors will benefit significantly from more intuitive, easier to use content
+          models.</li>
+      </ul>
+    </section>
+    <section>
+      <title>Technical requirements</title>
+      <p>This change is a relaxation of the rules around how DITA-complient grammars are
+        constructed, and as such, will have essentially no technical impact.</p>
+      <p>Provide a detailed description of how the solution will work. Be sure to include the
+        following details:<dl>
+          <dlentry>
+            <dt>DTD and Schema modifications</dt>
+            <dd>None.</dd>
+          </dlentry>
+          <dlentry>
+            <dt>Processing impact</dt>
+            <dd>None. All <xmlatt>domains</xmlatt>- and <xmlatt>class</xmlatt>-based processing of
+              specialized elements and attributes will continue to function exactly as it has
+              before.</dd>
+          </dlentry>
+        </dl><dl>
+          <dlentry>
+            <dt>Overall usability</dt>
+            <dd>Current DITA users, and current document type shells, will be unaffected. Usability
+              of authoring with specializations will ultimately be improved due to grammars' being
+              able to more closely model business requirements.</dd>
+          </dlentry>
+        </dl></p>
+    </section>
+    <section>
+      <title>Costs</title>
+      <ul id="ul_akg_hm1_21b">
+        <li>This may add perceived complexity to the rules around grammar construction. However, the
+          removal of semi-arbitrary restrictions in the current rules may compensate for this.</li>
+        <li>Maintainability of document type shells may suffer, depending on the extent to which
+          information architects make use of these new techniques and the care put into their
+          initial development and organization.</li>
+        <li>Because this proposal adds flexibility to the construction of information models, it
+          opens the door to new opportunities for poor decision-making in information design,
+          potentially leading to document type shells that are awkward for authors and/or
+          processors.</li>
+      </ul>
+    </section>
+    <section>
+      <title>Examples</title>
+      <p>See Use Cases, above.</p>
+    </section>
+  </refbody>
+</reference><?Pub Caret -3?>
+<?Pub *0000003625?>
