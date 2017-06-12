@@ -1,0 +1,181 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE reference PUBLIC "-//OASIS//DTD DITA Reference//EN"
+ "reference.dtd">
+<reference id="IssueNumber00" xml:lang="en-us">
+<title>DITA 2.0 proposed feature #17</title>
+<shortdesc>Make <xmlatt>outputclass</xmlatt> a universal attribute.</shortdesc>
+<refbody>
+<section>
+<title>Date and version information</title>
+<p>Include the following information:<ul>
+<li>Presented as stage 1 proposal at TC meeting on January 24, 2017: <xref
+href="https://www.oasis-open.org/committees/document.php?document_id=59918&amp;wg_abbrev=dita"
+format="html" scope="external"
+>https://www.oasis-open.org/committees/document.php?document_id=59918&amp;wg_abbrev=dita</xref></li>
+<li>First draft of stage 2 proposal: June 12, 2017</li>
+<li>Champion: Robert Anderson</li>
+<li>Links to any previous versions of the proposal: N/A</li>
+<li>Links to e-mail discussion that resulted in new versions of the proposal: N/A</li>
+</ul></p>
+</section>
+<section>
+<title>Original requirement or use case</title>
+<p>The <xmlatt>outputclass</xmlatt> attribute is currently a near-universal attribute on content
+elements. The <xref href="http://docs.oasis-open.org/dita/v1.0/langspec/othercommon.html"
+format="html" scope="external">original definition</xref> was:<lq> Provides a value that will be
+added to the HTML class attribute for the associated output element, for use by CSS style sheets.
+May also be used by other output processes. </lq></p>
+<p>Effectively the intent for the attribute was to create a simple way to sub-class information. For
+example, "This is a section, with the subclass of X". Because of the original expectation that it
+would be used to style content in HTML, it was added universally to content elements, but only
+sporadically to metadata or other elements. Even with DITA 1.0, architects immediately took
+advantage of this ability to sub-class elements and used <xmlatt>outputclass</xmlatt> as a way to
+mock-up specializations. This doesn't work for metadata elements without the attribute, so each
+subsequent release of DITA has added it to more elements, but still not to every element. To reduce
+confusion and enable sub-classing of any element, this proposal adds <xmlatt>outputclass</xmlatt> to
+every element (except <xmlelement>dita</xmlelement>, which does not even have <xmlatt>class</xmlatt>
+and is purely a container).</p>
+</section>
+<section>
+<title>Use cases</title>
+<ul>
+<li>The lightweight DITA SC initially wanted to use <xmlatt>outputclass</xmlatt> as part of a
+template based specialization process. This did not work simply because the attribute is unavailable
+on a couple of elements. Others have had this same idea and run into the same limitation. Making
+<xmlatt>outputclass</xmlatt> universal on elements that can be specialized removes this block and
+enables template-based processes that have been envisioned since DITA 1.1.</li>
+<li>It is now generally recognized that the specification itself does not control which elements
+result in content. Any element (even metadata) may need to be rendered. The lack of
+<xmlatt>outputclass</xmlatt> means that sub-classing can be used to style most elements, but cannot
+be used on a few others. Making this available everywhere enables quick styling on all
+elements.</li>
+<li>In terms of overall complexity, having <xmlatt>outputclass</xmlatt> available on all content
+elements + many (but not all) metadata elements just causes confusion when somebody finds it
+missing. In this case, having the attribute available globally simplifies both the architecture and
+the cognitive load on those using it.</li>
+</ul>
+</section>
+<section rev="2.0">
+<title>New terminology</title>
+<p>N/A</p>
+</section>
+<section>
+<title>Proposed solution</title>
+<p>In both maps and topics, add <xmlatt>outputclass</xmlatt> as an attribute on all elements that do
+not have it, apart from the <xmlelement>dita</xmlelement> container element.</p>
+</section>
+<section>
+<title>Benefits</title>
+<p>Address the following questions:<ul>
+<li>Authors who already expect <xmlatt>outputclass</xmlatt> to be available everywhere will no
+longer be confused that it is missing on a few elements.</li>
+<li>Tools long envisioned using this attribute (such as template based specialization) can now be
+realized.</li>
+<li>The DITA specification can be simplified for both readers and maintainers by grouping
+<xmlatt>outputclass</xmlatt> among other universal attributes.</li>
+<li>Maintainers of DITA architecture will no longer have to figure out whether the attribute is
+available on individual elements.</li>
+<li>If tools are developed that depend on a global <xmlatt>outputclass</xmlatt> attribute, it's
+possible that many will see benefit from this change. Outside of that, it is likely to be a
+positive improvement for many DITA users, with a greater impact on information architects / those
+designing grammar files (who are the ones most likely to be concerned with or confused by this
+today).</li>
+</ul></p>
+</section>
+<section>
+<title>Technical requirements</title>
+<p>Provide a detailed description of how the solution will work. Be sure to include the following details:<dl>
+<dlentry>
+<dt>Adding new elements or attributes</dt>
+<dd>
+<dl>
+<dlentry>
+<dt>Adding an attribute</dt>
+<dd>
+<ul>
+<li><xmlatt>outputclass</xmlatt> will be added to all elements that do not currently allow it,
+<i>except</i> for the <xmlelement>dita</xmlelement> container element. (That element cannot be
+subclassed / specialized today, and does not have any of the otherwise universal attributes apart
+from localization attributes.)</li>
+<li>No additional processing is required for this attribute.</li>
+<li>This attribute does not contain translatable text.</li>
+</ul>
+</dd>
+</dlentry>
+</dl>
+</dd>
+</dlentry>
+<dlentry>
+<dt>Processing impact</dt>
+<dd>
+<ul>
+<li>Applications may add processing support for <xmlatt>outputclass</xmlatt> on the new elements,
+but no specific processing is required, and any intended processing should match processing already
+available elsewhere.</li>
+</ul>
+</dd>
+</dlentry>
+</dl><dl>
+<dlentry>
+<dt>Overall usability</dt>
+<dd>The attribute is already widely used without problem, so there should not be any usability
+concerns.</dd>
+</dlentry>
+</dl></p>
+</section>
+<section rev="2.0">
+<title>Backwards compatibility</title>
+<p>This feature is fully backwards compatible with DITA 1.x.</p>
+</section>
+<section rev="2.0">
+<title>Migration plan</title>
+<p>There is no need for migration.</p>
+</section>
+<section>
+<title>Costs</title>
+<p>Outline the impact (time and effort) of the feature on the following groups:<ul>
+<li>Maintainers of the grammar files: minor change to make this available where it is not. Most
+likely this means placing the attribute into a reused group of attribute definitions, and removing
+individual definitions of the attribute.</li>
+<li>Editors of the DITA specification:<ul>
+<li>How many new topics will be required: zero.</li>
+<li>How many existing topics will need to be edited: Many language reference topics will remove an
+extra link to the <xmlatt>outputclass</xmlatt> definition, and the definition itself will need to be
+placed with other universal attributes.</li>
+<li>The feature will not require substantial changes to the information architecture of the DITA
+specification, and involves no new terminology.</li>
+</ul></li>
+<li>Vendors of tools: no cost</li>
+<li>DITA community-at-large:<ul>
+<li>Will this feature add to the perception that DITA is becoming too complex? No: it simplifies
+DITA by avoiding the arbitrary decisions about what elements need <xmlatt>outputclass</xmlatt></li>
+<li>Will it be simple for end users to understand? Yes</li>
+</ul></li>
+<li>Producing migration instructions or tools: N/A</li>
+</ul></p>
+</section>
+<section>
+<title>Examples</title>
+<p>The attribute is not currently available on <xmlelement>prolog</xmlelement>; adding it would make
+the following example a legal way to mock up a specialization of <xmlelement>topic</xmlelement>.
+Note that this would also become a valid mock-up using LwDITA, though does not contain all of the
+data envisioned for the latest template based specialization process. Both full and LwDITA would
+currently prohibit this use because <xmlatt>outputclass</xmlatt> is not valid on
+<xmlelement>prolog</xmlelement>.</p>
+<codeblock>&lt;topic id="mockup" outputclass="bookreport">
+  &lt;title outputclass="booktitle">Sample title&lt;/title>
+  &lt;prolog outputclass="bookreportdata">
+    &lt;data outputclass="pages" value="lots"/>
+    &lt;data outputclass="stars" value="many"/>
+    &lt;data outputclass="did-i-finish" value="of course"/>
+  &lt;/prolog>
+  &lt;body outputclass="bookreportbody">
+    &lt;section outputclass="bookabout">Here is what the book was about&lt;/section>
+    &lt;section outputclass="bookthoughts">Here is what I thought about it&lt;/section>
+  &lt;/body>
+&lt;/topic>
+    </codeblock>
+</section>
+</refbody>
+</reference><?Pub Caret -3?>
+<?Pub *0000003625?>
