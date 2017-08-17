@@ -3,7 +3,7 @@
  "reference.dtd">
 <reference id="IssueNumber00" xml:lang="en-us">
 <title>DITA 2.0 proposed feature #27</title>
-<shortdesc>A DITA domain for HTML5-style multimedia elements.</shortdesc>
+<shortdesc>A DITA domain for presentation of multimedia (audio/video) content.</shortdesc>
 <refbody>
     <section id="section_dwz_kjz_31b">
       <title>Date and version information</title>
@@ -12,6 +12,24 @@
           <dt>Revision History</dt>
           <dd>
             <dl>
+              <dlentry>
+                <dt>August 17, 2017</dt>
+                <dd>
+                  <ul id="ul_ngb_phn_x1b">
+                    <li>Created <xmlelement>param</xmlelement> specializations for
+                        <xmlelement>media-autoplay</xmlelement>,
+                      <xmlelement>media-loop</xmlelement>, and
+                      <xmlelement>media-muted</xmlelement>.</li>
+                    <li>Added proposal to add <xmlelement>fallback</xmlelement> to
+                        <xmlelement>object</xmlelement>.</li>
+                    <li>Cleaned up and disambiguated language throughout.</li>
+                  </ul>
+                </dd>
+              </dlentry>
+              <dlentry>
+                <dt>June 27, 2017</dt>
+                <dd>Fixed 'terminology' section.</dd>
+              </dlentry>
               <dlentry>
                 <dt>2 - June 27, 2017</dt>
                 <dd>Fixing typos. Several references to "metadata" should have been "multimedia" or
@@ -51,15 +69,16 @@
 <section><title>Use cases</title><p>An author wishes to references audio and/or video content from a DITA topic.</p></section>
 <section rev="2.0">
 <title>New terminology</title>
-<p>If any new terminology is needed to define the proposed solution, call out each new term here and
-provide a definition. Any new terminology will need to be used consistently across the entire
-specification.</p>
+<p>None</p>
 </section>
   <section>
    <title>Proposed solution</title>
    <p>Introduce <xmlelement>audio</xmlelement> and <xmlelement>video</xmlelement> elements
         specialized from <xmlelement>object</xmlelement> and, as much as possible, directly
         analogous to their HTML5 equivalents.</p>
+      <p>Also, introduce a new <xmlelement>fallback</xmlelement> element as part of the
+          <xmlelement>object</xmlelement> content model as well as that of
+          <xmlelement>audio</xmlelement> and <xmlelement>video</xmlelement>.</p>
   </section>
 <section>
       <title>Benefits</title>
@@ -74,19 +93,34 @@ specification.</p>
         This domain will consist of the following new elements.</p>
       <dl>
         <dlentry>
+          <dt><xmlelement>fallback</xmlelement></dt>
+          <dd>An element containing markup to be presented when the multimedia object represented by
+            the containing <xmlelement>object</xmlelement> element (or
+              <xmlelement>object</xmlelement> specialization) cannot be presented.<dl>
+              <dlentry>
+                <dt>Content Model</dt>
+                <dd><codeph>(#PCDATA | %basic.block.notbfgobj; | %basic.ph; | %data.elements.incl; |
+                    %draft-comment; | %foreign.unknown.incl; | %required-cleanup;)</codeph></dd>
+              </dlentry>
+              <dlentry>
+                <dt>Attributes</dt>
+                <dd>
+                  <ul id="ul_ffc_z54_x1b">
+                    <li><codeph>%univ-atts;</codeph></li>
+                    <li><codeph>outputclass</codeph></li>
+                  </ul>
+                </dd>
+              </dlentry>
+            </dl></dd>
+        </dlentry>
+        <dlentry>
           <dt><xmlelement>video</xmlelement></dt>
           <dd>Represents video content. Specialized from <xmlelement>object</xmlelement>.<dl>
               <dlentry>
                 <dt>Content Model</dt>
-                <dd><codeph>((fallback | desc)?, longdescref?, video-poster?, media-controls?,
-                    media-source*, media-track*, param*, (foreign |
-                      unknown)*)</codeph><note><xmlelement>object</xmlelement> allows exactly one
-                      <xmlelement>desc</xmlelement> element. Since <xmlelement>fallback</xmlelement>
-                    is specialized from <xmlelement>desc</xmlelement>, a media element cannot
-                    contain both. Thus we should consider either allowing multiple
-                      <xmlelement>desc</xmlelement> elements within <xmlelement>object</xmlelement>,
-                    OR adding <xmlelement>fallback</xmlelement> to <xmlelement>object</xmlelement>
-                    in the base vocabulary.</note></dd>
+                <dd><codeph>(desc?, longdescref?, fallback?, video-poster?, media-controls?,
+                    media-autoplay?, media-loop?, media-muted?, media-source*, media-track*, param*,
+                    (foreign | unknown)*)</codeph></dd>
               </dlentry>
               <dlentry>
                 <dt>Attributes</dt>
@@ -100,28 +134,24 @@ specification.</p>
                   </ul>
                 </dd>
               </dlentry>
-            </dl><note type="important">There are a number of important HTML5 attributes that are
-              not represented in this element. Most could be specified via
-                <xmlelement>param</xmlelement>, and we should consider which of these should be made
-              into <xmlelement>param</xmlelement> specializations in the domain. These include:<ul
-                id="ul_mkb_sm1_j1b">
-                <li><xmlatt>autoplay</xmlatt></li>
+            </dl><note>There are a number of important HTML5 attributes that are not represented in
+              this element:<ul id="ul_mkb_sm1_j1b">
                 <li><xmlatt>buffered</xmlatt></li>
                 <li><xmlatt>crossorigin</xmlatt></li>
-                <li><xmlatt>loop</xmlatt></li>
-                <li><xmlatt>muted</xmlatt></li>
                 <li><xmlatt>preload</xmlatt></li>
-              </ul></note></dd>
+              </ul>These attributes specify technical details of the delivery of the media and
+              should be set by the delivery system or HTML transform as necessary. As such, they are
+              not represented in the DITA model. If necessary, they could be configured using
+                <xmlelement>param</xmlelement> elements.</note></dd>
         </dlentry>
         <dlentry>
           <dt><xmlelement>audio</xmlelement></dt>
           <dd>Represents audio content. Specialized from <xmlelement>object</xmlelement>.<dl>
               <dlentry>
                 <dt>Content Model</dt>
-                <dd><codeph>((fallback | desc)?, longdescref?, media-controls?, media-source*,
-                    media-track*, param*, (foreign | unknown)*)</codeph><note>The same issue with
-                      <xmlelement>fallback</xmlelement> and <xmlelement>desc</xmlelement> occurs
-                    here as with <xmlelement>video</xmlelement>.</note></dd>
+                <dd><codeph>(desc?, longdescref?, fallback?, media-controls?, media-autoplay?,
+                    media-loop?, media-muted?,  media-source*, media-track*, param*, (foreign |
+                    unknown)*)</codeph></dd>
               </dlentry>
               <dlentry>
                 <dt>Attributes</dt>
@@ -135,17 +165,12 @@ specification.</p>
               </dlentry>
             </dl></dd>
           <dd>
-            <note type="important">As with <xmlatt>video</xmlatt>, a number of important HTML5
-              attributes go unaccounted for here, including:<ul id="ul_wnb_t41_j1b">
-                <li><xmlatt>autoplay</xmlatt></li>
+            <note>As with <xmlatt>video</xmlatt>, a number of important HTML5 attributes go
+              unaccounted for here, including:<ul id="ul_wnb_t41_j1b">
                 <li><xmlatt>autobuffer</xmlatt></li>
                 <li><xmlatt>buffered</xmlatt></li>
-                <li><xmlatt>loop</xmlatt></li>
-                <li><xmlatt>muted</xmlatt></li>
                 <li><xmlatt>preload</xmlatt></li>
-                <li><xmlatt>volume</xmlatt></li>
-              </ul>These could be encoded as <xmlelement>param</xmlelement> tags, but we should
-              consider specializations for some or all of them.</note>
+              </ul>These could be encoded as <xmlelement>param</xmlelement> tags.</note>
           </dd>
         </dlentry>
         <dlentry>
@@ -154,16 +179,37 @@ specification.</p>
               <xmlelement>audio</xmlelement> are very similar, and make use of a number of
             specializations of <xmlelement>param</xmlelement> that map closely, though not exactly,
             to HTML5 equivalents. These are described using loose DTD syntax
-              below.<codeblock>&lt;!-- Same as &lt;desc> except for @class, is what I'm saying. -->
-&lt;!ELEMENT fallback %desc.content;>
-&lt;!ATTLIST fallback %desc.attributes;>
-
+              below.<codeblock>
 &lt;!ELEMENT media-controls EMPTY>
 &lt;!ATTLIST media-controls
   name CDATA #FIXED 'controls'
   &lt;!-- Processors should default to 'true' -->
   value (true|false|-dita-use-conref-target) #IMPLIED
   class CDATA '+ topic/param media-d/media-controls '
+  %univ-atts;
+>
+&lt;!ELEMENT media-autoplay EMPTY>
+&lt;!ATTLIST media-autoplay
+  name CDATA #FIXED 'autoplay'
+  &lt;!-- Processors should default to 'true' -->
+  value (true|false|-dita-use-conref-target) #IMPLIED
+  class CDATA '+ topic/param media-d/media-autoplay '
+  %univ-atts;
+>
+&lt;!ELEMENT media-loop EMPTY>
+&lt;!ATTLIST media-loop
+  name CDATA #FIXED 'loop'
+  &lt;!-- Processors should default to 'false' -->
+  value (true|false|-dita-use-conref-target) #IMPLIED
+  class CDATA '+ topic/param media-d/media-loop '
+  %univ-atts;
+>
+&lt;!ELEMENT media-muted EMPTY>
+&lt;!ATTLIST media-muted
+  name CDATA #FIXED 'muted'
+  &lt;!-- Processors should default to 'false' -->
+  value (true|false|-dita-use-conref-target) #IMPLIED
+  class CDATA '+ topic/param media-d/media-muted '
   %univ-atts;
 >
 &lt;!ELEMENT video-poster EMPTY>
@@ -195,21 +241,16 @@ specification.</p>
   value CDATA #IMPLIED
   keyref CDATA #IMPLIED
   &lt;!-- HTML5 'kind' Attribute -->
-  datatype (subtitles | captions | descriptions | chapters | metadata | -dita-use-conref-target) #IMPLIED
+  type (subtitles | captions | descriptions | chapters | metadata | -dita-use-conref-target) #IMPLIED
   valuetype (ref) #FIXED 'ref'
   class CDATA '+ topic/param media-d/media-track '
   %univ-atts;
 >
 </codeblock><note
-              type="important">The HTML5 <xmlelement>track</xmlelement> element carries a
-                <xmlatt>srclang</xmlatt> attribute identifying the language of the track. This
-              allows, for example, multiple subtitle tracks in different languages. Since no such
-              attribute exists on <xmlelement>param</xmlelement>, we cannot add it here. However, it
-              is critically important, so we should consider either adding this attribute to only
-              this element using the new specialization rules in DITA 2.0 (<xref
-                href="https://www.oasis-open.org/committees/download.php/60964/Issue15-LoosenSpecializationRules.html"
-                format="html" scope="external">proposal 15</xref>) OR by allowing authors to use
-                <xmlatt>xml:lang</xmlatt> for this purpose.</note></dd>
+              type="important">The <xmlatt>xml:lang</xmlatt> attribute on the
+                <xmlelement>media-track</xmlelement> element identifies the language of the
+              referenced track. This is analogous to the <xmlatt>srclang</xmlatt> attribute in
+              HTML5.</note></dd>
         </dlentry>
       </dl>
       <dl>
@@ -265,8 +306,8 @@ specification.</p>
   &lt;video-poster value="poster.png" />
   &lt;media-source value="myvideo.mp4" type="video/mpeg-4"/>
   &lt;media-source value="myvideo.ogg" type="video/ogg"/>
-  &lt;media-track value="myvideo-subtitles-en.vtt" datatype="subtitles" xml:lang="en"/>
-  &lt;media-track value="myvideo-subtitles-fr.vtt" datatype="subtitles" xml:lang="fr"/>
+  &lt;media-track value="myvideo-subtitles-en.vtt" type="subtitles" xml:lang="en"/>
+  &lt;media-track value="myvideo-subtitles-fr.vtt" type="subtitles" xml:lang="fr"/>
   &lt;param name="autoplay" value="true"/>
 &lt;/video>
 </codeblock></section>
