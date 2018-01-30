@@ -1,0 +1,222 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE reference PUBLIC "-//OASIS//DTD DITA Reference//EN"
+ "reference.dtd">
+<reference id="IssueNumber00" xml:lang="en-us">
+<title>DITA 2.0 proposed feature #46: Remove <xmlatt>xtrf</xmlatt> and <xmlatt>xtrc</xmlatt></title>
+<shortdesc>The <xmlatt>xtrf</xmlatt> and <xmlatt>xtrc</xmlatt> attributes were added in DITA 1.0
+purely for processing purposes, to add a standard way for processors to store mid-conversion debug
+information while (in theory) retaining validity against an original DTD. This is a legacy concern
+outside the scope of the standard / outside of the usual interoperability concern; they should be
+removed as part of the effort to clean up DITA 2.0 and remove obsolete or unnecessary
+markup.</shortdesc>
+<refbody>
+<section><title>Date and version information</title><p>Include the following information:<ul>
+     <li>Date that this feature proposal was completed: January 30, 2018</li>
+     <li>Champion of the proposal: Robert D Anderson</li>
+     <li>Links to any previous versions of the proposal: Stage 1 details stored in tracking issue
+<xref href="https://github.com/oasis-tcs/dita/issues/46" format="html" scope="external"/></li>
+<li>Latest SVN version of the proposal: <xref
+href="https://tools.oasis-open.org/version-control/browse/wsvn/dita/trunk/DITA-2.0/stage-2/Issue46-removeXtrfXtrc.dita"
+scope="external" format="dita"/></li>
+     <li>Links to e-mail discussion that resulted in new versions of the proposal: n/a</li>
+    </ul></p></section>
+<section><title>Original requirement or use case</title>
+<p>The <xmlatt>xtrc</xmlatt> and <xmlatt>xtrf</xmlatt> attributes were added to all elements in DITA
+1.0. They are entirely intended for processing purposes, with a DITA-OT style processing model in
+mind. Specifically, the expectations were that:</p>
+<ol>
+<li>Assumption (often but not always true): Processors would read/write DITA files as they evaluated
+features like <xmlatt>conref</xmlatt> (as DITA-OT has done since early days in the temporary
+directory).</li>
+<li>Assumption (often but not always true): Processors needed to a place to track the source each
+element to enable later debugging (this was done by some processors with <xmlatt>xtrc</xmlatt> and
+<xmlatt>xtrf</xmlatt> even in DITA beta days).</li>
+<li>Assumption (not a valid assumption!): Each DITA document had to remain valid during every
+read/write operation in the temp directory, including with this debug information. DITA-OT has never
+followed this and will not in the future; I only know of one tool in beta DITA days that had this
+requirement.</li>
+<li>Result: Because processed DITA with debug info had to be valid, every DITA element needed to
+declare <xmlatt>xtrc</xmlatt> and <xmlatt>xtrf</xmlatt> as part of the standard. (At the time, there
+was no way to specialize attributes, so they had to be in the standard to be valid.)</li>
+</ol>
+<p>The DITA specification (in the last couple of releases) has moved away from adding functionality
+or markup based on what is done with processed DITA, in particular what might be done by one single
+processor but not others. Instead it uses DTD / RNG to place rules on the source, but once
+processors start working with it, something like storing debug information is completely up to the
+processor. </p>
+<p>The standard cannot and should not try to design this aspect of any DITA implementation,
+particularly a feature like this that presents no interoperability concern. Based on item #3 above,
+even the implementations that resulted in these attributes consider them obsolete as part of the
+standard.</p></section>
+<section><title>Use cases</title>
+<p>The use cases for removing these are:<ul>
+<li>Cleaner language; when attributes are unnecessary, there is no reason for them to clutter up the
+language, the specification, and the attribute list within an authoring tool.</li>
+<li>Cleaner implementation; there is not (and cannot be) a requirement for implementations to use
+these attributes as designed, but their presence forces implementors to consider them and may guide
+implementations down an unnecessary path.</li>
+<li>The attribute names themselves are a point of confusion when first encountered, adding to DITA's
+"perception of complexity" problem.</li>
+<li>There is not a requirement for specialized elements to declare these attributes, so the idea
+that any implementation can assume they are "global attributes" is already false. At the same time,
+those designing specializations are often afraid to remove them because it's not clear what they're
+doing (again adding to the complexity problem).</li>
+</ul></p></section>
+<section rev="2.0">
+<title>New terminology</title>
+<p>N/A</p>
+</section>
+  <section>
+   <title>Proposed solution</title>
+   <p>Remove the <xmlatt>xtrf</xmlatt> and <xmlatt>xtrc</xmlatt> declarations from grammar files and
+from the specification.</p>
+  </section>
+<section><title>Benefits</title><p>Address the following questions:<ul>
+     <li>Who will benefit from this feature? Authors, information architects working on
+specializations, DITA implementations, maintainers of the DITA specification.</li>
+     <li>What is the expected benefit? Simplified language leads to reduced complexity &amp; less
+noise in the language.</li>
+     <li>How many people probably will make use of this feature? N/A; nearly all audiences will have
+the <i>very slight</i> benefit of not running into or having to think about the attributes at some
+point.</li>
+     <li>How much of a positive impact is expected for the users who will make use of the feature?
+Minor impact to wide audience.</li>
+    </ul></p></section>
+<section><title>Technical requirements</title>
+   <note type="important">This section must be complete in order for the proposal to be
+    approved.</note><p>Provide a detailed description of how the solution will work. Be sure to include the following details:<dl>
+<dlentry rev="2.0">
+<dt>Removing elements or attributes</dt>
+<dd>
+<dl>
+<dlentry>
+<dt>Removing an attribute</dt>
+<dd>
+<ul>
+<li>The <xmlatt>xtrf</xmlatt> and <xmlatt>xtrc</xmlatt> attributes are currently declared for every
+element that is formally part of the standard, as part of the
+<parameterentity>global-atts</parameterentity> entity. This entity would be removed from all MOD
+files that list it (this includes nearly every MOD file that declares elements).</li>
+</ul>
+</dd>
+</dlentry>
+</dl>
+</dd>
+</dlentry>
+     <dlentry>
+      <dt>Processing impact</dt>
+      <dd>Should not have any processing impact. Tools like DITA-OT that declare this attribute in
+intermediate files can continue to do so, but this is not required.</dd>
+     </dlentry>
+    </dl><dl>
+     <dlentry>
+      <dt>Overall usability</dt>
+      <dd>N/A</dd>
+     </dlentry>
+    </dl></p></section>
+<section rev="2.0">
+<title>Backwards compatibility</title>
+<dl>
+<dlentry>
+<dt>Was this change previously announced in an earlier version of DITA?</dt>
+<dd>No, though it has been discussed infrequently in various forums. (Some have complained at the
+absurdity of such a processing feature being part of the core specification.)</dd>
+</dlentry>
+<dlentry>
+<dt>Removing or renaming an attribute that was shipped in DITA 1.3?</dt>
+<dd>Yes, removing two attributes from every element.</dd>
+</dlentry>
+<dlentry>
+<dt>Removing or replacing a processing feature that was defined in DITA 1.3?</dt>
+<dd>Technically yes, removing these attributes is removing a specification-defined method to store
+debugging information. However, that usage is still allowed by the specification (and could not be
+prevented in any case).</dd>
+</dlentry>
+</dl>
+</section>
+<section rev="2.0">
+<title>Migration plan</title>
+<p>If the answer to any question in the previous section is "yes":</p>
+<ul>
+<li>Might any existing documents need to be migrated? If so, how would this likely be accomplished: <ul>
+<li>A tool could be provided to explicitly scan for and delete any instances of these attributes in
+source files.</li>
+<li>If any script exists to help migrate documents to DITA 2.0 (as is generally anticipated), this
+is an easy addition to that tool. </li>
+</ul></li>
+<li>Might any existing processors or implementations need to change their expectations? <b>Yes, if
+cases exist where these attributes were not used as intended.</b> Specifically, it's possible that
+somebody has noticed that these attributes 1) exist on every element, 2) have no meaningful
+definition with regards to interoperability of source material, and 3) used them as a handy place to
+drop some other form of annotation or metadata. In such cases, there are a few alternatives:<ol>
+<li>Create an attribute domain that declares <xmlatt>xtrf</xmlatt> and <xmlatt>xtrc</xmlatt> as
+specializations of <xmlatt>base</xmlatt>, add that to local shells, and continue as-is.</li>
+<li>Preferably, do the same, but give the attributes names related to their purpose.</li>
+<li>If "no specialization or extension" is a requirement, use <xmlatt>base</xmlatt> directly as the
+generic "extensible for any purpose" attribute. Alternatively, a recent proposal from Eliot for a
+global metadata attribute (also specializable) may serve the purpose.</li>
+</ol></li>
+</ul>
+</section>
+  <section>
+   <title>Costs</title>
+   <p>Outline the impact (time and effort) of the feature on the following groups:<ul>
+     <li>Maintainers of the grammar files: minor cost, primarily search and replace, to remove the
+attribute group and its usage.</li>
+     <li>Editors of the DITA specification:<ul>
+       <li>How many new topics will be required? None</li>
+       <li>How many existing topics will need to be edited?<ul>
+<li>The global attribute topic will need to be removed: <xref
+href="http://docs.oasis-open.org/dita/dita/v1.3/errata01/os/complete/part1-base/langRef/attributes/debugAttributes.html"
+format="html" scope="external"/></li>
+<li>Element definitions that explicitly list and link to these attributes will need to remove the
+reference (based on DITA 1.3, assumes these elements remain in DITA 2.0):
+<xmlelement>attributedef</xmlelement>, <xmlelement>dita</xmlelement>,
+<xmlelement>elementdef</xmlelement>, <xmlelement>enumerationdef</xmlelement>,
+<xmlelement>no-topic-nesting</xmlelement>, <xmlelement>ux-window</xmlelement>
+</li>
+</ul></li>
+       <li>Will the feature require substantial changes to the information architecture of the DITA
+specification? No</li>
+<li rev="2.0">If there is new terminology, is it likely to conflict with any usage of those terms in
+the existing specification? No</li>
+      </ul></li>
+     <li>Vendors of tools: Only cost is to tools that make use of these attributes in ways not
+intended; see the "migration plan" section above.</li>
+     <li>DITA community-at-large:<ul>
+<li>Will this feature add to the perception that DITA is becoming too complex? No, it should reduce
+that perception.</li>
+<li>Will it be simple for end users to understand? N/A</li>
+<li rev="2.0">If the feature breaks backwards compatibility, how many documents are likely to be
+affected, and what is the cost of migration? <ul>
+<li>Few DITA maps or topics, as this attribute is not intended for use in source documents</li>
+<li>Specialization modules will need to be updated to remove these attributes; this is a
+straightforward process with easy migration instructions</li>
+<li>Tools that used these attributes in a way not intended may have a higher cost; that cost will
+depend on how the attributes were used</li>
+</ul></li>
+</ul></li>
+<li>Producing migration instructions or tools:<ul>
+<li>How extensive will migration instructions be: minimal (remove these attributes from source
+documents and specalized grammars).</li>
+<li>Will this require an independent white paper or other publication to provide migration details?
+No</li>
+<li>Do migration tools need to be created before this change can be made? If so, how complex will
+those tools be to create and to use? No, though it would be helpful. Migration tools for source
+should not be very complex. Migration tools for grammars could be more difficult because there are
+many ways these could be defined. A good search/replace tool is likely the fastest way to migrate
+specializations.</li>
+</ul></li>
+    </ul></p>
+  </section>
+<section>
+<title>Examples</title>
+<p>N/A.</p>
+<p>If the attribute is used as intended, it will not exist in source files before or after
+migration.</p>
+<p>If the attribute is used in some other way (not as defined in the spec), before/after migration
+examples will depend on that usage.</p>
+</section>
+</refbody>
+</reference><?Pub Caret -3?>
+<?Pub *0000003625?>
