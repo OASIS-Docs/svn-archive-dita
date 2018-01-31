@@ -1,0 +1,165 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE dita PUBLIC "-//OASIS//DTD DITA Composite//EN" "ditabase.dtd">
+<dita>
+  <topic id="topic_aqh_5zt_3h">
+    <title>Stage 3 proposal: Feature #17 make <xmlatt>outputclass</xmlatt> universal</title>
+    <shortdesc>Make <xmlatt>outputclass</xmlatt> a universal attribute on all elements defined as
+part of the DITA specification.</shortdesc>
+    <body>
+      <section>
+        <title>Champion</title>
+<p>Robert D Anderson</p>
+      </section>
+      <section>
+        <title>Tracking information</title>
+        <simpletable frame="all" relcolwidth="1.0* 1.0* 1.0*">
+          <sthead>
+            <stentry>Event</stentry>
+            <stentry>Date</stentry>
+            <stentry>Links</stentry>
+          </sthead>
+          <strow>
+            <stentry>Stage 1 proposal accepted</stentry>
+            <stentry>Jan 24 2017</stentry>
+            <stentry><xref href="https://lists.oasis-open.org/archives/dita/201701/msg00097.html"
+format="html" scope="external"/></stentry>
+          </strow>
+          <strow>
+            <stentry>Stage 2 proposal submitted</stentry>
+            <stentry>June 12 2018</stentry>
+            <stentry>
+<ul>
+<li>DITA version: <xref
+href="https://tools.oasis-open.org/version-control/svn/dita/trunk/DITA-2.0/stage-2/Issue17-universalOutputclass.dita"
+scope="external"/></li>
+<li>HTML version: <xref
+href="https://www.oasis-open.org/apps/org/workgroup/dita/download.php/60973/Issue17-universalOutputclass.html"
+format="html" scope="external"/></li>
+</ul>
+</stentry>
+          </strow>
+          <strow>
+            <stentry>Stage 2 proposal discussed</stentry>
+            <stentry>July 11 2018</stentry>
+            <stentry><xref
+href="https://www.oasis-open.org/committees/download.php/61199/minutes20170711.txt" format="txt"
+scope="external"/></stentry>
+          </strow>
+          <strow>
+            <stentry>Stage 2 proposal approved</stentry>
+            <stentry>July 18 2018</stentry>
+            <stentry><xref
+href="https://www.oasis-open.org/committees/document.php?document_id=61257&amp;wg_abbrev=dita"
+format="php" scope="external"/></stentry>
+          </strow>
+          <strow>
+            <stentry>Stage 3 proposal submitted to reviewers</stentry>
+            <stentry/>
+            <stentry>Include names of reviewers</stentry>
+          </strow>
+          <strow>
+            <stentry>Stage 3 proposal (this document) submitted</stentry>
+            <stentry/>
+            <stentry><xref
+href="https://tools.oasis-open.org/version-control/browse/wsvn/dita/trunk/DITA-2.0/stage-3/Issue17-stage3-universalOutputclass.dita"
+format="html" scope="external"/></stentry>
+          </strow>
+        </simpletable>
+      </section>
+      <section>
+        <title>Approved technical requirements</title>
+        <p>Apart from the <xmlelement>dita</xmlelement> container element, add
+<xmlatt>outputclass</xmlatt> to every element in the specification that does not already allow that
+attribute.</p>
+      </section>
+      <section>
+        <title>Dependencies or interrelated proposals</title>
+        <p>Any proposal for a new element in DITA 2.0 needs to ensure that
+<xmlatt>outputclass</xmlatt> is allowed.</p>
+<p>The original LwDITA proposal anticipated that <xmlatt>outputclass</xmlatt> would be available
+everywhere but had to be adjusted when that was determined to be incorrect. A new version of LwDITA
+may want to make use of this attribute on those elements if it has not already done so.</p>
+      </section>
+      <section>
+        <title>Modified Grammar files</title>
+        <p>The <xmlatt>outputclass</xmlatt> attribute should be declared for any element that does
+not already have it, as follows:<codeblock>&lt;optional>&lt;attribute name="outputclass">&lt;/optional></codeblock></p>
+<p>The most reliable way to do this is to add it to the universal attribute group – assuming the
+other groups are not modified, this will
+make:<codeblock>&lt;define name="univ-atts">
+      &lt;ref name="id-atts"/>
+      &lt;ref name="select-atts"/>
+      &lt;ref name="localization-atts"/>
+      <b>&lt;optional>
+        &lt;attribute name="outputclass">
+      &lt;/optional></b>
+    &lt;/define></codeblock></p>
+<p>All modules that independently declare <xmlatt>outputclass</xmlatt> will need to be updated,
+<b>EXCEPT</b> for those that also need to override <codeph>univ-atts</codeph> (for example, topic
+and its specializations must override <codeph>univ-atts</codeph> in order to make
+<xmlatt>id</xmlatt> required). The attribute is currently declared in a large number of files, and
+can likely be removed with a good search/replace expression. The attribute is currently declared in
+46 independent RNG files from DITA 1.3, so it effectively updates ever module that declares
+elements. Those in the base package that will need updates include:<ul>
+<li><filepath>commonElementsMod.rng</filepath></li>
+<li><filepath>delayResolutionDomain.rng</filepath> (likely to be dropped from DITA 2.0)</li>
+<li><filepath>ditavalrefDomain.rng</filepath></li>
+<li><filepath>hazardstatementDomain.rng</filepath></li>
+<li><filepath>highlightDomain.rng</filepath></li>
+<li><filepath>mapGroupDomain.rng</filepath></li>
+<li><filepath>tblDeclMod.rng</filepath></li>
+<li><filepath>topicMod.rng</filepath></li>
+<li><filepath>utilitiesDomain.rng</filepath></li>
+<li><filepath>classifyDomain.rng</filepath></li>
+<li><filepath>subjectSchemeMod.rng</filepath></li>
+</ul></p>
+      </section>
+<section>
+<title>Modified terminology</title>
+<p>No new or updated terminology.</p>
+</section>
+      <section>
+<title>Modified specification documentation</title>
+<ul>
+<li>The <xmlatt>outputclass</xmlatt> definition will move from the <xref
+href="http://docs.oasis-open.org/dita/dita/v1.3/errata01/os/complete/part1-base/langRef/attributes/commonAttributes.html#common-atts"
+format="html" scope="external">"Other common attributes" topic</xref> to the <xref
+href="http://docs.oasis-open.org/dita/dita/v1.3/errata01/os/complete/part1-base/langRef/attributes/universalAttributes.html#univ-atts"
+format="html" scope="external">"Universal attribute group" topic</xref>.</li>
+<li>Every element reference topic that independently links to the <xmlatt>outputclass</xmlatt>
+definition will need to remove that link. As in the technical requirements section, there is an
+exception for any element that overrides the universal attribute group, which will keep the link to
+<xmlatt>outputclass</xmlatt> in its new location. 73 topics in
+<filepath>specification/langRef/base/</filepath> link to <xmlatt>outputclass</xmlatt> and need to be
+updated. The attribute reuse topic also contains a few reusable definitions that link to
+<xmlatt>outputclass</xmlatt>.
+<!--The following topics link to <xmlatt>outputclass</xmlatt> and will need to be updated:<sl><sli><filepath>abstract.dita</filepath>, <filepath>alt.dita</filepath>, <filepath>anchor.dita</filepath>, <filepath>anchorid.dita</filepath>, <filepath>anchorkey.dita</filepath>, <filepath>anchorref.dita</filepath>, <filepath>attributedef.dita</filepath></sli><sli><filepath>body.dita</filepath>, </sli></sl>--></li>
+</ul>
+</section>
+<section>
+<title>Migration plans for backwards incompatibilities</title>
+<p>Most structural or domain specialization modules that declare elements will need to be updated to
+remove declarations of outputclass.</p>
+<p>There is not currently a plan for an automated way to accomplish this for DTDs, due to the wide
+variety of coding practices for DTD modules. XSD and RNG could likely be automated with a
+search/replace algorithm that handles complex regular expressions, but this may result in removing
+the attribute from elements that do not use the universal attribute group.</p>
+<p>Current suggestion (to be written up in more usable language / with more detailed instructions
+after I try it myself):<ol>
+<li>Use search/replace to remove all declarations of <xmlatt>outputclass</xmlatt> from any working
+DITA 1.3 specialization modules. This can be done by hand with a search / manual removal or
+(depending on grammar format and coding practice) with a search/replace query that automatically
+removes the declaration.</li>
+<li>Once the updated modules are added to DITA 2.0 level shells, use <xref
+href="http://www.thaiopensource.com/relaxng/trang.html" format="html" scope="external">trang</xref>
+or a similar tool to convert the grammar files (DTD, XSD, or RNG) into a single RNG file.</li>
+<li>Run a (to-be-written) script over that RNG to check for any elements that <b>do not</b> declare
+<xmlatt>outputclass</xmlatt>. For any elements that do not declare the attribute, restore the
+declaration in your specialization module (in the DTD, RNG, or XSD – not in the single generated
+RNG).</li>
+<li>The single generated RNG can be discarded once this process is completed.</li>
+</ol></p>
+</section>
+    </body>
+  </topic>
+</dita>
