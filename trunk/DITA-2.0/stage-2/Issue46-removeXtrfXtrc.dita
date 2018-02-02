@@ -10,16 +10,33 @@ outside the scope of the standard / outside of the usual interoperability concer
 removed as part of the effort to clean up DITA 2.0 and remove obsolete or unnecessary
 markup.</shortdesc>
 <refbody>
-<section><title>Date and version information</title><p>Include the following information:<ul>
-     <li>Date that this feature proposal was completed: January 30, 2018</li>
-     <li>Champion of the proposal: Robert D Anderson</li>
-     <li>Links to any previous versions of the proposal: Stage 1 details stored in tracking issue
-<xref href="https://github.com/oasis-tcs/dita/issues/46" format="html" scope="external"/></li>
+<section><title>Date and version information</title>
+<dl>
+<dlentry>
+<dt>Date that this feature proposal was completed</dt>
+<dd>January 30, 2018</dd>
+</dlentry>
+<dlentry>
+<dt>Champion of the proposal</dt>
+<dd>Robert D Anderson</dd>
+</dlentry>
+<dlentry>
+<dt>Links to any previous versions of the proposal</dt>
+<dd><ul><li>Stage 1 details stored in tracking issue <xref
+href="https://github.com/oasis-tcs/dita/issues/46" format="html" scope="external"/></li>
 <li>Latest SVN version of the proposal: <xref
 href="https://tools.oasis-open.org/version-control/browse/wsvn/dita/trunk/DITA-2.0/stage-2/Issue46-removeXtrfXtrc.dita"
-scope="external" format="dita"/></li>
-     <li>Links to e-mail discussion that resulted in new versions of the proposal: n/a</li>
-    </ul></p></section>
+scope="external" format="dita"/></li></ul></dd>
+</dlentry>
+<dlentry>
+<dt>Links to e-mail discussion that resulted in new versions of the proposal</dt>
+<dd>N/A</dd>
+</dlentry>
+<dlentry>
+<dt>Link to Github issue</dt>
+<dd><xref href="https://github.com/oasis-tcs/dita/issues/46" format="html" scope="external"/></dd>
+</dlentry>
+</dl></section>
 <section><title>Original requirement or use case</title>
 <p>The <xmlatt>xtrc</xmlatt> and <xmlatt>xtrf</xmlatt> attributes were added to all elements in DITA
 1.0. They are entirely intended for processing purposes, with a DITA-OT style processing model in
@@ -71,20 +88,31 @@ doing (again adding to the complexity problem).</li>
    <p>Remove the <xmlatt>xtrf</xmlatt> and <xmlatt>xtrc</xmlatt> declarations from grammar files and
 from the specification.</p>
   </section>
-<section><title>Benefits</title><p>Address the following questions:<ul>
-     <li>Who will benefit from this feature? Authors, information architects working on
-specializations, DITA implementations, maintainers of the DITA specification.</li>
-     <li>What is the expected benefit? Simplified language leads to reduced complexity &amp; less
-noise in the language.</li>
-     <li>How many people probably will make use of this feature? N/A; nearly all audiences will have
-the <i>very slight</i> benefit of not running into or having to think about the attributes at some
-point.</li>
-     <li>How much of a positive impact is expected for the users who will make use of the feature?
-Minor impact to wide audience.</li>
-    </ul></p></section>
+<section>
+<title>Benefits</title>
+<dl>
+<dlentry>
+<dt>Who will benefit from this feature?</dt>
+<dd>Authors, information architects working on specializations, DITA implementations, maintainers of
+the DITA specification.</dd>
+</dlentry>
+<dlentry>
+<dt>What is the expected benefit?</dt>
+<dd>Simplified language leads to reduced complexity &amp; less noise in the language.</dd>
+</dlentry>
+<dlentry>
+<dt>How many people probably will make use of this feature?</dt>
+<dd>N/A; nearly all audiences will have the <i>very slight</i> benefit of not running into or having
+to think about the attributes at some point.</dd>
+</dlentry>
+<dlentry>
+<dt>How much of a positive impact is expected for the users who will make use of the feature?</dt>
+<dd>Minor impact to wide audience.</dd>
+</dlentry>
+</dl>
+</section>
 <section><title>Technical requirements</title>
-   <note type="important">This section must be complete in order for the proposal to be
-    approved.</note><p>Provide a detailed description of how the solution will work. Be sure to include the following details:<dl>
+<dl>
 <dlentry rev="2.0">
 <dt>Removing elements or attributes</dt>
 <dd>
@@ -103,17 +131,18 @@ files that list it (this includes nearly every MOD file that declares elements).
 </dl>
 </dd>
 </dlentry>
-     <dlentry>
-      <dt>Processing impact</dt>
-      <dd>Should not have any processing impact. Tools like DITA-OT that declare this attribute in
+<dlentry>
+<dt>Processing impact</dt>
+<dd>Should not have any processing impact. Tools like DITA-OT that declare this attribute in
 intermediate files can continue to do so, but this is not required.</dd>
-     </dlentry>
-    </dl><dl>
-     <dlentry>
-      <dt>Overall usability</dt>
-      <dd>N/A</dd>
-     </dlentry>
-    </dl></p></section>
+</dlentry>
+</dl>
+<dl>
+<dlentry>
+<dt>Overall usability</dt>
+<dd>N/A</dd>
+</dlentry>
+</dl></section>
 <section rev="2.0">
 <title>Backwards compatibility</title>
 <dl>
@@ -136,36 +165,90 @@ prevented in any case).</dd>
 </section>
 <section rev="2.0">
 <title>Migration plan</title>
-<p>If the answer to any question in the previous section is "yes":</p>
+<dl>
+<dlentry>
+<dt>For documents that may use the attributes:</dt>
+<dd>
 <ul>
-<li>Might any existing documents need to be migrated? If so, how would this likely be accomplished: <ul>
 <li>A tool could be provided to explicitly scan for and delete any instances of these attributes in
 source files.</li>
 <li>If any script exists to help migrate documents to DITA 2.0 (as is generally anticipated), this
 is an easy addition to that tool. </li>
-</ul></li>
-<li>Might any existing processors or implementations need to change their expectations? <b>Yes, if
-cases exist where these attributes were not used as intended.</b> Specifically, it's possible that
-somebody has noticed that these attributes 1) exist on every element, 2) have no meaningful
-definition with regards to interoperability of source material, and 3) used them as a handy place to
-drop some other form of annotation or metadata. In such cases, there are a few alternatives:<ol>
+</ul>
+</dd>
+</dlentry>
+<dlentry>
+<dt>Might any existing processors or implementations need to change their expectations?</dt>
+<dd>
+<p><b>Yes, if cases exist where these attributes were not used as intended.</b> Specifically, it's
+possible that somebody has noticed that these attributes 1) exist on every element, 2) have no
+meaningful definition with regards to interoperability of source material, and 3) used them as a
+handy place to drop some other form of annotation or metadata. In such cases, there are a few alternatives:<ol>
 <li>Create an attribute domain that declares <xmlatt>xtrf</xmlatt> and <xmlatt>xtrc</xmlatt> as
 specializations of <xmlatt>base</xmlatt>, add that to local shells, and continue as-is.</li>
 <li>Preferably, do the same, but give the attributes names related to their purpose.</li>
 <li>If "no specialization or extension" is a requirement, use <xmlatt>base</xmlatt> directly as the
 generic "extensible for any purpose" attribute. Alternatively, a recent proposal from Eliot for a
 global metadata attribute (also specializable) may serve the purpose.</li>
-</ol></li>
-</ul>
+</ol></p>
+</dd>
+</dlentry>
+<dlentry>
+<dt>Might any existing specialization or constraint modules need to be migrated?</dt>
+<dd>
+<p>Yes - most existing element specialization modules will need an update. It's possible that
+constraints will need an update, but much less likely.</p>
+<p>The two attributes are added to all OASIS based modules using a consistent pattern for each
+grammar (always using the <codeph>global-atts</codeph> name). While this is not required, that
+pattern is followed in all of the specialization modules I've encountered, and I suspect it is true
+of most modules:<ul>
+<li>In DTDs, the attributes are added with the <parameterentity>global-atts</parameterentity>
+parameter
+entity:<codeblock>&lt;!ATTLIST  steps        <b>%global-atts;</b>  class CDATA "- topic/ol task/steps "></codeblock></li>
+<li>In RNG, the attributes are also added with the class
+attribute:<codeblock>&lt;define name="steps.attlist" combine="interleave">
+      <b>&lt;ref name="global-atts"/></b>
+      &lt;optional>
+        &lt;attribute name="class" a:defaultValue="- topic/ol task/steps "/>
+      &lt;/optional>
+    &lt;/define></codeblock></li>
+<li>In XSD, the attributes are added with an attribute
+group:<codeblock>&lt;xs:attributeGroup name="steps.attributes">
+      &lt;xs:attributeGroup ref="univ-atts"/>
+      &lt;xs:attribute name="outputclass" type="xs:string"/>
+      <b>&lt;xs:attributeGroup ref="global-atts"/></b>
+   &lt;/xs:attributeGroup></codeblock></li>
+</ul></p>
+<p>If a utility is created to help scan and update specialized grammar files for DITA 2.0, removing
+these items is a trivial addition.</p>
+<p>If that utility does not exist, removing these references can be done with a search/replace
+operation that matches the exact sequences above and replaces them with an empty value. I would
+expect this to work for nearly all specialization modules. If modules exist that independently
+declare <xmlatt>xtrf</xmlatt> or <xmlatt>xtrc</xmlatt>, then the same search-and-replace process can
+be used with a search for those attribute declarations.</p>
+</dd>
+</dlentry>
+</dl>
 </section>
   <section>
    <title>Costs</title>
-   <p>Outline the impact (time and effort) of the feature on the following groups:<ul>
-     <li>Maintainers of the grammar files: minor cost, primarily search and replace, to remove the
-attribute group and its usage.</li>
-     <li>Editors of the DITA specification:<ul>
-       <li>How many new topics will be required? None</li>
-       <li>How many existing topics will need to be edited?<ul>
+<dl>
+<dlentry>
+<dt>Maintainers of the grammar files</dt>
+<dd>Minor cost, primarily search and replace, to remove the attribute group and its usage.</dd>
+</dlentry>
+<dlentry>
+<dt>Editors of the DITA specification:</dt>
+<dd>
+<dl>
+<dlentry>
+<dt>How many new topics will be required?</dt>
+<dd>None</dd>
+</dlentry>
+<dlentry>
+<dt>How many existing topics will need to be edited?</dt>
+<dd>
+<ul>
 <li>The global attribute topic will need to be removed: <xref
 href="http://docs.oasis-open.org/dita/dita/v1.3/errata01/os/complete/part1-base/langRef/attributes/debugAttributes.html"
 format="html" scope="external"/></li>
@@ -175,39 +258,79 @@ reference (based on DITA 1.3, assumes these elements remain in DITA 2.0):
 <xmlelement>elementdef</xmlelement>, <xmlelement>enumerationdef</xmlelement>,
 <xmlelement>no-topic-nesting</xmlelement>, <xmlelement>ux-window</xmlelement>
 </li>
-</ul></li>
-       <li>Will the feature require substantial changes to the information architecture of the DITA
-specification? No</li>
-<li rev="2.0">If there is new terminology, is it likely to conflict with any usage of those terms in
-the existing specification? No</li>
-      </ul></li>
-     <li>Vendors of tools: Only cost is to tools that make use of these attributes in ways not
-intended; see the "migration plan" section above.</li>
-     <li>DITA community-at-large:<ul>
-<li>Will this feature add to the perception that DITA is becoming too complex? No, it should reduce
-that perception.</li>
-<li>Will it be simple for end users to understand? N/A</li>
-<li rev="2.0">If the feature breaks backwards compatibility, how many documents are likely to be
-affected, and what is the cost of migration? <ul>
+</ul>
+</dd>
+</dlentry>
+<dlentry>
+<dt>Will the feature require substantial changes to the information architecture of the DITA
+specification?</dt>
+<dd>No</dd>
+</dlentry>
+<dlentry rev="2.0">
+<dt>f there is new terminology, is it likely to conflict with any usage of those terms in the
+existing specification?</dt>
+<dd>No</dd>
+</dlentry>
+</dl>
+</dd>
+</dlentry>
+<dlentry>
+<dt>Vendors of tools:</dt>
+<dd>Only cost is to tools that make use of these attributes in ways not intended; see the "migration
+plan" section above.</dd>
+</dlentry>
+<dlentry>
+<dt>DITA community-at-large:</dt>
+<dd>
+<dl>
+<dlentry>
+<dt>Will this feature add to the perception that DITA is becoming too complex?</dt>
+<dd> No, it should reduce that perception.</dd>
+</dlentry>
+<dlentry>
+<dt>Will it be simple for end users to understand?</dt>
+<dd>N/A</dd>
+</dlentry>
+<dlentry rev="2.0">
+<dt>If the feature breaks backwards compatibility, how many documents are likely to be affected, and
+what is the cost of migration? </dt>
+<dd>
+<ul>
 <li>Few DITA maps or topics, as this attribute is not intended for use in source documents</li>
 <li>Specialization modules will need to be updated to remove these attributes; this is a
 straightforward process with easy migration instructions</li>
 <li>Tools that used these attributes in a way not intended may have a higher cost; that cost will
 depend on how the attributes were used</li>
-</ul></li>
-</ul></li>
-<li>Producing migration instructions or tools:<ul>
-<li>How extensive will migration instructions be: minimal (remove these attributes from source
-documents and specalized grammars).</li>
-<li>Will this require an independent white paper or other publication to provide migration details?
-No</li>
-<li>Do migration tools need to be created before this change can be made? If so, how complex will
-those tools be to create and to use? No, though it would be helpful. Migration tools for source
-should not be very complex. Migration tools for grammars could be more difficult because there are
-many ways these could be defined. A good search/replace tool is likely the fastest way to migrate
-specializations.</li>
-</ul></li>
-    </ul></p>
+</ul>
+</dd>
+</dlentry>
+</dl>
+</dd>
+</dlentry>
+<dlentry>
+<dt>Producing migration instructions or tools:</dt>
+<dd>
+<dl>
+<dlentry>
+<dt>How extensive will migration instructions be:</dt>
+<dd>Minimal - full instructions covered above</dd>
+</dlentry>
+<dlentry>
+<dt>Will this require an independent white paper or other publication to provide migration
+details?</dt>
+<dd>No</dd>
+</dlentry>
+<dlentry>
+<dt>Do migration tools need to be created before this change can be made? If so, how complex will
+those tools be to create and to use?</dt>
+<dd>No, though it would be helpful. Migration tools for source should not be very complex. Migration
+tools for grammars could be more difficult because there are many ways these could be defined. A
+good search/replace tool is likely the fastest way to migrate specializations.</dd>
+</dlentry>
+</dl>
+</dd>
+</dlentry>
+</dl>
   </section>
 <section>
 <title>Examples</title>
