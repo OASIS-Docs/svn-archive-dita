@@ -41,9 +41,16 @@
         </dlentry>
         <dlentry>
           <dt>Links to e-mail discussion that resulted in new versions of the proposal</dt>
-          <dd><xref
-              href="http://markmail.org/message/iepainiu33onr5gq?q=sub+sup+list:org%2Eoasis-open%2Elists%2Edita+order:date-backward"
-              format="html" scope="external"/></dd>
+          <dd>
+            <ul id="ul_b1f_ktd_wcb">
+              <li><xref
+                  href="http://markmail.org/message/duqczthaqgh2a5oq?q=Add+ph+to+glossentry+models+list:org%2Eoasis-open%2Elists%2Edita"
+                  format="html" scope="external"/></li>
+              <li><xref
+                  href="https://www.oasis-open.org/committees/download.php/62511/minutes20180213.txt"
+                  format="txt" scope="external"/></li>
+            </ul>
+          </dd>
         </dlentry>
     <dlentry>
           <dt>Link to the GitHub issue</dt>
@@ -410,8 +417,11 @@
      </dlentry>
      <dlentry>
       <dt>Processing impact</dt>
-      <dd>None. All <xmlatt>domains</xmlatt>- and <xmlatt>class</xmlatt>-based processing of
-       specialized elements and attributes will continue to function exactly as it has before.</dd>
+      <dd>Minimal. All <xmlatt>domains</xmlatt>- and <xmlatt>class</xmlatt>-based processing of
+              specialized elements and attributes will continue to function exactly as it has
+              before. Processors may need to be adjusted to account for the additional allowed
+              children and specializations of <xmlelement>ph</xmlelement>, such as
+                <xmlelement>xref</xmlelement>.</dd>
      </dlentry>
     </dl>
     <dl>
@@ -420,19 +430,25 @@
       <dd>Current DITA users, and current document type shells, will be unaffected. Usability of
               authoring with specializations will ultimately be improved due to content models that
               more closely model business requirements.<note>Adding <xmlelement>ph</xmlelement> will
-                also allow the following elements to be available:<ul id="ul_nrt_xsr_tcb">
+                also allow the following elements to be available (particularly from the equation,
+                highlight, programming, software, user interface, and XML mention domains):<ul
+                  id="ul_nrt_xsr_tcb">
                   <li><xmlelement>abbreviated-form</xmlelement></li>
                   <li><xmlelement>apiname</xmlelement></li>
+                  <li><xmlelement>b</xmlelement></li>
                   <li><xmlelement>cmdname</xmlelement></li>
                   <li><xmlelement>codeph</xmlelement></li>
                   <li><xmlelement>equation-inline</xmlelement></li>
                   <li><xmlelement>filepath</xmlelement></li>
+                  <li><xmlelement>i</xmlelement></li>
+                  <li><xmlelement>line-through</xmlelement></li>
                   <li><xmlelement>markupname</xmlelement></li>
                   <li><xmlelement>menucascade</xmlelement></li>
                   <li><xmlelement>msgnum</xmlelement></li>
                   <li><xmlelement>msgph</xmlelement></li>
                   <li><xmlelement>numcharref</xmlelement></li>
                   <li><xmlelement>option</xmlelement></li>
+                  <li><xmlelement>overline</xmlelement></li>
                   <li><xmlelement>parameterentity</xmlelement></li>
                   <li><xmlelement>parmname</xmlelement></li>
                   <li><xmlelement>ph</xmlelement></li>
@@ -441,6 +457,8 @@
                   <li><xmlelement>synph</xmlelement></li>
                   <li><xmlelement>systemoutput</xmlelement></li>
                   <li><xmlelement>textentity</xmlelement></li>
+                  <li><xmlelement>tt</xmlelement></li>
+                  <li><xmlelement>u</xmlelement></li>
                   <li><xmlelement>uicontrol</xmlelement></li>
                   <li><xmlelement>userinput</xmlelement></li>
                   <li><xmlelement>varname</xmlelement></li>
@@ -465,8 +483,10 @@
    <p>No existing content needs to be migrated, since the <xmlelement>ph</xmlelement> element is an
         addition to existing content models.</p>
       <p>Existing constraints or specializations might need to be adjusted or updated to remove
-        unwanted elements from the glossary content models (the addition of
-          <xmlelement>ph</xmlelement> might introduce unwanted elements, as noted earlier).</p>
+        unwanted elements from the glossary content models. One benefit, is that any elements or
+        domains constrained in the shell DTDs (particularly from the equation, highlight,
+        programming, software, user interface, and XML mention domains) will not be allowed in the
+        glossary models.</p>
   </section>
   <section id="Costs">
    <title>Costs</title>
@@ -474,8 +494,10 @@
     should be unaffected.</p>
    <p>Since the content model appendix will be auto-generated, no additional changes to the DITA
     specification is needed.</p>
-   <p>Tool vendors may need to update functionality if they have unique support for superscript and
-    subscript. Otherwise, no changes should be necessary.</p>
+   <p>Tool vendors may need to update functionality if they have unique support for display or
+        processing of inline domain elements (particularly from the equation, highlight,
+        programming, software, user interface, and XML mention domains) within the glossary
+        elements. Otherwise, no changes should be necessary.</p>
   </section>
   <section id="Examples"><title>Examples</title>See <xref href="#IssueNumber85/UseCase"
         format="dita"/>, above.</section>
