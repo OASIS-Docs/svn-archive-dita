@@ -1,26 +1,31 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!DOCTYPE reference PUBLIC "-//OASIS//DTD DITA Reference//EN"
- "reference.dtd">
-<reference id="IssueNumber00" xml:lang="en-us">
-<title>DITA 2.0 proposed feature #36</title>
-<shortdesc>Remove elements and attributes that have been designated as deprecated, "reserved for
+<!DOCTYPE reference PUBLIC "-//OASIS//DTD DITA Reference//EN" "reference.dtd">
+<reference id="IssueNumber36" xml:lang="en-us">
+  <title>DITA 2.0 stage two proposal: #36</title>
+  <shortdesc>Remove elements and attributes that have been designated as deprecated, "reserved for
     future use," or defined by mistake and retained only to maintain backwards
     compatibility</shortdesc>
-<refbody>
+  <refbody>
     <section>
       <title>Date and version information</title>
       <dl>
         <dlentry>
           <dt>Proposal version</dt>
-          <dd>1</dd>
+          <dd rev="rev-01">02</dd>
         </dlentry>
         <dlentry>
           <dt>Completion date</dt>
-          <dd>1 February 2018</dd>
+          <dd rev="rev-01">Stage two proposal sent to DITA TC on 1 February 2019. First revision on
+            19 February 2018.</dd>
         </dlentry>
         <dlentry>
           <dt>Proposal champion</dt>
           <dd>Kristen James Eberlein, Eberlein Consulting LLC</dd>
+        </dlentry>
+        <dlentry rev="rev-01">
+          <dt>Links to any previous versions of the proposal</dt>
+          <dd><xref href="https://lists.oasis-open.org/archives/dita/201802/msg00006.html"
+              format="html" scope="external"/></dd>
         </dlentry>
         <dlentry>
           <dt>Initial suggestion</dt>
@@ -185,6 +190,12 @@
             <stentry>Deprecated since DITA 1.0</stentry>
             <stentry>None</stentry>
           </strow>
+          <strow rev="rev-01">
+            <stentry><xmlatt>title</xmlatt> on <xmlelement>map</xmlelement></stentry>
+            <stentry><filepath>mapGroup.mod</filepath></stentry>
+            <stentry>Deprecated since DITA 1.1</stentry>
+            <stentry><xmlelement>title</xmlelement></stentry>
+          </strow>
           <strow>
             <stentry><xmlatt>type</xmlatt>="internal" and <xmlatt>type</xmlatt>="external" on
                 <xmlelement>lq</xmlelement></stentry>
@@ -209,6 +220,12 @@
           <li><xmlatt>alt</xmlatt></li>
           <li><xmlelement>boolean</xmlelement></li>
           <li><xmlatt>role</xmlatt>="sample" and <xmlatt>role</xmlatt>="external"</li>
+        </ul>
+      </fig>
+      <fig rev="rev-01">
+        <title>Elements and attributes deprecated in DITA 1.1</title>
+        <ul>
+          <li><xmlatt>title</xmlatt> on <xmlelement>map</xmlelement></li>
         </ul>
       </fig>
       <fig>
@@ -291,7 +308,6 @@
           <dd>
             <p>The following topics will need to be added or removed:</p>
             <ul>
-              <li>One new topic about migrating from DITA 1.3 to DITA 2.0</li>
               <li>Remove the following topics from DITA maps:<ul>
                   <li><xmlelement>boolean</xmlelement></li>
                   <li><xmlelement>indextermref</xmlelement></li>
@@ -320,6 +336,7 @@
                   <li><xmlelement>lq</xmlelement></li>
                   <li>3.2.2.25 <xmlelement>object</xmlelement></li>
                   <li><xmlelement>mapref</xmlelement></li>
+                  <li rev="rev-01"><xmlelement>map</xmlelement></li>
                   <li><xmlelement>navref</xmlelement></li>
                   <li>3.2.1.5 <xmlelement>navtitle</xmlelement></li>
                   <li>3.2.2.1 <xmlelement>alt</xmlelement></li>
@@ -388,7 +405,7 @@
         <dlentry>
           <dt>DITA community-at-large</dt>
           <dd>
-            <p>Removing  the <xmlatt>navtitle</xmlatt> and <xmlatt>print</xmlatt> attributes is
+            <p>Removing the <xmlatt>navtitle</xmlatt> and <xmlatt>print</xmlatt> attributes is
               likely to have the greatest impact. While DITA maps that contain
                 <xmlatt>navitle</xmlatt> attributes could be automatically rewritten to use
                 <xmlelement>navitle</xmlelement> elements, reworking maps that use the
@@ -399,9 +416,8 @@
         <dlentry>
           <dt>DITA migration procedures or tools</dt>
           <dd>
-            <p>Migration procedures can be covered in a "Migrating from DITA 1.3 to DITA 2.0" topic
-              cluster; It is possible that a separate document might be needed to cover migration
-              procedures.</p>
+            <p rev="rev-01">The DITA TC will deliver a separate document that contains migration
+              information.</p>
             <p>It is possible that the TC should provide some basic scripts to make migration
               easier.</p>
           </dd>
@@ -519,6 +535,32 @@
                scope="external"
                format="html"/>
 &lt;/image></codeblock>
+          </stentry>
+        </strow>
+        <strow rev="rev-01">
+          <stentry><xmlatt>title</xmlatt> on <xmlelement>map</xmlelement></stentry>
+          <stentry>
+            <codeblock>&lt;map id="mybats" title="Bats>
+  &lt;topicref href="bats.dita" type="topic">
+    &lt;topicref href="batcaring.dita" type="task"/>
+    &lt;topicref href="batfeeding.dita" type="task"/>
+    &lt;topicref href="batsonar.dita" type="concept"/>
+    &lt;topicref href="batguano.dita" type="reference"/>
+    &lt;topicref href="bathistory.dita" type="reference"/>
+  &lt;/topicref>
+&lt;/map></codeblock>
+          </stentry>
+          <stentry>
+            <codeblock>&lt;map id="mybats">
+  &lt;title>Bats&lt;/title>
+  &lt;topicref href="bats.dita" type="topic">
+    &lt;topicref href="batcaring.dita" type="task"/>
+    &lt;topicref href="batfeeding.dita" type="task"/>
+    &lt;topicref href="batsonar.dita" type="concept"/>
+    &lt;topicref href="batguano.dita" type="reference"/>
+    &lt;topicref href="bathistory.dita" type="reference"/>
+  &lt;/topicref>
+&lt;/map></codeblock>
           </stentry>
         </strow>
       </simpletable>
