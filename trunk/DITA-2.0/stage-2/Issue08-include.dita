@@ -1,0 +1,316 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE reference PUBLIC "-//OASIS//DTD DITA Reference//EN"
+ "reference.dtd">
+<reference id="IssueNumber00" xml:lang="en-us">
+<title>DITA 2.0 proposed feature #08</title>
+<shortdesc>A new base element for inclusion of content from external files. This new element will
+  serve as the base element for the existing transclusion elements <xmlelement>coderef</xmlelement>,
+   <xmlelement>svgref</xmlelement>, and <xmlelement>svgref</xmlelement>.</shortdesc>
+<refbody>
+<section><title>Date and version information</title><p>
+    <dl>
+     <dlentry>
+      <dt>Date that this feature proposal was completed</dt>
+      <dd>February 25, 2018</dd>
+     </dlentry>
+     <dlentry>
+      <dt>Champion of the proposal</dt>
+      <dd><xref href="mailto:chris.nitchie@oberontech.com" format="html" scope="external">Chris
+        Nitchie</xref></dd>
+     </dlentry>
+     <dlentry>
+      <dt>Links to any previous versions of the proposal</dt>
+      <dd>None</dd>
+     </dlentry>
+     <dlentry>
+      <dt>Links to minutes where this proposal was discussed at stage 1 and moved to stage 2</dt>
+      <dd><xref href="https://lists.oasis-open.org/archives/dita/201607/msg00086.html" format="html"
+       scope="external">https://lists.oasis-open.org/archives/dita/201607/msg00086.html</xref></dd>
+     </dlentry>
+     <dlentry>
+      <dt>Links to e-mail discussion that resulted in new versions of the proposal</dt>
+      <dd>N/A</dd>
+     </dlentry>
+     <dlentry>
+      <dt>Link to the GitHub issue</dt>
+      <dd><xref href="https://github.com/oasis-tcs/dita/issues/8" format="html" scope="external"
+       >https://github.com/oasis-tcs/dita/issues/8</xref></dd>
+     </dlentry>
+    </dl>
+   </p></section>
+<section><title>Original requirement or use case</title><p>The <xmlelement>coderef</xmlelement> element is a transclusion element – it loads the referenced
+    file and places its contents as CDATA at the location of the referencing element. However,
+     <xmlelement>coderef</xmlelement> is a specialization of <xmlelement>xref</xmlelement>, which is
+     <i>not</i> a transclusion element. That is, the specialization-based fallback behavior for
+     <xmlelement>coderef</xmlelement> is fundamentally incompatible with the expected processing.
+    The same is true for <xmlelement>svgref</xmlelement> and <xmlelement>mathmlref</xmlelement>. The
+    only way for people other than the TC to create similar transclusion elements via specialization
+    is to specialize from one of those, or customize their processors to do the right thing with
+    their element.</p></section>
+<section><title>Use cases</title>
+   <ul id="ul_mkx_skz_ycb">
+    <li>A company wants to enable the transclusion of some foreign XML markup other than SVG or
+     MathML.</li>
+    <li>A company wants to enable the reuse of README textual content from their source code into
+     their DITA content.</li>
+    <li>A tool vendor wants to provide feature support for the inclusion of CSV data as DITA
+          tables.</li>
+    <li>A tool vendor wants to provide feature support for the inclusion of relational database
+          query results as DITA tables.</li>
+   </ul></section>
+<section rev="2.0">
+<title>New terminology</title>
+<p>None.</p>
+</section>
+  <section>
+   <title>Proposed solution</title>
+   <p>A new base vocabulary element called <xmlelement>include</xmlelement>. This element will use
+        standard DITA referencing mechanics, but will be used for transclusion rather than simple
+        referencing. It will be the base element for <xmlelement>coderef</xmlelement>,
+          <xmlelement>mathmlref</xmlelement>, and <xmlelement>svgref</xmlelement>. In addition to
+        the standard referencing attributes, the element will carry a <xmlatt>parse</xmlatt>
+        attribute specifying the processing to apply to the contents of the referenced file.
+        Standard values for this attribute will be <codeph>text</codeph>, which will imply the
+        conversion of <codeph>&lt;</codeph>, <codeph>></codeph>, and <codeph>&amp;</codeph> into
+        their equivalent character entity references, and <codeph>xml</codeph>, which will not.
+        Vendors may provide support for additional processing modes.</p>
+  </section>
+<section><title>Benefits</title>
+      <dl>
+        <dlentry>
+          <dt>Who will benefit from this feature?</dt>
+          <dd>Developers of DITA processing engines, who can now use a single, unified mechanism for
+            processing transclusion elements, rather than special-casing the current three
+            elements.</dd>
+          <dd>Organizations needing to support transclusion of non-DITA content other than MathML
+            and SVG, and code examples.</dd>
+        </dlentry>
+        <dlentry>
+          <dt>What is the expected benefit?</dt>
+          <dd>An extensible mechanism fr transclusion of non-DITA cntent.</dd>
+        </dlentry>
+        <dlentry>
+          <dt>How many people probably will make use of this feature?</dt>
+          <dd>Many.</dd>
+        </dlentry>
+        <dlentry>
+          <dt>How much of a positive impact is expected for the users who will make use of the
+            feature?</dt>
+          <dd>Significant.</dd>
+        </dlentry>
+      </dl></section>
+<section>
+   <title>Technical requirements</title>
+   <p>New base element: <xmlelement>include</xmlelement> with a <xmlatt>class</xmlatt> of "-
+    topic/include ". In addition to <parameterentity>univ-atts</parameterentity> and
+     <xmlatt>outputclass</xmlatt>, this element will carry the following attributes:</p>
+   <dl>
+    <dlentry>
+     <dt><xmlatt>href</xmlatt></dt>
+     <dd>URI of content to include.</dd>
+    </dlentry>
+    <dlentry>
+     <dt><xmlatt>keyref</xmlatt></dt>
+     <dd>Key reference to content to include.</dd>
+    </dlentry>
+    <dlentry>
+     <dt><xmlatt>format</xmlatt></dt>
+     <dd>The format of the resource.</dd>
+    </dlentry>
+        <dlentry>
+          <dt><xmlatt>scope</xmlatt></dt>
+          <dd>Describes the relationship between this document and the referenced resource. In this
+            case, primarily used by systems such as CCMS tools to determine how or whether to manage
+            the relationship between this document and the target resource.</dd>
+        </dlentry>
+    <dlentry>
+     <dt><xmlatt>parse</xmlatt></dt>
+     <dd>
+            <p>Transclusion processing instructions for the processor. Conforming processors must
+              support the following values.</p>
+            <dl>
+              <dlentry>
+                <dt><codeph>text</codeph></dt>
+                <dd>Content is treated as plain text. Reserved XML characters are replaced wth the
+                  equivalent character entity references. This is the default value.</dd>
+              </dlentry>
+              <dlentry>
+                <dt><codeph>xml</codeph></dt>
+                <dd>Content is parsed and inserted with XML structure preserved. If a fragment
+                  identifier is included in the address of the content, processors must select the
+                  element with the specified ID. If no fragment identifier is included, the root
+                  element of the referenced XML document is selected. Any grammar processing should
+                  be performed during resolution, such that default attribute values are explicitly
+                  populated. Prolog content must be discarded. Put another way, processing of XML
+                  inclusion should match the processing for XInclude references.<p>It is an error to
+                    use <codeph>parse="xml"</codeph> anywhere other than within
+                      <xmlelement>foreign</xmlelement> or a specializaiton thereof.</p></dd>
+              </dlentry>
+            </dl>
+            <p>Processors <i>may</i> support additional values for <xmlatt>parse</xmlatt> with
+              custom processing expectations. Other standard tokens may be added in future versions
+              of the DITA standard. When an unsupported value for <xmlatt>parse</xmlatt> is
+              encountered, processors should issue a warning and treat the
+                <xmlelement>include</xmlelement> as an unresolvable reference.</p>
+          </dd>
+    </dlentry>
+        <dlentry>
+          <dt><xmlatt>encoding</xmlatt></dt>
+          <dd>
+            <p>The character encoding to use when translating the character data from the referenced
+              content when <codeph>parse="text"</codeph>. The value should be a valid encoding name.
+              If not specified, processors may make attempts to automatically determine the correct
+              encoding, for example using HTTP headers or through analysis of the binary structure
+              of the referenced data, or the <xmlpi>xml</xmlpi> processing instruction (when
+              including XML as text). The resourse should be treated as UTF-8 if no other encoding
+              information is available.</p>
+            <p>When <codeph>parse="xml"</codeph>, standard XML parsing rules apply for the detection
+              of character encoding.</p>
+          </dd>
+        </dlentry>
+   </dl>
+      <p>It is considered an error to use <xmlelement>include</xmlelement> to reference DITA
+        content, and processors should issue an error message when they detect inclusion of DITA
+        content in this way. Authors should use <xmlatt>conref</xmlatt> or
+          <xmlatt>conkeyref</xmlatt> instead.</p>
+   <p>The content model for the element is <codeph>ANY</codeph>. Content will not be presented in
+        output unless the transclusion fails, in which case the contents of the tag may be used as
+        fallback content. The presence of <codeph>translate="yes"</codeph> on an
+          <xmlelement>include</xmlelement> element <i>does not</i> imply that the referenced
+        resource should be translated, only the inline fallback content.</p>
+   <p>The <xmlelement>include</xmlelement> element should generally be used via specialization, and
+    not used directly, similar to guidance on the use of the <xmlelement>data</xmlelement>
+    element.</p>
+   <p><xmlelement>include</xmlelement> will be allowed anywhere <xmlelement>xref</xmlelement> is
+    allowed.</p>
+   <p>The <xmlelement>coderef</xmlelement> element will be refactored to be a specialization of
+          <xmlelement>include</xmlelement>, with the following default attribute values:<ul
+          id="ul_f3r_fvz_ycb">
+          <li><codeph>parse="text"</codeph></li>
+          <li><codeph>format="text"</codeph></li>
+        </ul></p>
+   <p>The <xmlelement>svgref</xmlelement> element will be refactored to be a specialization of
+     <xmlelement>include</xmlelement>, with the following default attribute values:<ul
+     id="ul_jkp_kvz_ycb">
+     <li><codeph>parse="xml"</codeph></li>
+     <li><codeph>format="svg"</codeph></li>
+    </ul></p>
+   <p>The <xmlelement>mathmlref</xmlelement> element will be refactored to be a specialization of
+     <xmlelement>include</xmlelement>, with the following default attribute values:<ul
+     id="ul_wdm_nvz_ycb">
+     <li><codeph>parse="xml"</codeph></li>
+     <li><codeph>format="mathml"</codeph></li>
+    </ul></p>
+  </section>
+<section rev="2.0">
+<title>Backwards compatibility</title>
+<p>DITA 2.0 is the first DITA release that is open to changes affecting backwards compatibility. To
+help highlight any impact, does this proposal involve any of the following?</p>
+<dl>
+<dlentry>
+<dt>Was this change previously announced in an earlier version of DITA?</dt>
+<dd>No.</dd>
+</dlentry>
+<dlentry>
+<dt>Removing a document type that was shipped in DITA 1.3?</dt>
+<dd>No.</dd>
+</dlentry>
+<dlentry>
+<dt>Removing a domain that was shipped in DITA 1.3?</dt>
+<dd>No.</dd>
+</dlentry>
+<dlentry>
+<dt>Removing a domain from a document type shell was shipped in DITA 1.3?</dt>
+<dd>No.</dd>
+</dlentry>
+<dlentry>
+<dt>Removing or renaming an element that was shipped in DITA 1.3?</dt>
+<dd>No.</dd>
+</dlentry>
+<dlentry>
+<dt>Removing or renaming an attribute that was shipped in DITA 1.3?</dt>
+<dd>No.</dd>
+</dlentry>
+<dlentry>
+<dt>Changing the meaning of an element or attribute in a way that would disallow existing
+usage?</dt>
+<dd>No.</dd>
+</dlentry>
+<dlentry>
+<dt>Changing a content model by removing something that was previously allowed, or by requiring
+something that was not?</dt>
+<dd>No.</dd>
+</dlentry>
+<dlentry>
+<dt>Changing specialization ancestry?</dt>
+<dd>Yes, as described above.</dd>
+</dlentry>
+<dlentry>
+<dt>Removing or replacing a processing feature that was defined in DITA 1.3?</dt>
+<dd>No.</dd>
+</dlentry>
+<dlentry>
+<dt>Are element or attribute groups being renamed or shuffled?</dt>
+<dd>No.</dd>
+</dlentry>
+</dl>
+</section>
+<section rev="2.0">
+<title>Migration plan</title>
+   <p>Existing DITA content with <xmlelement>coderef</xmlelement>, <xmlelement>svgref</xmlelement>,
+    or <xmlelement>mathmlref</xmlelement> elements will not require any migration, as their markup
+    will not change.</p>
+   <p>DITA implementations that implement support for the <xmlelement>include</xmlelement> element
+    will not need to do any extra work to support the refactored inclusion elements from DITA 1.3;
+    correct processing for all three will happen with generic <xmlelement>include</xmlelement>
+    processing.</p>
+   <p>It's unlikely that there are specializations of the existing inclusion elements, but any that
+        do exist will need to be modified to use the new specialization hierarchy.</p>
+</section>
+  <section>
+   <title>Costs</title>
+   <p>This change will have the following impact on the specificaton:</p>
+   <ul id="ul_at3_xyz_ycb">
+    <li>A new language reference topic for the <xmlelement>include</xmlelement> element.</li>
+    <li>Likely a new topic in the architectural spec describing the <xmlelement>include</xmlelement>
+     element and its usage.</li>
+    <li>Minor updates to the <xmlelement>coderef</xmlelement>, <xmlelement>svgref</xmlelement>, and
+            <xmlelement>mathmlref</xmlelement> element topics in the language reference.</li>
+   </ul>
+   <p>DITA processors will need to add support for the <xmlelement>include</xmlelement> element.</p>
+   <p>CCMS systems will need to be able to index and manage relationships between objects formed
+        using <xmlelement>include</xmlelement> when <codeph>scope="local"</codeph>.</p>
+  </section>
+<section><title>Examples</title>
+   <p>For the most part, <xmlelement>include</xmlelement> will be used as a basis for
+    specialization. The following examples use it directly for purposes of illustration.</p>
+   <codeblock>&lt;!-- Inclusion of XML markup other than SVG or MathML -->
+&lt;fig>
+  &lt;title>JSP Tag Library Elements and Attributes&lt;/title>
+  &lt;foreign outputclass="tld">
+    &lt;include href="../src/main/webapp/WEB-INF/jsp-tag-library.tld"
+             parse="xml" format="tld"/>
+  &lt;/foreign>
+&lt;/fig>
+
+&lt;!-- Inclusion of README text into a DITA topic. -->
+&lt;shortdesc>
+  &lt;include href="../src/README.txt" parse="text" encoding="UTF-8"/>
+&lt;/shortdesc>
+
+&lt;!-- Vendor-specific handling for CSV tables -->
+&lt;fig>
+  &lt;title>Data Table&lt;/title>
+  &lt;include href="data.csv" parse="vnd-csv-to-simpletable"/>
+&lt;/fig>
+
+&lt;!-- Vendor-specific handling of relationa data as tables -->
+&lt;fig>
+  &lt;title>Data Table&lt;/title>
+  &lt;include href="vnd-db://connectionName/queryName?param1=v1&amp;param2=v2"
+           scope="external"
+           parse="vnd-query-to-simpletable"/>
+&lt;/fig></codeblock></section>
+</refbody>
+</reference><?Pub Caret -3?>
+<?Pub *0000003625?>
