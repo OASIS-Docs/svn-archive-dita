@@ -1,0 +1,190 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE reference PUBLIC "-//OASIS//DTD DITA Reference//EN"
+ "reference.dtd">
+<reference id="IssueNumber00" xml:lang="en-us">
+<title>DITA 2.0 proposed feature #29</title>
+ <shortdesc>The goal of the redesign is to remediate problems but avoid breaking backward
+  compatibility.</shortdesc>
+<refbody>
+<section>
+   <title><b>Modify bookmap design</b></title>
+   <p>
+    <dl>
+     <dlentry>
+      <dt>Proposal version</dt>
+      <dd>1.0</dd>
+     </dlentry>
+     <dlentry>
+      <dt>Completion date</dt>
+      <dd>TBD</dd>
+     </dlentry>
+     <dlentry>
+      <dt>Champion of the proposal</dt>
+      <dd><xref href="mailto:eric.sirois@ixiasoft.com" format="html" scope="external">Eric
+        Sirois</xref></dd>
+     </dlentry>
+     <dlentry>
+      <dt>Initial Suggestion</dt>
+      <dd><xref href="https://lists.oasis-open.org/archives/dita/201703/msg00019.html" format="html" scope="external"></xref></dd>
+     </dlentry>
+     <dlentry>
+      <dt>Links to minutes where this proposal was discussed at stage 1 and moved to stage 2</dt>
+      <dd><xref href="https://lists.oasis-open.org/archives/dita/201705/msg00091.html" format="html" scope="external"></xref></dd>
+     </dlentry>
+     <dlentry>
+      <dt>GitHub Issue</dt>
+      <dd><xref href="https://github.com/oasis-tcs/dita/issues/29" format="html" scope="external"></xref></dd>
+     </dlentry>
+    </dl>
+   </p>
+  </section>
+<section><title>Original requirement or use case</title><p>Overall the bookmap DTD has not been updated as part general DITA releases for a couple releases.
+    It is missing some convenient key features that were added as part of DITA 1.2 and 1.3. The
+    proposal will make it easier to make use of <xmlelement>ditavalref</xmlelement> at the root
+    level and make it easier to create and maintain  keydefs.</p></section>
+<section><title>Use cases</title><p><ol id="ol_vyj_wrx_vcb">
+     <li>A company wants to create a custom cover page for their PDF documents and they need more
+      metadata in the bookmap <p>The current version of DITA Bookmap does not support <xmlelement>ditavalref</xmlelement> at
+       the root level. The first instance where <xmlelement>keydefs</xmlelement> can be defined is in
+       &lt;frontmatter>.</p></li>
+     <li>A writer wants to create a keydefs for a map in a convenient location in the map.<p>The
+              current version of the DITA Bookmap does allow keydefs to be created, but you need to
+              do it inside one of the main top level elements. like
+                <xmlelement>frontmatter</xmlelement>. But it's not convenient because it's buried in
+              an unrelated element.</p></li>
+     <li>A writer wants to specify a ditaval used for the whole map via a
+              <xmlelement>ditavalref</xmlelement>.<p>The current version of the DITA Bookmap does
+              not allow <xmlelement>ditavalref</xmlelement> as an immediate child of
+                <xmlelement>bookmap</xmlelement>.  Creating them inside one of the children of
+                <xmlelement>bookmap</xmlelement>, then the <xmlelement>ditavalref</xmlelement> only
+              applies to the children of that element.</p></li>
+    </ol></p></section>
+  <section>
+   <title>Proposed solution</title>
+   <p>The purpose of the proposal is to add some enhancements to bookmap, with a minimal amount of
+    impact at the processing end of the pipeline but will make things a bit easier for the end user. <ul>
+     <li>Add <xmlelement>ditavalref</xmlelement> before <xmlelement>frontmatter</xmlelement></li>
+     <li>Create a placeholder or anchor element that will allow users to create specializations to
+      extend bookmap markup functionality</li>
+     <li>Create a domain specialization to group <xmlelement>keydefs</xmlelement> prior to
+       <xmlelement>frontmatter</xmlelement>.</li>
+    </ul></p>
+  </section>
+<section><title>Benefits</title><p>
+    <ul id="ul_hkq_t4x_vcb">
+     <li>Authors will benefit from the more intuitive use of keydefs.</li>
+     <li>Information architects/developers will benefit being able to add a specialization  for
+      custom processing of bookmaps.</li>
+     <li>Information architects will be able to use the same bookmap for multiple outputs using
+      different set of conditions</li>
+    </ul>
+   </p></section>
+<section><title>Technical requirements</title>
+   <p>This change is adding two elements, that already supported in DITA 1.3, to the root content
+        model of the bookmap DTD and as such, will have essentially no technical impact.</p><p>Provide a detailed description of how the solution will work. Be sure to include the following details:<dl>
+     <dlentry>
+      <dt>DTD and Schema modifications.</dt>
+      <dd>
+       <dl>
+        <dlentry>
+         <dt>New domain</dt>
+         <dd>
+          <ul id="ul_l21_yr2_wcb">
+           <li>Bookmap Keydefs <ul id="ul_g1y_yr2_wcb">
+             <li>Add a domain specializations that will allow the definition of a wrapper element to
+              define <xmlelement>keydefs</xmlelement> in a <xmlelement>bookmap</xmlelement> or other
+              strictly constrained publication maps. This domain is based on
+               <xmlelement>bookmapresources</xmlelement></li>
+            </ul></li>
+          </ul>
+         </dd>
+        </dlentry>
+        <dlentry>
+         <dt>New element</dt>
+         <dd>
+<ul>
+<li><xmlelement>bookmapresources</xmlelement><ul id="ul_eqn_4k5_5cb">
+             <li>This element is a placeholder that would allow specializations of
+                              <xmlelement>topicref</xmlelement> to be available in a bookmap.</li>
+             <li>The element is optional after the <xmlelement>bookmeta</xmlelement>.</li>
+            </ul></li>
+           <li><xmlelement>ditavalref</xmlelement><ul id="ul_ajt_pk5_5cb">
+             <li>This is an existing element that is available in the base
+                              <xmlelement>map</xmlelement>. We are simply making it available in the
+                            top level portion of <xmlelement>bookmap</xmlelement></li>
+             <li>The element is optional after the <xmlelement>bookmapresources</xmlelement> and
+              before <xmlelement>frontmatter</xmlelement>.</li>
+            </ul></li>
+           <li><xmlelement>bookmakers</xmlelement><ul id="ul_qxf_3s2_wcb">
+                          <li>This element will be used to define <xmlelement>keydefs</xmlelement>
+                            for <xmlelement>bookmap</xmlelement>.</li>
+                        </ul></li>
+</ul>
+</dd>
+        </dlentry>
+       </dl>
+      </dd>
+     </dlentry>
+     <dlentry>
+      <dt>Processing impact</dt>
+      <dd>
+       <p>None. <xmlelement>keydefs</xmlelement> and <xmlelement>ditavalref</xmlelement> are already
+                supported features of DITA 1.3.</p>
+      </dd>
+     </dlentry>
+    </dl><dl>
+     <dlentry>
+      <dt>Overall usability</dt>
+      <dd>Current DITA users, and current document type shells will be unaffected. Usability of
+       authoring will ultimately be improved due to better management of keydefs and use of
+       ditavalrefs in the bookmap.</dd>
+     </dlentry>
+    </dl></p></section>
+  <section>
+   <title>Costs</title>
+   <p>
+    <ul id="ul_t3p_5nf_wcb">
+     <li>The main bookmap files need to be updated with the addition of a new domain files to
+            support the solution for this proposal.</li>
+     <li>A new topic for documenting the domain and the placeholder element. As well as an update to
+            the bookmap topic.</li>
+     <li>Since we are adding elements that are already supported in DITA 1.3, there is no impact to
+            processors and XML tools.</li>
+    </ul>
+   </p>
+  </section>
+<section><title>Examples</title><p> Sample usage in a bookmap: <codeblock>&lt;?xml version="1.0" encoding="UTF-8"?>
+&lt;!DOCTYPE bookmap PUBLIC "-//OASIS//DTD DITA 2.0 BookMap//EN" "bookmap.dtd">
+&lt;bookmap>
+    &lt;booktitle>
+        &lt;mainbooktitle>Test&lt;/mainbooktitle>
+    &lt;/booktitle>
+    &lt;bookmapkeydefs>
+        &lt;keydef keys="test" href="test.dita">&lt;/keydef>
+    &lt;/bookmapkeydefs>
+    &lt;ditavalref href="test.ditaval"/>
+&lt;/bookmap></codeblock>
+    <codeblock/>
+   </p><p> Element definition in the bookmap DTD:
+    <codeblock>
+     <!--                    LONG NAME: Book Map                        -->
+     &lt;!ENTITY % bookmap.content
+     "((%title; | %booktitle;)?,
+     (%bookmeta;)?,
+     (%bookmapresources;)?,
+     (%ditavalref;)?,
+     (%frontmatter;)?,
+     (%chapter;)*,
+     (%part;)*,
+     ((%appendices;)? |
+     (%appendix;)*),
+     (%backmatter;)?,
+     (%reltable;)*)"
+     >
+    </codeblock></p>Element
+   override in the bookmap
+   shell:<codeblock>&lt;!ENTITY % bookmapresources  "%bookmapkeydefs-d-bookmapresources;
+ "></codeblock></section>
+</refbody>
+</reference><?Pub Caret -3?>
+<?Pub *0000003625?>
