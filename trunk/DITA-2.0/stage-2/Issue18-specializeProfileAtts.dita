@@ -1,0 +1,249 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE reference PUBLIC "-//OASIS//DTD DITA Reference//EN"
+ "reference.dtd">
+<reference id="IssueNumber00" xml:lang="en-us">
+<title>DITA 2.0 proposed feature #18: Make audience, platform, product, otherprops into
+specializations</title>
+<shortdesc>DITA 2.0 should refactor the existing profiling attributes – <xmlatt>audience</xmlatt>,
+<xmlatt>platform</xmlatt>, <xmlatt>product</xmlatt>, and <xmlatt>othermeta</xmlatt> – so that
+they’re defined in domains and specialized from <xmlatt>props</xmlatt>, as we did for
+<xmlatt>deliveryTarget</xmlatt> in 1.3.</shortdesc>
+<refbody>
+<section>
+<title>Date and version information</title>
+<dl>
+<dlentry>
+<dt>Date that this feature proposal was completed</dt>
+<dd>February 27 2018</dd>
+</dlentry>
+<dlentry>
+<dt>Champion of the proposal</dt>
+<dd>Robert D. Anderson</dd>
+</dlentry>
+<dlentry>
+<dt>Links to any previous versions of the proposal</dt>
+<dd>Original proposal from Chris Nitchie: <xref
+href="https://lists.oasis-open.org/archives/dita/201703/msg00033.html" format="html"
+scope="external"/></dd>
+</dlentry>
+<dlentry>
+<dt>Links to minutes where this proposal was discussed at stage 1 and moved to stage 2</dt>
+<dd><xref href="https://lists.oasis-open.org/archives/dita/201705/msg00015.html" format="html"
+scope="external"/></dd>
+</dlentry>
+<dlentry>
+<dt>Links to e-mail discussion that resulted in new versions of the proposal</dt>
+<dd>N/A</dd>
+</dlentry>
+<dlentry>
+<dt>Link to the GitHub issue</dt>
+<dd><xref href="https://github.com/oasis-tcs/dita/issues/18" format="html" scope="external"/></dd>
+</dlentry>
+</dl>
+</section>
+<section><title>Original requirement or use case</title><p>As discussed at the TC May 2, 2017, the goal is to clean up our architecture by making the
+original four filter attributes into specializations of <xmlatt>props</xmlatt>. They already
+function exactly the same way as <xmlatt>props</xmlatt> (including the fact that they allow the
+grouping syntax that is exactly equivalent to the generalized attribute syntax). However, they were
+defined as part of the core before we had specialized attributes, so for backwards compatibility
+they have remained in the core even though logically they must be treated exactly the same as any
+specialization of <xmlatt>props</xmlatt>.</p></section>
+<section><title>Use cases</title>
+<ol>
+<li>
+<p>To clean up the language and simplify processors. </p>
+<p>With DITA 1.0, the four attributes (<xmlatt>audience</xmlatt>, <xmlatt>platform</xmlatt>,
+<xmlatt>product</xmlatt>, and <xmlatt>otherprops</xmlatt>) were intended to be the only attributes
+available for filter / flag metadata processing. When attribute specialization was developed, a new
+base attribute called <xmlatt>props</xmlatt> was added, also for filtering / flagging. To fully
+support the specification around filtering and flagging, processors must now support:<ul>
+<li>The <xmlatt>props</xmlatt> attribute</li>
+<li>Any unrecognized attributes that are properly specialized from <xmlatt>props</xmlatt></li>
+<li>Generalized syntax within any of those attributes</li>
+<li>A general processor must do all of that, but then add in exceptions for the 4 original
+attributes that function <i>exactly the same</i> but are not actually declared as specialized
+attributes.</li>
+</ul></p>
+<p>With these four turned into specializations, any processor that supports <xmlatt>props</xmlatt> +
+specializations of <xmlatt>props</xmlatt> is complete.</p>
+</li>
+<li>
+<p>To allow proper specializations of <xmlatt>audience</xmlatt>, <xmlatt>platform</xmlatt>,
+<xmlatt>product</xmlatt>, and <xmlatt>otherprops</xmlatt>. Authors have at times requested the
+ability to specialize these attributes - that need is explicitly what led to the <xref
+href="http://docs.oasis-open.org/dita/dita/v1.3/errata01/os/complete/part1-base/archSpec/base/usage-of-conditional-processing-attributes.html"
+format="html" scope="external">grouping syntax</xref> added in DITA 1.3. However, because of the
+original DITA 1.0 design, these attributes could not be handled / specialized in the same way.
+Converting them to specializations of <xmlatt>props</xmlatt> will allow architects to create new
+attributes off of these four, such as defining <xmlatt>appserver</xmlatt> and
+<xmlatt>database</xmlatt> as specialized variants of <xmlatt>product</xmlatt>.</p>
+</li>
+</ol></section>
+<section rev="2.0">
+<title>New terminology</title>
+<p>N/A; any terminology needed for these already exists for specialized attributes.</p>
+</section>
+  <section>
+   <title>Proposed solution</title>
+<ol>
+<li>Create four new domain modules, one for each of <xmlatt>audience</xmlatt>,
+<xmlatt>platform</xmlatt>, <xmlatt>product</xmlatt>, and <xmlatt>otherprops</xmlatt>. Having these
+as four individual domains (rather than as one group) allows any architect to more easily remove any
+that do not apply – for example, keeping <xmlatt>audience</xmlatt> while removing the other
+three.</li>
+<li>Remove the existing definitions of these attributes. In OASIS grammars, these are defined as
+base attributes in the <parameterentity>filter-atts</parameterentity> group along with
+<xmlatt>props</xmlatt> and a placeholder for extensions of <xmlatt>props</xmlatt>. This is the only
+place the attributes are named in OASIS grammars (DTD: <filepath>commonElements.mod</filepath>; RNG:
+<filepath>commonElementsMod.rng</filepath>).</li>
+<li>Add the domain attributes into the shells of all OASIS-provided grammar files, and add them to
+the props-extension group. This will restore the attributes to any element that previously defined
+them.</li>
+</ol>
+  </section>
+<section>
+<title>Benefits</title>
+<dl>
+<dlentry>
+<dt>Who will benefit from this feature?</dt>
+<dd>
+<ul>
+<li>Processors can be simplified with one set of rules for all filtering / flagging</li>
+<li>Information architects gain the ability to remove any or all of these 4 without needing a
+constraint</li>
+<li>Information architects gain the ability to specialize directly from the existing attributes</li>
+<li>Maintainers of DITA specification can simplify language around these attributes and (more
+importantly) attribute grouping, which becomes an exact match for generalization syntax</li>
+</ul>
+</dd>
+</dlentry>
+<dlentry>
+<dt>How many people probably will make use of this feature?</dt>
+<dd>Realistically, few authors will see a change, as many architects will likely restore all four
+attributes into existing shells, but this is just a guess.</dd>
+</dlentry>
+<dlentry>
+<dt>How much of a positive impact is expected for the users who will make use of the feature?</dt>
+<dd>Minor impact but goes along with the overall goal of simplifying the language.</dd>
+</dlentry>
+</dl>
+</section>
+<section><title>Technical requirements</title>
+<dl>
+<dlentry>
+<dt>Adding new elements or attributes</dt>
+<dd>
+<dl>
+<dlentry>
+<dt>Adding a domain</dt>
+<dd>All existing shells will get these four new attribute extension domains, with zero overall
+change to content / attribute models. The domains will exactly match the pattern of the current
+<xmlatt>deliveryTarget</xmlatt> attribute, both in how the module is defined and in how it is
+integrated into shells.</dd>
+</dlentry>
+<dlentry>
+<dt>Adding an attribute</dt>
+<dd>The four domains will add a total of four attributes, but with no overall change to the language
+as a whole.</dd>
+</dlentry>
+</dl>
+</dd>
+</dlentry>
+<dlentry rev="2.0">
+<dt>Removing elements or attributes</dt>
+<dd>
+<dl>
+<dlentry>
+<dt>Removing an attribute</dt>
+<dd>The attribute definitions will be moved, which will technically remove the attributes from any
+shells that do not restore them. All DITA document types will be affected, and will need to update
+their shells as part of any migration to DITA 2.0.</dd>
+</dlentry>
+</dl>
+</dd>
+</dlentry>
+<dlentry>
+<dt>Processing impact</dt>
+<dd>N/A</dd>
+</dlentry>
+</dl>
+<dl>
+<dlentry>
+<dt>Overall usability</dt>
+<dd>No change to authors. Architects that maintain shells will need to go through the one-time
+process of adding these domains. </dd>
+</dlentry>
+</dl></section>
+<section rev="2.0">
+<title>Backwards compatibility</title>
+<dl>
+<dlentry>
+<dt>Was this change previously announced in an earlier version of DITA?</dt>
+<dd>It has been discussed in an unofficial capacity many times, but I'm not sure if it was
+officially announced.</dd>
+</dlentry>
+<dlentry>
+<dt>Removing or renaming an attribute that was shipped in DITA 1.3?</dt>
+<dd>The four attributes in question, from all elements.</dd>
+</dlentry>
+<dlentry>
+<dt>Are element or attribute groups being renamed or shuffled?</dt>
+<dd>This is closest in concept to the suggested change; the attributes are not going away, but
+moving them from the <parameterentity>filter-atts</parameterentity> group into their own domains
+will require updates to shells, but will have no impact on DITA documents.</dd>
+</dlentry>
+</dl>
+</section>
+<section rev="2.0">
+<title>Migration plan</title>
+<ul>
+<li>No documents will need to be migrated.</li>
+<li>Processors may optionally remove exceptions in any filter/flagging code that explicitly look for
+these attributes, but as long as the processors correctly support <xmlatt>props</xmlatt> and
+specializations, they will continue to work as designed.</li>
+<li>Document types that wish to retain all four attributes will need to add the four new domains
+into shells.</li>
+<li>Constraints that <i>remove</i> any of these attributes today will need to be updated; it may be
+possible to discard the constraint module and simply not include the relevant domain(s).</li>
+<li>Constraints that explicitly declare or restrict values on these attributes will need to be
+updated.</li>
+</ul>
+</section>
+  <section>
+   <title>Costs</title>
+   <p>Outline the impact (time and effort) of the feature on the following groups:<ul>
+     <li>Maintainers of the grammar files: very small cost of removing the attribute definitions,
+small cost of creating and integrating the domain modules based on the existing
+<xmlatt>deliveryTarget</xmlatt> pattern.</li>
+     <li>Editors of the DITA specification:<ul>
+       <li>No new topics required.</li>
+       <li>Definitions of these attributes will likely remain where they are, together in one topic
+with <xmlatt>deliveryTarget</xmlatt>, but need additional language to clarify that they are domain
+specializations. </li>
+<li>The topics about filtering and grouping syntax will need editing, and can be simplified to treat
+all of these attributes in the same way as <xmlatt>props</xmlatt>.</li>
+      </ul></li>
+     <li>Implementations: likely a low cost to remove extra support for these attributes, and allow
+them to use general support based on <xmlatt>props</xmlatt></li>
+     <li>DITA community-at-large: those only concerned with authoring should see no change. There
+will be a small cost associated with updating shells, but we can provide straightforward patterns
+that allow cut-and-paste updates. Costs for updating constraints are harder to determine, because we
+do not know how many exist or what they are doing, but should not be large.</li>
+<li>Producing migration instructions or tools:<ul>
+<li>Small cost for instructions on updating shells - basically, documenting the updates we make to
+our own shells.</li>
+<li>Small additional cost with (speculative) updates about impacts on constraint modules, with
+examples of how to update those we consider most likely to exist.</li>
+<li>No special white paper or publication is needed solely for this feature.</li>
+<li>Because grammar files can follow different patterns, cut-and-paste updates from the migration
+document are likely to be more reliable than a tool that updates DTD/XSD/RNG files.</li>
+</ul></li>
+    </ul></p>
+  </section>
+<section>
+<title>Examples</title>
+<p>N/A; content is exactly the same.</p>
+</section>
+</refbody>
+</reference><?Pub Caret -3?>
+<?Pub *0000003625?>
