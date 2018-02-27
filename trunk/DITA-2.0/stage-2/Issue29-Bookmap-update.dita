@@ -12,7 +12,7 @@
     <dl>
      <dlentry>
       <dt>Proposal version</dt>
-      <dd>1.0</dd>
+      <dd>1.1</dd>
      </dlentry>
      <dlentry>
       <dt>Completion date</dt>
@@ -153,7 +153,8 @@
     </ul>
    </p>
   </section>
-<section><title>Examples</title><p> Sample usage in a bookmap: <codeblock>&lt;?xml version="1.0" encoding="UTF-8"?>
+<section><title>Examples</title><p> Sample usage in a bookmap:
+        <codeblock>&lt;?xml version="1.0" encoding="UTF-8"?>
 &lt;!DOCTYPE bookmap PUBLIC "-//OASIS//DTD DITA 2.0 BookMap//EN" "bookmap.dtd">
 &lt;bookmap>
     &lt;booktitle>
@@ -163,10 +164,9 @@
         &lt;keydef keys="test" href="test.dita">&lt;/keydef>
     &lt;/bookmapkeydefs>
     &lt;ditavalref href="test.ditaval"/>
-&lt;/bookmap></codeblock>
-    <codeblock/>
-   </p><p> Element definition in the bookmap DTD:
-    <codeblock>
+&lt;/bookmap></codeblock></p><p>
+        Element definition in the bookmap DTD:
+        <codeblock>
      <!--                    LONG NAME: Book Map                        -->
      &lt;!ENTITY % bookmap.content
      "((%title; | %booktitle;)?,
@@ -181,10 +181,76 @@
      (%backmatter;)?,
      (%reltable;)*)"
      >
-    </codeblock></p>Element
-   override in the bookmap
-   shell:<codeblock>&lt;!ENTITY % bookmapresources  "%bookmapkeydefs-d-bookmapresources;
- "></codeblock></section>
+    
+    &lt;!ENTITY % bookmapresources.content
+                       "((%topicmeta;)?,
+                         (%anchor; |
+                          %data.elements.incl; |
+                          %navref; |
+                          %topicref;)*)"
+    >
+    &lt;!ENTITY % bookmapresources.attributes
+              "href
+                          CDATA
+                                    #IMPLIED
+               keyref
+                          CDATA
+                                    #IMPLIED
+               keys
+                          CDATA
+                                    #IMPLIED
+               query
+                          CDATA
+                                    #IMPLIED
+               copy-to
+                          CDATA
+                                    #IMPLIED
+               outputclass
+                          CDATA
+                                    #IMPLIED
+               %topicref-atts;
+               %univ-atts;"
+    >
+</codeblock></p>Element
+      override in the bookmap
+        shell:<codeblock>&lt;!ENTITY % bookmapresources  "%bookmapkeydefs-d-bookmapresources;
+ "></codeblock><p>Domain
+        definition:</p><codeblock>&lt;!ENTITY % bookmapkeydefs
+                       "bookmapkeydefs"                               >
+
+
+&lt;!-- ============================================================= -->
+&lt;!--                    ELEMENT DECLARATIONS                       -->
+&lt;!-- ============================================================= -->
+
+
+&lt;!ENTITY % bookmapkeydefs.content
+                       "(%keydef;)*"                         
+>
+
+&lt;!ENTITY % bookmapkeydefs.attributes
+              "outputclass
+                          CDATA
+                                    #IMPLIED
+               %topicref-atts;
+               %univ-atts;"
+>
+
+&lt;!ELEMENT  bookmapkeydefs %bookmapkeydefs.content;>
+&lt;!ATTLIST  bookmapkeydefs %bookmapkeydefs.attributes;>
+
+&lt;!ATTLIST  bookmapkeydefs %global-atts;  class CDATA "+ map/topicref bookmap/bookmapresources bookmapkeydefs-d/bookmapkeydefs ">
+</codeblock><p>Domain
+        entity definition:
+      </p><codeblock>
+    &lt;!ENTITY % bookmapkeydefs-d-bookmapresources
+    "bookmapkeydefs"
+    >
+        
+    &lt;!ENTITY bookmapkeydefs-d-att
+    "(map bookmapkeydefs-d)"
+    ></codeblock>
+    </section>
 </refbody>
 </reference><?Pub Caret -3?>
 <?Pub *0000003625?>
