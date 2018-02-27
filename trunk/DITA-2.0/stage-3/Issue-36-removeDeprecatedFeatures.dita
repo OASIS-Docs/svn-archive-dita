@@ -25,22 +25,37 @@
           </strow>
           <strow>
             <stentry>Stage 2 proposal submitted</stentry>
-            <stentry>1 February 2018</stentry>
+            <stentry>1 February 2018; updated on 19 Fenruary 2018 and 26 February 2018</stentry>
             <stentry>
               <ul>
                 <li>DITA: <xref
                     href="http://tools.oasis-open.org/version-control/browse/wsvn/dita/trunk/DITA-2.0/stage-2/Issue36-removeDeprecatedFeatures.dita"
                     format="xml" scope="external"/></li>
-                <li>HTML: <xref
-                    href="https://lists.oasis-open.org/archives/dita/201802/msg00006.html"
-                    format="html" scope="external"/></li>
+                <li>HTML: <ul>
+                    <li>01: <xref
+                        href="https://lists.oasis-open.org/archives/dita/201802/msg00006.html"
+                        format="html" scope="external"/></li>
+                    <li>02: <xref
+                        href="https://lists.oasis-open.org/archives/dita/201802/msg00059.html"
+                        format="html" scope="external"/></li>
+                    <li>03: <xref
+                        href="https://lists.oasis-open.org/archives/dita/201802/msg00077.html"
+                        format="html" scope="external"/></li>
+                  </ul></li>
               </ul>
             </stentry>
           </strow>
           <strow>
             <stentry>Stage 2 proposal discussed</stentry>
             <stentry/>
-            <stentry>Minutes of TC meeting: X</stentry>
+            <stentry>Minutes of TC meetings:<ul>
+                <li><xref href="https://lists.oasis-open.org/archives/dita/201802/msg00035.html"
+                    format="html" scope="external">06 February 2018</xref></li>
+                <li><xref href="https://lists.oasis-open.org/archives/dita/201802/msg00050.html"
+                    format="html" scope="external">13 February 2018</xref></li>
+                <li><xref href="https://lists.oasis-open.org/archives/dita/201802/msg00071.html"
+                    format="html" scope="external">20 February 2018</xref></li>
+              </ul></stentry>
           </strow>
           <strow>
             <stentry>Stage 2 proposal approved</stentry>
@@ -70,21 +85,39 @@
         <p>[List any proposals that are interrelated]</p>
       </section>
       <section>
-        <title>Modified Grammar files</title>
+        <title>Modified grammar files</title>
         <p>The following files must be modified:</p>
-        <ul>
-          <li><filepath>commonElements.mod</filepath></li>
-          <li><filepath>map.mod</filepath></li>
-          <li><filepath>mapGroup.mod</filepath></li>
-          <li><filepath>topic.mod</filepath></li>
-        </ul>
+        <dl>
+          <dlentry>
+            <dt>DTDs</dt>
+            <dd>
+              <ul>
+                <li><filepath>commonElements.mod</filepath></li>
+                <li><filepath>map.mod</filepath></li>
+                <li><filepath>mapGroup.mod</filepath></li>
+                <li><filepath>topic.mod</filepath></li>
+              </ul>
+            </dd>
+          </dlentry>
+          <dlentry>
+            <dt>RNG</dt>
+            <dd>
+              <ul>
+                <li><filepath>commonElementsMod.rng</filepath></li>
+                <li><filepath>mapMod.rng</filepath></li>
+                <li><filepath>mapGroupMod.rng</filepath></li>
+                <li><filepath>topicMod.rng</filepath></li>
+              </ul>
+            </dd>
+          </dlentry>
+        </dl>
         <p>In the content below, the following conventions are used:</p>
         <ul>
-          <li>Bold is used to indicate changes to existing code.</li>
+          <li>Bold is used to indicate code to be added.</li>
           <li>Line-through is used to indicate code to be removed.</li>
           <li>Ellipses indicate where code is snipped for brevity.</li>
         </ul>
-        <fig id="fig_h3x_qk4_scb">
+        <fig platform="dtd">
           <title>Removing <xmlelement>boolean</xmlelement></title>
           <p><filepath>commonElements.mod</filepath></p>
           <codeblock>&lt;!ENTITY % basic.ph
@@ -144,7 +177,99 @@
 ...<line-through>
 &lt;!ATTLIST  boolean      %global-atts;  class CDATA "- topic/boolean "    ></line-through></codeblock>
         </fig>
-        <fig id="fig_tyd_sk4_scb">
+        <fig platform="rng">
+          <title>Removing <xmlelement>boolean</xmlelement></title>
+          <p><filepath>commonElementsMod.rng</filepath></p>
+          <codeblock> &lt;div>
+    &lt;a:documentation>ELEMENT TYPE NAME PATTERNS&lt;/a:documentation>
+    ...
+    <line-through>&lt;define name="boolean">
+      &lt;ref name="boolean.element"/>
+    &lt;/define></line-through>
+    ...
+&lt;define name="basic.ph">
+        &lt;choice>
+          <line-through>&lt;ref name="boolean"/></line-through>
+          &lt;ref name="cite"/>
+          &lt;ref name="keyword"/>
+          &lt;ref name="ph"/>
+          &lt;ref name="q"/>
+          &lt;ref name="term"/>
+          &lt;ref name="text" dita:since="1.3"/>
+          &lt;ref name="tm"/>
+          &lt;ref name="xref"/>
+          &lt;ref name="state"/>
+        &lt;/choice>
+      &lt;/define>
+...
+&lt;define name="basic.ph.noxref.nocite" dita:since="1.3">
+        &lt;choice>
+          <line-through>&lt;ref name="boolean"/></line-through>
+          &lt;ref name="keyword"/>
+          &lt;ref name="ph"/>
+          &lt;ref name="q"/>
+          &lt;ref name="term"/>
+          &lt;ref name="text" dita:since="1.3"/>
+          &lt;ref name="tm"/>
+          &lt;ref name="state"/>
+        &lt;/choice>
+      &lt;/define>
+...
+&lt;define name="basic.ph.notm">
+        &lt;choice>
+          <line-through>&lt;ref name="boolean"/></line-through>
+          &lt;ref name="cite"/>
+          &lt;ref name="keyword"/>
+          &lt;ref name="ph"/>
+          &lt;ref name="q"/>
+          &lt;ref name="term"/>
+          &lt;ref name="text" dita:since="1.3"/>
+          &lt;ref name="xref"/>
+          &lt;ref name="state"/>
+        &lt;/choice>
+      &lt;/define>
+...<line-through>
+&lt;div>
+        &lt;a:documentation>LONG NAME: Boolean (deprecated)&lt;/a:documentation>
+        &lt;define name="boolean.content">
+          &lt;empty/>
+        &lt;/define>
+        &lt;define name="boolean.attributes">
+          &lt;attribute name="state">
+            &lt;choice>
+              &lt;value>no&lt;/value>
+              &lt;value>yes&lt;/value>
+              &lt;value>-dita-use-conref-target&lt;/value>
+            &lt;/choice>
+          &lt;/attribute>
+          &lt;ref name="univ-atts"/>
+          &lt;optional>
+            &lt;attribute name="outputclass"/>
+          &lt;/optional>
+        &lt;/define>
+        &lt;define name="boolean.element">
+          &lt;element name="boolean" dita:longName="Boolean  (deprecated)">
+            &lt;a:documentation>The &amp;lt;boolean> element is used to express one of two opposite values, such as yes or no, on or off, true or false, high or low, and so forth. The element itself is
+              empty; the value of the element is stored in its state attribute, and the semantic associated with the value is typically in a specialized name derived from this element. Category:
+              Specialization elements&lt;/a:documentation>
+            &lt;ref name="boolean.attlist"/>
+            &lt;ref name="boolean.content"/>
+          &lt;/element>
+        &lt;/define>
+        &lt;define name="boolean.attlist" combine="interleave">
+          &lt;ref name="boolean.attributes"/>
+        &lt;/define>
+
+      &lt;/div></line-through>
+...
+    <line-through>&lt;define name="boolean.attlist" combine="interleave">
+      &lt;ref name="global-atts"/>
+      &lt;optional>
+        &lt;attribute name="class" a:defaultValue="- topic/boolean "/>
+      &lt;/optional>
+    &lt;/define></line-through></codeblock>
+        </fig>
+        <fig platform="dtd">
           <title>Removing <xmlelement>indextermref</xmlelement></title>
           <p><filepath>commonElements.mod</filepath></p>
           <codeblock>&lt;!ENTITY % txt.incl
@@ -170,12 +295,60 @@
 ...<line-through>
 &lt;!ATTLIST  indextermref %global-atts;  class CDATA "- topic/indextermref "></line-through></codeblock>
         </fig>
-        <fig id="fig_p1z_n24_scb">
+        <fig platform="rng">
+          <title>Removing <xmlelement>indextermref</xmlelement></title>
+          <p><filepath>commonElementsMod.rng</filepath></p>
+          <codeblock> &lt;div>
+    &lt;a:documentation>ELEMENT TYPE NAME PATTERNS&lt;/a:documentation>
+    ...
+    <line-through>&lt;define name="indextermref">
+      &lt;ref name="indextermref.element"/>
+    &lt;/define></line-through>
+    ...
+&lt;define name="txt.incl">
+        &lt;a:documentation>Inclusions: defined sets that can be added into appropriate models&lt;/a:documentation>
+        &lt;choice>
+          &lt;ref name="draft-comment"/>
+          &lt;ref name="fn"/>
+          <line-through>&lt;ref name="indextermref"/></line-through>
+          &lt;ref name="indexterm"/>
+          &lt;ref name="required-cleanup"/>
+        &lt;/choice>
+      &lt;/define>
+...<line-through>
+&lt;div>
+        &lt;a:documentation>LONG NAME: Index term reference&lt;/a:documentation>
+        &lt;define name="indextermref.content">
+          &lt;empty/>
+        &lt;/define>
+        &lt;define name="indextermref.attributes">
+          &lt;attribute name="keyref"/>
+          &lt;ref name="univ-atts"/>
+        &lt;/define>
+        &lt;define name="indextermref.element">
+          &lt;element name="indextermref" dita:longName="Index term reference">
+            &lt;a:documentation>This element is not completely defined, and is reserved for future use. Category: Miscellaneous elements&lt;/a:documentation>
+            &lt;ref name="indextermref.attlist"/>
+            &lt;ref name="indextermref.content"/>
+          &lt;/element>
+        &lt;/define>
+        &lt;define name="indextermref.attlist" combine="interleave">
+          &lt;ref name="indextermref.attributes"/>
+        &lt;/define>
+&lt;/div></line-through>
+...
+    <line-through>&lt;define name="indextermref.attlist" combine="interleave">
+      &lt;ref name="global-atts"/>
+      &lt;optional>
+        &lt;attribute name="class" a:defaultValue="- topic/indextermref "/>
+      &lt;/optional>
+    &lt;/define></line-through></codeblock>
+        </fig>
+        <fig platform="dtd">
           <title>Removing <xmlatt>alt</xmlatt> and <xmlatt>longdescref</xmlatt> on
               <xmlelement>image</xmlelement></title>
-        </fig>
-        <p><filepath>commonElements.mod</filepath></p>
-        <codeblock>&lt;!ENTITY % image.attributes
+          <p><filepath>commonElements.mod</filepath></p>
+          <codeblock>&lt;!ENTITY % image.attributes
               "href
                           CDATA
                                     #IMPLIED
@@ -221,9 +394,87 @@
                           CDATA
                                     #IMPLIED"
 ></codeblock>
-        <fig id="fig_skf_5f4_scb">
+        </fig>
+        <fig platform="rng">
+          <title>Removing <xmlatt>alt</xmlatt> and <xmlatt>longdescref</xmlatt> on
+              <xmlelement>image</xmlelement></title>
+          <p><filepath>commonElementsMod.rng</filepath></p>
+          <codeblock platform="rng"> &lt;define name="image.attributes">
+          &lt;optional>
+            &lt;attribute name="href"/>
+          &lt;/optional>
+          &lt;optional>
+            &lt;attribute name="scope">
+              &lt;choice>
+                &lt;value>external&lt;/value>
+                &lt;value>local&lt;/value>
+                &lt;value>peer&lt;/value>
+                &lt;value>-dita-use-conref-target&lt;/value>
+              &lt;/choice>
+            &lt;/attribute>
+          &lt;/optional>
+          &lt;optional>
+            &lt;attribute name="keyref"/>
+          &lt;/optional>
+          <line-through>&lt;optional>
+            &lt;attribute name="alt"/>
+          &lt;/optional>
+          &lt;optional>
+            &lt;attribute name="longdescref"/>
+          &lt;/optional></line-through>
+          &lt;optional>
+            &lt;attribute name="height">
+              &lt;data type="NMTOKEN"/>
+            &lt;/attribute>
+          &lt;/optional>
+          &lt;optional>
+            &lt;attribute name="width">
+              &lt;data type="NMTOKEN"/>
+            &lt;/attribute>
+          &lt;/optional>
+          &lt;optional>
+            &lt;attribute name="align"/>
+          &lt;/optional>
+          &lt;optional>
+            &lt;attribute name="scale">
+              &lt;data type="NMTOKEN"/>
+            &lt;/attribute>
+          &lt;/optional>
+          &lt;optional>
+            &lt;attribute name="scalefit">
+              &lt;choice>
+                &lt;value>yes&lt;/value>
+                &lt;value>no&lt;/value>
+                &lt;value>-dita-use-conref-target&lt;/value>
+              &lt;/choice>
+            &lt;/attribute>
+          &lt;/optional>
+          &lt;optional>
+            &lt;attribute name="placement" a:defaultValue="inline">
+              &lt;choice>
+                &lt;value>break&lt;/value>
+                &lt;value>inline&lt;/value>
+                &lt;value>-dita-use-conref-target&lt;/value>
+              &lt;/choice>
+            &lt;/attribute>
+          &lt;/optional>
+          &lt;optional>
+            &lt;attribute name="format" dita:since="1.3 errata 02"/>
+          &lt;/optional>
+          &lt;ref name="univ-atts"/>
+          &lt;optional>
+            &lt;attribute name="outputclass"/>
+          &lt;/optional>
+        &lt;/define></codeblock>
+        </fig>
+        <fig>
+          <title>Removing <xmlatt>chunk</xmlatt>="to-navigation"</title>
+          <p>No changes are needed to the grammar files.</p>
+        </fig>
+        <fig>
           <title>Removing <xmlatt>collection-type</xmlatt>="tree" on
               <xmlelement>linkpool</xmlelement> and <xmlelement>linklist</xmlelement></title>
+          <p>The only changes required are to the DTDs.</p>
           <p><filepath>topic.mod</filepath></p>
           <codeblock>&lt;!ENTITY % linklist.attributes
               "collection-type
@@ -275,12 +526,11 @@
                                     #IMPLIED"
 ></codeblock>
         </fig>
-        <fig id="fig_tyh_tg4_scb">
+        <fig platform="dtd">
           <title>Removing <xmlatt>collection-type</xmlatt> on <xmlelement>reltable</xmlelement> and
               <xmlelement>relcolspec</xmlelement></title>
           <p><filepath>map.mod</filepath></p>
-          <p>Adding a new attribute group for use on <xmlelement>reltable</xmlelement> and
-              <xmlelement>relcolspec</xmlelement>:</p>
+          <p>Adding a new attribute group:</p>
           <codeblock>&lt;!ENTITY % topicref-atts-no-toc-no-keyscope-no-collection-type
               "type
                           CDATA
@@ -334,35 +584,140 @@
                           CDATA
                                     #IMPLIED"
 ></codeblock>
-        </fig>
-        <p><filepath>mapGroup.mod</filepath></p>
-        <p>Modifying declarations for <xmlelement>reltable</xmlelement> and
-            <xmlelement>relcolspec</xmlelement>; changes indicated in bold.</p>
-        <codeblock>&lt;!ENTITY % topichead.attributes
-              "navtitle
+          <p>Modifying declarations for <xmlelement>reltable</xmlelement> and
+              <xmlelement>relcolspec</xmlelement>:</p>
+          <codeblock>&lt;!ENTITY % reltable.attributes
+              "title
                           CDATA
                                     #IMPLIED
                outputclass
                           CDATA
                                     #IMPLIED
-               keys
-                          CDATA
-                                    #IMPLIED
-               copy-to
-                          CDATA
-                                    #IMPLIED
-               %<b>topicref-atts-no-toc-no-keyscope-no-collection-type</b>;
+               <line-through>%topicref-atts-no-toc-no-keyscope;</line-through>
+               <b>%topicref-atts-no-toc-no-keyscope-no-collection-type;</b>
                %univ-atts;"
 >
 ...
-&lt;!ENTITY % topicgroup.attributes
+&lt;!ENTITY % relcolspec.attributes
               "outputclass
                           CDATA
                                     #IMPLIED
-               %<b>topicref-atts-no-toc-no-keyscope-no-collection-type</b>;
+               <line-through>%topicref-atts-no-toc-no-keyscope;</line-through>
+               <b>%topicref-atts-no-toc-no-keyscope-no-collection-type;</b>
                %univ-atts;"
 ></codeblock>
-        <fig id="fig_jkv_5g4_scb">
+        </fig>
+        <fig platform="rng">
+          <title>Removing <xmlatt>collection-type</xmlatt> on <xmlelement>reltable</xmlelement> and
+              <xmlelement>relcolspec</xmlelement></title>
+          <p><filepath>mapMod.rng</filepath></p>
+          <p>Adding a new attribute group for use on <xmlelement>reltable</xmlelement> and
+              <xmlelement>relcolspec</xmlelement>:</p>
+          <codeblock>&lt;define name="topicref-atts-no-toc-no-keyscope-no-collection-type" dita:since="2.0">
+      &lt;optional>
+        &lt;attribute name="type"/>
+      &lt;/optional>
+      &lt;optional>
+        &lt;attribute name="cascade" dita:since="1.3"/>
+      &lt;/optional>
+      &lt;optional>        
+        &lt;attribute name="processing-role">
+          &lt;choice>
+            &lt;value>normal&lt;/value>
+            &lt;value>resource-only&lt;/value>
+            &lt;value>-dita-use-conref-target&lt;/value>
+          &lt;/choice>
+        &lt;/attribute>
+      &lt;/optional>
+      &lt;optional>
+        &lt;attribute name="scope">
+          &lt;choice>
+            &lt;value>external&lt;/value>
+            &lt;value>local&lt;/value>
+            &lt;value>peer&lt;/value>
+            &lt;value>-dita-use-conref-target&lt;/value>
+          &lt;/choice>
+        &lt;/attribute>
+      &lt;/optional>
+      &lt;optional>
+        &lt;attribute name="locktitle">
+          &lt;choice>
+            &lt;value>no&lt;/value>
+            &lt;value>yes&lt;/value>
+            &lt;value>-dita-use-conref-target&lt;/value>
+          &lt;/choice>
+        &lt;/attribute>
+      &lt;/optional>
+      &lt;optional>
+        &lt;attribute name="format"/>
+      &lt;/optional>
+      &lt;optional>
+        &lt;attribute name="linking">
+          &lt;choice>
+            &lt;value>none&lt;/value>
+            &lt;value>normal&lt;/value>
+            &lt;value>sourceonly&lt;/value>
+            &lt;value>targetonly&lt;/value>
+            &lt;value>-dita-use-conref-target&lt;/value>
+          &lt;/choice>
+        &lt;/attribute>
+      &lt;/optional>
+      &lt;optional>
+        &lt;attribute name="toc" a:defaultValue="no">
+          &lt;choice>
+            &lt;value>no&lt;/value>
+            &lt;value>-dita-use-conref-target&lt;/value>
+          &lt;/choice>
+        &lt;/attribute>
+      &lt;/optional>
+      &lt;optional>
+        &lt;attribute name="print">
+          &lt;choice>
+            &lt;value>no&lt;/value>
+            &lt;value>printonly&lt;/value>
+            &lt;value>yes&lt;/value>
+            &lt;value>-dita-use-conref-target&lt;/value>
+          &lt;/choice>
+        &lt;/attribute>
+      &lt;/optional>
+      &lt;optional>
+        &lt;attribute name="search">
+          &lt;choice>
+            &lt;value>no&lt;/value>
+            &lt;value>yes&lt;/value>
+            &lt;value>-dita-use-conref-target&lt;/value>
+          &lt;/choice>
+        &lt;/attribute>
+      &lt;/optional>
+      &lt;optional>
+        &lt;attribute name="chunk"/>
+      &lt;/optional>
+    &lt;/define></codeblock>
+          <p><filepath>mapMod.rng</filepath></p>
+          <p>Modifying declarations for <xmlelement>reltable</xmlelement> and
+              <xmlelement>relcolspec</xmlelement>; changes indicated in bold.</p>
+          <codeblock>&lt;define name="reltable.attributes">
+        &lt;optional>
+          &lt;attribute name="title"/>
+        &lt;/optional>
+        &lt;optional>
+          &lt;attribute name="outputclass"/>
+        &lt;/optional>
+        <line-through>&lt;ref name="topicref-atts-no-toc-no-keyscope"/></line-through>
+        <b>&lt;ref name="topicref-atts-no-toc-no-keyscope-no-collection-type"/></b>
+        &lt;ref name="univ-atts"/>
+      &lt;/define>
+...
+&lt;define name="relcolspec.attributes">
+        &lt;optional>
+          &lt;attribute name="outputclass"/>
+        &lt;/optional>
+        <line-through>&lt;ref name="topicref-atts-no-toc-no-keyscope"/></line-through>
+        <b>&lt;ref name="topicref-atts-no-toc-no-keyscope-no-collection-type"/></b>
+        &lt;ref name="univ-atts"/>
+      &lt;/define></codeblock>
+        </fig>
+        <fig platform="dtd">
           <title>Removing <xmlatt>keyref</xmlatt> on <xmlelement>navref</xmlelement>
           </title>
           <p><filepath>map.mod</filepath></p>
@@ -379,7 +734,24 @@
                                     #IMPLIED"
 ></codeblock>
         </fig>
-        <fig id="fig_ayx_5g4_scb">
+        <fig platform="rng">
+          <title>Removing <xmlatt>keyref</xmlatt> on <xmlelement>navref</xmlelement>
+          </title>
+          <p><filepath>mapMod.rng</filepath></p>
+          <codeblock>&lt;define name="navref.attributes">
+        &lt;ref name="univ-atts"/>
+        <line-through>&lt;optional>
+          &lt;attribute name="keyref"/>
+        &lt;/optional></line-through>
+        &lt;optional>
+          &lt;attribute name="mapref"/>
+        &lt;/optional>
+        &lt;optional>
+          &lt;attribute name="outputclass"/>
+        &lt;/optional>
+      &lt;/define></codeblock>
+        </fig>
+        <fig platform="dtd">
           <title>Removing <xmlatt>locktitle</xmlatt> on <xmlelement>topichead</xmlelement> and
               <xmlelement>topicgroup</xmlelement></title>
           <p><filepath>map.mod</filepath></p>
@@ -456,7 +828,8 @@
                copy-to
                           CDATA
                                     #IMPLIED
-               %topicref-atts-no-locktitle;
+               <line-through>%topicref-atts;</line-through>
+               <b>%topicref-atts-no-locktitle;</b>
                %univ-atts;"
 >
 ...
@@ -464,11 +837,131 @@
               "outputclass
                           CDATA
                                     #IMPLIED
-               %topicref-atts-no-locktitle;
+               <line-through>%topicref-atts;</line-through>
+               <b>%topicref-atts-no-locktitle;</b>
                %univ-atts;"
 ></codeblock>
         </fig>
-        <fig id="fig_oxy_5g4_scb">
+        <fig platform="rng">
+          <title>Removing <xmlatt>locktitle</xmlatt> on <xmlelement>topichead</xmlelement> and
+              <xmlelement>topicgroup</xmlelement></title>
+          <p><filepath>mapMod.rng</filepath></p>
+          <p>Add a new attribute entity</p>
+          <codeblock>&lt;define name="topicref-atts-no-locktitle">
+      &lt;optional>
+        &lt;attribute name="collection-type">
+          &lt;choice>
+            &lt;value>choice&lt;/value>
+            &lt;value>family&lt;/value>
+            &lt;value>sequence&lt;/value>
+            &lt;value>unordered&lt;/value>
+            &lt;value>-dita-use-conref-target&lt;/value>
+          &lt;/choice>
+        &lt;/attribute>
+      &lt;/optional>
+      &lt;optional>
+        &lt;attribute name="type"/>
+      &lt;/optional>
+      &lt;optional>
+        &lt;attribute name="cascade" dita:since="1.3"/>
+      &lt;/optional>
+      &lt;optional>
+        &lt;attribute name="processing-role">
+          &lt;choice>
+            &lt;value>normal&lt;/value>
+            &lt;value>resource-only&lt;/value>
+            &lt;value>-dita-use-conref-target&lt;/value>
+          &lt;/choice>
+        &lt;/attribute>
+      &lt;/optional>
+      &lt;optional>
+        &lt;attribute name="scope">
+          &lt;choice>
+            &lt;value>external&lt;/value>
+            &lt;value>local&lt;/value>
+            &lt;value>peer&lt;/value>
+            &lt;value>-dita-use-conref-target&lt;/value>
+          &lt;/choice>
+        &lt;/attribute>
+      &lt;/optional>
+      &lt;optional>
+        &lt;attribute name="format"/>
+      &lt;/optional>
+      &lt;optional>
+        &lt;attribute name="linking">
+          &lt;choice>
+            &lt;value>none&lt;/value>
+            &lt;value>normal&lt;/value>
+            &lt;value>sourceonly&lt;/value>
+            &lt;value>targetonly&lt;/value>
+            &lt;value>-dita-use-conref-target&lt;/value>
+          &lt;/choice>
+        &lt;/attribute>
+      &lt;/optional>
+      &lt;optional>
+        &lt;attribute name="toc">
+          &lt;choice>
+            &lt;value>no&lt;/value>
+            &lt;value>yes&lt;/value>
+            &lt;value>-dita-use-conref-target&lt;/value>
+          &lt;/choice>
+        &lt;/attribute>
+      &lt;/optional>
+      &lt;optional>
+        &lt;attribute name="print">
+          &lt;choice>
+            &lt;value>no&lt;/value>
+            &lt;value>printonly&lt;/value>
+            &lt;value>yes&lt;/value>
+            &lt;value>-dita-use-conref-target&lt;/value>
+          &lt;/choice>
+        &lt;/attribute>
+      &lt;/optional>
+      &lt;optional>
+        &lt;attribute name="search">
+          &lt;choice>
+            &lt;value>no&lt;/value>
+            &lt;value>yes&lt;/value>
+            &lt;value>-dita-use-conref-target&lt;/value>
+          &lt;/choice>
+        &lt;/attribute>
+      &lt;/optional>
+      &lt;optional>
+        &lt;attribute name="chunk"/>
+      &lt;/optional>
+      &lt;optional>
+        &lt;attribute name="keyscope" dita:since="1.3"/>
+      &lt;/optional>
+    &lt;/define></codeblock>
+          <p><filepath>mapGroupDomain.rng</filepath></p>
+          <codeblock>&lt;define name="topichead.attributes">
+        &lt;optional>
+          &lt;attribute name="navtitle"/>
+        &lt;/optional>
+        &lt;optional>
+          &lt;attribute name="outputclass"/>
+        &lt;/optional>
+        &lt;optional>
+          &lt;attribute name="keys"/>
+        &lt;/optional>
+        &lt;optional>
+          &lt;attribute name="copy-to"/>
+        &lt;/optional>
+        <line-through>&lt;ref name="topicref-atts"/></line-through>
+        <b>&lt;ref name=""topicref-atts-no-locktitle"></b>
+        &lt;ref name="univ-atts"/>
+      &lt;/define>
+...
+&lt;define name="topicgroup.attributes">
+        &lt;optional>
+          &lt;attribute name="outputclass"/>
+        &lt;/optional>
+        <line-through>&lt;ref name="topicref-atts"/></line-through>
+        <b>&lt;ref name=""topicref-atts-no-locktitle"></b>
+        &lt;ref name="univ-atts"/>
+      &lt;/define></codeblock>
+        </fig>
+        <fig platform="dtd">
           <title>Removing <xmlatt>navtitle</xmlatt></title>
           <p><filepath>map.mod</filepath></p>
           <codeblock>&lt;!ENTITY % topicref.attributes
@@ -497,257 +990,76 @@
                %univ-atts;"
 ></codeblock>
         </fig>
-        <fig id="fig_atz_5g4_scb">
+        <fig platform="rng">
+          <title>Removing <xmlatt>navtitle</xmlatt></title>
+          <p platform="rng"><filepath>mapMod.rng</filepath></p>
+          <codeblock platform="rng">&lt;define name="topicref.attributes">
+        <line-through>&lt;optional>
+          &lt;attribute name="navtitle"/>
+        &lt;/optional></line-through>
+        &lt;optional>
+          &lt;attribute name="href"/>
+        &lt;/optional>
+        &lt;optional>
+          &lt;attribute name="keyref"/>
+        &lt;/optional>
+        &lt;optional>
+          &lt;attribute name="keys"/>
+        &lt;/optional>
+        &lt;optional>
+          &lt;attribute name="query"/>
+        &lt;/optional>
+        &lt;optional>
+          &lt;attribute name="copy-to"/>
+        &lt;/optional>
+        &lt;optional>
+          &lt;attribute name="outputclass"/>
+        &lt;/optional>
+        &lt;ref name="topicref-atts"/>
+        &lt;ref name="univ-atts"/>
+      &lt;/define></codeblock>
+        </fig>
+        <fig platform="dtd">
           <title>Removing <xmlatt>print</xmlatt></title>
           <p><filepath>map.mod</filepath></p>
-          <codeblock>&lt;!ENTITY % topicref-atts
-              "collection-type
-                          (choice |
-                           family |
-                           sequence |
-                           unordered |
-                           -dita-use-conref-target)
-                                    #IMPLIED
-               type
-                          CDATA
-                                    #IMPLIED
-               cascade
-                          CDATA
-                                    #IMPLIED
-               processing-role
-                          (normal |
-                           resource-only |
-                           -dita-use-conref-target)
-                                    #IMPLIED
-               scope
-                          (external |
-                           local |
-                           peer |
-                           -dita-use-conref-target)
-                                    #IMPLIED
-               locktitle
-                          (no |
-                           yes |
-                           -dita-use-conref-target)
-                                    #IMPLIED
-               format
-                          CDATA
-                                    #IMPLIED
-               linking
-                          (none |
-                           normal |
-                           sourceonly |
-                           targetonly |
-                           -dita-use-conref-target)
-                                    #IMPLIED
-               toc
-                          (no |
-                           yes |
-                           -dita-use-conref-target)
-                                    #IMPLIED
-               <line-through>print
+          <p>Remove the following code:</p>
+          <codeblock>print
                           (no |
                            printonly |
                            yes |
                            -dita-use-conref-target)
-                                    #IMPLIED</line-through>
-               search
-                          (no |
-                           yes |
-                           -dita-use-conref-target)
-                                    #IMPLIED
-               chunk
-                          CDATA
-                                    #IMPLIED
-               keyscope
-                          CDATA
-                                    #IMPLIED"
->
-&lt;!ENTITY % topicref-atts-no-toc
-              "collection-type
-                          (choice |
-                           family |
-                           sequence |
-                           unordered |
-                           -dita-use-conref-target)
-                                    #IMPLIED
-               type
-                          CDATA
-                                    #IMPLIED
-               cascade
-                          CDATA
-                                    #IMPLIED
-               processing-role
-                          (normal |
-                           resource-only |
-                           -dita-use-conref-target)
-                                    'resource-only'
-               scope
-                          (external |
-                           local |
-                           peer |
-                           -dita-use-conref-target)
-                                    #IMPLIED
-               locktitle
-                          (no |
-                           yes |
-                           -dita-use-conref-target)
-                                    #IMPLIED
-               format
-                          CDATA
-                                    #IMPLIED
-               linking
-                          (none |
-                           normal |
-                           sourceonly |
-                           targetonly |
-                           -dita-use-conref-target)
-                                    #IMPLIED
-               toc
-                          (no |
-                           yes |
-                           -dita-use-conref-target)
-                                    'no'
-               <line-through>print
-                          (no |
-                           printonly |
-                           yes |
-                           -dita-use-conref-target)
-                                    #IMPLIED</line-through>
-               search
-                          (no |
-                           yes |
-                           -dita-use-conref-target)
-                                    #IMPLIED
-               chunk
-                          CDATA
-                                    #IMPLIED
-               keyscope
-                          CDATA
-                                    #IMPLIED"
->
-&lt;!ENTITY % topicref-atts-no-toc-no-keyscope
-              "collection-type
-                          (choice |
-                           family |
-                           sequence |
-                           unordered |
-                           -dita-use-conref-target)
-                                    #IMPLIED
-               type
-                          CDATA
-                                    #IMPLIED
-               cascade
-                          CDATA
-                                    #IMPLIED
-               processing-role
-                          (normal |
-                           resource-only |
-                           -dita-use-conref-target)
-                                    #IMPLIED
-               scope
-                          (external |
-                           local |
-                           peer |
-                           -dita-use-conref-target)
-                                    #IMPLIED
-               locktitle
-                          (no |
-                           yes |
-                           -dita-use-conref-target)
-                                    #IMPLIED
-               format
-                          CDATA
-                                    #IMPLIED
-               linking
-                          (none |
-                           normal |
-                           sourceonly |
-                           targetonly |
-                           -dita-use-conref-target)
-                                    #IMPLIED
-               toc
-                          (no |
-                           yes |
-                           -dita-use-conref-target)
-                                    'no'
-               <line-through>print
-                          (no |
-                           printonly |
-                           yes |
-                           -dita-use-conref-target)
-                                    #IMPLIED</line-through>
-               search
-                          (no |
-                           yes |
-                           -dita-use-conref-target)
-                                    #IMPLIED
-               chunk
-                          CDATA
-                                    #IMPLIED"
->
-&lt;!ENTITY % topicref-atts-without-format
-              "collection-type
-                          (choice |
-                           family |
-                           sequence |
-                           unordered |
-                           -dita-use-conref-target)
-                                    #IMPLIED
-               type
-                          CDATA
-                                    #IMPLIED
-               cascade
-                          CDATA
-                                    #IMPLIED
-               processing-role
-                          (normal |
-                           resource-only |
-                           -dita-use-conref-target)
-                                    #IMPLIED
-               scope
-                          (external |
-                           local |
-                           peer |
-                           -dita-use-conref-target)
-                                    #IMPLIED
-               locktitle
-                          (no |
-                           yes |
-                           -dita-use-conref-target)
-                                    #IMPLIED
-               linking
-                          (none |
-                           normal |
-                           sourceonly |
-                           targetonly |
-                           -dita-use-conref-target)
-                                    #IMPLIED
-               toc
-                          (no |
-                           yes |
-                           -dita-use-conref-target)
-                                    #IMPLIED
-               <line-through>print
-                          (no |
-                           printonly |
-                           yes |
-                           -dita-use-conref-target)
-                                    #IMPLIED</line-through>
-               search
-                          (no |
-                           yes |
-                           -dita-use-conref-target)
-                                    #IMPLIED
-               chunk
-                          CDATA
-                                    #IMPLIED
-               keyscope
-                          CDATA
-                                    #IMPLIED"
-></codeblock>
+                                    #IMPLIED</codeblock>
+          <p>From the following entities:</p>
+          <ul>
+            <li><parameterentity>topicref-atts</parameterentity></li>
+            <li><parameterentity>topicref-atts-no-toc</parameterentity></li>
+            <li><parameterentity>topicref-atts-no-toc-no-keyscope</parameterentity></li>
+            <li><parameterentity>topicref-atts-without-format</parameterentity></li>
+          </ul>
         </fig>
-        <fig id="fig_xq1_vg4_scb">
+        <fig platform="rng">
+          <title>Removing <xmlatt>print</xmlatt></title>
+          <p><filepath>mapMod.rng</filepath></p>
+          <p>Remove the following code:</p>
+          <codeblock>optional>
+        &lt;attribute name="print">
+          &lt;choice>
+            &lt;value>no&lt;/value>
+            &lt;value>printonly&lt;/value>
+            &lt;value>yes&lt;/value>
+            &lt;value>-dita-use-conref-target&lt;/value>
+          &lt;/choice>
+        &lt;/attribute>
+      &lt;/optional></codeblock>
+          <p>From the following entities:</p>
+          <ul id="ul_wfc_h44_zcb">
+            <li><parameterentity>topicref-atts</parameterentity></li>
+            <li><parameterentity>topicref-atts-no-toc</parameterentity></li>
+            <li><parameterentity>topicref-atts-no-toc-no-keyscope</parameterentity></li>
+            <li><parameterentity>topicref-atts-without-format</parameterentity></li>
+          </ul>
+        </fig>
+        <fig platform="dtd">
           <title>Removing <xmlatt>query</xmlatt></title>
           <p><filepath>map.mod</filepath></p>
           <codeblock>&lt;!ENTITY % topicref.attributes
@@ -775,425 +1087,21 @@
                %topicref-atts;
                %univ-atts;"
 ></codeblock>
-          <p><filepath>mapGroup.mod</filepath></p>
-          <codeblock>&lt;!ENTITY % anchorref.attributes
-              "navtitle
+          <p platform="dtd"><filepath>mapGroup.mod</filepath></p>
+          <p>Remove the following code:</p>
+          <codeblock>query
                           CDATA
-                                    #IMPLIED
-               href
-                          CDATA
-                                    #IMPLIED
-               keyref
-                          CDATA
-                                    #IMPLIED
-               keys
-                          CDATA
-                                    #IMPLIED
-               keyscope
-                          CDATA
-                                    #IMPLIED
-               query
-                          CDATA
-                                    #IMPLIED
-               copy-to
-                          CDATA
-                                    #IMPLIED
-               outputclass
-                          CDATA
-                                    #IMPLIED
-               collection-type
-                          (choice |
-                           family |
-                           sequence |
-                           unordered |
-                           -dita-use-conref-target)
-                                    #IMPLIED
-               processing-role
-                          (normal |
-                           resource-only |
-                           -dita-use-conref-target)
-                                    #IMPLIED
-               type
-                          CDATA
-                                    'anchor'
-               cascade
-                          CDATA
-                                    #IMPLIED
-               scope
-                          (external |
-                           local |
-                           peer |
-                           -dita-use-conref-target)
-                                    #IMPLIED
-               locktitle
-                          (no |
-                           yes |
-                           -dita-use-conref-target)
-                                    #IMPLIED
-               format
-                          CDATA
-                                    'ditamap'
-               linking
-                          (none |
-                           normal |
-                           sourceonly |
-                           targetonly |
-                           -dita-use-conref-target)
-                                    #IMPLIED
-               toc
-                          (no |
-                           yes |
-                           -dita-use-conref-target)
-                                    #IMPLIED
-               print
-                          (no |
-                           printonly |
-                           yes |
-                           -dita-use-conref-target)
-                                    #IMPLIED
-               search
-                          (no |
-                           yes |
-                           -dita-use-conref-target)
-                                    #IMPLIED
-               chunk
-                          CDATA
-                                    #IMPLIED
-               %univ-atts;"
->
-&lt;!ELEMENT  anchorref %anchorref.content;>
-&lt;!ATTLIST  anchorref %anchorref.attributes;>
-
-
-&lt;!--                    LONG NAME: Map reference                   -->
-&lt;!ENTITY % mapref.content
-                       "((%topicmeta;)?,
-                         (%data.elements.incl;)*)"
->
-&lt;!ENTITY % mapref.attributes
-              "navtitle
-                          CDATA
-                                    #IMPLIED
-               href
-                          CDATA
-                                    #IMPLIED
-               keyref
-                          CDATA
-                                    #IMPLIED
-               keys
-                          CDATA
-                                    #IMPLIED
-               <line-through>query
-                          CDATA
-                                    #IMPLIED</line-through>
-               copy-to
-                          CDATA
-                                    #IMPLIED
-               outputclass
-                          CDATA
-                                    #IMPLIED
-               format
-                          CDATA
-                                    'ditamap'
-               %topicref-atts-without-format;
-               %univ-atts;"
->
-&lt;!ELEMENT  mapref %mapref.content;>
-&lt;!ATTLIST  mapref %mapref.attributes;>
-
-
-&lt;!--                    LONG NAME: Topicset                        -->
-&lt;!ENTITY % topicset.content
-                       "((%topicmeta;)?,
-                         (%anchor; |
-                          %data.elements.incl; |
-                          %navref; |
-                          %topicref;)*)"
->
-&lt;!ENTITY % topicset.attributes
-              "navtitle
-                          CDATA
-                                    #IMPLIED
-               href
-                          CDATA
-                                    #IMPLIED
-               keyref
-                          CDATA
-                                    #IMPLIED
-               keys
-                          CDATA
-                                    #IMPLIED
-               keyscope
-                          CDATA
-                                    #IMPLIED
-               <line-through>query
-                          CDATA
-                                    #IMPLIED</line-through>
-               copy-to
-                          CDATA
-                                    #IMPLIED
-               outputclass
-                          CDATA
-                                    #IMPLIED
-               collection-type
-                          (choice |
-                           family |
-                           sequence |
-                           unordered |
-                           -dita-use-conref-target)
-                                    #IMPLIED
-               processing-role
-                          (normal |
-                           resource-only |
-                           -dita-use-conref-target)
-                                    #IMPLIED
-               type
-                          CDATA
-                                    #IMPLIED
-               cascade
-                          CDATA
-                                    #IMPLIED
-               scope
-                          (external |
-                           local |
-                           peer |
-                           -dita-use-conref-target)
-                                    #IMPLIED
-               locktitle
-                          (no |
-                           yes |
-                           -dita-use-conref-target)
-                                    #IMPLIED
-               format
-                          CDATA
-                                    #IMPLIED
-               linking
-                          (none |
-                           normal |
-                           sourceonly |
-                           targetonly |
-                           -dita-use-conref-target)
-                                    #IMPLIED
-               toc
-                          (no |
-                           yes |
-                           -dita-use-conref-target)
-                                    #IMPLIED
-               print
-                          (no |
-                           printonly |
-                           yes |
-                           -dita-use-conref-target)
-                                    #IMPLIED
-               search
-                          (no |
-                           yes |
-                           -dita-use-conref-target)
-                                    #IMPLIED
-               chunk
-                          CDATA
-                                    #IMPLIED
-               id
-                          NMTOKEN
-                                    #REQUIRED
-               %conref-atts;
-               %select-atts;
-               %localization-atts;"
->
-&lt;!ELEMENT  topicset %topicset.content;>
-&lt;!ATTLIST  topicset %topicset.attributes;>
-
-
-&lt;!--                    LONG NAME: Topicsetref                     -->
-&lt;!ENTITY % topicsetref.content
-                       "((%topicmeta;)?,
-                         (%data.elements.incl; |
-                          %topicref;)*)"
->
-&lt;!ENTITY % topicsetref.attributes
-              "navtitle
-                          CDATA
-                                    #IMPLIED
-               href
-                          CDATA
-                                    #IMPLIED
-               keyref
-                          CDATA
-                                    #IMPLIED
-               keys
-                          CDATA
-                                    #IMPLIED
-               keyscope
-                          CDATA
-                                    #IMPLIED
-               <line-through>query
-                          CDATA
-                                    #IMPLIED</line-through>
-               copy-to
-                          CDATA
-                                    #IMPLIED
-               outputclass
-                          CDATA
-                                    #IMPLIED
-               collection-type
-                          (choice |
-                           family |
-                           sequence |
-                           unordered |
-                           -dita-use-conref-target)
-                                    #IMPLIED
-               processing-role
-                          (normal |
-                           resource-only |
-                           -dita-use-conref-target)
-                                    #IMPLIED
-               type
-                          CDATA
-                                    'topicset'
-               cascade
-                          CDATA
-                                    #IMPLIED
-               scope
-                          (external |
-                           local |
-                           peer |
-                           -dita-use-conref-target)
-                                    #IMPLIED
-               locktitle
-                          (no |
-                           yes |
-                           -dita-use-conref-target)
-                                    #IMPLIED
-               format
-                          CDATA
-                                    'ditamap'
-               linking
-                          (none |
-                           normal |
-                           sourceonly |
-                           targetonly |
-                           -dita-use-conref-target)
-                                    #IMPLIED
-               toc
-                          (no |
-                           yes |
-                           -dita-use-conref-target)
-                                    #IMPLIED
-               print
-                          (no |
-                           printonly |
-                           yes |
-                           -dita-use-conref-target)
-                                    #IMPLIED
-               search
-                          (no |
-                           yes |
-                           -dita-use-conref-target)
-                                    #IMPLIED
-               chunk
-                          CDATA
-                                    #IMPLIED
-               %univ-atts;"
->
-&lt;!ELEMENT  topicsetref %topicsetref.content;>
-&lt;!ATTLIST  topicsetref %topicsetref.attributes;>
-
-
-&lt;!--                    LONG NAME: Keydef                          -->
-&lt;!ENTITY % keydef.content
-                       "((%topicmeta;)?,
-                         (%anchor; |
-                          %data.elements.incl; |
-                          %navref; |
-                          %topicref;)*)"
->
-&lt;!ENTITY % keydef.attributes
-              "navtitle
-                          CDATA
-                                    #IMPLIED
-               href
-                          CDATA
-                                    #IMPLIED
-               keyref
-                          CDATA
-                                    #IMPLIED
-               keys
-                          CDATA
-                                    #REQUIRED
-               keyscope
-                          CDATA
-                                    #IMPLIED
-               <line-through>query
-                          CDATA
-                                    #IMPLIED</line-through>
-               copy-to
-                          CDATA
-                                    #IMPLIED
-               outputclass
-                          CDATA
-                                    #IMPLIED
-               collection-type
-                          (choice |
-                           family |
-                           sequence |
-                           unordered |
-                           -dita-use-conref-target)
-                                    #IMPLIED
-               processing-role
-                          (normal |
-                           resource-only |
-                           -dita-use-conref-target)
-                                    'resource-only'
-               type
-                          CDATA
-                                    #IMPLIED
-               cascade
-                          CDATA
-                                    #IMPLIED
-               scope
-                          (external |
-                           local |
-                           peer |
-                           -dita-use-conref-target)
-                                    #IMPLIED
-               locktitle
-                          (no |
-                           yes |
-                           -dita-use-conref-target)
-                                    #IMPLIED
-               format
-                          CDATA
-                                    #IMPLIED
-               linking
-                          (none |
-                           normal |
-                           sourceonly |
-                           targetonly |
-                           -dita-use-conref-target)
-                                    #IMPLIED
-               toc
-                          (no |
-                           yes |
-                           -dita-use-conref-target)
-                                    #IMPLIED
-               print
-                          (no |
-                           printonly |
-                           yes |
-                           -dita-use-conref-target)
-                                    #IMPLIED
-               search
-                          (no |
-                           yes |
-                           -dita-use-conref-target)
-                                    #IMPLIED
-               chunk
-                          CDATA
-                                    #IMPLIED
-               %univ-atts;"
-></codeblock>
-          <p><filepath>topic.mod</filepath></p>
-          <codeblock>&lt;!ENTITY % link.attributes
+                                    #IMPLIED</codeblock>
+          <p>From the following entities:</p>
+          <ul>
+            <li><parameterentity>anchorref.attributes</parameterentity></li>
+            <li><parameterentity>mapref.attributes</parameterentity></li>
+            <li><parameterentity>topicset.attributes</parameterentity></li>
+            <li><parameterentity>topicsetref.attributes</parameterentity></li>
+            <li><parameterentity>keydef.attributes</parameterentity></li>
+          </ul>
+          <p platform="dtd"><filepath>topic.mod</filepath></p>
+          <codeblock platform="dtd">&lt;!ENTITY % link.attributes
               "href
                           CDATA
                                     #IMPLIED
@@ -1210,7 +1118,569 @@
                                     #IMPLIED"
 ></codeblock>
         </fig>
-        <fig id="fig_jfx_gj4_scb">
+        <fig platform="rng">
+          <title>Removing <xmlatt>query</xmlatt></title>
+          <p><filepath>mapMod.rng</filepath></p>
+          <p>Remove the following code:</p>
+          <codeblock>&lt;optional>
+          &lt;attribute name="query"/>
+        &lt;/optional></codeblock>
+          <p>From the following entities:</p>
+          <ul>
+            <li><parameterentity>anchorref.attributes</parameterentity></li>
+            <li><parameterentity>mapref.attributes</parameterentity></li>
+            <li><parameterentity>topicset.attributes</parameterentity></li>
+            <li><parameterentity>topicsetref.attributes</parameterentity></li>
+            <li><parameterentity>keydef.attributes</parameterentity></li>
+          </ul>
+          <codeblock>&lt;define name="topicref.attributes">
+        &lt;optional>
+          &lt;attribute name="navtitle"/>
+        &lt;/optional>
+        &lt;optional>
+          &lt;attribute name="href"/>
+        &lt;/optional>
+        &lt;optional>
+          &lt;attribute name="keyref"/>
+        &lt;/optional>
+        &lt;optional>
+          &lt;attribute name="keys"/>
+        &lt;/optional>
+        <line-through>&lt;optional>
+          &lt;attribute name="query"/>
+        &lt;/optional></line-through>
+        &lt;optional>
+          &lt;attribute name="copy-to"/>
+        &lt;/optional>
+        &lt;optional>
+          &lt;attribute name="outputclass"/>
+        &lt;/optional>
+        &lt;ref name="topicref-atts"/>
+        &lt;ref name="univ-atts"/>
+      &lt;/define></codeblock>
+          <p><filepath>mapGroupDomain.rng</filepath></p>
+          <codeblock>&lt;define name="anchorref.attributes">
+        &lt;optional>
+          &lt;attribute name="navtitle"/>
+        &lt;/optional>
+        &lt;optional>
+          &lt;attribute name="href"/>
+        &lt;/optional>
+        &lt;optional>
+          &lt;attribute name="keyref"/>
+        &lt;/optional>
+        &lt;optional>
+          &lt;attribute name="keys"/>
+        &lt;/optional>
+        &lt;optional>
+          &lt;attribute name="keyscope" dita:since="1.3"/>
+        &lt;/optional>
+        <line-through>&lt;optional>
+          &lt;attribute name="query"/>
+        &lt;/optional></line-through>
+        &lt;optional>
+          &lt;attribute name="copy-to"/>
+        &lt;/optional>
+        &lt;optional>
+          &lt;attribute name="outputclass"/>
+        &lt;/optional>
+        &lt;optional>
+          &lt;attribute name="collection-type">
+            &lt;choice>
+              &lt;value>choice&lt;/value>
+              &lt;value>family&lt;/value>
+              &lt;value>sequence&lt;/value>
+              &lt;value>unordered&lt;/value>
+              &lt;value>-dita-use-conref-target&lt;/value>
+            &lt;/choice>
+          &lt;/attribute>
+        &lt;/optional>
+        &lt;optional>
+          &lt;attribute name="processing-role">
+            &lt;choice>
+              &lt;value>normal&lt;/value>
+              &lt;value>resource-only&lt;/value>
+              &lt;value>-dita-use-conref-target&lt;/value>
+            &lt;/choice>
+          &lt;/attribute>
+        &lt;/optional>
+        &lt;optional>
+          &lt;attribute name="type" a:defaultValue="anchor"/>
+        &lt;/optional>
+        &lt;optional>
+          &lt;attribute name="cascade" dita:since="1.3"/>
+        &lt;/optional>
+        &lt;optional>
+          &lt;attribute name="scope">
+            &lt;choice>
+              &lt;value>external&lt;/value>
+              &lt;value>local&lt;/value>
+              &lt;value>peer&lt;/value>
+              &lt;value>-dita-use-conref-target&lt;/value>
+            &lt;/choice>
+          &lt;/attribute>
+        &lt;/optional>
+        &lt;optional>
+          &lt;attribute name="locktitle">
+            &lt;choice>
+              &lt;value>no&lt;/value>
+              &lt;value>yes&lt;/value>
+              &lt;value>-dita-use-conref-target&lt;/value>
+            &lt;/choice>
+          &lt;/attribute>
+        &lt;/optional>
+        &lt;optional>
+          &lt;attribute name="format" a:defaultValue="ditamap"/>
+        &lt;/optional>
+        &lt;optional>
+          &lt;attribute name="linking">
+            &lt;choice>
+              &lt;value>none&lt;/value>
+              &lt;value>normal&lt;/value>
+              &lt;value>sourceonly&lt;/value>
+              &lt;value>targetonly&lt;/value>
+              &lt;value>-dita-use-conref-target&lt;/value>
+            &lt;/choice>
+          &lt;/attribute>
+        &lt;/optional>
+        &lt;optional>
+          &lt;attribute name="toc">
+            &lt;choice>
+              &lt;value>no&lt;/value>
+              &lt;value>yes&lt;/value>
+              &lt;value>-dita-use-conref-target&lt;/value>
+            &lt;/choice>
+          &lt;/attribute>
+        &lt;/optional>
+        &lt;optional>
+          &lt;attribute name="print">
+            &lt;choice>
+              &lt;value>no&lt;/value>
+              &lt;value>printonly&lt;/value>
+              &lt;value>yes&lt;/value>
+              &lt;value>-dita-use-conref-target&lt;/value>
+            &lt;/choice>
+          &lt;/attribute>
+        &lt;/optional>
+        &lt;optional>
+          &lt;attribute name="search">
+            &lt;choice>
+              &lt;value>no&lt;/value>
+              &lt;value>yes&lt;/value>
+              &lt;value>-dita-use-conref-target&lt;/value>
+            &lt;/choice>
+          &lt;/attribute>
+        &lt;/optional>
+        &lt;optional>
+          &lt;attribute name="chunk"/>
+        &lt;/optional>
+        &lt;ref name="univ-atts"/>
+      &lt;/define>
+...
+&lt;define name="mapref.attributes">
+        &lt;optional>
+          &lt;attribute name="navtitle"/>
+        &lt;/optional>
+        &lt;optional>
+          &lt;attribute name="href"/>
+        &lt;/optional>
+        &lt;optional>
+          &lt;attribute name="keyref"/>
+        &lt;/optional>
+        &lt;optional>
+          &lt;attribute name="keys"/>
+        &lt;/optional>
+        <line-through>&lt;optional>
+          &lt;attribute name="query"/>
+        &lt;/optional></line-through>
+        &lt;optional>
+          &lt;attribute name="copy-to"/>
+        &lt;/optional>
+        &lt;optional>
+          &lt;attribute name="outputclass"/>
+        &lt;/optional>
+        &lt;optional>
+          &lt;attribute name="format" a:defaultValue="ditamap"/>
+        &lt;/optional>
+        &lt;ref name="topicref-atts-without-format"/>
+        &lt;ref name="univ-atts"/>
+      &lt;/define>
+...
+&lt;define name="topicset.attributes">
+        &lt;optional>
+          &lt;attribute name="navtitle"/>
+        &lt;/optional>
+        &lt;optional>
+          &lt;attribute name="href"/>
+        &lt;/optional>
+        &lt;optional>
+          &lt;attribute name="keyref"/>
+        &lt;/optional>
+        &lt;optional>
+          &lt;attribute name="keys"/>
+        &lt;/optional>
+        &lt;optional>
+          &lt;attribute name="keyscope" dita:since="1.3"/>
+        &lt;/optional>
+        <line-through>&lt;optional>
+          &lt;attribute name="query"/>
+        &lt;/optional></line-through>
+        &lt;optional>
+          &lt;attribute name="copy-to"/>
+        &lt;/optional>
+        &lt;optional>
+          &lt;attribute name="outputclass"/>
+        &lt;/optional>
+        &lt;optional>
+          &lt;attribute name="collection-type">
+            &lt;choice>
+              &lt;value>choice&lt;/value>
+              &lt;value>family&lt;/value>
+              &lt;value>sequence&lt;/value>
+              &lt;value>unordered&lt;/value>
+              &lt;value>-dita-use-conref-target&lt;/value>
+            &lt;/choice>
+          &lt;/attribute>
+        &lt;/optional>
+        &lt;optional>
+          &lt;attribute name="processing-role">
+            &lt;choice>
+              &lt;value>normal&lt;/value>
+              &lt;value>resource-only&lt;/value>
+              &lt;value>-dita-use-conref-target&lt;/value>
+            &lt;/choice>
+          &lt;/attribute>
+        &lt;/optional>
+        &lt;optional>
+          &lt;attribute name="type"/>
+        &lt;/optional>
+        &lt;optional>
+          &lt;attribute name="cascade" dita:since="1.3"/>
+        &lt;/optional>
+        &lt;optional>
+          &lt;attribute name="scope">
+            &lt;choice>
+              &lt;value>external&lt;/value>
+              &lt;value>local&lt;/value>
+              &lt;value>peer&lt;/value>
+              &lt;value>-dita-use-conref-target&lt;/value>
+            &lt;/choice>
+          &lt;/attribute>
+        &lt;/optional>
+        &lt;optional>
+          &lt;attribute name="locktitle">
+            &lt;choice>
+              &lt;value>no&lt;/value>
+              &lt;value>yes&lt;/value>
+              &lt;value>-dita-use-conref-target&lt;/value>
+            &lt;/choice>
+          &lt;/attribute>
+        &lt;/optional>
+        &lt;optional>
+          &lt;attribute name="format"/>
+        &lt;/optional>
+        &lt;optional>
+          &lt;attribute name="linking">
+            &lt;choice>
+              &lt;value>none&lt;/value>
+              &lt;value>normal&lt;/value>
+              &lt;value>sourceonly&lt;/value>
+              &lt;value>targetonly&lt;/value>
+              &lt;value>-dita-use-conref-target&lt;/value>
+            &lt;/choice>
+          &lt;/attribute>
+        &lt;/optional>
+        &lt;optional>
+          &lt;attribute name="toc">
+            &lt;choice>
+              &lt;value>no&lt;/value>
+              &lt;value>yes&lt;/value>
+              &lt;value>-dita-use-conref-target&lt;/value>
+            &lt;/choice>
+          &lt;/attribute>
+        &lt;/optional>
+        &lt;optional>
+          &lt;attribute name="print">
+            &lt;choice>
+              &lt;value>no&lt;/value>
+              &lt;value>printonly&lt;/value>
+              &lt;value>yes&lt;/value>
+              &lt;value>-dita-use-conref-target&lt;/value>
+            &lt;/choice>
+          &lt;/attribute>
+        &lt;/optional>
+        &lt;optional>
+          &lt;attribute name="search">
+            &lt;choice>
+              &lt;value>no&lt;/value>
+              &lt;value>yes&lt;/value>
+              &lt;value>-dita-use-conref-target&lt;/value>
+            &lt;/choice>
+          &lt;/attribute>
+        &lt;/optional>
+        &lt;optional>
+          &lt;attribute name="chunk"/>
+        &lt;/optional>
+        &lt;attribute name="id">
+          &lt;data type="NMTOKEN"/>
+        &lt;/attribute>
+        &lt;ref name="conref-atts"/>
+        &lt;ref name="select-atts"/>
+        &lt;ref name="localization-atts"/>
+      &lt;/define>
+...
+&lt;define name="topicsetref.attributes">
+        &lt;optional>
+          &lt;attribute name="navtitle"/>
+        &lt;/optional>
+        &lt;optional>
+          &lt;attribute name="href"/>
+        &lt;/optional>
+        &lt;optional>
+          &lt;attribute name="keyref"/>
+        &lt;/optional>
+        &lt;optional>
+          &lt;attribute name="keys"/>
+        &lt;/optional>
+        &lt;optional>
+          &lt;attribute name="keyscope" dita:since="1.3"/>
+        &lt;/optional>
+        <line-through>&lt;optional>
+          &lt;attribute name="query"/>
+        &lt;/optional></line-through>
+        &lt;optional>
+          &lt;attribute name="copy-to"/>
+        &lt;/optional>
+        &lt;optional>
+          &lt;attribute name="outputclass"/>
+        &lt;/optional>
+        &lt;optional>
+          &lt;attribute name="collection-type">
+            &lt;choice>
+              &lt;value>choice&lt;/value>
+              &lt;value>family&lt;/value>
+              &lt;value>sequence&lt;/value>
+              &lt;value>unordered&lt;/value>
+              &lt;value>-dita-use-conref-target&lt;/value>
+            &lt;/choice>
+          &lt;/attribute>
+        &lt;/optional>
+        &lt;optional>
+          &lt;attribute name="processing-role">
+            &lt;choice>
+              &lt;value>normal&lt;/value>
+              &lt;value>resource-only&lt;/value>
+              &lt;value>-dita-use-conref-target&lt;/value>
+            &lt;/choice>
+          &lt;/attribute>
+        &lt;/optional>
+        &lt;optional>
+          &lt;attribute name="type" a:defaultValue="topicset"/>
+        &lt;/optional>
+        &lt;optional>
+          &lt;attribute name="cascade" dita:since="1.3"/>
+        &lt;/optional>
+        &lt;optional>
+          &lt;attribute name="scope">
+            &lt;choice>
+              &lt;value>external&lt;/value>
+              &lt;value>local&lt;/value>
+              &lt;value>peer&lt;/value>
+              &lt;value>-dita-use-conref-target&lt;/value>
+            &lt;/choice>
+          &lt;/attribute>
+        &lt;/optional>
+        &lt;optional>
+          &lt;attribute name="locktitle">
+            &lt;choice>
+              &lt;value>no&lt;/value>
+              &lt;value>yes&lt;/value>
+              &lt;value>-dita-use-conref-target&lt;/value>
+            &lt;/choice>
+          &lt;/attribute>
+        &lt;/optional>
+        &lt;optional>
+          &lt;attribute name="format" a:defaultValue="ditamap"/>
+        &lt;/optional>
+        &lt;optional>
+          &lt;attribute name="linking">
+            &lt;choice>
+              &lt;value>none&lt;/value>
+              &lt;value>normal&lt;/value>
+              &lt;value>sourceonly&lt;/value>
+              &lt;value>targetonly&lt;/value>
+              &lt;value>-dita-use-conref-target&lt;/value>
+            &lt;/choice>
+          &lt;/attribute>
+        &lt;/optional>
+        &lt;optional>
+          &lt;attribute name="toc">
+            &lt;choice>
+              &lt;value>no&lt;/value>
+              &lt;value>yes&lt;/value>
+              &lt;value>-dita-use-conref-target&lt;/value>
+            &lt;/choice>
+          &lt;/attribute>
+        &lt;/optional>
+        &lt;optional>
+          &lt;attribute name="print">
+            &lt;choice>
+              &lt;value>no&lt;/value>
+              &lt;value>printonly&lt;/value>
+              &lt;value>yes&lt;/value>
+              &lt;value>-dita-use-conref-target&lt;/value>
+            &lt;/choice>
+          &lt;/attribute>
+        &lt;/optional>
+        &lt;optional>
+          &lt;attribute name="search">
+            &lt;choice>
+              &lt;value>no&lt;/value>
+              &lt;value>yes&lt;/value>
+              &lt;value>-dita-use-conref-target&lt;/value>
+            &lt;/choice>
+          &lt;/attribute>
+        &lt;/optional>
+        &lt;optional>
+          &lt;attribute name="chunk"/>
+        &lt;/optional>
+        &lt;ref name="univ-atts"/>
+      &lt;/define>
+...
+&lt;define name="keydef.attributes">
+        &lt;optional>
+          &lt;attribute name="navtitle"/>
+        &lt;/optional>
+        &lt;optional>
+          &lt;attribute name="href"/>
+        &lt;/optional>
+        &lt;optional>
+          &lt;attribute name="keyref"/>
+        &lt;/optional>
+        &lt;attribute name="keys"/>
+        &lt;optional>
+          &lt;attribute name="keyscope" dita:since="1.3"/>
+        &lt;/optional>
+        <line-through>&lt;optional>
+          &lt;attribute name="query"/>
+        &lt;/optional></line-through>
+        &lt;optional>
+          &lt;attribute name="copy-to"/>
+        &lt;/optional>
+        &lt;optional>
+          &lt;attribute name="outputclass"/>
+        &lt;/optional>
+        &lt;optional>
+          &lt;attribute name="collection-type">
+            &lt;choice>
+              &lt;value>choice&lt;/value>
+              &lt;value>family&lt;/value>
+              &lt;value>sequence&lt;/value>
+              &lt;value>unordered&lt;/value>
+              &lt;value>-dita-use-conref-target&lt;/value>
+            &lt;/choice>
+          &lt;/attribute>
+        &lt;/optional>
+        &lt;optional>
+          &lt;attribute name="processing-role" a:defaultValue="resource-only">
+            &lt;choice>
+              &lt;value>normal&lt;/value>
+              &lt;value>resource-only&lt;/value>
+              &lt;value>-dita-use-conref-target&lt;/value>
+            &lt;/choice>
+          &lt;/attribute>
+        &lt;/optional>
+        &lt;optional>
+          &lt;attribute name="type"/>
+        &lt;/optional>
+        &lt;optional>
+          &lt;attribute name="cascade" dita:since="1.3"/>
+        &lt;/optional>
+        &lt;optional>
+          &lt;attribute name="scope">
+            &lt;choice>
+              &lt;value>external&lt;/value>
+              &lt;value>local&lt;/value>
+              &lt;value>peer&lt;/value>
+              &lt;value>-dita-use-conref-target&lt;/value>
+            &lt;/choice>
+          &lt;/attribute>
+        &lt;/optional>
+        &lt;optional>
+          &lt;attribute name="locktitle">
+            &lt;choice>
+              &lt;value>no&lt;/value>
+              &lt;value>yes&lt;/value>
+              &lt;value>-dita-use-conref-target&lt;/value>
+            &lt;/choice>
+          &lt;/attribute>
+        &lt;/optional>
+        &lt;optional>
+          &lt;attribute name="format"/>
+        &lt;/optional>
+        &lt;optional>
+          &lt;attribute name="linking">
+            &lt;choice>
+              &lt;value>none&lt;/value>
+              &lt;value>normal&lt;/value>
+              &lt;value>sourceonly&lt;/value>
+              &lt;value>targetonly&lt;/value>
+              &lt;value>-dita-use-conref-target&lt;/value>
+            &lt;/choice>
+          &lt;/attribute>
+        &lt;/optional>
+        &lt;optional>
+          &lt;attribute name="toc">
+            &lt;choice>
+              &lt;value>no&lt;/value>
+              &lt;value>yes&lt;/value>
+              &lt;value>-dita-use-conref-target&lt;/value>
+            &lt;/choice>
+          &lt;/attribute>
+        &lt;/optional>
+        &lt;optional>
+          &lt;attribute name="print">
+            &lt;choice>
+              &lt;value>no&lt;/value>
+              &lt;value>printonly&lt;/value>
+              &lt;value>yes&lt;/value>
+              &lt;value>-dita-use-conref-target&lt;/value>
+            &lt;/choice>
+          &lt;/attribute>
+        &lt;/optional>
+        &lt;optional>
+          &lt;attribute name="search">
+            &lt;choice>
+              &lt;value>no&lt;/value>
+              &lt;value>yes&lt;/value>
+              &lt;value>-dita-use-conref-target&lt;/value>
+            &lt;/choice>
+          &lt;/attribute>
+        &lt;/optional>
+        &lt;optional>
+          &lt;attribute name="chunk"/>
+        &lt;/optional>
+        &lt;ref name="univ-atts"/>
+      &lt;/define></codeblock>
+          <p><filepath>topicMod.rng</filepath></p>
+          <codeblock>&lt;define name="link.attributes">
+          &lt;optional>
+            &lt;attribute name="href"/>
+          &lt;/optional>
+          &lt;optional>
+            &lt;attribute name="keyref"/>
+          &lt;/optional>
+          <line-through>&lt;optional>
+            &lt;attribute name="query"/>
+          &lt;/optional></line-through>
+          &lt;ref name="relational-atts"/>
+          &lt;ref name="univ-atts"/>
+          &lt;optional>
+            &lt;attribute name="outputclass"/>
+          &lt;/optional>
+        &lt;/define></codeblock>
+        </fig>
+        <fig platform="dtd">
           <title>Removing <xmlatt>refcols</xmlatt></title>
           <p><filepath>commonElements.mod</filepath></p>
           <codeblock>&lt;!ENTITY % simpletable.attributes
@@ -1233,7 +1703,34 @@
                                     #IMPLIED"
 ></codeblock>
         </fig>
-        <fig id="fig_jmy_gj4_scb">
+        <fig platform="rng">
+          <title>Removing <xmlatt>refcols</xmlatt></title>
+          <p><filepath>commonElementsMod.rng</filepath></p>
+          <codeblock> &lt;define name="simpletable.attributes">
+          &lt;optional>
+            &lt;attribute name="relcolwidth"/>
+          &lt;/optional>
+          &lt;optional>
+            &lt;attribute name="keycol">
+              &lt;data type="NMTOKEN"/>
+            &lt;/attribute>
+          &lt;/optional>
+          <line-through>&lt;optional>
+            &lt;attribute name="refcols">
+              &lt;data type="NMTOKENS"/>
+            &lt;/attribute>
+          &lt;/optional></line-through>
+          &lt;ref name="display-atts"/>
+          &lt;optional>
+            &lt;attribute name="spectitle"/>
+          &lt;/optional>
+          &lt;ref name="univ-atts"/>
+          &lt;optional>
+            &lt;attribute name="outputclass"/>
+          &lt;/optional>
+        &lt;/define></codeblock>
+        </fig>
+        <fig platform="dtd">
           <title>Removing <xmlatt>role</xmlatt>="sample" and
             <xmlatt>role</xmlatt>="external"</title>
           <p><filepath>topic.mod</filepath></p>
@@ -1296,11 +1793,137 @@
                                     #IMPLIED"
 ></codeblock>
         </fig>
-        <fig id="fig_y1t_hj4_scb">
+        <fig platform="rng">
+          <title>Removing <xmlatt>role</xmlatt>="sample" and
+            <xmlatt>role</xmlatt>="external"</title>
+          <p><filepath>topicMod.rng</filepath></p>
+          <codeblock>&lt;define name="relational-atts">
+      &lt;optional>
+        &lt;attribute name="type"/>
+      &lt;/optional>
+      &lt;optional>
+        &lt;attribute name="cascade" dita:since="1.3"/>
+      &lt;/optional>
+      &lt;optional>
+        &lt;attribute name="format"/>
+      &lt;/optional>
+      &lt;optional>
+        &lt;attribute name="scope">
+          &lt;choice>
+            &lt;value>external&lt;/value>
+            &lt;value>local&lt;/value>
+            &lt;value>peer&lt;/value>
+            &lt;value>-dita-use-conref-target&lt;/value>
+          &lt;/choice>
+        &lt;/attribute>
+      &lt;/optional>
+      &lt;optional>
+        &lt;attribute name="role">
+          &lt;choice>
+            &lt;value>ancestor&lt;/value>
+            &lt;value>child&lt;/value>
+            &lt;value>cousin&lt;/value>
+            &lt;value>descendant&lt;/value>
+            <line-through>&lt;value>external&lt;/value></line-through>
+            &lt;value>friend&lt;/value>
+            &lt;value>next&lt;/value>
+            &lt;value>other&lt;/value>
+            &lt;value>parent&lt;/value>
+            &lt;value>previous&lt;/value>
+            <line-through>&lt;value>sample&lt;/value></line-through>
+            &lt;value>sibling&lt;/value>
+            &lt;value>-dita-use-conref-target&lt;/value>
+          &lt;/choice>
+        &lt;/attribute>
+      &lt;/optional>
+      &lt;optional>
+        &lt;attribute name="otherrole"/>
+      &lt;/optional>
+    &lt;/define>
+&lt;define name="rel-atts">
+      &lt;a:documentation>rel-atts is deprecated as of DITA 1.2, retained for backward compatibility.&lt;/a:documentation>
+      &lt;optional>
+        &lt;attribute name="type"/>
+      &lt;/optional>
+      &lt;optional>
+        &lt;attribute name="role">
+          &lt;choice>
+            &lt;value>ancestor&lt;/value>
+            &lt;value>child&lt;/value>
+            &lt;value>cousin&lt;/value>
+            &lt;value>descendant&lt;/value>
+            <line-through>&lt;value>external&lt;/value></line-through>
+            &lt;value>friend&lt;/value>
+            &lt;value>next&lt;/value>
+            &lt;value>other&lt;/value>
+            &lt;value>parent&lt;/value>
+            &lt;value>previous&lt;/value>
+            <line-through>&lt;value>sample&lt;/value></line-through>
+            &lt;value>sibling&lt;/value>
+            &lt;value>-dita-use-conref-target&lt;/value>
+          &lt;/choice>
+        &lt;/attribute>
+      &lt;/optional>
+      &lt;optional>
+        &lt;attribute name="otherrole"/>
+      &lt;/optional>
+    &lt;/define></codeblock>
+        </fig>
+        <fig platform="dtd">
+          <title>Removing <xmlatt>title</xmlatt> on <xmlelement>map</xmlelement></title>
+          <p><filepath>map.mod</filepath></p>
+          <codeblock>&lt;!ENTITY % map.attributes
+              "<line-through>title
+                          CDATA
+                                    #IMPLIED</line-through>
+               id
+                          ID
+                                    #IMPLIED
+               %conref-atts;
+               anchorref
+                          CDATA
+                                    #IMPLIED
+               outputclass
+                          CDATA
+                                    #IMPLIED
+               %localization-atts;
+               %topicref-atts;
+               %select-atts;"
+></codeblock>
+        </fig>
+        <fig platform="rng">
+          <title>Removing <xmlatt>title</xmlatt> on <xmlelement>map</xmlelement></title>
+          <p><filepath>mapMod.rng</filepath></p>
+          <codeblock>&lt;define name="map.attributes">
+        <line-through>&lt;optional>
+          &lt;attribute name="title"/>
+        &lt;/optional></line-through>
+        &lt;optional>
+          &lt;attribute name="id">
+            &lt;data type="ID"/>
+          &lt;/attribute>
+        &lt;/optional>
+        &lt;ref name="conref-atts"/>
+        &lt;optional>
+          &lt;attribute name="anchorref"/>
+        &lt;/optional>
+        &lt;optional>
+          &lt;attribute name="outputclass"/>
+        &lt;/optional>
+        &lt;ref name="localization-atts"/>
+        &lt;ref name="topicref-atts"/>
+        &lt;ref name="select-atts"/>
+      &lt;/define></codeblock>
+        </fig>
+        <fig platform="dtd">
           <title>Removing <xmlatt>type</xmlatt>="internal" and <xmlatt>type</xmlatt>="external" on
               <xmlelement>lq</xmlelement></title>
-          <p><filepath>commonElements.mod</filepath></p>
-          <codeblock/>
+          <p>No changes are required to <filepath>commonElements.mod</filepath>.</p>
+        </fig>
+        <fig platform="rng">
+          <title>Removing <xmlatt>type</xmlatt>="internal" and <xmlatt>type</xmlatt>="external" on
+              <xmlelement>lq</xmlelement></title>
+          <p>No changes are required to <filepath>commonElementsMod.rng</filepath>.</p>
         </fig>
       </section>
 <section>
@@ -1309,17 +1932,156 @@
 </section>
       <section>
         <title>Modified specification documentation</title>
-        <p>Provide a listing of new or modified topics. For existing topics, provide the location of
-the DITA 1.3 topic; for new topics, suggest where you think the topic should be located in the
-TOC.</p>
-        <p>List the exact language suggested for the topics. For existing topics, you can use a
-table to compare the DITA 1.3 text and the proposed text for DITA 2.0. For new topics, use the
-templates nested within this topic. </p>
+        <p>Architectural spec topics to be modified:</p>
+        <ul>
+          <li>2.2.2.4 DITA map attributes<ul>
+              <li>In <xmlatt>collection-type</xmlatt>, remove "Where the
+                  <xmlatt>collection-type</xmlatt> attribute is available on elements that cannot
+                directly contain elements (such as <xmlelement>reltable</xmlelement> or
+                  <xmlelement>topicref</xmlelement>), the behavior of the attribute is reserved for
+                future use."</li>
+              <li>Remove <xmlatt>navtitle</xmlatt> entry</li>
+              <li>In <xmlatt>locktitle</xmlatt>, remove note about <xmlatt>navtitle</xmlatt></li>
+            </ul></li>
+          <li>2.2.2.5.4 Example: How the @cascade attribute functions: Remove
+              <xmlatt>navtitle</xmlatt> from example</li>
+          <li>2.2.3.6 Scaling a list of controlled values to define a taxonomy: Remove
+              <xmlatt>navtitle</xmlatt> from example</li>
+          <li>2.2.3.8.1 Example: How hierarchies defined in a subject scheme map affect filtering:
+            Remove <xmlatt>navtitle</xmlatt> from example</li>
+          <li>2.2.3.8.2 Example: Extending a subject scheme: Remove <xmlatt>navtitle</xmlatt> from
+            example</li>
+          <li>2.2.3.8.3 Example: Extending a subject scheme upwards: Remove
+              <xmlatt>navtitle</xmlatt> from example</li>
+          <li>2.2.4.2.1 Conditional processing attributes: In <xmlatt>deliveryTarget</xmlatt>,
+            remove "This attribute is a replacement for the now deprecated <xmlatt>print</xmlatt>
+            attribute."</li>
+          <li>2.2.4.4 Cascading of metadata attributes in a DITA map: Remove mention of
+              <xmlatt>print</xmlatt></li>
+          <li>2.2.4.5 Reconciling topic and map metadata elements: Remove <xmlatt>navtitle</xmlatt>
+            from example</li>
+          <li>2.2.4.6.1 Cascading of attributes from map to map: Remove mention of
+              <xmlatt>print</xmlatt> from text and example</li>
+          <li>2.3.4.9 Processing key references to generate text or link text: Remove "(such as
+              <xmlatt>alt</xmlatt> on the <xmlelement>image</xmlelement>element)"</li>
+          <li>2.4.1.1 Table of contents: Remove list item about <xmlatt>print</xmlatt></li>
+          <li>2.4.3.4 Conditional processing to generate multiple deliverable types<ul
+              id="ul_l4p_vd4_zcb">
+              <li>Remove "The map or topic references can still use the deprecated
+                  <xmlatt>print</xmlatt> attribute to indicate whether they are applicable to print
+                deliverables."</li>
+              <li>In <xmlatt>deliveryTarget</xmlatt>,This attribute is a replacement for the now
+                deprecated print attribute. "</li>
+              <li>Remove entry for <xmlatt>print</xmlatt></li>
+            </ul></li>
+          <li>2.4.5.2 Chunking examples</li>
+          <li>2.6.3.3 DTD: Coding requirements for element type declarations: Modify declaration of
+            topichead.attributes to include new attribute group entity defined to exclude
+            collection-type</li>
+          <li>2.6.4.3 RELAX NG: Coding requirements for element type declarations: Modify
+            declaration of topichead.attributes to include new attribute group entity defined to
+            exclude collection-type</li>
+          <li>2.3.4.9 Processing key references to generate text or link text</li>
+        </ul>
+        <p>Element-reference topics to be removed:</p>
+        <ul>
+          <li>3.7.1 <xmlelement>boolean</xmlelement></li>
+          <li>3.4.2.2 <xmlelement>indextermref</xmlelement></li>
+        </ul>
+        <p>Element reference topics to be modified:</p>
+        <ul>
+          <li>3.1 Base DITA elements, A to Z: Remove links to <xmlelement>boolean</xmlelement> and
+              <xmlelement>indextermref</xmlelement></li>
+          <li>3.2.1.5 <xmlelement>navtitle</xmlelement>: Remove mentions of
+              <xmlatt>navtitle</xmlatt></li>
+          <li>3.2.2.1 <xmlelement>alt</xmlelement>: Remove mention of <xmlatt>alt</xmlatt> from the
+            short description</li>
+          <li>3.2.2.17 <xmlelement>image</xmlelement>: Remove <xmlatt>alt</xmlatt> and
+              <xmlatt>longdescref</xmlatt></li>
+          <li>3.2.2.23 <xmlelement>lq</xmlelement>: Remove "internal" and "external" as specified
+            values for the <xmlatt>type</xmlatt> attribute</li>
+          <li>3.2.2.25 <xmlelement>object</xmlelement>: Remove <xmlatt>longdescref</xmlatt></li>
+          <li>3.2.4.1 <xmlelement>link</xmlelement>: Remove <xmlatt>query</xmlatt></li>
+          <li>3.2.4.2 <xmlelement>linklist</xmlelement>: Remove paragraph about "tree" as a value
+            for <xmlatt>collection-type</xmlatt></li>
+          <li>3.2.4.3 <xmlelement>linkpool</xmlelement>:  Remove paragraph about "tree" as a value
+            for <xmlatt>collection-type</xmlatt></li>
+          <li>3.3.1.5 <xmlelement>navref</xmlelement>: Remove <xmlatt>keyref</xmlatt></li>
+          <li>3.3.1.1 <xmlelement>map</xmlelement>: Remove <xmlatt>title</xmlatt></li>
+          <li>3.3.1.6 <xmlelement>reltable</xmlelement>: Modify attributes section to indicate that
+              <xmlelement>reltable</xmlelement> does not have <xmlatt>collection-type</xmlatt></li>
+          <li>3.3.1.10 <xmlelement>relcolspec</xmlelement>: Modify attributes section to indicate
+            that <xmlelement>relcolspec</xmlelement> does not have
+            <xmlatt>collection-type</xmlatt></li>
+          <li>3.3.2.4 <xmlelement>topicgroup</xmlelement>: Modify attributes section to indicate
+            that <xmlelement>topicgroup</xmlelement> does not have <xmlatt>locktitle</xmlatt></li>
+          <li>3.3.2.5 <xmlelement>topichead</xmlelement>: Modify attributes seciton to indicate that
+              <xmlelement>topichead</xmlelement> does not have <xmlatt>locktitle</xmlatt></li>
+          <li>3.4.1.22<xmlelement>resourceid</xmlelement>: Remove paragraph about deprecated usage
+            of <xmlatt>id</xmlatt></li>
+          <li>3.5.1.3 <xmlelement>hazardsymbol</xmlelement>: Remove
+            <xmlatt>longdescref</xmlatt></li>
+          <li>3.6.1.2 <xmlelement>schemeref</xmlelement>: Remove mention of
+              <xmlatt>navtitle</xmlatt></li>
+          <li>3.6.1.15 <xmlelement>relatedSubjects</xmlelement>: Remove mention of
+              <xmlatt>navtitle</xmlatt> from text AND the example</li>
+          <li>3.6.2.2 <xmlelement>topicapply</xmlelement>: Remove mention of
+              <xmlatt>navtitle</xmlatt></li>
+          <li>3.10.1.2 Metadata attribute group: In description of <xmlatt>deliveryTarget</xmlatt>,
+            remove mention of <xmlatt>print</xmlatt></li>
+          <li>3.10.3 Attributes common to many map elements:<ul>
+              <li>Remove the following paragraph: "Usage of the <xmlatt>collection-type</xmlatt>
+                attribute on <xmlelement>relatable</xmlelement> and
+                  <xmlelement>relcolspec</xmlelement> is currently undefined and reserved for future
+                use."</li>
+              <li>Remove <xmlatt>print</xmlatt></li>
+            </ul></li>
+          <li>3.10.10 Simpletable attribute group: Remove <xmlatt>refcols</xmlatt></li>
+          <li>3.10.12 Topicref element attributes group: Remove <xmlatt>navtitle</xmlatt> and
+              <xmlatt>query</xmlatt></li>
+          <li>3.10.13.5.1 Using the -dita-use-conref-target value: Remove note about
+              <xmlatt>navtitle</xmlatt> and usage of <xmlatt>navtitle</xmlatt> in the examples</li>
+          <li>3.10.13.12 The <xmlatt>role</xmlatt> and <xmlatt>otherrole</xmlatt> attributes: Remove
+            values of "sample" and "external"</li>
+          <li>B.6 Element-by-element recommendations for translators<ul>
+              <li>In "Topic elements," remove rows for <xmlelement>boolean</xmlelement> and
+                  <xmlelement>indextermref</xmlelement></li>
+              <li>In "Topic elements," remove <xmlatt>alt</xmlatt> on
+                <xmlelement>image</xmlelement></li>
+              <li>In "Map elements," remove paragraph about <xmlatt>navtitle</xmlatt></li>
+              <li>In "Map elements," remove <xmlatt>title</xmlatt> on <xmlelement>map</xmlelement>
+                and footnote 8</li>
+              <li>In "Subject scheme elements," remove mentions of <xmlatt>navtitle</xmlatt></li>
+              <li>Remove footnote 5</li>
+            </ul></li>
+        </ul>
+        <p>Element reference topics with examples that must be modified:</p>
+        <ul>
+          <li>3.3.1.4 <xmlelement>anchor</xmlelement>: Remove <xmlatt>navtitle</xmlatt></li>
+          <li>3.3.2.3<xmlelement>mapref</xmlelement></li>
+          <li>3.4.1.14 <xmlelement>metadata</xmlelement>: Remove <xmlatt>navtitle</xmlatt></li>
+          <li>3.6.1.1 <xmlelement>subjectScheme</xmlelement>: Remove <xmlatt>navtitle</xmlatt></li>
+          <li>3.6.1.3 <xmlelement>hasInstance</xmlelement>: Remove <xmlatt>navtitle</xmlatt></li>
+          <li>3.6.1.4 <xmlelement>hasKind</xmlelement>: Remove <xmlatt>navtitle</xmlatt></li>
+          <li>3.6.1.5 <xmlelement>hasNarrower</xmlelement>: Remove <xmlatt>navtitle</xmlatt></li>
+          <li>3.6.1.6 <xmlelement>hasPart</xmlelement>: Remove <xmlatt>navtitle</xmlatt></li>
+          <li>3.6.1.7 <xmlelement>hasRelated</xmlelement>: Remove <xmlatt>navtitle</xmlatt></li>
+          <li>3.6.1.8 <xmlelement>enumerationdef</xmlelement></li>
+          <li>3.6.1.10 <xmlelement>attributedef</xmlelement>: Remove <xmlatt>navtitle</xmlatt></li>
+          <li>3.6.1.14 <xmlelement>subjectdef</xmlelement>: Remove <xmlatt>navtitle</xmlatt></li>
+          <li>3.6.2.1 <xmlelement>subjectref</xmlelement>: Remove <xmlatt>navtitle</xmlatt></li>
+          <li>3.6.2.3 <xmlelement>topicsubject</xmlelement>: Remove <xmlatt>navtitle</xmlatt></li>
+          <li>3.6.2.4 <xmlelement>topicSubjectTable</xmlelement>: Remove
+            <xmlatt>navtitle</xmlatt></li>
+        </ul>
+        <p>[List the exact language suggested for the topics. For existing topics, you can use a
+          table to compare the DITA 1.3 text and the proposed text for DITA 2.0. For new topics, use
+          the templates nested within this topic.]</p>
       </section>
 <section>
 <title>Migration plans for backwards incompatibilities</title>
-<p>If the stage 2 proposal includes any backwards incompatible changes, describe how those will be
-addressed, or describe the tools that can automate this change.</p>
+<p>[If the stage 2 proposal includes any backwards incompatible changes, describe how those will be
+          addressed, or describe the tools that can automate this change.]</p>
 </section>
     </body>
   </topic>
