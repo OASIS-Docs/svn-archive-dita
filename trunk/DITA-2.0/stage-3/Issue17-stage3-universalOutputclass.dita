@@ -54,8 +54,8 @@ format="php" scope="external"/></stentry>
           </strow>
           <strow>
             <stentry>Stage 3 proposal submitted to reviewers</stentry>
-            <stentry/>
-            <stentry>Include names of reviewers</stentry>
+            <stentry>February 28 2018</stentry>
+            <stentry>Sent to Dawn Stevens, Scott Hudson</stentry>
           </strow>
           <strow>
             <stentry>Stage 3 proposal (this document) submitted</stentry>
@@ -95,12 +95,13 @@ make:<codeblock>&lt;define name="univ-atts">
       &lt;/optional></b>
     &lt;/define></codeblock></p>
 <p>All modules that independently declare <xmlatt>outputclass</xmlatt> will need to be updated,
-<b>EXCEPT</b> for those that also need to override <codeph>univ-atts</codeph> (for example, topic
-and its specializations must override <codeph>univ-atts</codeph> in order to make
-<xmlatt>id</xmlatt> required). The attribute is currently declared in a large number of files, and
-can likely be removed with a good search/replace expression. The attribute is currently declared in
-46 independent RNG files from DITA 1.3, so it effectively updates ever module that declares
-elements. Those in the base package that will need updates include:<ul>
+<b>EXCEPT</b> for those that also need to override <codeph>univ-atts</codeph> (for example,
+<xmlelement>topic</xmlelement> and its specializations must override <codeph>univ-atts</codeph> in
+order to make <xmlatt>id</xmlatt> required). The attribute is currently declared in a large number
+of files, and can likely be removed with a good search/replace expression. The
+<xmlatt>outputclass</xmlatt> attribute is currently declared in 46 independent RNG files from DITA
+1.3, so this proposal effectively updates every module that declares elements to remove one or more
+instances of the line above. Those in the base package that will need updates include:<ul>
 <li><filepath>commonElementsMod.rng</filepath></li>
 <li><filepath>delayResolutionDomain.rng</filepath> (likely to be dropped from DITA 2.0)</li>
 <li><filepath>ditavalrefDomain.rng</filepath></li>
@@ -113,6 +114,12 @@ elements. Those in the base package that will need updates include:<ul>
 <li><filepath>classifyDomain.rng</filepath></li>
 <li><filepath>subjectSchemeMod.rng</filepath></li>
 </ul></p>
+<p>DTD updates are comparable. The following attribute declaration will be needed in the
+<codeph>univ-atts</codeph>
+declaration:<codeblock>outputclass     CDATA      #IMPLIED</codeblock></p>
+<p>The same declaration will need to be removed from every element that currently uses it; as with
+RNG, this will effectively mean removing that same declaration from every module that declares
+elements.</p>
       </section>
 <section>
 <title>Modified terminology</title>
@@ -139,13 +146,13 @@ updated. The attribute reuse topic also contains a few reusable definitions that
 <section>
 <title>Migration plans for backwards incompatibilities</title>
 <p>Most structural or domain specialization modules that declare elements will need to be updated to
-remove declarations of outputclass.</p>
+remove declarations of <xmlatt>outputclass</xmlatt>.</p>
 <p>There is not currently a plan for an automated way to accomplish this for DTDs, due to the wide
 variety of coding practices for DTD modules. XSD and RNG could likely be automated with a
 search/replace algorithm that handles complex regular expressions, but this may result in removing
 the attribute from elements that do not use the universal attribute group.</p>
-<p>Current suggestion (to be written up in more usable language / with more detailed instructions
-after I try it myself):<ol>
+<p>Current suggestion for migration instructions is as follows (to be clarified with addition
+details based on our own experience updating the OASIS shells):<ol>
 <li>Use search/replace to remove all declarations of <xmlatt>outputclass</xmlatt> from any working
 DITA 1.3 specialization modules. This can be done by hand with a search / manual removal or
 (depending on grammar format and coding practice) with a search/replace query that automatically
