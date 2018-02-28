@@ -139,8 +139,18 @@ exception for any element that overrides the universal attribute group, which wi
 <xmlatt>outputclass</xmlatt> in its new location. 73 topics in
 <filepath>specification/langRef/base/</filepath> link to <xmlatt>outputclass</xmlatt> and need to be
 updated. The attribute reuse topic also contains a few reusable definitions that link to
-<xmlatt>outputclass</xmlatt>.
-<!--The following topics link to <xmlatt>outputclass</xmlatt> and will need to be updated:<sl><sli><filepath>abstract.dita</filepath>, <filepath>alt.dita</filepath>, <filepath>anchor.dita</filepath>, <filepath>anchorid.dita</filepath>, <filepath>anchorkey.dita</filepath>, <filepath>anchorref.dita</filepath>, <filepath>attributedef.dita</filepath></sli><sli><filepath>body.dita</filepath>, </sli></sl>--></li>
+<xmlatt>outputclass</xmlatt>. <note>For most DITA 2.0 proposals I'd expect this section to have a
+list of all modified topics. For this reason I don't think it is necessary, because:<ol>
+<li>The change involves removing a single trivial item in many places, rather than adding any new
+language that must be reviewed.</li>
+<li>The change exactly the same in all 73 topics, so describing or explaining it 73 times will not
+aid in evaluating the proposal.</li>
+<li>Listing all 73 would also not be helpful for the spec editors; any editor implementing this
+change is going to do so with a quick search across the topics. That is, I would not expect any
+editor to make updates based on a list of 73 topics here (which I came up with using a search),
+because that process would be more time consuming and less reliable than doing that same search on
+the source.</li>
+</ol></note><!--The following topics link to <xmlatt>outputclass</xmlatt> and will need to be updated:<sl><sli><filepath>abstract.dita</filepath>, <filepath>alt.dita</filepath>, <filepath>anchor.dita</filepath>, <filepath>anchorid.dita</filepath>, <filepath>anchorkey.dita</filepath>, <filepath>anchorref.dita</filepath>, <filepath>attributedef.dita</filepath></sli><sli><filepath>body.dita</filepath>, </sli></sl>--></li>
 </ul>
 </section>
 <section>
@@ -166,6 +176,12 @@ declaration in your specialization module (in the DTD, RNG, or XSD – not in th
 RNG).</li>
 <li>The single generated RNG can be discarded once this process is completed.</li>
 </ol></p>
+<note>As Dawn pointed out during her review of my first stage 3 draft, the definition of XML itself
+technically allows you to declare an attribute twice, but it's considered a warning. This could
+reduce the urgency of migration by some small amount because this change alone will not break
+anything. That said, the warnings you're likely to receive from your editors and build systems will
+likely push you to migrate quite quickly, and long term a migration is definitely worth the
+relatively small effort of removing declarations.</note>
 </section>
     </body>
   </topic>
