@@ -1,0 +1,133 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE dita PUBLIC "-//OASIS//DTD DITA Composite//EN" "ditabase.dtd">
+<dita>
+  <topic id="topic_aqh_5zt_3h">
+    <title>Stage 3 proposal: feature #46, remove <xmlatt>xtrf</xmlatt> and
+<xmlatt>xtrc</xmlatt></title>
+<shortdesc>The <xmlatt>xtrf</xmlatt> and <xmlatt>xtrc</xmlatt> attributes were added in DITA 1.0
+purely for processing purposes, to add a standard way for processors to store mid-conversion debug
+information while (in theory) retaining validity against an original DTD. This is a legacy concern
+outside the scope of the standard / outside of the usual interoperability concern; they should be
+removed as part of the effort to clean up DITA 2.0 and remove obsolete or unnecessary
+markup.</shortdesc>
+    <body>
+      <section>
+        <title>Champion</title>
+        <p>Robert Anderson</p>
+      </section>
+      <section>
+        <title>Tracking information</title>
+        <simpletable frame="all" relcolwidth="1.0* 1.0* 1.0*">
+          <sthead>
+            <stentry>Event</stentry>
+            <stentry>Date</stentry>
+            <stentry>Links</stentry>
+          </sthead>
+          <strow>
+            <stentry>Stage 1 proposal accepted</stentry>
+            <stentry>11 July 2018</stentry>
+            <stentry><xref
+href="https://www.oasis-open.org/committees/download.php/61199/minutes20170711.txt" format="html"
+scope="external">Minutes</xref></stentry>
+          </strow>
+          <strow>
+            <stentry>Stage 2 proposal submitted</stentry>
+            <stentry>2 Feb 2018</stentry>
+            <stentry><xref href="https://lists.oasis-open.org/archives/dita/201802/msg00021.html"
+format="html" scope="external">HTML</xref>, <xref
+href="https://tools.oasis-open.org/version-control/browse/wsvn/dita/trunk/DITA-2.0/stage-2/Issue46-removeXtrfXtrc.dita?sc=1"
+format="xml" scope="external">DITA</xref></stentry>
+          </strow>
+          <strow>
+            <stentry>Stage 2 proposal discussed</stentry>
+            <stentry>6 Feb 2018</stentry>
+            <stentry><xref href="https://lists.oasis-open.org/archives/dita/201802/msg00035.html"
+format="html" scope="external">Minutes</xref></stentry>
+          </strow>
+          <strow>
+            <stentry>Stage 2 proposal approved</stentry>
+            <stentry>13 Feb 2018</stentry>
+            <stentry><xref href="https://lists.oasis-open.org/archives/dita/201802/msg00050.html"
+format="html" scope="external"/></stentry>
+          </strow>
+          <strow>
+            <stentry>Stage 3 proposal submitted to reviewers</stentry>
+            <stentry/>
+            <stentry>Include names of reviewers</stentry>
+          </strow>
+          <strow>
+            <stentry>Stage 3 proposal (this document) submitted to TC</stentry>
+            <stentry/>
+            <stentry/>
+          </strow>
+        </simpletable>
+      </section>
+      <section>
+<title>Approved technical requirements</title>
+<ol>
+<li>Remove declarations of <xmlatt>xtrf</xmlatt> and <xmlatt>xtrc</xmlatt> from the grammar
+files.</li>
+<li>Remove use of the <parameterentity>global-atts</parameterentity> attribute group, which is
+currently used solely to define those two attributes.</li>
+</ol>
+</section>
+      <section>
+        <title>Dependencies or interrelated proposals</title>
+        <p>N/A</p>
+      </section>
+      <section>
+        <title>Modified grammar files</title>
+<p>For RNG, the following group and declarations will be removed from
+<filepath>commonElementsMod.rng</filepath>:<codeblock>&lt;define name="global-atts">
+      &lt;optional>
+        &lt;attribute name="xtrc"/>
+      &lt;/optional>
+      &lt;optional>
+        &lt;attribute name="xtrf"/>
+      &lt;/optional>
+    &lt;/define></codeblock></p>
+<p>In addition, all uses of the following should be removed; this is currently used on <b>every</b>
+RNG element declaration, so there is no benefit to listing every instance in the
+grammar:<codeblock>&lt;ref name="global-atts"/></codeblock></p>
+<p>For DTDs, the following entity and declarations will be deleted from
+<filepath>commonElements.mod</filepath>:<codeblock>&lt;!ENTITY % global-atts
+              "xtrc
+                          CDATA
+                                    #IMPLIED
+               xtrf
+                          CDATA
+                                    #IMPLIED"
+></codeblock></p>
+<p>In addition, all uses of the following should be removed; this is currently used on <b>every</b>
+DTD element declaration, so there is no benefit to listing every instance in the
+grammar:<codeblock>%global-atts;</codeblock></p>
+      </section>
+<section>
+<title>Modified terminology</title>
+<p>N/A</p>
+</section>
+      <section>
+        <title>Modified specification documentation</title>
+<p>The <xref
+href="http://docs.oasis-open.org/dita/dita/v1.3/errata01/os/complete/part1-base/langRef/attributes/debugAttributes.html"
+format="html" scope="external">Debug Attributes</xref> topic will be removed from the specification.
+None of the content will be preserved and no new content is required elsewhere.</p>
+      </section>
+<section>
+<title>Migration plans for backwards incompatibilities</title>
+<ul>
+<li>Any documents that specify <xmlatt>xtrf</xmlatt> or <xmlatt>xtrc</xmlatt> in the source will
+need to remove the attributes. There is no migration plan for moving information to other
+attributes; these attributes were never intended for use in source, so any existing use is
+non-standard and we cannot predict the proper migration path (if any).</li>
+<li>Specialization or constraint modules that include references to the <codeph>global-atts</codeph>
+group or parameter entity will need to remove those references. This will most easily be
+accomplished with a search/replace operation that replaces the reference with an empty value.</li>
+<li>Any specialization or constraint modules that explicitly add these attributes to an attribute
+list will need to remove the attribute declarations, but this is less likely as the most common
+design pattern is to reference the group as we do in every OASIS element declaration.</li>
+</ul>
+</section>
+    </body>
+  </topic>
+</dita>
