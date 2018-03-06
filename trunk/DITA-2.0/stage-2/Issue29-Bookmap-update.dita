@@ -43,10 +43,6 @@
     proposal will make it easier to make use of <xmlelement>ditavalref</xmlelement> at the root
     level and make it easier to create and maintain  keydefs.</p></section>
 <section><title>Use cases</title><p><ol id="ol_vyj_wrx_vcb">
-     <li>A company wants to create a custom cover page for their PDF documents and they need more
-      metadata in the bookmap <p>The current version of DITA Bookmap does not support <xmlelement>ditavalref</xmlelement> at
-       the root level. The first instance where <xmlelement>keydefs</xmlelement> can be defined is in
-       &lt;frontmatter>.</p></li>
      <li>A writer wants to create a keydefs for a map in a convenient location in the map.<p>The
               current version of the DITA Bookmap does allow keydefs to be created, but you need to
               do it inside one of the main top level elements. like
@@ -64,8 +60,8 @@
    <p>The purpose of the proposal is to add some enhancements to bookmap, with a minimal amount of
     impact at the processing end of the pipeline but will make things a bit easier for the end user. <ul>
      <li>Add <xmlelement>ditavalref</xmlelement> before <xmlelement>frontmatter</xmlelement></li>
-     <li>Create a placeholder or anchor element that will allow users to create specializations to
-      extend bookmap markup functionality</li>
+     <li>Create a <xmlelement>mapresources</xmlelement> as an element that will allow users to
+            reference elements that are specializations of <xmlelement>topicref</xmlelement>.</li>
      <li>Create a domain specialization to group <xmlelement>keydefs</xmlelement> prior to
        <xmlelement>frontmatter</xmlelement>.</li>
     </ul></p>
@@ -90,12 +86,13 @@
          <dt>New domain</dt>
          <dd>
           <ul id="ul_l21_yr2_wcb">
-           <li>Bookmap Keydefs <ul id="ul_g1y_yr2_wcb">
-             <li>Add a domain specializations that will allow the definition of a wrapper element to
-              define <xmlelement>keydefs</xmlelement> in a <xmlelement>bookmap</xmlelement> or other
-              strictly constrained publication maps. This domain is based on
-               <xmlelement>bookmapresources</xmlelement></li>
-            </ul></li>
+           <li>Map resources <ul id="ul_g1y_yr2_wcb">
+                          <li>Add a domain specializations that will allow the definition of a
+                            wrapper element to define <xmlelement>keydefs</xmlelement> in a
+                              <xmlelement>bookmap</xmlelement> or other strictly constrained
+                            publication maps. This domain is based on
+                              <xmlelement>mapresources</xmlelement></li>
+                        </ul></li>
           </ul>
          </dd>
         </dlentry>
@@ -103,22 +100,19 @@
          <dt>New element</dt>
          <dd>
 <ul>
-<li><xmlelement>bookmapresources</xmlelement><ul id="ul_eqn_4k5_5cb">
-             <li>This element is a placeholder that would allow specializations of
-                              <xmlelement>topicref</xmlelement> to be available in a bookmap.</li>
-             <li>The element is optional after the <xmlelement>bookmeta</xmlelement>.</li>
-            </ul></li>
+<li><xmlelement>mapresources</xmlelement><ul id="ul_eqn_4k5_5cb">
+                          <li>This element is a placeholder that would allow specializations of
+                              <xmlelement>topicref</xmlelement> to be available in a bookmap. The
+                            element is defined a s resource-only element.</li>
+                          <li>The element is optional after the
+                            <xmlelement>ditavalref</xmlelement>.</li>
+                        </ul></li>
            <li><xmlelement>ditavalref</xmlelement><ul id="ul_ajt_pk5_5cb">
              <li>This is an existing element that is available in the base
                               <xmlelement>map</xmlelement>. We are simply making it available in the
                             top level portion of <xmlelement>bookmap</xmlelement></li>
-             <li>The element is optional after the <xmlelement>bookmapresources</xmlelement> and
-              before <xmlelement>frontmatter</xmlelement>.</li>
+             <li>The element is optional after the <xmlelement>bookmeta</xmlelement>.</li>
             </ul></li>
-           <li><xmlelement>bookmakers</xmlelement><ul id="ul_qxf_3s2_wcb">
-                          <li>This element will be used to define <xmlelement>keydefs</xmlelement>
-                            for <xmlelement>bookmap</xmlelement>.</li>
-                        </ul></li>
 </ul>
 </dd>
         </dlentry>
@@ -128,8 +122,9 @@
      <dlentry>
       <dt>Processing impact</dt>
       <dd>
-       <p>None. <xmlelement>keydefs</xmlelement> and <xmlelement>ditavalref</xmlelement> are already
-                supported features of DITA 1.3.</p>
+       <p>None. <xmlelement>ditavalref</xmlelement> are already supported features of DITA 1.3. And
+                  <xmlelement>mapresources</xmlelement> is a specialization of  topicref as a
+                resource-only element.</p>
       </dd>
      </dlentry>
     </dl><dl>
@@ -160,10 +155,10 @@
     &lt;booktitle>
         &lt;mainbooktitle>Test&lt;/mainbooktitle>
     &lt;/booktitle>
-    &lt;bookmapkeydefs>
-        &lt;keydef keys="test" href="test.dita">&lt;/keydef>
-    &lt;/bookmapkeydefs>
     &lt;ditavalref href="test.ditaval"/>
+    &lt;mapresources>
+        &lt;keydef keys="test" href="test.dita">&lt;/keydef>
+    &lt;/mapresources>
 &lt;/bookmap></codeblock></p><p>
         Element definition in the bookmap DTD:
         <codeblock>
@@ -171,8 +166,8 @@
      &lt;!ENTITY % bookmap.content
      "((%title; | %booktitle;)?,
      (%bookmeta;)?,
-     (%bookmapresources;)?,
-     (%ditavalref;)?,
+     (%ditavalref;)*,
+     (%mapresources;)?,
      (%frontmatter;)?,
      (%chapter;)*,
      (%part;)*,
@@ -182,41 +177,12 @@
      (%reltable;)*)"
      >
     
-    &lt;!ENTITY % bookmapresources.content
-                       "((%topicmeta;)?,
-                         (%anchor; |
-                          %data.elements.incl; |
-                          %navref; |
-                          %topicref;)*)"
-    >
-    &lt;!ENTITY % bookmapresources.attributes
-              "href
-                          CDATA
-                                    #IMPLIED
-               keyref
-                          CDATA
-                                    #IMPLIED
-               keys
-                          CDATA
-                                    #IMPLIED
-               query
-                          CDATA
-                                    #IMPLIED
-               copy-to
-                          CDATA
-                                    #IMPLIED
-               outputclass
-                          CDATA
-                                    #IMPLIED
-               %topicref-atts;
-               %univ-atts;"
-    >
-</codeblock></p>Element
+    </codeblock></p>Element
       override in the bookmap
-        shell:<codeblock>&lt;!ENTITY % bookmapresources  "%bookmapkeydefs-d-bookmapresources;
+        shell:<codeblock>&lt;!ENTITY % mapresources  "%mapresources-d-mapresources;
  "></codeblock><p>Domain
-        definition:</p><codeblock>&lt;!ENTITY % bookmapkeydefs
-                       "bookmapkeydefs"                               >
+        definition:</p><codeblock>&lt;!ENTITY % mapresources
+                       "mapresources"                               >
 
 
 &lt;!-- ============================================================= -->
@@ -224,31 +190,33 @@
 &lt;!-- ============================================================= -->
 
 
-&lt;!ENTITY % bookmapkeydefs.content
-                       "(%keydef;)*"                         
+&lt;!ENTITY % mapresources.content
+                       "(%keydef;|%mapref;|%subjectScheme;|%topicsubject;)*"                         
 >
 
-&lt;!ENTITY % bookmapkeydefs.attributes
+&lt;!ENTITY % mapresources.attributes
               "outputclass
                           CDATA
                                     #IMPLIED
-               %topicref-atts;
+               processing-role
+                          CDATA
+                                    'resource-only'
                %univ-atts;"
 >
 
-&lt;!ELEMENT  bookmapkeydefs %bookmapkeydefs.content;>
-&lt;!ATTLIST  bookmapkeydefs %bookmapkeydefs.attributes;>
+&lt;!ELEMENT  mapresources %bookmapkeydefs.content;>
+&lt;!ATTLIST  mapresources %bookmapkeydefs.attributes;>
 
-&lt;!ATTLIST  bookmapkeydefs %global-atts;  class CDATA "+ map/topicref bookmap/bookmapresources bookmapkeydefs-d/bookmapkeydefs ">
+&lt;!ATTLIST  mapresources %global-atts;  class CDATA "+ map/topicref  mapresources-d/bookmapkeydefs ">
 </codeblock><p>Domain
         entity definition:
       </p><codeblock>
-    &lt;!ENTITY % bookmapkeydefs-d-bookmapresources
-    "bookmapkeydefs"
+    &lt;!ENTITY % mapresources-d-mapresources
+    "mapresources"
     >
         
-    &lt;!ENTITY bookmapkeydefs-d-att
-    "(map bookmapkeydefs-d)"
+    &lt;!ENTITY mapresources-d-att
+    "(map mapresources-d)"
     ></codeblock>
     </section>
 </refbody>
