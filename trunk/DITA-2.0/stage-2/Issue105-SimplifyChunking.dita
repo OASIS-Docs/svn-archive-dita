@@ -1,0 +1,469 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE reference PUBLIC "-//OASIS//DTD DITA Reference//EN"
+ "reference.dtd">
+<reference id="IssueNumber00" xml:lang="en-us">
+<title>DITA 2.0 proposed feature #105: Redesign chunking</title>
+<shortdesc>Simplify how the <xmlatt>chunk</xmlatt> attribute is defined to 1) make it easier to use,
+and 2) make implementation easier and more reliable.</shortdesc>
+<refbody>
+<section><title>Date and version information</title><p>Include the following information:<dl>
+<dlentry>
+<dt>Date that this feature proposal was completed</dt>
+<dd>14 March 2018</dd>
+</dlentry>
+<dlentry>
+<dt>Champion of the proposal</dt>
+<dd>Robert D Anderson</dd>
+</dlentry>
+<dlentry>
+<dt>Links to any previous versions of the proposal</dt>
+<dd>Stage 1 proposal 28 Feb 2018: <xref
+href="https://lists.oasis-open.org/archives/dita/201802/msg00106.html" format="html"
+scope="external"/></dd>
+</dlentry>
+<dlentry>
+<dt>Links to minutes where this proposal was discussed at stage 1 and moved to stage 2</dt>
+<dd>xxx</dd>
+</dlentry>
+<dlentry>
+<dt>Links to e-mail discussion that resulted in new versions of the proposal</dt>
+<dd>xxx</dd>
+</dlentry>
+<dlentry>
+<dt>Link to the GitHub issue</dt>
+<dd><xref href="https://github.com/oasis-tcs/dita/issues/105" format="html" scope="external"/></dd>
+</dlentry>
+</dl></p></section>
+<section><title>Original requirement or use case</title><p>Redesign the chunk attribute for the following reasons / benefits:<ul>
+<li>Make it easier to use (rename useful tokens to intuitive values)</li>
+<li>Make it easier to implement (discard operations that are not useful or are edge cases)</li>
+</ul></p></section>
+<section><title>Use cases</title>
+<ul>
+<li>Make it easier to use: the current tokens are not obvious. To someone who is not already very
+familiar with the values, the most common values (<codeph>chunk="to-content"</codeph> to merge
+content and <codeph>chunk="by-topic"</codeph> to split content) are not intuitive and require
+frequent use of DITA reference documentation. It's also not clear from the value-names whether those
+values would apply to the referenced document, child documents in a map hierarchy, or both.
+Replacing these two tokens</li>
+<li>Make it easier to use and implement: the current attribute tries to do too many things at one
+time, resulting in complex and difficult-to-implement attribute values. The attribute values in DITA
+1.3 attempt to do three things at once (select how much of a single document should be published,
+decide how to combine multiple documents, and decide how to render those combinations). To use these
+effectively an author must use multiple tokens in the single attribute. All 7 original tokens for
+these functions are non-obvious, making it very difficult to know which and what combination of
+these tokens are necessary. Most of the additional behaviors are rarely (if ever used), resulting in
+little or no benefit from the additional values.</li>
+<li>Make the spec (and implementations) easier to maintain: the original 7 values were defined in a
+topic on <xref href="http://docs.oasis-open.org/dita/v1.1/OS/archspec/chunking.html" format="html"
+scope="external">chunking in DITA 1.1</xref>. The values were not rigorously explained, and there
+was no explanation of how they interacted. Later versions of the specification attempted to clarify
+some of the missing information, but this topic has been very difficult to work with given the need
+to support all interpretations of what came in with the first version. In addition, implementations
+have often been unclear about how to handle combinations; using DITA-OT as an example, the need to
+handle many (often non-sensical) possible combinations has resulted in very complex, error-prone,
+and hard to maintain code.</li>
+</ul></section>
+<section rev="2.0">
+<title>New terminology</title>
+<p>N/A</p>
+</section>
+  <section>
+   <title>Proposed solution</title>
+<ol>
+<li>
+<p>Remove all of the current values (one value, <codeph>to-navigation</codeph>, is already
+deprecated).</p>
+</li>
+<li>
+<p>Define one new value <codeph>merge</codeph> to handle the most common scenario, merging multiple
+DITA documents into one. When specified on a map, it means that all documents referenced by the map
+should be merged into one. When specified on a branch of a map, it means that all documents
+referenced within that branch should be merged into one. We also need to clearly define what happens
+with submaps; I suggest that chunk on the root of a submap should be respected, but can be
+overridden by the referencing element.</p>
+<p>There is no other way to undo this token, per discussion on the list after my initial stage 1
+proposal: once you are within a map or branch operating under the <codeph>merge</codeph> value, all
+documents in that context will be merged.</p>
+</li>
+<li>
+<p>Define one new value <codeph>split</codeph> to handle the second most common scenario of
+splitting one DITA document into many. When specified on a <xmlelement>topicref</xmlelement>, it
+indicates that in a context like HTML5, all topics within the referenced document should be
+published individually rather than as one document. File names for documents that are split are up
+to the implementation; we could optionally suggest that names be taken from topic IDs within the
+split document, but implementations must be free to choose alternate schemes that make sense in
+their context.</p>
+<p>This token applies only to the referenced document. However, if specified on the map element, it
+should be treated as if it applies to all references in that document, unless a token value of
+<codeph>merge</codeph> is encountered, in which case <codeph>merge</codeph> is used for that entire
+branch of the map.</p>
+<p>When a document referenced by <xmlelement>topicref</xmlelement> is split into multiple documents,
+the result can be interpreted as multiple <xmlelement>topicref</xmlelement> references to those
+documents (with the same nesting hierarchy). Any nested <xmlelement>topicref</xmlelement> elements
+within the original <xmlelement>topicref</xmlelement>
+<term>SHOULD</term> be treated as if they are nested within the final
+<xmlelement>topicref</xmlelement> from the chunk result.
+<!--<note>I do want to get feedback on this aspect. Assume the following input map:<codeblock>&lt;map>
+&lt;topicref chunk="split" href="oddity.dita">
+  &lt;topicref href="wheredoigo.dita"/>
+&lt;/topicref>
+&lt;/map></codeblock><p>Now assume the following different versions of <filepath>oddity.dita</filepath>. In each case, the description above would cause the contents of <filepath>wheredoigo.dita</filepath> to be nested as a child of the topic with <codeph>id="hereigo"</codeph>. Is this correct?<ol><li><codeblock>&lt;topic id="a">
+  &lt;title>Root topic&lt;/title>
+  &lt;body>...&lt;/body>
+  &lt;topic id="b">
+    &lt;title>Sub-topic&lt;/title>
+    &lt;body>...&lt;/body>
+    &lt;topic id="hereigo">
+      &lt;title>The "where do I go" topic will go in here&lt;/title>
+      &lt;body>...&lt;/body>
+      &lt;!-/- wheredoigo effectively gets nested here -/->
+    &lt;/topic>
+  &lt;/topic>
+&lt;/topic>
+  </codeblock></li><li><codeblock>&lt;topic id="a">
+  &lt;title>Root topic&lt;/title>
+  &lt;body>...&lt;/body>
+  &lt;topic id="b">
+    &lt;title>Sub-topic&lt;/title>
+    &lt;body>...&lt;/body>
+    &lt;topic id="c">
+      &lt;title>sub-sub-topic&lt;/title>
+      &lt;body>...&lt;/body>
+    &lt;/topic>
+  &lt;/topic>
+  &lt;topic id="hereigo">
+    &lt;title>The "where do I go" topic will go in here&lt;/title>
+    &lt;body>...&lt;/body>
+    &lt;!-/- wheredoigo effectively gets nested here -/->
+  &lt;/topic>
+&lt;/topic>
+  </codeblock></li><li><codeblock>&lt;dita>
+  &lt;topic id="a">
+    &lt;title>Root topic&lt;/title>
+    &lt;body>...&lt;/body>
+    &lt;topic id="b">
+      &lt;title>Sub-topic&lt;/title>
+      &lt;body>...&lt;/body>
+      &lt;topic id="c">
+        &lt;title>sub-sub-topic&lt;/title>
+        &lt;body>...&lt;/body>
+      &lt;/topic>
+    &lt;/topic>
+  &lt;/topic>
+  &lt;topic id="hereigo">
+      &lt;title>The "where do I go" topic will go in here&lt;/title>
+      &lt;body>...&lt;/body>
+      &lt;!-/- wheredoigo effectively gets nested here -/->
+  &lt;/topic>
+&lt;/dita>  </codeblock></li></ol></p><p>Of course to some extent this is a general issue – the exact same question would come up without chunking when converting the original map to PDF. However, because evaluating the <codeph>split</codeph> token will effectively create a new <xmlelement>topicref</xmlelement> nesting hierarchy, we must address where children go, even if it is to say "processors do what they want".</p></note>--></p>
+</li>
+<li>
+<p>This attribute should continue to be defined as CDATA, which would allow applications to define
+additional tokens, although I expect those will be rare. One potential advantage to this approach is
+that DITA 1.x values in the token would still remain valid (but ignored). It's worth considering
+whether we should avoid some of the DITA 1.x confusion by stating that the attribute can only
+contain one token (although this might limit extension support somewhat and would also mean some
+valid DITA 1.x values are no longer legal).</p>
+</li>
+<li>
+<p>All remaining behaviors associated with DITA 1.x chunking are no longer supported by this
+attribute. I have not encountered any use of them outside of test scenarios, so we should keep this
+simple with only the two defined behaviors.</p>
+<p>Because the original values were trying to accomplish several things at once, I suggest that
+<i>if any of those other behaviors are still required</i>, alternate attributes be defined to handle
+them. I do not intend to define those attributes as part of this proposal. That work should only be
+done if somebody has a strong need for the attributes.</p>
+</li>
+</ol>
+<note>One major aspect of chunking remains unchanged here: many aspects are entirely dependent on
+the final rendered format of the content. For example, if a map is being published as PDF where
+there is only one output document, the merge/split process is irrelevant. I've also defined HTML5
+styles where the only valid result is one merged document. So when written up, this needs to be
+described in a way that allows for such implementation or format-based outcomes.</note>
+  </section>
+<section><title>Benefits</title><dl>
+<dlentry>
+<dt>Who will benefit from this feature?</dt>
+<dd>
+<ol>
+<li>Authors wishing to chunk or split documents</li>
+<li>Those trying to implement chunking in a processor</li>
+<li>Maintainers of the DITA specification and of DITA tools who can now provide a clear explanation
+of the function</li>
+</ol>
+</dd>
+</dlentry>
+<dlentry>
+<dt>What is the expected benefit?</dt>
+<dd>
+<ol>
+<li>Chunking is easier to use</li>
+<li>Chunking is easier to implement</li>
+<li>Improved documentation (in the spec and elsewhere)</li>
+<li>DITA is simplified by making the feature more intuitive and by removing features that are not
+used + make the simple case difficult</li>
+</ol>
+</dd>
+</dlentry>
+<dlentry>
+<dt>How many people probably will make use of this feature?</dt>
+<dd>Many, based on my own experience and based on the number of open defect reports against DITA-OT
+chunking</dd>
+</dlentry>
+<dlentry>
+<dt>How much of a positive impact is expected for the users who will make use of the feature?</dt>
+<dd>Significant improvement over the current feature</dd>
+</dlentry>
+</dl>h</section>
+<section><title>Technical requirements</title>
+<dl>
+<dlentry rev="2.0">
+<dt>Renaming or refactoring elements and attributes</dt>
+<dd>
+<dl>
+<dlentry>
+<dt>Renaming or refactoring an attribute</dt>
+<dd>
+<p>The current attribute values are not defined in the grammar file, so the grammar definition does
+not change.</p>
+<p>In the specification, the current definition for all 6 valid values and 1 deprecated value will
+be removed. The will be replaced with the two values given above.</p>
+<p>This applies to all uses of the <xmlatt>chunk</xmlatt> attribute; no elements will get the
+attribute that did not have it before, and no elements that had the attribute will have it
+removed.</p>
+</dd>
+</dlentry>
+</dl>
+</dd>
+</dlentry>
+<dlentry>
+<dt>Processing impact</dt>
+<dd>
+<ul>
+<li>The <codeph>chunk="merge"</codeph> attribute value will be equivalent to the current
+<codeph>chunk="to-content"</codeph> value when no other chunk tokens are present, so implementations
+will need to adjust for the new value.</li>
+<li>The <codeph>chunk="split"</codeph> attribute value will be equivalent to the current
+<codeph>chunk="by-topic"</codeph> value when no other chunk tokens are present, so implementations
+will need to adjust for the new value.</li>
+<li>Removing other tokens, removing the ability to combine unrelated tokens, and defining these new
+values in a way that is clear &amp; simple will all allow applications to remove the many conditions
+required to support old values.</li>
+<li>The feature may have an impact on how result documents are named, but that should generally be
+left up to processors.</li>
+</ul>
+</dd>
+</dlentry>
+</dl>
+<dl>
+<dlentry>
+<dt>Overall usability</dt>
+<dd>The chunking feature today is hard to use and hard to implement. This should address both
+concerns, resulting in a much more usable experience in all aspects of DITA chunking.</dd>
+</dlentry>
+</dl></section>
+<section rev="2.0">
+<title>Backwards compatibility</title>
+<dl>
+<dlentry>
+<dt>Was this change previously announced in an earlier version of DITA?</dt>
+<dd>No, although I have personally described this in public venues as one feature sure to be
+redesigned in DITA 2.0.</dd>
+</dlentry>
+<dlentry>
+<dt>Changing the meaning of an element or attribute in a way that would disallow existing
+usage?</dt>
+<dd>Yes; for the most common uses (possibly for the only real-world uses), the migration path is
+clear.</dd>
+</dlentry>
+</dl>
+</section>
+<section rev="2.0">
+<title>Migration plan</title>
+<dl>
+<dlentry>
+<dt>Documents</dt>
+<dd>The easiest path is likely to use search/replace across DITA maps, and update chunking tokens to
+use the new value.</dd>
+</dlentry>
+<dlentry>
+<dt>Processors</dt>
+<dd>Processors will need to be updated to handle the new tokens. As a first approach they could
+simply treat the new values the same way as older equivalent values, but I would expect that over
+time many tools will want to replace older chunking processes with new ones.</dd>
+</dlentry>
+<dlentry>
+<dt>Might any existing specialization or constraint modules need to be migrated?</dt>
+<dd>Unlikely, although possible in theory. The only case where this could happen is if a module was
+designed to explicitly enumerate values for <xmlatt>chunk</xmlatt>. In that case, the same modules
+would need to allow for the new tokens.</dd>
+</dlentry>
+</dl>
+</section>
+  <section>
+   <title>Costs</title>
+<dl>
+<dlentry>
+<dt>Maintainers of the grammar files</dt>
+<dd>N/A</dd>
+</dlentry>
+<dlentry>
+<dt>Editors of the DITA specification</dt>
+<dd>
+<ul>
+<li>How many new topics will be required? 0</li>
+<li>How many existing topics will need to be edited? Two topics will need significant editing (<xref
+href="http://docs.oasis-open.org/dita/dita/v1.3/errata01/os/complete/part1-base/archSpec/base/chunkingdetails.html#chunkingdetails"
+format="html" scope="external">Using the <xmlatt>chunk</xmlatt> attribute</xref> and <xref
+href="http://docs.oasis-open.org/dita/dita/v1.3/errata01/os/complete/part1-base/archSpec/base/chunkingexamples.html"
+format="html" scope="external">chunking examples</xref>. We may wish to revise the current
+definition of <xmlatt>chunk</xmlatt> in the <xref
+href="http://docs.oasis-open.org/dita/dita/v1.3/errata01/os/complete/part1-base/langRef/attributes/commonMapAttributes.html#topicref-atts"
+format="html" scope="external">attribute details</xref> topic, although the current definition
+actually works better for the new design than for the old.</li>
+<li>Will the feature require substantial changes to the information architecture of the DITA
+specification? No.</li>
+<li rev="2.0">If there is new terminology, is it likely to conflict with any usage of those terms in
+the existing specification? N/A</li>
+</ul>
+</dd>
+</dlentry>
+<dlentry>
+<dt>Vendors of tools</dt>
+<dd>Tools that implement chunking can take a quick approach (interpret the new values exactly the
+same as old ones), which should have minimal cost. Alternatively, they may wish to rewrite the
+chunking process, which will have a larger cost (hard to specify exactly due to widely different
+tool scenarios).</dd>
+</dlentry>
+<dlentry>
+<dt>DITA community-at-large</dt>
+<dd>
+<ul>
+<li>This should not add to the perception that DITA is too complex (it should do the opposite).</li>
+<li>It should be simple for end users to understand - that is the primary goal. This should be much
+simpler than the current design.</li>
+<li rev="2.0">Backwards compatibility: any documents that use chunking today will require migration,
+but with low cost (search-and-replace which can be done before or after the switch to a fully DITA
+2.0 environment).</li>
+</ul>
+</dd>
+</dlentry>
+<dlentry>
+<dt>Producing migration instructions or tools</dt>
+<dd>
+<ul>
+<li>Migration instructions (as part of a larger migration document) will be minimal, likely only a
+few paragraphs with small code examples.</li>
+<li>No independent publication for this feature migration will be needed.</li>
+<li>If other tools exist to migrate DITA documents, this would be an easy addition to those tools,
+but absent that tool this would be more easily done with search-and-replace routines.</li>
+</ul>
+</dd>
+</dlentry>
+</dl>
+  </section>
+<section><title>Examples</title>
+<fig id="fig_rz5_vfv_bdb">
+<title>Creating a single monolithic result document from a root map</title>
+<codeblock>&lt;map chunk="merge">
+   &lt;title>Previously this would have been chunk="to-content"&lt;/title>
+   &lt;topicref href="hello.dita">...&lt;/topicref>
+   &lt;topicref href="world.dita">...&lt;/topicref>
+   ...
+&lt;/map>
+   </codeblock>
+</fig>
+<fig id="fig_cmk_bgv_bdb">
+<title>Creating multiple result documents from a single document</title>
+<p>In the case where <filepath>hello.dita</filepath> contains 5 topics (either nested or peers
+within a <xmlelement>dita</xmlelement> element), the following markup would result in
+<filepath>hello.dita</filepath> being split into 5 individual documents. How the documents are
+handled at that point is up to the processor (in HTML5 output where one input file generally = one
+output file, this would turn <filepath>hello.dita</filepath> into five output files, presumably
+named after topic IDs within the original document).</p>
+<codeblock>&lt;map>
+   &lt;title>Previously this would have used chunk="by-topic"&lt;/title>
+   &lt;topicref href="hello.dita" chunk="split">...&lt;/topicref>
+   &lt;topicref href="world.dita">...&lt;/topicref>
+   ...
+&lt;/map>
+   </codeblock>
+</fig>
+<fig id="fig_zk4_jgv_bdb">
+<title>Creating multiple result documents from every source DITA document</title>
+<p>In the case where <filepath>hello.dita</filepath> and <filepath>world.dita</filepath>
+<i>each</i> contain 5 topics each (either nested or peers within a <xmlelement>dita</xmlelement>
+element), the following markup would result in the two original documents being split into 10
+individual documents, with the same handling caveats as above.</p>
+<codeblock>&lt;map chunk="split">
+   &lt;title>Previously this would have used chunk="by-topic"&lt;/title>
+   &lt;topicref href="hello.dita">
+     &lt;topicref href="world.dita">&lt;/topicref>
+    &lt;/topicref>
+&lt;/map>
+   </codeblock>
+</fig>
+<fig id="fig_a5r_qpw_bdb">
+<title>Explicit example of split topic with resulting hierarchy</title>
+<p>Assume the very simple map below with a single topic <filepath>simple.dita</filepath>, and the
+contents of <filepath>simple.dita</filepath> are also shown.</p>
+<codeblock>&lt;map>
+   &lt;title>Very simple "split" example&lt;/title>
+   &lt;topicref href="simple.dita"/>
+&lt;/map>
+
+simple.dita:
+&lt;topic id="a">
+  &lt;title>Root topic&lt;/title>
+  &lt;body>...&lt;/body>
+  &lt;topic id="b">
+    &lt;title>Sub-topic&lt;/title>
+    &lt;body>...&lt;/body>
+    &lt;topic id="c">
+      &lt;title>sub-sub-topic&lt;/title>
+      &lt;body>...&lt;/body>
+    &lt;/topic>
+  &lt;/topic>
+  &lt;topic id="jumpup">
+    &lt;title>another sub-topic&lt;/title>
+    &lt;body>...&lt;/body>
+  &lt;/topic>
+&lt;/topic></codeblock>
+<p>The document <filepath>simple.dita</filepath> contains four topics; the chunking operation
+<codeph>split</codeph> effectively results in the following map, with each document containing only
+one topic. For this sample the file names are taken from the topic IDs for clarity but this is not
+required.<codeblock>&lt;map>
+  &lt;title>Very simple "split" example&lt;/title>
+  &lt;topicref href="a.dita">
+    &lt;topicref href="b.dita">
+      &lt;topicref href="c.dita"/>
+    &lt;/topicref>
+    &lt;topicref href="jumpup.dita"/>
+  &lt;/topicref>
+&lt;/map></codeblock></p>
+</fig>
+<fig id="fig_tnk_hqw_bdb">
+<title>Edge case: "split" becomes "merge"</title>
+<p>Assume the following map, where <codeph>chunk="split"</codeph> on the root element means that all
+topics within this map structure are split by default, but a branch within the map sets
+<codeph>chunk="merge"</codeph>:</p>
+<codeblock>&lt;map chunk="split">
+  &lt;title>Split most, but not one branch&lt;/title>
+  &lt;topicref href="splitme.dita">...&lt;/topicref>
+  &lt;topicref href="exception.dita" chunk="merge">...&lt;/topicref>
+  &lt;topicref href="splitmetoo.dita">...&lt;/topicref>
+&lt;/topicref></codeblock>
+<p>Assume as well that no other <xmlatt>chunk</xmlatt> attributes are specified in this map. The
+following is true:<ol>
+<li>The document <filepath>splitme.dita</filepath> and all documents within that branch will be
+split apart if they contain more than one topic</li>
+<li>Because of the <codeph>chunk="merge"</codeph> setting, the second branch with
+<filepath>exception.dita</filepath> at the root will result in a single result document</li>
+<li>The document <filepath>splitmetoo.dita</filepath> and all documents within that branch will be
+split apart if they contain more than one topic</li>
+</ol></p>
+</fig></section>
+</refbody>
+</reference><?Pub Caret -3?>
+<?Pub *0000003625?>
