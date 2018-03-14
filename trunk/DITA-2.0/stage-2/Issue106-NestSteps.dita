@@ -1,0 +1,348 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE reference PUBLIC "-//OASIS//DTD DITA Reference//EN"
+ "reference.dtd">
+<reference id="IssueNumber00" xml:lang="en-us">
+<title>DITA 2.0 proposed feature #106: Allow <xmlelement>steps</xmlelement> to nest</title>
+<shortdesc>Allow the <xmlelement>steps</xmlelement> element to nest, in order to address one of our
+more common authoring pain points, simplify reuse, and reduce overall element count.</shortdesc>
+<refbody>
+<section><title>Date and version information</title>
+<dl>
+<dlentry>
+<dt>Date that this feature proposal was completed</dt>
+<dd>14 March 2018</dd>
+</dlentry>
+<dlentry>
+<dt>Champion of the proposal</dt>
+<dd>Robert D. Anderson</dd>
+</dlentry>
+<dlentry>
+<dt>Links to any previous versions of the proposal</dt>
+<dd>
+<ul>
+<li>Original thread raising the issue 20 July 2017: <xref
+href="https://lists.oasis-open.org/archives/dita/201707/msg00037.html" format="html"
+scope="external"/></li>
+<li>Discussed 1 August 2017: <xref
+href="https://lists.oasis-open.org/archives/dita/201708/msg00004.html" format="html"
+scope="external"/></li>
+</ul>
+</dd>
+</dlentry>
+<dlentry>
+<dt>Links to minutes where this proposal was discussed at stage 1 and moved to stage 2</dt>
+<dd>xxx</dd>
+</dlentry>
+<dlentry>
+<dt>Links to e-mail discussion that resulted in new versions of the proposal</dt>
+<dd>xxx</dd>
+</dlentry>
+<dlentry>
+<dt>Link to the GitHub issue</dt>
+<dd><xref href="https://github.com/oasis-tcs/dita/issues/106" format="html" scope="external"/></dd>
+</dlentry>
+</dl></section>
+<section><title>Original requirement or use case</title><p>Discussed August 1 2017: The current task structure allows <xmlelement>substeps</xmlelement> to
+be nested within <xmlelement>steps</xmlelement>, but you cannot nest <xmlelement>steps</xmlelement>
+within itself or <xmlelement>substeps</xmlelement> within itself, making it impossible to nest any
+sort of step beyond the second level. We have heard the following requests related to that
+structure, all suggesting that <xmlelement>steps</xmlelement> should be able to nest within itself:<ul>
+<li>I need the ability to nest three levels of steps/sub-steps. The current limitation is arbitrary,
+with the TC deciding for me that I am supposed to create additional nested tasks. The current
+limitation is also meaningless because I just insert <xmlelement>ol</xmlelement> inside of the
+<xmlelement>info</xmlelement> portion of the step.</li>
+<li>I am frustrated at having to insert different elements for the same type of content. There is no
+semantic difference between <xmlelement>steps</xmlelement> and <xmlelement>substeps</xmlelement> –
+the ability to nest one task within another means that steps in one context are sub-steps in
+another.</li>
+<li>I need to reuse a step in one context as a sub-step in another. I cannot, because the difference
+in elements makes it impossible to establish <xmlatt>conref</xmlatt> relationships between a step
+and a sub-step (even tough as established above, a step in one context is often a sub-step in
+another context).</li>
+<li>My sub-steps don't have a specified order, but the current markup only allows me to use ordered
+<xmlelement>substeps</xmlelement> even though I can have unordered steps at the task level.</li>
+</ul></p></section>
+<section><title>Use cases</title>
+<p>As indicated by the use cases / requirements above:<ul>
+<li>Those who already create 3 levels of lists in a task would like to use proper markup
+(<xmlelement>steps</xmlelement> within <xmlelement>steps</xmlelement> within
+<xmlelement>steps</xmlelement>, rather than <xmlelement>ol</xmlelement> within
+<xmlelement>info</xmlelement> within <xmlelement>substeps</xmlelement> within
+<xmlelement>steps</xmlelement>).</li>
+<li>Those who need to reuse a <xmlelement>substep</xmlelement> from one task as a
+<xmlelement>step</xmlelement> in another (or vice versa) would like to do so with
+<xmlelement>conref</xmlelement> (rather than having to use cut/paste or having to use
+<xmlatt>conref</xmlatt> on individual sub-elements).</li>
+<li>Those who want to use sub-steps without specifying an order would like to do so without
+resorting to <xmlelement>ul</xmlelement> inside of <xmlelement>info</xmlelement>.</li>
+</ul></p></section>
+<section rev="2.0">
+<title>New terminology</title>
+<p>N/A</p>
+</section>
+  <section>
+   <title>Proposed solution</title>
+<ol>
+<li>Allow <xmlelement>steps</xmlelement> to nest within <xmlelement>steps</xmlelement> (after the
+command, as part of the 0-to-many group of elements including <xmlelement>choices</xmlelement>,
+<xmlelement>info</xmlelement>, and other components).</li>
+<li>Because this will also results in <xmlelement>steps</xmlelement> being allowed within a step
+inside <xmlelement>steps-unordered</xmlelement>, we should also allow
+<xmlelement>steps-unordered</xmlelement> to nest in the same way. Otherwise we end up only allowing
+unordered steps at the top level, which results in the same sort of arbitrary restriction we have
+today.</li>
+<li>Remove the <xmlelement>substeps</xmlelement> and <xmlelement>substep</xmlelement> elements,
+which are no longer necessary.</li>
+</ol>
+  </section>
+<section><title>Benefits</title>
+<dl>
+<dlentry>
+<dt>Who will benefit from this feature?</dt>
+<dd>All authors using the task model.</dd>
+</dlentry>
+<dlentry>
+<dt>What is the expected benefit?</dt>
+<dd>
+<ul>
+<li>Reduced frustration</li>
+<li>Easier reuse</li>
+<li>Ability to use appropriate markup for all steps in a task</li>
+</ul>
+</dd>
+</dlentry>
+<dlentry>
+<dt>How many people probably will make use of this feature?</dt>
+<dd>Many users of the task document type.</dd>
+</dlentry>
+<dlentry>
+<dt>How much of a positive impact is expected for the users who will make use of the feature?</dt>
+<dd>Probably a medium impact; this is a long-standing issue that regularly causes small annoyances,
+so fixing it will remove a small but constant source of irritation.</dd>
+</dlentry>
+</dl></section>
+<section><title>Technical requirements</title>
+<dl>
+<dlentry>
+<dt>Adding new elements or attributes</dt>
+<dd>
+<dl>
+<dlentry>
+<dt>Adding an element</dt>
+<dd>This is not exactly adding a new element, but adding an existing element to a new context. The
+definitions of the <xmlelement>steps</xmlelement> element and
+<xmlelement>steps-unordered</xmlelement> elements do not change.</dd>
+</dlentry>
+</dl>
+</dd>
+</dlentry>
+<dlentry rev="2.0">
+<dt>Removing elements or attributes</dt>
+<dd>
+<dl>
+<dlentry>
+<dt>Removing an element</dt>
+<dd>The <xmlelement>substeps</xmlelement> and <xmlelement>substep</xmlelement> elements will be
+removed from the task specialization.</dd>
+</dlentry>
+</dl>
+</dd>
+</dlentry>
+<dlentry>
+<dt>Processing impact</dt>
+<dd>There should be little processing impact; tools with special processing for steps/sub-steps will
+need to handle the possibility of 3 or more levels of nesting, while tools that already rely on
+fallback processing to ordered / unordered lists will see no impact.</dd>
+</dlentry>
+</dl>
+<dl>
+<dlentry>
+<dt>Overall usability</dt>
+<dd>No additional setup is necessary; based on feedback, authors will consider the revised model
+more usable than the existing one, so this will be a slight improvement.</dd>
+</dlentry>
+</dl></section>
+<section rev="2.0">
+<title>Backwards compatibility</title>
+<dl>
+<dlentry>
+<dt>Was this change previously announced in an earlier version of DITA?</dt>
+<dd>No</dd>
+</dlentry>
+<dlentry>
+<dt>Removing or renaming an element that was shipped in DITA 1.3?</dt>
+<dd>Yes, removing <xmlelement>substeps</xmlelement> and <xmlelement>substep</xmlelement> from the
+task specialization.</dd>
+</dlentry>
+<dlentry>
+<dt>Changing a content model by removing something that was previously allowed, or by requiring
+something that was not?</dt>
+<dd>Yes; the change removes <xmlelement>substeps</xmlelement> from the content model of
+<xmlelement>step</xmlelement></dd>
+</dlentry>
+</dl>
+</section>
+<section rev="2.0">
+<title>Migration plan</title>
+<dl>
+<dlentry>
+<dt>Might any existing documents need to be migrated?</dt>
+<dd>Yes, any task that uses <xmlelement>substeps</xmlelement>. If there is a script to migrate
+files, this will make an easy addition to that script. Otherwise, this should be easily accomplished
+with a search/replace operation across files:<ol>
+<li>Replace <codeph>&lt;substep</codeph> with <codeph>&lt;step</codeph></li>
+<li>Replace <codeph>&lt;/substep</codeph> with <codeph>&lt;/step</codeph></li>
+</ol><p>Though unlikely, any existing specializations of <xmlelement>substeps</xmlelement> outside
+of OASIS may require additional migration, but this might also be handled with relevant updates in
+the specialization module (leaving documents untouched).</p></dd>
+</dlentry>
+<dlentry>
+<dt>Might any existing processors or implementations need to change their expectations?</dt>
+<dd>If a processor does something special with <xmlelement>substeps</xmlelement> that behavior will
+need to be updated to work with <xmlelement>steps</xmlelement> inside of
+<xmlelement>steps</xmlelement>, and will also need to ensure it can handle additional levels of
+nesting.</dd>
+</dlentry>
+<dlentry>
+<dt>Might any existing specialization or constraint modules need to be migrated?</dt>
+<dd>Potentially: <ul>
+<li>If a specialization module specializes <xmlelement>substeps</xmlelement>, the element ancestry
+for that new element will need to be updated so that it includes <codeph> task/steps </codeph>
+rather than <codeph> task/substeps </codeph> (and an equivalent update for specializations of
+<xmlelement>substep</xmlelement>).</li>
+<li>If a specialization or constraint module explicitly allows or references either
+<xmlelement>substeps</xmlelement> or <xmlelement>substep</xmlelement>, that module will need to
+remove that reference.</li>
+</ul></dd>
+</dlentry>
+</dl>
+</section>
+  <section>
+   <title>Costs</title>
+   <p>Outline the impact (time and effort) of the feature on the following groups:<dl>
+<dlentry>
+<dt>Maintainers of the grammar files</dt>
+<dd>Small cost of removing 2 element definitions and updating the content model of
+<xmlelement>step</xmlelement></dd>
+</dlentry>
+<dlentry>
+<dt>Editors of the DITA specification</dt>
+<dd>
+<ul>
+<li>No new topics</li>
+<li>Need to remove 2 element reference topics</li>
+</ul>
+</dd>
+</dlentry>
+<dlentry>
+<dt>Vendors of tools</dt>
+<dd>Low cost (if any) as described above.</dd>
+</dlentry>
+<dlentry>
+<dt>DITA community-at-large</dt>
+<dd>This will simplify the language (good impact!) but will result in an additional migration item
+for many task topics. Under the assumption that all topics will require some minimal migration
+regardless, this will present very little additional cost.</dd>
+</dlentry>
+<dlentry>
+<dt>Producing migration instructions or tools</dt>
+<dd>Migration instructions are simple, replacing 2 elements with 2 already known and similarly named
+elements. If tools already exist to migrate documents this should be added (at very low cost), but I
+do not anticipate tools explicitly for this.</dd>
+</dlentry>
+</dl></p>
+  </section>
+<section><title>Examples</title>
+<fig id="fig_gjy_t31_cdb">
+<title>Before/after of basic structure</title>
+<p>Current markup for 3-level
+steps:<codeblock>&lt;steps>
+  &lt;step>&lt;cmd>Major command&lt;/cmd>
+    &lt;substeps>
+      &lt;substep>&lt;cmd>Sub-command&lt;/cmd>
+        &lt;info>
+          &lt;ol>
+            &lt;li>Long way to go, and is this still a command&lt;/li>
+          &lt;/ol>
+        &lt;/info>
+      &lt;/substep>
+    &lt;/substeps>
+  &lt;/step>
+&lt;/steps></codeblock></p>
+<p>New markup for 3-level
+steps:<codeblock>&lt;steps>
+  &lt;step>&lt;cmd>Major command&lt;/cmd>
+    &lt;steps>
+      &lt;step>&lt;cmd>Sub-command&lt;/cmd>
+        &lt;steps>
+          &lt;step>&lt;cmd>Long way to go, and is this still a command&lt;/cmd>&lt;/step>
+        &lt;/steps>
+      &lt;/step>
+    &lt;/steps>
+  &lt;/step>
+&lt;/steps></codeblock></p>
+</fig>
+<fig id="fig_kqv_2j1_cdb">
+<title>Example with unordered sub-steps</title>
+<p>Currently any unordered sub-steps must establish an order (using the ordered
+<xmlelement>substeps</xmlelement>), or must be created with alternate
+markup:<codeblock>&lt;steps>
+  &lt;step>&lt;cmd>This command has some components&lt;/cmd>
+    &lt;info>
+      &lt;ul>
+        &lt;li>As you can see,&lt;/li>
+        &lt;li>the order is not important&lt;/li>
+        &lt;li>But I'd like to mark them up as steps / commands&lt;/li>
+      &lt;/ul>
+    &lt;/info>
+  &lt;/step>
+&lt;/steps></codeblock></p>
+<p>With unordered steps allowed within a <xmlelement>step</xmlelement>, the correct markup can be
+used:<codeblock>&lt;steps>
+  &lt;step>&lt;cmd>This command has some components&lt;/cmd>
+    &lt;steps-unordered>
+      &lt;step>&lt;cmd>As you can see,&lt;/cmd>&lt;/step>
+      &lt;step>&lt;cmd>the order is not important&lt;/cmd>&lt;/step>
+      &lt;step>&lt;cmd>But I'd like to mark them up as steps / commands&lt;/cmd>&lt;/step>
+    &lt;/steps-unordered>
+  &lt;/step>
+&lt;/steps></codeblock></p>
+</fig>
+<fig id="fig_vpc_rj1_cdb">
+<title>Reuse model</title>
+<p>Currently the only ways to reuse a step from one task as a sub-step in another context are to
+either cut and paste, or to use <xmlatt>conref</xmlatt> on every
+component:<codeblock>in topicA.dita:
+&lt;step id="stepZ">
+  &lt;cmd id="stepZcmd">command...&lt;/cmd>
+  &lt;stepxmp id="stepZxmp">example...&lt;/stepxmp>
+  &lt;info id="stepZinfo">more info...&lt;/info>
+  &lt;stepresult id="stepZresult">what you end up with...&lt;/stepresult>
+&lt;/step>
+
+in topicB.dita:
+&lt;substep>
+  &lt;cmd conkeyref="topicA/stepZcmd"/>
+  &lt;stepxmp conkeyref="topicA/stepZxmp"/>
+  &lt;info conkeyref="topicA/stepZinfo"/>
+  &lt;stepresult conkeyref="topicA/stepZresult"/>
+&lt;/subtep></codeblock></p>
+<p>This is ugly, difficult to maintain, and content will be broken if the original stepZ adds or
+removes markup (especially if it adds something like <xmlelement>choices</xmlelement> that is not
+even available in a sub-step). Allowing steps to nest results in the following change; the reuse
+element still requires the empty <xmlelement>cmd</xmlelement> as with any content reference on an
+element with required
+children:<codeblock>in topicA.dita:
+&lt;step id="stepZ">
+  &lt;cmd id="stepZcmd">command...&lt;/cmd>
+  &lt;stepxmp id="stepZxmp">example...&lt;/stepxmp>
+  &lt;info id="stepZinfo">more info...&lt;/info>
+  &lt;stepresult id="stepZresult">what you end up with...&lt;/stepresult>
+&lt;/step>
+
+in topicB.dita:
+&lt;step conkeyref="topicA/stepZ">&lt;cmd/>&lt;/step></codeblock></p>
+</fig></section>
+</refbody>
+</reference><?Pub Caret -3?>
+<?Pub *0000003625?>
