@@ -56,9 +56,9 @@ semantic difference between <xmlelement>steps</xmlelement> and <xmlelement>subst
 the ability to nest one task within another means that steps in one context are sub-steps in
 another.</li>
 <li>I need to reuse a step in one context as a sub-step in another. I cannot, because the difference
-in elements makes it impossible to establish <xmlatt>conref</xmlatt> relationships between a step
-and a sub-step (even tough as established above, a step in one context is often a sub-step in
-another context).</li>
+in elements makes it impossible to establish content reference relationships with
+<xmlatt>conref</xmlatt> or <xmlatt>conkeyref</xmlatt> between a step and a sub-step (even tough as
+established above, a step in one context is often a sub-step in another context).</li>
 <li>My sub-steps don't have a specified order, but the current markup only allows me to use ordered
 <xmlelement>substeps</xmlelement> even though I can have unordered steps at the task level.</li>
 </ul></p></section>
@@ -70,9 +70,9 @@ another context).</li>
 <xmlelement>info</xmlelement> within <xmlelement>substeps</xmlelement> within
 <xmlelement>steps</xmlelement>).</li>
 <li>Those who need to reuse a <xmlelement>substep</xmlelement> from one task as a
-<xmlelement>step</xmlelement> in another (or vice versa) would like to do so with
-<xmlelement>conref</xmlelement> (rather than having to use cut/paste or having to use
-<xmlatt>conref</xmlatt> on individual sub-elements).</li>
+<xmlelement>step</xmlelement> in another (or vice versa) would like to do so as a single content
+reference (rather than having to use cut/paste or having to reference each individual
+sub-element).</li>
 <li>Those who want to use sub-steps without specifying an order would like to do so without
 resorting to <xmlelement>ul</xmlelement> inside of <xmlelement>info</xmlelement>.</li>
 </ul></p></section>
@@ -83,14 +83,10 @@ resorting to <xmlelement>ul</xmlelement> inside of <xmlelement>info</xmlelement>
   <section>
    <title>Proposed solution</title>
 <ol>
-<li>Allow <xmlelement>steps</xmlelement> to nest within <xmlelement>steps</xmlelement> (after the
-command, as part of the 0-to-many group of elements including <xmlelement>choices</xmlelement>,
-<xmlelement>info</xmlelement>, and other components).</li>
-<li>Because this will also results in <xmlelement>steps</xmlelement> being allowed within a step
-inside <xmlelement>steps-unordered</xmlelement>, we should also allow
-<xmlelement>steps-unordered</xmlelement> to nest in the same way. Otherwise we end up only allowing
-unordered steps at the top level, which results in the same sort of arbitrary restriction we have
-today.</li>
+<li>Allow <xmlelement>steps</xmlelement> and <xmlelement>steps-unordered</xmlelement> to nest within
+<xmlelement>step</xmlelement> (after the command, as part of the 0-to-many group of elements
+including <xmlelement>choices</xmlelement>, <xmlelement>info</xmlelement>, and other
+components).</li>
 <li>Remove the <xmlelement>substeps</xmlelement> and <xmlelement>substep</xmlelement> elements,
 which are no longer necessary.</li>
 </ol>
@@ -194,7 +190,12 @@ with a search/replace operation across files:<ol>
 <li>Replace <codeph>&lt;/substep</codeph> with <codeph>&lt;/step</codeph></li>
 </ol><p>Though unlikely, any existing specializations of <xmlelement>substeps</xmlelement> outside
 of OASIS may require additional migration, but this might also be handled with relevant updates in
-the specialization module (leaving documents untouched).</p></dd>
+the specialization module (leaving documents untouched). For example, if there is a specialization
+of <xmlelement>substeps</xmlelement> called <xmlelement>littleSteps</xmlelement>, the documents will
+not need migration. Instead, the declaration of the element's <xmlatt>class</xmlatt> attribute will
+need to change so that the ancestry  <codeph>task/substeps</codeph> becomes
+<codeph>task/steps</codeph>. The same change would be necessary for specializations of
+<xmlelement>substep</xmlelement>.</p></dd>
 </dlentry>
 <dlentry>
 <dt>Might any existing processors or implementations need to change their expectations?</dt>
@@ -311,7 +312,7 @@ used:<codeblock>&lt;steps>
 <fig id="fig_vpc_rj1_cdb">
 <title>Reuse model</title>
 <p>Currently the only ways to reuse a step from one task as a sub-step in another context are to
-either cut and paste, or to use <xmlatt>conref</xmlatt> on every
+either cut and paste, or to use content references on every
 component:<codeblock>in topicA.dita:
 &lt;step id="stepZ">
   &lt;cmd id="stepZcmd">command...&lt;/cmd>
