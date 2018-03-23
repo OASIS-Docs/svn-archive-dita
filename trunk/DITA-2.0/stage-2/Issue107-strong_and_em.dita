@@ -1,0 +1,447 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE reference PUBLIC "-//OASIS//DTD DITA Reference//EN"
+ "reference.dtd">
+<reference id="IssueNumber107" xml:lang="en-us">
+  <title>DITA 2.0 proposed feature #107</title>
+  <shortdesc>Proposal for the inclusion of the <xmlelement>strong</xmlelement> and
+      <xmlelement>em</xmlelement> elements under a new domain, while redfining the
+      <xmlelement>b</xmlelement> and <xmlelement>i</xmlelement> elements in a more semantic
+    manner.</shortdesc>
+  <refbody>
+    <section>
+      <title>Date and version information</title><p>
+        <dl>
+          <dlentry>
+            <dt>Date that this feature proposal was completed</dt>
+            <dd>23 March 2018</dd>
+          </dlentry>
+          <dlentry>
+            <dt>Champion of the proposal</dt>
+            <dd><xref href="mailto:robertsk@ixiasoft.com" format="html" scope="external">Keith
+                Schengili-Roberts</xref></dd>
+          </dlentry>
+          <dlentry>
+            <dt>Links to any previous versions of the proposal</dt>
+            <dd><xref href="https://lists.oasis-open.org/archives/dita/201803/msg00012.html"
+                format="html" scope="external"
+                >https://lists.oasis-open.org/archives/dita/201803/msg00012.html</xref></dd>
+          </dlentry>
+          <dlentry>
+            <dt>Links to minutes where this proposal was discussed at stage 1 and moved to stage
+              2</dt>
+            <dd><xref
+                href="https://www.oasis-open.org/apps/org/workgroup/dita/download.php/62726/minutes20180313.txt"
+                format="html" scope="external"
+                >https://www.oasis-open.org/apps/org/workgroup/dita/download.php/62726/minutes20180313.txt
+              </xref></dd>
+          </dlentry>
+          <dlentry>
+            <dt>Links to e-mail discussion that resulted in new versions of the proposal</dt>
+            <dd>N/A</dd>
+          </dlentry>
+          <dlentry>
+            <dt>Link to the GitHub issue</dt>
+            <dd><xref href="https://github.com/oasis-tcs/dita/issues/107" format="html"
+                scope="external">https://github.com/oasis-tcs/dita/issues/107</xref></dd>
+          </dlentry>
+        </dl>
+      </p>
+    </section>
+    <section>
+      <title>Original requirement or use case</title>
+      <p>Many new people coming to DITA have expressed confusion as to the supposed semantic nature
+        of DITA, and then seeing the existence of only the <xmlelement>b</xmlelement> (bold) and
+          <xmlelement>i</xmlelement> (italics) elements. HTML has long supported (since the "HTML+"
+        specification from 1993) the additional <xmlelement>strong</xmlelement> and
+          <xmlelement>em</xmlelement> elements as more descriptive, semantic equivalents for
+          <xmlelement>b</xmlelement> and <xmlelement>i</xmlelement>.</p>
+      <p>HTML5 has taken this one step further by fully defining <xmlelement>b</xmlelement> and
+          <xmlelement>i</xmlelement> as semantic elements, distinct from
+          <xmlelement>strong</xmlelement> and <xmlelement>em</xmlelement>.</p>
+      <p>In keeping with HTML5, a standard that many coming to DITA for have more than a passing
+        familiarity with, this proposal suggests that <xmlelement>strong</xmlelement> and
+          <xmlelement>em</xmlelement> be added as elements under a new domain—tentatively titled
+        "semantic_descriptors"—that is separate from the highlighting domain, containing these two
+        new tags. At the same time, the existing <xmlelement>b</xmlelement> and
+          <xmlelement>i</xmlelement> elements within the highlighting domain will be re-defined
+        within the DITA 2.0 specification in a more semantic manner. This will bring them more
+        in-line with their equivalent meanings for HTML5; they are otherwise unchanged. </p>
+    </section>
+    <section>
+      <title>Use cases</title>
+      <p>For users seeking a semantic equivalent for the <xmlelement>b</xmlelement> and
+          <xmlelement>i</xmlelement> elements, <xmlelement>strong</xmlelement> and
+          <xmlelement>em</xmlelement> could now be used instead.</p>
+      <p>The retention and redefining of the <xmlelement>b</xmlelement> and
+          <xmlelement>i</xmlelement> elements would also make it clear as to the situations for
+        which <xmlelement>strong</xmlelement> and <xmlelement>em</xmlelement> should be used, and
+        the scenarios where <xmlelement>b</xmlelement> and <xmlelement>i</xmlelement> are more
+        appropriate.</p>
+    </section>
+    <section rev="2.0">
+      <title>New terminology</title>
+      <p>The <xmlelement>strong</xmlelement> element would inherit from topic/ph
+        semantic_descriptors, and could be defined as follows:</p>
+      <q>The <xmlelement>strong</xmlelement> element should be used to indicate
+          <xmlelement>strong</xmlelement> importance, seriousness, or urgency of content. Typically,
+        it's content will be rendered in boldface at output. This element is part of the semantic
+        descriptors domain. Use this element only when a more semantically appropriate element is
+        not available. For example, for a specific warning, consider using an appropriate element
+        from the hazard statement domain, such as <xmlelement>hazardstatement</xmlelement>.</q>
+      <p>The <xmlelement>em</xmlelement> element would also inherit from topic/ph, and could be
+        defined as follows:</p>
+      <div>The <xmlelement>em</xmlelement> element should be used to indicate emphasis. A stress
+        emphasis is designed to change the meaning of a phrase or sentence, or stressing the
+        importance of a particular noun, verb or adjective. Typically, it's content will be rendered
+        in italics at output. This element is part of the semantic descriptors domain. Use this
+        element only when a more semantically appropriate element is not available. For example,
+        when indicating a different mood or voice, the <xmlelement>i</xmlelement> element may be
+        more relevant.</div>
+      <p>The <xmlelement>b</xmlelement> element description would also change, making it more
+        semantically descriptive, and more in line with HTML5's current definition. This could look
+        like the following:</p>
+      <div>The <xmlelement>b</xmlelement> element should be used to draw attention to a word or
+        phrase for utilitarian purposes without implying that there is any extra importance. There
+        is also no implication of an alternate voice or mood, or that its content should be
+        actionable. For example, it can be used to indicate product names within a review,
+        highlighting roles within a process, or for use in spans of text where the typical
+        presentation is expected to be in a boldface.</div>
+      <p>Similarly, the <xmlelement>i</xmlelement> element would also be redefined to make it more
+        semantically descriptive. It could look like the following:</p>
+      <div>The <xmlelement>i</xmlelement> element should be used for a word or phrase indicating
+        either an alternate voice or mood, or to otherwise offset it from the content around it to
+        indicate a different quality of text, such as a taxonomic designation, an idiomatic phrase
+        from another language, technical term, or a ship name. </div>
+    </section>
+    <section>
+      <title>Proposed solution</title>
+      <ol>
+        <li>Create a new domain for these two new semantically descriptive elements, tentatively
+          called "semantic_descriptors". </li>
+        <li>Create two new phrase-level elements within this domain: <xmlelement>strong</xmlelement>
+          and <xmlelement>em</xmlelement>. </li>
+        <li>Add new descriptions plus example code illustrating the intended usage for these
+          elements.</li>
+        <li>Change the descriptions for the <xmlelement>b</xmlelement> and
+            <xmlelement>i</xmlelement> elements within the highlighting domain and include example
+          code illustrating intended usage.</li>
+      </ol>
+    </section>
+    <section>
+      <title>Benefits</title>
+      <dl>
+        <dlentry>
+          <dt>Who will benefit from this feature?</dt>
+          <dd>Authors seeking a more semantic element for encapsulating content that should either
+            be <xmlelement>strong</xmlelement> or emphasized. The redefinition of the
+              <xmlelement>b</xmlelement> and <xmlelement>i</xmlelement> elements will also make it
+            plain when and where these highlighting elements should be used. It will also benefit
+            DITA trainers who will now be able to point to more semantic equivalents to the existing
+              <xmlelement>b</xmlelement> and <xmlelement>i</xmlelement> elements. </dd>
+        </dlentry>
+        <dlentry>
+          <dt>What is the expected benefit?</dt>
+          <dd>Authors working within DITA will have a more clear-cut choice on when to use
+              <xmlelement>strong</xmlelement> and <xmlelement>em</xmlelement>, and when to use
+              <xmlelement>b</xmlelement> and <xmlelement>i</xmlelement>, in keeping with how these
+            elements are currently defined within HTML5.</dd>
+        </dlentry>
+        <dlentry>
+          <dt>How many people probably will make use of this feature?</dt>
+          <dd>There are known cases where technical writing teams have constrained out the
+            highlighting domain because of its lack of semantic elements. Similarly, there are DITA
+            authoring groups that have either specialized <xmlelement>ph</xmlelement> to create
+            their own equivalent of <xmlelement>strong</xmlelement> and <xmlelement>em</xmlelement>,
+            or, more awkwardly, use <xmlatt>@outputclass</xmlatt> with <xmlelement>ph</xmlelement>
+            to achieve the same ends. The redefinitions proposed for <xmlelement>b</xmlelement> and
+              <xmlelement>i</xmlelement> may convince the former to retain the highlighting domain,
+            while providing new, semantically-described <xmlelement>strong</xmlelement> and
+              <xmlelement>em</xmlelement> elements ought to take care of the latter group.</dd>
+          <dd>While this proposal is not sufficient to draw people to use DITA 2.0, it will likely
+            be welcomed by the user community.</dd>
+        </dlentry>
+        <dlentry>
+          <dt>How much of a positive impact is expected for the users who will make use of the
+            feature?</dt>
+          <dd>Likely minimal; in many ways this is less a feature than a long-overdue tweak to the
+            specification. However, those who will use this feature are likely to be pleased with
+            its addition.</dd>
+        </dlentry>
+      </dl>
+    </section>
+    <section>
+      <title>Technical requirements</title>
+      <dl>
+        <dlentry>
+          <dt>Adding new elements or attributes</dt>
+          <dd>Two new elements, <xmlelement>strong</xmlelement> and <xmlelement>em</xmlelement>,
+            will be added under a new domain.</dd>
+        </dlentry>
+        <dlentry>
+          <dt>Adding a domain</dt>
+          <dd>The new semantic_descriptors domain would fall under the set of general-purpose Domain
+            elements. </dd>
+        </dlentry>
+        <dlentry>
+          <dt>Adding an element</dt>
+          <dd>Two new elements will be added under the semantic_descriptors domain:
+              <xmlelement>strong</xmlelement> and <xmlelement>em</xmlelement>.</dd>
+        </dlentry>
+        <dlentry>
+          <dt>Inheritance:</dt>
+          <dd>+ topic/ph semantic_descriptors/strong</dd>
+          <dd>+ topic/ph semantic_descriptors/em</dd>
+        </dlentry>
+        <dlentry>
+          <dt>DTDs:</dt>
+          <dd>(Please note that the following is based on DITA 1.3 and does not include any proposed
+            changes for phrase-level elements that may have already been proposed for DITA
+            2.0).</dd>
+          <dd><codeblock>
+            &lt;!ENTITY % semanticdescriptors-d-ph
+            "strong | em"
+            >
+            
+            &lt;!-- ============================================================= -->
+            &lt;!--                    DOMAIN ENTITY DECLARATION                  -->
+            &lt;!-- ============================================================= -->
+            
+            &lt;!ENTITY semanticdescriptors-d-att
+            "(semanticdescriptors-d-ph)"
+            >
+            
+            &lt;!-- ============================================================= -->
+            &lt;!--                   ELEMENT NAME ENTITIES                       -->
+            &lt;!-- ============================================================= -->
+            &lt;!ENTITY % strong       "strong"                                       >
+            &lt;!ENTITY % em           "em"                                           >
+            
+            
+            &lt;!--                    LONG NAME: Strong                            -->  
+            &lt;!ENTITY % strong.content
+            "(#PCDATA |
+            %basic.ph; |
+            %data.elements.incl; |
+            %draft-comment; |
+            %foreign.unknown.incl; |
+            %required-cleanup;)*"
+            >
+            &lt;!ENTITY % strong.attributes
+            "%univ-atts;
+            outputclass
+            CDATA
+            #IMPLIED"
+            >
+            &lt;!ELEMENT  strong % strong.content;>
+            &lt;!ATTLIST  strong % strong.attributes;>
+            
+            &lt;!--                    LONG NAME: Em                            -->  
+            &lt;!ENTITY % em.content
+            "(#PCDATA |
+            %basic.ph; |
+            %data.elements.incl; |
+            %draft-comment; |
+            %foreign.unknown.incl; |
+            %required-cleanup;)*"
+            >
+            &lt;!ENTITY % em.attributes
+            "%univ-atts;
+            outputclass
+            CDATA
+            #IMPLIED"
+            >
+            &lt;!ELEMENT  em % em.content;>
+            &lt;!ATTLIST  em % em.attributes;>            
+          </codeblock></dd>
+        </dlentry>
+        <dlentry>
+          <dt>Renaming or refactoring elements and attributes</dt>
+          <dd>Only the description of the <xmlelement>b</xmlelement> and <xmlelement>i</xmlelement>
+            elements need to be updated in the DITA 2.0 specification. See the "New Terminology"
+            section for the proposed changes in wording.</dd>
+        </dlentry>
+        <dlentry>
+          <dt>Renaming or refactoring an attribute</dt>
+          <dd>N/A</dd>
+        </dlentry>
+        <dlentry>
+          <dt>Removing elements or attributes</dt>
+          <dd>N/A</dd>
+        </dlentry>
+        <dlentry>
+          <dt>Processing impact</dt>
+          <dd>Expected to be minimal.</dd>
+        </dlentry>
+        <dlentry>
+          <dt>Overall usability</dt>
+          <dd>Users will have a choice between using <xmlelement>strong</xmlelement> and
+              <xmlelement>em</xmlelement> vs. the <xmlelement>b</xmlelement> and
+              <xmlelement>i</xmlelement> elements. There may be some confusion as to when to best
+            use <xmlelement>strong</xmlelement> vs. <xmlelement>b</xmlelement> and
+              <xmlelement>em</xmlelement> vs. <xmlelement>i</xmlelement>, but this can be mitigated
+            by providing numerous, relevant code examples in the specification for each
+            element.</dd>
+        </dlentry>
+      </dl>
+    </section>
+    <section>
+      <title>Backwards compatibility</title>
+      <dl>
+        <dlentry>
+          <dt>Changing the meaning of an element or attribute in a way that would disallow existing
+            usage?</dt>
+          <dd>As the <xmlelement>b</xmlelement> and <xmlelement>i</xmlelement> elements are not
+            being removed, going forward DITA 2.0 users can continue to use these elements if they
+            choose, opt to use <xmlelement>strong</xmlelement> and <xmlelement>em</xmlelement> as
+            their replacements, or to use both sets of elements in parallel.</dd>
+        </dlentry>
+      </dl>
+    </section>
+    <section>
+      <title>Migration plan</title>
+      <dl>
+        <dlentry>
+          <dt>Might any existing documents need to be migrated?</dt>
+          <dd>Use of <xmlelement>strong</xmlelement> and <xmlelement>em</xmlelement> is optional as
+              <xmlelement>b</xmlelement> and <xmlelement>i</xmlelement> are still present, so there
+            is no need to update all instances of <xmlelement>b</xmlelement> to
+              <xmlelement>strong</xmlelement>, and <xmlelement>i</xmlelement> to
+              <xmlelement>em</xmlelement>, though there will undoubtedly be some technical
+            documentation teams that choose to do so.</dd>
+        </dlentry>
+        <dlentry>
+          <dt>Might any existing processors or implementations need to change their
+            expectations?</dt>
+          <dd>Not in terms of expectations, though output processors (such as the DITA OT) will need
+            to accommodate the formatting of the two new elements, though for compatibility it is
+            suggested that <xmlelement>strong</xmlelement> copies the default output behavior of
+              <xmlelement>b</xmlelement>, and that <xmlelement>em</xmlelement> copies that of
+              <xmlelement>i</xmlelement>.</dd>
+        </dlentry>
+        <dlentry>
+          <dt>Might any existing specialization or constraint modules need to be migrated?</dt>
+          <dd>Groups that have previously constrained out the highlighting domain, or who have
+            specialized <xmlelement>ph</xmlelement> for creating equivalents for
+              <xmlelement>strong</xmlelement> and <xmlelement>em</xmlelement>, are likely to drop
+            their modifications with this proposal. There may still be groups that choose to
+            constrain out the highlighting domain despite the revised semantic descriptions for
+              <xmlelement>b</xmlelement> and <xmlelement>i</xmlelement>, but if so that would be
+            their choice.</dd>
+        </dlentry>
+      </dl>
+    </section>
+    <section>
+      <title>Costs</title>
+      <p>Outline the impact (time and effort) of the feature on the following groups:</p>
+      <dl>
+        <dlentry>
+          <dt>Maintainers of the grammar files</dt>
+          <dd>Minor cost in adding the new domain and its associated elements.</dd>
+        </dlentry>
+        <dlentry>
+          <dt>Editors of the DITA specification: How many new topics will be required? </dt>
+          <dd>Three. One to describe the intent of the new semantic_descriptors domain, and one for
+            each new element (<xmlelement>strong</xmlelement> and <xmlelement>em</xmlelement>).</dd>
+        </dlentry>
+        <dlentry>
+          <dt>Editors of the DITA specification: How many existing topics will need to be
+            edited?</dt>
+          <dd>Two. The topics for <xmlelement>b</xmlelement> and <xmlelement>i</xmlelement> ought to
+            be updated to be more semantically descriptive, which will align them with their
+            counterparts in HTML5. </dd>
+        </dlentry>
+        <dlentry>
+          <dt>Will the feature require substantial changes to the information architecture of the
+            DITA specification? If so, what? </dt>
+          <dd>Only the addition of the new domain. Other than that, no significant architectural
+            change is required. </dd>
+          <dd>A possible advantage of having a new semantic_descriptors domain is that it opens the
+            possibility to include other, more semantically-descriptive elements. For example, the
+            existing overline element is used within electrical engineering to describe an "active
+            low" signal, and subscript is used within mathematics to describe the base (or "radix")
+            of a number. These examples may be too specific to a particular discipline for inclusion
+            here, but the idea of the semantic_descriptors domain provide a basis for further, more
+            semantically-defined phrasal elements.</dd>
+        </dlentry>
+        <dlentry>
+          <dt>Vendors of tools</dt>
+          <dd>Low cost is expected. Again, this is less a significant new feature than an overdue
+            "tweak".</dd>
+        </dlentry>
+      </dl>
+        <title>DITA community-at-large</title>
+      <dl>
+        <dlentry>
+          <dt>Will this feature add to the perception that DITA is becoming too complex?</dt>
+            <dd>Any additional element adds to the total number of elements available in DITA.
+            However, the intent is to bring DITA more in line with current HTML5 practice, something
+            that will likely be welcomed by the community.</dd>
+        </dlentry>
+      <dlentry>
+          <dt>Will it be simple for end users to understand?</dt>
+          <dd>Yes. As mentioned earlier, this is less of a wholly new feature than a long-overdue
+            tweak. It seems likely that the community is likely to embrace these new tags, along
+            with the alignment with their equivalents in HTML5. </dd>
+        </dlentry>
+        <dlentry>
+          <dt>Producing migration instructions or tools</dt>
+          <dd>If there are teams that decide to migration all instances of
+              <xmlelement>b</xmlelement> and <xmlelement>i</xmlelement> to
+              <xmlelement>strong</xmlelement> and <xmlelement>em</xmlelement>, there are already
+            tools capable of doing this one-for-one switch. It is unlikely that there will be new
+            tools needed to do this.</dd>
+          <dd>A white paper to describe the correct usage of the new and revised elements would be
+            overkill, especially if sufficient code examples explaining the context for usage are
+            provided within the specification.</dd>
+        </dlentry>
+        <dlentry>
+          <dt>If there is new terminology, is it likely to conflict with any usage of those terms in
+            the existing specification?</dt>
+          <dd>The new definitions for <xmlelement>strong</xmlelement> and
+              <xmlelement>em</xmlelement>, plus <xmlelement>b</xmlelement> and
+              <xmlelement>i</xmlelement>, will make it clear as to their scenarios for use, along
+            with a good set of code examples to demonstrate best practices for when they should be
+            used.</dd>
+        </dlentry>
+      </dl>
+    </section>
+    <section>
+      <title>Examples</title>
+      <p>Example code for <xmlelement>strong</xmlelement>:</p>
+      <p>The <xmlelement>strong</xmlelement> element can be used to indicate content that is
+        considered to be important, serious, or some form of urgency (without being a specific
+        warning). It can be used in the following manner:</p>
+      <codeblock>&lt;p>&lt;strong>Important:&lt;/strong> Before proceeding to wrangle your first ostrich, ensure you know the location of the closest first aid station.&lt;/p></codeblock>
+      <p>Example code for <xmlelement>em</xmlelement>:</p>
+      <p>The <xmlelement>em</xmlelement> element can be used to indicate emphasis, stressing the
+        importance of a particular word to the reader.</p>
+      <codeblock>&lt;p>What was previously called &lt;em>block-level&lt;/em> content up to HTML 4.1 is now called &lt;em>flow&lt;/em> content in HTML5.&lt;/p></codeblock>
+      <p>Example code for <xmlelement>b</xmlelement>:</p>
+      <p>The <xmlelement>b</xmlelement> element can be used to indicate a product name within a
+        review:</p>
+      <codeblock>&lt;p>One of the best features of &lt;b>Mr. Flip-it&lt;/b> is its ability to manipulate objects within a three-dimensional space so that you can see the other side.&lt;/b></codeblock>
+      <p>It can also be used to highlight things so that the user can easily scan text for things
+        like the names of roles that otherwise carry no additional level of importance:</p>
+      <codeblock>&lt;p>&lt;b>Solid Waste Operations Manager&lt;/b>: plans and manages the countywide transfer station and landfill operations, coordinates solid waste processing operations with the planning and engineering staff, and performs related duties as required.&lt;/p></codeblock>
+      <p>The <xmlelement>b</xmlelement> element can also be used in situations where boldfaced text
+        is expected for stylistic purposes, such as when the house style for an article lede is to
+        be rendered in boldface:</p>
+      <codeblock>&lt;p>&lt;b>Ostrich wrangling is not a job for the faint-hearted.&lt;/b> But it can be a highly rewarding endeavour as they are raised commercially for their meat, hide and feathers.&lt;/p></codeblock>
+      <p>Example code for <xmlelement>i</xmlelement>:</p>
+      <p>The <xmlelement>i</xmlelement> element can also be used for indicating text in a different
+        voice, such as when foreign words or phrases are used:</p>
+      <codeblock>&lt;note type="caution">Even highly experienced operators of heavy machinery should remain alert for dangerous situations. Having a &lt;i>laissez-faire&lt;/i> attitude is a recipe for disaster.&lt;/note> </codeblock>
+      <p>Or when different character voices are being indicated:</p>
+      <codeblock>&lt;p>&lt;i>Edgar&lt;/i>: I know thee well—a serviceable villain, as duteous to the vices of thy mistress as badness would desire.&lt;/p></codeblock>
+      <codeblock>&lt;p>&lt;i>Gloucester&lt;/i>: What, is he dead?&lt;/p></codeblock>
+      <p>It can also be used to indicate a taxonomic designation:</p>
+      <codeblock>&lt;p>When wrangling ostriches (&lt;i>Struthio camelus&lt;/i>) people are advised that while they are a type of bird (Class: &lt;i>Aves&lt;/i>), they are thought to be descendants of their extinct dinosaur (Suborder: &lt;i>Theropoda&lt;/i>) relatives and sharing the same type of temperament.&lt;/p></codeblock>
+      <p>The <xmlelement>i</xmlelement> element can also be used to designate the name of a
+        ship:</p>
+      <codeblock>&lt;p>The MV &lt;i>Rena&lt;/i> was a container ship that ran aground near Tauranga, New Zealand, resulting in an oil spill.&lt;/p></codeblock>
+      <p>It can also be used to indicate a new or technical term the first time it is
+        introduced:</p>
+      <codeblock>&lt;p>Immediately prior to undergoing an MRI, a doctor may inject a contrast agent called the &lt;i>gadolinium contrast medium&lt;/i> into the patient. This ‘dye' highlights the part of the body being scanned and can provide more information to the radiologist who is assessing the patient's problem.&lt;/p></codeblock>
+    </section>
+  </refbody>
+</reference>
