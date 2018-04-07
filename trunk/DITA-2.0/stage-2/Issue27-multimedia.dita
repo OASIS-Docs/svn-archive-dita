@@ -250,7 +250,11 @@
               type="important">The <xmlatt>xml:lang</xmlatt> attribute on the
                 <xmlelement>media-track</xmlelement> element identifies the language of the
               referenced track. This is analogous to the <xmlatt>srclang</xmlatt> attribute in
-              HTML5.</note></dd>
+              HTML5.</note><note>For the boolean on/off configuration elements -
+                <xmlelement>media-controls</xmlelement>, <xmlelement>media-autoplay</xmlelement>,
+                <xmlelement>media-loop</xmlelement>, and <xmlelement>media-muted</xmlelement> - if
+              no <xmlatt>value</xmlatt> or <xmlatt>keyref</xmlatt> attributes are specified, the
+              processing default <xmlatt>value</xmlatt> should is considered "true".</note></dd>
         </dlentry>
       </dl>
       <dl>
@@ -294,7 +298,22 @@
   </section>
 <section><title>Examples</title>
       <codeblock>&lt;!-- An audio element with a single source -->
-&lt;video data="mysong.mp3"/>
+&lt;audio data="mysong.mp3"/>
+
+&lt;!-- An audio element with the same audio content in three different formats -->
+&lt;audio data="mysong.mp3">
+   &lt;fallback>Audio playback is unavailable&lt;/fallback>
+   &lt;media-source value="mysong.wav" type="audio/wav" />
+   &lt;media-source value="mysong.ogg" type="audio/ogg" />
+&lt;/audio>
+
+&lt;!-- An audio element with controls turned on, and looping turned off -->
+&lt;audio data="mysong.mp3">
+   &lt;fallback>Audio playback is unavailable&lt;/fallback>
+   &lt;media-controls value="true" />
+   &lt;media-autoplay value="false" /> 
+   &lt;media-loop value="false" />  
+&lt;/audio>
 
 &lt;!-- A video element with a single source referenced by key -->
 &lt;video datakeyref="exampleVideo"/>

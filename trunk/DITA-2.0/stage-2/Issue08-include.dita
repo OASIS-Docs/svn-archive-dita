@@ -4,8 +4,9 @@
 <reference id="IssueNumber00" xml:lang="en-us">
 <title>DITA 2.0 proposed feature #08</title>
 <shortdesc>A new base element for inclusion of content from external files. This new element will
-  serve as the base element for the existing transclusion elements <xmlelement>coderef</xmlelement>,
-   <xmlelement>svgref</xmlelement>, and <xmlelement>svgref</xmlelement>.</shortdesc>
+    serve as the base element for the existing transclusion elements
+      <xmlelement>coderef</xmlelement>, <xmlelement>svgref</xmlelement>, and
+      <xmlelement>mathmlref</xmlelement>.</shortdesc>
 <refbody>
 <section><title>Date and version information</title><p>
     <dl>
@@ -87,7 +88,7 @@
         </dlentry>
         <dlentry>
           <dt>What is the expected benefit?</dt>
-          <dd>An extensible mechanism fr transclusion of non-DITA cntent.</dd>
+          <dd>An extensible mechanism fr transclusion of non-DITA content.</dd>
         </dlentry>
         <dlentry>
           <dt>How many people probably will make use of this feature?</dt>
@@ -131,7 +132,7 @@
             <dl>
               <dlentry>
                 <dt><codeph>text</codeph></dt>
-                <dd>Content is treated as plain text. Reserved XML characters are replaced wth the
+                <dd>Content is treated as plain text. Reserved XML characters are replaced with the
                   equivalent character entity references. This is the default value.</dd>
               </dlentry>
               <dlentry>
@@ -144,7 +145,7 @@
                   populated. Prolog content must be discarded. Put another way, processing of XML
                   inclusion should match the processing for XInclude references.<p>It is an error to
                     use <codeph>parse="xml"</codeph> anywhere other than within
-                      <xmlelement>foreign</xmlelement> or a specializaiton thereof.</p></dd>
+                      <xmlelement>foreign</xmlelement> or a specialization thereof.</p></dd>
               </dlentry>
             </dl>
             <p>Processors <i>may</i> support additional values for <xmlatt>parse</xmlatt> with
@@ -162,16 +163,16 @@
               If not specified, processors may make attempts to automatically determine the correct
               encoding, for example using HTTP headers or through analysis of the binary structure
               of the referenced data, or the <xmlpi>xml</xmlpi> processing instruction (when
-              including XML as text). The resourse should be treated as UTF-8 if no other encoding
+              including XML as text). The resource should be treated as UTF-8 if no other encoding
               information is available.</p>
             <p>When <codeph>parse="xml"</codeph>, standard XML parsing rules apply for the detection
               of character encoding.</p>
           </dd>
         </dlentry>
    </dl>
-      <p>It is considered an error to use <xmlelement>include</xmlelement> to reference DITA
-        content, and processors should issue an error message when they detect inclusion of DITA
-        content in this way. Authors should use <xmlatt>conref</xmlatt> or
+      <p>It is considered an error to use <xmlelement>include</xmlelement> to reference DITA content
+        using <codeph>parse="xml"</codeph>, and processors should issue an error message when they
+        detect inclusion of DITA content in this way. Authors should use <xmlatt>conref</xmlatt> or
           <xmlatt>conkeyref</xmlatt> instead.</p>
    <p>The content model for the element is <codeph>ANY</codeph>. Content will not be presented in
         output unless the transclusion fails, in which case the contents of the tag may be used as
@@ -179,8 +180,8 @@
           <xmlelement>include</xmlelement> element <i>does not</i> imply that the referenced
         resource should be translated, only the inline fallback content.</p>
    <p>The <xmlelement>include</xmlelement> element should generally be used via specialization, and
-    not used directly, similar to guidance on the use of the <xmlelement>data</xmlelement>
-    element.</p>
+        not used directly, similar to guidance on the use of the <xmlelement>data</xmlelement> or
+          <xmlelement>foreign</xmlelement> elements.</p>
    <p><xmlelement>include</xmlelement> will be allowed anywhere <xmlelement>xref</xmlelement> is
     allowed.</p>
    <p>The <xmlelement>coderef</xmlelement> element will be refactored to be a specialization of
@@ -269,7 +270,7 @@ something that was not?</dt>
 </section>
   <section>
    <title>Costs</title>
-   <p>This change will have the following impact on the specificaton:</p>
+   <p>This change will have the following impact on the specification:</p>
    <ul id="ul_at3_xyz_ycb">
     <li>A new language reference topic for the <xmlelement>include</xmlelement> element.</li>
     <li>Likely a new topic in the architectural spec describing the <xmlelement>include</xmlelement>
