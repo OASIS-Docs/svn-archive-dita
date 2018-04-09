@@ -17,9 +17,12 @@ and 2) make implementation easier and more reliable.</shortdesc>
 </dlentry>
 <dlentry>
 <dt>Links to any previous versions of the proposal</dt>
-<dd>Stage 1 proposal 28 Feb 2018: <xref
+<dd><ol><li>Stage 1 proposal 28 Feb 2018: <xref
 href="https://lists.oasis-open.org/archives/dita/201802/msg00106.html" format="html"
-scope="external"/></dd>
+scope="external"/></li>
+<li>Stage 2 proposal 26 March 2018: <xref
+href="https://lists.oasis-open.org/archives/dita/201803/msg00071.html" format="html"
+scope="external"/></li></ol></dd>
 </dlentry>
 <dlentry>
 <dt>Links to minutes where this proposal was discussed at stage 1 and moved to stage 2</dt>
@@ -32,7 +35,9 @@ format="html" scope="external"/>, with Eliot and Stan as reviewers</dd>
 </dlentry>
 <dlentry>
 <dt>Links to e-mail discussion that resulted in new versions of the proposal</dt>
-<dd>xxx</dd>
+<dd>Discussed at TC <xref
+href="https://www.oasis-open.org/committees/download.php/62822/DITA%20TC%20Meeting%20Minutes%20-%20April%203%202018.txt"
+format="html" scope="external">3 April 2018</xref>, resulting in updated Stage 2 proposal</dd>
 </dlentry>
 <dlentry>
 <dt>Link to the GitHub issue</dt>
@@ -147,23 +152,53 @@ the rest of the map.</li>
 <li>When specified on the root map, it indicates that <codeph>chunk="split"</codeph> is the default
 operation for <i>all documents in the map, outside the context of relationship tables</i>. The
 <codeph>split</codeph> value is used until / unless a <codeph>"combine"</codeph> value is
-encountered, in which <codeph>"combine"</codeph> takes over. </li>
+encountered, in which case <codeph>"combine"</codeph> takes over. </li>
 <li>When specified on a submap, it indicates that <codeph>chunk="split"</codeph> is the default
 operation for <i>all documents within the scope of that map, outside the context of relationship
 tables</i>, until / unless a <codeph>"combine"</codeph> value is encountered, in which
 <codeph>"combine"</codeph> takes over.</li>
-<li><b>I would like feedback on the relationship table exception in the previous two items.</b> I
-don't think it makes sense for documents to be split <i>inside</i> of a relationship table; doing so
-would result in far more links than expected. I think that if you do want links between specific
-topics, those can and should be specified in the source relationship table. Basically, what I'm
-going for here is "do what people would expect", while also trying not to overcomplicate
+<li>I don't think it makes sense for documents to be split <i>inside</i> of a relationship table;
+doing so would result in far more links than expected. I think that if you do want links between
+specific topics, those can and should be specified in the source relationship table. Basically, what
+I'm going for here is "do what people would expect", while also trying not to overcomplicate
 things.</li>
 <li>In all cases, when a DITA document is split into multiple documents, the hierarchy of the topics
 in that document must be preserved in the resulting <xmlelement>topicref</xmlelement> hierarchy that
 references each generated document. Any nested <xmlelement>topicref</xmlelement> elements within the
-original <xmlelement>topicref</xmlelement>
-<term>SHOULD</term> be treated as if they are nested within the final
-<xmlelement>topicref</xmlelement> from the chunk result.</li>
+original <xmlelement>topicref</xmlelement> should be treated as follows:<ol>
+<li>If the referenced topic document to be split has a root DITA topic, any nested
+<xmlelement>topicref</xmlelement> elements within the original <xmlelement>topicref</xmlelement>
+<term>SHOULD</term> be treated as if they are nested directly within the root topic, after any other
+nested topics. For example, if the document to be split uses the following hierarchy, any nested
+topic references from the map should appear nested inside of topic
+"c":<codeblock>&lt;topic id="root">&lt;title>Root topic&lt;/title>...
+  &lt;topic id="a">&lt;title>First child topic&lt;/title>...content, maybe nested topics&lt;/topic>
+  &lt;topic id="b">&lt;title>Second child topic&lt;/title>...content, maybe nested topics&lt;/topic>
+  &lt;topic id="c">&lt;title>Last child topic&lt;/title>
+    ...content...
+    ...maybe nested topic...
+    &lt;!-- nested map hierarchy goes here, after (but not within) other topics -->
+  &lt;/topic>
+&lt;/topic></codeblock></li>
+<li>If the referenced topic document to be split has a root <xmlelement>dita</xmlelement> element,
+any nested <xmlelement>topicref</xmlelement> elements within the original
+<xmlelement>topicref</xmlelement>
+<term>SHOULD</term> be treated as if they are nested directly within the final child topic of the
+<xmlelement>dita</xmlelement> element, after any other nested topics. For example, if the document
+to be split uses the following hierarchy, any nested topic references from the map should appear
+nested inside of concept "c":</li>
+<li>
+<codeblock>&lt;dita>
+  &lt;topic id="a">&lt;title>First topic&lt;/title>...content, maybe nested topics&lt;/topic>
+  &lt;task id="b">&lt;title>Second topic, a task&lt;/title>...content, maybe nested topics&lt;/task>
+  &lt;concept id="c">&lt;title>Last child topic, a concept&lt;/title>
+    ...content...
+    ...maybe nested topics...
+    &lt;!-- nested map hierarchy goes here, after (but not within) other topics -->
+  &lt;/concept>
+&lt;/dita></codeblock>
+</li>
+</ol></li>
 <li>In all cases, when a DITA document is split into multiple DITA documents, file names are up to
 the implementation. (We could suggest that file names be taken from topic IDs, but implementations
 must be free to choose naming schemes that make sense in their context, and would regardless have to
@@ -172,7 +207,19 @@ handle conflicting IDs.)</li>
 <li>When links exist to a topic that is chunked, applications will need to handle the link so that
 it resolves to the new combined or split context. If a chunking operation results in multiple
 instances of a result topic (either chunked separately, or some chunked and some not), applications
-may determine which result topic to target with the link.</li>
+may determine which result topic to target with the link.<note>As discussed in the TC meeting on 3
+April 2018, there is no specification-defined way to associate context-sensitive keys with each
+nested topic in a document that will be split. This is not a change from previous version of DITA,
+but was not previously called out in the specification. This means that if a document appears
+<i>more than one time</i> in a map, and is split into multiple documents, there is no standard
+mechanism to associate keys or URIs with one instance of the nested topic versus another instance of
+the nested topic. As a result, there is no standard mechanism that allows links or relationship
+tables to those topics. <p>This is only an issue when the document appears more than once in a
+navigation context, because if the topic only appears once then key or URI based links can be
+updated as needed. Applications can come up with methods to associate context-sensitive keys or URIs
+with these topics, although those methods should still follow the normal rules of the DITA language
+(in other words, they should not create a new mechanism where <xmlatt>keyref</xmlatt> resolves in a
+non-standard fashion).</p></note></li>
 <li>This attribute should still be defined as CDATA, which would allow applications to define
 additional tokens, although I expect those will be rare. One potential advantage to this approach is
 that DITA 1.x tokens would still remain valid according to the parser (but ignored by 2.0
@@ -389,9 +436,12 @@ within a <xmlelement>dita</xmlelement> element), the following markup would resu
 handled at that point is up to the processor (in HTML5 output where one input file generally = one
 output file, this would turn <filepath>hello.dita</filepath> into five output files, presumably
 named after topic IDs within the original document). Note that the <codeph>chunk="split"</codeph>
-value has <i>no impact</i> on the nested reference <filepath>notchunked.dita</filepath>; in the
-resulting hierarchy, the reference to <filepath>notchunked.dita</filepath> should end up nested
-within the final topic split from <filepath>hello.dita</filepath>.</p>
+value has <i>no impact</i> on content within the nested reference
+<filepath>notchunked.dita</filepath>. In the resulting hierarchy, the reference to
+<filepath>notchunked.dita</filepath> should end up as the final nested topic within the root topic
+of <filepath>hello.dita</filepath> (when that file has a root topic), or as the final nested topic
+within the final child of <xmlelement>dita</xmlelement> (when that file has a root
+<xmlelement>dita</xmlelement> element).</p>
 <codeblock>&lt;map>
    &lt;title>Previously this would have used chunk="by-topic"&lt;/title>
    &lt;topicref href="hello.dita" chunk="split">
