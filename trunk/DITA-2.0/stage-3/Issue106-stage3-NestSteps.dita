@@ -1,0 +1,572 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE dita PUBLIC "-//OASIS//DTD DITA Composite//EN" "ditabase.dtd">
+<dita>
+  <topic id="topic_aqh_5zt_3h">
+    <title>Stage 3 proposal: Feature #106 Nest Steps</title>
+    <shortdesc>Allow the <xmlelement>steps</xmlelement> element to nest, in order to address one of
+our more common authoring pain points, simplify reuse, and reduce overall element count.</shortdesc>
+    <body>
+      <section>
+        <title>Champion</title>
+        <p>Robert D. Anderson</p>
+      </section>
+      <section>
+        <title>Tracking information</title>
+        <simpletable frame="all" relcolwidth="1.0* 1.0* 1.0*">
+          <sthead>
+            <stentry>Event</stentry>
+            <stentry>Date</stentry>
+            <stentry>Links</stentry>
+          </sthead>
+          <strow>
+            <stentry>Stage 1 proposal accepted</stentry>
+            <stentry>13 March 2018</stentry>
+            <stentry><xref href="https://lists.oasis-open.org/archives/dita/201803/msg00052.html"
+format="html" scope="external"/></stentry>
+          </strow>
+          <strow>
+            <stentry>Stage 2 proposal submitted</stentry>
+            <stentry>19 March 2018</stentry>
+            <stentry><xref href="https://lists.oasis-open.org/archives/dita/201803/msg00054.html"
+format="html" scope="external">HTML</xref>, <xref
+href="https://tools.oasis-open.org/version-control/browse/wsvn/dita/trunk/DITA-2.0/stage-2/Issue106-NestSteps.dita"
+scope="external">DITA</xref></stentry>
+          </strow>
+          <strow>
+            <stentry>Stage 2 proposal discussed</stentry>
+            <stentry>20 March 2018</stentry>
+            <stentry><xref href="https://lists.oasis-open.org/archives/dita/201803/msg00061.html"
+format="html" scope="external">Meeting minutes</xref></stentry>
+          </strow>
+          <strow>
+            <stentry>Stage 2 proposal approved</stentry>
+            <stentry>27 March 2018</stentry>
+            <stentry><xref
+href="https://www.oasis-open.org/apps/org/workgroup/download.php/62798/minutes20180327.txt"
+format="html" scope="external">Meeting minutes</xref></stentry>
+          </strow>
+          <strow>
+            <stentry>Stage 3 proposal submitted to reviewers</stentry>
+            <stentry/>
+            <stentry>Nancy Harrison, Bob Thomas, Carsten Brennecke</stentry>
+          </strow>
+          <strow>
+            <stentry>Stage 3 proposal (this document) submitted to TC</stentry>
+            <stentry/>
+            <stentry/>
+          </strow>
+        </simpletable>
+      </section>
+      <section>
+        <title>Approved technical requirements</title>
+<ol>
+<li>Delete the <xmlelement>substeps</xmlelement> and <xmlelement>substep</xmlelement> elements.</li>
+<li>Add <xmlelement>steps</xmlelement> and <xmlelement>steps-unordered</xmlelement> to the content
+model of <xmlelement>step</xmlelement>, after the command (where <xmlelement>substeps</xmlelement>
+is currently allowed)</li>
+</ol>
+      </section>
+      <section>
+        <title>Dependencies or interrelated proposals</title>
+        <p>N/A</p>
+      </section>
+      <section>
+        <title>Modified grammar files</title>
+<simpletable frame="none" relcolwidth="1* 1*">
+<sthead>
+<stentry>task.mod (before)</stentry>
+<stentry>task.mod (after)</stentry>
+</sthead>
+<strow>
+<stentry>
+<codeblock>&lt;!ENTITY % substeps    "substeps"                                    >
+&lt;!ENTITY % substep     "substep"                                     ></codeblock>
+</stentry>
+<stentry>
+<codeblock><line-through>&lt;!ENTITY % substeps    "substeps"                                    >
+&lt;!ENTITY % substep     "substep"                                     ></line-through></codeblock>
+</stentry>
+</strow>
+<strow>
+<stentry>
+<codeblock>&lt;!ENTITY % step.content
+                       "((%note;)*,
+                         (%cmd;),
+                         (%choices; |
+                          %choicetable; |
+                          %info; |
+                          %itemgroup; |
+                          %stepxmp; |
+                          %substeps; |
+                          %tutorialinfo;)*,
+                         (%stepresult;)?,
+                         (%steptroubleshooting;)?)"
+></codeblock>
+</stentry>
+<stentry>
+<codeblock>&lt;!ENTITY % step.content
+                       "((%note;)*,
+                         (%cmd;),
+                         (%choices; |
+                          %choicetable; |
+                          %info; |
+                          %itemgroup; |
+                          %stepxmp; |
+                          <line-through>%substeps; |</line-through>
+                          <b>%steps; |
+                          %steps-unordered; |</b>
+                          %tutorialinfo;)*,
+                         (%stepresult;)?,
+                         (%steptroubleshooting;)?)"
+></codeblock>
+</stentry>
+</strow>
+<strow>
+<stentry>
+<codeblock>&lt;!--                    LONG NAME: Sub-steps                       -->
+&lt;!ENTITY % substeps.content
+                       "((%data; |
+                          %data-about;)*,
+                         (%substep;)+)"
+>
+&lt;!ENTITY % substeps.attributes
+              "%univ-atts;
+               outputclass
+                          CDATA
+                                    #IMPLIED"
+>
+&lt;!ELEMENT  substeps %substeps.content;>
+&lt;!ATTLIST  substeps %substeps.attributes;>
+
+
+&lt;!--                    LONG NAME: Sub-step                        -->
+&lt;!ENTITY % substep.content
+                       "((%note;)*,
+                         (%cmd;),
+                         (%info; |
+                          %itemgroup; |
+                          %stepxmp; |
+                          %tutorialinfo;)*,
+                         (%stepresult;)?)"
+>
+&lt;!ENTITY % substep.attributes
+              "importance
+                          (optional |
+                           required |
+                           -dita-use-conref-target)
+                                    #IMPLIED
+               %univ-atts-no-importance-task;
+               outputclass
+                          CDATA
+                                    #IMPLIED"
+>
+&lt;!ELEMENT  substep %substep.content;>
+&lt;!ATTLIST  substep %substep.attributes;></codeblock>
+</stentry>
+<stentry>
+<codeblock><line-through>&lt;!--                    LONG NAME: Sub-steps                       -->
+&lt;!ENTITY % substeps.content
+                       "((%data; |
+                          %data-about;)*,
+                         (%substep;)+)"
+>
+&lt;!ENTITY % substeps.attributes
+              "%univ-atts;
+               outputclass
+                          CDATA
+                                    #IMPLIED"
+>
+&lt;!ELEMENT  substeps %substeps.content;>
+&lt;!ATTLIST  substeps %substeps.attributes;>
+
+
+&lt;!--                    LONG NAME: Sub-step                        -->
+&lt;!ENTITY % substep.content
+                       "((%note;)*,
+                         (%cmd;),
+                         (%info; |
+                          %itemgroup; |
+                          %stepxmp; |
+                          %tutorialinfo;)*,
+                         (%stepresult;)?)"
+>
+&lt;!ENTITY % substep.attributes
+              "importance
+                          (optional |
+                           required |
+                           -dita-use-conref-target)
+                                    #IMPLIED
+               %univ-atts-no-importance-task;
+               outputclass
+                          CDATA
+                                    #IMPLIED"
+>
+&lt;!ELEMENT  substep %substep.content;>
+&lt;!ATTLIST  substep %substep.attributes;></line-through></codeblock>
+</stentry>
+</strow>
+<strow>
+<stentry>
+<codeblock>&lt;!ATTLIST  substeps     %global-atts;  class CDATA "- topic/ol task/substeps ">
+&lt;!ATTLIST  substep      %global-atts;  class CDATA "- topic/li task/substep "></codeblock>
+</stentry>
+<stentry>
+<codeblock><line-through>&lt;!ATTLIST  substeps     %global-atts;  class CDATA "- topic/ol task/substeps ">
+&lt;!ATTLIST  substep      %global-atts;  class CDATA "- topic/li task/substep "></line-through></codeblock>
+</stentry>
+</strow>
+</simpletable>
+<simpletable frame="none" relcolwidth="1* 1*">
+<sthead>
+<stentry><filepath>taskMod.rng</filepath> (before)</stentry>
+<stentry><filepath>taskMod.rng</filepath> (after)</stentry>
+</sthead>
+<strow>
+<stentry>
+<codeblock>&lt;define name="substeps">
+      &lt;ref name="substeps.element"/>
+    &lt;/define>
+    &lt;define name="substep">
+      &lt;ref name="substep.element"/>
+    &lt;/define></codeblock>
+</stentry>
+<stentry>
+<codeblock><line-through>&lt;define name="substeps">
+      &lt;ref name="substeps.element"/>
+    &lt;/define>
+    &lt;define name="substep">
+      &lt;ref name="substep.element"/>
+    &lt;/define></line-through></codeblock>
+</stentry>
+</strow>
+<strow>
+<stentry>
+<codeblock>&lt;define name="step.content">
+        &lt;zeroOrMore>
+          &lt;ref name="note"/>
+        &lt;/zeroOrMore>
+        &lt;ref name="cmd"/>
+        &lt;zeroOrMore>
+          &lt;choice>
+            &lt;ref name="choices"/>
+            &lt;ref name="choicetable"/>
+            &lt;ref name="info"/>
+            &lt;ref name="itemgroup"/>
+            &lt;ref name="stepxmp"/>
+            &lt;ref name="substeps"/>
+            &lt;ref name="tutorialinfo"/>
+          &lt;/choice>
+        &lt;/zeroOrMore></codeblock>
+</stentry>
+<stentry>
+<codeblock>&lt;define name="step.content">
+        &lt;zeroOrMore>
+          &lt;ref name="note"/>
+        &lt;/zeroOrMore>
+        &lt;ref name="cmd"/>
+        &lt;zeroOrMore>
+          &lt;choice>
+            &lt;ref name="choices"/>
+            &lt;ref name="choicetable"/>
+            &lt;ref name="info"/>
+            &lt;ref name="itemgroup"/>
+            &lt;ref name="stepxmp"/>
+            <line-through>&lt;ref name="substeps"/></line-through>
+            <b>&lt;ref name="steps"/>
+            &lt;ref name="steps-unordered"/></b>
+            &lt;ref name="tutorialinfo"/>
+          &lt;/choice>
+        &lt;/zeroOrMore></codeblock>
+</stentry>
+</strow>
+<strow>
+<stentry>
+<codeblock>    &lt;div>
+      &lt;a:documentation> LONG NAME: Sub-steps &lt;/a:documentation>
+      &lt;define name="substeps.content">
+        &lt;zeroOrMore dita:since="1.3">
+          &lt;choice>
+            &lt;ref name="data"/>
+            &lt;ref name="data-about"/>
+          &lt;/choice>
+        &lt;/zeroOrMore>
+        &lt;oneOrMore>
+          &lt;ref name="substep"/>
+        &lt;/oneOrMore>
+      &lt;/define>
+      &lt;define name="substeps.attributes">
+        &lt;ref name="univ-atts"/>
+        &lt;optional>
+          &lt;attribute name="outputclass"/>
+        &lt;/optional>
+      &lt;/define>
+      &lt;define name="substeps.element">
+        &lt;element name="substeps" dita:longName="Sub-steps">
+          &lt;a:documentation>
+            &lt;![CDATA[The &lt;substeps> element allows you to break a step down
+into a series of separate actions, and should be used only if necessary.
+Try to describe the steps of a task in a single level of steps.
+If you need to use more than one level of substep nesting, you should
+probably rewrite the task to simplify it.
+    Category: Task elements
+  ]]&gt;&lt;/a:documentation>
+          &lt;ref name="substeps.attlist"/>
+          &lt;ref name="substeps.content"/>
+        &lt;/element>
+      &lt;/define>
+      &lt;define name="substeps.attlist" combine="interleave">
+        &lt;ref name="substeps.attributes"/>
+      &lt;/define>
+    &lt;/div>
+    &lt;div>
+      &lt;a:documentation> LONG NAME: Sub-step &lt;/a:documentation>
+      &lt;define name="substep.content">
+        &lt;zeroOrMore>
+          &lt;ref name="note"/>
+        &lt;/zeroOrMore>
+        &lt;ref name="cmd"/>
+        &lt;zeroOrMore>
+          &lt;choice>
+            &lt;ref name="info"/>
+            &lt;ref name="itemgroup"/>
+            &lt;ref name="stepxmp"/>
+            &lt;ref name="tutorialinfo"/>
+          &lt;/choice>
+        &lt;/zeroOrMore>
+        &lt;optional>
+          &lt;ref name="stepresult"/>
+        &lt;/optional>
+      &lt;/define>
+      &lt;define name="substep.attributes">
+        &lt;optional>
+          &lt;attribute name="importance">
+            &lt;choice>
+              &lt;value>optional&lt;/value>
+              &lt;value>required&lt;/value>
+              &lt;value>-dita-use-conref-target&lt;/value>
+            &lt;/choice>
+          &lt;/attribute>
+        &lt;/optional>
+        &lt;ref name="univ-atts-no-importance-task"/>
+        &lt;optional>
+          &lt;attribute name="outputclass"/>
+        &lt;/optional>
+      &lt;/define>
+      &lt;define name="substep.element">
+        &lt;element name="substep" dita:longName="Sub-step">
+          &lt;a:documentation>
+            &lt;![CDATA[A &lt;substep> element has the same structure as a &lt;step>, 
+except that it does not allow lists of choices or substeps within it, 
+in order to prevent unlimited nesting of steps.
+    Category: Task elements
+  ]]&gt;&lt;/a:documentation>
+          &lt;ref name="substep.attlist"/>
+          &lt;ref name="substep.content"/>
+        &lt;/element>
+      &lt;/define>
+      &lt;define name="substep.attlist" combine="interleave">
+        &lt;ref name="substep.attributes"/>
+      &lt;/define>
+    &lt;/div>
+</codeblock>
+</stentry>
+<stentry>
+<codeblock><line-through>    &lt;div>
+      &lt;a:documentation> LONG NAME: Sub-steps &lt;/a:documentation>
+      &lt;define name="substeps.content">
+        &lt;zeroOrMore dita:since="1.3">
+          &lt;choice>
+            &lt;ref name="data"/>
+            &lt;ref name="data-about"/>
+          &lt;/choice>
+        &lt;/zeroOrMore>
+        &lt;oneOrMore>
+          &lt;ref name="substep"/>
+        &lt;/oneOrMore>
+      &lt;/define>
+      &lt;define name="substeps.attributes">
+        &lt;ref name="univ-atts"/>
+        &lt;optional>
+          &lt;attribute name="outputclass"/>
+        &lt;/optional>
+      &lt;/define>
+      &lt;define name="substeps.element">
+        &lt;element name="substeps" dita:longName="Sub-steps">
+          &lt;a:documentation>
+            &lt;![CDATA[The &lt;substeps> element allows you to break a step down
+into a series of separate actions, and should be used only if necessary.
+Try to describe the steps of a task in a single level of steps.
+If you need to use more than one level of substep nesting, you should
+probably rewrite the task to simplify it.
+    Category: Task elements
+  ]]&gt;&lt;/a:documentation>
+          &lt;ref name="substeps.attlist"/>
+          &lt;ref name="substeps.content"/>
+        &lt;/element>
+      &lt;/define>
+      &lt;define name="substeps.attlist" combine="interleave">
+        &lt;ref name="substeps.attributes"/>
+      &lt;/define>
+    &lt;/div>
+    &lt;div>
+      &lt;a:documentation> LONG NAME: Sub-step &lt;/a:documentation>
+      &lt;define name="substep.content">
+        &lt;zeroOrMore>
+          &lt;ref name="note"/>
+        &lt;/zeroOrMore>
+        &lt;ref name="cmd"/>
+        &lt;zeroOrMore>
+          &lt;choice>
+            &lt;ref name="info"/>
+            &lt;ref name="itemgroup"/>
+            &lt;ref name="stepxmp"/>
+            &lt;ref name="tutorialinfo"/>
+          &lt;/choice>
+        &lt;/zeroOrMore>
+        &lt;optional>
+          &lt;ref name="stepresult"/>
+        &lt;/optional>
+      &lt;/define>
+      &lt;define name="substep.attributes">
+        &lt;optional>
+          &lt;attribute name="importance">
+            &lt;choice>
+              &lt;value>optional&lt;/value>
+              &lt;value>required&lt;/value>
+              &lt;value>-dita-use-conref-target&lt;/value>
+            &lt;/choice>
+          &lt;/attribute>
+        &lt;/optional>
+        &lt;ref name="univ-atts-no-importance-task"/>
+        &lt;optional>
+          &lt;attribute name="outputclass"/>
+        &lt;/optional>
+      &lt;/define>
+      &lt;define name="substep.element">
+        &lt;element name="substep" dita:longName="Sub-step">
+          &lt;a:documentation>
+            &lt;![CDATA[A &lt;substep> element has the same structure as a &lt;step>,
+except that it does not allow lists of choices or substeps within it,
+in order to prevent unlimited nesting of steps.
+    Category: Task elements
+  ]]&gt;&lt;/a:documentation>
+          &lt;ref name="substep.attlist"/>
+          &lt;ref name="substep.content"/>
+        &lt;/element>
+      &lt;/define>
+      &lt;define name="substep.attlist" combine="interleave">
+        &lt;ref name="substep.attributes"/>
+      &lt;/define>
+    &lt;/div>
+</line-through></codeblock>
+</stentry>
+</strow>
+<strow>
+<stentry>
+<codeblock>&lt;define name="substeps.attlist" combine="interleave">
+      &lt;ref name="global-atts"/>
+      &lt;optional>
+        &lt;attribute name="class" a:defaultValue="- topic/ol task/substeps "/>
+      &lt;/optional>
+    &lt;/define>
+    &lt;define name="substep.attlist" combine="interleave">
+      &lt;ref name="global-atts"/>
+      &lt;optional>
+        &lt;attribute name="class" a:defaultValue="- topic/li task/substep "/>
+      &lt;/optional>
+    &lt;/define></codeblock>
+</stentry>
+<stentry>
+<codeblock><line-through>&lt;define name="substeps.attlist" combine="interleave">
+      &lt;ref name="global-atts"/>
+      &lt;optional>
+        &lt;attribute name="class" a:defaultValue="- topic/ol task/substeps "/>
+      &lt;/optional>
+    &lt;/define>
+    &lt;define name="substep.attlist" combine="interleave">
+      &lt;ref name="global-atts"/>
+      &lt;optional>
+        &lt;attribute name="class" a:defaultValue="- topic/li task/substep "/>
+      &lt;/optional>
+    &lt;/define></line-through></codeblock>
+</stentry>
+</strow>
+</simpletable>
+      </section>
+<section>
+<title>Modified terminology</title>
+<p>N/A</p>
+</section>
+      <section>
+        <title>Modified specification documentation</title>
+<p>Content models will not be published in the same document as the specification with DITA 2.0, so
+there are no changes required based on the DITA 1.3 content model appendices.</p>
+<p>Existing element reference topics for <xmlelement>substeps</xmlelement> and
+<xmlelement>substep</xmlelement> will be deleted.</p>
+<p>In addition, the following change is required:</p>
+<simpletable frame="none" relcolwidth="1* 1*">
+<sthead>
+<stentry><xmlelement>step</xmlelement> element reference topic (before)</stentry>
+<stentry><xmlelement>step</xmlelement> element reference topic (after)</stentry>
+</sthead>
+<strow>
+<stentry>
+<p>Definition of <xmlatt>importance</xmlatt>:</p>
+<dl>
+<dlentry>
+<dt>importance</dt>
+<dd>Describes whether the current <codeph>&lt;step></codeph> or <codeph>&lt;substep></codeph> is
+optional or required. Output processors might highlight steps that are optional or required. Allowed
+values are "optional", "required", or <xref
+href="http://docs.oasis-open.org/dita/dita/v1.3/os/part2-tech-content/langRef/attributes/ditauseconreftarget.html"
+format="html" scope="external">-dita-use-conref-target</xref>.</dd>
+</dlentry>
+</dl>
+</stentry>
+<stentry>
+<p>Definition of <xmlatt>importance</xmlatt>:</p>
+<dl>
+<dlentry>
+<dt>importance</dt>
+<dd>Describes whether the current <codeph>&lt;step></codeph>
+<line-through>or <codeph>&lt;substep></codeph></line-through> is optional or required. Output
+processors might highlight steps that are optional or required. Allowed values are "optional",
+"required", or <xref
+href="http://docs.oasis-open.org/dita/dita/v1.3/os/part2-tech-content/langRef/attributes/ditauseconreftarget.html"
+format="html" scope="external">-dita-use-conref-target</xref>.</dd>
+</dlentry>
+</dl>
+</stentry>
+</strow>
+</simpletable>
+      </section>
+<section>
+<title>Migration plans for backwards incompatibilities</title>
+<ol>
+<li>Because any element allowed in <xmlelement>substep</xmlelement> is already allowed in
+<xmlelement>step</xmlelement>, the migration is most easily handled with a search/replace tool to
+change element names.<ul>
+<li>Replace <codeph>&lt;substep</codeph> with <codeph>&lt;step</codeph> (this will change the start
+tag for <xmlelement>substeps</xmlelement> to <xmlelement>steps</xmlelement> and also change
+<xmlelement>substep</xmlelement> to <xmlelement>step</xmlelement>, regardless of what attributes are
+specified).</li>
+<li>Replace <codeph>&lt;/substep</codeph> with <codeph>&lt;/step</codeph> (this will change the end
+tag for <xmlelement>/substeps</xmlelement> to <xmlelement>/steps</xmlelement> and also change
+<xmlelement>/substep</xmlelement> to <xmlelement>/step</xmlelement>)</li>
+</ul></li>
+<li>Because constraint or specialization modules may use these elements in ways that do not follow
+normal patterns, it is not possible to handle all possible extensions with a tool or common
+search/replace expression. The following incompatibilities are possible, though likely to be less common:<ul>
+<li>Specializations of <xmlelement>substeps</xmlelement> and <xmlelement>substep</xmlelement> will
+need to change ancestry in their <xmlatt>class</xmlatt> attributes (replacing the token
+<codeph>task/substeps</codeph> with <codeph>task/steps</codeph> and <codeph>task/substep</codeph>
+with <codeph>task/step</codeph>)</li>
+<li>Constraints or specialized elements that explicitly include either
+<xmlelement>substeps</xmlelement> or <xmlelement>substep</xmlelement> will need to be updated to use
+<xmlelement>steps</xmlelement> or <xmlelement>step</xmlelement></li>
+</ul></li>
+</ol>
+</section>
+    </body>
+  </topic>
+</dita>
