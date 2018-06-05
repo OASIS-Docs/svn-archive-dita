@@ -49,8 +49,8 @@
           </strow>
           <strow>
             <stentry>Stage 3 proposal submitted to reviewers</stentry>
-            <stentry/>
-            <stentry>Dick Hamilton</stentry>
+            <stentry>June 5, 2018</stentry>
+            <stentry>Eliot Kimber, Robert Anderson</stentry>
           </strow>
           <strow>
             <stentry>Stage 3 proposal (this document) submitted to TC</stentry>
@@ -192,9 +192,9 @@
     </body>
 <reference id="element-name" xml:lang="en-us">
 <title>Element reference topic: <xmlelement>include</xmlelement></title>
-<shortdesc>Use the <xmlelement>include</xmlelement> element to import content from external,
-        non-DITA resources into a DITA topic. It is commonly used to import non-DITA XML content
-        inside <xmlelement>foreign</xmlelement> or preformatted textual data within
+<shortdesc>Use the <xmlelement>include</xmlelement> element to import content from non-DITA
+        resources into a DITA document. It is commonly used to import non-DITA XML content inside
+          <xmlelement>foreign</xmlelement> or preformatted textual data within
           <xmlelement>pre</xmlelement>. The resource to be included is specified using the
           <xmlatt>href</xmlatt> or <xmlatt>keyref</xmlatt> attributes. Processing expectations for
         the referenced data are expressed using the <xmlatt>parse</xmlatt> attribute.</shortdesc>
@@ -236,10 +236,10 @@
           <title>Processing expectations</title>
           <p>The <xmlelement>include</xmlelement> element instructs processors to insert the
             contents of the referenced resource at the location of the
-              <xmlelement>include</xmlelement> element. If the content cannot be accessed or
-            processed by the rules implied by the <xmlatt>parse</xmlatt> attribute, processors
+              <xmlelement>include</xmlelement> element. If the content cannot be accessed, or cannot
+            be processed by the rules implied by the <xmlatt>parse</xmlatt> attribute, processors
             should issue a warning, and the contents of the <xmlelement>fallback</xmlelement>
-            element, if any, are presented instead.</p>
+            element, if any, must be presented instead.</p>
         </section>
 <section id="specialization-hierarchy">
 <title>Specialization hierarchy</title>
@@ -255,12 +255,14 @@
               <dt><xmlatt>parse</xmlatt></dt>
               <dd>
                 <p>The <xmlatt>parse</xmlatt> attribute specifies the processing expectations for
-                  the referenced resources. Processors must support the following values:</p>
+                  the referenced resource. Processors must support the following values:</p>
                 <dl>
                   <dlentry>
                     <dt>text</dt>
-                    <dd>The contents should be treated as plain text. Reserved XML characters should
-                      be displayed, and not interpreted as XML markup.</dd>
+                    <dd>
+                      <p>The contents should be treated as plain text. Reserved XML characters
+                        should be displayed, and not interpreted as XML markup.</p>
+                    </dd>
                   </dlentry>
                   <dlentry>
                     <dt>xml</dt>
@@ -282,8 +284,8 @@
                   proprietary processing semantics. Processors should issue warnings and use
                     <xmlelement>fallback</xmlelement> when they encounter unsupported
                     <xmlatt>parse</xmlatt> values.</p>
-                <note>The use of non-standard <xmlatt>parse</xmlatt> values may limit the
-                  portability of DITA content that uses them, so should be used with care.</note>
+                <note>Proprietary <xmlatt>parse</xmlatt> values will likely limit the portability
+                  and interoperability of DITA content, so should be used with care.</note>
               </dd>
             </dlentry>
             <dlentry>
@@ -292,10 +294,10 @@
                 <p>The character encoding to use when translating the character data from the
                   referenced content when <codeph>parse="text"</codeph>. The value should be a valid
                   encoding name. If not specified, processors may make attempts to automatically
-                  determine the correct encoding, for example using HTTP headers or through analysis
+                  determine the correct encoding, for example using HTTP headers, through analysis
                   of the binary structure of the referenced data, or the <xmlpi>xml</xmlpi>
-                  processing instruction (when including XML as text). The resource should be
-                  treated as UTF-8 if no other encoding information is available.</p>
+                  processing instruction when including XML as text. The resource should be treated
+                  as UTF-8 if no other encoding information is available.</p>
                 <p>When <codeph>parse="xml"</codeph>, standard XML parsing rules apply for the
                   detection of character encoding. The necessity and uses of
                     <xmlatt>encoding</xmlatt> for non-standard values of <xmlatt>parse</xmlatt> are
@@ -306,7 +308,7 @@
 </section>
 <example id="example" otherprops="examples">
 <title>Examples</title>
-          <p>For the most part, <xmlelement>include</xmlelement> will be used as a basis for
+          <p>For the most part, <xmlelement>include</xmlelement> should be used as a basis for
             specialization. The following examples use it directly for purposes of illustration.</p>
           <codeblock>&lt;!-- Inclusion of XML markup other than SVG or MathML -->
 &lt;fig>
@@ -329,7 +331,7 @@
   &lt;include href="../src/config.json" format="json" parse="text" encoding="UTF-8"/>
 &lt;/pre>
 
-&lt;!-- Vendor-specific handling for CSV tables -->
+&lt;!-- Proprietary vendor handling for CSV tables -->
 &lt;fig>
   &lt;title>Data Table&lt;/title>
   &lt;include href="data.csv" parse="vnd-csv-to-simpletable" encoding="UTF-8"/>
