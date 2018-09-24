@@ -1,0 +1,645 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE dita PUBLIC "-//OASIS//DTD DITA Composite//EN" "ditabase.dtd">
+<dita>
+  <topic id="topic_aqh_5zt_3h">
+    <title>Stage 3 proposal #18: Make audience, platform, product, otherprops into
+specializations</title>
+<shortdesc>DITA 2.0 should refactor the existing profiling attributes – <xmlatt>audience</xmlatt>,
+<xmlatt>platform</xmlatt>, <xmlatt>product</xmlatt>, and <xmlatt>othermeta</xmlatt> – so that
+they’re defined in domains and specialized from <xmlatt>props</xmlatt>, as we did for
+<xmlatt>deliveryTarget</xmlatt> in 1.3.</shortdesc>
+    <body>
+      <section>
+        <title>Champion</title>
+        <p>Championed by Robert D. Anderson, originally proposed by Chris Nitchie</p>
+      </section>
+      <section>
+        <title>Tracking information</title>
+        <simpletable frame="all" relcolwidth="1.0* 1.0* 1.0*">
+          <sthead>
+            <stentry>Event</stentry>
+            <stentry>Date</stentry>
+            <stentry>Links</stentry>
+          </sthead>
+          <strow>
+            <stentry>Stage 1 proposal accepted</stentry>
+            <stentry>2 May 2017</stentry>
+            <stentry><xref href="https://lists.oasis-open.org/archives/dita/201705/msg00015.html"
+format="html" scope="external"/></stentry>
+          </strow>
+          <strow>
+            <stentry>Stage 2 proposal submitted</stentry>
+            <stentry>28 Feb 2018</stentry>
+            <stentry><xref href="https://lists.oasis-open.org/archives/dita/201802/msg00104.html"
+format="html" scope="external">HTML</xref>, <xref
+href="https://tools.oasis-open.org/version-control/browse/wsvn/dita/trunk/DITA-2.0/stage-2/Issue18-specializeProfileAtts.dita"
+scope="external">DITA</xref></stentry>
+          </strow>
+          <strow>
+            <stentry>Stage 2 proposal discussed</stentry>
+            <stentry>20 March 2018</stentry>
+            <stentry><xref href="https://lists.oasis-open.org/archives/dita/201803/msg00061.html"
+format="html" scope="external"/></stentry>
+          </strow>
+          <strow>
+            <stentry>Stage 2 proposal approved</stentry>
+            <stentry>27 March 2018</stentry>
+            <stentry><xref
+href="https://www.oasis-open.org/apps/org/workgroup/dita/download.php/62798/minutes20180327.txt?referring_url=%2Fkws"
+format="txt" scope="external"/></stentry>
+          </strow>
+          <strow>
+            <stentry>Stage 3 proposal submitted to reviewers</stentry>
+            <stentry/>
+            <stentry>Include names of reviewers</stentry>
+          </strow>
+          <strow>
+            <stentry>Stage 3 proposal (this document) submitted to TC</stentry>
+            <stentry/>
+            <stentry/>
+          </strow>
+        </simpletable>
+      </section>
+      <section>
+        <title>Approved technical requirements</title>
+<ol>
+<li>Create four new base domain modules, one for each of <xmlatt>audience</xmlatt>,
+<xmlatt>platform</xmlatt>, <xmlatt>product</xmlatt>, and <xmlatt>otherprops</xmlatt>.</li>
+<li>Remove the existing definitions of these attributes. In OASIS grammars, these are defined as
+base attributes in the <parameterentity>filter-atts</parameterentity> group along with
+<xmlatt>props</xmlatt> and a placeholder for extensions of <xmlatt>props</xmlatt>. This is the only
+place the attributes are named in OASIS grammars (DTD: <filepath>commonElements.mod</filepath>; RNG:
+<filepath>commonElementsMod.rng</filepath>).</li>
+<li>Add the domain attributes into the shells of all OASIS-provided grammar files, and add them to
+the props-extension group in each configured shell. This will restore the attributes to any element
+that previously defined them.</li>
+</ol>
+      </section>
+      <section>
+        <title>Dependencies or interrelated proposals</title>
+        <p>N/A</p>
+      </section>
+      <section>
+        <title>Modified grammar files</title>
+<simpletable frame="none" relcolwidth="1* 1*">
+<sthead>
+<stentry>commonElements.mod (before)</stentry>
+<stentry>commonElements.mod (after)</stentry>
+</sthead>
+<strow>
+<stentry>
+<codeblock>&lt;!ENTITY % filter-atts
+              "props
+                          CDATA
+                                    #IMPLIED
+               platform
+                          CDATA
+                                    #IMPLIED
+               product
+                          CDATA
+                                    #IMPLIED
+               audience
+                          CDATA
+                                    #IMPLIED
+               otherprops
+                          CDATA
+                                    #IMPLIED
+               %props-attribute-extensions;"
+></codeblock>
+</stentry>
+<stentry>
+<codeblock>&lt;!ENTITY % filter-atts
+              "props
+                          CDATA
+                                    #IMPLIED
+               <line-through>platform
+                          CDATA
+                                    #IMPLIED
+               product
+                          CDATA
+                                    #IMPLIED
+               audience
+                          CDATA
+                                    #IMPLIED
+               otherprops
+                          CDATA
+                                    #IMPLIED</line-through>
+               %props-attribute-extensions;"
+></codeblock>
+</stentry>
+</strow>
+
+</simpletable>
+<simpletable frame="none" relcolwidth="1* 1*">
+<sthead>
+<stentry>All provided DTD shells (before)</stentry>
+<stentry>All provided DTD shells (after)</stentry>
+</sthead>
+<strow>
+<stentry>
+<codeblock>&lt;!ENTITY % deliveryTargetAtt-d-dec
+  PUBLIC "-//OASIS//ENTITIES DITA 2.0 Delivery Target Attribute Domain//EN"
+         "deliveryTargetAttDomain.ent"
+>%deliveryTargetAtt-d-dec;</codeblock>
+</stentry>
+<stentry>
+<codeblock><b>&lt;!ENTITY % audienceAtt-d-dec
+  PUBLIC "-//OASIS//ENTITIES DITA 2.0 Audience Attribute Domain//EN"
+         "audienceAttDomain.ent"
+>%audienceAtt-d-dec;</b>
+&lt;!ENTITY % deliveryTargetAtt-d-dec
+  PUBLIC "-//OASIS//ENTITIES DITA 2.0 Delivery Target Attribute Domain//EN"
+         "deliveryTargetAttDomain.ent"
+>%deliveryTargetAtt-d-dec;
+<b>&lt;!ENTITY % platformAtt-d-dec
+  PUBLIC "-//OASIS//ENTITIES DITA 2.0 Platform Attribute Domain//EN"
+         "platformAttDomain.ent"
+>%platformAtt-d-dec;
+&lt;!ENTITY % productAtt-d-dec
+  PUBLIC "-//OASIS//ENTITIES DITA 2.0 Product Attribute Domain//EN"
+         "productAttDomain.ent"
+>%productAtt-d-dec;
+&lt;!ENTITY % otherpropsAtt-d-dec
+  PUBLIC "-//OASIS//ENTITIES DITA 2.0 Otherprops Attribute Domain//EN"
+         "otherpropsAttDomain.ent"
+>%productAtt-d-dec;</b></codeblock>
+</stentry>
+</strow>
+<strow>
+<stentry>
+<codeblock>&lt;!ENTITY % props-attribute-extensions
+  "%deliveryTargetAtt-d-attribute;"
+></codeblock>
+</stentry>
+<stentry>
+<codeblock>&lt;!ENTITY % props-attribute-extensions
+  "<b>%audienceAtt-d-attribute;</b>
+  %deliveryTargetAtt-d-attribute;
+  <b>%platformAtt-d-attribute;
+  %productAtt-d-attribute;
+  %otherpropsAtt-d-attribute;</b>"
+></codeblock>
+</stentry>
+</strow>
+</simpletable>
+<simpletable frame="none" relcolwidth="1* 1*">
+<sthead>
+<stentry>commonElements.rng (before)</stentry>
+<stentry>commonElements.rng (after)</stentry>
+</sthead>
+<strow>
+<stentry>
+<codeblock>&lt;define name="filter-atts">
+      &lt;optional>
+        &lt;attribute name="props"/>
+      &lt;/optional>
+      &lt;optional>
+        &lt;attribute name="platform"/>
+      &lt;/optional>
+      &lt;optional>
+        &lt;attribute name="product"/>
+      &lt;/optional>
+      &lt;optional>
+        &lt;attribute name="audience"/>
+      &lt;/optional>
+      &lt;optional>
+        &lt;attribute name="otherprops"/>
+      &lt;/optional>
+      &lt;ref name="props-attribute-extensions"/>
+    &lt;/define></codeblock>
+</stentry>
+<stentry>
+<codeblock>&lt;define name="filter-atts">
+      &lt;optional>
+        &lt;attribute name="props"/>
+      &lt;/optional>
+      <line-through>&lt;optional>
+        &lt;attribute name="platform"/>
+      &lt;/optional>
+      &lt;optional>
+        &lt;attribute name="product"/>
+      &lt;/optional>
+      &lt;optional>
+        &lt;attribute name="audience"/>
+      &lt;/optional>
+      &lt;optional>
+        &lt;attribute name="otherprops"/>
+      &lt;/optional></line-through>
+      &lt;ref name="props-attribute-extensions"/>
+    &lt;/define></codeblock>
+</stentry>
+</strow>
+</simpletable>
+<simpletable frame="none" relcolwidth="1* 1*">
+<sthead>
+<stentry>All provided RNG shells (before)</stentry>
+<stentry>All provided RNG shells (after)</stentry>
+</sthead>
+<strow>
+<stentry>
+<p>In the default domain declaration section:</p>
+<codeblock>&lt;define name="domains-att">
+         &lt;optional>
+            &lt;attribute name="domains"
+                       a:defaultValue="
+                         ...content domains...
+                         a(props deliveryTarget)"/>
+         &lt;/optional>
+      &lt;/define></codeblock>
+</stentry>
+<stentry>
+<p>In the default domain declaration section:</p>
+<codeblock>&lt;define name="domains-att">
+         &lt;optional>
+            &lt;attribute name="domains"
+                       a:defaultValue="
+                         ...content domains...
+                         <b>a(props audience)</b>
+                         a(props deliveryTarget)
+                         <b>a(props platform)</b>
+                         <b>a(props product)</b>
+                         <b>a(props otherprops)</b>"/>
+         &lt;/optional>
+      &lt;/define></codeblock>
+</stentry>
+</strow>
+<strow>
+<stentry>
+<p>In the module inclusion section:</p>
+<codeblock>&lt;include href="deliveryTargetAttDomain.rng" dita:since="1.3"/></codeblock>
+</stentry>
+<stentry>
+<p>In the module inclusion section:</p>
+<codeblock>&lt;include href="audienceAttDomain.rng" dita:since="2.0"/>
+&lt;include href="deliveryTargetAttDomain.rng" dita:since="1.3"/>
+&lt;include href="platformAttDomain.rng" dita:since="2.0"/>
+&lt;include href="productAttDomain.rng" dita:since="2.0"/>
+&lt;include href="otherpropsAttDomain.rng" dita:since="2.0"/>
+</codeblock>
+</stentry>
+</strow>
+</simpletable>
+<p>Rather than make this proposal appear much longer than it should due to long headers + a few
+lines of meaning, I've uploaded the 4 new DTD domains and 4 new RNG domains to github; they can be
+reviewed at:<ul>
+<li><xref
+href="https://github.com/robander/dita/blob/issue18/propertyatts/doctypes/dtd/base/dtd/audienceAttDomain.ent"
+format="ent" scope="external"/></li>
+<li><xref
+href="https://github.com/robander/dita/blob/issue18/propertyatts/doctypes/dtd/base/dtd/platformAttDomain.ent"
+format="ent" scope="external"/></li>
+<li><xref
+href="https://github.com/robander/dita/blob/issue18/propertyatts/doctypes/dtd/base/dtd/productAttDomain.ent"
+format="ent" scope="external"/></li>
+<li><xref
+href="https://github.com/robander/dita/blob/issue18/propertyatts/doctypes/dtd/base/dtd/otherpropsAttDomain.ent"
+format="ent" scope="external"/></li>
+<li><xref
+href="https://github.com/robander/dita/blob/issue18/propertyatts/doctypes/rng/base/rng/audienceAttDomain.rng"
+format="rng" scope="external"/></li>
+<li><xref
+href="https://github.com/robander/dita/blob/issue18/propertyatts/doctypes/rng/base/rng/platformAttDomain.rng"
+format="rng" scope="external"/></li>
+<li><xref
+href="https://github.com/robander/dita/blob/issue18/propertyatts/doctypes/rng/base/rng/productAttDomain.rng"
+format="rng" scope="external"/></li>
+<li><xref
+href="https://github.com/robander/dita/blob/issue18/propertyatts/doctypes/rng/base/rng/otherpropsAttDomain.rng"
+format="rng" scope="external"/></li>
+</ul></p>
+      </section>
+<section>
+<title>Modified terminology</title>
+<p>N/A</p>
+</section>
+      <section>
+        <title>Modified specification documentation</title>
+        <p>The following topic needs to be updated: <xref
+href="http://docs.oasis-open.org/dita/dita/v1.3/errata02/os/complete/part1-base/langRef/attributes/metadataAttributes.html#select-atts"
+format="html" scope="external"/></p>
+<simpletable relcolwidth="1* 1*">
+<sthead>
+<stentry>Before</stentry>
+<stentry>After</stentry>
+</sthead>
+<strow>
+<stentry>
+<dl>
+<dlentry id="platform">
+<dt><xmlatt>platform</xmlatt></dt>
+<dd><indexterm>platform
+attribute</indexterm><indexterm>Attributes<indexterm>platform</indexterm></indexterm>Indicates
+operating system and hardware. <ph>If no value is specified, but the attribute is specified on an
+ancestor within a map or within the related-links section, the value will cascade from the closest
+ancestor.</ph>
+</dd>
+</dlentry>
+<dlentry id="product">
+<dt><xmlatt>product</xmlatt></dt>
+<dd>Contains the name of the product to which the element applies. <ph id="may-inherit">If no value
+is specified, but the attribute is specified on an ancestor within a map or within the related-links
+section, the value will cascade from the closest ancestor.</ph>
+</dd>
+</dlentry>
+<dlentry id="audience">
+<dt><xmlatt>audience</xmlatt></dt>
+<dd>Indicates the intended audience for the element. <ph>If no value is specified, but the attribute
+is specified on an ancestor within a map or within the related-links section, the value will cascade
+from the closest ancestor.</ph>
+</dd>
+</dlentry>
+<dlentry id="otherprops">
+<dt><xmlatt>otherprops</xmlatt></dt>
+<dd>This attribute can be used for any other properties that might be needed to describe an
+audience, or to provide selection criteria for the element. Alternatively, the
+<xmlatt>props</xmlatt> attribute <ph>can</ph> be specialized to provide a new metadata attribute
+instead of using the general <xmlatt>otherprops</xmlatt> attribute. <ph>If no value is specified,
+but the attribute is specified on an ancestor within a map or within the related-links section, the
+value will cascade from the closest ancestor.</ph>
+</dd>
+</dlentry>
+</dl>
+<p>The <xmlatt>audience</xmlatt>, <xmlatt>platform</xmlatt>, <xmlatt>product</xmlatt>, and
+<xmlatt>otherprops</xmlatt> attributes are property attributes which support conditional processing
+for filtering or flagging. Each takes a space-delimited set of values, with optional groups of
+space-delimited properties. Although these attributes are not specialized and not specializeable,
+the group syntax matches that for generalized attributes in <i>Attribute generalization</i>.</p>
+<dl>
+<dlentry id="deliveryTarget">
+<dt><xmlatt>deliveryTarget</xmlatt></dt>
+<dd>The intended delivery target of the content, for example "html", "pdf", or "epub".</dd>
+</dlentry>
+</dl>
+</stentry>
+<stentry><b>Base attribute specializations</b><p>The attributes <xmlatt>audience</xmlatt>,
+<xmlatt>deliveryTarget</xmlatt>, <xmlatt>platform</xmlatt>, <xmlatt>product</xmlatt>, and
+<xmlatt>otherprops</xmlatt> are specialized from the <xmlatt>props</xmlatt> attribute. They are
+defined in independent attribute extension domains, and integrated by default into all
+OASIS-provided document-type shells. If any of these domains is not integrated into a given
+document-type shell, the relevant attribute(s) will not be available.</p><dl>
+<dlentry>
+<dt><xmlatt>audience</xmlatt></dt>
+<dd>Indicates the intended audience for the element. <ph>If no value is specified, but the attribute
+is specified on an ancestor within a map or within the related-links section, the value will cascade
+from the closest ancestor.</ph>
+</dd>
+</dlentry>
+<dlentry>
+<dt><xmlatt>deliveryTarget</xmlatt></dt>
+<dd>Indicates the intended delivery target for the element; for example, "html", "pdf", or "epub".
+<ph>If no value is specified, but the attribute is specified on an ancestor within a map or within
+the related-links section, the value will cascade from the closest ancestor.</ph></dd>
+</dlentry>
+<dlentry>
+<dt><xmlatt>platform</xmlatt></dt>
+<dd>Indicates operating system and hardware. <ph>If no value is specified, but the attribute is
+specified on an ancestor within a map or within the related-links section, the value will cascade
+from the closest ancestor.</ph>
+</dd>
+</dlentry>
+<dlentry>
+<dt><xmlatt>product</xmlatt></dt>
+<dd>Contains the name of the product to which the element applies. <ph>If no value is specified, but
+the attribute is specified on an ancestor within a map or within the related-links section, the
+value will cascade from the closest ancestor.</ph>
+</dd>
+</dlentry>
+<dlentry>
+<dt><xmlatt>otherprops</xmlatt></dt>
+<dd>This attribute can be used for any other properties that might be needed to describe an
+audience, or to provide selection criteria for the element. Alternatively, the
+<xmlatt>props</xmlatt> attribute can be specialized to provide a new metadata attribute instead of
+using the general <xmlatt>otherprops</xmlatt> attribute. <ph>If no value is specified, but the
+attribute is specified on an ancestor within a map or within the related-links section, the value
+will cascade from the closest ancestor.</ph>
+</dd>
+</dlentry>
+</dl></stentry>
+</strow>
+</simpletable>
+<p>In the topic on cascading map attributes: <xref
+href="http://docs.oasis-open.org/dita/dita/v1.3/errata02/os/complete/part1-base/archSpec/base/cascading-of-attributes-from-map-to-map.html#cascading-of-attributes-from-map-to-map"
+format="html" scope="external"/></p>
+<simpletable relcolwidth="1* 1*">
+<sthead>
+<stentry>Before</stentry>
+<stentry>After</stentry>
+</sthead>
+<strow>
+<stentry><p>The following attributes cascade from map to map:<ul id="cascading-attributes">
+<li><xmlatt>audience</xmlatt>, <xmlatt>platform</xmlatt>, <xmlatt>product</xmlatt>,
+<xmlatt>otherprops</xmlatt>, <xmlatt>rev</xmlatt></li>
+<li><xmlatt>props</xmlatt> and any attribute specialized from <xmlatt>props</xmlatt></li>
+<li>...</li>
+</ul></p></stentry>
+<stentry><p>The following attributes cascade from map to map:<ul>
+<li><b><xmlatt>rev</xmlatt></b></li>
+<li><b><xmlatt>props</xmlatt> and any attribute specialized from <xmlatt>props</xmlatt> (including
+those integrated by default: <xmlatt>audience</xmlatt>, <xmlatt>deliveryTarget</xmlatt>,
+<xmlatt>platform</xmlatt>, <xmlatt>product</xmlatt>, <xmlatt>otherprops</xmlatt>)</b></li>
+<li>...</li>
+</ul></p></stentry>
+</strow>
+</simpletable>
+<p>From the topic on conditional processing, the <xmlatt>product</xmlatt> attribute is missing from
+the current list: <xref
+href="http://docs.oasis-open.org/dita/dita/v1.3/errata02/os/complete/part1-base/archSpec/base/condproc.html#condproc"
+format="html" scope="external"/></p>
+<simpletable relcolwidth="1* 1*">
+<sthead>
+<stentry>Before</stentry>
+<stentry>After</stentry>
+</sthead>
+<strow>
+<stentry>
+<p>DITA defines attributes that can be used to enable filtering and flagging individual elements.
+The <xmlatt>audience</xmlatt>, <xmlatt>deliveryTarget</xmlatt>, <xmlatt>otherprops</xmlatt>,
+<xmlatt>platform</xmlatt>, and <xmlatt>props</xmlatt> attributes (along with specializations of
+<xmlatt>props</xmlatt>) allow conditions to be assigned to elements so that the elements can be
+included, excluded, or flagged during processing.</p>
+</stentry>
+<stentry>
+<p>DITA defines attributes that can be used to enable filtering and flagging individual elements.
+The <xmlatt>props</xmlatt> attribute (along with specializations of <xmlatt>props</xmlatt>, such as
+<xmlatt>audience</xmlatt>, <xmlatt>deliveryTarget</xmlatt>, <xmlatt>platform</xmlatt>,
+<xmlatt>product</xmlatt>, and <xmlatt>otherprops</xmlatt>) allows conditions to be assigned to
+elements so that the elements can be included, excluded, or flagged during processing.</p>
+</stentry>
+</strow>
+</simpletable>
+<p>Update to the list of common map attributes in <xref
+href="http://docs.oasis-open.org/dita/dita/v1.3/errata02/os/complete/part1-base/archSpec/base/ditamap-attributes.html#ditamap-attributes"
+format="html" scope="external"/></p>
+<simpletable relcolwidth="1* 1*">
+<sthead>
+<stentry>Before</stentry>
+<stentry>After</stentry>
+</sthead>
+<strow>
+<stentry>
+<p>The following metadata and reuse attributes are used by both DITA maps and DITA topics: <ul>
+<li><xmlatt>product</xmlatt>, <xmlatt>platform</xmlatt>, <xmlatt>audience</xmlatt>,
+<xmlatt>otherprops</xmlatt>, <xmlatt>rev</xmlatt>, <xmlatt>status</xmlatt>,
+<xmlatt>importance</xmlatt></li>
+<li><i>...other atts...</i></li>
+<li><xmlatt>props</xmlatt> and any attribute specialized from <xmlatt>props</xmlatt> (such as
+<xmlatt>deliveryTarget</xmlatt>)</li>
+</ul></p>
+</stentry>
+<stentry>
+<p>The following metadata and reuse attributes are used by both DITA maps and DITA topics: <ul>
+<li><xmlatt>rev</xmlatt>, <xmlatt>status</xmlatt>, <xmlatt>importance</xmlatt></li>
+<li><i>...other atts...</i></li>
+<li><xmlatt>props</xmlatt> and any attribute specialized from <xmlatt>props</xmlatt> (such as
+<xmlatt>audience</xmlatt>, <xmlatt>deliveryTarget</xmlatt>), <xmlatt>product</xmlatt>,
+<xmlatt>platform</xmlatt>, and <xmlatt>otherprops</xmlatt>)</li>
+</ul></p>
+</stentry>
+</strow>
+</simpletable>
+<p>Remove a note in attribute generalization <xref
+href="http://docs.oasis-open.org/dita/dita/v1.3/errata02/os/complete/part1-base/archSpec/base/generalization-attributes.html#attributegeneralize"
+format="html" scope="external"/></p>
+<simpletable relcolwidth="1* 1*">
+<sthead>
+<stentry>Before</stentry>
+<stentry>After</stentry>
+</sthead>
+<strow>
+<stentry>
+<note>The <xmlatt>audience</xmlatt>, <xmlatt>platform</xmlatt>, <xmlatt>product</xmlatt>, and
+<xmlatt>otherprops</xmlatt> attributes allow grouped values that reuse the generalized syntax
+described here; however, these attributes are not specialized or specializeable. For these
+attributes, it <ph>can</ph> be typical to author or edit the grouped values directly.</note>
+</stentry>
+<stentry><i>...removed...</i></stentry>
+</strow>
+</simpletable>
+<p>Updates needed in the topic on property attribute groups: <xref
+href="http://docs.oasis-open.org/dita/dita/v1.3/errata02/os/complete/part1-base/archSpec/base/usage-of-conditional-processing-attributes.html#usage-of-conditional-processing-attributes"
+format="html" scope="external"/></p>
+<simpletable relcolwidth="1* 1*">
+<sthead>
+<stentry>Before</stentry>
+<stentry>After</stentry>
+</sthead>
+<strow>
+<stentry>
+<p>Groups organize classification metadata into subcategories. <ph>This is intended to support
+situations where a predefined metadata attribute applies to multiple specialized subcategories. <ph
+otherprops="examples">For example, the <xmlatt>product</xmlatt> attribute can be used to classify an
+element based on both related databases and related application servers. Using groups for these
+subcategories allows each category to be processed independently; when filter conditions exclude all
+applicable databases within a group, the element can be safely excluded, regardless of any other
+<xmlatt>product</xmlatt> conditions.</ph></ph></p>
+<p>Groups can be used within <xmlatt>audience</xmlatt>, <xmlatt>product</xmlatt>,
+<xmlatt>platform</xmlatt>, or <xmlatt>otherprops</xmlatt>. The following rules apply:</p>
+</stentry>
+<stentry>
+<p>Groups can be used to organize classification metadata into subcategories. This is intended to
+support situations where a predefined metadata attribute applies to multiple specialized
+subcategories. The grouping syntax exactly matches the syntax used for generalized attributes,
+making it valid inside <xmlatt>props</xmlatt> and any specialization of <xmlatt>props</xmlatt>
+(including <xmlatt>audience</xmlatt>, <xmlatt>product</xmlatt>, <xmlatt>platform</xmlatt>, and
+<xmlatt>otherprops</xmlatt>).</p>
+<p otherprops="examples"> For example, the <xmlatt>product</xmlatt> attribute can be used to
+classify an element based on both related databases and related application servers. Using groups
+for these subcategories allows each category to be processed independently; when filter conditions
+exclude all applicable databases within a group, the element can be safely excluded, regardless of
+any other <xmlatt>product</xmlatt> conditions.</p>
+<p>Groups can be used within <xmlatt>audience</xmlatt>, <xmlatt>product</xmlatt>,
+<xmlatt>platform</xmlatt>, or <xmlatt>otherprops</xmlatt>. The following rules apply:</p>
+</stentry>
+</strow>
+<strow>
+<stentry>
+<note>While the grouped values reuse the generalized attribute syntax found in <i>Attribute
+generalization</i>, the <xmlatt>audience</xmlatt>, <xmlatt>product</xmlatt>,
+<xmlatt>platform</xmlatt>, and <xmlatt>otherprops</xmlatt> attributes cannot be specialized or
+generalized.</note>
+</stentry>
+<stentry><i>...removed...</i></stentry>
+</strow>
+</simpletable>
+<p>In the definition of the DITAVAL <xmlelement>prop</xmlelement> element <xref
+href="http://docs.oasis-open.org/dita/dita/v1.3/errata02/os/complete/part1-base/langRef/ditaval/ditaval-prop.html#ditaval-prop"
+format="html" scope="external"/>:</p>
+<simpletable relcolwidth="1* 1*">
+<sthead>
+<stentry>Before</stentry>
+<stentry>After</stentry>
+</sthead>
+<strow>
+<stentry>The <xmlelement>prop</xmlelement> element identifies an attribute, and usually values in
+the attribute, to take an action on. The attribute either must be a conditional-processing attribute
+(<xmlatt>platform</xmlatt>, <xmlatt>product</xmlatt>, <xmlatt>audience</xmlatt>,
+<xmlatt>deliveryTarget</xmlatt>, <xmlatt>props</xmlatt>, and <xmlatt>otherprops</xmlatt>) or a
+specialization of the <xmlatt>props</xmlatt> attribute. </stentry>
+<stentry>The <xmlelement>prop</xmlelement> element identifies an attribute, and usually values in
+the attribute, to take an action on. The identified attribute must be a conditional-processing
+attribute (either <xmlatt>props</xmlatt> or a specialization of <xmlatt>props</xmlatt>, such as
+<xmlatt>audience</xmlatt>, <xmlatt>deliveryTarget</xmlatt>, <xmlatt>platform</xmlatt>,
+<xmlatt>product</xmlatt>, or <xmlatt>otherprops</xmlatt>). </stentry>
+</strow>
+<strow>
+<stentry>
+<dl>
+<dlentry>
+<dt><xmlatt>att</xmlatt></dt>
+<dd>The attribute to be acted upon. <ph>If using a literal attribute name, it must be one of
+<xmlatt>props</xmlatt>, <xmlatt>audience</xmlatt>, <xmlatt>platform</xmlatt>,
+<xmlatt>product</xmlatt>, <xmlatt>otherprops</xmlatt>, <xmlatt>deliveryTarget</xmlatt>, or a
+specialization of <xmlatt>props</xmlatt>. Otherwise, the value should be the name of a group used
+within the <xmlatt>audience</xmlatt>, <xmlatt>platform</xmlatt>, <xmlatt>product</xmlatt>, or
+<xmlatt>otherprops</xmlatt> attributes.</ph> If the <xmlatt>att</xmlatt> attribute is absent, then
+the <xmlelement>prop</xmlelement> element declares a default behavior for any conditional processing
+attribute.</dd>
+</dlentry>
+</dl>
+</stentry>
+<stentry>
+<dl>
+<dlentry>
+<dt><xmlatt>att</xmlatt></dt>
+<dd>The attribute to be acted upon. If using a literal attribute name, it must be
+<xmlatt>props</xmlatt> or a specialization of <xmlatt>props</xmlatt> (such as
+<xmlatt>audience</xmlatt>, <xmlatt>deliveryTarget</xmlatt>, <xmlatt>platform</xmlatt>,
+<xmlatt>product</xmlatt>, or <xmlatt>otherprops</xmlatt>). Otherwise, the value should be the name
+of a group within one of those attributes, with the group name specified using the generalized
+attribute syntax. If the <xmlatt>att</xmlatt> attribute is absent, then the
+<xmlelement>prop</xmlelement> element declares a default behavior for any conditional processing
+attribute.</dd>
+</dlentry>
+</dl>
+</stentry>
+</strow>
+</simpletable>
+      </section>
+<section>
+<title>Migration plans for backwards incompatibilities</title>
+<ul>
+<li>No documents will need to be migrated.</li>
+<li>Processors may optionally remove exceptions in any filter/flagging code that explicitly look for
+these attributes. As long as the processors correctly support <xmlatt>props</xmlatt> and
+specializations, they will continue to work as designed even without migration.</li>
+<li>Document types that wish to retain all four attributes will need to add the four new domains
+into shells. When moving shells into a DITA 2.0 environment, documents may be updated manually using
+the tables above; the same changes made for OASIS provided DTD / RNG shells will work for local
+shells that are already using DITA 1.3 and use the <xmlatt>deliveryTarget</xmlatt> module. (For a
+large number of document-type shells, a search/replace operation or script may be faster.) Shells
+that do not include <xmlatt>deliveryTarget</xmlatt> will likely need to be updated manually (search
+and replace could also work well for those, but no other strings can be assumed to exist at the
+right spot in all shells).</li>
+<li>Constraints that <i>remove</i> any of these attributes today will need to be updated; it may be
+possible to discard the constraint module and simply not include the relevant domain(s). This will
+need to be handled manually, because of the many ways it could potentially be done today, but
+searching over any modules for the four attributes should make them easy to find.</li>
+<li>Constraints that explicitly declare or restrict values on these attributes will need to be
+updated. This will need to be handled manually, because of the many ways it could potentially be
+done today, but searching over any modules for the four attributes should make them easy to
+find.</li>
+</ul>
+</section>
+    </body>
+  </topic>
+</dita>
