@@ -2,10 +2,10 @@
 <!DOCTYPE dita PUBLIC "-//OASIS//DTD DITA Composite//EN" "ditabase.dtd">
 <dita>
   <topic id="topic_aqh_5zt_3h">
-    <title>Stage 3 proposal #18: Make audience, platform, product, otherprops into
-specializations</title>
+    <title>Stage 3 proposal #18: Make <xmlatt>audience</xmlatt>, <xmlatt>platform</xmlatt>,
+<xmlatt>product</xmlatt>, <xmlatt>otherprops</xmlatt> into specializations</title>
 <shortdesc>DITA 2.0 should refactor the existing profiling attributes – <xmlatt>audience</xmlatt>,
-<xmlatt>platform</xmlatt>, <xmlatt>product</xmlatt>, and <xmlatt>othermeta</xmlatt> – so that
+<xmlatt>platform</xmlatt>, <xmlatt>product</xmlatt>, and <xmlatt>otherprops</xmlatt> – so that
 they’re defined in domains and specialized from <xmlatt>props</xmlatt>, as we did for
 <xmlatt>deliveryTarget</xmlatt> in 1.3.</shortdesc>
     <body>
@@ -51,7 +51,7 @@ format="txt" scope="external"/></stentry>
           <strow>
             <stentry>Stage 3 proposal submitted to reviewers</stentry>
             <stentry/>
-            <stentry>Include names of reviewers</stentry>
+            <stentry>Deb Bissantz, Dawn Stevens</stentry>
           </strow>
           <strow>
             <stentry>Stage 3 proposal (this document) submitted to TC</stentry>
@@ -371,12 +371,12 @@ the group syntax matches that for generalized attributes in <i>Attribute general
 </dlentry>
 </dl>
 </stentry>
-<stentry><b>Base attribute specializations</b><p>The attributes <xmlatt>audience</xmlatt>,
-<xmlatt>deliveryTarget</xmlatt>, <xmlatt>platform</xmlatt>, <xmlatt>product</xmlatt>, and
-<xmlatt>otherprops</xmlatt> are specialized from the <xmlatt>props</xmlatt> attribute. They are
-defined in independent attribute extension domains, and integrated by default into all
-OASIS-provided document-type shells. If any of these domains is not integrated into a given
-document-type shell, the relevant attribute(s) will not be available.</p><dl>
+<stentry><b>Specializations of <xmlatt>props</xmlatt></b><p>The attributes
+<xmlatt>audience</xmlatt>, <xmlatt>deliveryTarget</xmlatt>, <xmlatt>platform</xmlatt>,
+<xmlatt>product</xmlatt>, and <xmlatt>otherprops</xmlatt> are specialized from the
+<xmlatt>props</xmlatt> attribute. They are defined in independent attribute extension domains, and
+integrated by default into all OASIS-provided document-type shells. If any of these domains is not
+integrated into a given document-type shell, the relevant attribute(s) will not be available.</p><dl>
 <dlentry>
 <dt><xmlatt>audience</xmlatt></dt>
 <dd>Indicates the intended audience for the element. <ph>If no value is specified, but the attribute
@@ -399,8 +399,8 @@ from the closest ancestor.</ph>
 </dlentry>
 <dlentry>
 <dt><xmlatt>product</xmlatt></dt>
-<dd>Contains the name of the product to which the element applies. <ph>If no value is specified, but
-the attribute is specified on an ancestor within a map or within the related-links section, the
+<dd>Indicates the name of the product to which the element applies. <ph>If no value is specified,
+but the attribute is specified on an ancestor within a map or within the related-links section, the
 value will cascade from the closest ancestor.</ph>
 </dd>
 </dlentry>
@@ -434,9 +434,10 @@ format="html" scope="external"/></p>
 </ul></p></stentry>
 <stentry><p>The following attributes cascade from map to map:<ul>
 <li><b><xmlatt>rev</xmlatt></b></li>
-<li><b><xmlatt>props</xmlatt> and any attribute specialized from <xmlatt>props</xmlatt> (including
-those integrated by default: <xmlatt>audience</xmlatt>, <xmlatt>deliveryTarget</xmlatt>,
-<xmlatt>platform</xmlatt>, <xmlatt>product</xmlatt>, <xmlatt>otherprops</xmlatt>)</b></li>
+<li><b><xmlatt>props</xmlatt>
+<ph id="andany">and any attribute specialized from <xmlatt>props</xmlatt> (including those
+integrated by default in OASIS shells: <xmlatt>audience</xmlatt>, <xmlatt>deliveryTarget</xmlatt>,
+<xmlatt>platform</xmlatt>, <xmlatt>product</xmlatt>, <xmlatt>otherprops</xmlatt>)</ph></b></li>
 <li>...</li>
 </ul></p></stentry>
 </strow>
@@ -460,9 +461,7 @@ included, excluded, or flagged during processing.</p>
 </stentry>
 <stentry>
 <p>DITA defines attributes that can be used to enable filtering and flagging individual elements.
-The <xmlatt>props</xmlatt> attribute (along with specializations of <xmlatt>props</xmlatt>, such as
-<xmlatt>audience</xmlatt>, <xmlatt>deliveryTarget</xmlatt>, <xmlatt>platform</xmlatt>,
-<xmlatt>product</xmlatt>, and <xmlatt>otherprops</xmlatt>) allows conditions to be assigned to
+The <xmlatt>props</xmlatt> attribute <ph conref="#./andany"/> allow conditions to be assigned to
 elements so that the elements can be included, excluded, or flagged during processing.</p>
 </stentry>
 </strow>
@@ -490,9 +489,8 @@ format="html" scope="external"/></p>
 <p>The following metadata and reuse attributes are used by both DITA maps and DITA topics: <ul>
 <li><xmlatt>rev</xmlatt>, <xmlatt>status</xmlatt>, <xmlatt>importance</xmlatt></li>
 <li><i>...other atts...</i></li>
-<li><xmlatt>props</xmlatt> and any attribute specialized from <xmlatt>props</xmlatt> (such as
-<xmlatt>audience</xmlatt>, <xmlatt>deliveryTarget</xmlatt>), <xmlatt>product</xmlatt>,
-<xmlatt>platform</xmlatt>, and <xmlatt>otherprops</xmlatt>)</li>
+<li><xmlatt>props</xmlatt>
+<ph conref="#./andany"/></li>
 </ul></p>
 </stentry>
 </strow>
@@ -539,16 +537,15 @@ applicable databases within a group, the element can be safely excluded, regardl
 <p>Groups can be used to organize classification metadata into subcategories. This is intended to
 support situations where a predefined metadata attribute applies to multiple specialized
 subcategories. The grouping syntax exactly matches the syntax used for generalized attributes,
-making it valid inside <xmlatt>props</xmlatt> and any specialization of <xmlatt>props</xmlatt>
-(including <xmlatt>audience</xmlatt>, <xmlatt>product</xmlatt>, <xmlatt>platform</xmlatt>, and
-<xmlatt>otherprops</xmlatt>).</p>
+making it valid inside <xmlatt>props</xmlatt>
+<ph conref="#./andany"/>.</p>
 <p otherprops="examples"> For example, the <xmlatt>product</xmlatt> attribute can be used to
 classify an element based on both related databases and related application servers. Using groups
 for these subcategories allows each category to be processed independently; when filter conditions
 exclude all applicable databases within a group, the element can be safely excluded, regardless of
 any other <xmlatt>product</xmlatt> conditions.</p>
-<p>Groups can be used within <xmlatt>audience</xmlatt>, <xmlatt>product</xmlatt>,
-<xmlatt>platform</xmlatt>, or <xmlatt>otherprops</xmlatt>. The following rules apply:</p>
+<p>Groups can be used within <xmlatt>props</xmlatt>
+<ph conref="#./andany"/>. The following rules apply:</p>
 </stentry>
 </strow>
 <strow>
@@ -576,8 +573,8 @@ the attribute, to take an action on. The attribute either must be a conditional-
 <xmlatt>deliveryTarget</xmlatt>, <xmlatt>props</xmlatt>, and <xmlatt>otherprops</xmlatt>) or a
 specialization of the <xmlatt>props</xmlatt> attribute. </stentry>
 <stentry>The <xmlelement>prop</xmlelement> element identifies an attribute, and usually values in
-the attribute, to take an action on. The identified attribute must be a conditional-processing
-attribute (either <xmlatt>props</xmlatt> or a specialization of <xmlatt>props</xmlatt>, such as
+the attribute, to take an action on. The identified attribute is a conditional-processing attribute
+(either <xmlatt>props</xmlatt> or a specialization of <xmlatt>props</xmlatt>, such as
 <xmlatt>audience</xmlatt>, <xmlatt>deliveryTarget</xmlatt>, <xmlatt>platform</xmlatt>,
 <xmlatt>product</xmlatt>, or <xmlatt>otherprops</xmlatt>). </stentry>
 </strow>
@@ -601,14 +598,13 @@ attribute.</dd>
 <dl>
 <dlentry>
 <dt><xmlatt>att</xmlatt></dt>
-<dd>The attribute to be acted upon. If using a literal attribute name, it must be
-<xmlatt>props</xmlatt> or a specialization of <xmlatt>props</xmlatt> (such as
-<xmlatt>audience</xmlatt>, <xmlatt>deliveryTarget</xmlatt>, <xmlatt>platform</xmlatt>,
-<xmlatt>product</xmlatt>, or <xmlatt>otherprops</xmlatt>). Otherwise, the value should be the name
-of a group within one of those attributes, with the group name specified using the generalized
-attribute syntax. If the <xmlatt>att</xmlatt> attribute is absent, then the
-<xmlelement>prop</xmlelement> element declares a default behavior for any conditional processing
-attribute.</dd>
+<dd>The attribute to be acted upon. If using a literal attribute name, it is <xmlatt>props</xmlatt>
+or a specialization of <xmlatt>props</xmlatt> (such as <xmlatt>audience</xmlatt>,
+<xmlatt>deliveryTarget</xmlatt>, <xmlatt>platform</xmlatt>, <xmlatt>product</xmlatt>, or
+<xmlatt>otherprops</xmlatt>). Otherwise, the value is the name of a group within one of those
+attributes, with the group name specified using the generalized attribute syntax. If the
+<xmlatt>att</xmlatt> attribute is absent, then the <xmlelement>prop</xmlelement> element declares a
+default behavior for any conditional processing attribute.</dd>
 </dlentry>
 </dl>
 </stentry>
