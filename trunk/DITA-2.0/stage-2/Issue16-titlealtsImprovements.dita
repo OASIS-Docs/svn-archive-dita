@@ -9,7 +9,7 @@
 <section><title>Date and version information</title><p>Include the following information:<dl>
 <dlentry>
 <dt>Date that this feature proposal was completed</dt>
-<dd>10/3/2018</dd>
+<dd>10/8/2018</dd>
 </dlentry>
 <dlentry>
 <dt>Champion of the proposal</dt>
@@ -26,7 +26,7 @@
 </dlentry>
 <dlentry>
 <dt>Reviewers for Stage 2 proposal</dt>
-<dd>Bill Burns; others TBD</dd>
+<dd>Bill Burns; Bob Thomas</dd>
 </dlentry>
 <dlentry>
 <dt>Links to e-mail discussion that resulted in new versions of the proposal</dt>
@@ -58,22 +58,20 @@
     </section>
 <section><title>Use cases</title>
       <ul id="ul_kcs_f4s_3fb">
+        <li>A developer of a DITA map specialization wants to allow map authors to specify subtitles
+          without specializing from <xmlelement>ph</xmlelement> inside of
+            <xmlelement>title</xmlelement>, as Bookmap currently does.</li>
         <li>A content architect at a software company wants to add the ability for help topic
           authors to specify the window title for their topics using new
             <xmlelement>windowtitle</xmlelement> and <xmlelement>breadcrumbtitle</xmlelement>
           alternative title types.</li>
         <li>That same content architect wants to be able to put those titles inside
             <xmlelement>topicmeta</xmlelement> on <xmlelement>topicref</xmlelement> elements, as
-          well.</li>
-        <li>A developer of a DITA map specialization wants to allow map authors to specify subtitles
-          without specializing from <xmlelement>ph</xmlelement> inside of
-            <xmlelement>title</xmlelement>, as Bookmap currently does.</li>
+          well as or instead of in the topics.</li>
       </ul></section>
 <section rev="2.0">
 <title>New terminology</title>
-<p>If any new terminology is needed to define the proposed solution, call out each new term here and
-provide a definition. Any new terminology will need to be used consistently across the entire
-specification.</p>
+<p>None.</p>
 </section>
   <section>
    <title>Proposed solution</title>
@@ -86,33 +84,36 @@ specification.</p>
             <xmlelement>titlealt</xmlelement>.</li>
       </ul>
   </section>
-<section><title>Benefits</title><p>Address the following questions:<dl>
-<dlentry>
-<dt>Who will benefit from this feature?</dt>
-<dd>Content architects who want to allow custom alternative title types.</dd>
-            <dd>Authors whose content needs such alternative titles.</dd>
-            <dd>DITA map content architects.</dd>
-            <dd>Vendors that need to determine the primary title for BookMaps (in BookMap 2.0).</dd>
-</dlentry>
-<dlentry>
-<dt>What is the expected benefit?</dt>
-<dd>Standard mechanism for customized alternate titles.</dd>
-            <dd>Alternate titles for maps and map specializations.</dd>
-            <dd>Applicability of custom alternate title specializations for topics, maps, and
-              topicrefs.</dd>
-</dlentry>
-<dlentry>
-<dt>How many people probably will make use of this feature?</dt>
-<dd>Everyone using the new BookMap will benefit. It's hard to be sure but it's reasonable to expect
-              many groups will make use of custom alternative title types.</dd>
-</dlentry>
-<dlentry>
-<dt>How much of a positive impact is expected for the users who will make use of the feature?</dt>
-<dd>Very much. Current solutions are hacks (<xmlelement>pubtitlealt</xmlelement>, use of
-                <xmlelement>data</xmlelement> specializations in <xmlelement>prolog</xmlelement> for
-              alternate topic titles) or simply not possible.</dd>
-</dlentry>
-</dl></p></section>
+<section><title>Benefits</title>
+      <dl>
+        <dlentry>
+          <dt>Who will benefit from this feature?</dt>
+          <dd>Content architects who want to allow custom alternative title types.</dd>
+          <dd>Authors whose content needs such alternative titles.</dd>
+          <dd>DITA map content architects.</dd>
+          <dd>Vendors that need to determine the primary titles in documents using future map
+            specializations that allow for alternate/sub titles.</dd>
+        </dlentry>
+        <dlentry>
+          <dt>What is the expected benefit?</dt>
+          <dd>Standard mechanism for customized alternate titles.</dd>
+          <dd>Formalized alternate titles for maps and map specializations.</dd>
+          <dd>Applicability of custom alternate title specializations for topics, maps, and
+            topicrefs.</dd>
+        </dlentry>
+        <dlentry>
+          <dt>How many people probably will make use of this feature?</dt>
+          <dd>Lots. Everyone using the new BookMap. Any group requiring their own special
+            alternative title types.</dd>
+        </dlentry>
+        <dlentry>
+          <dt>How much of a positive impact is expected for the users who will make use of the
+            feature?</dt>
+          <dd>Very much. Current solutions are hacks (<xmlelement>pubtitlealt</xmlelement>, use of
+              <xmlelement>data</xmlelement> specializations in <xmlelement>prolog</xmlelement> for
+            alternate topic titles) or simply not possible.</dd>
+        </dlentry>
+      </dl></section>
 <section><title>Technical requirements</title>
       <ul id="ul_zpw_ngt_3fb">
         <li>New base element type, <xmlelement>titlealt</xmlelement>, for use in
@@ -133,34 +134,81 @@ specification.</p>
         <li>When merging <xmlelement>titlealt</xmlelement> elements between topics and maps<ol
             id="ol_jrj_1nt_3fb">
             <li>The resolved list of <xmlelement>titlealt</xmlelement> elements is the union of
-              distinct entries, as identified by <xmlatt>role</xmlatt> attribute, between those in
-                <xmlelement>topicmeta</xmlelement> and those in the topic.</li>
+              distinct entries, as identified by <xmlatt>role</xmlatt> attribute token, between
+              those in <xmlelement>topicmeta</xmlelement> and those in the topic.</li>
             <li>When a given alternate title, as identified by a <xmlatt>role</xmlatt> attribute
-              value, appears in both the <xmlelement>topicmeta</xmlelement> and the topic,
-                <xmlatt>locktitle</xmlatt> determines the precedence. If
-                <codeph>locktitle="yes"</codeph>, the map takes precedence. Otherwise, the topic's
-              entry takes precedence.<draft-comment author="chris.nitchie">Remove
-                  <xmlatt>locktitle</xmlatt> and replace it with <xmlatt>lock</xmlatt> on
-                  <xmlelement>titlealt</xmlelement>? This would allow title-by-title configuration,
-                but what if both the topic and the map specify <codeph>lock="yes"</codeph>? Ignore
-                for topics? Alternatively, change <xmlatt>locktitle</xmlatt> to
-                  <xmlatt>locktitlealts</xmlatt>?</draft-comment></li>
+              token, appears in both the <xmlelement>topicmeta</xmlelement> and the referenced
+              topic, the map's value takes precedence. </li>
           </ol></li>
-        <li>Navigation title processing is unchanged, except that now processors should look for a
-            <xmlelement>titlealt</xmlelement> or specialization where
-            <codeph>role="navtitle"</codeph> rather than specifically the
-            <xmlelement>navtitle</xmlelement> element or its specializations. The one wrinkle with
-            <xmlelement>navtitle</xmlelement> is that, as in previous versions of DITA, the
-          referenced topic's <xmlelement>title</xmlelement> overrides the topic reference's
-            <xmlelement>navtitle</xmlelement> when <codeph>locktitle="no"</codeph>.</li>
+        <li>Remove <xmlatt>locktitle</xmlatt> from the base map vocabulary.<draft-comment
+            author="chris.nitchie@oberontech.com">
+            <p>REVIEWERS CORNER: Or... not?</p>
+            <p>There are a few alternatives to removing <xmlatt>locktitle</xmlatt>.</p>
+            <ul id="ul_kbh_wtg_kfb">
+              <li>Keep <xmlatt>locktitle</xmlatt> and use it to determine all
+                  <xmlelement>titlealt</xmlelement> precedence. If both the topic and the map
+                specify a <xmlelement>titlealt</xmlelement> with the same <xmlatt>role</xmlatt>, use
+                  <xmlatt>locktitle</xmlatt> to disambiguate. If <codeph>locktitle="yes"</codeph>,
+                the map's <xmlelement>titlealt</xmlelement> elements overrides, otherwise, the
+                topic's matching <xmlelement>titlealt</xmlelement> remains in force. This is both
+                the most backwards-compatible option and the least elegant.</li>
+              <li>Remove <xmlatt>locktitle</xmlatt> and replace it with <xmlatt>lock</xmlatt> on
+                  <xmlelement>titlealt</xmlelement>. This allows map authors to specify precedence
+                on a per-<xmlelement>titlealt</xmlelement> basis. However, since topics and maps
+                will both use the same grammar definition, authors will have the option to specify
+                  <codeph>lock="yes"</codeph> in topics as well. Ironing out all the combinations,
+                while relatively easy (for a given <xmlatt>role</xmlatt> token, the map wins unless
+                the topic says <codeph>lock="yes"</codeph> and the map doesn't), will probably
+                  <i>look</i> pretty complicated and not have all that much utility.</li>
+            </ul>
+            <p>I don't love either of those. I'm open to other suggestions. But I think it'll be
+              easiest for everybody to just get rid of <xmlatt>locktitle</xmlatt> entirely. This may
+              cause problems for existing <xmlelement>navtitle</xmlelement> elements but I think I
+              have a viable solution; see below.</p>
+          </draft-comment></li>
+        <li>Unlike previous versions of DITA, the navigation title is defined as the
+            <xmlelement>titlealt</xmlelement> with <codeph>role="navtitle"</codeph>, rather than the
+            <xmlelement>navititle</xmlelement> element specifically. The
+            <xmlelement>navtitle</xmlelement> element will specify <codeph>role="navtitle"</codeph>
+          by default, but authors may choose to specify the navigation title in combination with
+          other alternative titles via a compound <xmlatt>role</xmlatt> attribute, or via a
+          different specialization of <xmlelement>titlealt</xmlelement>, so long as it specifies
+            <codeph>role="navtitle"</codeph>.</li>
+        <li>Similarly, Search Title will be redefined as the <xmlelement>titlealt</xmlelement> with
+            <codeph>role="searchtitle"</codeph>, rather than the
+            <xmlelement>searchtitle</xmlelement> element specifically. Again,
+            <xmlelement>searchtitle</xmlelement> will specify <codeph>role="searchtitle"</codeph> by
+          default. Processor expectations for search titles are unchanged.</li>
+        <li>The processing of navigation titles will be slightly different, largely owing to the
+          lack of <xmlatt>locktitle</xmlatt>.<ol id="ol_ivx_21h_kfb">
+            <li>When neither the topic nor the map specifies a navigation title, the topic's title
+              is used.</li>
+            <li>Otherwise, the effective navigation title follows normal
+                <xmlelement>titlealt</xmlelement> precedence rules - topicref first, then
+              topic.</li>
+          </ol><note>Applications and authors wishing to include the topic's title in the map for
+            reasons other than output navigation can continue to do so, but they should use a
+            different <xmlatt>role</xmlatt> token. For example, in cases where a system inserts the
+            target topic's title into the map for the benefit of map authors, <codeph>&lt;titlealt
+              role="mapAuthorHint"></codeph> could be used.</note></li>
         <li>Within a given <xmlelement>titlealts</xmlelement> or <xmlelement>topicmeta</xmlelement>
           element, <xmlatt>role</xmlatt> values must be distinct. It is an error for multiple
             <xmlelement>titlealt</xmlelement> elements within the same container to have the same
-            <xmlatt>role</xmlatt> value, though processors may choose to issue a log message and
-          ignore all but the first entry for a given <xmlatt>role</xmlatt> value.</li>
+            <xmlatt>role</xmlatt> token, though processors may choose to issue a log message and
+          ignore all but the first entry for a given token.</li>
+        <li>With the exception of <codeph>"navtitle"</codeph> and <codeph>"searchtitle"</codeph>, no
+          special processing or output presentation is prescribed for
+            <xmlelement>titlealt</xmlelement> roles. Processors should ignore them by default.</li>
       </ul></section>
 <section rev="2.0">
 <title>Backwards compatibility</title>
+      <p>Most maps - any that use <xmlelement>navtitle</xmlelement> - will likely require migration
+        to accommodate this change. The new default behavior is compatible with
+          <codeph>locktitle="yes"</codeph>, meaning the DITA 1.x handling of
+          <xmlelement>navtitle</xmlelement>
+        <i>absent</i>
+        <xmlatt>locktitle</xmlatt> will change to prefer the map's value in all cases. This will
+        likely be problematic for many groups without map modification.</p>
       <p>The specialization hierarchy of <xmlelement>navtitle</xmlelement> and
           <xmlelement>searchtitle</xmlelement> will be changed, to <codeph>"- topic/titlealt
           altTitles-d/navtitle "</codeph> and <codeph>"- topic/titlealt altTitles-d/searchtitle
@@ -168,13 +216,23 @@ specification.</p>
 </section>
 <section rev="2.0">
 <title>Migration plan</title>
+      <p>For <xmlelement>navtitle</xmlelement> elements in maps:</p>
+      <ul id="ul_qcf_mzg_kfb">
+        <li>Existing maps containing <xmlelement>navititle</xmlelement> with
+            <codeph>locktitle="yes"</codeph> remain unchanged except for the removal of
+            <xmlatt>locktitle</xmlatt>.</li>
+        <li>Other occurrences of <xmlelement>navititle</xmlelement> in maps should be replaced by
+            <xmlelement>titlealt</xmlelement> with a <xmlatt>role</xmlatt> appropriate to the
+          particular case.</li>
+      </ul>
       <p>Although the specialization hierarchy of <xmlelement>navtitle</xmlelement> and
-          <xmlelement>searchtitle</xmlelement> has changed, the as-authored markup hasn't, so no
-        migration should be required for the vast majority of documents.</p>
+          <xmlelement>searchtitle</xmlelement> will change, the as-authored markup won't, so no
+        migration should be required in most cases.</p>
       <p>Processors will need to tweak <xmlelement>navtitle</xmlelement> handling as well as
-        implementing generic <xmlelement>titlealt</xmlelement> handling.</p>
+        implementing generic <xmlelement>titlealt</xmlelement> handling and merging.</p>
       <p>Existing map specializations may choose to modify their content model for alternate titles
-        to take advantage of this feature, but existing approaches will also continue to work.</p>
+        to take advantage of this feature, but existing approaches will also continue to work (and
+        be a burden on processors).</p>
 </section>
   <section>
    <title>Costs</title>
@@ -203,7 +261,7 @@ specification.</p>
                   <li>The topic <b>Metadata in maps and topics</b> will need to be updated to
                     discuss <xmlelement>titlealt</xmlelement>.</li>
                   <li>Likewise <b>Reconciling topic and map metadata elements</b> will need to be
-                    updated.</li>
+                    updated to discuss <xmlelement>titlealt</xmlelement>.</li>
                 </ul></li>
 </ul>
 </dd>
@@ -286,6 +344,30 @@ specification.</p>
    &lt;titlealt role="specificationScope">part0-overview&lt;/titlealt>  
    &lt;!-- other metadata -->
   &lt;/bookmeta></codeblock></section>
+    <section id="section_gmw_wch_kfb">
+      <title>Example: Reconciling Map and Topic Alternate Titles</title>
+      <p>A <xmlelement>topicref</xmlelement> says:</p>
+      <codeblock>&lt;topicref href="topic.dita">
+  &lt;topicmeta>
+    &lt;titlealt role="breadcrumbTitle">Doin' Stuff&lt;/titlealt>
+    &lt;titlealt role="longTitle">That thing you do when there's stuff that needs doing.&lt;/titlealt>
+  &lt;/topicmeta.
+&lt;/topicref></codeblock>
+      <p>The referenced topic says:</p>
+      <codeblock>&lt;prolog>
+  &lt;titlealt role="subtitle">Doing Stuff&lt;/titlealt>
+  &lt;titlealt role="bredcrumbTitle flipbookTitle">Stuff&lt;/titlealt>
+&lt;/prolog></codeblock>
+      <p>Note that <codeph>breadcrumbTitle</codeph> is specified in both the map and the topic, and
+        the map's value takes precedence. However, that same alternate title in the topic specifies
+        an additional role of <codeph>flipbookTitle</codeph>, which is not overridden by the map,
+        and so should be preserved.</p>
+      <p>The equivalent merged alternative titles look like this:</p>
+      <codeblock>&lt;titlealt role="subtitle">Doing Stuff&lt;/titlealt>
+&lt;titlealt role="flipbookTitle">Stuff&lt;/titlealt>
+&lt;titlealt role="breadcrumbTitle">Don' Stuff&lt;/titlealt>
+&lt;titlealt role="longTitle">That thing you do when there's stuff that needs doing.&lt;/titlealt></codeblock>
+    </section>
 </refbody>
 </reference><?Pub Caret -3?>
 <?Pub *0000003625?>
