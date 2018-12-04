@@ -166,12 +166,10 @@ as a single unit.</dd>
 <dt><codeph>chunk="split"</codeph></dt>
 <dd>This value indicates that all topics within a referenced document are to be split into one topic
 per document, so that the topics are each rendered as individual units. Setting this value on a map
-element can be used to provide a default chunk operation for all documents in the map; see <xref
-href="#chunkingsplit"/></dd>
+element can be used to provide a default chunk operation for all documents in the map.</dd>
 </dlentry>
 </dl>
 <p>Other tokens may be defined by applications but support for those tokens will vary.</p>
-<!--<example id="example" otherprops="examples"><title>Common uses of the <xmlatt>chunk</xmlatt> attribute</title><dl><dlentry><dt>Delivery of independent content chunks as a single unit</dt><dd>Content that is best authored (or contributed) as smaller units of information may combined into larger units for publication. For example:<ul><li>Topics that are contributed independently from many sources may need to be rendered as a single HTML5 document.</li><li>Content topics can be written and published individually for use in a topic-based web help system, but require an entirely new organization for other HTML5 deliveries. For example, in a second versions optimized for an online learning system, larger tasks might need to be delivered together with sub-tasks in one document, while other background material retains the original source organization. The <xmlatt>chunk</xmlatt> attribute can be used to publish each task branch of the map as a single lesson document while other topics still align with the source.</li></ul></dd></dlentry><dlentry><dt>Delivery of a single document as multiple content chunks</dt><dd>Small units of information are often most easily created in a single document, but may need to be referenced or presented to a reader individually. For example, an automated process might generate a single document that contains all messages produced by a help system, because a single topic is both easier to generate and easier to integrate with other information. However, the messages should all appear individually when published. The <xmlatt>chunk</xmlatt> attribute in this case can be used to ensure that the single source document generates a single output artifact for every topic in the original document.</dd></dlentry></dl></example>-->
 </conbody>
 <concept id="processingchunk">
 <title>Processing the <xmlatt>chunk</xmlatt> attribute</title>
@@ -265,52 +263,13 @@ hierarchy within the resulting map structure matches the hierarchy of the origin
 <ul>
 <li>When specified on a <xmlelement>topicref</xmlelement> element that refers to a document, it
 indicates that all topics <i>within the referenced document</i> should be split into multiple
-documents.<!--<b><i>For example</i></b>, in a context where each individual DITA document is published as a single HTML file, specifying <codeph>chunk="split"</codeph> on a reference to a document that contains five topics will result in 5 documents + 5 output files.--></li>
+documents.</li>
 <li>When specified on an element such as <xmlelement>topicgroup</xmlelement> that does not refer to
 a topic or result in a published topic, the attribute has no meaning.</li>
-<!--<li>In each of the above cases (<codeph>chunk="split"</codeph> specified on a <xmlelement>topicref</xmlelement> rather than on a map), there is no cascading for the <xmlatt>chunk</xmlatt> value; if contained topic references do not specify any <xmlatt>chunk</xmlatt> attributes, they will use whatever default chunking style is in operation for the rest of the map.</li>-->
 <li>When specified on a map, <codeph>chunk="split"</codeph> sets a default operation for all
 documents in the map (outside the context of relationship tables). The default
 <codeph>split</codeph> value is used except where a <codeph>"combine"</codeph> value is encountered,
 in which case <codeph>"combine"</codeph> takes over for that entire branch. </li>
-<!--<li>I don't think it makes sense for documents to be split <i>inside</i> of a relationship table; doing so would result in far more links than expected. I think that if you do want links between specific topics, those can and should be specified in the source relationship table. Basically, what I'm going for here is "do what people would expect", while also trying not to overcomplicate things.</li>-->
-<!--<li>In all cases, when a DITA document is split into multiple documents, the hierarchy of the topics
-in that document must be preserved in the resulting <xmlelement>topicref</xmlelement> hierarchy that
-references each generated document. Any nested <xmlelement>topicref</xmlelement> elements within the
-original <xmlelement>topicref</xmlelement> should be treated as follows:<ol>
-<li>If the referenced topic document to be split has a root DITA topic, any nested
-<xmlelement>topicref</xmlelement> elements within the original <xmlelement>topicref</xmlelement>
-<term>SHOULD</term> be treated as if they are nested directly within the root topic, after any other
-nested topics. For example, if the document to be split uses the following hierarchy, any nested
-topic references from the map should appear nested inside of topic
-"c":<codeblock>&lt;topic id="root">&lt;title>Root topic&lt;/title>...
-  &lt;topic id="a">&lt;title>First child topic&lt;/title>...content, maybe nested topics&lt;/topic>
-  &lt;topic id="b">&lt;title>Second child topic&lt;/title>...content, maybe nested topics&lt;/topic>
-  &lt;topic id="c">&lt;title>Last child topic&lt;/title>
-    ...content...
-    ...maybe nested topic...
-    &lt;!-\- nested map hierarchy goes here, after (but not within) other topics -\->
-  &lt;/topic>
-&lt;/topic></codeblock></li>
-<li>If the referenced topic document to be split has a root <xmlelement>dita</xmlelement> element,
-any nested <xmlelement>topicref</xmlelement> elements within the original
-<xmlelement>topicref</xmlelement>
-<term>SHOULD</term> be treated as if they are nested directly within the final child topic of the
-<xmlelement>dita</xmlelement> element, after any other nested topics. For example, if the document
-to be split uses the following hierarchy, any nested topic references from the map should appear
-nested inside of concept "c":</li>
-<li>
-<codeblock>&lt;dita>
-  &lt;topic id="a">&lt;title>First topic&lt;/title>...content, maybe nested topics&lt;/topic>
-  &lt;task id="b">&lt;title>Second topic, a task&lt;/title>...content, maybe nested topics&lt;/task>
-  &lt;concept id="c">&lt;title>Last child topic, a concept&lt;/title>
-    ...content...
-    ...maybe nested topics...
-    &lt;!-\- nested map hierarchy goes here, after (but not within) other topics -\->
-  &lt;/concept>
-&lt;/dita></codeblock>
-</li>
-</ol></li>-->
 </ul>
 </section>
 </conbody>
@@ -1019,6 +978,121 @@ DITA document, combining all topic documents within that branch.</li>
 <li>The document <filepath>splitmetoo.dita</filepath> is treated as multiple split documents when it
 contains more than one topic. The same is true for any other document within that branch.</li>
 </ol></p>
+</conbody>
+</concept>
+<concept id="concept_mgv_zyd_1gb">
+<title>Example: managing links when chunking</title>
+<shortdesc>In most common cases, link management with <xmlatt>chunk</xmlatt> is straightforward; in
+most other cases, using indirect links and <xmlatt>keyref</xmlatt> will avoid ambiguity.</shortdesc>
+<conbody>
+<example>
+<title>Input topics for following examples</title>
+<p>The following topics are used for all examples in this topic.</p>
+<codeblock>splitThis.dita:
+&lt;topic id="splitThisRoot">
+  &lt;title>Root topic in split document&lt;/title>
+  &lt;!-- ... -->
+  &lt;topic id="splitThisChild">
+    &lt;title>Child topic in split document&lt;/title>
+    &lt;!-- ... -->
+  &lt;/topic>
+&lt;/topic>
+
+combineThis.dita:
+&lt;topic id="combineThisRoot">
+  &lt;title>Root topic in combined document&lt;/title>
+  &lt;!-- ... -->
+  &lt;topic id="combineThisChild">
+    &lt;title>Child topic in combined document&lt;/title>
+    &lt;!-- ... -->
+  &lt;/topic>
+&lt;/topic>
+
+combinedChild.dita:
+&lt;topic id="combinedChildRoot">
+  &lt;title>Topic in child document, combined with parent&lt;/title>
+  &lt;!-- ... -->
+&lt;/topic>
+
+</codeblock>
+</example>
+<example>
+<title>Topics that are rendered only once when publishing</title>
+<p>Assume the following map and topics:</p>
+<codeblock>&lt;map>
+  &lt;title>Map with chunks and links&lt;/title>
+
+  &lt;keydef href="splitThis.dita" keys="splitThisKey"/>
+  &lt;keydef href="splitThis.dita#splitThisChild" keys="splitThisChildKey"/>
+
+  &lt;topicref href="splitThis.dita" chunk="split"/>
+  &lt;topicref href="combineThis.dita" keys="combineThisKey">
+    &lt;topicref href="combinedChild.dita" keys="combinedChildKey"/>
+  &lt;/topicref>
+&lt;/map>
+</codeblock>
+<p>Assume as well that this is a root map, or is used by another map does not otherwise render these
+three documents. In that case, the following is true:<ul>
+<li><filepath>splitThis.dita</filepath> is rendered as two topics. For this example, assume the file
+names are taken from the topic ID, so that topic becomes <filepath>splitThisRoot.dita</filepath> and
+<filepath>splitThisChild.dita</filepath>.</li>
+<li>The branch with <filepath>combineThis.dita</filepath> is rendered as one topic with the content
+of <filepath>combinedChild.dita</filepath>. For this example, assume the file name with both
+documents is not changed.</li>
+<li>All links using <codeph>href="splitThis.dita"</codeph> or <codeph>keyref="splitThisKey"</codeph>
+will resolve to <filepath>splitThisRoot.dita</filepath> (the only rendered instance of that
+topic).</li>
+<li>All links using <codeph>href="splitThis.dita#splitThisChild"</codeph> or
+<codeph>keyref="splitThisChildKey"</codeph> will resolve to <filepath>splitThisChild.dita</filepath>
+(the only rendered instance of that topic).</li>
+<li>All links using <codeph>href="combinedChild.dita"</codeph> or
+<codeph>keyref="combinedChildKey"</codeph> will resolve to that topic within
+<filepath>combineThis.dita</filepath> (the only rendered instance of that topic).</li>
+</ul></p>
+</example>
+<example>
+<title>Topics that are rendered twice when publishing</title>
+<p>Assume the following map and topics. This matches the sample above, except that an extra key
+definition exists for <filepath>splitThis.dita</filepath>:</p>
+<codeblock>&lt;map>
+  &lt;title>Map with chunks and links&lt;/title>
+
+  &lt;keydef href="splitThis.dita" keys="splitThisKey"/>
+  &lt;keydef href="splitThis.dita#splitThisChild" keys="splitThisChildKey"/>
+
+  &lt;topicref href="splitThis.dita" chunk="split" keys="explicitSplitKey"/>
+  &lt;topicref href="combineThis.dita" keys="combineThisKey">
+    &lt;topicref href="combinedChild.dita" keys="combinedChildKey"/>
+  &lt;/topicref>
+&lt;/map>
+</codeblock>
+<p>Assume as well that this is a nested map, pulled into another context that also renders all three
+documents without any chunking. In that case, the following is true:<ul>
+<li><filepath>splitThis.dita</filepath> is rendered <i>in this context</i> as two topics. For this
+example, assume the file names are taken from the topic ID, so that topic becomes
+<filepath>splitThisRoot.dita</filepath> and <filepath>splitThisChild.dita</filepath>.</li>
+<li>The branch with <filepath>combineThis.dita</filepath> is rendered <i>in this context</i> as one
+topic with the content of <filepath>combinedChild.dita</filepath>. For this example, assume the file
+name must be generated to avoid collisions with the other non-chunked instance, so it uses
+<filepath>combinedChild-hash1.dita</filepath>.</li>
+<li>All links in this map using <codeph>href="splitThis.dita"</codeph>,
+<codeph>href="splitThis.dita#splitThisChild"</codeph>, <codeph>href="combineThis.dita"</codeph>, or
+<codeph>href="combinedChild.dita"</codeph> are now ambiguous. Implementations will have to guess
+which to target (the chunked instances from this map or the instances rendered elsewhere without
+chunking).</li>
+<li>All links using <codeph>keyref="splitThisKey"</codeph> are also ambiguous, because the key is
+defined independently of the instance that splits the topic. If key scopes are used, applications
+might more reliably guess that the intended target is the split copy in this map, but this is not
+guaranteed.</li>
+<li>All links using <codeph>keyref="explicitSplitKey"</codeph>,
+<codeph>keyref="combinedThisKey"</codeph>, or <codeph>keyref="combinedChildKey"</codeph> are
+<b>unambiguous</b>; they can only resolve to the chunked instance from this submap.</li>
+<li>All links using <codeph>keyref="splitThisChildKey"</codeph> are ambiguous, as above.</li>
+<li>There is no way to unambiguously link to the child document that will result from splitting
+<filepath>splitThis.dita</filepath>. For details, see the edge case in <xref href="#chunklinks"
+/>.</li>
+</ul></p>
+</example>
 </conbody>
 </concept>
 </concept>
