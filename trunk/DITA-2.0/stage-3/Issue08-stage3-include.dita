@@ -54,7 +54,7 @@
           </strow>
           <strow>
             <stentry>Stage 3 proposal (this document) submitted to TC</stentry>
-            <stentry/>
+            <stentry>December 18, 2018</stentry>
             <stentry/>
           </strow>
         </simpletable>
@@ -79,10 +79,11 @@
       </section>
       <section>
         <title>Modified grammar files</title>
-        <p>This proposal requires the addition of a new <xmlelement>include</xmlelement> element in
-          the base vocabulary, defined in <filepath>commonElementsMod.rng</filepath>, defined as
-          follows.</p>
-        <codeblock>&lt;div>
+        <fig id="fig_gt1_x11_2gb">
+          <title><filepath>commonElementsMod.rng</filepath></title>
+          <p>This proposal requires the addition of a new <xmlelement>include</xmlelement> element
+            in the base vocabulary, defined as follows.</p>
+          <codeblock>&lt;div>
   &lt;a:documentation>LONG NAME: Inclusion&lt;/a:documentation>
   &lt;define name="include.content">
     &lt;zeroOrMore>
@@ -136,24 +137,146 @@
     &lt;ref name="include.attributes"/>
   &lt;/define>
 &lt;/div></codeblock>
-        <p>This will also require a new entry in the "ELEMENT TYPE NAME PATTERNS" section:</p>
-        <codeblock>&lt;define name="include">
+          <p>This will also require a new entry in the "ELEMENT TYPE NAME PATTERNS" section:</p>
+          <codeblock>&lt;define name="include">
   &lt;ref name="include.element"/>
 &lt;/define></codeblock>
-        <p>This element will be added to the following named content model groups:</p>
-        <ul id="ul_qty_j2p_ldb">
-          <li><codeph>basic.ph</codeph></li>
-          <li><codeph>basic.ph.notm</codeph></li>
-          <li><codeph>fig.cnt</codeph></li>
-        </ul>
-        <p>The class attribute definition for <xmlelement>include</xmlelement> will also need to be
-          added to the section at the bottom:</p>
-        <codeblock>&lt;define name="include.attlist" combine="interleave">
+          <p>This element will be added to the following named content model groups:</p>
+          <ul id="ul_qty_j2p_ldb">
+            <li><codeph>basic.ph</codeph></li>
+            <li><codeph>basic.ph.notm</codeph></li>
+            <li><codeph>fig.cnt</codeph></li>
+          </ul>
+          <p>The class attribute definition for <xmlelement>include</xmlelement> will also need to
+            be added to the section at the bottom:</p>
+          <codeblock>&lt;define name="include.attlist" combine="interleave">
   &lt;ref name="global-atts"/>
   &lt;optional>
     &lt;attribute name="class" a:defaultValue="- topic/include "/>
   &lt;/optional>
 &lt;/define></codeblock>
+        </fig>
+        <p>The specialization hierarchy for <xmlelement>coderef</xmlelement>,
+            <xmlelement>svgref</xmlelement>, and <xmlelement>mathmlref</xmlelement> all need to be
+          updated and their <xmlatt>parse</xmlatt> attributes defaulted.</p>
+        <fig id="fig_cpf_b11_2gb">
+          <title><filepath>programmingDomain.rng</filepath></title>
+          <codeblock>      &lt;define name="coderef.attributes">
+        &lt;optional>
+          &lt;attribute name="href"/>
+        &lt;/optional>
+        &lt;optional>
+          &lt;attribute name="keyref"/>
+        &lt;/optional>
+        &lt;optional>
+          &lt;attribute name="type"/>
+        &lt;/optional>
+        &lt;optional>
+          &lt;attribute name="format"/>
+        &lt;/optional>
+<b>        &lt;optional>
+          &lt;attribute name="parse" a:defaultValue="text"/>
+        &lt;/optional>
+</b>        &lt;optional>
+          &lt;attribute name="scope">
+            &lt;choice>
+              &lt;value>external&lt;/value>
+              &lt;value>local&lt;/value>
+              &lt;value>peer&lt;/value>
+              &lt;value>-dita-use-conref-target&lt;/value>
+            &lt;/choice>
+          &lt;/attribute>
+        &lt;/optional>
+        &lt;ref name="univ-atts"/>
+        &lt;optional>
+          &lt;attribute name="outputclass"/>
+        &lt;/optional>
+      &lt;/define>
+</codeblock>
+          <p>Later, in class declarations:</p>
+          <codeblock>
+    &lt;define name="coderef.attlist" combine="interleave">
+      &lt;ref name="global-atts"/>
+      &lt;optional>
+        &lt;attribute name="class" a:defaultValue="+ topic/<b>include</b> pr-d/coderef "/>
+      &lt;/optional>
+    &lt;/define>
+</codeblock>
+        </fig>
+        <fig id="fig_itn_p11_2gb">
+          <title><filepath>mathmlDomain.rng</filepath></title>
+          <codeblock>      &lt;define name="mathmlref.attributes">
+        &lt;optional>
+          &lt;attribute name="href"/>
+        &lt;/optional>
+        &lt;optional>
+          &lt;attribute name="keyref"/>
+        &lt;/optional>
+        &lt;optional>
+          &lt;attribute name="type"/>
+        &lt;/optional>
+        &lt;optional>
+          &lt;attribute name="format" a:defaultValue="mml"/>
+        &lt;/optional>
+<b>        &lt;optional>
+          &lt;attribute name="parse" a:defaultValue="xml"/>
+        &lt;/optional>
+</b>        &lt;optional>
+          &lt;attribute name="scope">
+            &lt;choice>
+              &lt;value>external&lt;/value>
+              &lt;value>local&lt;/value>
+              &lt;value>peer&lt;/value>
+              &lt;value>-dita-use-conref-target&lt;/value>
+            &lt;/choice>
+          &lt;/attribute>
+        &lt;/optional>
+        &lt;ref name="univ-atts"/>
+        &lt;optional>
+          &lt;attribute name="outputclass"/>
+        &lt;/optional>
+      &lt;/define>
+
+</codeblock>
+          <p>Later, in class declarations:</p>
+          <codeblock>    &lt;define name="mathmlref.attlist" combine="interleave">
+      &lt;ref name="global-atts"/>
+      &lt;optional>
+        &lt;attribute name="class" a:defaultValue="+ topic/<b>include</b> mathml-d/mathmlref "/>
+      &lt;/optional>
+    &lt;/define>
+</codeblock>
+        </fig>
+        <fig id="fig_s2c_2b1_2gb">
+          <title><filepath>svgDomain.rng</filepath></title>
+          <codeblock>      &lt;define name="svgref.attributes">
+        &lt;optional>
+          &lt;attribute name="href"/>
+        &lt;/optional>
+        &lt;optional>
+          &lt;attribute name="keyref"/>
+        &lt;/optional>
+        &lt;optional>
+          &lt;attribute name="format" a:defaultValue="svg"/>
+        &lt;/optional>
+<b>        &lt;optional>
+          &lt;attribute name="parse" a:defaultValue="xml"/>
+        &lt;/optional>
+</b>        &lt;ref name="univ-atts"/>
+        &lt;optional>
+          &lt;attribute name="outputclass"/>
+        &lt;/optional>
+      &lt;/define>
+</codeblock>
+          <p>Later, in class declarations:</p>
+          <codeblock>    &lt;define name="svgref.attlist" combine="interleave">
+      &lt;ref name="global-atts"/>
+      &lt;optional>
+        &lt;attribute name="class" a:defaultValue="+ topic/<b>include</b> svg-d/svgref "/>
+      &lt;/optional>
+    &lt;/define>
+</codeblock>
+        </fig>
       </section>
 <section>
 <title>Modified terminology</title>
@@ -164,6 +287,10 @@
         <p>There will be a new language reference topic describing the
             <xmlelement>include</xmlelement> element and, in particular, the extensibility of
             <xmlatt>parse</xmlatt>. See below.</p>
+        <p>The <xmlelement>coderef</xmlelement>, <xmlelement>svgref</xmlelement>, and
+            <xmlelement>mathmlref</xmlelement> reference topics will all need to be updated with the
+          new specialization hierarchy. Since that is the only modification required for those
+          topics, they are not included in full in this proposal.</p>
         <p>The element-by-element recommendations for translators will also be updated with a new
           row for <xmlelement>include</xmlelement>:</p>
         <simpletable id="simpletable_body">
@@ -187,17 +314,19 @@
       </section>
 <section>
 <title>Migration plans for backwards incompatibilities</title>
-<p>N/A</p>
+<p>Any existing specializations of <xmlelement>coderef</xmlelement>,
+          <xmlelement>svgref</xmlelement>, or <xmlelement>mathmlref</xmlelement> will need to be
+          updated. Additionally, any content containing those elements with explicit
+            <xmlatt>class</xmlatt> attributes will likewise need to be updated to reflect the new
+          specialization hierarchy.</p>
 </section>
     </body>
 <reference id="element-name" xml:lang="en-us">
 <title>Element reference topic: <xmlelement>include</xmlelement></title>
-<shortdesc>Use the <xmlelement>include</xmlelement> element to import content from non-DITA
-        resources into a DITA document. It is commonly used to import non-DITA XML content inside
-          <xmlelement>foreign</xmlelement> or preformatted textual data within
-          <xmlelement>pre</xmlelement>. The resource to be included is specified using the
-          <xmlatt>href</xmlatt> or <xmlatt>keyref</xmlatt> attributes. Processing expectations for
-        the referenced data are expressed using the <xmlatt>parse</xmlatt> attribute.</shortdesc>
+<shortdesc>The inclusion element is an indicator that non-DITA content from a resource outside the
+        current document should be placed at that location. The resource can be indicated using
+        either a URI or a key reference. Processing expectations for the referenced data can also be
+        specified.</shortdesc>
 <prolog>
 <metadata>
           <keywords>
@@ -207,9 +336,9 @@
         </metadata>
 </prolog>
 <refbody>
-<section id="usage-information">
-<title>Usage information</title>
-          <p>The <xmlelement>include</xmlelement> element can be used in many contexts. but is
+        <section id="usage-information">
+          <title>Usage information</title>
+          <p>The <xmlelement>include</xmlelement> element can be used in many contexts, but is
             primarily intended for the following use cases.</p>
           <ul id="ul_ipz_xjc_mdb">
             <li>The transclusion of non-DITA XML within <xmlelement>foreign</xmlelement> or
@@ -221,93 +350,94 @@
             <li>The transclusion of plain-text prose within DITA elements using
                 <codeph>parse="text"</codeph>.</li>
           </ul>
-          <p>Processors must consider it an error when <xmlelement>include</xmlelement> is used to
-            reference other DITA content. Authors should use <xref><xmlatt>conref</xmlatt></xref> or
+          <p>It is an error when <xmlelement>include</xmlelement> is used to reference other DITA
+            content. Authors should use <xref><xmlatt>conref</xmlatt></xref> or
                 <xref><xmlatt>conkeyref</xmlatt></xref> for reuse of DITA XML content.</p>
-</section>
-<section id="formatting-expectations">
-<title>Formatting expectations</title>
+        </section>
+        <section id="formatting-expectations">
+          <title>Formatting expectations</title>
           <p>The <xmlelement>include</xmlelement> element should not normally be visible in
             processed output, though indications of its boundaries may be presented in authoring or
             debugging usage contexts. It should be replaced either by the content it references or
             by the contents of its <xmlelement>fallback</xmlelement> element.</p>
-</section>
-<section id="processing-expectations">
+        </section>
+        <section id="processing-expectations">
           <title>Processing expectations</title>
           <p>The <xmlelement>include</xmlelement> element instructs processors to insert the
             contents of the referenced resource at the location of the
-              <xmlelement>include</xmlelement> element. If the content cannot be accessed, or cannot
-            be processed by the rules implied by the <xmlatt>parse</xmlatt> attribute, processors
-            should issue a warning, and the contents of the <xmlelement>fallback</xmlelement>
-            element, if any, must be presented instead.</p>
+              <xmlelement>include</xmlelement> element. If the content is unavailable to the
+            processor or cannot be processed using the specified <xmlatt>parse</xmlatt> value, the
+            contents of the <xmlelement>fallback</xmlelement> element, if any, are presented
+            instead. If the processor cannot process the referenced content using the rules implied
+            by the <xmlatt>parse</xmlatt> attribute, either because the referenced scheme is not
+            supported or because there was a processing error, processors should issue a warning or
+            error.</p>
+          <p>The <xmlatt>parse</xmlatt> attribute specifies the processing expectations for the
+            referenced resource. Processors must support the following values:</p>
+          <dl>
+            <dlentry>
+              <dt>text</dt>
+              <dd>
+                <p>The contents should be treated as plain text. Reserved XML characters should be
+                  displayed, and not interpreted as XML markup.</p>
+              </dd>
+            </dlentry>
+            <dlentry>
+              <dt>xml</dt>
+              <dd>
+                <p>The contents of the referenced resource should be treated as an XML document, and
+                  the referenced element should be inserted at the location of the
+                    <xmlelement>include</xmlelement> element. If a fragment identifier is included
+                  in the address of the content, processors must select the element with the
+                  specified ID. If no fragment identifier is included, the root element of the
+                  referenced XML document is selected. Any grammar processing should be performed
+                  during resolution, such that default attribute values are explicitly populated.
+                  Prolog content must be discarded.</p>
+                <p>It is an error to use <codeph>parse="xml"</codeph> anywhere other than within
+                    <xmlelement>foreign</xmlelement> or a specialization thereof.</p>
+              </dd>
+            </dlentry>
+          </dl>
+          <p>Processors may support other values for the <xmlatt>parse</xmlatt> attribute with
+            proprietary processing semantics. Processors should issue warnings and use
+              <xmlelement>fallback</xmlelement> when they encounter unsupported
+              <xmlatt>parse</xmlatt> values. Non-standard <xmlatt>parse</xmlatt> instructions should
+            be expressed as URIs.</p>
+          <note>Proprietary <xmlatt>parse</xmlatt> values will likely limit the portability and
+            interoperability of DITA content, so should be used with care.</note>
+          <p>The <xmlatt>encoding</xmlatt> attribute specifies the character encoding to use when
+            translating the character data from the referenced content. If not specified, processors
+            may make attempts to automatically determine the correct encoding, for example using
+            HTTP headers, through analysis of the binary structure of the referenced data, or the
+              <xmlpi>xml</xmlpi> processing instruction when including XML as text. The resource
+            should be treated as UTF-8 if no other encoding information can be determined.</p>
+          <p>When <codeph>parse="xml"</codeph>, standard XML parsing rules apply for the detection
+            of character encoding. The necessity and uses of <xmlatt>encoding</xmlatt> for
+            non-standard values of <xmlatt>parse</xmlatt> are implementation-dependent.</p>
         </section>
-<section id="specialization-hierarchy">
-<title>Specialization hierarchy</title>
+        <section id="specialization-hierarchy">
+          <title>Specialization hierarchy</title>
           <p>- topic/include </p>
-</section>
-<section id="attributes">
-<title>Attributes</title>
+        </section>
+        <section id="attributes">
+          <title>Attributes</title>
           <p>The following attributes are available on this element in addition to the
               <xref>Universal attribute group</xref>, <xref>Link relationship attribute
             group</xref>, and <xref><xmlatt>keyref</xmlatt></xref>.</p>
           <dl>
             <dlentry>
               <dt><xmlatt>parse</xmlatt></dt>
-              <dd>
-                <p>The <xmlatt>parse</xmlatt> attribute specifies the processing expectations for
-                  the referenced resource. Processors must support the following values:</p>
-                <dl>
-                  <dlentry>
-                    <dt>text</dt>
-                    <dd>
-                      <p>The contents should be treated as plain text. Reserved XML characters
-                        should be displayed, and not interpreted as XML markup.</p>
-                    </dd>
-                  </dlentry>
-                  <dlentry>
-                    <dt>xml</dt>
-                    <dd>
-                      <p>The contents of the referenced resource should be treated as an XML
-                        document, and the referenced element should be inserted at the location of
-                        the <xmlelement>include</xmlelement> element. If a fragment identifier is
-                        included in the address of the content, processors must select the element
-                        with the specified ID. If no fragment identifier is included, the root
-                        element of the referenced XML document is selected. Any grammar processing
-                        should be performed during resolution, such that default attribute values
-                        are explicitly populated. Prolog content must be discarded.</p>
-                      <p>It is an error to use <codeph>parse="xml"</codeph> anywhere other than
-                        within <xmlelement>foreign</xmlelement> or a specialization thereof.</p>
-                    </dd>
-                  </dlentry>
-                </dl>
-                <p>Processors may support other values for the <xmlatt>parse</xmlatt> attribute with
-                  proprietary processing semantics. Processors should issue warnings and use
-                    <xmlelement>fallback</xmlelement> when they encounter unsupported
-                    <xmlatt>parse</xmlatt> values.</p>
-                <note>Proprietary <xmlatt>parse</xmlatt> values will likely limit the portability
-                  and interoperability of DITA content, so should be used with care.</note>
-              </dd>
+              <dd>Indicates processing expectations for the referenced content.</dd>
             </dlentry>
             <dlentry>
               <dt><xmlatt>encoding</xmlatt></dt>
-              <dd>
-                <p>The character encoding to use when translating the character data from the
-                  referenced content when <codeph>parse="text"</codeph>. The value should be a valid
-                  encoding name. If not specified, processors may make attempts to automatically
-                  determine the correct encoding, for example using HTTP headers, through analysis
-                  of the binary structure of the referenced data, or the <xmlpi>xml</xmlpi>
-                  processing instruction when including XML as text. The resource should be treated
-                  as UTF-8 if no other encoding information is available.</p>
-                <p>When <codeph>parse="xml"</codeph>, standard XML parsing rules apply for the
-                  detection of character encoding. The necessity and uses of
-                    <xmlatt>encoding</xmlatt> for non-standard values of <xmlatt>parse</xmlatt> are
-                  implementation-dependent.</p>
-              </dd>
+              <dd>The encoding to use when interpreting textual data.  The value should be a valid
+                encoding name. </dd>
             </dlentry>
           </dl>
-</section>
-<example id="example" otherprops="examples">
-<title>Examples</title>
+        </section>
+        <example id="example" otherprops="examples">
+          <title>Examples</title>
           <p>For the most part, <xmlelement>include</xmlelement> should be used as a basis for
             specialization. The following examples use it directly for purposes of illustration.</p>
           <codeblock>&lt;!-- Inclusion of XML markup other than SVG or MathML -->
@@ -331,13 +461,23 @@
   &lt;include href="../src/config.json" format="json" parse="text" encoding="UTF-8"/>
 &lt;/pre>
 
+&lt;!-- Inclusion of README as Markdown converted to DITA using a proprietary
+     @parse value, with fallback. -->
+&lt;section>
+  &lt;include href="about.md" encoding="UTF-8"
+    parse="http://www.example.com/dita/includeParsers/markdown-to-dita">
+      &lt;fallback>This section not available.&lt;/fallback>
+  &lt;/include>
+&lt;/section>
+
 &lt;!-- Proprietary vendor handling for CSV tables -->
 &lt;fig>
   &lt;title>Data Table&lt;/title>
-  &lt;include href="data.csv" parse="vnd-csv-to-simpletable" encoding="UTF-8"/>
+  &lt;include href="data.csv"  encoding="UTF-8"
+    parse="http://www.example.com/dita/includeParsers/csv-to-simpletable"/>
 &lt;/fig></codeblock>
-</example>
-</refbody>
+        </example>
+      </refbody>
 </reference>
   </topic>
 </dita>
