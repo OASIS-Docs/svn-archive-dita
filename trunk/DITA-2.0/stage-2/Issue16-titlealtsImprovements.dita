@@ -158,36 +158,12 @@
             <xmlelement>searchtitle</xmlelement> will specify
             <codeph>title-role="searchtitle"</codeph> by default. Processor expectations for search
           titles are unchanged.</li>
-        <li>With the exception of <codeph>"navtitle"</codeph> and <codeph>"searchtitle"</codeph>, no
-          special processing or output presentation is prescribed for
+        <li>The title role of <codeph>"hint"</codeph> is reserved, and indicates that processors
+          must ignore the alternate title that carries it.</li>
+        <li>With the exception of <codeph>"navtitle"</codeph>, <codeph>"searchtitle"</codeph>, and
+            <codeph>"hint"</codeph>, no special processing or output presentation is prescribed for
             <xmlelement>titlealt</xmlelement> roles. Processors should ignore them by default.</li>
-        <li>Remove <xmlatt>locktitle</xmlatt> from the base map vocabulary.<draft-comment
-            author="chris.nitchie@oberontech.com">
-            <p>REVIEWERS CORNER: Or... not?</p>
-            <p>There are a few alternatives to removing <xmlatt>locktitle</xmlatt>.</p>
-            <ul id="ul_p1x_gq5_dgb">
-              <li>Keep <xmlatt>locktitle</xmlatt> and use it to determine all
-                  <xmlelement>titlealt</xmlelement> precedence. If both the topic and the map
-                specify a <xmlelement>titlealt</xmlelement> with the same
-                  <xmlatt>title-role</xmlatt>, use <xmlatt>locktitle</xmlatt> to disambiguate. If
-                  <codeph>locktitle="yes"</codeph>, the map's <xmlelement>titlealt</xmlelement>
-                elements overrides, otherwise, the topic's matching
-                  <xmlelement>titlealt</xmlelement> remains in force. This is both the most
-                backwards-compatible option and the least elegant.</li>
-              <li>Remove <xmlatt>locktitle</xmlatt> and replace it with <xmlatt>lock</xmlatt> on
-                  <xmlelement>titlealt</xmlelement>. This allows map authors to specify precedence
-                on a per-<xmlelement>titlealt</xmlelement> basis. However, since topics and maps
-                will both use the same grammar definition, authors will have the option to specify
-                  <codeph>lock="yes"</codeph> in topics as well. Ironing out all the combinations,
-                while relatively easy (for a given <xmlatt>title-role</xmlatt> token, the map wins
-                unless the topic says <codeph>lock="yes"</codeph> and the map doesn't), will
-                probably <i>look</i> pretty complicated and not have all that much utility.</li>
-            </ul>
-            <p>I don't love either of those. I'm open to other suggestions. But I think it'll be
-              easiest for everybody to just get rid of <xmlatt>locktitle</xmlatt> entirely. This may
-              cause problems for existing <xmlelement>navtitle</xmlelement> elements but I think I
-              have a viable solution; see below.</p>
-          </draft-comment></li>
+        <li>Remove <xmlatt>locktitle</xmlatt> from the base map vocabulary.</li>
       </ul></section>
 <section rev="2.0">
 <title>Backwards compatibility</title>
