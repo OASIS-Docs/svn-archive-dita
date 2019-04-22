@@ -3,8 +3,8 @@
 <dita>
   <topic id="topic_aqh_5zt_3h">
     <title>Stage 3 proposal: Feature #105 Redesign Chunking</title>
-<shortdesc>Simplify how the <xmlatt>chunk</xmlatt> attribute is defined to 1) make it easier to use,
-and 2) make implementation easier and more reliable.</shortdesc>
+<shortdesc>Simplify how the <xmlatt>chunk</xmlatt> attribute is defined to 1) make it easier for authors to use, and 2)
+      make implementation easier and more reliable.</shortdesc>
     <body>
       <section>
         <title>Champion</title>
@@ -92,9 +92,9 @@ context where each individual DITA document is published as a single HTML file, 
 from the previous item</i></b>, this means that evaluating <xmlatt>chunk</xmlatt> for the one map
 reference would result in five references, which preserve any nesting hierarchy from that
 document.</li>
-<li>When specified on a root map, it indicates that the all references should treat
-<codeph>chunk="split"</codeph> as the default operation. Setting <codeph>chunk="combine"</codeph>
-anywhere will override that default for that section of the map.</li>
+<li>When specified on a root map, it indicates that all references should treat <codeph>chunk="split"</codeph> as the
+                    default operation. Setting <codeph>chunk="combine"</codeph> anywhere will override that default for
+                    that section of the map.</li>
 <li>When specified on a nested map, it indicates that the all references within the scope of that
 nested map should treat <codeph>chunk="split"</codeph> as the default operation. Setting
 <codeph>chunk="combine"</codeph> anywhere will override that default for that section of the
@@ -149,20 +149,20 @@ replace the entire value with <codeph>split</codeph>.</p>
     </body>
 <concept id="chunking" xml:lang="en-us">
 <title>Chunking</title>
-<shortdesc>Publication needs often mean that content be delivered in chunks that do not match the
-document size best suited for authoring. A map author can avoid restructuring source content to
-match delivery needs by using the <xmlatt>chunk</xmlatt> attribute to split up multi-topic documents
-or to combine multiple topics into a single object.</shortdesc>
+<shortdesc>Content often needs to be delivered in a different granularity than it is authored. The
+          <xmlatt>chunk</xmlatt> attribute enables map authors to specify that multiple source documents should be
+        combined into a single document for delivery, or that a single source document should be split into multiple
+        documents for
+        delivery.<!--Publication needs often mean that content will be delivered in chunks that do not match the document size best suited for authoring. A map author can avoid restructuring source content to match delivery needs by using the <xmlatt>chunk</xmlatt> attribute to split up multi-topic documents or to combine multiple topics into a single object.--></shortdesc>
 <conbody/>
 <concept id="concept_ngg_mf2_1gb">
 <title>About the <xmlatt>chunk</xmlatt> attribute</title>
-<shortdesc>The <xmlatt>chunk</xmlatt> attribute is intended to handle cases where the best
-organization for creating topics is not equivalent to the best organization for publishing
-topics.</shortdesc>
+<shortdesc>The <xmlatt>chunk</xmlatt> attribute is intended to handle cases where the best organization for creating
+          DITA topics is not equivalent to the best organization for publishing those topics.</shortdesc>
 <conbody>
-<p>The chunk attribute is composed of a single token without any white space. DITA defines two
-tokens for the <xmlatt>chunk</xmlatt> attribute ("combine" and "split"). Other tokens may be defined
-by applications but support for those tokens will vary.</p>
+<p>The <xmlatt>chunk</xmlatt> attribute is composed of a single token without any white space. DITA defines two tokens
+            for the <xmlatt>chunk</xmlatt> attribute, <codeph>combine</codeph> and <codeph>split</codeph>. Other tokens
+            may be defined by applications but support for those tokens will vary.</p>
 <dl>
 <dlentry>
 <dt><codeph>chunk="combine"</codeph></dt>
@@ -175,19 +175,20 @@ by applications but support for those tokens will vary.</p>
 </dl>
 <p>The following rules apply to all values of the <xmlatt>chunk</xmlatt> attribute:</p>
 <ul>
-<li>The <xmlatt>chunk</xmlatt> attribute describes how a processor can split or combine source DITA
-documents into new, equivalent DITA documents. This means that the <xmlatt>chunk</xmlatt> attribute
-is only relevant when the organization of source DITA documents has an effect on organization of
-published documents. When the source document organization has no effect on published output, such
-as when producing a single PDF or EPUB, implementations <term outputclass="RFC-2119">MAY</term>
-ignore the <xmlatt>chunk</xmlatt> attribute.</li>
-<li>When the <xmlatt>chunk</xmlatt> attribute results in more or fewer documents, the hierarchy of
-topics within the resulting map and topic organization <term outputclass="RFC-2119">MUST</term>
-match the hierarchy in the original topics and maps.</li>
-<li>When the <xmlatt>chunk</xmlatt> attribute results in more or fewer documents, implementations
-<term outputclass="RFC-2119">MAY</term> create their own naming schemes for those documents.</li>
-<li>The <xmlatt>chunk</xmlatt> attribute does not cascade to nested <xmlatt>topicref</xmlatt>
-elements or nested map references.</li>
+<li>The <xmlatt>chunk</xmlatt> attribute describes how a processor can split or combine source DITA documents into
+              alternate organizational schemes for rendering purposes. This means that the <xmlatt>chunk</xmlatt>
+              attribute is only relevant when the organization of source DITA documents has an effect on organization of
+              published documents. When the source document organization has no effect on published output, such as when
+              producing a single PDF or EPUB, implementations <term outputclass="RFC-2119">MAY</term> ignore the
+                <xmlatt>chunk</xmlatt> attribute.</li>
+            <li>When the <xmlatt>chunk</xmlatt> attribute results in more or fewer documents based on the
+                <codeph>combine</codeph> or <codeph>split</codeph> tokens, the hierarchy of topics within the resulting
+              map and topic organization <term outputclass="RFC-2119">SHOULD</term> match the hierarchy in the original
+              topics and maps.</li>
+<li>When the <xmlatt>chunk</xmlatt> attribute results in more or fewer documents, implementations <term
+                outputclass="RFC-2119">MAY</term> create their own naming schemes for those reorganized documents.</li>
+<li>The <xmlatt>chunk</xmlatt> attribute does not cascade to nested <xmlelement>topicref</xmlelement> elements or to
+              nested map references.</li>
 <li><xmlatt>chunk</xmlatt> attribute values apply to DITA topic documents referenced from a map.
 Processors <term outputclass="RFC-2119">MAY</term> apply equivalent processing to non-DITA
 documents.</li>
@@ -200,80 +201,60 @@ documents.</li>
 produce a single result document out of topic documents that are best managed
 independently.</shortdesc>
 <conbody>
-<p><ph id="combineintent">The <codeph>combine</codeph> token in <xmlatt>chunk</xmlatt> is intended
-for cases where a publishing process normally results in a single output artifact for each source
-topic document. When some or all of the source documents are better presented as a single output
-artifact, setting <codeph>chunk="combine"</codeph> instructs a processor to combine the selected
-documents for rendering purposes.</ph></p>
+          <p><ph id="combineintent">The <codeph>combine</codeph> token in <xmlatt>chunk</xmlatt> is intended for cases
+              where a publishing process normally results in a single output artifact for each source XML document. When
+              some or all of those source XML documents are better presented as a single output artifact, setting
+                <codeph>chunk="combine"</codeph> instructs a processor to combine the referenced source documents for
+              rendering purposes.</ph></p>
 <section id="processcombine">
 <title>Processing <codeph>chunk="combine"</codeph></title>
 <ul>
-<li>When specified on a map, all documents referenced by the map are treated as one DITA
-document.</li>
-<li>When specified on a branch of a map, all documents referenced within that branch are treated as
-one DITA document. <note>This is true regardless of whether the element that specifies
-<xmlatt>chunk</xmlatt> refers to a topic or specifies a heading. In cases such as
-<xmlelement>topicgroup</xmlelement> where a grouping element specifies
-<codeph>chunk="combine"</codeph>, the equivalent DITA document would use a
-<xmlelement>dita</xmlelement> root element grouping peer topics.</note></li>
-<li>When specified on a reference to a map, all documents within the scope of the referenced map are
-treated as one DITA document.</li>
-<li>Once <codeph>chunk="combine"</codeph> is specified on a map, branch, or map reference, all
-documents grouped by that reference are treated as a single resource. Any additional
-<xmlatt>chunk</xmlatt> attributes on elements within the hierarchy are ignored.</li>
+<li>When specified on a map, all source DITA documents referenced by the map are treated as one DITA document.</li>
+<li>When specified on a branch of a map, all source DITA documents referenced within that branch are treated as one DITA
+                document. <note>This is true regardless of whether the element that specifies <xmlatt>chunk</xmlatt>
+                  refers to a topic or specifies a heading. In cases such as <xmlelement>topicgroup</xmlelement> where a
+                  grouping element specifies <codeph>chunk="combine"</codeph>, the equivalent DITA document would be a
+                  single DITA document with a <xmlelement>dita</xmlelement> root element grouping peer
+                topics.</note></li>
+<li>When specified on a reference to a map, all source DITA documents within the scope of the referenced map are treated
+                as one DITA document.</li>
+<li>Once <codeph>chunk="combine"</codeph> is specified on a map, branch, or map reference, all source DITA documents
+                grouped by that reference are treated as a single resource. Any additional <xmlatt>chunk</xmlatt>
+                attributes on elements within the hierarchy are ignored.</li>
 </ul>
 </section>
-<section id="nestedtopics">
-<title>Topic hierarchy resulting from <codeph>chunk="combine"</codeph></title>
-<p>In all cases, the topic nesting hierarchy within the resulting document matches the hierarchy of
-the original map structure. Assume the following topic reference exists in a map:</p>
-<codeblock>&lt;topicref href="example.dita" chunk="combine">
+          <!--<example id="nestedtopics"><title>Example: Topic hierarchy resulting from <codeph>chunk="combine"</codeph></title><p>In all cases, the topic nesting hierarchy within the resulting document matches the hierarchy of the original map structure. Assume the following topic reference exists in a map:</p><codeblock>&lt;topicref href="example.dita" chunk="combine">
   &lt;topicref href="childOne.dita">
-    &lt;!-- Further nested topics -->
+    &lt;!-/- Further nested topics -/->
   &lt;/topicref>
   &lt;topicref href="childTwo.dita">
-    &lt;!-- Further nested topics -->
+    &lt;!-/- Further nested topics -/->
   &lt;/topicref>
-&lt;/topicref></codeblock>
-<p>Content from nested topic references is combined as follows:</p>
-<ul>
-<li>Topics referenced by children of the reference to <filepath>example.dita</filepath> become
-children of the root topic in <filepath>example.dita</filepath>.</li>
-<li>When the root topic in <filepath>example.dita</filepath> already includes child topics, combined
-topics from those child references are placed <i>after</i> the existing child topics.</li>
-<li>When <filepath>example.dita</filepath> has a root <xmlelement>dita</xmlelement> element with one
-or more child topics, combined topics from those child references become children of the <i>last</i>
-child of <xmlelement>dita</xmlelement>, and are placed <i>after</i> any existing child topics
-already located in that topic.</li>
-<li>For each topic reference nested further within the branch, use the same rules to combine the
-child topic reference with its parent topic.</li>
-</ul>
-</section>
+&lt;/topicref></codeblock><p>Content from nested topic references is combined as follows:</p><ul><li>Topics referenced by children of the reference to <filepath>example.dita</filepath> become children of the root topic in <filepath>example.dita</filepath>.</li><li>When the root topic in <filepath>example.dita</filepath> already includes child topics, combined topics from those child references are placed <i>after</i> the existing child topics.</li><li>When <filepath>example.dita</filepath> has a root <xmlelement>dita</xmlelement> element with one or more child topics, combined topics from those child references become children of the <i>last</i> child of <xmlelement>dita</xmlelement>, and are placed <i>after</i> any existing child topics already located in that topic.</li><li>For each topic reference nested further within the branch, use the same rules to combine the child topic reference with its parent topic.</li></ul></example>-->
 </conbody>
 </concept>
 <concept id="chunksplit">
 <title>Using the <xmlatt>chunk</xmlatt> attribute to split documents</title>
-<shortdesc>The <xmlatt>chunk</xmlatt> attribute can be set to <codeph>chunk="split"</codeph> to
-produce multiple result documents out of topics that are best managed within a single
-document.</shortdesc>
+<shortdesc>The <xmlatt>chunk</xmlatt> attribute can be set to <codeph>chunk="split"</codeph> to produce multiple result
+          documents out of topics that are best managed within a single source document.</shortdesc>
 <conbody>
-<p><ph id="splitintent">The <codeph>split</codeph> token in <xmlatt>chunk</xmlatt> is intended for
-cases where a publishing process normally results in a single output artifact for any single
-document that contains many topics. When a source document containing many topics is better
-presented as multiple output artifacts, setting <codeph>chunk="split"</codeph> instructs a processor
-to split the selected topics apart into multiple documents for rendering purposes.</ph></p>
+<p><ph id="splitintent">The <codeph>split</codeph> token in <xmlatt>chunk</xmlatt> is intended for cases where a
+              publishing process normally results in a single output artifact for each single source XML document,
+              regardless of how many DITA topics exist within each source document. When a source XML document
+              containing many topics is better rendered as multiple output artifacts, setting
+                <codeph>chunk="split"</codeph> instructs a processor to split each topic from the referenced source
+              document into its own document for rendering purposes.</ph></p>
 <section>
 <title>Processing <codeph>chunk="split"</codeph></title>
 <ul>
-<li>When specified on a <xmlelement>topicref</xmlelement> element that refers to a document, it
-indicates that all topics <i>within the referenced document</i> should be rendered as individual
-documents.</li>
+<li>When specified on a <xmlelement>topicref</xmlelement> element that refers to a source DITA document, it indicates
+                that all topics within the referenced document should be rendered as individual documents.</li>
 <li>When specified on an element such as <xmlelement>topicgroup</xmlelement> that does not refer to
 a topic or result in a published topic, the attribute has no meaning.</li>
-<li>When specified on a map, <codeph>chunk="split"</codeph> sets a default operation for all
-documents in the map (outside the context of relationship tables). The default
-<codeph>split</codeph> value is used except where a <codeph>combine</codeph> value is encountered,
-in which case <codeph>combine</codeph> takes over for that entire branch. </li>
+<li>When specified on a map, <codeph>chunk="split"</codeph> sets a default operation for all source DITA documents in
+                the map (outside the context of relationship tables). The default <codeph>split</codeph> value is used
+                except where a <codeph>combine</codeph> value is encountered, in which case <codeph>combine</codeph>
+                takes over for that entire branch. </li>
 </ul>
 </section>
 </conbody>
@@ -286,10 +267,15 @@ applications.</shortdesc>
 </concept>
 <concept id="chunklinks">
 <title>Impact of <xmlatt>chunk</xmlatt> on linking</title>
-<shortdesc>When documents split or combine during processing, links to the original documents will
-need to be adjusted. Managing these links will generally be more straightforward with keys, but
-(even with keys) the intended link target might be difficult to determine.</shortdesc>
+<shortdesc>When documents split or combine during processing, links to the original documents will need to be adjusted.
+          Managing these links will generally be more straightforward with keys, but even with keys the intended link
+          target might be difficult to
+          determine.<!--Chris suggests removing the second sentence. It is not necessary except for clarity (coming out of the stage 2 review, feedback led to the specific clarification). Leaving for now.--></shortdesc>
 <conbody>
+          <draft-comment author="robander">This topic is more conceptual / explanatory, and does not really provide
+            rules. It came about based on feedback from stage 2 reviews as a way to highlight this edge case for both
+            authors and implementors, but could potentially make more sense as part of the non-normative example
+            section?</draft-comment>
 <p>Often there is only one logical way for links to a chunked document to resolve.</p>
 <ul>
 <li>For direct links using <xmlatt>href</xmlatt> or indirect links using <xmlatt>keyref</xmlatt>:
@@ -318,12 +304,12 @@ rendered topic, the target of the link is ambiguous (as with the <xmlatt>href</x
 rendered by reference to the file or to that key, the target of <codeph>keyref="sampleKey"</codeph>
 is ambiguous.</ph></li>
 </ul>
-<p>When evaluating <xmlatt>chunk</xmlatt> results in ambiguous links, those links can resolve to
-either instance. Implementations <term outputclass="RFC-2119">MAY</term> come up with alternate
-mechanisms to disambiguate the link, provided those mechanisms do not otherwise change how standard
-attributes like <xmlatt>chunk</xmlatt> or <xmlatt>keyref</xmlatt> are resolved. <ph>For example, if
-key scopes are used, an application might determine that the best resolution for
-<xmlatt>href</xmlatt> direct links is to an instance of the topic within the same scope.</ph></p>
+<p>When evaluating <xmlatt>chunk</xmlatt> results in ambiguous links, those links can resolve to any appropriate
+            instance. Implementations <term outputclass="RFC-2119">MAY</term> provide alternate mechanisms to
+            disambiguate the link, provided those mechanisms do not otherwise change how standard attributes like
+              <xmlatt>chunk</xmlatt> or <xmlatt>keyref</xmlatt> are resolved. <ph>For example, if key scopes are used,
+              an application might determine that the best resolution for <xmlatt>href</xmlatt> direct links is to an
+              instance of the topic within the same scope.</ph></p>
 <p>For one known edge case where a topic is rendered more than once, it is not possible to associate
 a key with a specific rendered instance of a topic, so it is impossible to remove all ambiguity.</p>
 <ul>
@@ -351,7 +337,7 @@ is split or combined as described. If generating files, actual file names are im
 dependent.</note>
 </conbody>
 <concept id="chunkcombineexample">
-<title>Example: using <xmlatt>chunk</xmlatt> to combine all documents into one</title>
+<title>Example: Using <xmlatt>chunk</xmlatt> to combine all documents into one</title>
 <shortdesc>Where a publishing system would typically render each topic document as an independent
 result document, a single <xmlatt>chunk</xmlatt> attribute can be used to render all content as a
 single document.</shortdesc>
@@ -438,7 +424,7 @@ input.dita:
 </conbody>
 </concept>
 <concept id="chunkcombinefew">
-<title>Example: using <xmlatt>chunk</xmlatt> to render a document from one branch</title>
+<title>Example: Using <xmlatt>chunk</xmlatt> to render a document from one branch</title>
 <shortdesc>Where a publishing system would typically render each topic document as an independent
 result document, a single <xmlatt>chunk</xmlatt> attribute can be used to render individual branches
 of a map as single documents.</shortdesc>
@@ -541,9 +527,9 @@ nextLesson.dita:
 </conbody>
 </concept>
 <concept id="examplegrouping">
-<title>Example: using <xmlatt>chunk</xmlatt> to combine a group of topics</title>
-<shortdesc>The <xmlatt>chunk</xmlatt> attribute can be used on a grouping elements to combine topics
-into one result document.</shortdesc>
+<title>Example: Using <xmlatt>chunk</xmlatt> to combine a group of topics</title>
+<shortdesc>The <xmlatt>chunk</xmlatt> attribute can be used on grouping elements to combine multiple source documents
+            into one result document.</shortdesc>
 <conbody>
 <p>Assume the following map <filepath>input.ditamap</filepath>, where <xmlatt>chunk</xmlatt> is used
 on both <xmlelement>topicgroup</xmlelement> and <xmlelement>topichead</xmlelement>.</p>
@@ -600,7 +586,7 @@ chunkgroup-2.dita
 </conbody>
 </concept>
 <concept id="examplecombinenest">
-<title>Example: using <xmlatt>chunk</xmlatt> to combine nested documents</title>
+<title>Example: Using <xmlatt>chunk</xmlatt> to combine nested documents</title>
 <shortdesc>Special attention is necessary when combining a nested map hierarchy that includes
 documents with their own nested topics.</shortdesc>
 <conbody>
@@ -707,10 +693,9 @@ input.dita:
 </conbody>
 </concept>
 <concept id="chunksplitexample">
-<title>Example: using <xmlatt>chunk</xmlatt> to split documents</title>
-<shortdesc>When topics are most easily created or generated in a single document,
-<codeph>chunk="split"</codeph> will instruct processors to render them individually when
-possible.</shortdesc>
+<title>Example: Using <xmlatt>chunk</xmlatt> to split documents</title>
+<shortdesc>When topics are most easily created or generated in a single DITA document, <codeph>chunk="split"</codeph>
+            will instruct processors to render them individually when possible.</shortdesc>
 <conbody>
 <example>
 <title>Splitting a single document in the map</title>
@@ -820,10 +805,10 @@ the <codeph>chunk="split"</codeph> value in this example.</note>
 </example>
 <example>
 <title>Splitting every document in the map</title>
-<p>Similarly, because setting <codeph>chunk="split"</codeph> on the map element sets a default for
-the entire map, the following change to the original map would result in <i>every</i> referenced
-topic being split into one topic per document. The only document not affected by this is
-<filepath>about.dita</filepath>, which only contained a single topic to begin with.</p>
+<p>Similarly, because setting <codeph>chunk="split"</codeph> on the map element sets a default for the entire map, the
+                following change to the original map would result in <i>every</i> referenced DITA document being split
+                into one document per topic. The only source document not affected by this split is
+                  <filepath>about.dita</filepath>, because it only contained a single topic to begin with.</p>
 <fig id="fig_qns_tsd_1gb">
 <title>Splitting every topic in the map</title>
 <codeblock>&lt;map chunk="split">
@@ -902,7 +887,7 @@ OTHER002.dita:
 </conbody>
 </concept>
 <concept id="concept_nl2_m4j_1gb">
-<title>Example: using <xmlatt>chunk</xmlatt> to split nested documents</title>
+<title>Example: Using <xmlatt>chunk</xmlatt> to split nested documents</title>
 <shortdesc>Special attention is necessary when evaluating the map hierarchy that results from
 splitting a documents with their own nested topics.</shortdesc>
 <conbody>
@@ -920,9 +905,9 @@ splitting a documents with their own nested topics.</shortdesc>
 &lt;/map>
 </codeblock>
 </fig>
-<p>In this case, the <xmlatt>chunk</xmlatt> attribute instructs a processor to render every topic in
-each of the 3 documents as its own document, while preserving any hierarchy from those documents.
-Now consider the following three topic documents, each of which includes nested or peer topics:</p>
+<p>In this case, the <xmlatt>chunk</xmlatt> attribute instructs a processor to render every topic in each of the three
+              documents as its own document, while preserving any hierarchy from those documents. Now consider the
+              following three topic documents, each of which includes nested or peer topics:</p>
 <fig id="fig_pl2_m4j_1gb">
 <title>Source documents with nested structures</title>
 <codeblock>ancestor.dita:
@@ -994,7 +979,7 @@ topic from <filepath>middle.dita</filepath>, but after any references to child t
 </conbody>
 </concept>
 <concept id="exampleignorechunk">
-<title>Example: when <xmlatt>chunk</xmlatt> is ignored</title>
+<title>Example: When <xmlatt>chunk</xmlatt> is ignored</title>
 <shortdesc>The <xmlatt>chunk</xmlatt> attribute is ignored in some cases, such as when
 <codeph>chunk="combine"</codeph> is already in effect or when <codeph>chunk="split"</codeph> is
 specified on a grouping element.</shortdesc>
@@ -1005,19 +990,21 @@ specified on a grouping element.</shortdesc>
 each branche of the map. Any additional <xmlatt>chunk</xmlatt> values within that branch are ignored
 (including <xmlatt>chunk</xmlatt> values within any referenced maps).</p>
 <fig id="fig_o2w_1vd_1gb">
-<title>Chunk within a combined branch</title>
-<codeblock>&lt;map>
+                <title>Chunk within a combined branch</title>
+                <codeblock>&lt;map>
   &lt;title>Ignoring chunking when already combined&lt;/title>
-  &lt;topicref href="branchOne.dita" chunk="combine">
+
+  &lt;topicref href="branchOne.dita" <b>chunk="combine"</b>>
     &lt;!-- @chunk ignored for branchOneChild.dita -->
-    &lt;topicref href="branchOneChild.dita" chunk="split"/>
+    &lt;topicref href="branchOneChild.dita" <b>chunk="split"</b>/>
   &lt;/topicref>
-  &lt;topicref href="branchTwo.dita" chunk="combine">
+
+  &lt;topicref href="branchTwo.dita" <b>chunk="combine"</b>>
     &lt;!-- Any @chunk within submap.ditamap is ignored -->
     &lt;topicref href="submap.ditamap" format="ditamap"/>
   &lt;/topicref>
 </codeblock>
-</fig>
+              </fig>
 </example>
 <example>
 <title>Ignoring <xmlatt>chunk</xmlatt> on a grouping element</title>
@@ -1051,7 +1038,7 @@ context, it is no different than the <xmlelement>topicgroup</xmlelement>.</li>
 </conbody>
 </concept>
 <concept id="chunkedge">
-<title>Example: combining topics within a split context</title>
+<title>Example: Combining topics within a split context</title>
 <shortdesc>While <xmlatt>chunk</xmlatt> attributes are ignored when a "combine" action is already in
 effect, it is possible to use <codeph>chunk="combine"</codeph> when <codeph>split</codeph> is
 otherwise in effect.</shortdesc>
@@ -1080,7 +1067,7 @@ contains more than one topic. The same is true for any other document within tha
 </conbody>
 </concept>
 <concept id="concept_mgv_zyd_1gb">
-<title>Example: managing links when chunking</title>
+<title>Example: Managing links when chunking</title>
 <shortdesc>link management with <xmlatt>chunk</xmlatt> is often straightforward; in most cases where
 it is not, using indirect links and <xmlatt>keyref</xmlatt> will avoid ambiguity.</shortdesc>
 <conbody>
@@ -1103,9 +1090,8 @@ it is not, using indirect links and <xmlatt>keyref</xmlatt> will avoid ambiguity
 </codeblock>
 </fig>
 <fig id="fig_xcv_hrj_1gb">
-<title>Topics used by input.ditamap</title>
-</fig>
-<codeblock>splitThis.dita:
+                <title>Topics used by input.ditamap</title>
+                <codeblock>splitThis.dita:
 &lt;topic id="splitThisRoot">
   &lt;title>Root topic in split document&lt;/title>
   &lt;!-- ... -->
@@ -1131,28 +1117,28 @@ combinedChild.dita:
   &lt;!-- ... -->
 &lt;/topic>
 
-</codeblock>
+</codeblock></fig>
 </example>
 <example>
 <title>Topics that are rendered only once when publishing</title>
-<p>Assume that the map above is a root map, or is used by another map does not otherwise render the
-three topic documents. In that case, the following is true:<ul>
-<li><filepath>splitThis.dita</filepath> is rendered as two documents. For this example, assume a
-processor creates two documents with names taken from the topic ID, so that topic becomes
-<filepath>splitThisRoot.dita</filepath> and <filepath>splitThisChild.dita</filepath>.</li>
-<li>The branch with <filepath>combineThis.dita</filepath> is rendered as one document together with
-the content of <filepath>combinedChild.dita</filepath>. For this example, assume a processor merges
-the child topic into the file <filepath>combineThis.dita</filepath>.</li>
-<li>All links using <codeph>href="splitThis.dita"</codeph>, <codeph>keyref="splitThisKey"</codeph>,
-or <codeph>keyref="explicitSplitKey"</codeph> will resolve to
-<filepath>splitThisRoot.dita</filepath> (the only rendered instance of that topic).</li>
-<li>All links using <codeph>href="splitThis.dita#splitThisChild"</codeph> or
-<codeph>keyref="splitThisChildKey"</codeph> will resolve to <filepath>splitThisChild.dita</filepath>
-(the only rendered instance of that topic).</li>
-<li>All links using <codeph>href="combinedChild.dita"</codeph> or
-<codeph>keyref="combinedChildKey"</codeph> will resolve to that topic within
-<filepath>combineThis.dita</filepath> (the only rendered instance of that topic).</li>
-</ul></p>
+<p>Assume that the map above is a root map or is used by another map does not otherwise render the three topic
+                documents. In that case, the following is true:<ul>
+                  <li><filepath>splitThis.dita</filepath> is rendered as two documents. For this example, assume a
+                    processor creates two documents with names taken from the topic ID, so that topic becomes
+                      <filepath>splitThisRoot.dita</filepath> and <filepath>splitThisChild.dita</filepath>.</li>
+                  <li>The branch with <filepath>combineThis.dita</filepath> is rendered as one document together with
+                    the content of <filepath>combinedChild.dita</filepath>. For this example, assume a processor merges
+                    the child topic into the file <filepath>combineThis.dita</filepath>.</li>
+                  <li>All links using <codeph>href="splitThis.dita"</codeph>, <codeph>keyref="splitThisKey"</codeph>, or
+                      <codeph>keyref="explicitSplitKey"</codeph> will resolve to <filepath>splitThisRoot.dita</filepath>
+                    (the only rendered instance of that topic).</li>
+                  <li>All links using <codeph>href="splitThis.dita#splitThisChild"</codeph> or
+                      <codeph>keyref="splitThisChildKey"</codeph> will resolve to
+                      <filepath>splitThisChild.dita</filepath> (the only rendered instance of that topic).</li>
+                  <li>All links using <codeph>href="combinedChild.dita"</codeph> or
+                      <codeph>keyref="combinedChildKey"</codeph> will resolve to that topic within
+                      <filepath>combineThis.dita</filepath> (the only rendered instance of that topic).</li>
+                </ul></p>
 </example>
 <example>
 <title>Topics that are rendered twice when publishing</title>
