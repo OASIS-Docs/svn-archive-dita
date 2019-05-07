@@ -53,14 +53,22 @@ format="html" scope="external">Minutes</xref></stentry>
           </strow>
           <strow>
             <stentry>Stage 3 proposal submitted to reviewers</stentry>
-            <stentry/>
-            <stentry>Stan Doherty, Eliot Kimber</stentry>
+            <stentry>December 2018</stentry>
+            <stentry>Stan Doherty, Eliot Kimber (extra review from Chris Nitchie)</stentry>
           </strow>
           <strow>
-            <stentry>Stage 3 proposal (this document) submitted to TC</stentry>
-            <stentry/>
-            <stentry/>
+            <stentry>Stage 3 proposal (initial version) submitted to TC</stentry>
+            <stentry>22 April 2019</stentry>
+            <stentry><xref href="https://lists.oasis-open.org/archives/dita/201904/msg00016.html"
+scope="external">Email to TC</xref></stentry>
           </strow>
+        <strow>
+        <stentry>Stage 3 proposal (with updated examples) submitted to TC</stentry>
+        <stentry>06 May 2019</stentry>
+        <stentry><xref
+        href="https://tools.oasis-open.org/version-control/browse/wsvn/dita/trunk/DITA-2.0/stage-3/Issue105-stage3-SimplifyChunking.dita"
+        scope="external">SVN link</xref></stentry>
+        </strow>
         </simpletable>
       </section>
       <section>
@@ -265,64 +273,7 @@ a topic or result in a published topic, the attribute has no meaning.</li>
 attribute. These tokens are necessarily implementation dependent and might not be supported by other
 applications.</shortdesc>
 </concept>
-<concept id="chunklinks">
-<title>Impact of <xmlatt>chunk</xmlatt> on linking</title>
-<shortdesc>When documents split or combine during processing, links to the original documents will need to be adjusted.
-          Managing these links will generally be more straightforward with keys, but even with keys the intended link
-          target might be difficult to
-          determine.<!--Chris suggests removing the second sentence. It is not necessary except for clarity (coming out of the stage 2 review, feedback led to the specific clarification). Leaving for now.--></shortdesc>
-<conbody>
-          <draft-comment author="robander">This topic is more conceptual / explanatory, and does not really provide
-            rules. It came about based on feedback from stage 2 reviews as a way to highlight this edge case for both
-            authors and implementors, but could potentially make more sense as part of the non-normative example
-            section?</draft-comment>
-<p>Often there is only one logical way for links to a chunked document to resolve.</p>
-<ul>
-<li>For direct links using <xmlatt>href</xmlatt> or indirect links using <xmlatt>keyref</xmlatt>:
-when a topic is only rendered once within the scope of a map, and the rendered topic is either split
-into a new document or combined with other documents, links resolve to the single new instance. For
-example, if <filepath>document.dita</filepath> is only rendered once within a map, links to
-<codeph>document.dita#someTopic</codeph> can only resolve to that topic, even if the topic is
-combined with a larger branch or split into a new document.</li>
-<li>For indirect links using <xmlatt>keyref</xmlatt>: even if a topic is rendered more than once
-within a map, keys can be used to disambiguate links. For example, if each rendered copy of
-<filepath>document.dita</filepath> has a unique key definition, links to each key can only resolve
-to that specific instance.</li>
-</ul>
-<p>In other cases, the link resolution might be ambiguous.</p>
-<ul>
-<li>For direct links using <xmlatt>href</xmlatt>: when a topic is rendered multiple times within the
-scope of a map, link resolution is ambiguous. (This is also true in many cases without chunking.)
-<ph>For example, if <filepath>document.dita</filepath> is rendered as a single document on its own,
-but also used with <codeph>chunk="split"</codeph> to create multiple result documents, the target of
-<codeph>href="document.dita#someTopic"</codeph> could resolve to either result document.</ph></li>
-<li>For indirect links using <xmlatt>keyref</xmlatt>: when a topic is rendered multiple times within
-the scope of a map, and the key defining element is <b>not</b> the same element that results in the
-rendered topic, the target of the link is ambiguous (as with the <xmlatt>href</xmlatt> case).
-<ph>For example, if a key <codeph>sampleKey</codeph> is defined for
-<filepath>document.dita#someTopic</filepath> using <xmlelement>keydef</xmlelement>, but is only
-rendered by reference to the file or to that key, the target of <codeph>keyref="sampleKey"</codeph>
-is ambiguous.</ph></li>
-</ul>
-<p>When evaluating <xmlatt>chunk</xmlatt> results in ambiguous links, those links can resolve to any appropriate
-            instance. Implementations <term outputclass="RFC-2119">MAY</term> provide alternate mechanisms to
-            disambiguate the link, provided those mechanisms do not otherwise change how standard attributes like
-              <xmlatt>chunk</xmlatt> or <xmlatt>keyref</xmlatt> are resolved. <ph>For example, if key scopes are used,
-              an application might determine that the best resolution for <xmlatt>href</xmlatt> direct links is to an
-              instance of the topic within the same scope.</ph></p>
-<p>For one known edge case where a topic is rendered more than once, it is not possible to associate
-a key with a specific rendered instance of a topic, so it is impossible to remove all ambiguity.</p>
-<ul>
-<li>For indirect links using <xmlatt>keyref</xmlatt>: when a document is split using
-<codeph>chunk="split"</codeph>, it is only possible for the element using <xmlatt>chunk</xmlatt> to
-associate a key with the first or root topic in the document. Other key definition elements can be
-used to associate keys with other topics in the same document. However, if a <i>child</i> topic from
-the document is rendered based on both the <codeph>chunk="split"</codeph> context and based on
-another context, it is not possible to define a unique key for only the child topic that results
-from evaluating <codeph>chunk="split"</codeph>.</li>
-</ul>
-</conbody>
-</concept>
+<!--<concept id="chunklinks"><title>Impact of <xmlatt>chunk</xmlatt> on linking</title><shortdesc>When documents split or combine during processing, links to the original documents will need to be adjusted. Managing these links will generally be more straightforward with keys, but even with keys the intended link target might be difficult to determine.</shortdesc><conbody><draft-comment author="robander">This topic is more conceptual / explanatory, and does not really provide rules. It came about based on feedback from stage 2 reviews as a way to highlight this edge case for both authors and implementors, but could potentially make more sense as part of the non-normative example section?</draft-comment><p>Often there is only one logical way for links to a chunked document to resolve.</p><ul><li>For direct links using <xmlatt>href</xmlatt> or indirect links using <xmlatt>keyref</xmlatt>: when a topic is only rendered once within the scope of a map, and the rendered topic is either split into a new document or combined with other documents, links resolve to the single new instance. For example, if <filepath>document.dita</filepath> is only rendered once within a map, links to <codeph>document.dita#someTopic</codeph> can only resolve to that topic, even if the topic is combined with a larger branch or split into a new document.</li><li>For indirect links using <xmlatt>keyref</xmlatt>: even if a topic is rendered more than once within a map, keys can be used to disambiguate links. For example, if each rendered copy of <filepath>document.dita</filepath> has a unique key definition, links to each key can only resolve to that specific instance.</li></ul><p>In other cases, the link resolution might be ambiguous.</p><ul><li>For direct links using <xmlatt>href</xmlatt>: when a topic is rendered multiple times within the scope of a map, link resolution is ambiguous. (This is also true in many cases without chunking.) <ph>For example, if <filepath>document.dita</filepath> is rendered as a single document on its own, but also used with <codeph>chunk="split"</codeph> to create multiple result documents, the target of <codeph>href="document.dita#someTopic"</codeph> could resolve to either result document.</ph></li><li>For indirect links using <xmlatt>keyref</xmlatt>: when a topic is rendered multiple times within the scope of a map, and the key defining element is <b>not</b> the same element that results in the rendered topic, the target of the link is ambiguous (as with the <xmlatt>href</xmlatt> case). <ph>For example, if a key <codeph>sampleKey</codeph> is defined for <filepath>document.dita#someTopic</filepath> using <xmlelement>keydef</xmlelement>, but is only rendered by reference to the file or to that key, the target of <codeph>keyref="sampleKey"</codeph> is ambiguous.</ph></li></ul><p>When evaluating <xmlatt>chunk</xmlatt> results in ambiguous links, those links can resolve to any appropriate instance. Implementations <term outputclass="RFC-2119">MAY</term> provide alternate mechanisms to disambiguate the link, provided those mechanisms do not otherwise change how standard attributes like <xmlatt>chunk</xmlatt> or <xmlatt>keyref</xmlatt> are resolved. <ph>For example, if key scopes are used, an application might determine that the best resolution for <xmlatt>href</xmlatt> direct links is to an instance of the topic within the same scope.</ph></p><p>For one known edge case where a topic is rendered more than once, it is not possible to associate a key with a specific rendered instance of a topic, so it is impossible to remove all ambiguity.</p><ul><li>For indirect links using <xmlatt>keyref</xmlatt>: when a document is split using <codeph>chunk="split"</codeph>, it is only possible for the element using <xmlatt>chunk</xmlatt> to associate a key with the first or root topic in the document. Other key definition elements can be used to associate keys with other topics in the same document. However, if a <i>child</i> topic from the document is rendered based on both the <codeph>chunk="split"</codeph> context and based on another context, it is not possible to define a unique key for only the child topic that results from evaluating <codeph>chunk="split"</codeph>.</li></ul></conbody></concept>-->
 <concept id="chunkingexamples" xml:lang="en-us">
 <title>Examples of the <xmlatt>chunk</xmlatt> attribute</title>
 <shortdesc>These examples illustrate the processing expectations for various scenarios that involve
@@ -424,7 +375,7 @@ input.dita:
 </conbody>
 </concept>
 <concept id="chunkcombinefew">
-<title>Example: Using <xmlatt>chunk</xmlatt> to render a document from one branch</title>
+<title>Example: Using <xmlatt>chunk</xmlatt> to render a single document from one branch</title>
 <shortdesc>Where a publishing system would typically render each topic document as an independent
 result document, a single <xmlatt>chunk</xmlatt> attribute can be used to render individual branches
 of a map as single documents.</shortdesc>
@@ -1068,8 +1019,9 @@ contains more than one topic. The same is true for any other document within tha
 </concept>
 <concept id="concept_mgv_zyd_1gb">
 <title>Example: Managing links when chunking</title>
-<shortdesc>link management with <xmlatt>chunk</xmlatt> is often straightforward; in most cases where
-it is not, using indirect links and <xmlatt>keyref</xmlatt> will avoid ambiguity.</shortdesc>
+<shortdesc>Link management with <xmlatt>chunk</xmlatt> is often straightforward; in most cases where
+URI-based linking is ambiguous, using indirect links and <xmlatt>keyref</xmlatt> will give the
+correct result.</shortdesc>
 <conbody>
 <example>
 <title>Input topics for following examples</title>
@@ -1142,35 +1094,48 @@ combinedChild.dita:
 </example>
 <example>
 <title>Topics that are rendered twice when publishing</title>
-<p>Now assume that the map above is pulled into another context that also renders all three topic
-documents as originally authored. In that case, the following is true:<ul>
-<li><filepath>splitThis.dita</filepath> is rendered <i>in this context</i> as two documents. For
-this example, assume a processor creates two documents with names taken from the topic ID, so that
+<p>Now assume that the map above is reused in another context that also renders all three topic
+documents as originally authored. As a result, each of the three documents in this map
+(<filepath>splitThis.dita</filepath>, <filepath>combineThis.dita</filepath>, and
+<filepath>combinedChild.dita</filepath>) are rendered more than once.</p>
+<p>When each of these documents is rendered twice, the following is true:<ul id="ul_hd5_hd1_rhb">
+<li>The original source document <filepath>splitThis.dita</filepath> is rendered twice. Based on the
+map above, assume a processor creates two documents with names taken from the topic ID, so that
 topic becomes <filepath>splitThisRoot.dita</filepath> and <filepath>splitThisChild.dita</filepath>.
 At the same time, <filepath>splitThis.dita</filepath> is rendered <i>in another context</i> as a
-single document.</li>
-<li>The branch with <filepath>combineThis.dita</filepath> is rendered <i>in this context</i> as one
-document with the content of <filepath>combinedChild.dita</filepath>. At the same time, those two
-documents are rendered <i>in another context</i> as individual documents. For this example, assume a
-processor generates a combined document for this context, but a file name such as
-<filepath>combinedChild-2.dita</filepath> must be generated to avoid collisions with the other
-copy.</li>
-<li>All links in this map using <codeph>href="splitThis.dita"</codeph>,
+single document, with a different name.</li>
+<li>Based on the map above, the branch that starts with the original source document
+<filepath>combineThis.dita</filepath> is rendered as one document combined with the content of
+<filepath>combinedChild.dita</filepath>. At the same time, those two documents are rendered in
+another context as individual documents. For this example, assume a processor generates the combined
+document using the generated name  <filepath>combinThis-2.dita</filepath>, while the documents
+<filepath>combineThis.dita</filepath> and <filepath>combinedChild.dita</filepath> retain their names
+in their other context..</li>
+<li>All links in this map using the direct URI references <codeph>href="splitThis.dita"</codeph>,
 <codeph>href="splitThis.dita#splitThisChild"</codeph>, <codeph>href="combineThis.dita"</codeph>, or
-<codeph>href="combinedChild.dita"</codeph> are now ambiguous. Implementations will have to guess
-which topic to target, the split/combined instances from this map or the instances rendered
-elsewhere in the root map.</li>
-<li>All links using <codeph>keyref="splitThisKey"</codeph> or
+<codeph>href="combinedChild.dita"</codeph> are now ambiguous. They could go to the chunked instance
+from this map, or to the individual topics in the other context. Implementations will have to guess
+which topic to target: the split or combined instances from this map or versions in the alternate
+context from the root map.</li>
+<li>All links using indirect key-based references <codeph>keyref="splitThisKey"</codeph> or
 <codeph>keyref="splitThisChildKey"</codeph> are also ambiguous, because the key definitions are not
 associated explicitly with the chunked or not-chunked instance. If key scopes are used, applications
 might more reliably guess that the intended target is the split copy in this map, but this is not
 guaranteed.</li>
 <li>All links using <codeph>keyref="explicitSplitKey"</codeph>,
 <codeph>keyref="combinedThisKey"</codeph>, or <codeph>keyref="combinedChildKey"</codeph> are
-<b>unambiguous</b>; they can only resolve to the chunked instance from this submap.</li>
+unambiguous; they can only resolve to the chunked instance from this submap, because they are
+defined directly within the chunk context.</li>
 <li>There is no way to unambiguously link to the child document that will result from splitting
-<filepath>splitThis.dita</filepath>. For details, see the edge case in <xref href="#chunklinks"
-/>.</li>
+<filepath>splitThis.dita</filepath>. This is because it is only possible for the element using
+<xmlatt>chunk</xmlatt> to associate a key definition with the first or root topic in the document.
+While other key definition elements can be used to associate keys with other topics in the same
+document, that can only be done outside of the navigation context that uses <xmlatt>chunk</xmlatt>;
+as a result, a processor cannot guarantee whether the intended link target is the split topic from
+the <xmlatt>chunk</xmlatt> context, or a use of the same topic in the second context. It is possible
+for an implementation to define its own way to resolve this ambiguity; however, if a situation
+requires both multiple instances of split topics and unambiguous cross-implementation links to those
+split topics, alternate reuse mechanisms need to be considered.</li>
 </ul></p>
 </example>
 </conbody>
