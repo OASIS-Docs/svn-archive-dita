@@ -12,7 +12,7 @@ syntax..</shortdesc>
 <p>Include the following information:<dl>
 <dlentry>
 <dt>Date that this feature proposal was completed</dt>
-<dd>May 2019</dd>
+<dd>June 2019</dd>
 </dlentry>
 <dlentry>
 <dt>Champion of the proposal</dt>
@@ -30,10 +30,7 @@ format="html" scope="external">May 14 2019</xref></dd>
 </dlentry>
 <dlentry>
 <dt>Reviewers for Stage 2 proposal</dt>
-<dd>Reviews at this stage should ensure the template is completed before it goes to the TC for
-discussion. For complex proposals, the first draft(s) of a stage 2 proposal will often have points
-that still need to be worked out by the full TC; those points need to be addressed before voting to
-stage 3, but that is not required for initial TC discussion.</dd>
+<dd>TBD</dd>
 </dlentry>
 <dlentry>
 <dt>Links to e-mail discussion that resulted in new versions of the proposal</dt>
@@ -57,7 +54,7 @@ architects and Implementors.</p>
 </section>
 <section>
 <title>Use cases</title>
-<p>This proposal removes extraneous features in order to simplify several parts of DITA design and
+<p>This proposal removes extraneous features in order to simplify DITA design and
 implementation.</p>
 <ul id="ul_plm_5rw_5hb">
 <li>For information architects: removing <xmlatt>domains</xmlatt> will remove steps from creating
@@ -72,11 +69,10 @@ complex, and can confuse tool users when implemented properly. Removing those ru
 DITA implementations and avoid those confusing results.</li>
 </ul>
 <p>In addition, this proposal replaces <xmlatt>domains</xmlatt> with a new attribute for the one
-domain token that is necessary for processing purposes. This gives a clearer purpose for the
-attribute, which has the added benefit of simplifying the specification. Switching the attribute so
-that it is not related to existing domain tokens also allows us to simplify the syntax for that the
-attribute domain token, making it easier to create the value and making it easier for
-implementations to process that value.</p>
+domain token that is necessary for processing and generalization. This gives a clearer purpose for
+the attribute (simplifying the spec for readers and simplifying DITA in general). Along with moving
+the value to a new attribute, this proposal simplifies the syntax for attribute domain tokens,
+making it easier to create that value and easier for implementations to process that value.</p>
 </section>
 <section rev="2.0">
 <title>New terminology</title>
@@ -90,6 +86,7 @@ implementations to process that value.</p>
 <xmlatt>domains</xmlatt></li>
 <li>Remove the grammar file definition of <xmlatt>domains</xmlatt></li>
 <li>Define a new attribute for declaring specializations of <xmlatt>props</xmlatt></li>
+<li>Define a simpler syntax for declaring specializations of <xmlatt>props</xmlatt></li>
 </ol>
 </section>
 <section>
@@ -139,56 +136,43 @@ rules will reduce that burden for all who encounter them today.</dd>
 approved.</note>
 <p>Provide a detailed description of how the solution will work. Be sure to include the following details:<dl>
 <dlentry>
-<dt>Adding new elements or attributes</dt>
-<dd>
-<dl>
-<dlentry>
 <dt>Adding an attribute</dt>
 <dd>
-<ul>
-<li>Name of the attribute: <xmlatt>props-atts</xmlatt> (alternatives for discussion:
+<ul id="ul_bpf_jhb_vhb">
+<li>Name of the attribute: <xmlatt>extendedAtts</xmlatt> (alternatives for discussion:
 <xmlatt>special-atts</xmlatt>, <xmlatt>specialized-attributes</xmlatt>,
 <xmlatt>specializedAttributes</xmlatt>, <xmlatt>attributeExtensions</xmlatt>, or any other name
-suggested by a reviewer)<note>The specification defines inheritance based processing for
-specializations of <xmlatt>props</xmlatt> but not for <xmlatt>base</xmlatt>. However, it's at least
-theoretically possible that a specialization of <xmlatt>base</xmlatt> could be further specialized.
-If the name of this attribute is general enough to cover all specialized attributes – that is, not
-tied exclusively to <xmlatt>props</xmlatt> – then specializations of <xmlatt>base</xmlatt> could
-provide a token for those cases.</note><p>Syntax for the new attribute: today's syntax will be
-simplified. Today's tokens use the syntax <codeph>a(props newthing)</codeph> to indicate that
-<xmlatt>newthing</xmlatt> is a specialization of <xmlatt>props</xmlatt>; similarly, <codeph>a(props
-newthing newerThing)</codeph> indicates that <xmlatt>newerThing</xmlatt> is specialized from
+suggested by a reviewer)<p>Syntax for the new attribute: today's syntax will be simplified. Today's
+tokens use the syntax <codeph>a(props newthing)</codeph> to indicate that <xmlatt>newthing</xmlatt>
+is a specialization of <xmlatt>props</xmlatt>; similarly, <codeph>a(props newthing
+newerThing)</codeph> indicates that <xmlatt>newerThing</xmlatt> is specialized from
 <xmlatt>newthing</xmlatt> which is specialized from <xmlatt>props</xmlatt>. Instead, that syntax
 will be simplified to use a single token without spaces. Each attribute name is separated from its
 ancestor by a slash: <codeph>a(props newthing)</codeph> is simplified to
 <codeph>props/newthing</codeph>, and <codeph>a(props newthing newerThing)</codeph> is simplified to
-<codeph>props/newthing/newerThing</codeph></p></li>
-<li>Elements for which the attributes will apply: all elements that currently take
-<xmlatt>domains</xmlatt>  (that is, <xmlelement>map</xmlelement>, <xmlelement>topic</xmlelement>,
-and their specializations</li>
+<codeph>props/newthing/newerThing</codeph></p><p>The same syntax is used for specializations of
+<xmlatt>base</xmlatt>. While that attribute does not normally provide any inheritance based
+processing, the token must still be defined; without it, generalization processors would not have
+any way to recognize and generalize the specialized attribute back into <xmlatt>base</xmlatt>. So,
+where a specialization of base named <xmlatt>myInfo</xmlatt> would define a token today using the
+syntax <codeph>a(base myInfo)</codeph>, with thigh proposal the syntax would match the one above for
+<xmlatt>props</xmlatt>: <codeph>base/myInfo</codeph></p></li>
+<li>Elements that will get the new attribute: all elements that currently take
+<xmlatt>domains</xmlatt> (that is, <xmlelement>map</xmlelement>, <xmlelement>topic</xmlelement>, and
+their specializations)</li>
 <li>Processing expectations that are associated with the new attribute: same as those associated
-with attribute tokens in <xmlatt>domains</xmlatt> with DITA 1.3</li>
+with attribute specialization tokens in <xmlatt>domains</xmlatt> with DITA 1.3</li>
 <li>The attribute does not contain translatable text</li>
 </ul>
 </dd>
 </dlentry>
-</dl>
-</dd>
-</dlentry>
-<dlentry rev="2.0">
-<dt>Removing elements or attributes</dt>
-<dd>
-<dl>
 <dlentry>
 <dt>Removing an attribute</dt>
 <dd>
-<ul>
+<ul id="ul_pwb_khb_vhb">
 <li>Removing <xmlatt>domains</xmlatt> from <xmlelement>topic</xmlelement>,
 <xmlelement>map</xmlelement>, and all specializations of those.</li>
 </ul>
-</dd>
-</dlentry>
-</dl>
 </dd>
 </dlentry>
 <dlentry>
@@ -197,7 +181,6 @@ with attribute tokens in <xmlatt>domains</xmlatt> with DITA 1.3</li>
 processing for attribute specialization tokens must be updated to account for a new attribute name
 and simpler syntax.</dd>
 </dlentry>
-</dl><dl>
 <dlentry>
 <dt>Overall usability</dt>
 <dd>No impact to authors, and much simpler for those working with domain modules.</dd>
@@ -271,11 +254,9 @@ attribute tokens.</li>
 <li>Specializations of <xmlelement>topic</xmlelement> or <xmlelement>map</xmlelement> will need to
 remove declarations of <xmlatt>domains</xmlatt>, and add a declaration for the new attribute</li>
 <li>Declarations of <xmlatt>domains</xmlatt> tokens can be removed from non-attribute modules</li>
-<li>Declarations of <xmlatt>domains</xmlatt> tokens for <xmlatt>props</xmlatt> attribute
-specializations will need to be modified to use a new syntax</li>
-<li>Declarations of <xmlatt>domains</xmlatt> tokens for <xmlatt>base</xmlatt> attribute
-specializations will need to be either removed or modified, depending on how the design turns
-out</li>
+<li>Declarations of <xmlatt>domains</xmlatt> tokens for <xmlatt>props</xmlatt> and
+<xmlatt>base</xmlatt> attribute specializations will need to be modified to use a new syntax, and
+configuration shells might need to use a new syntax to add those tokens to the new attribute</li>
 </ul></dd>
 </dlentry>
 </dl>
@@ -302,7 +283,7 @@ specification? <i>No</i></li>
 </dlentry>
 <dlentry>
 <dt>Vendors of tools</dt>
-<dd>Minor impact (removing extraneous processing or simplifying parsing rules for attribute domain
+<dd>Minor impact (removing extraneous processing and simplifying parsing rules for attribute domain
 tokens)</dd>
 </dlentry>
 <dlentry>
@@ -339,8 +320,12 @@ minor updates will likely be required.</i></li>
 <title>Examples</title>
 <p>With DITA 1.3, a specialization of <xmlatt>props</xmlatt> must declare a token beginning with the
 letter <codeph>a</codeph> followed by a <codeph>(props</codeph> followed by a space followed by the
-name few the new attribute followed by <codeph>)</codeph></p>
-<p>With DITA 2..0 that syntax is simplified, removing the <codeph>a</codeph> and parenthetical
+name few the new attribute (followed by attribute names for further specializations, if present)
+followed by <codeph>)</codeph>. For example, if <xmlatt>props</xmlatt> is specialized to
+<xmlatt>newthing</xmlatt> which is specialized to <xmlatt>newerThing</xmlatt> which is specialized
+to <xmlatt>finalThing</xmlatt>, the DITA 1.3 domain token is <codeph>a(props newthing newerThing
+finalThing)</codeph></p>
+<p>With DITA 2.0 that syntax is simplified, removing the <codeph>a</codeph> and parenthetical
 grouping, as well as all spaces. The new declaration will be a single token without spaces,
 including the full ancestry of the specialized element – starting with <xmlatt>props</xmlatt> and
 ending with the attribute name. For example, if <xmlatt>props</xmlatt> is specialized to
