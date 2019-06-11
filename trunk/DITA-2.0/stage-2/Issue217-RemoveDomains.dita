@@ -139,24 +139,28 @@ approved.</note>
 <dt>Adding an attribute</dt>
 <dd>
 <ul id="ul_bpf_jhb_vhb">
-<li>Name of the attribute: <xmlatt>extendedAtts</xmlatt> (alternatives for discussion:
-<xmlatt>special-atts</xmlatt>, <xmlatt>specialized-attributes</xmlatt>,
-<xmlatt>specializedAttributes</xmlatt>, <xmlatt>attributeExtensions</xmlatt>, or any other name
-suggested by a reviewer)<p>Syntax for the new attribute: today's syntax will be simplified. Today's
-tokens use the syntax <codeph>a(props newthing)</codeph> to indicate that <xmlatt>newthing</xmlatt>
-is a specialization of <xmlatt>props</xmlatt>; similarly, <codeph>a(props newthing
-newerThing)</codeph> indicates that <xmlatt>newerThing</xmlatt> is specialized from
-<xmlatt>newthing</xmlatt> which is specialized from <xmlatt>props</xmlatt>. Instead, that syntax
-will be simplified to use a single token without spaces. Each attribute name is separated from its
-ancestor by a slash: <codeph>a(props newthing)</codeph> is simplified to
-<codeph>props/newthing</codeph>, and <codeph>a(props newthing newerThing)</codeph> is simplified to
-<codeph>props/newthing/newerThing</codeph></p><p>The same syntax is used for specializations of
+<li>Name of the attribute: <xmlatt>specializations</xmlatt><p>Syntax for the new attribute: today's
+syntax will be simplified. Today's tokens use the syntax <codeph>a(props newthing)</codeph> to
+indicate that <xmlatt>newthing</xmlatt> is a specialization of <xmlatt>props</xmlatt>; similarly,
+<codeph>a(props newthing newerThing)</codeph> indicates that <xmlatt>newerThing</xmlatt> is
+specialized from <xmlatt>newthing</xmlatt> which is specialized from <xmlatt>props</xmlatt>.
+Instead, that syntax will be simplified to use a single token without spaces. Each attribute name is
+separated from its ancestor by a slash: <codeph>a(props newthing)</codeph> is simplified to
+<codeph>@props/newthing</codeph>, and <codeph>a(props newthing newerThing)</codeph> is simplified to
+<codeph>@props/newthing/newerThing</codeph></p><p>The same syntax is used for specializations of
 <xmlatt>base</xmlatt>. While that attribute does not normally provide any inheritance based
 processing, the token must still be defined; without it, generalization processors would not have
 any way to recognize and generalize the specialized attribute back into <xmlatt>base</xmlatt>. So,
 where a specialization of base named <xmlatt>myInfo</xmlatt> would define a token today using the
 syntax <codeph>a(base myInfo)</codeph>, with thigh proposal the syntax would match the one above for
-<xmlatt>props</xmlatt>: <codeph>base/myInfo</codeph></p></li>
+<xmlatt>props</xmlatt>: <codeph>@base/myInfo</codeph></p><draft-comment author="RobertAnderson"
+>Originally proposed several alternatives for the attibute name: <xmlatt>extendedAtts</xmlatt>
+(alternatives for discussion: <xmlatt>special-atts</xmlatt>,
+<xmlatt>specialized-attributes</xmlatt>, <xmlatt>specializedAttributes</xmlatt>,
+<xmlatt>attributeExtensions</xmlatt>, or any other name suggested by a reviewer)<p>Chris Nitchie
+suggeseted <xmlatt>specializations</xmlatt>, under the theory that this keeps open the idea that
+future specialization info <i>could</i> be added without changing the name or adding a new
+attribute. Chris also suggested the leading @ for this reason.</p></draft-comment></li>
 <li>Elements that will get the new attribute: all elements that currently take
 <xmlatt>domains</xmlatt> (that is, <xmlelement>map</xmlelement>, <xmlelement>topic</xmlelement>, and
 their specializations)</li>
