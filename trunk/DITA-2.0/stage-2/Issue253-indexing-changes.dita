@@ -9,7 +9,7 @@
       <p>This proposal includes the following information:<dl>
           <dlentry>
             <dt>Date that this feature proposal was completed</dt>
-            <dd>11 June 2019</dd>
+            <dd>14 June 2019</dd>
           </dlentry>
           <dlentry>
             <dt>Champion of the proposal</dt>
@@ -56,6 +56,8 @@
           format="html" scope="external"/> and <xref
           href="https://lists.oasis-open.org/archives/dita/201906/msg00022.html" format="html"
           scope="external"/>.</p>
+      <note>The <xmlelement>indextermref</xmlelement> element was removed as as result of proposal
+        #36: Remove deprecated elements and attributes.</note>
     </section>
     <section>
       <title>Use cases</title>
@@ -221,12 +223,13 @@
           <dd>
             <ul>
               <li>Implementations will need to remove any instances of
-                  <xmlelement>indexterm-base</xmlelement> from their DITA source</li>
+                  <xmlelement>indexterm-base</xmlelement> from their DITA source.</li>
               <li>Implementations will need to change any instances of
                   <xmlelement>index-sort-as</xmlelement> to <xmlelement>sort-as</xmlelement>. This
                 can be accomplished by search-and-replace or a simple script.</li>
-              <li>If the DITA source has values of the <xmlatt>class</xmlatt> attribute explicit in
-                the source, that will need to be modified.</li>
+              <li>If the DITA source has instances <xmlelement>index-see</xmlelement>  or
+                  <xmlelement>index-see-also</xmlelement> with values of the <xmlatt>class</xmlatt>
+                attribute explicit, that will need to be modified.</li>
             </ul>
           </dd>
         </dlentry>
@@ -240,7 +243,7 @@
                   <xmlelement>sort-as</xmlelement>, they will need to do so.</li>
               <li>Processors will need to use new values for <xmlatt>class</xmlatt> attribute for
                   <xmlelement>index-see</xmlelement> and
-                <xmlelement>index-see-also</xmlelement></li>
+                <xmlelement>index-see-also</xmlelement>.</li>
             </ul>
           </dd>
         </dlentry>
@@ -281,20 +284,20 @@
           <dd>
             <p>The changes to the DITA specification will be minor:</p>
             <ul>
-              <li>No new topics</li>
+              <li>No new topics.</li>
               <li>Removal of <xmlelement>index-base</xmlelement> from "Specialization elements"
-                cluster</li>
+                cluster.</li>
               <li>Removal of <xmlelement>index-base</xmlelement> and
                   <xmlelement>index-sort-as</xmlelement> topics from the "DITA elements, A to Z"
-                topic</li>
+                topic.</li>
               <li>Removal of the "Indexing elements group" topic cluster from the element-reference
-                topics</li>
+                topics.</li>
               <li>Addition of <xmlelement>indexterm</xmlelement>,
                 <xmlelement>index-see</xmlelement>, and <xmlelement>index-see-also</xmlelement>
                 topics to an "Indexing elements" cluster. I suggest that it be a child of "Metadata
                 elements".</li>
               <li>Moving content from <xmlelement>index-sort-as</xmlelement> topic into other topics
-                about sorting</li>
+                about sorting.</li>
             </ul>
           </dd>
         </dlentry>
@@ -320,8 +323,8 @@
               <li>DITA source that contains <xmlelement>indexterm-base</xmlelement>, which should
                 NOT be in DITA source</li>
               <li>DITA source that contains <xmlelement>index-sort-as</xmlelement>: Not common for
-                DITA source authored in English, but probably common for (indexed) DITA source
-                authored in  Japanese</li>
+                DITA source authored in English, but common for (indexed) DITA source authored in
+                Japanese</li>
               <li>Implementations that have specialized <xmlelement>indexterm-base</xmlelement> and
                   <xmlelement>index-sort-as</xmlelement></li>
               <li>Stylesheets that format <xmlelement>index-see</xmlelement> and
