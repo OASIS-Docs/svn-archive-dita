@@ -49,7 +49,7 @@ href="https://lists.oasis-open.org/archives/dita/201905/msg00024.html" format="h
 scope="external">email to the DITA TC</xref> and extended follow-up discussion. Given the limited
 utility of the current domains attribute design, the high level of complexity needed to use it
 properly, and the mostly-theoretical benefits that have never been realized in 15 years of use, we
-should drop <xmlatt>domain</xmlatt> attribute requirements that place a high level of burden on DITA
+should drop <xmlatt>domains</xmlatt> attribute requirements that place a high level of burden on DITA
 architects and Implementors.</p>
 </section>
 <section>
@@ -153,14 +153,21 @@ processing, the token must still be defined; without it, generalization processo
 any way to recognize and generalize the specialized attribute back into <xmlatt>base</xmlatt>. So,
 where a specialization of base named <xmlatt>myInfo</xmlatt> would define a token today using the
 syntax <codeph>a(base myInfo)</codeph>, with this proposal the syntax would match the one above for
-<xmlatt>props</xmlatt>: <codeph>@base/myInfo</codeph></p><draft-comment author="RobertAnderson"
->Originally proposed several alternatives for the attibute name: <xmlatt>extendedAtts</xmlatt>
-(alternatives for discussion: <xmlatt>special-atts</xmlatt>,
-<xmlatt>specialized-attributes</xmlatt>, <xmlatt>specializedAttributes</xmlatt>,
-<xmlatt>attributeExtensions</xmlatt>, or any other name suggested by a reviewer)<p>Chris Nitchie
-suggeseted <xmlatt>specializations</xmlatt>, under the theory that this keeps open the idea that
-future specialization info <i>could</i> be added without changing the name or adding a new
-attribute. Chris also suggested the leading @ for this reason.</p></draft-comment></li>
+<xmlatt>props</xmlatt>: <codeph>@base/myInfo</codeph></p><p>The method for integrating these tokens
+into the <xmlatt>specializations</xmlatt> attribute matches the current method for adding tokens to
+<xmlatt>domains</xmlatt> using the configured grammar file shell.</p><note>Originally I considered
+using an attribute name that explicitly limited this to attribute specializations, such as
+<xmlatt>attribute-extensions</xmlatt> or <xmlatt>special-atts</xmlatt>. Based on review feedback,
+I've gone with a more generic name <xmlatt>specializations</xmlatt>, which will help future proof us
+if DITA 2.x eventually needs to provide additional specialization tokens unrelated to
+attributes.</note><draft-comment author="RobertAnderson">Originally proposed several alternatives
+for the attibute name: <xmlatt>extendedAtts</xmlatt> (alternatives for discussion:
+<xmlatt>special-atts</xmlatt>, <xmlatt>specialized-attributes</xmlatt>,
+<xmlatt>specializedAttributes</xmlatt>, <xmlatt>attributeExtensions</xmlatt>, or any other name
+suggested by a reviewer)<p>Chris Nitchie suggeseted <xmlatt>specializations</xmlatt>, under the
+theory that this keeps open the idea that future specialization info <i>could</i> be added without
+changing the name or adding a new attribute. Chris also suggested the leading @ for this
+reason.</p></draft-comment></li>
 <li>Elements that will get the new attribute: all elements that currently take
 <xmlatt>domains</xmlatt> (that is, <xmlelement>map</xmlelement>, <xmlelement>topic</xmlelement>, and
 their specializations)</li>
@@ -335,7 +342,12 @@ including the full ancestry of the specialized element – starting with <xmlatt
 ending with the attribute name. For example, if <xmlatt>props</xmlatt> is specialized to
 <xmlatt>newthing</xmlatt> which is specialized to <xmlatt>newerThing</xmlatt> which is specialized
 to <xmlatt>finalThing</xmlatt>, the updated domain token will be
-<codeph>props/newthing/newerThing/finalThing</codeph></p>
+<codeph>@props/newthing/newerThing/finalThing</codeph></p>
+<p>When a grammar file is parsed, a configured shell that defines three attribute extensions –
+<xmlatt>deliveryTarget</xmlatt>, a <xmlatt>props</xmlatt> specialization named
+<xmlatt>newThing</xmlatt>, and a <xmlatt>base</xmlatt> specialization named <xmlatt>myInfo</xmlatt>
+– would include the following three tokens (not necessarily in this
+order):<codeblock>specializations="@props/deliveryTarget @props/newThing @base/myInfo"</codeblock></p>
 </section>
 </refbody>
 </reference><?Pub Caret -3?>
