@@ -1,0 +1,444 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE dita PUBLIC "-//OASIS//DTD DITA Composite//EN" "ditabase.dtd">
+<dita>
+  <topic id="topic_aqh_5zt_3h">
+    <title>Stage 3 proposal: Feature #253 Indexing changes</title>
+    <shortdesc>Refactor indexing to remove redundant elements and reduce complexity</shortdesc>
+    <body>
+      <section>
+        <title>Champion</title>
+        <p>Kristen James Eberlein</p>
+      </section>
+      <section>
+        <title>Tracking information</title>
+        <simpletable frame="all" relcolwidth="1.0* 1.0* 1.0*">
+          <sthead>
+            <stentry>Event</stentry>
+            <stentry>Date</stentry>
+            <stentry>Links</stentry>
+          </sthead>
+          <strow>
+            <stentry>Stage 1 proposal accepted</stentry>
+            <stentry>11 June 2019</stentry>
+            <stentry><xref href="https://lists.oasis-open.org/archives/dita/201906/msg00044.html"
+                format="html" scope="external">11 June 2019</xref></stentry>
+          </strow>
+          <strow>
+            <stentry>Stage 2 proposal submitted</stentry>
+            <stentry>14 June 2019</stentry>
+            <stentry>Include links to DITA and HTML versions</stentry>
+          </strow>
+          <strow>
+            <stentry>Stage 2 proposal discussed</stentry>
+            <stentry/>
+            <stentry>Include link to meeting minutes</stentry>
+          </strow>
+          <strow>
+            <stentry>Stage 2 proposal approved</stentry>
+            <stentry/>
+            <stentry>Include link to meeting minutes</stentry>
+          </strow>
+          <strow>
+            <stentry>Stage 3 proposal submitted to reviewers</stentry>
+            <stentry/>
+            <stentry>Include names of reviewers</stentry>
+          </strow>
+          <strow>
+            <stentry>Stage 3 proposal (this document) submitted to TC</stentry>
+            <stentry/>
+            <stentry/>
+          </strow>
+        </simpletable>
+      </section>
+      <section>
+        <title>Approved technical requirements</title>
+        <p>
+          <ul>
+            <li>Delete <filepath>indexingDomain.rng</filepath></li>
+            <li>Edits to <filepath>basemap.rng</filepath> and
+              <filepath>basetopic.rng</filepath></li>
+            <li>Edits to <filepath>commonElementsMod.rng</filepath></li>
+            <li>Edits to catalog files</li>
+          </ul>
+        </p>
+      </section>
+      <section>
+        <title>Dependencies or interrelated proposals</title>
+        <p>None</p>
+      </section>
+      <section>
+        <title>Modified grammar files</title>
+        <p>The following files must be modified:</p>
+        <dl>
+          <dlentry>
+            <dt>DTDs</dt>
+            <dd>
+              <ul>
+                <li><filepath>basemap.dtd</filepath></li>
+                <li><filepath>basetopic.dtd</filepath></li>
+                <li><filepath>commonElementsMod.dtd</filepath></li>
+              </ul>
+            </dd>
+          </dlentry>
+          <dlentry>
+            <dt>RNG</dt>
+            <dd>
+              <ul>
+                <li><filepath>basemap.rng</filepath></li>
+                <li><filepath>basetopic.rng</filepath></li>
+                <li><filepath>commonElementsMod.rng</filepath></li>
+              </ul>
+            </dd>
+          </dlentry>
+        </dl>
+        <p>In the content below, the following conventions are used:</p>
+        <ul>
+          <li>Bold is used to indicate code to be added.</li>
+          <li>Line-through is used to indicate code to be removed.</li>
+          <li>Ellipses indicate where code is snipped for brevity.</li>
+        </ul>
+        <fig>
+          <title>Changes to <filepath>basemap.dtd</filepath></title>
+          <codeblock>&lt;!-- ============================================================= -->
+&lt;!--             DOMAIN ENTITY DECLARATIONS                        -->
+&lt;!-- ============================================================= -->
+...<line-through>
+&lt;!ENTITY % indexing-d-dec
+  PUBLIC "-//OASIS//ENTITIES DITA 1.3 Indexing Domain//EN"
+         "indexingDomain.ent"
+>%indexing-d-dec;</line-through>
+...
+&lt;!-- ============================================================= -->
+&lt;!--                    DOMAIN EXTENSIONS                          -->
+&lt;!-- ============================================================= -->
+&lt;!--                    One for each extended base element, with
+                        the name of the domain(s) in which the
+                        extension was declared                     -->
+...<line-through>
+&lt;!ENTITY % index-base   "index-base |
+                         %indexing-d-index-base;
+                        "></line-through>
+...
+&lt;!-- ============================================================= -->
+&lt;!--                    DOMAINS ATTRIBUTE OVERRIDE                 -->
+&lt;!-- ============================================================= -->
+
+&lt;!ENTITY included-domains
+                          "&amp;mapgroup-d-att;
+                           &amp;delay-d-att;
+                           &amp;deliveryTargetAtt-d-att;
+                           &amp;ditavalref-d-att;
+                           <line-through>&amp;indexing-d-att;</line-through>
+                           &amp;hazard-d-att;
+                           &amp;hi-d-att;
+                           &amp;ut-d-att;
+  "
+>
+...
+&lt;!-- ============================================================= -->
+&lt;!--                    DOMAIN ELEMENT INTEGRATION                 -->
+&lt;!-- ============================================================= -->
+...
+<line-through>
+&lt;!ENTITY % indexing-d-def
+  PUBLIC "-//OASIS//ELEMENTS DITA 1.3 Indexing Domain//EN"
+         "indexingDomain.mod"
+>%indexing-d-def;</line-through>
+</codeblock>
+        </fig>
+      </section>
+      <fig>
+        <title>Changes to <filepath>basetopic.dtd</filepath></title>
+        <codeblock>&lt;!-- ============================================================= -->
+&lt;!--             DOMAIN ENTITY DECLARATIONS                        -->
+&lt;!-- ============================================================= -->
+...<line-through>
+&lt;!ENTITY % indexing-d-dec
+  PUBLIC "-//OASIS//ENTITIES DITA 1.3 Indexing Domain//EN"
+         "indexingDomain.ent"
+>%indexing-d-dec;</line-through>
+...
+&lt;!-- ============================================================= -->
+&lt;!--                    DOMAIN EXTENSIONS                          -->
+&lt;!-- ============================================================= -->
+&lt;!--                    One for each extended base element, with
+                        the name of the domain(s) in which the
+                        extension was declared                     -->
+<line-through>
+&lt;!ENTITY % index-base   "index-base |
+                         %indexing-d-index-base;
+                        "></line-through>
+...
+&lt;!-- ============================================================= -->
+&lt;!--                    DOMAINS ATTRIBUTE OVERRIDE                 -->
+&lt;!-- ============================================================= -->
+
+&lt;!ENTITY included-domains
+                          "&amp;deliveryTargetAtt-d-att;
+                           &amp;hazard-d-att;
+                           &amp;hi-d-att;
+                           <line-through>&amp;indexing-d-att;</line-through>
+                           &amp;ut-d-att;
+  "
+>
+...
+&lt;!-- ============================================================= -->
+&lt;!--                    DOMAIN ELEMENT INTEGRATION                 -->
+&lt;!-- ============================================================= -->
+...<line-through>
+&lt;!ENTITY % indexing-d-def
+  PUBLIC "-//OASIS//ELEMENTS DITA 1.3 Indexing Domain//EN"
+         "indexingDomain.mod"
+>%indexing-d-def;</line-through>
+...</codeblock>
+      </fig>
+      <fig>
+        <title>Changes to <filepath>commonElements.ent</filepath></title>
+        <codeblock>...
+&lt;!-- ============================================================= -->
+&lt;!--                    ELEMENT NAME ENTITIES                      -->
+&lt;!-- ============================================================= -->
+...<line-through>
+&lt;!ENTITY % index-base  "index-base"                                  ></line-through>
+...
+</codeblock>
+      </fig>
+      <fig>
+        <title>Changes to <filepath>commonElements.mod</filepath></title>
+        <codeblock>...
+&lt;!--                    LONG NAME: Index Term                      -->
+&lt;!ENTITY % indexterm.content
+                       "(%words.cnt; |
+                         %ph; |
+                         %indexterm;<line-through> |
+                         %index-base;</line-through>)*"
+>
+...<line-through>
+&lt;!--                    LONG NAME: Index Base                      -->
+&lt;!ENTITY % index-base.content
+                       "(%words.cnt; |
+                         %indexterm;)*"
+>
+&lt;!ENTITY % index-base.attributes
+              "keyref
+                          CDATA
+                                    #IMPLIED
+               %univ-atts;"
+>
+&lt;!ELEMENT  index-base %index-base.content;>
+&lt;!ATTLIST  index-base %index-base.attributes;></line-through>
+...
+&lt;!-- ============================================================= -->
+&lt;!--             SPECIALIZATION ATTRIBUTE DECLARATIONS             -->
+&lt;!-- ============================================================= -->
+...<line-through>
+&lt;!ATTLIST  index-base   %global-atts;  class CDATA "- topic/index-base " ></line-through>
+...</codeblock>
+      </fig>
+      <fig>
+        <title>Changes to <filepath>basemap.rng</filepath></title>
+        <codeblock>...
+  &lt;div>
+      &lt;a:documentation>DITA DOMAINS ATTRIBUTE&lt;/a:documentation>
+
+      &lt;define name="domains-att">
+         &lt;optional>
+            &lt;attribute name="domains"
+                       a:defaultValue="
+                         (topic delay-d)
+                         (map ditavalref-d)
+                         (topic hazard-d)
+                         (topic hi-d)
+                         <line-through>(topic indexing-d)</line-through>
+                         (map mapgroup-d)
+                         (topic ut-d)
+                         a(props deliveryTarget)"/>
+         &lt;/optional>
+      &lt;/define>
+
+
+  &lt;/div>  
+  &lt;div>
+      &lt;a:documentation>MODULE INCLUSIONS&lt;/a:documentation>
+
+      &lt;include href="mapMod.rng"/>
+      &lt;include href="mapGroupDomain.rng"/>
+
+      &lt;include href="delayResolutionDomain.rng"/>
+      &lt;include href="deliveryTargetAttDomain.rng" dita:since="1.3"/>
+      &lt;include href="ditavalrefDomain.rng" dita:since="1.3"/>
+      <line-through>&lt;include href="indexingDomain.rng"/></line-through>
+      &lt;include href="hazardstatementDomain.rng"/>
+      &lt;include href="highlightDomain.rng"/>
+      &lt;include href="utilitiesDomain.rng"/>
+  &lt;/div>
+...</codeblock>
+      </fig>
+      <fig>
+        <title>Changes to <filepath>basetopic.rng</filepath></title>
+        <codeblock>...
+  &lt;div>
+    &lt;a:documentation>DOMAINS ATTRIBUTE&lt;/a:documentation>
+    &lt;define name="domains-att">
+      &lt;optional>
+        &lt;attribute name="domains"
+          a:defaultValue="(topic hazard-d)
+                          (topic hi-d)
+                          <line-through>(topic indexing-d)</line-through>
+                          (topic ut-d)
+                          a(props deliveryTarget)"
+        />
+      &lt;/optional>
+    &lt;/define>
+  &lt;/div>
+  &lt;div>
+    &lt;a:documentation>MODULE INCLUSIONS&lt;/a:documentation>
+    &lt;include href="topicMod.rng">
+      &lt;define name="topic-info-types">
+        &lt;ref name="topic.element"/>
+      &lt;/define>
+
+    &lt;/include>
+    &lt;include href="deliveryTargetAttDomain.rng" dita:since="1.3"/>
+    &lt;include href="hazardstatementDomain.rng" dita:since="1.3"/>
+    &lt;include href="highlightDomain.rng"/>
+    <line-through>&lt;include href="indexingDomain.rng"/></line-through>
+    &lt;include href="utilitiesDomain.rng"/>
+  &lt;/div>
+...</codeblock>
+      </fig>
+      <fig>
+        <title>Changes to <filepath>commonElementsMod.rng</filepath></title>
+        <codeblock>...
+    <line-through>&lt;define name="index-base">
+      &lt;ref name="index-base.element"/>
+    &lt;/define></line-through>
+...
+    <line-through>&lt;define name="index-base">
+      &lt;ref name="index-base.element"/>
+    &lt;/define></line-through>
+...
+&lt;div>
+        &lt;a:documentation>LONG NAME: Index Term&lt;/a:documentation>
+        &lt;define name="indexterm.content">
+          &lt;zeroOrMore>
+            &lt;choice>
+              &lt;ref name="words.cnt"/>
+              &lt;ref name="ph" dita:since="1.3"/>
+              &lt;ref name="indexterm"/>
+              <line-through>&lt;ref name="index-base"/></line-through>
+            &lt;/choice>
+          &lt;/zeroOrMore>
+        &lt;/define>
+        &lt;define name="indexterm.attributes">
+          &lt;optional>
+            &lt;attribute name="keyref"/>
+          &lt;/optional>
+          &lt;optional>
+            &lt;attribute name="start"/>
+          &lt;/optional>
+          &lt;optional>
+            &lt;attribute name="end"/>
+          &lt;/optional>
+          &lt;ref name="univ-atts"/>
+        &lt;/define>
+        &lt;define name="indexterm.element">
+          &lt;element name="indexterm" dita:longName="Index Term">
+            &lt;a:documentation>An &amp;lt;indexterm> element allows the author to indicate that a certain word or phrase should produce an index entry in the generated index. Category: Miscellaneous
+              elements&lt;/a:documentation>
+            &lt;ref name="indexterm.attlist"/>
+            &lt;ref name="indexterm.content"/>
+          &lt;/element>
+        &lt;/define>
+        &lt;define name="indexterm.attlist" combine="interleave">
+          &lt;ref name="indexterm.attributes"/>
+        &lt;/define>
+
+      &lt;/div>
+...
+      <line-through>&lt;div>
+        &lt;a:documentation>LONG NAME: Index Base&lt;/a:documentation>
+        &lt;define name="index-base.content">
+          &lt;zeroOrMore>
+            &lt;choice>
+              &lt;ref name="words.cnt"/>
+              &lt;ref name="indexterm"/>
+            &lt;/choice>
+          &lt;/zeroOrMore>
+        &lt;/define>
+        &lt;define name="index-base.attributes">
+          &lt;optional>
+            &lt;attribute name="keyref"/>
+          &lt;/optional>
+          &lt;ref name="univ-atts"/>
+        &lt;/define>
+        &lt;define name="index-base.element">
+          &lt;element name="index-base" dita:longName="Index Base">
+            &lt;a:documentation>The &amp;lt;index-base> element allows indexing extensions to be added by specializing off this element. It does not in itself have any meaning and should be ignored in
+              processing. Category: Miscellaneous elements&lt;/a:documentation>
+            &lt;ref name="index-base.attlist"/>
+            &lt;ref name="index-base.content"/>
+          &lt;/element>
+        &lt;/define>
+        &lt;define name="index-base.attlist" combine="interleave">
+          &lt;ref name="index-base.attributes"/>
+        &lt;/define>
+ 
+      &lt;/div></line-through>
+...</codeblock>
+      </fig>
+      <section>
+        <title>Modified terminology</title>
+        <p>None</p>
+      </section>
+      <section>
+        <title>Modified specification documentation</title>
+        <p>Provide a listing of new or modified topics. For existing topics, provide the location of
+          the DITA 1.3 topic; for new topics, suggest where you think the topic should be located in
+          the TOC.</p>
+        <p>List the exact language suggested for the topics. For existing topics, you can use a
+          table to compare the DITA 1.3 text and the proposed text for DITA 2.0. For new topics, use
+          the templates nested within this topic. </p>
+      </section>
+      <section>
+        <title>Migration plans for backwards incompatibilities</title>
+        <p>If the stage 2 proposal includes any backwards incompatible changes, describe how those
+          will be addressed, or describe the tools that can automate this change.</p>
+      </section>
+    </body>
+    <concept id="concept_aqh_5zt_3h">
+      <title>New architectural topic (not specifically for a new element)</title>
+      <shortdesc/>
+      <conbody/>
+    </concept>
+    <reference id="element-name" xml:lang="en-us">
+      <title>Element reference topic: <xmlelement>element-name</xmlelement></title>
+      <shortdesc/>
+      <prolog>
+        <metadata>
+          <keywords/>
+        </metadata>
+      </prolog>
+      <refbody>
+        <section id="usage-information">
+          <title>Usage information</title>
+        </section>
+        <section id="rendering-expectations">
+          <title>Rendering expectations</title>
+        </section>
+        <section id="processing-expectations">
+          <title>Processing expectations</title>
+        </section>
+        <section id="specialization-hierarchy">
+          <title>Specialization hierarchy</title>
+        </section>
+        <section id="attributes">
+          <title>Attributes</title>
+        </section>
+        <example id="example" otherprops="examples">
+          <title>Example</title>
+        </example>
+      </refbody>
+    </reference>
+  </topic>
+</dita>
