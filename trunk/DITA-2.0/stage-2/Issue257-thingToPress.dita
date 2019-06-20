@@ -1,0 +1,350 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE reference PUBLIC "-//OASIS//DTD DITA Reference//EN"
+ "reference.dtd">
+<reference id="IssueNumber257" xml:lang="en-us">
+ <title>DITA 2.0 proposed feature #257</title>
+ <shortdesc>Provide a new element to semantically tag thingst you press on keyboards or other input
+  devices.</shortdesc>
+ <refbody>
+  <section>
+   <title>Date and version information</title>
+   <p>Include the following information:<dl>
+     <dlentry>
+      <dt>Date that this feature proposal was completed</dt>
+      <dd>June 19, 2019</dd>
+     </dlentry>
+     <dlentry>
+      <dt>Champion of the proposal</dt>
+      <dd>Zoë Lawson</dd>
+     </dlentry>
+     <dlentry>
+      <dt>Links to any previous versions of the proposal</dt>
+      <dd>tbd</dd>
+     </dlentry>
+     <dlentry>
+      <dt>Links to minutes where this proposal was discussed at stage 1 and moved to stage 2</dt>
+      <dd><xref
+        href="https://www.oasis-open.org/apps/org/workgroup/dita/message.php/201906/msg00001.html"
+        format="html" scope="external"/></dd>
+     </dlentry>
+     <dlentry>
+      <dt>Reviewers for Stage 2 proposal</dt>
+      <dd>Reviews at this stage should ensure the template is completed before it goes to the TC for
+       discussion. For complex proposals, the first draft(s) of a stage 2 proposal will often have
+       points that still need to be worked out by the full TC; those points need to be addressed
+       before voting to stage 3, but that is not required for initial TC discussion.</dd>
+     </dlentry>
+     <dlentry>
+      <dt>Links to e-mail discussion that resulted in new versions of the proposal</dt>
+      <dd>xxx</dd>
+     </dlentry>
+     <dlentry>
+      <dt>Link to the GitHub issue</dt>
+      <dd><xref href="https://github.com/oasis-tcs/dita/issues/257" format="html" scope="external"
+       /></dd>
+     </dlentry>
+    </dl></p>
+  </section>
+  <section>
+   <title>Original requirement or use case</title>
+   <p>Stage one proposal: Add an element for things you press on keyboards. Presented by <xref
+     href="https://www.oasis-open.org/apps/org/workgroup/dita/message.php/201906/msg00033.html"
+     format="html" scope="external">email</xref> on June 11, 2019. Discussed at the June 18th TC
+    Meeting.</p>
+   <p> I often want to add special formatting for things I press/type, such as
+     <userinput>CTRL+Z</userinput> or <userinput>ALT+0235</userinput>. I know that
+     <xmlelement>&lt;userinput></xmlelement> exists, but that generally seems to be intended for
+    strings you put into fields. Also, I generally want different formatting for things I press on a
+    keyboard vs text I need to enter. </p>
+   <p>Right now (because I'm a DITA specialization newbie), I'm using <codeph>&lt;userinput
+     outputclass="keyboard">CTRL+S&lt;/userinput></codeph> in my processing. I'd love to simplify
+    this down to something like <codeph>&lt;keyboard>CTRL+S&lt;/keyboard></codeph>. </p>
+   <p>Potentially this is just a small addition to the software elements domain. </p>
+   <p>And trying to write this without using the word "key" is hard. </p>
+  </section>
+  <section>
+   <title>Use cases</title>
+   <p>A semantic tag to indicate "things you press" on a keyboard or other physical device.</p>
+   <p>The original intention is for keys on a keyboard such as "ENTER", "PRINT SCREEN", or "CTRL+Z".
+    These are different than the intention of a shortcut. There may not be a software UI equivalent,
+    such as using CTRL+C to stop a process in a command window.</p>
+   <p>This could also be used in the hardware world for any physical button. For example, "Amt Tend"
+    on a register or "Start". </p>
+  </section>
+  <section rev="2.0">
+   <title>New terminology</title>
+   <p>Other than a term for a "thing you press" that does not use the word "key", there are no new
+    terms for this proposal.</p>
+  </section>
+  <section>
+   <title>Proposed solution</title>
+   <p>Provide an overview of how you expect to implement this feature or requirement.</p>
+   <p>Add a new element to the software domain to semantically mark "things you press", such as keys
+    or buttons on a keyboard.</p>
+   <p>The initial proposal was for <xmlelement>keyboard</xmlelement>, however in discussion, there
+    were objections to that term. Other possibilities are <xmlelement>keypress</xmlelement>,
+     <xmlelement>keycap</xmlelement>, <xmlelement>cmdkey</xmlelement>,
+     <xmlelement>button</xmlelement> or the archaic <xmlelement>pushbutton</xmlelement>. We are
+    trying to avoid the use of "key" so that we do not have an element with the same name as an
+    important DITA concept that is unrelated.</p>
+   <p>While this can also be used with hardware, there isn't a hardware specific domain. Also, the
+    software domain is small enough it's easy to import as well.</p>
+   <draft-comment author="Zoe">Well, I couldn't find a hardware specific domain...</draft-comment>
+   <p>By default, <xmlelement id="elname">element-to-be-named</xmlelement> may use the same
+    formatting as <xmlelement>userinput</xmlelement>.</p>
+  </section>
+  <section>
+   <title>Benefits</title>
+   <p>Address the following questions:<dl>
+     <dlentry>
+      <dt>Who will benefit from this feature?</dt>
+      <dd>Writers who want to be able to semantically mark the difference between text you enter and
+       buttons you need to press without configuring outputclass or otherwise extending DITA. These
+       writers will generally be either software or hardware writers.</dd>
+     </dlentry>
+     <dlentry>
+      <dt>What is the expected benefit?</dt>
+      <dd>The ability to have special formatting for buttons you press without the overhead of
+       working with outputclass or extending DITA.</dd>
+     </dlentry>
+     <dlentry>
+      <dt>How many people probably will make use of this feature?</dt>
+      <dd>Many - Software writers often need to refer to keys in ways that are not shortcuts. Many
+       people want to have  special formatting for keyboard key names that is different from text
+       you need to type in. Hardware authors often have special button names they need to use.</dd>
+     </dlentry>
+     <dlentry>
+      <dt>How much of a positive impact is expected for the users who will make use of the
+       feature?</dt>
+      <dd>Minor - It's relatively easy to work around this using outputclass, but it would be very
+       nice to have. It is a common request.</dd>
+     </dlentry>
+    </dl></p>
+  </section>
+  <section>
+   <title>Technical requirements</title>
+   <note type="important">This section must be complete in order for the proposal to be
+    approved.</note>
+   <p>Provide a detailed description of how the solution will work. Be sure to include the following details:<dl>
+     <dlentry>
+      <dt>Adding new elements or attributes</dt>
+      <dd>
+       <dl>
+        <dlentry>
+         <dt>Adding a topic or map specialization</dt>
+         <dd>N/A</dd>
+        </dlentry>
+        <dlentry>
+         <dt>Adding a domain</dt>
+         <dd>N/A</dd>
+        </dlentry>
+        <dlentry>
+         <dt>Adding an element</dt>
+         <dd>
+          <ul>
+           <li><xmlelement conref="#IssueNumber257/elname"/> with Universal attribute group,
+            outputclass, and @keyref. (Same as <xmlelement>userinput</xmlelement>)</li>
+           <li>The <xmlelement conref="#IssueNumber257/elname"/> element represents the name of keys
+            or buttons a user should press, for example "CTRL+Z" or "ENTER". This element is part of
+            the DITA software domain, a special set of DITA elements designed to document software
+            tasks, concepts and reference information.</li>
+           <li>Use the same content model as <xmlelement>cmdname</xmlelement>.<draft-comment
+             author="Zoe">I was also looking at <xmlelement>userinput</xmlelement>. Only allowing
+             text may be too limiting, but I don't know if we need all the other options. Are there
+             going to be funky images on buttons that can't be included in text? If you're
+             documenting a scientific calculator, do you need mathml?</draft-comment></li>
+           <li>Yes, this is translatable. It is a phrase element.</li>
+          </ul>
+         </dd>
+        </dlentry>
+        <dlentry>
+         <dt>Adding an attribute</dt>
+         <dd>N/A</dd>
+        </dlentry>
+       </dl>
+      </dd>
+     </dlentry>
+     <dlentry rev="2.0">
+      <dt>Renaming or refactoring elements and attributes</dt>
+      <dd>N/A</dd>
+     </dlentry>
+     <dlentry rev="2.0">
+      <dt>Removing elements or attributes</dt>
+      <dd>N/A</dd>
+     </dlentry>
+     <dlentry>
+      <dt>Processing impact</dt>
+      <dd>
+       <ul>
+        <li>How will the feature work?</li>
+        <li>Will the feature have an impact on other processing features? For example, will the
+         proposed feature have an impact on key resolution?</li>
+        <li>Will the feature have to be evaluated before or after any existing features?</li>
+        <li>What edge cases need to be considered?</li>
+       </ul>
+      </dd>
+     </dlentry>
+    </dl><dl>
+     <dlentry>
+      <dt>Overall usability</dt>
+      <dd>Discuss the impact to current DITA users. Discuss any set up that users will need to do to
+       make use of this feature.</dd>
+     </dlentry>
+    </dl></p>
+  </section>
+  <section rev="2.0">
+   <title>Backwards compatibility</title>
+   <p>DITA 2.0 is the first DITA release that is open to changes affecting backwards compatibility.
+    To help highlight any impact, does this proposal involve any of the following?</p>
+   <dl>
+    <dlentry>
+     <dt>Was this change previously announced in an earlier version of DITA?</dt>
+     <dd>No</dd>
+    </dlentry>
+    <dlentry>
+     <dt>Removing a document type that was shipped in DITA 1.3?</dt>
+     <dd>No</dd>
+    </dlentry>
+    <dlentry>
+     <dt>Removing a domain that was shipped in DITA 1.3?</dt>
+     <dd>No</dd>
+    </dlentry>
+    <dlentry>
+     <dt>Removing a domain from a document type shell was shipped in DITA 1.3?</dt>
+     <dd>No</dd>
+    </dlentry>
+    <dlentry>
+     <dt>Removing or renaming an element that was shipped in DITA 1.3?</dt>
+     <dd>No</dd>
+    </dlentry>
+    <dlentry>
+     <dt>Removing or renaming an attribute that was shipped in DITA 1.3?</dt>
+     <dd>No</dd>
+    </dlentry>
+    <dlentry>
+     <dt>Changing the meaning of an element or attribute in a way that would disallow existing
+      usage?</dt>
+     <dd>No</dd>
+    </dlentry>
+    <dlentry>
+     <dt>Changing a content model by removing something that was previously allowed, or by requiring
+      something that was not?</dt>
+     <dd>No</dd>
+    </dlentry>
+    <dlentry>
+     <dt>Changing specialization ancestry?</dt>
+     <dd>No</dd>
+    </dlentry>
+    <dlentry>
+     <dt>Removing or replacing a processing feature that was defined in DITA 1.3?</dt>
+     <dd>No</dd>
+    </dlentry>
+    <dlentry>
+     <dt>Are element or attribute groups being renamed or shuffled?</dt>
+     <dd>No</dd>
+    </dlentry>
+   </dl>
+  </section>
+  <section rev="2.0">
+   <title>Migration plan</title>
+   <p>If the answer to any question in the previous section is "yes":</p>
+   <dl>
+    <dlentry>
+     <dt>Might any existing documents need to be migrated?</dt>
+     <dd>
+      <p>Potentially, if you are already using some sort of outputclass, you may want to replace
+       your existing extension to use this new element. Users will need to search and replace as we
+       would have no idea how different people implemented the extension.</p>
+     </dd>
+    </dlentry>
+    <dlentry>
+     <dt>Might any existing processors or implementations need to change their expectations?</dt>
+     <dd>People may want to provide some default formatting for <xmlelement
+       conref="#IssueNumber257/elname"/>. It could be based on
+      <xmlelement>userinput</xmlelement>.</dd>
+    </dlentry>
+    <dlentry>
+     <dt>Might any existing specialization or constraint modules need to be migrated?</dt>
+     <dd>Shouldn't need to.</dd>
+    </dlentry>
+    <dlentry>
+     <dt>If no migration need is anticipated, why not?</dt>
+     <dd>N/A</dd>
+    </dlentry>
+   </dl>
+  </section>
+  <section>
+   <title>Costs</title>
+   <p>Outline the impact (time and effort) of the feature on the following groups.</p>
+   <dl>
+    <dlentry>
+     <dt>Maintainers of the grammar files</dt>
+     <dd>
+      <draft-comment author="Zoe">I need help. If you know what you're doing, it shouldn't take too
+       long. Maybe an hour? If you don't know what you're doing, a day?</draft-comment>
+     </dd>
+    </dlentry>
+    <dlentry>
+     <dt>Editors of the DITA specification</dt>
+     <dd>
+      <ul>
+       <li>How many new topics will be required? 1 - <xmlelement conref="#IssueNumber257/elname"
+        /></li>
+       <li>How many existing topics will need to be edited? 1 - the content model topic for
+         <xmlelement conref="#IssueNumber257/elname"/>
+       </li>
+       <li>Will the feature require substantial changes to the information architecture of the DITA
+        specification? If so, what? - No</li>
+       <li rev="2.0">If there is new terminology, is it likely to conflict with any usage of those
+        terms in the existing specification? - N/A</li>
+      </ul>
+     </dd>
+    </dlentry>
+    <dlentry>
+     <dt>Vendors of tools</dt>
+     <dd>XML editors, component content management systems, processors, etc.<draft-comment
+       author="Zoe">I'm not sure what should go into this section.</draft-comment></dd>
+    </dlentry>
+    <dlentry>
+     <dt>DITA community-at-large</dt>
+     <dd>
+      <ul>
+       <li>Will this feature add to the perception that DITA is becoming too complex? - I don't
+        think so.</li>
+       <li>Will it be simple for end users to understand? - I think so.</li>
+       <li rev="2.0">If the feature breaks backwards compatibility, how many documents are likely to
+        be affected, and what is the cost of migration? - Migration will be optional, and it should
+        be a relatively simple search and replace for old extension to new extension.</li>
+      </ul>
+     </dd>
+    </dlentry>
+    <dlentry>
+     <dt>Producing migration instructions or tools</dt>
+     <dd>
+      <ul>
+       <li>How extensive will migration instructions be, if it is integrated into an overall 1.3 →
+        2.0 migration publication or white paper? At most a topic.</li>
+       <li>Will this require an independent white paper or other publication to provide migration
+        details? - No</li>
+       <li>Do migration tools need to be created before this change can be made? If so, how complex
+        will those tools be to create and to use? - No</li>
+      </ul>
+     </dd>
+    </dlentry>
+   </dl>
+  </section>
+  <section>
+   <title>Examples</title>
+   <p>Provide examples of the proposed feature. Include an example for each of the use cases. Be
+    sure to include edge cases, if known.</p>
+   <p rev="2.0">If this proposal involves migration of existing DITA 1.3 content for compatibility
+    with DITA 2.0, give examples of valid content before and after migration.</p>
+   <codeblock>&lt;step>&lt;cmd>If the command is already running, 
+select the command window and press &lt;<xmlelement conref="#IssueNumber257/elname"/>>CTRL+C&lt;/<xmlelement conref="#IssueNumber257/elname"/>>
+to end processing.&lt;/cmd>&lt;/step></codeblock>
+   <codeblock>&lt;step>&lt;cmd>After entering the amount you received, press &lt;<xmlelement conref="#IssueNumber257/elname"/>>Amt Tend&lt;/<xmlelement conref="#IssueNumber257/elname"/>>.&lt;/cmd>
+&lt;stepresult>This opens the cash drawer. The display shows the amount of change to give the customer.&lt;/stepresult>&lt;/step></codeblock>
+  </section>
+ </refbody>
+</reference><?Pub Caret -3?>
+<?Pub *0000003625?>
