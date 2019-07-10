@@ -1,0 +1,240 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE dita PUBLIC "-//OASIS//DTD DITA Composite//EN" "ditabase.dtd">
+<dita>
+  <topic id="topic_aqh_5zt_3h">
+    <title>Stage 3: #73 Remove delayed conref domain</title>
+    <shortdesc/>
+    <body>
+      <p id="p_j5w_shr_c2b">Given the complexity of this feature, lack of implementation support,
+        and lack of evidence that it is actually used by DITA adopters, the TC proposes to remove
+        this feature from DITA 2.0. This proposal details the changes to the DITA 2.0 doctypes and
+        specification.</p>
+      <section>
+        <title>Champion</title>
+        <p>Alan Houser</p>
+      </section>
+      <section>
+        <title>Tracking information</title>
+        <p id="p_pz3_ltr_c2b"/>
+        <simpletable frame="all" relcolwidth="1.0* 1.0* 1.0*">
+          <sthead>
+            <stentry>Event</stentry>
+            <stentry>Date</stentry>
+            <stentry>Links</stentry>
+          </sthead>
+          <strow>
+            <stentry>Stage 1 proposal accepted</stentry>
+            <stentry>
+              <p id="p_hv2_3tr_c2b">Sept 5 2017</p>
+            </stentry>
+            <stentry><xref
+                href="https://www.oasis-open.org/committees/document.php?document_id=61652&amp;wg_abbrev=dita"
+                format="php" scope="external"/></stentry>
+          </strow>
+          <strow>
+            <stentry>Stage 2 proposal submitted</stentry>
+            <stentry>6 Feb 2018</stentry>
+            <stentry><xref
+                href="https://www.oasis-open.org/apps/org/workgroup/dita/download.php/62481/latest/delayed_conref_revised.html"
+                format="html" scope="external"/></stentry>
+          </strow>
+          <strow>
+            <stentry>Stage 2 proposal discussed</stentry>
+            <stentry>13 Feb 2018</stentry>
+            <stentry><xref
+                href="https://www.oasis-open.org/committees/document.php?document_id=62511&amp;wg_abbrev=dita"
+                format="php" scope="external"/></stentry>
+          </strow>
+          <strow>
+            <stentry>Stage 2 proposal approved</stentry>
+            <stentry>20 Feb  2018</stentry>
+            <stentry><xref
+                href="https://www.oasis-open.org/committees/document.php?document_id=62588&amp;wg_abbrev=dita"
+                format="php" scope="external"/></stentry>
+          </strow>
+          <strow>
+            <stentry>Stage 3 proposal submitted to reviewers</stentry>
+            <stentry>10 June 2018</stentry>
+            <stentry>Robert Anderson, Kris Eberlein</stentry>
+          </strow>
+          <strow>
+            <stentry>Stage 3 proposal (this document) submitted to TC</stentry>
+            <stentry>18 June 2018</stentry>
+            <stentry/>
+          </strow>
+        </simpletable>
+      </section>
+      <section>
+        <title>Approved technical requirements</title>
+        <p>Not applicable; does not support any new technical requirements. Proposal meets DITA 2.0
+          goals of reducing complexity of the DITA 2.0 specification, and reducing complexity for
+          implementors.</p>
+      </section>
+      <section>
+        <title>Dependencies or interrelated proposals</title>
+        <p>None.</p>
+      </section>
+      <section>
+        <title>Modified grammar files</title>
+        <p id="p_qdf_blr_c2b">Remove grammar files (RNG):
+            <filepath>base/rng/delayResolutionDomain.rng</filepath></p>
+        <p id="p_cnq_glr_c2b">Modified grammar files:<dl id="ul_txg_hlr_c2b">
+            <dlentry>
+              <dt><filepath>base/rng/basemap.rng</filepath></dt>
+              <dd>Remove <filepath>&lt;include href="delayResolutionDomain.rng"/></filepath></dd>
+            </dlentry>
+            <dlentry>
+              <dt><filepath>base/rng/catalog.xml</filepath></dt>
+              <dd>Remove:<codeblock>      &lt;system systemId="urn:oasis:names:tc:dita:rng:delayResolutionDomain.rng:1.3"
+              uri="rng/delayResolutionDomain.rng"/>
+      &lt;system systemId="urn:oasis:names:tc:dita:rng:delayResolutionDomain.rng"
+              uri="rng/delayResolutionDomain.rng"/></codeblock><codeblock>      &lt;uri name="urn:oasis:names:tc:dita:rng:delayResolutionDomain.rng:1.3"
+           uri="rng/delayResolutionDomain.rng"/>
+      &lt;uri name="urn:oasis:names:tc:dita:rng:delayResolutionDomain.rng"
+           uri="rng/delayResolutionDomain.rng"/></codeblock></dd>
+            </dlentry>
+          </dl></p>
+      </section>
+<section>
+<title>Modified terminology</title>
+        <p id="p_jwm_33r_c2b">No new terminology.</p>
+</section>
+      <section>
+        <title>Modified specification documentation</title>
+        <p id="p_gxn_xlr_c2b">Removed topics: </p>
+        <ul id="ul_hry_fcs_c2b">
+          <li><filepath>containers/delayedconref-d.dita</filepath></li>
+          <li><filepath>base/exportanchors.dita</filepath></li>
+          <li><filepath>base/anchorid.dita</filepath></li>
+          <li><filepath>base/anchorkey.dita</filepath></li>
+        </ul>
+        <p id="p_rdj_ylr_c2b">Modified topics:</p>
+        <dl>
+          <dlentry>
+            <dt><filepath>langRef/base-elements.ditamap</filepath></dt>
+            <dd>Delete lines:
+              <codeblock>  &lt;topicref href="containers/delayconref-d.dita">
+   &lt;topicref href="base/exportanchors.dita" keys="exportanchors" navtitle="exportanchors"/>
+   &lt;topicref href="base/anchorid.dita" keys="anchorid" navtitle="anchorid"/>
+   &lt;topicref href="base/anchorkey.dita" keys="anchorkey" navtitle="anchorkey"/>
+  &lt;/topicref>
+ &lt;/topicref></codeblock></dd>
+          </dlentry>
+          <dlentry>
+            <dt><filepath>langRef/quick-reference/base-elements-a-to-z.dita</filepath></dt>
+            <dd>Delete lines:
+              <codeblock>&lt;sli>&lt;xref keyref="anchorid">&lt;/xref>&lt;/sli>
+&lt;sli>&lt;xref keyref="anchorkey">&lt;/xref>&lt;/sli>
+&lt;sli>&lt;xref keyref="exportanchors">&lt;/xref>&lt;/sli>
+</codeblock></dd>
+          </dlentry>
+          <dlentry>
+            <dt><filepath>langRef/quick-reference/all-elements-a-to-z.dita</filepath></dt>
+            <dd>Delete lines:
+              <codeblock>&lt;sli>&lt;xref keyref="anchorid">&lt;/xref>&lt;/sli>
+&lt;sli>&lt;xref keyref="anchorkey">&lt;/xref>&lt;/sli>
+&lt;sli>&lt;xref keyref="exportanchors">&lt;/xref>&lt;/sli>
+</codeblock></dd>
+          </dlentry>
+          <dlentry>
+            <dt><filepath>common/commonNavLibraryTable.dita</filepath></dt>
+            <dd>Delete
+              lines:<codeblock>&lt;reference id="contentmodel-anchorid" product="base">&lt;title/>&lt;refbody>&lt;section id="contains" otherprops="contains containedby">&lt;title>Content models&lt;/title>&lt;p>See &lt;xref keyref="cmoda/anchorid" type="reference">appendix&lt;desc/>&lt;/xref> for information about this element in OASIS document type shells.&lt;/p>&lt;/section>&lt;/refbody>&lt;/reference>
+&lt;reference id="contentmodel-anchorkey" product="base">&lt;title/>&lt;refbody>&lt;section id="contains" otherprops="contains containedby">&lt;title>Content models&lt;/title>&lt;p>See &lt;xref keyref="cmoda/anchorkey" type="reference">appendix&lt;desc/>&lt;/xref> for information about this element in OASIS document type shells.&lt;/p>&lt;/section>&lt;/refbody>&lt;/reference>
+&lt;reference id="contentmodel-exportanchors" product="base">&lt;title/>&lt;refbody>&lt;section id="contains" otherprops="contains containedby">&lt;title>Content models&lt;/title>&lt;p>See &lt;xref keyref="cmode/exportanchors" type="reference">appendix&lt;desc/>&lt;/xref> for information about this element in OASIS document type shells.&lt;/p>&lt;/section>&lt;/refbody>&lt;/reference></codeblock></dd>
+          </dlentry>
+          <dlentry>
+            <dt><filepath>non-normative/basedoctypes.dita</filepath></dt>
+            <dd>Remove two instances of: <codeph>&lt;li>Conref delayed resolution
+                (map/topic)&lt;/li></codeph></dd>
+          </dlentry>
+          <dlentry>
+            <dt><filepath>non-normative/basedomains.dita</filepath></dt>
+            <dd>Remove:
+              <codeblock> &lt;strow>
+  &lt;stentry>Conref delayed resolution (map/topic)&lt;/stentry>
+  &lt;stentry>
+   &lt;ul>
+    &lt;li product="base">Base map&lt;/li>
+    &lt;li product="technicalContent">Technical content maps: Map, Bookmap, Classification map&lt;/li>
+    &lt;li product="learningTraining">Learning and training document types: all maps&lt;/li>
+   &lt;/ul>
+  &lt;/stentry>
+  &lt;stentry>
+   &lt;ul>
+    &lt;li product="base">Base topic&lt;/li>
+    &lt;li product="technicalContent">Technical content maps: Subject scheme&lt;/li>
+    &lt;li product="technicalContent">Technical content topics: all topics&lt;/li>
+    &lt;li product="learningTraining">Learning and training document types: all topics&lt;/li>
+   &lt;/ul>
+  &lt;/stentry>
+ &lt;/strow></codeblock></dd>
+          </dlentry>
+          <dlentry>
+            <dt><filepath>non-normative/oasisdomains.dita</filepath></dt>
+            <dd>Remove:
+              <codeblock>     &lt;row>
+      &lt;entry>Conref delayed resolution (map/topic)&lt;/entry>
+      &lt;entry>For delaying resolution of &lt;xmlatt>conref&lt;/xmlatt> or &lt;xmlatt>keyref&lt;/xmlatt> on some
+       elements.&lt;/entry>
+      &lt;entry>delay-d&lt;/entry>
+     &lt;/row></codeblock>
+              (Also remove commented reference to domain). </dd>
+          </dlentry>
+          <dlentry>
+            <dt><filepath>non-normative/elementsMerged.dita</filepath></dt>
+            <dd>Remove:
+              <codeblock>    &lt;section id="section_delayresolution" product="base">
+      &lt;title>Delayed Conref Resolution domain elements &lt;i>(new in DITA 1.2)&lt;/i>&lt;/title>
+      &lt;simpletable id="simpletable_delayresolution">
+        &lt;sthead>
+          &lt;stentry>Element name&lt;/stentry>
+          &lt;stentry>Specialized from&lt;/stentry>
+          &lt;stentry>Inherits everything from ancestor?&lt;/stentry>
+          &lt;stentry>Block/Inline (presentation)&lt;/stentry>
+          &lt;stentry>Block/Inline (translation)&lt;/stentry>
+          &lt;stentry>Translatable content?&lt;/stentry>
+          &lt;stentry>Translatable attributes?&lt;/stentry>
+        &lt;/sthead>
+        &lt;strow>
+          &lt;stentry>&lt;xmlelement>anchorid&lt;/xmlelement>&lt;/stentry>
+          &lt;stentry>&lt;xmlelement>keyword&lt;/xmlelement>&lt;/stentry>
+          &lt;stentry>&lt;b>no&lt;/b>&lt;/stentry>
+          &lt;stentry>N/A (metadata)&lt;/stentry>
+          &lt;stentry>&lt;b>n/a&lt;/b>&lt;/stentry>
+          &lt;stentry>&lt;b>no&lt;/b>&lt;/stentry>
+          &lt;stentry/>
+        &lt;/strow>
+        &lt;strow>
+          &lt;stentry>&lt;xmlelement>anchorkey&lt;/xmlelement>&lt;/stentry>
+          &lt;stentry>&lt;xmlelement>keyword&lt;/xmlelement>&lt;/stentry>
+          &lt;stentry>&lt;b>no&lt;/b>&lt;/stentry>
+          &lt;stentry>N/A (metadata)&lt;/stentry>
+          &lt;stentry>&lt;b>n/a&lt;/b>&lt;/stentry>
+          &lt;stentry>&lt;b>no&lt;/b>&lt;/stentry>
+          &lt;stentry/>
+        &lt;/strow>
+        &lt;strow>
+          &lt;stentry>&lt;xmlelement>exportanchors&lt;/xmlelement>&lt;/stentry>
+          &lt;stentry>&lt;xmlelement>keywords&lt;/xmlelement>&lt;/stentry>
+          &lt;stentry>&lt;b>no&lt;/b>&lt;/stentry>
+          &lt;stentry>N/A (metadata)&lt;/stentry>
+          &lt;stentry>&lt;b>n/a&lt;/b>&lt;/stentry>
+          &lt;stentry>&lt;b>no&lt;/b>&lt;/stentry>
+          &lt;stentry/>
+        &lt;/strow>
+      &lt;/simpletable>
+    &lt;/section></codeblock></dd>
+          </dlentry>
+        </dl>
+        <p id="p_qxd_qrr_c2b"> &lt;/section></p>
+      </section>
+<section>
+<title>Migration plans for backwards incompatibilities</title>
+<p>The DITA TC will not explicitly support migration or provide a mechanism to retain backwards
+          compatibility. DITA 2.0 adopters who use this feature can integrate the DITA 1.3 delayed
+          conref domain; or support this feature in some other way.</p>
+</section>
+    </body>
+  </topic>
+</dita>

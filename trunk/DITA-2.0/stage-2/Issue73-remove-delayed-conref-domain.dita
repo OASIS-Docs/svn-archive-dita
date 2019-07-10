@@ -1,0 +1,130 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE reference PUBLIC "-//OASIS//DTD DITA Reference//EN"
+ "reference.dtd">
+<reference id="IssueNumber00" xml:lang="en-us">
+<title>Stage 2: #73 Remove delayed conref domain</title>
+<shortdesc>Given the complexity of this feature, lack of implementation support, and lack of
+    evidence that it is actually used by DITA adopters, the TC should remove this feature from DITA
+    2.0.</shortdesc>
+<refbody>
+<section><title>Date and version information</title>
+   <ul id="ul_npj_qfm_pcb">
+    <li>Champion: Alan Houser</li>
+        <li>Stage 2 proposal revised 12 February 2018 by Alan Houser (current version)</li>
+        <li>Stage 2 proposal completed 6 February 2018 by Alan Houser: <xref
+            href="https://www.oasis-open.org/apps/org/workgroup/dita/download.php/62461/delayed_conref.html"
+            format="html" scope="external"/></li>
+        <li>Stage 1: Proposed by Robert Anderson on 5 September 2017: <xref
+            href="https://github.com/oasis-tcs/dita/issues/73" format="html" scope="external"/></li>
+    <li>E-mail discussion: <xref
+            href="https://lists.oasis-open.org/archives/dita/201708/msg00056.html" format="html"
+            scope="external"/></li>
+   </ul></section>
+<section><title>Original requirement or use case</title><p>As this is a proposal to remove a feature from DITA 2.0 there is no original use case. Proposal
+        is based on the complexity of the feature, lack of implementation support, and lack of
+        evidence that the feature is used.</p>
+      <p id="p_cbz_tgx_tcb">DITA 1.3 specification: <xref
+          href="http://docs.oasis-open.org/dita/dita/v1.3/errata01/os/complete/part3-all-inclusive/langRef/containers/delayconref-d.html#delayconref"
+          format="html" scope="external"/></p></section>
+<section>
+      <title>Use cases</title>
+      <p id="p_x43_g2l_vcb">Reduce complexity of DITA 2.0 specification; reduce complexity for
+        implementors.</p>
+    </section>
+<section rev="2.0">
+<title>New terminology</title>
+<p>Not applicable</p>
+</section>
+  <section>
+   <title>Proposed solution</title>
+   <p>Removing this feature would require:<ul id="ul_cqv_wfm_pcb">
+     <li>Remove delayedResolution domain content from DITA 2.0 specification.</li>
+     <li>Remove delayedResolution domain, and references to the domain, from DITA 2.0 grammar
+            files.</li>
+    </ul></p>
+  </section>
+<section><title>Benefits</title><p id="p_k1h_ngm_pcb">The expected benefits of this proposal are:<ul id="ul_eyx_ggm_pcb">
+     <li>Some simplification of the DITA 2.0 specification.</li>
+     <li>Simplification for implementers of DITA processing tools and applications.</li>
+    </ul></p>
+   <p id="p_l1h_ngm_pcb">While there has not been a formal audit of usage of this feature, TC-member
+        perception is that few adopters use this feature.</p>
+   <p id="p_ann_sgm_pcb">Current DITA adopters who do use this feature, if any, would presumably
+        need to replace it with some other mechanism before migrating to DITA 2.0.</p></section>
+<section><title>Technical requirements</title>
+   <note type="important">This section must be complete in order for the proposal to be
+    approved.</note><p>Provide a detailed description of how the solution will work. Be sure to include the following details:<dl>
+<dlentry rev="2.0">
+<dt>Removing elements or attributes</dt>
+<dd>
+<dl>
+<dlentry>
+<dt>Removing a domain entirely, or from select document types</dt>
+<dd>"delayResolutionDomain.ent" and "delayResolutionDomain.mod" are to be removed. The domain is
+                    included in the basemap DTD shell, and is available in all map types.</dd>
+</dlentry>
+<dlentry>
+<dt>Removing an element</dt>
+<dd>All elements are defined in "delayResolutionDomain.mod":</dd>
+                  <dd>anchorid</dd>
+                  <dd>anchorkey</dd>
+                  <dd>exportanchors</dd>
+</dlentry>
+</dl>
+</dd>
+</dlentry>
+     <dlentry>
+      <dt>Processing impact</dt>
+      <dd>
+              <p id="p_pcm_2dx_tcb">Removing this feature should yield zero processing side-effects
+                for processors that do not use this feature. Maintainers of processors that have
+                implemented this feature may choose to remove support, support the feature as a DITA
+                domain specialization, or migrate support to some other markup.</p>
+      </dd>
+     </dlentry>
+    </dl><dl>
+     <dlentry>
+      <dt>Overall usability</dt>
+      <dd>Near-zero impact to current DITA users who are not using this feature. Small reduction in
+              the content of the specification.</dd>
+     </dlentry>
+    </dl></p></section>
+<section rev="2.0">
+<title>Backwards compatibility</title>
+   <p id="p_ayk_zgm_pcb">This feature was introduced with DITA 1.2. The feature is bound to the
+        delayed conref resolution domain. Removing this feature will break backwards compatibility
+          <i>for users of the domain</i>. </p>
+      <p id="p_g5t_jfl_vcb">Any current users of this domain could add this domain to their DITA 2.0
+        shells; if their tools continue to support the markup then the feature will continue to
+        work.</p>
+</section>
+<section rev="2.0">
+      <title>Migration plan</title>
+      <p id="p_rtf_5fx_tcb">Current users of this feature could add the domain to ther DITA 2.0
+        shells or implement the feature in some other way.</p>
+    </section>
+  <section>
+   <title>Costs</title>
+      <ul id="ul_y3b_fhx_tcb">
+        <li>Costs to editors of the DITA grammar files: Removing this feature would require removing
+          references to the delayedConrefResolution domain from the three DITA schema expressions
+          (RNG, DTD, and W3C Schema) and supporting catalog files. Estimated total effort: one
+          hour.</li>
+        <li>Costs to editors of the DITA specification: Removing this feature would require removing
+          references to the delayedConrefResolution domain and component elements (exportanchors,
+          anchorid, anchorkey) from specification map files, and removal of references to the three
+          delayed conref resolution elements where mentioned in the specification content (example:
+          Element-by-element recommendations for translators). Estimated total effort: one
+          hour.</li>
+        <li>Costs to tools vendors: Zero. DITA-OT/Eclipse is the only known publishing toolchain
+          that supports this feature. No known commercial tools support this feature.</li>
+        <li>Costs to DITA community-at-large: Zero cost. Very minor possible positive benefit
+          (admitedly negligible) with respect to simplifying the DITA Specification.</li>
+        <li>Migration costs:  Current users of this feature (if any) will need to update their DITA
+          2.0 shells to include the domain or identify/implement an alternate solution.</li>
+      </ul>
+  </section>
+<section><title>Examples</title>Not applicable.</section>
+</refbody>
+</reference><?Pub Caret -3?>
+<?Pub *0000003625?>
