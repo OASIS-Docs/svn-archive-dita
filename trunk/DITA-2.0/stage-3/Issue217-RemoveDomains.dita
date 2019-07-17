@@ -1,0 +1,283 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE dita PUBLIC "-//OASIS//DTD DITA Composite//EN" "ditabase.dtd">
+<dita>
+  <topic id="IssueNumber217">
+<title>Stage two: #217 Remove <xmlatt>domains</xmlatt> attribute</title>
+<shortdesc>Remove the domains attribute, and the tokens used for the domains attribute; for
+specialized attributes, replace the existing parenthetical syntax with a simpler token
+syntax..</shortdesc>
+<body>
+<section>
+<title>Champion</title>
+<p>Provide information about the champion. If the proposal is submitted by a subcommittee, include
+the name of the point person. He or she should have prepared this proposal and thoroughly understand
+all of the content. The point person must be present at the TC calls when this proposal is
+discussed.</p>
+</section>
+<section>
+<title>Tracking information</title>
+<simpletable frame="all" relcolwidth="1.0* 1.0* 1.0*">
+<sthead>
+<stentry>Event</stentry>
+<stentry>Date</stentry>
+<stentry>Links</stentry>
+</sthead>
+<strow>
+<stentry>Stage 1 proposal accepted</stentry>
+<stentry>14 May 2019</stentry>
+<stentry><xref href="https://lists.oasis-open.org/archives/dita/201905/msg00043.html" format="html"
+scope="external"/></stentry>
+</strow>
+<strow>
+<stentry>Stage 2 proposal submitted</stentry>
+<stentry>14 June 2019</stentry>
+<stentry><xref href="https://lists.oasis-open.org/archives/dita/201906/msg00057.html" format="html"
+scope="external">PDF</xref>, <xref
+href="https://tools.oasis-open.org/version-control/browse/wsvn/dita/trunk/DITA-2.0/stage-2/Issue217-RemoveDomains.dita"
+scope="external">DITA</xref></stentry>
+</strow>
+<strow>
+<stentry>Stage 2 proposal discussed</stentry>
+<stentry>18 June 2019</stentry>
+<stentry><xref href="https://lists.oasis-open.org/archives/dita/201906/msg00068.html" format="html"
+scope="external"/></stentry>
+</strow>
+<strow>
+<stentry>Stage 2 proposal approved</stentry>
+<stentry>2 July 2019</stentry>
+<stentry><xref href="https://lists.oasis-open.org/archives/dita/201907/msg00013.html" format="html"
+scope="external"/></stentry>
+</strow>
+<strow>
+<stentry>Stage 3 proposal submitted to reviewers</stentry>
+<stentry/>
+<stentry>Include names of reviewers</stentry>
+</strow>
+<strow>
+<stentry>Stage 3 proposal (this document) submitted to TC</stentry>
+<stentry/>
+<stentry/>
+</strow>
+</simpletable>
+</section>
+<section>
+<title>Approved technical requirements</title>
+<ol id="ol_dvv_vzx_5hb">
+<li>Remove the grammar file definition of <xmlatt>domains</xmlatt></li>
+<li>Remove definitions for tokens currently used in <xmlatt>domains</xmlatt></li>
+<li>Define a new attribute <xmlatt>specializations</xmlatt> on those elements that previously
+allowed <xmlatt>domains</xmlatt></li>
+<li>Define a new syntax for the attribute; currently it is defined only for attribute domains, using
+the syntax <codeph>@props/thing1</codeph> where "thing1" is an attribute specialization of
+<xmlatt>props</xmlatt>, <codeph>@props/thing1/thing2</codeph> where "thing2" is a further
+specialization of <xmlatt>thing1</xmlatt>, and so on.</li>
+<li>The attribute syntax will be used for all specializations of <xmlatt>props</xmlatt> and
+<xmlatt>base</xmlatt>.</li>
+</ol>
+</section>
+<section>
+<title>Dependencies or interrelated proposals</title>
+<p>N/A.</p>
+</section>
+<section>
+<title>Modified grammar files</title>
+<simpletable relcolwidth="1* 1*" id="simpletable_dfr_fkv_k3b">
+<sthead>
+<stentry><filepath>basemap.rng</filepath> (before)</stentry>
+<stentry><filepath>basemap.rng</filepath> (after)</stentry>
+</sthead>
+<strow>
+<stentry>
+<codeblock>&lt;a:documentation>DOMAINS ATTRIBUTE&lt;/a:documentation>
+    &lt;define name="domains-att">
+         &lt;optional>
+            &lt;attribute name="domains"
+                       a:defaultValue="
+                         (map ditavalref-d)
+                         (topic hazard-d)
+                         (topic hi-d)
+                         (topic indexing-d)
+                         (map mapgroup-d)
+                         (topic ut-d)
+                         a(props audience)
+                         a(props deliveryTarget)
+                         a(props platform)
+                         a(props product)
+                         a(props otherprops)"/>
+         &lt;/optional>
+      &lt;/define></codeblock>
+</stentry>
+<stentry>
+<codeblock>&lt;a:documentation>SPECIALIZATIONS ATTRIBUTE&lt;/a:documentation>
+    &lt;define name="specializations-att">
+         &lt;optional>
+            &lt;attribute name="specializations"
+                       a:defaultValue="
+                         @props/audience
+                         @props/deliveryTarget
+                         @props/platform
+                         @props/product
+                         @props/otherprops"/>
+         &lt;/optional>
+      &lt;/define></codeblock>
+</stentry>
+</strow>
+</simpletable>
+<simpletable relcolwidth="1* 1*" id="simpletable_lkc_1kv_k3b">
+<sthead>
+<stentry><filepath>basetopic.rng</filepath> (before)</stentry>
+<stentry><filepath>basetopic.rng</filepath> (after)</stentry>
+</sthead>
+<strow>
+<stentry>
+<codeblock>&lt;a:documentation>DOMAINS ATTRIBUTE&lt;/a:documentation>
+    &lt;define name="domains-att">
+      &lt;optional>
+        &lt;attribute name="domains"
+          a:defaultValue="(topic hazard-d)
+                          (topic hi-d)
+                          (topic indexing-d)
+                          (topic ut-d)
+                          a(props audience)
+                          a(props deliveryTarget)
+                          a(props platform)
+                          a(props product)
+                          a(props otherprops)"
+        />
+      &lt;/optional>
+    &lt;/define></codeblock>
+</stentry>
+<stentry>
+<codeblock>&lt;a:documentation>SPECIALIZATIONS ATTRIBUTE&lt;/a:documentation>
+    &lt;define name="specializations-att">
+         &lt;optional>
+            &lt;attribute name="specializations"
+                       a:defaultValue="
+                         @props/audience
+                         @props/deliveryTarget
+                         @props/platform
+                         @props/product
+                         @props/otherprops"/>
+         &lt;/optional>
+      &lt;/define></codeblock>
+</stentry>
+</strow>
+</simpletable>
+<simpletable relcolwidth="1* 1*" id="simpletable_q51_qkv_k3b">
+<sthead>
+<stentry>Audience, deliveryTarget, platform, product, and otherprops RNG modules (before)</stentry>
+<stentry>Audience, deliveryTarget, platform, product, and otherprops RNG modules (after)</stentry>
+</sthead>
+<strow>
+<stentry>Using this
+pattern:<codeblock>&lt;domainsContribution>a(props audience)&lt;/domainsContribution></codeblock></stentry>
+<stentry>Keep the XML syntax the same because this is for external tools (not part of the grammar),
+but change the token for the new
+syntax:<codeblock>&lt;domainsContribution>@props/audience&lt;/domainsContribution></codeblock></stentry>
+</strow>
+</simpletable>
+<simpletable relcolwidth="1* 1*" id="simpletable_g43_mjv_k3b">
+<sthead><stentry><filepath>topicMod.rng</filepath> and <filepath>mapMod.rng</filepath> (before)</stentry><stentry><filepath>topicMod.rng</filepath> and <filepath>mapMod.rng</filepath> (after)</stentry></sthead>
+<strow>
+<stentry>
+<codeblock>&lt;ref name="domains-att"/></codeblock>
+</stentry>
+<stentry>
+<codeblock>&lt;ref name="specializations-att"/></codeblock>
+</stentry>
+</strow>
+</simpletable>
+<simpletable relcolwidth="1* 1*" id="simpletable_sml_1lv_k3b">
+<sthead>
+<stentry>Each base element domain module (before)</stentry>
+<stentry>Each base element domain module (after)</stentry>
+</sthead>
+<strow>
+<stentry>Find this
+pattern:<codeblock>&lt;domainsContribution>(topic hazard-d)&lt;/domainsContribution></codeblock></stentry>
+<stentry>Remove the <xmlelement>domainsContribution</xmlelement></stentry>
+</strow>
+</simpletable>
+</section>
+<section>
+<title>Modified terminology</title>
+<p>N/A</p>
+</section>
+<section>
+<title>Modified specification documentation</title>
+<p>From <xref
+href="http://docs.oasis-open.org/dita/dita/v1.3/errata02/os/complete/part1-base/archSpec/base/dtd-coding-attribute-domains.html#attdomain"
+format="html" scope="external"> DTD: Coding requirements for attribute domain
+modules</xref>:<simpletable relcolwidth="1* 1*" id="simpletable_znt_nbw_k3b">
+<sthead>
+<stentry>Before</stentry>
+<stentry>After</stentry>
+</sthead>
+<strow>
+<stentry>The vocabulary modules that define attribute domains have additional coding
+requirements. The module must include a parameter entity for the new attribute, which can be
+referenced in document-type shells, as well as a text entity that specifies the contribution to
+the <xmlatt>domains</xmlatt> attribute for the attribute domain.</stentry>
+<stentry>The vocabulary modules that define attribute domains have additional coding
+requirements. The module must include a parameter entity for the new attribute, which can be
+referenced in document-type shells, as well as a text entity that specifies the contribution to
+the <xmlatt>specializations</xmlatt> attribute for the attribute domain.</stentry>
+</strow>
+<strow>
+<stentry>The text entity name is the attribute domain name, followed by the literal
+<codeph>-d-Att</codeph>. The value of the text entity is the <xmlatt>domains</xmlatt>
+attribute contribution for the module; see <i>domains attribute rules and syntax</i> for details on how to construct this
+value.</stentry>
+<stentry>The text entity name is the attribute domain name, followed by the literal
+<codeph>-d-Att</codeph>. The value of the text entity is the <xmlatt>specializations</xmlatt>
+attribute contribution for the module<line-through>; see <i>domains attribute rules and syntax</i> for details on how to construct this
+value</line-through>.</stentry></strow>
+</simpletable></p>
+<p>Provide a listing of new or modified topics. For existing topics, provide the location of the
+DITA 1.3 topic; for new topics, suggest where you think the topic should be located in the TOC.</p>
+<p>List the exact language suggested for the topics. For existing topics, you can use a table to
+compare the DITA 1.3 text and the proposed text for DITA 2.0. For new topics, use the templates
+nested within this topic. </p>
+</section>
+<section>
+<title>Migration plans for backwards incompatibilities</title>
+<p>If the stage 2 proposal includes any backwards incompatible changes, describe how those will be
+addressed, or describe the tools that can automate this change.</p>
+</section>
+</body>
+<concept id="concept_aqh_5zt_3h">
+<title>New architectural topic (not specifically for a new element)</title>
+<shortdesc/>
+<conbody/>
+</concept>
+<reference id="element-name" xml:lang="en-us">
+<title>Element reference topic: <xmlelement>element-name</xmlelement></title>
+<shortdesc/>
+<prolog>
+<metadata>
+<keywords/>
+</metadata>
+</prolog>
+<refbody>
+<section id="usage-information">
+<title>Usage information</title>
+</section>
+<section id="rendering-expectations">
+<title>Rendering expectations</title>
+</section>
+<section id="processing-expectations">
+<title>Processing expectations</title>
+</section>
+<section id="specialization-hierarchy">
+<title>Specialization hierarchy</title>
+</section>
+<section id="attributes">
+<title>Attributes</title>
+</section>
+<example id="example" otherprops="examples">
+<title>Example</title>
+</example>
+</refbody>
+</reference>
+</topic>
+</dita>
