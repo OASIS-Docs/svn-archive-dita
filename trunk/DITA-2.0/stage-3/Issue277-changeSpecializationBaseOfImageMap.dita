@@ -1,0 +1,307 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE dita PUBLIC "-//OASIS//DTD DITA Composite//EN" "ditabase.dtd">
+<dita>
+  <topic id="topic_aqh_5zt_3h">
+    <title>Stage 3 proposal: #277 Change specialization base for
+      <xmlelement>imagemap</xmlelement></title>
+    <shortdesc>Change the specialization base for <xmlelement>imagemap</xmlelement> to enable image
+      maps to be treated as images.</shortdesc>
+    <body>
+      <section>
+        <title>Champion</title>
+        <p>Kristen James Eberlein, Eberlein Consulting LLC</p>
+      </section>
+      <section>
+        <title>Tracking information</title>
+        <simpletable frame="all" relcolwidth="1.0* 1.0* 1.0*">
+          <sthead>
+            <stentry>Event</stentry>
+            <stentry>Date</stentry>
+            <stentry>Links</stentry>
+          </sthead>
+          <strow>
+            <stentry>Stage 1 proposal accepted</stentry>
+            <stentry>16 July 2019</stentry>
+            <stentry><xref href="https://lists.oasis-open.org/archives/dita/201907/msg00061.html"
+                format="html" scope="external">16 July 2019</xref></stentry>
+          </strow>
+          <strow>
+            <stentry>Stage 2 proposal submitted</stentry>
+            <stentry>17 July 2019</stentry>
+            <stentry>
+              <sl>
+                <sli>DITA</sli>
+                <sli>PDF</sli>
+              </sl>
+            </stentry>
+          </strow>
+          <strow>
+            <stentry>Stage 2 proposal discussed</stentry>
+            <stentry/>
+            <stentry>Include link to meeting minutes</stentry>
+          </strow>
+          <strow>
+            <stentry>Stage 2 proposal approved</stentry>
+            <stentry/>
+            <stentry>Include link to meeting minutes</stentry>
+          </strow>
+          <strow>
+            <stentry>Stage 3 proposal submitted to reviewers</stentry>
+            <stentry/>
+            <stentry>Include names of reviewers</stentry>
+          </strow>
+          <strow>
+            <stentry>Stage 3 proposal (this document) submitted to TC</stentry>
+            <stentry/>
+            <stentry/>
+          </strow>
+        </simpletable>
+      </section>
+      <section>
+        <title>Approved technical requirements</title>
+        <p>Change the specialization base of <xmlelement>imagemap</xmlelement> and
+            <xmlelement>area</xmlelement> to <xmlelement>div</xmlelement></p>
+      </section>
+      <section>
+        <title>Dependencies or interrelated proposals</title>
+        <p>None</p>
+      </section>
+      <section>
+        <title>Modified grammar files</title>
+        <p>The following files must be modified:</p>
+        <dl>
+          <dlentry>
+            <dt>DTDs</dt>
+            <dd>
+              <ul>
+                <li><filepath>basemap.dtd</filepath></li>
+                <li><filepath>basetopic.dtd</filepath></li>
+                <li><filepath>utilitiesDomain.ent</filepath></li>
+                <li><filepath>utilitiesDomain.mod</filepath></li>
+              </ul>
+            </dd>
+          </dlentry>
+          <dlentry>
+            <dt>RNG</dt>
+            <dd><filepath>utilitiesDomain.rng</filepath></dd>
+          </dlentry>
+        </dl>
+        <p>In the content below, the following conventions are used:</p>
+        <ul>
+          <li>Bold is used to indicate code to be added, for example, <b>addition</b>.</li>
+          <li>Line-through is used to indicate code to be removed, for example,
+              <line-through>removal</line-through>.</li>
+          <li>Ellipses (…) indicate where code is snipped for brevity.</li>
+        </ul>
+        <fig>
+          <title>Changes to <filepath>basemap.dtd</filepath></title>
+          <codeblock>...
+&lt;!-- ============================================================= -->
+&lt;!--                    DOMAIN EXTENSIONS                          -->
+&lt;!-- ============================================================= -->
+&lt;!--                    One for each extended base element, with
+                        the name of the domain(s) in which the
+                        extension was declared                     -->
+
+&lt;!ENTITY % topicref     "topicref |
+                         %mapgroup-d-topicref; |
+                         %ditavalref-d-topicref;
+                        ">
+&lt;!ENTITY % keywords     "keywords |
+                         %delay-d-keywords;
+                        ">
+&lt;!ENTITY % index-base   "index-base |
+                         %indexing-d-index-base;
+                        ">
+&lt;!ENTITY % note         "note |
+                         %hazard-d-note;
+                        ">
+&lt;!ENTITY % ph           "ph |
+                         %hi-d-ph;
+                        "><line-through>
+&lt;!ENTITY % fig          "fig |
+                         %ut-d-fig;
+                        "></line-through>
+&lt;!ENTITY % data         "data |
+                         %ut-d-data;
+                        "><b>
+&lt;!ENTITY % div          "div |
+                         %ut-d-div;
+                        "></b>
+...</codeblock>
+        </fig>
+        <fig>
+          <title>Changes to <filepath>basetopic.dtd</filepath></title>
+          <codeblock>...
+&lt;!-- ============================================================= -->
+&lt;!--                    DOMAIN EXTENSIONS                          -->
+&lt;!-- ============================================================= -->
+&lt;!--                    One for each extended base element, with
+                        the name of the domain(s) in which the
+                        extension was declared                     -->
+
+&lt;!ENTITY % index-base   "index-base |
+                         %indexing-d-index-base;
+                        ">
+&lt;!ENTITY % note         "note |
+                         %hazard-d-note;
+                        ">
+&lt;!ENTITY % ph           "ph |
+                         %hi-d-ph;
+                        "><line-through>
+&lt;!ENTITY % fig          "fig |
+                         %ut-d-fig;
+                        "></line-through>
+&lt;!ENTITY % data         "data |
+                         %ut-d-data;
+                        "><b>
+&lt;!ENTITY % div          "div |
+                         %ut-d-div;
+                        "></b>
+...</codeblock>
+        </fig>
+        <fig>
+          <title>Changes to <filepath>utilitiesDomain.ent</filepath></title>
+          <codeblock>...&lt;!-- ============================================================= -->
+&lt;!--                    ELEMENT EXTENSION ENTITY DECLARATIONS      -->
+&lt;!-- ============================================================= -->
+<line-through>
+&lt;!ENTITY % ut-d-fig
+  "imagemap"
+></line-through><b>
+&lt;!ENTITY % ut-d-div
+  "imagemap"
+></b>
+&lt;!ENTITY % ut-d-data
+  "sort-as"
+>
+...</codeblock>
+        </fig>
+        <fig>
+          <title>Changes to <filepath>utilitiesDomain.mod</filepath></title>
+          <codeblock>...
+&lt;!-- ============================================================= -->
+&lt;!--             SPECIALIZATION ATTRIBUTE DECLARATIONS             -->
+&lt;!-- ============================================================= -->
+  <line-through>
+&lt;!ATTLIST  imagemap     %global-atts;  class CDATA "+ topic/fig ut-d/imagemap "></line-through>
+<b>&lt;!ATTLIST  imagemap     %global-atts;  class CDATA "+ topic/div ut-d/imagemap "></b>
+<line-through>&lt;!ATTLIST  area         %global-atts;  class CDATA "+ topic/figgroup ut-d/area "></line-through><b>
+&lt;!ATTLIST  area         %global-atts;  class CDATA "+ topic/div ut-d/area "></b>
+&lt;!ATTLIST  shape        %global-atts;  class CDATA "+ topic/keyword ut-d/shape ">
+&lt;!ATTLIST  coords       %global-atts;  class CDATA "+ topic/ph ut-d/coords ">
+&lt;!ATTLIST  sort-as      %global-atts;  class CDATA "+ topic/data ut-d/sort-as ">
+
+&lt;!-- ================== End of DITA Utilities Domain ==================== --></codeblock>
+        </fig>
+        <fig>
+          <title>Changes to <filepath>utiltiesDomain.rng</filepath></title>
+          <codeblock>...
+  &lt;div>
+    &lt;a:documentation>Define domain extension patterns&lt;/a:documentation><line-through>
+    &lt;define name="ut-d-fig">
+      &lt;ref name="imagemap.element"/>
+    &lt;/define>
+    &lt;define name="fig" combine="choice">
+      &lt;ref name="ut-d-fig"/>
+    &lt;/define></line-through><b>
+    &lt;define name="ut-d-div">
+      &lt;ref name="imagemap.element"/>
+    &lt;/define>
+    &lt;define name="div" combine="choice">
+      &lt;ref name="ut-d-div"/>
+    &lt;/define></b>
+    &lt;define name="ut-d-data">
+      &lt;ref name="sort-as.element"/>
+    &lt;/define>
+    &lt;define combine="choice" name="data">
+      &lt;ref name="ut-d-data"/>
+    &lt;/define>
+  &lt;/div>
+...
+  &lt;div>
+    &lt;a:documentation>SPECIALIZATION ATTRIBUTE DECLARATIONS&lt;/a:documentation>
+
+    &lt;define combine="interleave" name="imagemap.attlist">
+      &lt;ref name="global-atts"/>
+      &lt;optional>
+        <line-through>&lt;attribute a:defaultValue="+ topic/fig ut-d/imagemap " name="class"/></line-through>
+        <b>&lt;attribute a:defaultValue="+ topic/div ut-d/imagemap " name="class"/></b>
+      &lt;/optional>
+    &lt;/define>
+    &lt;define combine="interleave" name="area.attlist">
+      &lt;ref name="global-atts"/>
+      &lt;optional>
+        <line-through>&lt;attribute a:defaultValue="+ topic/figgroup ut-d/area " name="class"/></line-through>
+        <b>&lt;attribute a:defaultValue="+ topic/div ut-d/area " name="class"/></b>
+      &lt;/optional>
+    &lt;/define>
+    &lt;define combine="interleave" name="shape.attlist">
+      &lt;ref name="global-atts"/>
+      &lt;optional>
+        &lt;attribute a:defaultValue="+ topic/keyword ut-d/shape " name="class"/>
+      &lt;/optional>
+    &lt;/define>
+    &lt;define combine="interleave" name="coords.attlist">
+      &lt;ref name="global-atts"/>
+      &lt;optional>
+        &lt;attribute a:defaultValue="+ topic/ph ut-d/coords " name="class"/>
+      &lt;/optional>
+    &lt;/define>
+    &lt;define combine="interleave" name="sort-as.attlist">
+      &lt;ref name="global-atts"/>
+      &lt;optional>
+        &lt;attribute a:defaultValue="+ topic/data ut-d/sort-as " name="class"/>
+      &lt;/optional>
+    &lt;/define>
+
+  &lt;/div>
+...</codeblock>
+        </fig>
+      </section>
+<section>
+<title>Modified terminology</title>
+<p>None</p>
+</section>
+      <section>
+        <title>Modified specification documentation</title>
+        <p>The following table lists the changes that need to be made to element reference
+          topics.</p>
+        <simpletable relcolwidth="1* 1* 1*">
+          <sthead>
+            <stentry>Topic</stentry>
+            <stentry>Current GitHub source</stentry>
+            <stentry>Post-accepted proposal DITA source</stentry>
+          </sthead>
+          <strow>
+            <stentry><xmlelement>area</xmlelement></stentry>
+            <stentry>
+              <p>The <xmlelement>area</xmlelement> element is specialized from
+                  <xmlelement>figgroup</xmlelement>. It in defined in the utilities-domain
+                module.</p>
+            </stentry>
+            <stentry>
+              <p>The <xmlelement>area</xmlelement> element is specialized from
+                  <xmlelement>div</xmlelement>. It is defined in the utilities-domain module.</p>
+            </stentry>
+          </strow>
+          <strow>
+            <stentry><xmlelement>imagemap</xmlelement></stentry>
+            <stentry>
+              <p>The <xmlelement>imagemap</xmlelement> element is specialized from
+                  <xmlelement>fig</xmlelement>. It in defined in the utilities-domain module.</p>
+            </stentry>
+            <stentry>
+              <p>The <xmlelement>imagemap</xmlelement> element is specialized from
+                  <xmlelement>div</xmlelement>. It is defined in the utilities-domain module.</p>
+            </stentry>
+          </strow>
+        </simpletable>
+      </section>
+<section>
+<title>Migration plans for backwards incompatibilities</title>
+        <p>See the "Migration plan" section of the stage two proposal.</p>
+</section>
+    </body>
+  </topic>
+</dita>
