@@ -62,8 +62,16 @@
           </strow>
           <strow>
             <stentry>Stage 3 proposal (this document) submitted to TC</stentry>
-            <stentry/>
-            <stentry/>
+            <stentry>18 July 2019</stentry>
+            <stentry>
+              <sl>
+                <sli><xref
+                    href="http://tools.oasis-open.org/version-control/browse/wsvn/dita/trunk/DITA-2.0/stage-3/Issue253-indexing-changes.dita"
+                    format="xml" scope="external">DITA</xref></sli>
+                <sli><xref href="https://lists.oasis-open.org/archives/dita/201907/msg00073.html"
+                    format="html" scope="external">PDF</xref></sli>
+              </sl>
+            </stentry>
           </strow>
         </simpletable>
       </section>
@@ -456,6 +464,7 @@
       &lt;/define>
       &lt;define name="index-see-also.element">
         &lt;element name="index-see-also" dita:longName="Index See Also">
+          &lt;a:documentation>An &amp;lt;index-see-also> element ... &lt;/a:documentation>
           &lt;ref name="index-see-also.attlist"/>
           &lt;ref name="index-see-also.content"/>
         &lt;/element>
@@ -632,6 +641,13 @@
           sorted under the letter D rather than the left angle bracket (&lt;). An author might want
           to include such an entry under both the punctuation heading and the letter D, in which
           case there can be two index entry directives differentiated only by the sort order. </p>
+        <draft-comment author="Kristen J Eberlein" time="18 July 2019"><p>Comment from Dawn Stevens
+            during the stage three review of proposal #253, "Indexing changes":</p><q>So .. an
+            author might want to sort &lt;data> under both D and &lt;. If that was the case, they
+            would need two separate indexterm elements, each with its own &lt;sort-as>?</q><p>I
+            think we need to clarify the above paragraph, but I think it will be better done as part
+            of a targeted review of all spec content about indexing, rather than as part of the
+            review for this proposal.</p></draft-comment>
         <p>Certain languages have special sort order needs. For example, Japanese index entries
           might be written partially or wholly in kanji, but need to be sorted in phonetic order
           according to its hiragana/katakana rendition. There is no reliable automated way to map
@@ -703,13 +719,13 @@
     </concept>
     <reference xml:lang="en-us" id="sort-as">
       <title><xmlelement>sort-as</xmlelement></title>
-      <shortdesc>For elements that are sorted, the <xmlelement>sort-as element</xmlelement> provides
+      <shortdesc>For elements that are sorted, the <xmlelement>sort-as</xmlelement> element provides
         text that is combined with the base sort phrase to construct the effective sort phrase. The
-        text can be specified in the content of the <xmlelement>sort-as element</xmlelement> or in
-        the value attribute on the <xmlelement>sort-as element</xmlelement> element. The
-          <xmlelement>sort-as element</xmlelement> element <u>also</u> is useful for elements where
-        the base sort phrase is inadequate or non-existent, for example, a glossary <u>or index</u>
-        entry for a Japanese Kanji phrase.</shortdesc>
+        text can be specified in the content of the <xmlelement>sort-as</xmlelement> element or in
+        the value attribute on the <xmlelement>sort-as</xmlelement> element. The <xmlelement>sort-as
+          element</xmlelement> element <u>also</u> is useful for elements where the base sort phrase
+        is inadequate or non-existent, for example, a glossary <u>or index</u> entry for a Japanese
+        Kanji phrase.</shortdesc>
       <prolog>
         <metadata>
           <keywords>
@@ -729,7 +745,7 @@
             and would otherwise also act as a navigation link, the link aspect of the
               <xmlatt>keyref</xmlatt> attribute is ignored.</p>
           <p>Some elements in the base DITA vocabulary are natural candidates for sorting, including
-            topics, definition list entries, <u>index entries,</u>and rows in tables and simple
+            topics, definition list entries, <u>index entries, </u>and rows in tables and simple
             tables. Authors are likely to include <xmlelement>sort-as</xmlelement> elements in the
             following locations:</p>
           <ul>
@@ -738,16 +754,20 @@
                 <xmlelement>navtitle</xmlelement> when the different forms of title need different
               effective sort phrases. If the effective sort phrase is common to all the titles for a
               topic, the <xmlelement>sort-as</xmlelement> element can be included as a direct child
-              of the topic prolog anywhere <xmlelement>data</xmlelement> is allowed. </li>
+              of <line-through>the topic prolog anywhere <xmlelement>data</xmlelement> is
+                allowed</line-through>
+              <u>the <xmlelement>prolog</xmlelement> element in the topic</u>. </li>
             <li>For glossary entry topics, the <xmlelement>sort-as</xmlelement> element can be
-              included directly in <xmlelement>glossterm</xmlelement> or as a direct child of
-                <xmlelement>prolog</xmlelement>.</li>
+              included directly in <xmlelement>glossterm</xmlelement> or as a direct child of the
+                  <line-through><xmlelement>prolog</xmlelement></line-through>
+              <u><xmlelement>prolog</xmlelement> element</u>.</li>
             <li>For topic references, the <xmlelement>sort-as</xmlelement> element can be included
               directly in the <xmlelement>navtitle</xmlelement> or <xmlelement>title</xmlelement>
               element within <xmlelement>topicmeta</xmlelement> or as a child of
                 <xmlelement>topicmeta</xmlelement>.</li>
-            <li>For definition list items, include the <xmlelement>sort-as</xmlelement> element in
-              the <xmlelement>dt</xmlelement> element.</li>
+            <li>For definition list items, <line-through>include </line-through>the
+                <xmlelement>sort-as</xmlelement> element <u>can be included</u> in the
+                <xmlelement>dt</xmlelement> element.</li>
             <li><u>For index entries, the <xmlelement>sort-as</xmlelement> can be included as a
                 child of <xmlelement>indexterm</xmlelement>. In a multilevel index entry, the
                   <xmlelement>sort-as</xmlelement> element only affects the level in which it
@@ -809,8 +829,9 @@
         </section>
         <section id="attributes">
           <title>Attributes</title>
-          <p id="only-universal">The following attributes are available on this element: <xref
-              keyref="attributes-universal"/> and the attributes defined below.</p>
+          <p id="only-universal">The following attributes are available on this element: Universal
+            attribute group <xref keyref="attributes-universal"/> and the attributes defined
+            below.</p>
           <dl>
             <dlentry>
               <dt><xmlatt>name</xmlatt></dt>
