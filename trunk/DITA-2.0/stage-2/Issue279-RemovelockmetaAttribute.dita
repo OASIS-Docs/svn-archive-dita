@@ -1,131 +1,192 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE reference PUBLIC "-//OASIS//DTD DITA Reference//EN" "reference.dtd">
 <reference id="IssueNumber00" xml:lang="en-us">
-	<title>Stage 2 proposal: Feature #279 Remove lockmeta attribute</title>
-	<shortdesc>The lockmeta attribute will be removed from the topicmeta element.</shortdesc>
-	<refbody>
-		<section><title>Date and version information</title><p> <dl>
-			<dlentry>
-				<dt>Date that this feature proposal was completed</dt>
-				<dd>TBD</dd>
-			</dlentry>
-			<dlentry>
-				<dt>Champion of the proposal</dt>
-				<dd>Bill Burns</dd>
-			</dlentry>
-			<dlentry>
-				<dt>Links to any previous versions of the proposal</dt>
-				<dd>N/A</dd>
-			</dlentry>
-			<dlentry>
-				<dt>Links to minutes where this proposal was discussed at stage 1 and moved to stage 2</dt>
-				<dd><xref href="https://wiki.oasis-open.org/dita/Agenda-16-July-2019" format="html" scope="external"/></dd>
-			</dlentry>
-			<dlentry>
-				<dt>Reviewers for Stage 2 proposal</dt>
-				<dd>TBD</dd>
-			</dlentry>
-			<dlentry>
-				<dt>Links to e-mail discussion that resulted in new versions of the proposal</dt>
-				<dd>N/A</dd>
-			</dlentry>
-			<dlentry>
-				<dt>Link to the GitHub issue</dt>
-				<dd><xref href="https://github.com/oasis-tcs/dita/issues/278" format="html" scope="external"/></dd>
-			</dlentry>
-			</dl> </p></section>
-		<section> <title>Original requirement or use case</title> <p>The @lockmeta attribute is ambiguous and poorly defined. While it was present in the DITA 1.0 DTDs, it was not defined in the spec. An ambiguous definition was added in the DITA 1.1 timeframe. Rather than work to define an attribute that we do not see the need for, the DITA TC recommends that it be removed.</p> </section>
-		<section id="section_w2j_lfv_k3b"> <title>Modified grammar files</title> <p>The following files must be modified:</p> <dl>
-			<dlentry>
-				<dt>DTDs</dt>
-				<dd>map.mod</dd>
-				<dd>bookmap.mod</dd>
-			</dlentry>
-			<dlentry>
-				<dt>RNGs</dt>
-				<dd>mapMod.rng</dd>
-				<dd>bookmapMod.rng (appears to be missing already)</dd>
-			</dlentry>
-			</dl> </section>
-		<section><title>Use cases</title><p>N/A</p></section>
-		<section rev="2.0"> <title>New terminology</title> <p>N/A</p> </section>
-		<section><title>Benefits</title><p> <dl>
-			<dlentry>
-				<dt>Who will benefit from this feature?</dt>
-				<dd>Users who are unsure about what metadata will be applied for a particular topic. The ambiguity of the specification leaves the question open about how the lockmeta impacts metadata assignment.</dd>
-			</dlentry>
-			<dlentry>
-				<dt>What is the expected benefit?</dt>
-				<dd>Removing the attribute will eliminate ambiguity. Assumption is that metadata in the map will supplement or override what is in the referenced topic.</dd>
-			</dlentry>
-			<dlentry>
-				<dt>How much of a positive impact is expected for the users who will make use of the feature?</dt>
-				<dd>Minor</dd>
-			</dlentry>
-			</dl> </p></section>
-		<section><title>Technical requirements</title><p> <dl>
-			<dlentry rev="2.0">
-				<dt>Removing elements or attributes</dt>
-				<dd> <dl>
-					<dlentry>
-						<dt>Removing an attribute</dt>
-						<dd> <ul>
-							<li>@lockmeta would be removed from &lt;topicmeta>.</li>
-							<li>&lt;bookmeta> in the bookmap specialization would also be impacted.</li>
-							</ul> </dd>
-					</dlentry>
-					</dl> </dd>
-			</dlentry>
-			</dl> </p></section>
-		<section rev="2.0"> <title>Backwards compatibility</title> <p>DITA 2.0 is the first DITA release that is open to changes affecting backwards compatibility. To help highlight any impact, does this proposal involve any of the following?</p> <dl>
-			<dlentry>
-				<dt>Was this change previously announced in an earlier version of DITA?</dt>
-				<dd>No</dd>
-			</dlentry>
-			<dlentry>
-				<dt>Removing or renaming an attribute that was shipped in DITA 1.3?</dt>
-				<dd>Yes.</dd>
-			</dlentry>
-			</dl> </section>
-		<section rev="2.0"> <title>Migration plan</title> <p>If the answer to any question in the previous section is "yes":</p> <dl>
-			<dlentry>
-				<dt>Might any existing documents need to be migrated?</dt>
-				<dd>Yes. This attribute would need to be removed from any maps on which it is set.</dd>
-			</dlentry>
-			<dlentry>
-				<dt>Might any existing processors or implementations need to change their expectations?</dt>
-				<dd>Possibly but doubtful because the processing expectations were never clear from the start.</dd>
-			</dlentry>
-			<dlentry>
-				<dt>Might any existing specialization or constraint modules need to be migrated?</dt>
-				<dd>Possibly, if a specialization lists this attribute.</dd>
-			</dlentry>
-			</dl> </section>
-		<section> <title>Costs</title> <dl>
-			<dlentry>
-				<dt>Maintainers of the grammar files</dt>
-				<dd>Minimal</dd>
-			</dlentry>
-			<dlentry>
-				<dt>Editors of the DITA specification</dt>
-				<dd> <ul>
-					<li>No new topics would be required.</li>
-					<li>One topic would need to be edited.</li>
-					<li>No changes would be required for the information architecture of the DITA specification.</li>
-					<li rev="2.0">No new terminology is necessary.</li>
-					</ul> </dd>
-			</dlentry>
-			<dlentry>
-				<dt>Vendors of tools</dt>
-				<dd>XML editors, component content management systems, processors, etc.</dd>
-			</dlentry>
-			<dlentry>
-				<dt>DITA community-at-large</dt>
-				<dd>
-						<p>This change should appear to reduce the complexity of DITA.</p> </dd>
-			</dlentry>
-			</dl> </section>
-	</refbody>
+    <title>Stage 2 proposal: Feature #279 Remove lockmeta attribute</title>
+    <shortdesc>The <xmlatt>lockmeta</xmlatt> attribute will be removed from the <xmlelement>topicmeta</xmlelement> and <xmlelement>bookmeta</xmlelement> elements.</shortdesc>
+    <prolog>
+        <critdates>
+            <!--scott.hudson-->
+            <revised modified="9. Aug. 2019"/>
+        </critdates>
+    </prolog>
+    <refbody>
+        <section>
+            <title>Date and version information</title>
+            <p>
+                <dl>
+                    <dlentry>
+                        <dt>Date that this feature proposal was completed</dt>
+                        <dd>TBD</dd>
+                    </dlentry>
+                    <dlentry>
+                        <dt>Champion of the proposal</dt>
+                        <dd>Bill Burns</dd>
+                    </dlentry>
+                    <dlentry>
+                        <dt>Links to any previous versions of the proposal</dt>
+                        <dd>N/A</dd>
+                    </dlentry>
+                    <dlentry>
+                        <dt>Links to minutes where this proposal was discussed at stage 1 and moved to stage 2</dt>
+                        <dd><xref href="https://wiki.oasis-open.org/dita/Agenda-16-July-2019" format="html" scope="external"/></dd>
+                    </dlentry>
+                    <dlentry>
+                        <dt>Reviewers for Stage 2 proposal</dt>
+                        <dd>TBD</dd>
+                    </dlentry>
+                    <dlentry>
+                        <dt>Links to e-mail discussion that resulted in new versions of the proposal</dt>
+                        <dd>N/A</dd>
+                    </dlentry>
+                    <dlentry>
+                        <dt>Link to the GitHub issue</dt>
+                        <dd><xref href="https://github.com/oasis-tcs/dita/issues/278" format="html" scope="external"/></dd>
+                    </dlentry>
+                </dl>
+            </p>
+        </section>
+        <section>
+            <title>Original requirement or use case</title>
+            <p>The <xmlatt>lockmeta</xmlatt> attribute is ambiguous and poorly defined. While it was present in the DITA 1.0 DTDs, it was not defined in the spec. An ambiguous definition was added in the DITA 1.1 timeframe. Rather than work to define an attribute that we do not see the need for, the DITA TC recommends that it be removed.</p>
+        </section>
+        <section id="section_w2j_lfv_k3b">
+            <title>Modified grammar files</title>
+            <p>The following files must be modified:</p>
+            <dl>
+                <dlentry>
+                    <dt>DTDs</dt>
+                    <dd>map.mod</dd>
+                    <dd>bookmap.mod</dd>
+                </dlentry>
+                <dlentry>
+                    <dt>RNGs</dt>
+                    <dd>mapMod.rng</dd>
+                    <dd>bookmapMod.rng (appears to be missing already)</dd>
+                </dlentry>
+            </dl>
+        </section>
+        <section>
+            <title>Use cases</title>
+            <p>N/A</p>
+        </section>
+        <section rev="2.0">
+            <title>New terminology</title>
+            <p>N/A</p>
+        </section>
+        <section>
+            <title>Benefits</title>
+            <p>
+                <dl>
+                    <dlentry>
+                        <dt>Who will benefit from this feature?</dt>
+                        <dd>Users who are unsure about what metadata will be applied for a particular topic. The ambiguity of the specification leaves the question open about how  <xmlatt>lockmeta</xmlatt> impacts metadata assignment.</dd>
+                    </dlentry>
+                    <dlentry>
+                        <dt>What is the expected benefit?</dt>
+                        <dd>Removing the attribute eliminates ambiguity. The assumption is that metadata in the map <?oxy_insert_start author="bburns" timestamp="20190812T112957-0600"?>overrides when only one metadata element or value is allowed but
+                            s<?oxy_insert_end?><?oxy_comment_start author="dawnstevens" timestamp="20190809T103729-0600" comment="Does this need to be clearer? It will override when only one metadata element/value is allowed (as in &lt;permissions&gt;), but will supplement when more than one is allowed (as in &lt;category&gt;). To me this phrasing (which appears several times in the spec) is part of the confusion. Is it clearly stated anywhere when it supplements and when it overrides? " flag="done"?><?oxy_delete author="bburns" timestamp="20190812T113019-0600" content="will "?>supplement<?oxy_insert_start author="bburns" timestamp="20190812T113021-0600"?>s<?oxy_insert_end?><?oxy_comment_end?><?oxy_delete author="bburns" timestamp="20190812T113025-0600" content="or override "?>what is in the referenced topic<?oxy_delete author="bburns" timestamp="20190812T113040-0600" content="."?><?oxy_insert_start author="bburns" timestamp="20190812T113041-0600"?>when more than  one element or value
+                            is permitted.<?oxy_insert_end?></dd>
+                    </dlentry>
+                    <dlentry>
+                        <dt>How much of a positive impact is expected for the users who will make use of the feature?</dt>
+                        <dd>Minor</dd>
+                    </dlentry>
+                </dl>
+            </p>
+        </section>
+        <section>
+            <title>Technical requirements</title>
+            <p>
+                <dl>
+                    <dlentry rev="2.0">
+                        <dt>Removing elements or attributes</dt>
+                        <dd>
+                            <dl>
+                                <dlentry>
+                                    <dt>Removing an attribute</dt>
+                                    <dd>
+                                        <ul>
+                                            <?oxy_comment_start author="dawnstevens" timestamp="20190809T104203-0600" comment="can&apos;t we just make this one thing &lt;xmlatt&gt;lockmeta&lt;/xmlatt&gt; would be removed from 
+&lt;xmlelement&gt;topicmeta&lt;/xmlelement&gt; and &lt;xmlelement&gt;bookmeta&lt;/xmlelement&gt;. Or at least phrase the two bullets the same way.
+" flag="done"?>
+                                            <li><?oxy_comment_end?><xmlatt>lockmeta</xmlatt> would be removed from <xmlelement>topicmeta</xmlelement> and <xmlelement>bookmeta</xmlelement> elements.</li>
+                                        </ul>
+                                    </dd>
+                                </dlentry>
+                            </dl>
+                        </dd>
+                    </dlentry>
+                </dl>
+            </p>
+        </section>
+        <section rev="2.0">
+            <title>Backwards compatibility</title>
+            <p>DITA 2.0 is the first DITA release that is open to changes affecting backwards compatibility. To help highlight any impact, does this proposal involve any of the following?</p>
+            <dl>
+                <dlentry>
+                    <dt>Was this change previously announced in an earlier version of DITA?</dt>
+                    <dd>No</dd>
+                </dlentry>
+                <dlentry>
+                    <dt>Removing or renaming an attribute that was shipped in DITA 1.3?</dt>
+                    <dd>Yes.</dd>
+                </dlentry>
+            </dl>
+        </section>
+        <section rev="2.0">
+            <title>Migration plan</title>
+            <p>If the answer to any question in the previous section is "yes":</p>
+            <dl>
+                <dlentry>
+                    <dt>Might any existing documents need to be migrated?</dt>
+                    <dd>Yes. This attribute would need to be removed from any maps on which it is <?oxy_comment_start author="scott.hudson" timestamp="20190809T144918-0600" comment="This might also require a change to their processing pipelines, if the attribute is used. Then again, if the attribute isn&apos;t present, their processing should continue as normal!"?>set<?oxy_comment_end?>.<?oxy_insert_start author="bburns" timestamp="20190812T113218-0600"?> Authors or organizations would also need to rethink their metadata strategy to ensure that they don't override topic metadata values where doing so is not
+                        desired.<?oxy_insert_end?><?oxy_comment_start author="dawnstevens" timestamp="20190809T110644-0600" comment="It&apos;s more than just removing an attribute. Migration would require anyone using this attribute to rethink their metadata strategy because it must be assumed they were using it to prevent the default behavior. If they no longer have this way to do that, they have to rethink their strategy to ensure they dont override topic metadata values where they don&apos;t want to. "?></dd><?oxy_comment_end?>
+                </dlentry>
+                <dlentry>
+                    <dt>Might any existing processors or implementations need to change their expectations?</dt>
+                    <dd>Possibly but doubtful because the processing expectations were never clear from the start.<?oxy_insert_start author="bburns" timestamp="20190812T113410-0600"?> Since the attribute is simply going away, the only changes needed would be for processors that did not comply with the default processing anyway.<?oxy_insert_end?><?oxy_comment_start author="dawnstevens" timestamp="20190809T104351-0600" comment="Since the default behavior without @lockmeta is specified and will remain the same, processors shouldn&apos;t have to change their behavior. Since the attribute is simply going away, they would only need to change if they hadn&apos;t complied with the default in the first place. Or am I missing something?"?></dd><?oxy_comment_end?>
+                </dlentry>
+                <dlentry>
+                    <dt>Might any existing specialization or constraint modules need to be migrated?</dt>
+                    <dd>Possibly, if a specialization <?oxy_delete author="dawnstevens" timestamp="20190809T105336-0600" content="lists"?><?oxy_insert_start author="dawnstevens" timestamp="20190809T105336-0600"?>includes<?oxy_insert_end?> this attribute.</dd>
+                </dlentry>
+            </dl>
+        </section>
+        <section>
+            <title>Costs</title>
+            <dl>
+                <dlentry>
+                    <dt>Maintainers of the grammar files</dt>
+                    <dd>Minimal</dd>
+                </dlentry>
+                <dlentry>
+                    <dt>Editors of the DITA specification</dt>
+                    <dd><?oxy_insert_start author="dawnstevens" timestamp="20190809T110230-0600"?>Minimal:<?oxy_insert_end?><ul>
+                            <li>No new topics would be required.</li>
+                            <li><?oxy_delete author="bburns" timestamp="20190812T113502-0600" content="One"?><?oxy_insert_start author="bburns" timestamp="20190812T113502-0600"?>Three <?oxy_insert_end?><?oxy_delete author="bburns" timestamp="20190812T113505-0600" content=" "?>topic<?oxy_insert_start author="bburns" timestamp="20190812T113506-0600"?>s<?oxy_insert_end?> would need to be edited<?oxy_insert_start author="bburns" timestamp="20190812T113513-0600"?>: 2.2.4.3, 3.3.1.3, and 3.10.6.2.1.<?oxy_insert_end?><?oxy_delete author="bburns" timestamp="20190812T113515-0600" content="."?><?oxy_comment_start author="dawnstevens" timestamp="20190809T110015-0600" comment="At least three require editing:
+2.2.4.3
+3.3.1.3
+3.10.6.2.1"?></li><?oxy_comment_end?>
+                            <li>No changes would be required for the information architecture of the DITA specification.</li>
+                            <li rev="2.0">No new terminology is necessary.</li>
+                        </ul></dd>
+                </dlentry>
+                <dlentry>
+                    <dt>Vendors of tools</dt>
+                    <dd><?oxy_delete author="bburns" timestamp="20190812T113608-0600" content="XML editors, component content management systems, processors, etc."?><?oxy_insert_start author="bburns" timestamp="20190812T113608-0600"?>Any impact should be minimal.<?oxy_insert_end?></dd>
+                    <?oxy_comment_start author="scott.hudson" timestamp="20190809T144630-0600" comment="I agree with Dawn. Since it was not clearly defined, I doubt many tools based functionality on it. There is a possiblility, so it is probably safer to say &quot;any impact should be minimal&quot;"?>
+                </dlentry><?oxy_comment_end?>
+                <dlentry>
+                    <dt>DITA community-at-large</dt>
+                    <dd>
+                        <p><?oxy_delete author="bburns" timestamp="20190812T113704-0600" content="This change should appear to reduce the complexity of DITA."?><?oxy_insert_start author="bburns" timestamp="20190812T113704-0600"?>We expect any impact to be small as community use of this attribute is expected to be
+                            low.<?oxy_insert_end?><?oxy_comment_start author="dawnstevens" timestamp="20190809T110443-0600" comment="yes, but that&apos;s not really addressing cost. It is addressing benefit. Cost should be minimal as most of the community doesn&apos;t use. To remove if necessary would not require significant effort. However, as stated earlier if they relied on the behavior, they would need to rethink their metadata approach. We expect costs and impact to be small because we don&apos;t think many, if any, are actually using it."?><?oxy_comment_start author="scott.hudson" timestamp="20190809T144747-0600" comment="As a cost, minimal impact due to migration is expected, since community use of this attribute is also expected to be low." mid="8"?></p><?oxy_comment_end?><?oxy_comment_end mid="8"?>
+                    </dd>
+                </dlentry>
+            </dl>
+        </section>
+    </refbody>
 </reference>
 <?Pub Caret -3?>
 <?Pub *0000003625?>
+<?oxy_options track_changes="on"?>
