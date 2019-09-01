@@ -3,15 +3,16 @@
  "reference.dtd">
 <reference id="IssueNumber257" xml:lang="en-us">
  <title>DITA 2.0 proposed feature #257</title>
- <shortdesc>Provide a new element to semantically tag thingst you press on keyboards or other input
+ <shortdesc>Provide a new element to semantically tag things you press on keyboards or other input
   devices.</shortdesc>
  <refbody>
   <section>
    <title>Date and version information</title>
+   <draft-comment author="Zoe">Draft 2</draft-comment>
    <p>Include the following information:<dl>
      <dlentry>
       <dt>Date that this feature proposal was completed</dt>
-      <dd>June 19, 2019</dd>
+      <dd><!--June 19, 2019-->August 26, 2019</dd>
      </dlentry>
      <dlentry>
       <dt>Champion of the proposal</dt>
@@ -19,24 +20,28 @@
      </dlentry>
      <dlentry>
       <dt>Links to any previous versions of the proposal</dt>
-      <dd>tbd</dd>
+      <dd>Original email: <xref
+        href="https://lists.oasis-open.org/archives/dita/201906/msg00033.html" format="html"
+        scope="external"/></dd>
      </dlentry>
      <dlentry>
       <dt>Links to minutes where this proposal was discussed at stage 1 and moved to stage 2</dt>
-      <dd><xref
-        href="https://www.oasis-open.org/apps/org/workgroup/dita/message.php/201906/msg00001.html"
-        format="html" scope="external"/></dd>
+      <dd><xref href="https://lists.oasis-open.org/archives/dita/201906/msg00068.html" format="html"
+        scope="external"/></dd>
      </dlentry>
      <dlentry>
       <dt>Reviewers for Stage 2 proposal</dt>
-      <dd>Reviews at this stage should ensure the template is completed before it goes to the TC for
-       discussion. For complex proposals, the first draft(s) of a stage 2 proposal will often have
-       points that still need to be worked out by the full TC; those points need to be addressed
-       before voting to stage 3, but that is not required for initial TC discussion.</dd>
+      <dd>
+       <ul>
+        <li>Bill Burns</li>
+        <li>Kris Eberlein</li>
+        <li>Kieth Schengilli-Roberts</li>
+       </ul>
+      </dd>
      </dlentry>
      <dlentry>
       <dt>Links to e-mail discussion that resulted in new versions of the proposal</dt>
-      <dd>xxx</dd>
+      <dd>N/A</dd>
      </dlentry>
      <dlentry>
       <dt>Link to the GitHub issue</dt>
@@ -47,84 +52,96 @@
   </section>
   <section>
    <title>Original requirement or use case</title>
-   <p>Stage one proposal: Add an element for things you press on keyboards. Presented by <xref
-     href="https://www.oasis-open.org/apps/org/workgroup/dita/message.php/201906/msg00033.html"
-     format="html" scope="external">email</xref> on June 11, 2019. Discussed at the June 18th TC
-    Meeting.</p>
-   <p> I often want to add special formatting for things I press/type, such as
-     <userinput>CTRL+Z</userinput> or <userinput>ALT+0235</userinput>. I know that
-     <xmlelement>&lt;userinput></xmlelement> exists, but that generally seems to be intended for
-    strings you put into fields. Also, I generally want different formatting for things I press on a
-    keyboard vs text I need to enter. </p>
-   <p>Right now (because I'm a DITA specialization newbie), I'm using <codeph>&lt;userinput
-     outputclass="keyboard">CTRL+S&lt;/userinput></codeph> in my processing. I'd love to simplify
-    this down to something like <codeph>&lt;keyboard>CTRL+S&lt;/keyboard></codeph>. </p>
-   <p>Potentially this is just a small addition to the software elements domain. </p>
-   <p>And trying to write this without using the word "key" is hard. </p>
+   <p>Writers often want to add special formatting for things a user presses or types, such as
+     <userinput>CTRL+Z</userinput> or <userinput>ALT+0235</userinput> or <q>Press the
+      <userinput>Start</userinput> button</q>. The element <xmlelement>userinput</xmlelement>
+    exists, but that generally seems to be intended for strings a user enters into fields, not
+    button or key names. Many style guides recommend different formatting for things a user presses
+    on a keyboard vs text a user needs to enter. </p>
+   <p>Currently, you can work around this limitation using specializations or
+     <xmlatt>outputclass</xmlatt> such as <codeph>&lt;userinput
+     outputclass="keyboard">CTRL+S&lt;/userinput></codeph> in processing. It would be convenient to
+    trim this down to something like <codeph>&lt;kbd>CTRL+S&lt;/kbd></codeph>. </p>
+   <p>Potentially this would be a small addition to the software elements domain. There is also an
+    argument that this could be a new domain for hardware elements. </p>
   </section>
   <section>
    <title>Use cases</title>
-   <p>A semantic tag to indicate "things you press" on a keyboard or other physical device.</p>
+   <p>There is a need for a semantic tag to indicate "things you press" on a keyboard or other
+    physical devices.</p>
    <p>The original intention is for keys on a keyboard such as "ENTER", "PRINT SCREEN", or "CTRL+Z".
     These are different than the intention of a shortcut. There may not be a software UI equivalent,
     such as using CTRL+C to stop a process in a command window.</p>
-   <p>This could also be used in the hardware world for any physical button. For example, "Amt Tend"
-    on a register or "Start". </p>
+   <p>This could also be used in the hardware world for any physical button, switch, knob, or other
+    control. For example, "Amt Tend" on a register, "Start" on a copier, or any "On/Off" switch. </p>
   </section>
   <section rev="2.0">
    <title>New terminology</title>
-   <p>Other than a term for a "thing you press" that does not use the word "key", there are no new
-    terms for this proposal.</p>
+   <p>The <xmlelement>kbd</xmlelement> element would inherit from topic/ph and could be defined as
+    follows:</p>
+   <p>The <xmlelement>kbd</xmlelement> element represents the name of a key, button, switch, or
+    other physical control on a device. This element is part of the DITA software domain, a special
+    set of DITA elements designed to document software tasks, concepts and reference
+    information.</p>
   </section>
   <section>
    <title>Proposed solution</title>
-   <p>Provide an overview of how you expect to implement this feature or requirement.</p>
-   <p>Add a new element to the software domain to semantically mark "things you press", such as keys
-    or buttons on a keyboard.</p>
+   <p>Add a new element <xmlelement id="elname">kbd</xmlelement> to the software domain to
+    semantically mark "things you press", such as keys or buttons on a keyboard.</p>
    <p>The initial proposal was for <xmlelement>keyboard</xmlelement>, however in discussion, there
-    were objections to that term. Other possibilities are <xmlelement>keypress</xmlelement>,
-     <xmlelement>keycap</xmlelement>, <xmlelement>cmdkey</xmlelement>,
-     <xmlelement>button</xmlelement> or the archaic <xmlelement>pushbutton</xmlelement>. We are
-    trying to avoid the use of "key" so that we do not have an element with the same name as an
-    important DITA concept that is unrelated.</p>
-   <p>While this can also be used with hardware, there isn't a hardware specific domain. Also, the
-    software domain is small enough it's easy to import as well.</p>
-   <draft-comment author="Zoe">Well, I couldn't find a hardware specific domain...</draft-comment>
-   <p>By default, <xmlelement id="elname">element-to-be-named</xmlelement> may use the same
-    formatting as <xmlelement>userinput</xmlelement>.</p>
+    were objections to that term. <xmlelement>kbd</xmlelement> is the closest equivalent in HTML5.
+    Other possibilities include: </p>
+   <ul>
+    <li><xmlelement>keypress</xmlelement></li>
+    <li><xmlelement>keycap</xmlelement></li>
+    <li><xmlelement>cmdkey</xmlelement></li>
+    <li><xmlelement>button</xmlelement></li>
+    <li><xmlelement>btn</xmlelement></li>
+    <li><xmlelement>pushbutton</xmlelement> (archaic) </li>
+   </ul>
+   <p>We are trying to avoid the use of "key" so that we do not have an element with the same name
+    as an important DITA concept that is unrelated.</p>
   </section>
   <section>
    <title>Benefits</title>
-   <p>Address the following questions:<dl>
+   <p>Address the following questions:</p>
+   <dl>
      <dlentry>
       <dt>Who will benefit from this feature?</dt>
-      <dd>Writers who want to be able to semantically mark the difference between text you enter and
-       buttons you need to press without configuring outputclass or otherwise extending DITA. These
+      <dd>Writers can semantically mark the difference between text users should enter and buttons
+       users need to press without configuring outputclass or otherwise extending DITA. These
        writers will generally be either software or hardware writers.</dd>
      </dlentry>
      <dlentry>
       <dt>What is the expected benefit?</dt>
-      <dd>The ability to have special formatting for buttons you press without the overhead of
-       working with outputclass or extending DITA.</dd>
+      <dd>The ability to distinguish between special formatting for buttons to press without the
+       overhead of working with outputclass or extending DITA.</dd>
      </dlentry>
      <dlentry>
       <dt>How many people probably will make use of this feature?</dt>
       <dd>Many - Software writers often need to refer to keys in ways that are not shortcuts. Many
-       people want to have  special formatting for keyboard key names that is different from text
-       you need to type in. Hardware authors often have special button names they need to use.</dd>
+       people want to have special formatting for keyboard key names that is different from text a
+       user needs to type into a text field, for example. Hardware authors often have special button
+       names they need to use.</dd>
      </dlentry>
      <dlentry>
       <dt>How much of a positive impact is expected for the users who will make use of the
        feature?</dt>
-      <dd>Minor - It's relatively easy to work around this using outputclass, but it would be very
-       nice to have. It is a common request.</dd>
+      <dd>
+      <p>Minor - It's relatively easy to work around this using outputclass, but it would be very
+       nice to have.</p>
+      <p>Additional positive impacts could include: </p>
+      <ul>
+       <li>generating lists of buttons</li>
+       <li>assisting terminology management for translation</li>
+       <li>special processing or formatting </li>
+      </ul>
+     </dd>
      </dlentry>
-    </dl></p>
+    </dl>
   </section>
   <section>
    <title>Technical requirements</title>
-   <note type="important">This section must be complete in order for the proposal to be
-    approved.</note>
    <p>Provide a detailed description of how the solution will work. Be sure to include the following details:<dl>
      <dlentry>
       <dt>Adding new elements or attributes</dt>
@@ -154,7 +171,81 @@
              going to be funky images on buttons that can't be included in text? If you're
              documenting a scientific calculator, do you need mathml?</draft-comment></li>
            <li>Yes, this is translatable. It is a phrase element.</li>
+           <li>Inheritance would be <codeph>+ topic/ph sw-d/kbd</codeph></li>
           </ul>
+          <p>DTDs:</p>
+          <draft-comment author="Zoe">This was recommended by Bill Burns</draft-comment>
+          <codeblock>
+&lt;!ENTITY % kbd           "kbd"                                     >
+&lt;!--                    LONG NAME: Keyboard                      -->
+&lt;!ENTITY % kbd.content   "(%words.cnt;)*"                          >
+&lt;!ENTITY % kbd.attributes "%univ-atts; 
+                           %ishlabelxpath-general-default;
+                           %ishlinkxpath-general-default;
+                           outputclass 
+                           CDATA                     #IMPLIED"     >
+&lt;!ELEMENT kbd    %kbd.content;>
+&lt;!ATTLIST kbd    %kbd.attributes;>
+</codeblock>
+          <p>RNG:</p>
+          <draft-comment author="Zoe">This is a guess</draft-comment>
+          <codeblock>softwareDomain.rng
+...
+  &lt;div>
+    &lt;a:documentation>DOMAIN EXTENSION PATTERNS&lt;/a:documentation>
+    ...
+    &lt;define name="sw-d-ph">
+      &lt;choice>
+        &lt;ref name="filepath.element"/>
+        &lt;ref name="msgph.element"/>
+        &lt;ref name="systemoutput.element"/>
+        &lt;ref name="userinput.element"/>
+        <b>&lt;ref name="kbd.element"/></b>
+      &lt;/choice>
+    &lt;/define>
+...
+  &lt;div>
+    &lt;a:documentation>ELEMENT TYPE NAME PATTERNS&lt;/a:documentation>
+...
+    <b>&lt;define name="kbd">
+      &lt;ref name="kbd.element"/>
+    &lt;/define></b>
+...
+    <b>&lt;div>
+      &lt;a:documentation> LONG NAME: Keyboard &lt;/a:documentation>
+      &lt;define name="kbd.content">
+        &lt;zeroOrMore>
+          &lt;ref name="words.cnt"/>
+        &lt;/zeroOrMore>
+      &lt;/define>
+      &lt;define name="kbd.attributes">
+        &lt;ref name="univ-atts"/>
+      &lt;/define>
+      &lt;define name="kbd.element">
+        &lt;element name="kbd" dita:longName="Keyboard">
+          &lt;a:documentation>
+            &lt;![CDATA[The keyboard (&lt;kbd>) element represents the name of a key, button, switch, or other physical control on a device. This element is part of the DITA software domain, a special set of DITA elements designed to document software tasks, concepts and reference information.
+    Category: Software elements
+  ]]&gt;&lt;/a:documentation>
+          &lt;ref name="kbd.attlist"/>
+          &lt;ref name="kbd.content"/>
+        &lt;/element>
+      &lt;/define>
+      &lt;define name="kbd.attlist" combine="interleave">
+        &lt;ref name="kbd.attributes"/>
+      &lt;/define>
+    &lt;/div></b>
+...
+  &lt;div>
+    &lt;a:documentation>SPECIALIZATION ATTRIBUTE DECLARATIONS&lt;/a:documentation>
+...
+    <b>&lt;define name="kbd.attlist" combine="interleave">
+      &lt;optional>
+        &lt;attribute name="class" a:defaultValue="+ topic/ph sw-d/kbd "/>
+      &lt;/optional>
+    &lt;/define></b>
+
+</codeblock>
          </dd>
         </dlentry>
         <dlentry>
@@ -174,21 +265,15 @@
      </dlentry>
      <dlentry>
       <dt>Processing impact</dt>
-      <dd>
-       <ul>
-        <li>How will the feature work?</li>
-        <li>Will the feature have an impact on other processing features? For example, will the
-         proposed feature have an impact on key resolution?</li>
-        <li>Will the feature have to be evaluated before or after any existing features?</li>
-        <li>What edge cases need to be considered?</li>
-       </ul>
-      </dd>
+      <dd>Expected to be minimal.</dd>
      </dlentry>
     </dl><dl>
      <dlentry>
       <dt>Overall usability</dt>
-      <dd>Discuss the impact to current DITA users. Discuss any set up that users will need to do to
-       make use of this feature.</dd>
+      <dd>The new <xmlelement>kbd</xmlelement> element provides a richer semantic option for writers
+       and makes it easier for people setting up transforms to identify a different formatting for a
+       different concept. DITA users may choose to replace existing semantic tags with this new
+       element. </dd>
      </dlentry>
     </dl></p>
   </section>
@@ -224,7 +309,9 @@
     <dlentry>
      <dt>Changing the meaning of an element or attribute in a way that would disallow existing
       usage?</dt>
-     <dd>No</dd>
+     <dd>No. However, some users may choose to replace existing semantic tagging with this new
+      element. It would not "disallow", but could make current semantic tagging not as valid as it
+      was.</dd>
     </dlentry>
     <dlentry>
      <dt>Changing a content model by removing something that was previously allowed, or by requiring
@@ -252,20 +339,21 @@
     <dlentry>
      <dt>Might any existing documents need to be migrated?</dt>
      <dd>
-      <p>Potentially, if you are already using some sort of outputclass, you may want to replace
-       your existing extension to use this new element. Users will need to search and replace as we
-       would have no idea how different people implemented the extension.</p>
+      <p>If you are already using some sort of outputclass, you may want to replace your existing
+       extension to use this new element. Users will need to search and replace as we would have no
+       idea how different people implemented the extension.</p>
      </dd>
     </dlentry>
     <dlentry>
      <dt>Might any existing processors or implementations need to change their expectations?</dt>
      <dd>People may want to provide some default formatting for <xmlelement
-       conref="#IssueNumber257/elname"/>. It could be based on
-      <xmlelement>userinput</xmlelement>.</dd>
+       conref="#IssueNumber257/elname"/>. It could be based on <xmlelement>userinput</xmlelement> or
+       <xmlelement>cmdname</xmlelement>.</dd>
     </dlentry>
     <dlentry>
      <dt>Might any existing specialization or constraint modules need to be migrated?</dt>
-     <dd>Shouldn't need to.</dd>
+     <dd>If there are constraints on the contexts in which <xmlelement>userinput</xmlelement> is
+      permitted, there may be modifications needed for the new element.</dd>
     </dlentry>
     <dlentry>
      <dt>If no migration need is anticipated, why not?</dt>
@@ -280,8 +368,10 @@
     <dlentry>
      <dt>Maintainers of the grammar files</dt>
      <dd>
-      <draft-comment author="Zoe">I need help. If you know what you're doing, it shouldn't take too
-       long. Maybe an hour? If you don't know what you're doing, a day?</draft-comment>
+      <ul>
+       <li>Minor cost if this is just a new element added to the software domain.</li>
+       <li>Moderate cost if this creates a new hardware domain.</li>
+      </ul>
      </dd>
     </dlentry>
     <dlentry>
@@ -290,9 +380,8 @@
       <ul>
        <li>How many new topics will be required? 1 - <xmlelement conref="#IssueNumber257/elname"
         /></li>
-       <li>How many existing topics will need to be edited? 1 - the content model topic for
-         <xmlelement conref="#IssueNumber257/elname"/>
-       </li>
+       <li>How many existing topics will need to be edited? 2 - the content model topic for
+         <xmlelement conref="#IssueNumber257/elname"/> and the software domain topic.  </li>
        <li>Will the feature require substantial changes to the information architecture of the DITA
         specification? If so, what? - No</li>
        <li rev="2.0">If there is new terminology, is it likely to conflict with any usage of those
@@ -302,16 +391,14 @@
     </dlentry>
     <dlentry>
      <dt>Vendors of tools</dt>
-     <dd>XML editors, component content management systems, processors, etc.<draft-comment
-       author="Zoe">I'm not sure what should go into this section.</draft-comment></dd>
+     <dd>This addition should require minimal effort to support.</dd>
     </dlentry>
     <dlentry>
      <dt>DITA community-at-large</dt>
      <dd>
       <ul>
-       <li>Will this feature add to the perception that DITA is becoming too complex? - I don't
-        think so.</li>
-       <li>Will it be simple for end users to understand? - I think so.</li>
+       <li>Will this feature add to the perception that DITA is becoming too complex? - no</li>
+       <li>Will it be simple for end users to understand? - yes.</li>
        <li rev="2.0">If the feature breaks backwards compatibility, how many documents are likely to
         be affected, and what is the cost of migration? - Migration will be optional, and it should
         be a relatively simple search and replace for old extension to new extension.</li>
@@ -335,10 +422,6 @@
   </section>
   <section>
    <title>Examples</title>
-   <p>Provide examples of the proposed feature. Include an example for each of the use cases. Be
-    sure to include edge cases, if known.</p>
-   <p rev="2.0">If this proposal involves migration of existing DITA 1.3 content for compatibility
-    with DITA 2.0, give examples of valid content before and after migration.</p>
    <codeblock>&lt;step>&lt;cmd>If the command is already running, 
 select the command window and press &lt;<xmlelement conref="#IssueNumber257/elname"/>>CTRL+C&lt;/<xmlelement conref="#IssueNumber257/elname"/>>
 to end processing.&lt;/cmd>&lt;/step></codeblock>
