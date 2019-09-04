@@ -1,0 +1,247 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE reference PUBLIC "-//OASIS//DTD DITA Reference//EN"
+ "reference.dtd">
+<reference id="IssueNumber00" xml:lang="en-us">
+<title>DITA 2.0 proposed feature #252: add <xmlatt>outputclass</xmlatt> to DITAVAL</title>
+<shortdesc>For flagging purposes, DITAVAL today allows you to associate a variety of styles with a
+specific property or revision. Today, the <xmlatt>outputclass</xmlatt> attribute is frequently used
+to associate a much broader range of processing or even CSS styling with an element or group of
+elements; allowing DITAVAL to associate that same token as a flag will give DITAVAL based flagging
+the same full range of possibilities.</shortdesc>
+<refbody>
+<section><title>Date and version information</title><p>Include the following information:<dl>
+<dlentry>
+<dt>Date that this feature proposal was completed</dt>
+<dd>September 3, 2019</dd>
+</dlentry>
+<dlentry>
+<dt>Champion of the proposal</dt>
+<dd>Robert D Anderson</dd>
+</dlentry>
+<dlentry>
+<dt>Links to any previous versions of the proposal</dt>
+<dd>xxx</dd>
+</dlentry>
+<dlentry>
+<dt>Links to minutes where this proposal was discussed at stage 1 and moved to stage 2</dt>
+<dd><xref href="https://lists.oasis-open.org/archives/dita/201906/msg00044.html" format="html"
+scope="external">June 11 2019</xref></dd>
+</dlentry>
+<dlentry>
+<dt>Reviewers for Stage 2 proposal</dt>
+<dd>Kris Eberlein</dd>
+</dlentry>
+<dlentry>
+<dt>Links to e-mail discussion that resulted in new versions of the proposal</dt>
+<dd>N/A</dd>
+</dlentry>
+<dlentry>
+<dt>Link to the GitHub issue</dt>
+<dd><xref href="https://github.com/oasis-tcs/dita/issues/252" format="html" scope="external"/></dd>
+</dlentry>
+</dl></p></section>
+<section><title>Original requirement or use case</title><p>Presented June 11 2019:</p>
+<p>Today, DITAVAL allows you to flag content based on property attributes or revision attributes in
+the file. A limited set of flag styles are available (including images, color, a specific set of
+text styles, change bars for revisions).</p>
+<p>At the same time, <xmlatt>outputclass</xmlatt> (now a universal attribute for DITA 2.0) is a
+general attribute that gives you a full range of processing possibilities. For any output, a
+processor can use the attribute to provide any type of custom styling. For many known HTML
+processors, the value is passed directly into HTML's <xmlatt>class</xmlatt> attribute, making it
+directly available for styling by CSS.</p>
+<p>The original suggestion leading to this requirement was: with my DITAVAL conditions, I should
+have access to the same full range of CSS based processing that I already have with
+<xmlatt>outputclass</xmlatt>. At the same time, we shouldn't need to create a whole new processing
+feature. <xmlatt>outputclass</xmlatt> already provides this full capability on its own, and is
+already widely used for CSS or other custom processing. We should be able to flag content by setting
+up an <xmlatt>outputclass</xmlatt> attribute on flagged content, which gives us the full range of
+formatting already available with that mechanism.</p></section>
+<section><title>Use cases</title>
+<ol>
+<li>Today, I have a lot of my content marked up with <codeph>rev="v7"</codeph> for the upcoming v7
+release.</li>
+<li>I also have marketing material that shows off new features. It uses
+<codeph>outputclass="exciting"</codeph>  for exciting new features. That value goes through to HTML
+<xmlatt>class</xmlatt> attributes, where it is picked up by my CSS and JS so that 1) it renders with
+a distinct font, 2) the text expands and contracts, and 3) a "ta-da" sound plays when you hover over
+the feature description.</li>
+<li>When I publish my documentation for V7, I'd like all of those custom rendering features -- which
+I already have working thanks to <xmlatt>outputclass</xmlatt> -- to show up with each V7 change in
+the documentation.</li>
+<li>Allowing me to associate an <xmlatt>outputclass</xmlatt> token with any revision or property in
+the DITAVAL gives me access to all of my existing custom formatting, without needing to implement
+anything new.</li>
+</ol></section>
+<section rev="2.0">
+<title>New terminology</title>
+<p>N/A</p>
+</section>
+  <section>
+   <title>Proposed solution</title>
+<p>Add <xmlatt>outputclass</xmlatt> to the <xmlelement>prop</xmlelement> and
+<xmlelement>revprop</xmlelement> elements in the DITAVAL format. The attribute is CDATA, allowing
+one or more tokens (exactly the same syntax as <xmlatt>outputclass</xmlatt> in DITA).</p>
+<p>When a property evaluates to "flag" based on existing DITAVAL rules, and
+<codeph>revprop/@outputclass</codeph> or <codeph>prop/@outputclass</codeph> is specified, processors
+should treat the flagged element as if the full value <xmlatt>outputclass</xmlatt> value in the
+DITAVAL was specified on the full element.</p>
+<p>If <xmlatt>outputclass</xmlatt> is already specified on the flagged element, the DITAVAL based
+<xmlatt>outputclass</xmlatt> comes <i>first</i> -- in CSS cascading order, this means that the
+explicit value on the element has higher precedence for any conflicting styles.</p>
+<p>If two properties each evaluate to "flag", and each associate an <xmlatt>outputclass</xmlatt>
+value with the flag, the order in which they are applied is determined by the processor.</p>
+  </section>
+<section><title>Benefits</title><p>Address the following questions:<dl>
+<dlentry>
+<dt>Who will benefit from this feature?</dt>
+<dd>Anyone who wants more advanced flagging capabilities associated with existing content metadata
+attributes.</dd>
+</dlentry>
+<dlentry>
+<dt>What is the expected benefit?</dt>
+<dd>Allows content to make use of <xmlatt>outputclass</xmlatt> based styling capabilities for
+flagging.</dd>
+</dlentry>
+<dlentry>
+<dt>How many people probably will make use of this feature?</dt>
+<dd>Anyone who already uses DITAVAL based flagging; those who do not use DITAVAL flagging because
+the flag capabilities are too limited; those who already use <xmlatt>outputclass</xmlatt> based
+styling and would like to apply similar styling based on existing metadata.</dd>
+</dlentry>
+<dlentry>
+<dt>How much of a positive impact is expected for the users who will make use of the feature?</dt>
+<dd>For those making use of the feature, allows a broad range of new capabilities with little
+learning curve.</dd>
+</dlentry>
+</dl></p></section>
+<section><title>Technical requirements</title><p>Provide a detailed description of how the solution will work. Be sure to include the following details:<dl>
+     <dlentry>
+      <dt>Adding new elements or attributes</dt>
+      <dd>
+       <dl>
+        <dlentry>
+         <dt>Adding an attribute</dt>
+         <dd>
+<ul>
+<li>Adds <xmlatt>outputclass</xmlatt> to <xmlelement>revprop</xmlelement> and
+<xmlelement>prop</xmlelement> in the DITAVAL format.</li>
+<li>When one of those elements evaluates to "flag" using existing DITAVAL based rules, in addition
+to any flagging applied by existing attributes, processors will treat the flagged element as if the
+<xmlatt>outputclass</xmlatt> value is also specified on the element.</li>
+<li>The attribute does <b>not</b> contain translatable text.</li>
+</ul>
+</dd>
+        </dlentry>
+       </dl>
+      </dd>
+     </dlentry>
+     <dlentry>
+      <dt>Processing impact</dt>
+      <dd>
+       <ul>
+<li>There is a processing impact for any processor that handles DITAVAL based flagging.</li>
+<li>When a property on an element in DITA content evaluates to "flag", and the matching DITAVAL rule
+for flagging specifies <xmlatt>outputclass</xmlatt>, processors will treat the DITA element as if
+that <xmlatt>outputclass</xmlatt> attribute is specified in the content.</li>
+<li>If processors do not provide any capability for custom styling or processing based on
+<xmlatt>outputclass</xmlatt> in DITA, the net effect is zero - if there is no way to handle custom
+processing for the attribute in DITA, then adding the equivalent via flagging has no meaning.</li>
+<li>For other processors, any ability to customize processing or styling based on existing
+<xmlatt>outputclass</xmlatt> values becomes available on the flagged element.</li>
+        <li>What edge cases need to be considered?<ol>
+<li>What happens when the <xmlatt>outputclass</xmlatt> attribute in DITAVAL has more than one value?
+Both are used (the full value is made available to the flagged DITA element)</li>
+<li>What happens when the flagged element already specifies <xmlatt>outputclass</xmlatt>? It is
+combined with the value from the DITAVAL, with the flag value coming first (so that CSS based
+selectors give priority to the local value over the flag value)</li>
+<li>What happens when more than one flag value provides <xmlatt>outputclass</xmlatt>? Both are
+added. The order is determined by the processor: there is no requirement for the order in which
+property tokens are evaluated, and requiring an order in order to handle this edge case seems to add
+far more complexity than is warranted.</li>
+</ol></li>
+       </ul>
+      </dd>
+     </dlentry>
+    </dl><dl>
+     <dlentry>
+      <dt>Overall usability</dt>
+      <dd>Should be fairly straightforward to use; it does not provide any new terminology, and the
+<xmlatt>outputclass</xmlatt> attribute is already familiar from earlier versions of DITA.</dd>
+     </dlentry>
+    </dl></p></section>
+<section rev="2.0">
+<title>Backwards compatibility</title>
+<p>N/A</p>
+</section>
+<section rev="2.0">
+<title>Migration plan</title>
+<p>N/A</p>
+</section>
+  <section>
+   <title>Costs</title>
+   <p>Outline the impact (time and effort) of the feature on the following groups.</p>
+<dl>
+<dlentry>
+<dt>Maintainers of the grammar files</dt>
+<dd>Minor</dd>
+</dlentry>
+<dlentry>
+<dt>Editors of the DITA specification</dt>
+<dd>
+<ul>
+<li>How many new topics will be required? 0</li>
+<li>How many existing topics will need to be edited? 2</li>
+<li>Will the feature require substantial changes to the information architecture of the DITA
+specification? No substantial changes</li>
+<li rev="2.0">If there is new terminology, is it likely to conflict with any usage of those terms in
+the existing specification? N/A</li>
+</ul>
+</dd>
+</dlentry>
+<dlentry>
+<dt>Vendors of tools</dt>
+<dd>XML editors, component content management systems, processors, etc: Small impact; this makes use
+of existing DITA features in a new way, so would not expect a large cost.</dd>
+</dlentry>
+<dlentry>
+<dt>DITA community-at-large</dt>
+<dd>
+<ul>
+<li>Will this feature add to the perception that DITA is becoming too complex? No</li>
+<li>Will it be simple for end users to understand? Yes</li>
+<li rev="2.0">If the feature breaks backwards compatibility, how many documents are likely to be
+affected, and what is the cost of migration? N/A</li>
+</ul>
+</dd>
+</dlentry>
+<dlentry>
+<dt>Producing migration instructions or tools</dt>
+<dd>N/A</dd>
+</dlentry>
+</dl>
+  </section>
+<section>
+<title>Examples</title>
+<div>Assuming the following DITAVAL properties are provided to the processor:<codeblock>&lt;prop action="flag" att="otherprops" val="simple" outputclass="SimpleCSS"/>
+&lt;prop action="flag" att="otherprops" val="twovals" outputclass="addColor addFont"/>
+&lt;prop action="flag" att="platform" val="mac" outputclass="appleFont"/>
+&lt;revprop action="flag" val="v7" outputclass="exciting"/></codeblock><ul>
+<li>The result of evaluating flags on my paragraph <codeph>&lt;p otherprops="simple"></codeph> is
+equivalent to <codeph>&lt;p otherprops="simple" outputclass="SimpleCSS"></codeph></li>
+<li>The result of evaluating flags on my paragraph <codeph>&lt;p otherprops="twovals"></codeph> is
+equivalent to <codeph>&lt;p otherprops="simple" outputclass="addColor addFont"></codeph></li>
+<li>The result of evaluating flags on my paragraph <codeph>&lt;p platform="mac"
+outputclass="shinymac"></codeph> is equivalent to <codeph>&lt;p platform="mac"
+outputclass="appleFont shinymac"></codeph></li>
+<li>The result of evaluating flags on my paragraph <codeph>&lt;p platform="mac" rev="v7"
+outputclass="shinymac"></codeph> is <i>determined by the processor</i>, because
+<xmlatt>platform</xmlatt> and <xmlatt>rev</xmlatt> can be evaluated in any order. The result is
+equivalent to <i>either</i>
+<codeph>&lt;p platform="mac" rev="v7" outputclass="appleFont exciting shinymac"></codeph>
+<i>or</i>
+<codeph>&lt;p platform="mac" rev="v7" outputclass="exciting appleFont shinymac"></codeph></li>
+</ul></div>
+</section>
+</refbody>
+</reference><?Pub Caret -3?>
+<?Pub *0000003625?>
