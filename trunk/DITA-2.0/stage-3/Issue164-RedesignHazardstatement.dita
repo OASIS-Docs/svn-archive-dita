@@ -1,0 +1,385 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE dita PUBLIC "-//OASIS//DTD DITA Composite//EN" "ditabase.dtd">
+<dita>
+  <topic id="topic_aqh_5zt_3h">
+    <title>Stage three: #164 Redesign <xmlelement> hazardstatement</xmlelement></title>
+    <shortdesc>Redesign the hazard statement domain to better support current standards and
+      authoring requirements.</shortdesc>
+    <body>
+      <section>
+        <title>Champions</title>
+        <sl>
+          <sli>Kristen James Eberlein, Eberlein Consulting LLC</sli>
+          <sli>Dawn Stevens, Comtech Services, Inc</sli>
+        </sl>
+      </section>
+      <section>
+        <title>Tracking information</title>
+        <simpletable frame="all" relcolwidth="1.0* 1.0* 1.0*">
+          <sthead>
+            <stentry>Event</stentry>
+            <stentry>Date</stentry>
+            <stentry>Links</stentry>
+          </sthead>
+          <strow>
+            <stentry>Stage 1 proposal accepted</stentry>
+            <stentry>20 August 2019</stentry>
+            <stentry><xref href="https://lists.oasis-open.org/archives/dita/201908/msg00082.html"
+                format="html" scope="external">Minutes</xref></stentry>
+          </strow>
+          <strow>
+            <stentry>Stage 2 proposal submitted</stentry>
+            <stentry/>
+            <stentry>
+              <sl>
+                <sli>DITA</sli>
+                <sli>PDF</sli>
+              </sl>
+            </stentry>
+          </strow>
+          <strow>
+            <stentry>Stage 2 proposal discussed</stentry>
+            <stentry/>
+            <stentry>Minutes</stentry>
+          </strow>
+          <strow>
+            <stentry>Stage 2 proposal approved</stentry>
+            <stentry/>
+            <stentry>Minutes</stentry>
+          </strow>
+          <strow>
+            <stentry>Stage 3 proposal submitted to reviewers</stentry>
+            <stentry/>
+            <stentry>Include names of reviewers</stentry>
+          </strow>
+          <strow>
+            <stentry>Stage 3 proposal (this document) submitted to TC</stentry>
+            <stentry/>
+            <stentry>
+              <sl>
+                <sli>DITA</sli>
+                <sli>PDF</sli>
+              </sl>
+            </stentry>
+          </strow>
+        </simpletable>
+      </section>
+      <section>
+        <title>Approved technical requirements</title>
+        <ul
+          conref="../stage-2/Issue164-RedesignHazardstatement.dita#IssueNumber00/stage-2-technical-requirements">
+          <li/>
+        </ul>
+      </section>
+      <section>
+        <title>Dependencies or interrelated proposals</title>
+        <p>None</p>
+      </section>
+      <section>
+        <title>Modified grammar files</title>
+        <p>The following files must be modified:</p>
+        <ul>
+          <li>(DTD) <filepath>hazardstatementDomain.mod</filepath></li>
+          <li>(RNG) <filepath>hazardstatementDomain.rng</filepath></li>
+        </ul>
+        <p>In the content below, the following conventions are used:</p>
+        <ul>
+          <li>Bold is used to indicate code to be added, for example, <b>addition</b>.</li>
+          <li>Line-through is used to indicate code to be removed, for example,
+              <line-through>removal</line-through>.</li>
+          <li>Ellipses (…) indicate where code is snipped for brevity.</li>
+        </ul>
+        <fig>
+          <title>Changes to <filepath>hazardstatementDomain.mod</filepath></title>
+          <codeblock>...
+&lt;!-- ============================================================= -->
+&lt;!--                    ELEMENT DECLARATIONS                       -->
+&lt;!-- ============================================================= -->
+<line-through>
+&lt;!ENTITY % hazard.cnt
+              "#PCDATA |
+               %basic.ph; |
+               %sl; |
+               %simpletable;"
+>
+</line-through>&lt;!--                    LONG NAME: Hazard Statement                -->
+&lt;!ENTITY % hazardstatement.content
+                       "((%messagepanel;)+,
+                         (%hazardsymbol;)*)"
+>
+&lt;!ENTITY % hazardstatement.attributes
+              "type
+                          (<line-through>attention |</line-through>
+                           caution |
+                           danger |
+                           <line-through>fastpath |
+                           important |
+                           note |</line-through>
+                           notice |
+                           <line-through>other |
+                           remember |
+                           restriction |
+                           tip |</line-through>
+                           warning |
+                           -dita-use-conref-target)
+                                    #IMPLIED
+               spectitle
+                          CDATA
+                                    #IMPLIED
+               <line-through>othertype
+                          CDATA
+                                    #IMPLIED</line-through>
+               %univ-atts;
+               outputclass
+                          CDATA
+                                    #IMPLIED"
+>
+...
+&lt;!--                    LONG NAME: Hazard Message panel            -->
+&lt;!ENTITY % messagepanel.content
+                       <line-through>"((%data; |
+                          %data-about;)*,
+                         (%typeofhazard;),
+                         (%consequence;)*,
+                         (%howtoavoid;)+)"</line-through> 
+                       <b>"(
+                         (%data; | %data-about;)*,
+                         (%typeofhazard;),
+                         (
+                          ((%consequence;)*, (%howtoavoid;)+) |
+                          ((%howtoavoid;)+, (%consequence;)*)
+                          )
+                         )"</b>
+>
+...
+&lt;!--                    LONG NAME: How to Avoid the Hazard         -->
+&lt;!ENTITY % howtoavoid.content
+              <line-through>"(%hazard.cnt;)*"</line-through>
+              <b>"(#PCDATA |
+                %basic.ph; |
+                %sl; |
+                %ul; |
+                %ol; |
+                %simpletable;)*"</b>
+>
+>
+></codeblock>
+        </fig>
+        <fig>
+          <title>Changes to <filepath>hazardstatementDomain.rng</filepath></title>
+          <codeblock>...
+  &lt;div>
+    &lt;a:documentation>Define elements content and attributes&lt;/a:documentation>
+
+    <line-through>&lt;define name="hazard.cnt">
+      &lt;choice>
+        &lt;text/>
+        &lt;ref name="basic.ph"/>
+        &lt;ref name="sl"/>
+        &lt;ref name="simpletable"/>
+      &lt;/choice>
+    &lt;/define> </line-through>
+
+    &lt;div>
+      &lt;a:documentation>LONG NAME: Hazard Statement&lt;/a:documentation>
+      &lt;define name="hazardstatement.content">
+        &lt;oneOrMore>
+          &lt;ref name="messagepanel"/>
+        &lt;/oneOrMore>
+        &lt;zeroOrMore>
+          &lt;ref name="hazardsymbol"/>
+        &lt;/zeroOrMore>
+      &lt;/define>
+      &lt;define name="hazardstatement.attributes">
+        &lt;optional>
+          &lt;attribute name="type">
+            &lt;choice>
+              <line-through>&lt;value>attention&lt;/value></line-through>
+              &lt;value>caution&lt;/value>
+              &lt;value>danger&lt;/value>
+              <line-through>&lt;value>fastpath&lt;/value>
+              &lt;value>important&lt;/value>
+              &lt;value>note&lt;/value></line-through>
+              &lt;value>notice&lt;/value>
+              <line-through>&lt;value>other&lt;/value>
+              &lt;value>remember&lt;/value>
+              &lt;value>restriction&lt;/value>
+              &lt;value>tip&lt;/value></line-through>
+              &lt;value>warning&lt;/value>
+              &lt;value>-dita-use-conref-target&lt;/value>
+            &lt;/choice>
+          &lt;/attribute>
+        &lt;/optional>
+        &lt;optional>
+          &lt;attribute name="spectitle"/>
+        &lt;/optional>
+        <line-through>&lt;optional>
+          &lt;attribute name="othertype"/>
+        &lt;/optional></line-through>
+        &lt;ref name="univ-atts"/>
+      &lt;/define>
+...
+&lt;div>
+      &lt;a:documentation>LONG NAME: Hazard Message panel&lt;/a:documentation>
+      &lt;define name="messagepanel.content">
+        <line-through>&lt;zeroOrMore dita:since="1.3">
+          &lt;choice>
+            &lt;ref name="data"/>
+            &lt;ref name="data-about"/>
+          &lt;/choice>
+        &lt;/zeroOrMore>
+        &lt;ref name="typeofhazard"/>
+        &lt;zeroOrMore>
+          &lt;ref name="consequence"/>
+        &lt;/zeroOrMore>
+        &lt;oneOrMore>
+          &lt;ref name="howtoavoid"/>
+        &lt;/oneOrMore></line-through>
+        <b>&lt;group>
+          &lt;zeroOrMore>
+            &lt;choice>
+              &lt;ref name="data"/>
+              &lt;ref name="data-about"/>
+            &lt;/choice>
+          &lt;/zeroOrMore>
+          &lt;ref name="typeofhazard"/>
+          &lt;choice>
+            &lt;group>
+              &lt;zeroOrMore>
+                &lt;ref name="consequence"/>
+              &lt;/zeroOrMore>
+              &lt;oneOrMore>
+                &lt;ref name="howtoavoid"/>
+              &lt;/oneOrMore>
+            &lt;/group>
+            &lt;group>
+              &lt;oneOrMore>
+                &lt;ref name="howtoavoid"/>
+              &lt;/oneOrMore>
+              &lt;zeroOrMore>
+                &lt;ref name="consequence"/>
+              &lt;/zeroOrMore>
+            &lt;/group>
+          &lt;/choice>
+        &lt;/group></b>
+      &lt;/define>
+...
+    &lt;div>
+      &lt;a:documentation>LONG NAME: How to Avoid the Hazard&lt;/a:documentation>
+      &lt;define name="howtoavoid.content">
+        <line-through>&lt;zeroOrMore>
+          &lt;ref name="hazard.cnt"/>
+        &lt;/zeroOrMore></line-through>
+        <b>&lt;zeroOrMore>
+          &lt;choice>
+            &lt;text/>
+            &lt;ref name="basic.ph"/>
+            &lt;ref name="sl"/>
+            &lt;ref name="ol"/>
+            &lt;ref name="ul"/>
+            &lt;ref name="simpletable"/>
+          &lt;/choice>
+        &lt;/zeroOrMore></b>
+      &lt;/define>
+...</codeblock>
+        </fig>
+        <!--<p>If this has an impact on configured doctype shells (such as a proposal to add a new domain), be sure to include changes to any relevant shells like <filepath>basetopic.dtd</filepath> or <filepath>basemap.dtd</filepath>.</p>-->
+      </section>
+<section>
+<title>Modified terminology</title>
+<p>List any new or modified terms that are or should be part of the terminology topic: <xref
+href="http://docs.oasis-open.org/dita/dita/v1.3/errata01/os/complete/part1-base/archSpec/base/dita-terminology.html"
+format="html" scope="external"/>.</p>
+<p>The exact definitions should be part of the following section.</p>
+</section>
+      <section>
+        <title>Modified specification documentation</title>
+        <!--<p>Provide a listing of new or modified topics. For existing topics, provide the location of the DITA 1.3 topic; for new topics, suggest where you think the topic should be located in the TOC.</p><p>List the exact language suggested for the topics. For existing topics, you can use a table to compare the DITA 1.3 text and the proposed text for DITA 2.0. For new topics, use the templates nested within this topic. </p>-->
+        <p>The following figures contain precise suggestions for changes to be made to topics. The
+          following conventions are used to indicate textual changes:</p>
+        <ul>
+          <li> Deletions are indicated with line through and red text, for example,
+              <line-through>deletion</line-through>. </li>
+          <li>Insertions are indicated with underlining and green text, for example,
+              <u>insertion</u>.</li>
+        </ul>
+        <fig>
+          <title>Changes to <xmlelement>hazardstatement</xmlelement></title>
+          <p><b>Attributes</b></p>
+          <p>The following attributes are available on this element: <xref
+              keyref="attributes-universal"/> and <xref keyref="attributes-specialization/spectitle"
+            />, and the attributes defined below.</p>
+          <dl>
+            <dlentry>
+              <dt><xmlatt>type</xmlatt></dt>
+              <dd><line-through>Describes the level of hazard. Safety hazard level definitions
+                  correspond to the same values in the ANSI Z535 and the ISO 3864 standards. Note
+                  that this differs from the <xmlatt>type</xmlatt> attribute on many other DITA
+                  elements. See <xref keyref="attributes-type"/> for detailed information on
+                  supported values and processing implications. Available values are note, tip,
+                  fastpath, restriction, important, remember, attention, caution, notice, danger,
+                  warning, other, and <xref keyref="attributes-useconreftarget"
+                    >-dita-use-​conref-​target</xref>. </line-through></dd>
+              <dd>Indicates the level of hazard. The values correspond to the signal words defined
+                by the ANSI Z535.6 standard:<dl>
+                  <dlentry>
+                    <dt><xmlatt>caution</xmlatt></dt>
+                    <dd>Indicates a hazardous situation that, if not avoided, could result in minor
+                      or moderate injury.</dd>
+                  </dlentry>
+                  <dlentry>
+                    <dt><xmlatt>danger</xmlatt></dt>
+                    <dd>Indicates a hazardous situation that, if not avoided, will result in death
+                      or serious injury. This signal word is to be limited to the most extreme
+                      situations.</dd>
+                  </dlentry>
+                  <dlentry>
+                    <dt><xmlatt>notice</xmlatt></dt>
+                    <dd>Indicates information considered important but not hazard-related, for
+                      example, messages relating to property damage.</dd>
+                  </dlentry>
+                  <dlentry>
+                    <dt><xmlatt>warning</xmlatt></dt>
+                    <dd>Indicates a hazardous situation that, if not avoided, could result in death
+                      or serious injury.</dd>
+                  </dlentry>
+                </dl></dd>
+            </dlentry>
+            <dlentry>
+              <dt><line-through><xmlatt>othertype</xmlatt></line-through></dt>
+              <dd><line-through>Indicates an alternate note type, when the type is not available in
+                  the <xmlatt>type</xmlatt> attribute value list. This value is used as the
+                  user-provided note title when the <xmlatt>type</xmlatt> attribute value is set to
+                  &quot;other.&quot;</line-through></dd>
+            </dlentry>
+          </dl>
+        </fig>
+      </section>
+<section>
+<title>Migration plans for backwards incompatibilities</title>
+        <!--<p>If the stage 2 proposal includes any backwards incompatible changes, describe how those will be addressed, or describe the tools that can automate this change.</p>-->
+        <p>Implementations that use the hazard statement domain will need to search their DITA
+          source to determine if <xmlelement>hazardstatement</xmlelement> elements use any of the
+          values for the <xmlatt>type</xmlatt> attribute that are removed in DITA 2.0:</p>
+        <ul>
+          <li>fastpath</li>
+          <li>important</li>
+          <li>note</li>
+          <li>other</li>
+          <li>remember</li>
+          <li>restriction</li>
+          <li>tip</li>
+        </ul>
+        <p>If any such elements are found, companies will need to assess the hazard statement and do
+          one of the following:</p>
+        <ul>
+          <li>Change the value of the <xmlatt>type</xmlatt> attribute on the <xmlelement/>
+            element</li>
+          <li>hazardstatement</li>
+          <li>Convert the <xmlelement>hazardstatement</xmlelement> element to a
+              <xmlelement>note</xmlelement> element</li>
+        </ul>
+</section>
+    </body>
+  </topic>
+</dita>
