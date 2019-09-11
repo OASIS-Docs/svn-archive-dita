@@ -1,0 +1,426 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE reference PUBLIC "-//OASIS//DTD DITA Reference//EN"
+ "reference.dtd">
+<reference id="IssueNumber297" xml:lang="en-us">
+  <title>Allow example element in more places #297</title>
+  <shortdesc>The <xmlelement>example</xmlelement> element is not allowed in several elements, which
+    means that content cannot be used properly (or tagged semantically) in certain contexts. Adding
+      <xmlelement>example</xmlelement> to more contexts solves the issue.</shortdesc>
+  <prolog>
+    <critdates>
+      <!--scott.hudson-->
+      <revised modified="13. Aug. 2019"/>
+      <!--scott.hudson-->
+      <revised modified="27. Aug. 2019"/>
+      <!--scott.hudson-->
+      <revised modified="28. Aug. 2019"/>
+      <!--scott.hudson-->
+      <revised modified="11. Sep. 2019"/>
+    </critdates>
+  </prolog>
+  <refbody>
+    <section id="sect_DateVersion">
+      <title>Date and version information</title>
+      <dl>
+        <dlentry>
+          <dt>Date that this feature proposal was completed</dt>
+          <dd>11 SEP 2019</dd>
+        </dlentry>
+        <dlentry>
+          <dt>Champion of the proposal</dt>
+          <dd><xref href="mailto:scott.hudson@jeppesen.com" format="html" scope="external">Scott
+              Hudson</xref></dd>
+        </dlentry>
+        <dlentry>
+          <dt>Links to any previous versions of the proposal</dt>
+          <dd><xref href="https://lists.oasis-open.org/archives/dita/201906/msg00026.html"
+              format="html" scope="external"/></dd>
+        </dlentry>
+        <dlentry>
+          <dt>Links to minutes where this proposal was discussed at stage 1 and moved to stage
+            2</dt>
+          <dd><xref href="https://lists.oasis-open.org/archives/dita/201907/msg00060.html"
+              format="html" scope="external"/></dd>
+        </dlentry>
+        <!--<dlentry><dt>Reviewers for Stage 2 proposal</dt><dd>Reviews at this stage should ensure the template is completed before it goes to the TC for discussion. For complex proposals, the first draft(s) of a stage 2 proposal will often have points that still need to be worked out by the full TC; those points need to be addressed before voting to stage 3, but that is not required for initial TC discussion.</dd></dlentry>-->
+        <dlentry>
+          <dt>Links to email discussion that resulted in new versions of the proposal</dt>
+          <dd><xref href="https://lists.oasis-open.org/archives/dita/201907/msg00060.html"
+              format="html" scope="external"/></dd>
+        </dlentry>
+        <dlentry>
+          <dt>Link to the GitHub issue</dt>
+          <dd><xref href="https://github.com/oasis-tcs/dita/issues/297" format="html"
+              scope="external"/></dd>
+        </dlentry>
+      </dl>
+    </section>
+    <section id="sect_OrigUseCase">
+      <title>Original requirement or use case</title>
+      <p>The content model of <xmlelement>example</xmlelement> is much too restrictive, limiting how
+        and where content can be semantically marked as exemplary content. As a result, writers
+        often hardcode paragraphs with "For example:" or other non-semantic constructions.</p>
+      <p>By allowing <xmlelement>example</xmlelement> in more places, content can be properly tagged
+        with the <xmlelement>example</xmlelement> semantic.</p>
+      <p>Proposed to list on 10 JUN 2019. Discussed at 11JUN 2019 TC meeting.</p>
+    </section>
+    <section id="sect_UseCases">
+      <title>Use cases</title>
+      <p>When implemented, authors can include example content as part of most block elements. For
+        example:<codeblock>&lt;section id="section_EngineOutClimboutAnti-IceOnD11">
+&lt;title>Engine-out climbout, anti-ice on (D11)&lt;/title>
+&lt;sectiondiv product="JetPlan">
+ &lt;p>&lt;synph>D11=&lt;/synph>&lt;/p>
+ &lt;example>&lt;codeph>D11=1LE&lt;/codeph>&lt;/example>
+ &lt;/sectiondiv>
+&lt;example>&lt;title>Scenario: Engine-out, anti-ice on&lt;/title>
+&lt;p>Enables you to set a divert climb airspeed for the climbout portion
+ of the flight under an engine-out, anti-ice on, driftdown scenario. 
+The value is the name of the table data available for the aircraft.&lt;/p>
+&lt;codeblock>1LE&lt;/codeblock>&lt;/example>&lt;/section></codeblock></p>
+    </section>
+    <!--<section rev="2.0" id="sect_Terms"><title>New terminology</title><p>If any new terminology is needed to define the proposed solution, call out each new term here and provide a definition. Any new terminology will need to be used consistently across the entire specification.</p></section>-->
+    <section id="sect_Solution">
+      <title>Proposed solution</title>
+      <p>Allow <xmlelement>example</xmlelement> everywhere that <xmlelement>fig</xmlelement> can go
+        today, except do not allow <xmlelement>example</xmlelement> directly within
+          <xmlelement>example</xmlelement>. Also allow <xmlelement>example</xmlelement> as a child
+        of <xmlelement>fig</xmlelement>.</p>
+    </section>
+    <section id="sect_Benefits">
+      <title>Benefits</title>
+      <p>Address the following questions:<dl>
+          <dlentry>
+            <dt>Who benefits from this feature?</dt>
+            <dd>All writers and information consumers.</dd>
+          </dlentry>
+          <dlentry>
+            <dt>What is the expected benefit?</dt>
+            <dd>Allowing <xmlelement>example</xmlelement> in more contexts enables better semantic
+              accuracy in labeling example content. This feature improves styling and search with
+              better semantic accuracy. The feature discourages "tag abuse," which forces
+              inconsistent styling of example content.</dd>
+          </dlentry>
+          <dlentry>
+            <dt>How many people probably can use this feature?</dt>
+            <dd>Everyone.</dd>
+          </dlentry>
+          <dlentry>
+            <dt>How much of a positive effect is expected for the users who can make use of the
+              feature?</dt>
+            <dd>Significant.</dd>
+          </dlentry>
+        </dl><ol id="ol_xsl_2w4_w3b">
+          <li>This feature allows <xmlelement>example</xmlelement> to exist where it does today (1.3
+            use of the element is fully backward compatible).</li>
+          <li>This feature allows <xmlelement>example</xmlelement> in most block contexts.</li>
+          <li>This feature would not create a new context for titled areas, since the additional
+            contexts already allow for titled elements. This suggests processors should be able to
+            cope with the new context without much difficulty.</li>
+          <li>This feature avoids the "why would they do this" condition since it prevents nesting
+            of <xmlelement>example</xmlelement> as a child of <xmlelement>example</xmlelement>.</li>
+        </ol></p>
+    </section>
+    <section id="sect_Reqs">
+      <title>Technical requirements</title>
+      <!--<note type="important">This section must be complete in order for the proposal to be approved.</note>-->
+      <p>
+        <!--<ph>Provide a detailed description of how the solution will work. Be sure to include the following details:</ph>-->
+        <dl>
+          <!--<dlentry><dt>Adding new elements or attributes</dt><dd><dl><dlentry><dt>Adding a topic or map specialization</dt><dd>Name of the new module, for example, <term>Glossary</term> or <term>Subject scheme</term></dd></dlentry><dlentry><dt>Adding a domain</dt><dd>List of topic or map types that will include the domain</dd></dlentry><dlentry><dt>Adding an element</dt><dd><ul><li>Element name and attributes</li><li>Description of the element, including any processing requirements</li><li>Description of where the element will be permissable</li><li>Is the element translatable? If yes, is it a block or phrase (subflow) element?</li></ul></dd></dlentry><dlentry><dt>Adding an attribute</dt><dd><ul><li>Name of the attribute</li><li>Elements for which the attributes will apply, for example, "new global attribute for conref-atts group" or "new specialized attribute for learning topics"</li><li>Processing expectations that are associated with the new attribute</li><li>Does the attribute contain translatable text? This should be avoided, so if the answer is "yes," you must explain why.</li></ul></dd></dlentry></dl></dd></dlentry>-->
+          <dlentry rev="2.0">
+            <dt>Renaming or refactoring elements and attributes</dt>
+            <dd>
+              <dl>
+                <dlentry>
+                  <dt>Refactoring of <xmlelement>example</xmlelement></dt>
+                  <dd>Add example to the following contexts: <ul id="ul_ggr_l4t_w3b">
+                      <li><xmlelement>abstract</xmlelement></li>
+                      <li><xmlelement>body</xmlelement></li>
+                      <li><xmlelement>bodydiv</xmlelement></li>
+                      <li><xmlelement>conbody</xmlelement></li>
+                      <li><xmlelement>conbodydiv</xmlelement></li>
+                      <li><xmlelement>dd</xmlelement></li>
+                      <li><xmlelement>div</xmlelement></li>
+                      <li><xmlelement>draft-comment</xmlelement></li>
+                      <li><xmlelement>entry</xmlelement></li>
+                      <li><xmlelement>fn</xmlelement></li>
+                      <li><xmlelement>itemgroup</xmlelement></li>
+                      <li><xmlelement>li</xmlelement></li>
+                      <li><xmlelement>lq</xmlelement></li>
+                      <li><xmlelement>note</xmlelement></li>
+                      <li><xmlelement>p</xmlelement></li>
+                      <li><xmlelement>pd</xmlelement></li>
+                      <li><xmlelement>refbody</xmlelement></li>
+                      <li><xmlelement>refbodydiv</xmlelement></li>
+                      <li><xmlelement>section</xmlelement></li>
+                      <li><xmlelement>sectiondiv</xmlelement></li>
+                      <li><xmlelement>stentry</xmlelement></li>
+                      <li><xmlelement>taskbody</xmlelement></li>
+                    </ul></dd>
+                </dlentry>
+                <!--<dlentry><dt>Renaming or refactoring an attribute</dt><dd><ul><li>Include the current and new names of the attribute.</li><li>If values of the attribute change in any way, list the old and new values.</li><li>If the element applies to a small set of elements, list the elements; if it is part of a large group of attributes (based on groupings in the DITA 1.3 specification <xref href="http://docs.oasis-open.org/dita/dita/v1.3/errata01/os/complete/part1-base/langRef/attributes/attributes.html" format="html" scope="external">section 3.10 Attributes</xref>), list the group.</li><li>If the attribute has a new or modified specialization ancestry, specify the change.</li></ul></dd></dlentry>-->
+              </dl>
+            </dd>
+          </dlentry>
+          <!--<dlentry rev="2.0"><dt>Removing elements or attributes</dt><dd><dl><dlentry><dt>Removing a topic or map specialization</dt><dd>Name of the module to be removed, for example, <term>Glossary</term> or <term>Subject scheme</term></dd></dlentry><dlentry><dt>Removing a domain entirely, or from select document types</dt><dd>List of topic or map types that will remove the domain</dd></dlentry><dlentry><dt>Removing an element</dt><dd>Include the name of the element, the module that defines the element, and (if a domain element) the default document type shells that will be affected.</dd></dlentry><dlentry><dt>Removing an attribute</dt><dd><ul><li>Include the name of the attribute and the element that declares the element. If the attribute is removed from a larger group, list the group.</li><li>If it is a specialized attribute, list the default document type shells that will be affected.</li></ul></dd></dlentry></dl></dd></dlentry>-->
+          <dlentry>
+            <dt>Processing impact</dt>
+            <dd>Minimal. All <xmlatt>domains</xmlatt>- and <xmlatt>class</xmlatt>-based processing
+              of specialized elements and attributes will continue to function exactly as it has
+              before. Processors may need to be adjusted to account for the additional contexts of
+                <xmlelement>example</xmlelement>, but these contexts already allow for titled
+              blocks.</dd>
+          </dlentry>
+        </dl>
+        <dl>
+          <dlentry>
+            <dt>Overall usability</dt>
+            <dd>Current DITA users, and current document type shells, will be unaffected. Usability
+              of authoring with specializations is ultimately improved due to content models that
+              more closely model business requirements.</dd>
+          </dlentry>
+        </dl>
+      </p>
+    </section>
+    <section rev="2.0" id="sect_Compatibility">
+      <title>Backwards compatibility</title>
+      <p>Backward compatibility is not affected, since the <xmlelement>example</xmlelement> element
+        is an addition to existing content models.</p>
+      <dl>
+        <dlentry>
+          <dt>Was this change previously announced in an earlier version of DITA?</dt>
+          <dd>No.</dd>
+        </dlentry>
+        <dlentry>
+          <dt>Removing a document type that was shipped in DITA 1.3?</dt>
+          <dd>No.</dd>
+        </dlentry>
+        <dlentry>
+          <dt>Removing a domain that was shipped in DITA 1.3?</dt>
+          <dd>No.</dd>
+        </dlentry>
+        <dlentry>
+          <dt>Removing a domain from a document type shell was shipped in DITA 1.3?</dt>
+          <dd>No.</dd>
+        </dlentry>
+        <dlentry>
+          <dt>Removing or renaming an element that was shipped in DITA 1.3?</dt>
+          <dd>No.</dd>
+        </dlentry>
+        <dlentry>
+          <dt>Removing or renaming an attribute that was shipped in DITA 1.3?</dt>
+          <dd>No.</dd>
+        </dlentry>
+        <dlentry>
+          <dt>Changing the meaning of an element or attribute in a way that would disallow existing
+            usage?</dt>
+          <dd>No.</dd>
+        </dlentry>
+        <dlentry>
+          <dt>Changing a content model by removing something that was previously allowed, or by
+            requiring something that was not?</dt>
+          <dd>The solution allows the <xmlelement>example</xmlelement> element directly within the
+            following elements: &lt;abstract>, &lt;body>, &lt;bodydiv>, &lt;conbody>,
+            &lt;conbodydiv>, &lt;dd>, &lt;div>, &lt;draft-comment>, &lt;entry>,&lt;fn>,
+            &lt;itemgroup>, &lt;li>, &lt;lq>, &lt;note>, &lt;p>, &lt;pd>, &lt;refbody>,
+            &lt;refbodydiv>, &lt;section>,&lt;sectiondiv>, &lt;stentry>, &lt;taskbody>.</dd>
+        </dlentry>
+        <dlentry>
+          <dt>Changing specialization ancestry?</dt>
+          <dd>No.</dd>
+        </dlentry>
+        <dlentry>
+          <dt>Removing or replacing a processing feature that was defined in DITA 1.3?</dt>
+          <dd>No.</dd>
+        </dlentry>
+        <dlentry>
+          <dt>Are element or attribute groups being renamed or shuffled?</dt>
+          <dd>
+            <p>This solution can be achieved by adding <xmlelement>example</xmlelement> to the
+              following common element sets in
+                <filepath>dita/doctypes/rng/base/commonElementsMod.rng</filepath> : <ul
+                id="ul_ozn_yst_w3b">
+                <li>basic.block</li>
+                <li>basic.block.notbl</li>
+                <li>basic.block.nonote</li>
+                <li>basic.block.nopara</li>
+                <li>basic.block.nolq</li>
+              </ul><codeblock>&lt;define name="basic.block">
+        &lt;a:documentation>Elements common to most body-like contexts&lt;/a:documentation>
+        &lt;choice>
+          &lt;ref name="dl"/>
+          &lt;ref name="div" dita:since="1.3"/>
+          &lt;ref name="example"/>
+          &lt;ref name="fig"/>
+          &lt;ref name="image"/>
+          &lt;ref name="lines"/>
+          &lt;ref name="lq"/>
+          &lt;ref name="note"/>
+          &lt;ref name="object"/>
+          &lt;ref name="ol"/>
+          &lt;ref name="p"/>
+          &lt;ref name="pre"/>
+          &lt;ref name="simpletable"/>
+          &lt;ref name="sl"/>
+          &lt;ref name="table"/>
+          &lt;ref name="ul"/>
+        &lt;/choice>
+      &lt;/define>
+      &lt;define name="basic.block.notbl">
+        &lt;choice>
+          &lt;ref name="dl"/>
+          &lt;ref name="div" dita:since="1.3"/>
+          &lt;ref name="example"/>
+          &lt;ref name="fig"/>
+          &lt;ref name="image"/>
+          &lt;ref name="lines"/>
+          &lt;ref name="lq"/>
+          &lt;ref name="note"/>
+          &lt;ref name="object"/>
+          &lt;ref name="ol"/>
+          &lt;ref name="p"/>
+          &lt;ref name="pre"/>
+          &lt;ref name="sl"/>
+          &lt;ref name="ul"/>
+        &lt;/choice>
+      &lt;/define>
+      &lt;define name="basic.block.nonote">
+        &lt;choice>
+          &lt;ref name="dl"/>
+          &lt;ref name="div" dita:since="1.3"/>
+          &lt;ref name="example"/>
+          &lt;ref name="fig"/>
+          &lt;ref name="image"/>
+          &lt;ref name="lines"/>
+          &lt;ref name="lq"/>
+          &lt;ref name="object"/>
+          &lt;ref name="ol"/>
+          &lt;ref name="p"/>
+          &lt;ref name="pre"/>
+          &lt;ref name="simpletable"/>
+          &lt;ref name="sl"/>
+          &lt;ref name="table"/>
+          &lt;ref name="ul"/>
+        &lt;/choice>
+      &lt;/define>
+      &lt;define name="basic.block.nopara">
+        &lt;choice>
+          &lt;ref name="dl"/>
+          &lt;ref name="div" dita:since="1.3"/>
+          &lt;ref name="example"/>
+          &lt;ref name="fig"/>
+          &lt;ref name="image"/>
+          &lt;ref name="lines"/>
+          &lt;ref name="lq"/>
+          &lt;ref name="note"/>
+          &lt;ref name="object"/>
+          &lt;ref name="ol"/>
+          &lt;ref name="pre"/>
+          &lt;ref name="simpletable"/>
+          &lt;ref name="sl"/>
+          &lt;ref name="table"/>
+          &lt;ref name="ul"/>
+        &lt;/choice>
+      &lt;/define>
+      &lt;define name="basic.block.nolq">
+        &lt;choice>
+          &lt;ref name="dl"/>
+          &lt;ref name="div" dita:since="1.3"/>
+          &lt;ref name="example"/>
+          &lt;ref name="fig"/>
+          &lt;ref name="image"/>
+          &lt;ref name="lines"/>
+          &lt;ref name="note"/>
+          &lt;ref name="object"/>
+          &lt;ref name="ol"/>
+          &lt;ref name="p"/>
+          &lt;ref name="pre"/>
+          &lt;ref name="simpletable"/>
+          &lt;ref name="sl"/>
+          &lt;ref name="table"/>
+          &lt;ref name="ul"/>
+        &lt;/choice>
+      &lt;/define></codeblock></p>
+            <p>The solution requires the addition of a new common element
+              set:<codeblock>&lt;define name="basic.block.noex">
+        &lt;a:documentation>Elements common to most body-like contexts&lt;/a:documentation>
+        &lt;choice>
+          &lt;ref name="dl"/>
+          &lt;ref name="div" dita:since="1.3"/>
+          &lt;ref name="fig"/>
+          &lt;ref name="image"/>
+          &lt;ref name="lines"/>
+          &lt;ref name="lq"/>
+          &lt;ref name="note"/>
+          &lt;ref name="object"/>
+          &lt;ref name="ol"/>
+          &lt;ref name="p"/>
+          &lt;ref name="pre"/>
+          &lt;ref name="simpletable"/>
+          &lt;ref name="sl"/>
+          &lt;ref name="table"/>
+          &lt;ref name="ul"/>
+        &lt;/choice>
+      &lt;/define></codeblock></p>
+            <p>The solution requires the modification of the example.cnt model in
+                <filepath>dita/doctypes/rng/base/topicMod.rng</filepath> to use the new common
+              element set (to prevent nesting of
+              example):<codeblock>&lt;define name="example.cnt">
+      &lt;choice>
+        &lt;text/>
+        &lt;ref name="basic.block.noex"/>
+        &lt;ref name="basic.ph"/>
+        &lt;ref name="data.elements.incl"/>
+        &lt;ref name="foreign.unknown.incl"/>
+        &lt;ref name="title"/>
+        &lt;ref name="txt.incl"/>
+      &lt;/choice>
+    &lt;/define></codeblock></p>
+          </dd>
+        </dlentry>
+      </dl>
+    </section>
+    <section rev="2.0" id="sect_Migration">
+      <title>Migration plan</title>
+      <p>No existing content requires migration, since the <xmlelement>example</xmlelement> element
+        is an addition to existing content models.</p>
+      <!--<dl><dlentry><dt>Might any existing documents need to be migrated?</dt><dd>If so, how would this likely be accomplished: <ul><li>Manual updates or search/replace within files?</li><li>Script or other automated process to be provided by owner of this proposal?</li><li>Expecting vendor tools to accommodate migration?</li><li>Other method?</li></ul></dd></dlentry><dlentry><dt>Might any existing processors or implementations need to change their expectations?</dt><dd>...</dd></dlentry><dlentry><dt>Might any existing specialization or constraint modules need to be migrated?</dt><dd>For example:<ul><li>Are elements or attributes removed or renamed, such that they also need to be adjusted in specialization / constraint declarations?</li><li>Do content models change in a way that will impact existing specializations / constraints?</li><li>If specialization ancestry is changing, how likely is it that specializations of that element exist and need to be updated?</li><li>Are content model groups (like <codeph>basic.block</codeph>) or attribute groups (like <codeph>topicref.atts</codeph> or <codeph>univ.atts</codeph>) being renamed or shuffled in a way that will affect their usage in specialization or constraint modules? Note: moving a common attribute that is declared individually <i>into</i> such a group impacts specializations / constraints, because they will now have to declare the attribute, or the group, but not both.</li><li>Is an element or attribute moving out of the base and into a new module, so that configured grammar file shells must be updated to make use of it?</li></ul></dd></dlentry><dlentry><dt>If no migration need is anticipated, why not?</dt><dd>...</dd></dlentry></dl>-->
+    </section>
+    <section id="sect_Costs">
+      <title>Costs</title>
+      <!--<p>Outline the impact (time and effort) of the feature on the following groups.</p>-->
+      <dl>
+        <dlentry>
+          <dt>Maintainers of the grammar files</dt>
+          <dd>Grammar files need to be updated as outlined in this proposal. Downstream schema
+            generation should be unaffected.</dd>
+        </dlentry>
+        <dlentry>
+          <dt>Editors of the DITA specification</dt>
+          <dd>Since the content model appendix is auto-generated, no additional changes to the DITA
+            specification is
+            needed.<!--<ul><li>How many new topics will be required?</li><li>How many existing topics will need to be edited?</li><li>Will the feature require substantial changes to the information architecture of the DITA specification? If so, what?</li><li rev="2.0">If there is new terminology, is it likely to conflict with any usage of those terms in the existing specification?</li></ul>--></dd>
+        </dlentry>
+        <dlentry>
+          <dt>Vendors of tools</dt>
+          <dd>Tool vendors may need to update functionality if they have unique support for display
+            or processing of the <xmlelement>example</xmlelement> elements. Otherwise, no changes
+            should be necessary.</dd>
+        </dlentry>
+        <dlentry>
+          <dt>DITA community-at-large</dt>
+          <dd>The solution should improve authoring and user experience with the addition of more
+            places that <xmlelement>example</xmlelement> is
+            allowed.<!--<ul><li>Will this feature add to the perception that DITA is becoming too complex?</li><li>Will it be simple for end users to understand?</li><li rev="2.0">If the feature breaks backwards compatibility, how many documents are likely to be affected, and what is the cost of migration?</li></ul>--></dd>
+        </dlentry>
+        <!--<dlentry><dt>Producing migration instructions or tools</dt><dd><ul><li>How extensive will migration instructions be, if it is integrated into an overall 1.3 → 2.0 migration publication or white paper?</li><li>Will this require an independent white paper or other publication to provide migration details?</li><li>Do migration tools need to be created before this change can be made? If so, how complex will those tools be to create and to use?</li></ul></dd></dlentry>-->
+      </dl>
+    </section>
+    <section id="sect_Examples"><title>Examples</title>See <xref
+        href="#IssueNumber297/sect_UseCases" format="dita"/>, above.</section>
+  </refbody>
+</reference>
+<?Pub Caret -3?>
+<?Pub *0000003625?>
+<?acrolinxCheckData timeStarted="2019-08-28T16:32:13.076Z[UTC]" score="67" status="yellow" scorecardUrl="http://denacrp1:8031/output/en/ddbmyrfopexfhmdf5gnmdzqfgy_report.html" ?>
