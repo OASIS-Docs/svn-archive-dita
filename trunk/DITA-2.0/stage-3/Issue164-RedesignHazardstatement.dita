@@ -1,17 +1,14 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE dita PUBLIC "-//OASIS//DTD DITA Composite//EN" "ditabase.dtd">
 <dita>
-  <topic id="topic_aqh_5zt_3h">
+  <topic id="issue164-stage-three">
     <title>Stage three: #164 Redesign <xmlelement> hazardstatement</xmlelement></title>
-    <shortdesc>Redesign the hazard statement domain to better support current standards and
-      authoring requirements.</shortdesc>
+    <shortdesc
+      conref="../stage-2/Issue164-RedesignHazardstatement.dita#issue164-stage-two/shortdesc"/>
     <body>
       <section>
-        <title>Champions</title>
-        <sl>
-          <sli>Kristen James Eberlein, Eberlein Consulting LLC</sli>
-          <sli>Dawn Stevens, Comtech Services, Inc</sli>
-        </sl>
+        <title>Champion</title>
+        <p>Kristen James Eberlein, Eberlein Consulting LLC</p>
       </section>
       <section>
         <title>Tracking information</title>
@@ -29,17 +26,20 @@
           </strow>
           <strow>
             <stentry>Stage 2 proposal submitted</stentry>
-            <stentry/>
+            <stentry>17 September 2019</stentry>
             <stentry>
               <sl>
-                <sli>DITA</sli>
-                <sli>PDF</sli>
+                <sli><xref
+                    href="http://tools.oasis-open.org/version-control/browse/wsvn/dita/trunk/DITA-2.0/stage-2/Issue164-RedesignHazardstatement.dita"
+                    format="xml" scope="external">DITA</xref></sli>
+                <sli><xref href="https://lists.oasis-open.org/archives/dita/201909/msg00058.html"
+                    format="html" scope="external">PDF</xref></sli>
               </sl>
             </stentry>
           </strow>
           <strow>
             <stentry>Stage 2 proposal discussed</stentry>
-            <stentry/>
+            <stentry>17 September 2019</stentry>
             <stentry>Minutes</stentry>
           </strow>
           <strow>
@@ -67,7 +67,7 @@
       <section>
         <title>Approved technical requirements</title>
         <ul
-          conref="../stage-2/Issue164-RedesignHazardstatement.dita#IssueNumber00/stage-2-technical-requirements">
+          conref="../stage-2/Issue164-RedesignHazardstatement.dita#issue164-stage-two/stage-2-technical-requirements">
           <li/>
         </ul>
       </section>
@@ -104,8 +104,9 @@
 >
 </line-through>&lt;!--                    LONG NAME: Hazard Statement                -->
 &lt;!ENTITY % hazardstatement.content
-                       "((%messagepanel;)+,
-                         (%hazardsymbol;)*)"
+                       <line-through>"((%messagepanel;)+,
+                         (%hazardsymbol;)*)"</line-through>
+                       <b>"(%messagepanel;)+"</b>
 >
 &lt;!ENTITY % hazardstatement.attributes
               "type
@@ -122,7 +123,8 @@
                            tip |</line-through>
                            warning |
                            -dita-use-conref-target)
-                                    #IMPLIED
+                                    <line-through>#IMPLIED</line-through>
+                                    <b>#REQUIRED</b>
                spectitle
                           CDATA
                                     #IMPLIED
@@ -148,10 +150,31 @@
                          (
                           ((%consequence;)*, (%howtoavoid;)+) |
                           ((%howtoavoid;)+, (%consequence;)*)
-                          )
+                          ),(%hazardsymbol;)*
                          )"</b>
 >
 ...
+&lt;!--                    LONG NAME: The Type of Hazard              -->
+&lt;!ENTITY % typeofhazard.content
+                       <line-through>"(%words.cnt; |
+                         %ph; |
+                         %tm;)*"</line-through>
+                       <b>"(%words.cnt; |
+                         %ph; |
+                         %tm; |
+                         %hazardsymbol;)*"</b>
+>
+...
+&lt;!--                    LONG NAME: Consequences of not Avoiding the Hazard -->
+&lt;!ENTITY % consequence.content
+                       <line-through>"(%words.cnt; |
+                         %ph; |
+                         %tm;)*"</line-through>
+                       <b>"(%words.cnt; |
+                         %ph; |
+                         %tm; |
+                         %hazardsymbol;)*"</b>
+>
 &lt;!--                    LONG NAME: How to Avoid the Hazard         -->
 &lt;!ENTITY % howtoavoid.content
               <line-through>"(%hazard.cnt;)*"</line-through>
@@ -160,10 +183,26 @@
                 %sl; |
                 %ul; |
                 %ol; |
-                %simpletable;)*"</b>
+                %simpletable; |
+                %hazardsymbol;)*"</b>
 >
 >
-></codeblock>
+>
+...
+&lt;!-- ============================================================= -->
+&lt;!--             SPECIALIZATION ATTRIBUTE DECLARATIONS             -->
+&lt;!-- ============================================================= -->
+  
+&lt;!ATTLIST  hazardstatement   class CDATA "+ topic/note hazard-d/hazardstatement ">
+<line-through>&lt;!ATTLIST  messagepanel      class CDATA "+ topic/ul hazard-d/messagepanel "></line-through><b>
+&lt;!ATTLIST  messagepanel      class CDATA "+ topic/div hazard-d/messagepanel "></b>
+&lt;!ATTLIST  hazardsymbol      class CDATA "+ topic/image hazard-d/hazardsymbol ">
+<line-through>&lt;!ATTLIST  typeofhazard      class CDATA "+ topic/li hazard-d/typeofhazard ">
+&lt;!ATTLIST  consequence       class CDATA "+ topic/li hazard-d/consequence ">
+&lt;!ATTLIST  howtoavoid        class CDATA "+ topic/li hazard-d/howtoavoid "></line-through><b>
+&lt;!ATTLIST  typeofhazard      class CDATA "+ topic/div hazard-d/typeofhazard ">
+&lt;!ATTLIST  consequence       class CDATA "+ topic/div hazard-d/consequence ">
+&lt;!ATTLIST  howtoavoid        class CDATA "+ topic/div hazard-d/howtoavoid "></b></codeblock>
         </fig>
         <fig>
           <title>Changes to <filepath>hazardstatementDomain.rng</filepath></title>
@@ -186,30 +225,38 @@
         &lt;oneOrMore>
           &lt;ref name="messagepanel"/>
         &lt;/oneOrMore>
-        &lt;zeroOrMore>
+        <line-through>&lt;zeroOrMore>
           &lt;ref name="hazardsymbol"/>
-        &lt;/zeroOrMore>
+        &lt;/zeroOrMore></line-through>
       &lt;/define>
-      &lt;define name="hazardstatement.attributes">
-        &lt;optional>
+      &lt;define name="hazardstatement.attributes">        &lt;optional><line-through>
           &lt;attribute name="type">
             &lt;choice>
-              <line-through>&lt;value>attention&lt;/value></line-through>
+              &lt;value>attention&lt;/value>
               &lt;value>caution&lt;/value>
               &lt;value>danger&lt;/value>
-              <line-through>&lt;value>fastpath&lt;/value>
+              &lt;value>fastpath&lt;/value>
               &lt;value>important&lt;/value>
-              &lt;value>note&lt;/value></line-through>
+              &lt;value>note&lt;/value>
               &lt;value>notice&lt;/value>
-              <line-through>&lt;value>other&lt;/value>
+              &lt;value>other&lt;/value>
               &lt;value>remember&lt;/value>
               &lt;value>restriction&lt;/value>
-              &lt;value>tip&lt;/value></line-through>
+              &lt;value>tip&lt;/value>
               &lt;value>warning&lt;/value>
               &lt;value>-dita-use-conref-target&lt;/value>
             &lt;/choice>
           &lt;/attribute>
-        &lt;/optional>
+        &lt;/optional></line-through><b>
+        &lt;attribute name="type">
+          &lt;choice>
+            &lt;value>caution&lt;/value>
+            &lt;value>danger&lt;/value>
+            &lt;value>notice&lt;/value>
+            &lt;value>warning&lt;/value>
+            &lt;value>-dita-use-conref-target&lt;/value>
+          &lt;/choice>
+        &lt;/attribute></b>
         &lt;optional>
           &lt;attribute name="spectitle"/>
         &lt;/optional>
@@ -261,7 +308,36 @@
               &lt;/zeroOrMore>
             &lt;/group>
           &lt;/choice>
+          &lt;zeroOrMore>
+            &lt;ref name="hazardsymbol"/>
+          &lt;/zeroOrMore>
         &lt;/group></b>
+      &lt;/define>
+...
+    &lt;div>
+      &lt;a:documentation>LONG NAME: The Type of Hazard&lt;/a:documentation>
+      &lt;define name="typeofhazard.content">
+        &lt;zeroOrMore>
+          &lt;choice>
+            &lt;ref name="words.cnt"/>
+            &lt;ref name="ph"/>
+            &lt;ref name="tm"/>
+            <b>&lt;ref name="hazardsymbol"/></b>
+          &lt;/choice>
+        &lt;/zeroOrMore>
+      &lt;/define>
+...
+    &lt;div>
+      &lt;a:documentation>LONG NAME: Consequences of not Avoiding the Hazard&lt;/a:documentation>
+      &lt;define name="consequence.content">
+        &lt;zeroOrMore>
+          &lt;choice>
+            &lt;ref name="words.cnt"/>
+            &lt;ref name="ph"/>
+            &lt;ref name="tm"/>
+            <b>&lt;ref name="hazardsymbol"/></b>
+          &lt;/choice>
+        &lt;/zeroOrMore>
       &lt;/define>
 ...
     &lt;div>
@@ -278,89 +354,320 @@
             &lt;ref name="ol"/>
             &lt;ref name="ul"/>
             &lt;ref name="simpletable"/>
+            &lt;ref name="hazardsymbol"/>
           &lt;/choice>
         &lt;/zeroOrMore></b>
       &lt;/define>
-...</codeblock>
+...  
+  &lt;div>
+    &lt;a:documentation>Specialization attributes. Global attributes and class
+      defaults&lt;/a:documentation>
+
+    &lt;define name="hazardstatement.attlist" combine="interleave">
+      &lt;optional>
+        &lt;attribute name="class" a:defaultValue="+ topic/note hazard-d/hazardstatement "/>
+      &lt;/optional>
+    &lt;/define>
+    &lt;define name="messagepanel.attlist" combine="interleave">
+      &lt;optional>
+        <line-through>&lt;attribute name="class" a:defaultValue="+ topic/ul hazard-d/messagepanel "/></line-through>
+        <b>&lt;attribute name="class" a:defaultValue="+ topic/div hazard-d/messagepanel "/></b>
+      &lt;/optional>
+    &lt;/define>
+    &lt;define name="hazardsymbol.attlist" combine="interleave">
+      &lt;optional>
+        &lt;attribute name="class" a:defaultValue="+ topic/image hazard-d/hazardsymbol "/>
+      &lt;/optional>
+    &lt;/define>
+    &lt;define name="typeofhazard.attlist" combine="interleave">
+      &lt;optional>
+        <line-through>&lt;attribute name="class" a:defaultValue="+ topic/li hazard-d/typeofhazard "/></line-through>
+        <b>&lt;attribute name="class" a:defaultValue="+ topic/div hazard-d/typeofhazard "/></b>
+      &lt;/optional>
+    &lt;/define>
+    &lt;define name="consequence.attlist" combine="interleave">
+      &lt;optional>
+        <line-through>&lt;attribute name="class" a:defaultValue="+ topic/li hazard-d/consequence "/></line-through>
+        <b>&lt;attribute name="class" a:defaultValue="+ topic/div hazard-d/consequence "/></b>
+      &lt;/optional>
+    &lt;/define>
+    &lt;define name="howtoavoid.attlist" combine="interleave">
+      &lt;optional>
+        <line-through>&lt;attribute name="class" a:defaultValue="+ topic/li hazard-d/howtoavoid "/></line-through>
+        <b>&lt;attribute name="class" a:defaultValue="+ topic/div hazard-d/howtoavoid "/></b>
+      &lt;/optional>
+    &lt;/define>
+  &lt;/div></codeblock>
         </fig>
-        <!--<p>If this has an impact on configured doctype shells (such as a proposal to add a new domain), be sure to include changes to any relevant shells like <filepath>basetopic.dtd</filepath> or <filepath>basemap.dtd</filepath>.</p>-->
       </section>
-<section>
-<title>Modified terminology</title>
-<p>List any new or modified terms that are or should be part of the terminology topic: <xref
-href="http://docs.oasis-open.org/dita/dita/v1.3/errata01/os/complete/part1-base/archSpec/base/dita-terminology.html"
-format="html" scope="external"/>.</p>
-<p>The exact definitions should be part of the following section.</p>
-</section>
+      <section>
+        <title>Modified terminology</title>
+        <p>None</p>
+      </section>
       <section>
         <title>Modified specification documentation</title>
         <!--<p>Provide a listing of new or modified topics. For existing topics, provide the location of the DITA 1.3 topic; for new topics, suggest where you think the topic should be located in the TOC.</p><p>List the exact language suggested for the topics. For existing topics, you can use a table to compare the DITA 1.3 text and the proposed text for DITA 2.0. For new topics, use the templates nested within this topic. </p>-->
-        <p>The following figures contain precise suggestions for changes to be made to topics. The
-          following conventions are used to indicate textual changes:</p>
-        <ul>
-          <li> Deletions are indicated with line through and red text, for example,
-              <line-through>deletion</line-through>. </li>
-          <li>Insertions are indicated with underlining and green text, for example,
-              <u>insertion</u>.</li>
-        </ul>
+        <note>All numeric references here are to the DITA 2.0 specification, <xref
+            href="https://lists.oasis-open.org/archives/dita/201908/msg00094.html" format="html"
+            scope="external">working draft 11</xref>.</note>
+        <p>The following table contains precise suggestions for changes to be made to topics.
+          Deletions are indicated with line through and red text, for example,
+            <line-through>deletion</line-through>.</p>
+        <simpletable frame="all" relcolwidth="1* 1* 1*">
+          <sthead>
+            <stentry>Topic</stentry>
+            <stentry>DITA 2.0, working draft 11 content</stentry>
+            <stentry>New content</stentry>
+          </sthead>
+          <strow>
+            <stentry>10.6.2.1 <xmlelement>consequence</xmlelement></stentry>
+            <stentry>
+              <p><b>Specialization hierarchy</b></p>
+              <p><line-through>The <xmlelement>consequence</xmlelement> element is specialized from
+                    <xmlelement>ul</xmlelement>. It is defined in the hazard-statement domain
+                  module.</line-through></p>
+            </stentry>
+            <stentry>
+              <p><b>Specialization hierarchy</b></p>
+              <p>The <xmlelement>consequence</xmlelement> element is specialized from
+                  <xmlelement>div</xmlelement>. It is defined in the hazard-statement domain
+                module.</p>
+            </stentry>
+          </strow>
+          <strow>
+            <stentry>10.6.2.2 <xmlelement>hazardstatement</xmlelement></stentry>
+            <stentry>
+              <p><b>Attributes</b></p>
+              <p>The following attributes are available on this element: <xref
+                  keyref="attributes-universal"/> and <xref
+                  keyref="attributes-specialization/spectitle"/>, and the attributes defined
+                below.</p>
+              <dl>
+                <dlentry>
+                  <dt><xmlatt>type</xmlatt></dt>
+                  <dd><line-through>Describes the level of hazard. Safety hazard level definitions
+                      correspond to the same values in the ANSI Z535 and the ISO 3864 standards.
+                      Note that this differs from the <xmlatt>type</xmlatt> attribute on many other
+                      DITA elements. See <xref keyref="attributes-type"/> for detailed information
+                      on supported values and processing implications. Available values are note,
+                      tip, fastpath, restriction, important, remember, attention, caution, notice,
+                      danger, warning, other, and <xref keyref="attributes-useconreftarget"
+                        >-dita-use-​conref-​target</xref>. </line-through></dd>
+                </dlentry>
+                <dlentry>
+                  <dt><line-through><xmlatt>othertype</xmlatt></line-through></dt>
+                  <dd><line-through>Indicates an alternate note type, when the type is not available
+                      in the <xmlatt>type</xmlatt> attribute value list. This value is used as the
+                      user-provided note title when the <xmlatt>type</xmlatt> attribute value is set
+                      to &quot;other.&quot;</line-through></dd>
+                </dlentry>
+              </dl>
+            </stentry>
+            <stentry>
+              <p><b>Attributes</b></p>
+              <p>The following attributes are available on this element: <xref
+                  keyref="attributes-universal"/> and <xref
+                  keyref="attributes-specialization/spectitle"/>, and the attributes defined
+                below.</p>
+              <dl>
+                <dlentry>
+                  <dt><xmlatt>type</xmlatt></dt>
+                  <dd>Indicates the level of hazard. The values correspond to the signal words
+                    defined by the ANSI Z535.6 standard:<dl>
+                      <dlentry>
+                        <dt><xmlatt>caution</xmlatt></dt>
+                        <dd>Indicates a hazardous situation that, if not avoided, could result in
+                          minor or moderate injury.</dd>
+                      </dlentry>
+                      <dlentry>
+                        <dt><xmlatt>danger</xmlatt></dt>
+                        <dd>Indicates a hazardous situation that, if not avoided, will result in
+                          death or serious injury. This signal word is to be limited to the most
+                          extreme situations.</dd>
+                      </dlentry>
+                      <dlentry>
+                        <dt><xmlatt>notice</xmlatt></dt>
+                        <dd>Indicates information considered important but not hazard-related, for
+                          example, messages relating to property damage.</dd>
+                      </dlentry>
+                      <dlentry>
+                        <dt><xmlatt>warning</xmlatt></dt>
+                        <dd>Indicates a hazardous situation that, if not avoided, could result in
+                          death or serious injury.</dd>
+                      </dlentry>
+                    </dl></dd>
+                </dlentry>
+              </dl>
+            </stentry>
+          </strow>
+          <strow>
+            <stentry>10.6.2.3 <xmlelement>hazardsymbol</xmlelement></stentry>
+            <stentry>
+              <p>Not applicable</p>
+            </stentry>
+            <stentry>
+              <p><b>Usage information</b></p>
+              <p>When a <xmlelement>hazardsymbol</xmlelement> element is directly contained by
+                  <xmlelement>messagepanel</xmlelement>, the <xmlelement>hazardsymbol</xmlelement>
+                is assumed to be associated with the  <xmlelement>typeofhazard</xmlelement>
+                element.</p>
+            </stentry>
+          </strow>
+          <strow>
+            <stentry>10.6.2.4 <xmlelement>howtoavoid</xmlelement></stentry>
+            <stentry>
+              <p><b>Specialization hierarchy</b></p>
+              <p><line-through>The <xmlelement>howtoavoid</xmlelement> element is specialized from
+                    <xmlelement>ul</xmlelement>. It is defined in the hazard-statement domain
+                  module.</line-through></p>
+            </stentry>
+            <stentry>
+              <p><b>Specialization hierarchy</b></p>
+              <p>The <xmlelement>howtoavoid</xmlelement> element is specialized from
+                  <xmlelement>div</xmlelement>. It is defined in the hazard-statement domain
+                module.</p>
+            </stentry>
+          </strow>
+          <strow>
+            <stentry>10.6.2.5 <xmlelement>messagepanel</xmlelement></stentry>
+            <stentry>
+              <p><b>Specialization hierarchy</b></p>
+              <p><line-through>The <xmlelement>messagepanel</xmlelement> element is specialized from
+                    <xmlelement>ul</xmlelement>. It is defined in the hazard-statement domain
+                  module.</line-through></p>
+            </stentry>
+            <stentry>
+              <p><b>Specialization hierarchy</b></p>
+              <p>The <xmlelement>messagepanel</xmlelement> element is specialized from
+                  <xmlelement>div</xmlelement>. It is defined in the hazard-statement domain
+                module.</p>
+            </stentry>
+          </strow>
+          <strow>
+            <stentry>10.6.2.6<xmlelement>typeofhazard</xmlelement></stentry>
+            <stentry>
+              <p><b>Specialization hierarchy</b></p>
+              <p><line-through>The <xmlelement>typeofhazard</xmlelement> element is specialized from
+                    <xmlelement>ul</xmlelement>. It is defined in the hazard-statement domain
+                  module.</line-through></p>
+            </stentry>
+            <stentry>
+              <p><b>Specialization hierarchy</b></p>
+              <p>The <xmlelement>typeofhazard</xmlelement> element is specialized from
+                  <xmlelement>div</xmlelement>. It is defined in the hazard-statement domain
+                module.</p>
+            </stentry>
+          </strow>
+        </simpletable>
+        <p>The following figures contains new content for the examples for the hazard-statement
+          domain topics.</p>
         <fig>
-          <title>Changes to <xmlelement>hazardstatement</xmlelement></title>
-          <p><b>Attributes</b></p>
-          <p>The following attributes are available on this element: <xref
-              keyref="attributes-universal"/> and <xref keyref="attributes-specialization/spectitle"
-            />, and the attributes defined below.</p>
-          <dl>
-            <dlentry>
-              <dt><xmlatt>type</xmlatt></dt>
-              <dd><line-through>Describes the level of hazard. Safety hazard level definitions
-                  correspond to the same values in the ANSI Z535 and the ISO 3864 standards. Note
-                  that this differs from the <xmlatt>type</xmlatt> attribute on many other DITA
-                  elements. See <xref keyref="attributes-type"/> for detailed information on
-                  supported values and processing implications. Available values are note, tip,
-                  fastpath, restriction, important, remember, attention, caution, notice, danger,
-                  warning, other, and <xref keyref="attributes-useconreftarget"
-                    >-dita-use-​conref-​target</xref>. </line-through></dd>
-              <dd>Indicates the level of hazard. The values correspond to the signal words defined
-                by the ANSI Z535.6 standard:<dl>
-                  <dlentry>
-                    <dt><xmlatt>caution</xmlatt></dt>
-                    <dd>Indicates a hazardous situation that, if not avoided, could result in minor
-                      or moderate injury.</dd>
-                  </dlentry>
-                  <dlentry>
-                    <dt><xmlatt>danger</xmlatt></dt>
-                    <dd>Indicates a hazardous situation that, if not avoided, will result in death
-                      or serious injury. This signal word is to be limited to the most extreme
-                      situations.</dd>
-                  </dlentry>
-                  <dlentry>
-                    <dt><xmlatt>notice</xmlatt></dt>
-                    <dd>Indicates information considered important but not hazard-related, for
-                      example, messages relating to property damage.</dd>
-                  </dlentry>
-                  <dlentry>
-                    <dt><xmlatt>warning</xmlatt></dt>
-                    <dd>Indicates a hazardous situation that, if not avoided, could result in death
-                      or serious injury.</dd>
-                  </dlentry>
-                </dl></dd>
-            </dlentry>
-            <dlentry>
-              <dt><line-through><xmlatt>othertype</xmlatt></line-through></dt>
-              <dd><line-through>Indicates an alternate note type, when the type is not available in
-                  the <xmlatt>type</xmlatt> attribute value list. This value is used as the
-                  user-provided note title when the <xmlatt>type</xmlatt> attribute value is set to
-                  &quot;other.&quot;</line-through></dd>
-            </dlentry>
-          </dl>
+          <title>Changes to <xmlelement>consequence</xmlelement> example</title>
+          <p>In the following code sample, a hazard statement is assigned a "caution" signal word.
+            The hazard image is explicitly associated with the type of hazard.</p>
+          <codeblock>&lt;hazardstatement type="caution"&gt;
+  &lt;messagepanel&gt;
+    &lt;typeofhazard&gt;
+      &lt;hazardsymbol href="hotsurface.png"/&gt;
+      HOT SURFACES
+    &lt;/typeofhazard&gt;
+    <b>&lt;consequence&gt;</b>Contact may cause a burn.<b>&lt;/consequence&gt;</b>
+    &lt;howtoavoid&gt;Wear gloves before servicing internal parts.&lt;/howtoavoid&gt;
+  &lt;/messagepanel&gt; 
+&lt;/hazardstatement&gt;</codeblock>
+        </fig>
+        <fig>
+          <title>Changes to <xmlelement>hazardstatement</xmlelement> example</title>
+          <p/>
+          <codeblock/>
+        </fig>
+        <fig>
+          <title>Changes to <xmlelement>hazardsymbol</xmlelement> example</title>
+          <p/>
+          <codeblock/>
+        </fig>
+        <fig>
+          <title>Changes to <xmlelement>howtoavoid</xmlelement>  example</title>
+          <p>The following code sample illustrates a hazard statement with the signal word of
+            "notice", which is reserved for situations that only involve possible property damage.
+            The <xmlelement>howtoavoid</xmlelement> element provides instructions about how to avoid
+            possible damage.</p>
+          <codeblock>&lt;hazardstatement type="notice">
+  &lt;messagepanel>
+    &lt;typeofhazard>
+      &lt;hazardsymbol href="agressivesolvent.png"/>
+      Machinery Damage&lt;/typeofhazard>
+    <b>&lt;howtoavoid></b>
+      &lt;hazardsymbol href="readmanual.png"/>
+      &lt;ul>
+        &lt;li>Do NOT use solvents to clean the drum surface&lt;/sli>
+	 &lt;li>Read manual for proper drum cleaning procedure&lt;/sli>
+      &lt;/ul>
+    <b>&lt;/howtoavoid></b>
+  &lt;/messagepanel>
+&lt;/hazardstatement></codeblock>
+        </fig>
+        <fig>
+          <title>Changes to <xmlelement>messagepanel</xmlelement> example</title>
+          <p>The following code sample generates an ANSI X 535.6 grouped safety message that
+            specifies information about multiple hazards.</p>
+          <codeblock>&lt;hazardstatement type="warning">
+  <b>&lt;messagepanel></b>
+    &lt;typeofhazard>
+      &lt;hazardsymbol keyref="electric-shock-hazard"/>
+      ELECTRIC SHOCK HAZARD&lt;/typeofhazard>
+      &lt;consequence>The equipment must be grounded. Improper grounding, setup, or usage of
+                    the system can cause electric shock
+      &lt;/consequence>
+      &lt;howtoavoid>
+        &lt;hazardsymbol keyref="ground-power-source"/>
+        &lt;ul>
+          &lt;li>Turn off and disconnect power at main switch before disconnecting any
+              cables or before servicing or installing any equipment.&lt;/li>
+          &lt;li>Connect only to grounded power sources.&lt;/li>
+          &lt;li>All electric wiring must be done by a qualified electrician and comply
+              with all local codes and regulations.&lt;/li>
+        &lt;/ul>
+      &lt;/howtoavoid>
+    <b>&lt;/messagepanel></b>
+    ...
+    <b>&lt;messagepanel></b>
+      &lt;typeofhazard>
+        &lt;hazardsymbol keyref="burn-hazard"/>
+        BURN HAZARD&lt;/typeofhazard>
+        &lt;consequence>Electric sufaces and fluid can become very hot during
+                    operation.&lt;/consequence>
+        &lt;howtoavoid>
+          To avoid burns:
+          &lt;ul>
+            &lt;li>Do not touch hot fluid or equipment.&lt;/li>
+          &lt;/ul>
+        &lt;/howtoavoid>
+  <b>&lt;/messagepanel></b>
+&lt;/hazardstatement></codeblock>
+        </fig>
+        <fig>
+          <title>Changes to <xmlelement>typeofhazard</xmlelement> example</title>
+          <p>The following code sample generate a "Caution" hazard statement, which warns users
+            against lifting heavy objects without referring to the product safety manual.</p>
+          <codeblock>&lt;hazardstatement type="caution">
+  &lt;messagepanel>
+    &lt;typeofhazard>
+      &lt;hazardsymbol href="heavy-object.png"/>
+      Lifting hazard
+    &lt;/typeofhazard>
+    &lt;consequence>May result in injury.&lt;/consequence>
+    &lt;howtoavoid>See safety manual for lifting instructions.&lt;/howtoavoid>
+  &lt;/messagepanel>
+&lt;/hazardstatement></codeblock>
         </fig>
       </section>
-<section>
-<title>Migration plans for backwards incompatibilities</title>
+      <section>
+        <title>Migration plans for backwards incompatibilities</title>
         <!--<p>If the stage 2 proposal includes any backwards incompatible changes, describe how those will be addressed, or describe the tools that can automate this change.</p>-->
         <p>Implementations that use the hazard statement domain will need to search their DITA
           source to determine if <xmlelement>hazardstatement</xmlelement> elements use any of the
-          values for the <xmlatt>type</xmlatt> attribute that are removed in DITA 2.0:</p>
+          values for the <xmlatt>type</xmlatt> attribute that have been removed in DITA 2.0:</p>
         <ul>
           <li>fastpath</li>
           <li>important</li>
@@ -373,13 +680,21 @@ format="html" scope="external"/>.</p>
         <p>If any such elements are found, companies will need to assess the hazard statement and do
           one of the following:</p>
         <ul>
-          <li>Change the value of the <xmlatt>type</xmlatt> attribute on the <xmlelement/>
-            element</li>
-          <li>hazardstatement</li>
+          <li>Change the value of the <xmlatt>type</xmlatt> attribute on the
+              <xmlelement>hazardstatement</xmlelement> element</li>
           <li>Convert the <xmlelement>hazardstatement</xmlelement> element to a
               <xmlelement>note</xmlelement> element</li>
         </ul>
-</section>
+        <p>Implementations will need to move <xmlelement>hazardsymbol</xmlelement> elements into one
+          of the following elements:</p>
+        <ul>
+          <li><xmlelement>consequence</xmlelement></li>
+          <li><xmlelement>howtoavoid</xmlelement></li>
+          <li><xmlelement>typeofhazard</xmlelement></li>
+          <li>(Discouraged, except as an interim migration step)
+              <xmlelement>messagepanel</xmlelement></li>
+        </ul>
+      </section>
     </body>
   </topic>
 </dita>
