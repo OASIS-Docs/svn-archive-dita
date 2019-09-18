@@ -495,6 +495,11 @@
                         <dd>Indicates a hazardous situation that, if not avoided, could result in
                           death or serious injury.</dd>
                       </dlentry>
+                      <dlentry>
+                        <dt>-dita-use-conref-target </dt>
+                        <dd>See <xref keyref="attributes-useconreftarget"/> for more information.
+                        </dd>
+                      </dlentry>
                     </dl></dd>
                 </dlentry>
               </dl>
@@ -559,7 +564,7 @@
             </stentry>
           </strow>
         </simpletable>
-        <p>The following figures contains new content for the examples for the hazard-statement
+        <p>The following figures contains new content for the examples in the hazard-statement
           domain topics.</p>
         <fig>
           <title>Changes to <xmlelement>consequence</xmlelement> example</title>
@@ -578,20 +583,52 @@
         </fig>
         <fig>
           <title>Changes to <xmlelement>hazardstatement</xmlelement> example</title>
-          <p/>
-          <codeblock/>
+          <p>The following code sample defines a hazard statement with a signal word of
+            "DANGER."</p>
+          <codeblock>&lt;hazardstatement type="danger">
+  &lt;messagepanel>
+    &lt;typeofhazard>
+    &lt;hazardsymbol href="rotatingblade.png"/>
+    Rotating blade&lt;/typeofhazard>
+    &lt;consequence>Moving parts can crush and cut.&lt;/consequence>
+    &lt;howtoavoid>Follow lockout procedure before servicing.&lt;/howtoavoid>
+  &lt;/messagepanel>
+&lt;/hazardstatement></codeblock>
         </fig>
         <fig>
           <title>Changes to <xmlelement>hazardsymbol</xmlelement> example</title>
-          <p/>
-          <codeblock/>
+          <p>The following code sample defines a hazard statement with a signal word of "DANGER."
+            The <xmlelement>hazardsymbol</xmlelement> element is explicitly associated with the
+              <xmlelement>typeofhazard</xmlelement> element.</p>
+          <codeblock>&lt;hazardstatement type="danger">
+  &lt;messagepanel>
+    &lt;typeofhazard>
+    <b>&lt;hazardsymbol href="rotatingblade.png"/></b>
+    Rotating blade&lt;/typeofhazard>
+    &lt;consequence>Moving parts can crush and cut.&lt;/consequence>
+    &lt;howtoavoid>Follow lockout procedure before servicing.&lt;/howtoavoid>
+  &lt;/messagepanel>
+&lt;/hazardstatement></codeblock>
+          <p>In the following code sample, the <xmlelement>hazardsymbol</xmlelement> is contained by
+            the <xmlelement>messagepanel</xmlelement> element. By default, this markup also
+            associates the <xmlelement>hazardsymbol</xmlelement> element with the
+              <xmlelement>typeofhazard</xmlelement> element. This markup can be useful when
+            migrating hazard statements from earlier versions to DITA 2.0.</p>
+          <codeblock>&lt;hazardstatement type="danger">
+  &lt;messagepanel>
+    &lt;typeofhazard>Rotating blade&lt;/typeofhazard>
+    &lt;consequence>Moving parts can crush and cut.&lt;/consequence>
+    &lt;howtoavoid>Follow lockout procedure before servicing.&lt;/howtoavoid>
+    <b>&lt;hazardsymbol href="rotatingblade.png"/></b>
+  &lt;/messagepanel>
+&lt;/hazardstatement></codeblock>
         </fig>
         <fig>
           <title>Changes to <xmlelement>howtoavoid</xmlelement>  example</title>
           <p>The following code sample illustrates a hazard statement with the signal word of
-            "notice", which is reserved for situations that only involve possible property damage.
-            The <xmlelement>howtoavoid</xmlelement> element provides instructions about how to avoid
-            possible damage.</p>
+            "notice", which is reserved for situations that only involve possible property damage or
+            other undesirable states. The <xmlelement>howtoavoid</xmlelement> element provides
+            instructions about how to avoid the undesirable state.</p>
           <codeblock>&lt;hazardstatement type="notice">
   &lt;messagepanel>
     &lt;typeofhazard>
@@ -665,35 +702,174 @@
       <section>
         <title>Migration plans for backwards incompatibilities</title>
         <!--<p>If the stage 2 proposal includes any backwards incompatible changes, describe how those will be addressed, or describe the tools that can automate this change.</p>-->
-        <p>Implementations that use the hazard statement domain will need to search their DITA
-          source to determine if <xmlelement>hazardstatement</xmlelement> elements use any of the
-          values for the <xmlatt>type</xmlatt> attribute that have been removed in DITA 2.0:</p>
+        <p>This proposal contains three backwards-incompatible changes:</p>
         <ul>
-          <li>fastpath</li>
-          <li>important</li>
-          <li>note</li>
-          <li>other</li>
-          <li>remember</li>
-          <li>restriction</li>
-          <li>tip</li>
+          <li>Making the <xmlatt>type</xmlatt> attribute on <xmlelement>hazardstatement</xmlelement>
+            required</li>
+          <li>Removal of certain values for the <xmlatt>type</xmlatt> attribute on
+              <xmlelement>hazardstatement</xmlelement></li>
+          <li>Removal of <xmlelement>hazardsymbol</xmlelement> from the content model of
+              <xmlelement>hazardstatement</xmlelement></li>
         </ul>
-        <p>If any such elements are found, companies will need to assess the hazard statement and do
-          one of the following:</p>
-        <ul>
-          <li>Change the value of the <xmlatt>type</xmlatt> attribute on the
-              <xmlelement>hazardstatement</xmlelement> element</li>
-          <li>Convert the <xmlelement>hazardstatement</xmlelement> element to a
-              <xmlelement>note</xmlelement> element</li>
-        </ul>
-        <p>Implementations will need to move <xmlelement>hazardsymbol</xmlelement> elements into one
-          of the following elements:</p>
-        <ul>
-          <li><xmlelement>consequence</xmlelement></li>
-          <li><xmlelement>howtoavoid</xmlelement></li>
-          <li><xmlelement>typeofhazard</xmlelement></li>
-          <li>(Discouraged, except as an interim migration step)
-              <xmlelement>messagepanel</xmlelement></li>
-        </ul>
+        <p>While search or utilities can be used to locate <xmlelement>hazardstatement</xmlelement>
+          elements that need to be migrated to DITA 2.0, the content and images referenced by the
+            <xmlelement>hazardsymbol</xmlelement> element will need to be examined in order to
+          determine how to rework the hazard statement for DITA 2.0.</p>
+        <p>The following table outlines a basic strategy for migrating existing hazard statements to
+          DITA 2.0.</p>
+        <simpletable frame="all" relcolwidth="1.0* 3.0*">
+          <sthead>
+            <stentry>Backwards-incompatible change</stentry>
+            <stentry>Migration approach</stentry>
+          </sthead>
+          <strow>
+            <stentry><xmlelement>hazardstatement</xmlelement> elements without a
+                <xmlatt>type</xmlatt> attribute</stentry>
+            <stentry>
+              <ol>
+                <li>Search DITA source to locate <xmlelement>hazardstatement</xmlelement> elements
+                  that do not have a <xmlatt>type</xmlatt> attribute.</li>
+                <li>If such elements exist, either assign a <xmlatt>type</xmlatt> attribute or
+                  change the <xmlelement>hazardstatement</xmlelement> element to a
+                    <xmlelement>note</xmlelement>.</li>
+              </ol>
+            </stentry>
+          </strow>
+          <strow>
+            <stentry>Removed values for <xmlatt>type</xmlatt> on
+                <xmlelement>hazardstatement</xmlelement></stentry>
+            <stentry>
+              <ol>
+                <li>Search DITA source to determine if <xmlelement>hazardstatement</xmlelement>
+                  elements use any of the following values for the <xmlatt>type</xmlatt> attribute:<ul>
+                    <li>fastpath</li>
+                    <li>important</li>
+                    <li>note</li>
+                    <li>other</li>
+                    <li>remember</li>
+                    <li>restriction</li>
+                    <li>tip</li>
+                  </ul></li>
+                <li>If any such elements are found, assess the hazard statement and do one of the following:<ul>
+                    <li>Change the value of the <xmlatt>type</xmlatt> attribute on the
+                        <xmlelement>hazardstatement</xmlelement> element</li>
+                    <li>Convert the <xmlelement>hazardstatement</xmlelement> element to a
+                        <xmlelement>note</xmlelement> element</li>
+                  </ul></li>
+              </ol>
+            </stentry>
+          </strow>
+          <strow>
+            <stentry><xmlelement>hazardsymbol</xmlelement> contained by
+                <xmlelement>hazardstatement</xmlelement></stentry>
+            <stentry>
+              <ol>
+                <li>Identify <xmlelement>hazardstatement</xmlelement> elements that contain
+                    <xmlelement>hazardsymbol</xmlelement> elements.</li>
+                <li>If such elements are found, move <xmlelement>hazardsymbol</xmlelement> elements
+                  into one of the following elements:<ul>
+                    <li><xmlelement>consequence</xmlelement></li>
+                    <li><xmlelement>howtoavoid</xmlelement></li>
+                    <li><xmlelement>typeofhazard</xmlelement></li>
+                    <li>(Discouraged, except as an interim migration step)
+                        <xmlelement>messagepanel</xmlelement></li>
+                  </ul></li>
+              </ol>
+            </stentry>
+          </strow>
+        </simpletable>
+        <p>The following figures contain examples of DITA 1.3 and DITA 2.0 markup for the
+          backwards-incompatible changes:</p>
+        <fig>
+          <title><xmlelement>hazardstatement</xmlelement> element without a <xmlatt>type</xmlatt>
+            attribute</title>
+          <p>The following code sample represents DITA 1.3 markup; it contains a
+              <xmlelement>hazardstatement</xmlelement>element that lacks a <xmlatt>type</xmlatt>
+            attribute.</p>
+          <codeblock>&lt;hazardstatement>
+  &lt;messagepanel>
+    &lt;typeofhazard>GENERAL HAZARDS&lt;/typeofhazard>
+    &lt;howtoavoid>Before initializing the system, verify that all electrical, communications, 
+                and utility connections are secure.
+    &lt;/howtoavoid>
+  &lt;/messagepanel>
+&lt;/hazardstatement></codeblock>
+          <p>After examining the content, the information developer decides to recast it as a
+              <xmlelement>note</xmlelement> for DITA 2.0:</p>
+          <codeblock>&lt;note type="other" othertype="GENERAL HAZARDS">
+  &lt;p>Before initializing the system, verify that all electrical, communications, and utility 
+     connections are secure.
+  &lt;/p>
+&lt;/note></codeblock>
+        </fig>
+        <fig>
+          <title><xmlelement>hazardstatement</xmlelement> element with a <xmlatt>type</xmlatt>
+            attribute removed in DITA 2.0</title>
+          <p>The following code sample represents DITA 1.3 markup; it contains a
+              <xmlelement>hazardstatement</xmlelement>element that uses a value for the
+              <xmlatt>type</xmlatt> attribute that is removed in DITA 2.0.</p>
+          <codeblock>&lt;hazardstatement <b>type="restriction"</b>>
+  &lt;messagepanel>
+    &lt;typeofhazard>Lifting hazard&lt;/typeofhazard>
+    &lt;consequence>May result in injury.&lt;/consequence>
+    &lt;howtoavoid>See safety manual for lifting instructions.&lt;/howtoavoid>
+  &lt;/messagepanel>
+&lt;/hazardstatement></codeblock>
+          <p>After examining the content, the information developer decides that the content is
+            appropriate for a hazard statement, and changes the value of the <xmlatt>type</xmlatt>
+            attribute to <keyword>caution</keyword>.</p>
+          <codeblock>&lt;hazardstatement <b>type="caution"</b>>
+  &lt;messagepanel>
+    &lt;typeofhazard>Lifting hazard&lt;/typeofhazard>
+    &lt;consequence>May result in injury.&lt;/consequence>
+    &lt;howtoavoid>See safety manual for lifting instructions.&lt;/howtoavoid>
+  &lt;/messagepanel>
+&lt;/hazardstatement></codeblock>
+        </fig>
+        <fig>
+          <title><xmlelement>hazardsymbol</xmlelement> contained by
+              <xmlelement>hazardstatement</xmlelement></title>
+          <p>The following code sample represents DITA 1.3 markup; it contains a
+              <xmlelement>hazardstatement</xmlelement>element that contains a
+              <xmlelement>hazardsymbol</xmlelement> element.</p>
+          <codeblock>&lt;hazardstatement type="warning">
+  &lt;messagepanel>
+    &lt;typeofhazard>FLAMMABLE MATERIAL&lt;/typeofhazard>
+    &lt;consequence>Isopropyl Alcohol (IPA) vapors are flammable and can cause serious 
+                 injury or death.
+    &lt;/consequence>
+    &lt;howtoavoid>Remove ignition sources and do not use near heaters.&lt;/howtoavoid>
+  &lt;/messagepanel>
+  &lt;hazardsymbol keyref="flammable-materials"/>
+&lt;/hazardstatement></codeblock>
+          <p>The information developer reviews the image referenced by the
+              <xmlelement>hazardsymbol</xmlelement> element, and decides that it represents the type
+            of hazard. She modifies the markup as follows for DITA 2.0:</p>
+          <codeblock>&lt;hazardstatement type="warning">
+  &lt;messagepanel>
+    &lt;typeofhazard>
+      <b>&lt;hazardsymbol keyref="flammable-materials"/></b>
+      FLAMMABLE MATERIAL
+    &lt;/typeofhazard>
+    &lt;consequence>Isopropyl Alcohol (IPA) vapors are flammable and can cause serious 
+                 injury or death.
+    &lt;/consequence>
+    &lt;howtoavoid>Remove ignition sources and do not use near heaters.&lt;/howtoavoid>
+  &lt;/messagepanel>
+&lt;/hazardstatement></codeblock>
+          <p>She also could have simply moved the <xmlelement>hazardsymbol</xmlelement> element into
+            the <xmlelement>messagepanel</xmlelement> element:</p>
+          <codeblock>&lt;hazardstatement type="warning">
+  &lt;messagepanel>
+    &lt;typeofhazard>FLAMMABLE MATERIAL&lt;/typeofhazard>
+    &lt;consequence>Isopropyl Alcohol (IPA) vapors are flammable and can cause serious 
+                 injury or death.
+    &lt;/consequence>
+    &lt;howtoavoid>Remove ignition sources and do not use near heaters.&lt;/howtoavoid>
+    <b>&lt;hazardsymbol keyref="flammable-materials"/></b>
+  &lt;/messagepanel>
+&lt;/hazardstatement></codeblock>
+        </fig>
       </section>
     </body>
   </topic>
