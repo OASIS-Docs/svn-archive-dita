@@ -2,153 +2,249 @@
 <!DOCTYPE reference PUBLIC "-//OASIS//DTD DITA Reference//EN"
  "reference.dtd">
 <reference id="IssueNumber00" xml:lang="en-us">
-<title>Stage two: #29 Update bookmap</title>
- <shortdesc>The goal of the redesign is to remediate problems but avoid breaking backward
-  compatibility.</shortdesc>
-<refbody>
-<section>
-   <title><b>Modify bookmap design</b></title>
-   <p>
-    <dl>
-     <dlentry>
-      <dt>Proposal version</dt>
-      <dd>1.1</dd>
-     </dlentry>
-     <dlentry>
-      <dt>Completion date</dt>
-      <dd>TBD</dd>
-     </dlentry>
-     <dlentry>
-      <dt>Champion of the proposal</dt>
-      <dd><xref href="mailto:eric.sirois@ixiasoft.com" format="html" scope="external">Eric
-        Sirois</xref></dd>
-     </dlentry>
-     <dlentry>
-      <dt>Initial Suggestion</dt>
-      <dd><xref href="https://lists.oasis-open.org/archives/dita/201703/msg00019.html" format="html" scope="external"></xref></dd>
-     </dlentry>
-     <dlentry>
-      <dt>Links to minutes where this proposal was discussed at stage 1 and moved to stage 2</dt>
-      <dd><xref href="https://lists.oasis-open.org/archives/dita/201705/msg00091.html" format="html" scope="external"></xref></dd>
-     </dlentry>
-     <dlentry>
-      <dt>GitHub Issue</dt>
-      <dd><xref href="https://github.com/oasis-tcs/dita/issues/29" format="html" scope="external"></xref></dd>
-     </dlentry>
-    </dl>
-   </p>
-  </section>
-<section><title>Original requirement or use case</title><p>Overall the bookmap DTD has not been updated as part general DITA releases for a couple releases.
-    It is missing some convenient key features that were added as part of DITA 1.2 and 1.3. The
-    proposal will make it easier to make use of <xmlelement>ditavalref</xmlelement> at the root
-    level and make it easier to create and maintain  keydefs.</p></section>
-<section><title>Use cases</title><p><ol id="ol_vyj_wrx_vcb">
-     <li>A writer wants to create a keydefs for a map in a convenient location in the map.<p>The
-              current version of the DITA Bookmap does allow keydefs to be created, but you need to
-              do it inside one of the main top level elements. like
-                <xmlelement>frontmatter</xmlelement>. But it's not convenient because it's buried in
-              an unrelated element.</p></li>
-     <li>A writer wants to specify a ditaval used for the whole map via a
+  <title>DITA 2.0 proposed feature #29</title>
+  <shortdesc>The goal of the redesign is to remediate problems but avoid breaking backward
+    compatibility.</shortdesc>
+  <refbody>
+    <section>
+      <title><b>Modify bookmap design</b></title>
+      <p>
+        <dl>
+          <dlentry>
+            <dt>Proposal version</dt>
+            <dd>1.1</dd>
+          </dlentry>
+          <dlentry>
+            <dt>Completion date</dt>
+            <dd>March 27, 2018</dd>
+          </dlentry>
+          <dlentry>
+            <dt>Champion of the proposal</dt>
+            <dd><xref href="mailto:eric.sirois@ixiasoft.com" format="html" scope="external">Eric
+                Sirois</xref></dd>
+          </dlentry>
+          <dlentry>
+            <dt>Initial Suggestion</dt>
+            <dd><xref href="https://lists.oasis-open.org/archives/dita/201703/msg00019.html"
+                format="html" scope="external"/></dd>
+            <dd><xref href="https://lists.oasis-open.org/archives/dita/201807/msg00045.html"
+                format="html" scope="external"/></dd>
+          </dlentry>
+          <dlentry>
+            <dt>Links to minutes where this proposal was discussed at stage 1 and moved to stage
+              2</dt>
+            <dd><xref href="https://lists.oasis-open.org/archives/dita/201705/msg00091.html"
+                format="html" scope="external"/></dd>
+          </dlentry>
+          <dlentry>
+            <dt>GitHub Issue</dt>
+            <dd><xref href="https://github.com/oasis-tcs/dita/issues/29" format="html"
+                scope="external"/></dd>
+          </dlentry>
+        </dl>
+      </p>
+    </section>
+    <section>
+      <title>Original requirement or use case</title>
+      <p>Overall the bookmap DTD has not been updated as part general DITA releases for a couple
+        releases. It is missing some convenient key features that were added as part of DITA 1.2 and
+        1.3. The proposal will make it easier to make use of <xmlelement>ditavalref</xmlelement> at
+        the root level and make it easier to create and maintain keydefs.</p>
+    </section>
+    <section>
+      <title>Use cases</title>
+      <p>
+        <ol id="ol_vyj_wrx_vcb">
+          <li>A writer wants to create a keydefs for a map in a convenient location in the
+              map.<p>The current version of the DITA Bookmap does allow keydefs to be created, but
+              you need to do it inside one of the main
+              top<?oxy_insert_start author="siroise" timestamp="20180820T170238-0400"?>-<?oxy_insert_end?><?oxy_delete author="siroise" timestamp="20180820T170234-0400" content=" "?>level
+              elements. like <xmlelement>frontmatter</xmlelement>. But it's not convenient because
+              it's buried in an unrelated element.</p></li>
+          <li>A writer wants to specify a ditaval used for the whole map via a
               <xmlelement>ditavalref</xmlelement>.<p>The current version of the DITA Bookmap does
               not allow <xmlelement>ditavalref</xmlelement> as an immediate child of
-                <xmlelement>bookmap</xmlelement>.  Creating them inside one of the children of
-                <xmlelement>bookmap</xmlelement>, then the <xmlelement>ditavalref</xmlelement> only
-              applies to the children of that element.</p></li>
-    </ol></p></section>
-  <section>
-   <title>Proposed solution</title>
-   <p>The purpose of the proposal is to add some enhancements to bookmap, with a minimal amount of
-    impact at the processing end of the pipeline but will make things a bit easier for the end user. <ul>
-     <li>Add <xmlelement>ditavalref</xmlelement> before <xmlelement>frontmatter</xmlelement></li>
-     <li>Create a <xmlelement>mapresources</xmlelement> as an element that will allow users to
+                <xmlelement>bookmap</xmlelement>. Creating them inside one of the
+              <?oxy_delete author="siroise" timestamp="20190204T170553-0500" content="children"?><?oxy_insert_start author="siroise" timestamp="20190204T170553-0500"?>child
+              elements<?oxy_insert_end?> of <xmlelement>bookmap</xmlelement>,
+              <?oxy_insert_start author="siroise" timestamp="20190204T170605-0500"?>like
+                <xmlelement>frontmatter</xmlelement>, <?oxy_insert_end?>then the
+                <xmlelement>ditavalref</xmlelement> only applies to the children of that
+              element.</p></li>
+          <?oxy_insert_start author="siroise" timestamp="20180809T154538-0400"?>
+          <li>A writer wants to indicate a change history list for a book.</li>
+          <li>A writer wants to reference some amendments in the
+              <xmlelement>frontmatter</xmlelement> for a book.</li>
+          <li>A writer wants to use <xmlelement>glossref</xmlelement> to reference a glossary topic
+            within <xmlelement>glosslist</xmlelement>.</li>
+          <?oxy_insert_end?>
+        </ol>
+      </p>
+    </section>
+    <section>
+      <title>Proposed solution</title>
+      <p>The purpose of the proposal is to add some enhancements to bookmap, with a minimal amount
+        of impact at the processing end of the
+        pipeline<?oxy_insert_start author="siroise" timestamp="20190204T170814-0500"?>,<?oxy_insert_end?>
+        but <?oxy_delete author="siroise" timestamp="20190204T170818-0500" content="will "?>make
+        things a bit easier for the end user. <ul>
+          <li>Add <xmlelement>ditavalref</xmlelement> before
+            <xmlelement>frontmatter</xmlelement></li>
+          <li>Create a <xmlelement>mapresources</xmlelement> as an element that will allow users to
             reference elements that are specializations of <xmlelement>topicref</xmlelement>.</li>
-     <li>Create a domain specialization to group <xmlelement>keydefs</xmlelement> prior to
-       <xmlelement>frontmatter</xmlelement>.</li>
-    </ul></p>
-  </section>
-<section><title>Benefits</title><p>
-    <ul id="ul_hkq_t4x_vcb">
-     <li>Authors will benefit from the more intuitive use of keydefs.</li>
-     <li>Information architects/developers will benefit being able to add a specialization  for
-      custom processing of bookmaps.</li>
-     <li>Information architects will be able to use the same bookmap for multiple outputs using
-      different set of conditions</li>
-    </ul>
-   </p></section>
-<section><title>Technical requirements</title>
-   <p>This change is adding two elements, that already supported in DITA 1.3, to the root content
-        model of the bookmap DTD and as such, will have essentially no technical impact.</p><p>Provide a detailed description of how the solution will work. Be sure to include the following details:<dl>
-     <dlentry>
-      <dt>DTD and Schema modifications.</dt>
-      <dd>
-       <dl>
-        <dlentry>
-         <dt>New domain</dt>
-         <dd>
-          <ul id="ul_l21_yr2_wcb">
-           <li>Map resources <ul id="ul_g1y_yr2_wcb">
+          <?oxy_insert_start author="siroise" timestamp="20180809T160929-0400"?>
+          <li>Add <xmlelement>amendments</xmlelement> to <xmlelement>booklists</xmlelement>. If
+              <xmlelement>amendments</xmlelement> contains an <xmlatt>href</xmlatt>, then process as
+            expected. Otherwise, process the content for revision history </li>
+          <li>Add <xmlelement>glossref</xmlelement> to element content model for
+              <xmlelement>glosslist</xmlelement>.</li>
+          <?oxy_insert_end?>
+        </ul></p>
+    </section>
+    <section>
+      <title>Benefits</title>
+      <p>
+        <ul id="ul_hkq_t4x_vcb">
+          <li>Authors will benefit from the more intuitive use of keydefs.</li>
+          <li>Information architects/developers will benefit being able to add a specialization for
+            custom processing of bookmaps.</li>
+          <li>Information architects will be able to use the same bookmap for multiple outputs using
+            different set of conditions<?oxy_insert_start author="siroise" timestamp="20190204T170725-0500"?>
+            <?oxy_insert_end?></li>
+        </ul>
+      </p>
+    </section>
+    <section>
+      <title>Technical requirements</title>
+      <p>This change is adding two elements, that already supported in DITA 1.3, to the root content
+        model of the bookmap DTD and as such, will have essentially no technical
+        impact.<?oxy_insert_start author="siroise" timestamp="20190204T170941-0500"?>  There will be
+        an impact for implementing the logic to support change-history from
+          <xmlelement>amendments</xmlelement><?oxy_insert_end?></p>
+      <p>Provide a detailed description of how the solution will work. Be sure to include the
+        following details:<dl>
+          <dlentry>
+            <dt>DTD and Schema modifications.</dt>
+            <dd>
+              <dl>
+                <dlentry>
+                  <dt>New domain</dt>
+                  <dd>
+                    <ul id="ul_l21_yr2_wcb">
+                      <li>Map resources <ul id="ul_g1y_yr2_wcb">
                           <li>Add a domain specializations that will allow the definition of a
                             wrapper element to define <xmlelement>keydefs</xmlelement> in a
                               <xmlelement>bookmap</xmlelement> or other strictly constrained
                             publication maps. This domain is based on
                               <xmlelement>mapresources</xmlelement></li>
                         </ul></li>
-          </ul>
-         </dd>
-        </dlentry>
-        <dlentry>
-         <dt>New element</dt>
-         <dd>
-<ul>
-<li><xmlelement>mapresources</xmlelement><ul id="ul_eqn_4k5_5cb">
-                          <li>This element is a placeholder that would allow specializations of
+                    </ul>
+                  </dd>
+                </dlentry>
+                <dlentry>
+                  <dt>New element</dt>
+                  <dd>
+                    <ul>
+                      <li><xmlelement>mapresources</xmlelement><ul>
+                          <li>This element is a container that allows specializations of
                               <xmlelement>topicref</xmlelement> to be available in a bookmap. The
-                            element is defined a s resource-only element.</li>
+                            element is defined
+                            a<?oxy_insert_start author="siroise" timestamp="20190131T142145-0500"?>s<?oxy_insert_end?><?oxy_delete author="siroise" timestamp="20190131T142143-0500" content=" s"?>
+                            resource-only
+                            element.<?oxy_insert_start author="siroise" timestamp="20190131T142153-0500"?>
+                            The element also allows @keyscope.<?oxy_insert_end?></li>
                           <li>The element is optional after the
                             <xmlelement>ditavalref</xmlelement>.</li>
                         </ul></li>
-           <li><xmlelement>ditavalref</xmlelement><ul id="ul_ajt_pk5_5cb">
-             <li>This is an existing element that is available in the base
+                    </ul>
+                  </dd>
+                </dlentry>
+                <dlentry>
+                  <dt>Add existing DITA
+                    element<?oxy_insert_start author="siroise" timestamp="20180820T164815-0400"?>s<?oxy_insert_end?>
+                    to content models in bookmap</dt>
+                  <dd>
+                    <ul>
+                      <li><xmlelement>ditavalref</xmlelement><ul>
+                          <li>This is an existing element that is available in the base
                               <xmlelement>map</xmlelement>. We are simply making it available in the
                             top level portion of <xmlelement>bookmap</xmlelement></li>
-             <li>The element is optional after the <xmlelement>bookmeta</xmlelement>.</li>
-            </ul></li>
-</ul>
-</dd>
-        </dlentry>
-       </dl>
-      </dd>
-     </dlentry>
-     <dlentry>
-      <dt>Processing impact</dt>
-      <dd>
-       <p>None. <xmlelement>ditavalref</xmlelement> are already supported features of DITA 1.3. And
-                  <xmlelement>mapresources</xmlelement> is a specialization of  topicref as a
+                          <li>The element is optional after the
+                            <xmlelement>bookmeta</xmlelement>.</li>
+                        </ul></li>
+                      <li><xmlelement>glossref</xmlelement><ul>
+                          <li>This is an existing element that is available in the base
+                              <xmlelement>map</xmlelement>. We are simply making it available in the
+                            top level portion of <xmlelement>bookmap</xmlelement></li>
+                          <li>The element is optional after the
+                              <xmlelement><?oxy_delete author="siroise" timestamp="20180820T165415-0400" content="bookmeta"?><?oxy_insert_start author="siroise" timestamp="20180820T165415-0400"?>glosslist<?oxy_insert_end?></xmlelement>.</li>
+                        </ul></li>
+                      <li><xmlelement>amendments</xmlelement><ul>
+                          <li>This is an existing element that is available in <?oxy_delete author="siroise" timestamp="20180820T164908-0400" content="the base"?>
+                            <xmlelement><?oxy_delete author="siroise" timestamp="20180820T164913-0400" content="map"?><?oxy_insert_start author="siroise" timestamp="20180820T164913-0400"?>backmatter<?oxy_insert_end?></xmlelement>.
+                            We are simply making it available in <?oxy_delete author="siroise" timestamp="20180820T164922-0400" content="the top level portion of &lt;xmlelement&gt;bookmap&lt;/xmlelement&gt;"?><?oxy_insert_start author="siroise" timestamp="20180820T164924-0400"?>
+                            <xmlelement>booklists</xmlelement> and adding behaviour on the
+                            processing side.<?oxy_insert_end?></li>
+                          <li><?oxy_insert_start author="siroise" timestamp="20190212T142322-0500"?>Since
+                            the content model for <xmlelement>booklists</xmlelement> is the same in
+                              <xmlelement>frontmatter</xmlelement>, then it will also be available <?oxy_insert_end?><?oxy_delete author="siroise" timestamp="20190212T142458-0500" content="The element is optional"?>
+                            <?oxy_delete author="siroise" timestamp="20180820T165301-0400" content="after"?><?oxy_insert_start author="siroise" timestamp="20180820T165301-0400"?>in<?oxy_insert_end?><?oxy_delete author="siroise" timestamp="20180820T165304-0400" content=" the"?>
+                            <?oxy_insert_start author="siroise" timestamp="20190212T142508-0500"?>in
+                              <?oxy_insert_end?><xmlelement>frontmatter</xmlelement></li>
+                        </ul></li>
+                    </ul>
+                  </dd>
+                </dlentry>
+              </dl>
+            </dd>
+          </dlentry>
+          <dlentry>
+            <dt>Processing impact</dt>
+            <dd>
+              <p><?oxy_delete author="siroise" timestamp="20180820T165745-0400" content="None. "?><xmlelement>ditavalref</xmlelement>
+                <?oxy_insert_start author="siroise" timestamp="20180820T165727-0400"?> and
+                  <xmlelement>glossref</xmlelement>
+                <?oxy_insert_end?>are already supported features of DITA 1.3. And
+                  <xmlelement>mapresources</xmlelement> is a specialization of topicref as a
                 resource-only element.</p>
-      </dd>
-     </dlentry>
-    </dl><dl>
-     <dlentry>
-      <dt>Overall usability</dt>
-      <dd>Current DITA users, and current document type shells will be unaffected. Usability of
-       authoring will ultimately be improved due to better management of keydefs and use of
-       ditavalrefs in the bookmap.</dd>
-     </dlentry>
-    </dl></p></section>
-  <section>
-   <title>Costs</title>
-   <p>
-    <ul id="ul_t3p_5nf_wcb">
-     <li>The main bookmap files need to be updated with the addition of a new domain files to
+              <?oxy_insert_start author="siroise" timestamp="20180820T165759-0400"?>
+              <p>For <xmlelement>amendments</xmlelement>, if the element does not have a reference
+                to a topic, then process the content in the map as revision history when
+                  <xmlelement>change-historylist</xmlelement> element exist.</p>
+              <?oxy_insert_end?>
+            </dd>
+          </dlentry>
+        </dl><dl>
+          <dlentry>
+            <dt>Overall usability</dt>
+            <dd>Current DITA
+              users<?oxy_delete author="siroise" timestamp="20180820T170609-0400" content=","?> and
+              current document type shells will be unaffected. Usability of authoring will
+              ultimately be improved due to better management of keydefs and use of ditavalrefs in
+              the bookmap.</dd>
+          </dlentry>
+        </dl></p>
+    </section>
+    <section>
+      <title>Costs</title>
+      <p>
+        <ul id="ul_t3p_5nf_wcb">
+          <li>The main bookmap files need to be updated with the addition of a new domain
+            file<?oxy_delete author="siroise" timestamp="20180820T170548-0400" content="s"?> to
             support the solution for this proposal.</li>
-     <li>A new topic for documenting the domain and the placeholder element. As well as an update to
-            the bookmap topic.</li>
-     <li>Since we are adding elements that are already supported in DITA 1.3, there is no impact to
-            processors and XML tools.</li>
-    </ul>
-   </p>
-  </section>
-<section><title>Examples</title><p> Sample usage in a bookmap:
+          <li>A new topic for documenting the domain and the container element. As well as an update
+            to the bookmap topic.</li>
+          <li>Since we are adding elements that are already supported in DITA 1.3, there is no
+            impact to processors and XML tools.</li>
+          <?oxy_insert_start author="siroise" timestamp="20180820T163751-0400"?>
+          <li>Adding functionality in the base PDF processing to treat
+              <xmlelement>amendments</xmlelement> without an <xmlatt>href</xmlatt> to auto-generate
+            a revision history, based on the <xmlelement>change-historylist</xmlelement>.</li>
+          <?oxy_insert_end?>
+        </ul>
+      </p>
+    </section>
+    <section><title>Examples</title><p> Sample usage in a bookmap:
         <codeblock>&lt;?xml version="1.0" encoding="UTF-8"?>
 &lt;!DOCTYPE bookmap PUBLIC "-//OASIS//DTD DITA 2.0 BookMap//EN" "bookmap.dtd">
 &lt;bookmap>
@@ -167,7 +263,7 @@
      "((%title; | %booktitle;)?,
      (%bookmeta;)?,
      (%ditavalref;)*,
-     (%mapresources;)?,
+     (%mapresources;)*,
      (%frontmatter;)?,
      (%chapter;)*,
      (%part;)*,
@@ -191,23 +287,26 @@
 
 
 &lt;!ENTITY % mapresources.content
-                       "(%keydef;|%mapref;|%subjectScheme;|%topicsubject;)*"                         
+                       "(%topicref;)*"                         
 >
 
 &lt;!ENTITY % mapresources.attributes
               "outputclass
                           CDATA
                                     #IMPLIED
-               processing-role
+               <?oxy_insert_start author="siroise" timestamp="20190123T103642-0500"?>keyscope
+                          CDATA
+                                    #IMPLIED
+               <?oxy_insert_end?>processing-role
                           CDATA
                                     'resource-only'
                %univ-atts;"
 >
 
-&lt;!ELEMENT  mapresources %bookmapkeydefs.content;>
-&lt;!ATTLIST  mapresources %bookmapkeydefs.attributes;>
+&lt;!ELEMENT  mapresources %mapresources.content;>
+&lt;!ATTLIST  mapresources %mapresources.attributes;>
 
-&lt;!ATTLIST  mapresources %global-atts;  class CDATA "+ map/topicref  mapresources-d/bookmapkeydefs ">
+&lt;!ATTLIST  mapresources %global-atts;  class CDATA "+ map/topicref  mapresources-d/mapresources ">
 </codeblock><p>Domain
         entity definition:
       </p><codeblock>
@@ -217,8 +316,36 @@
         
     &lt;!ENTITY mapresources-d-att
     "(map mapresources-d)"
-    ></codeblock>
+    ></codeblock><?oxy_delete author="siroise" timestamp="20180820T135331-0400" content=" "?><?oxy_insert_start author="siroise" timestamp="20180820T135328-0400"?>Adding
+      amendments to booklists
+      <codeblock>&lt;!-- LONG NAME: Book Lists -->
+&lt;!ENTITY % booklists.content
+                     "(%abbrevlist; |
+                       %amendments; |
+                       %bibliolist; |
+                       %booklist; |
+                       %figurelist; |
+                       %glossarylist; |
+                       %indexlist; |
+                       %tablelist; |
+                       %trademarklist; |
+                       %toc;)*"
+></codeblock><?oxy_insert_end?></section>
+    <?oxy_insert_start author="siroise" timestamp="20180820T140133-0400"?>
+    <section>
+      <p>Adding glossref to the glossarylist 
+        <codeblock>&lt;!--                    LONG NAME: Glossary List                   -->
+&lt;!ENTITY % glossarylist.content
+                       "((%topicmeta;)?,
+                         (%topicref;| 
+    			 %glossref;)*)"
+></codeblock></p>
     </section>
-</refbody>
-</reference><?Pub Caret -3?>
+    <?oxy_insert_end?>
+  </refbody>
+</reference>
+<?Pub Caret -3?>
 <?Pub *0000003625?>
+
+
+<?oxy_options track_changes="on"?>
