@@ -1,0 +1,204 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE dita PUBLIC "-//OASIS//DTD DITA Composite//EN" "ditabase.dtd">
+<dita>
+  <topic id="topic_aqh_5zt_3h">
+    <title>Stage 3 proposal: Feature #252 add <xmlatt>outputclass</xmlatt> to DITAVAL</title>
+<shortdesc>For flagging purposes, DITAVAL today allows you to associate a variety of styles with a
+specific property or revision. Today, the <xmlatt>outputclass</xmlatt> attribute is frequently used
+to associate a much broader range of processing or even CSS styling with an element or group of
+elements; allowing DITAVAL to associate that same token as a flag will give DITAVAL based flagging
+the same full range of possibilities.</shortdesc>
+    <body>
+      <section>
+        <title>Champion</title>
+        <p>Robert D. Anderson</p>
+      </section>
+      <section>
+        <title>Tracking information</title>
+        <simpletable frame="all" relcolwidth="1.0* 1.0* 1.0*">
+          <sthead>
+            <stentry>Event</stentry>
+            <stentry>Date</stentry>
+            <stentry>Links</stentry>
+          </sthead>
+          <strow>
+            <stentry>Stage 1 proposal accepted</stentry>
+            <stentry>June 11 2019</stentry>
+            <stentry><xref href="https://lists.oasis-open.org/archives/dita/201906/msg00044.html"
+format="html" scope="external">Minutes</xref></stentry>
+          </strow>
+          <strow>
+            <stentry>Stage 2 proposal submitted</stentry>
+            <stentry>Sept 4 2019</stentry>
+            <stentry><xref href="https://lists.oasis-open.org/archives/dita/201909/msg00012.html"
+format="html" scope="external">PDF</xref>, <xref
+href="https://tools.oasis-open.org/version-control/browse/wsvn/dita/trunk/DITA-2.0/stage-2/Issue252-DitavalOutputclass.dita"
+scope="external">DITA Source</xref></stentry>
+          </strow>
+          <strow>
+            <stentry>Stage 2 proposal discussed</stentry>
+            <stentry>Sept 10 2019</stentry>
+            <stentry><xref href="https://lists.oasis-open.org/archives/dita/201909/msg00043.html"
+format="html" scope="external">Minutes</xref></stentry>
+          </strow>
+          <strow>
+            <stentry>Stage 2 proposal approved</stentry>
+            <stentry>Sept 17 2019</stentry>
+            <stentry><xref href="https://lists.oasis-open.org/archives/dita/201909/msg00074.html"
+format="html" scope="external">Minutes</xref></stentry>
+          </strow>
+          <strow>
+            <stentry>Stage 3 proposal submitted to reviewers</stentry>
+            <stentry/>
+            <stentry>Eliot Kimber, Scott Hudson</stentry>
+          </strow>
+          <strow>
+            <stentry>Stage 3 proposal (this document) submitted to TC</stentry>
+            <stentry/>
+            <stentry/>
+          </strow>
+        </simpletable>
+      </section>
+      <section>
+        <title>Approved technical requirements</title>
+<p>Add <xmlatt>outputclass</xmlatt> to the <xmlelement>prop</xmlelement> and
+<xmlelement>revprop</xmlelement> elements in the DITAVAL format. The attribute is CDATA, allowing
+one or more tokens (exactly the same syntax as <xmlatt>outputclass</xmlatt> in DITA).</p>
+      </section>
+      <section>
+        <title>Dependencies or interrelated proposals</title>
+        <p>Feature <xref href="https://github.com/oasis-tcs/dita/issues/17" format="html"
+scope="external">#17</xref> made <xmlatt>outputclass</xmlatt> universal. These features do not
+depend on each other, just noting that the already-completed proposal #17 ensures that
+<xmlatt>outputclass</xmlatt> is already available as a universal attribute, so this new feature is
+not providing a <i>new</i> way to add output classes to elements that would otherwise not allow
+them.</p>
+      </section>
+      <section>
+        <title>Modified grammar files</title>
+        <p>Add <xmlatt>outputclass</xmlatt> declaration to <filepath>ditaval.rng</filepath>:</p>
+<codeblock>&lt;define name="attlist.prop" combine="interleave">
+    &lt;optional>
+      &lt;attribute name="att"/>
+    &lt;/optional>
+    &lt;optional>
+      &lt;attribute name="val"/>
+    &lt;/optional>
+    &lt;attribute name="action">
+      &lt;choice>
+        &lt;value>flag&lt;/value>
+        &lt;value>include&lt;/value>
+        &lt;value>exclude&lt;/value>
+        &lt;value>passthrough&lt;/value>
+      &lt;/choice>
+    &lt;/attribute>
+    <b>&lt;optional>
+      &lt;attribute name="outputclass"/>
+    &lt;/optional></b>
+    &lt;optional>
+      &lt;attribute name="color"/>
+    &lt;/optional>
+    &lt;optional>
+      &lt;attribute name="backcolor"/>
+    &lt;/optional>
+    &lt;optional>
+      &lt;attribute name="style">
+        &lt;data type="NMTOKENS" dita:since="1.3"/>
+      &lt;/attribute>      
+    &lt;/optional>
+  &lt;/define></codeblock>
+<codeblock>&lt;define name="attlist.revprop" combine="interleave">
+    &lt;optional>
+      &lt;attribute name="val"/>
+    &lt;/optional>
+    &lt;attribute name="action">
+      &lt;choice>
+        &lt;value>include&lt;/value>
+        &lt;value>passthrough&lt;/value>
+        &lt;value>flag&lt;/value>
+      &lt;/choice>
+    &lt;/attribute>
+    <b>&lt;optional>
+      &lt;attribute name="outputclass"/>
+    &lt;/optional></b>
+    &lt;optional>
+      &lt;attribute name="changebar"/>
+    &lt;/optional>
+    &lt;optional>
+      &lt;attribute name="color"/>
+    &lt;/optional>
+    &lt;optional>
+      &lt;attribute name="backcolor"/>
+    &lt;/optional>
+    &lt;optional>
+      &lt;attribute name="style">
+        &lt;a:documentation>
+          The style attribute should be a color value (either a name, or a SRGB value).
+          See below for the supported color names (taken from the XHTML DTD).
+
+          There are 16 widely known color names with their sRGB values:
+          
+          black  = #000000    green  = #008000
+          silver = #C0C0C0    lime   = #00FF00
+          gray   = #808080    olive  = #808000
+          white  = #FFFFFF    yellow = #FFFF00
+          maroon = #800000    navy   = #000080
+          red    = #FF0000    blue   = #0000FF
+          purple = #800080    teal   = #008080
+          fuchsia= #FF00FF    aqua   = #00FFFF
+        &lt;/a:documentation>
+        &lt;data type="NMTOKENS" dita:since="1.3"/>
+      &lt;/attribute>      
+    &lt;/optional>
+  &lt;/define></codeblock>
+<p>Add <xmlatt>outputclass</xmlatt> to <filepath>ditaval.dtd</filepath>:</p>
+<codeblock>&lt;!ATTLIST prop
+  att       CDATA       #IMPLIED
+  val       CDATA       #IMPLIED
+  action    (flag|include|exclude|passthrough)  #REQUIRED
+  <b>outputclass CDATA     #IMPLIED</b>
+  color     CDATA       #IMPLIED
+  backcolor CDATA       #IMPLIED
+  style     NMTOKENS    #IMPLIED  
+  ></codeblock>
+<codeblock>&lt;!ATTLIST revprop
+  val       CDATA       #IMPLIED
+  action    (include|passthrough|flag)  #REQUIRED
+  <b>outputclass CDATA     #IMPLIED</b>
+  changebar CDATA       #IMPLIED
+  color     CDATA       #IMPLIED
+  backcolor CDATA       #IMPLIED
+  style     NMTOKENS    #IMPLIED 
+  ></codeblock>
+      </section>
+<section>
+<title>Modified terminology</title>
+<p>N/A</p>
+</section>
+      <section>
+        <title>Modified specification documentation</title>
+<p>Add a definition of <xmlatt>outputclass</xmlatt> to the following topics: <xref
+href="http://docs.oasis-open.org/dita/dita/v1.3/errata02/os/complete/part1-base/langRef/ditaval/ditaval-prop.html#ditaval-prop"
+format="html" scope="external"><xmlelement>prop</xmlelement></xref>, <xref
+href="http://docs.oasis-open.org/dita/dita/v1.3/errata02/os/complete/part1-base/langRef/ditaval/ditaval-revprop.html"
+format="html" scope="external"><xmlelement>revprop</xmlelement></xref></p>
+<dl>
+<dlentry>
+<dt><xmlatt>outputclass</xmlatt></dt>
+<dd>If flag has been set, treat the flagged element as if the full <xmlatt>outputclass</xmlatt>
+value in the DITAVAL was specified on that element's <xmlatt>outputclass</xmlatt> attribute. If two
+or more DITAVAL properties apply <xmlatt>outputclass</xmlatt> flags to the same element, treat the
+flagged element as if each value was specified on that element's <xmlatt>outputclass</xmlatt>
+attribute; in that case, the order of those DITAVAL-based tokens is undefined. If the flagged
+element already specifies <xmlatt>outputclass</xmlatt>, treat the flagged element as if all
+DITAVAL-based <xmlatt>outputclass</xmlatt> values come first in the attribute.</dd>
+</dlentry>
+</dl>
+      </section>
+<section>
+<title>Migration plans for backwards incompatibilities</title>
+<p>N/A</p>
+</section>
+    </body>
+  </topic>
+</dita>
