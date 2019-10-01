@@ -4,7 +4,7 @@
 <reference id="IssueNumber297" xml:lang="en-us">
   <title>Allow example element in more places #297</title>
   <shortdesc>The <xmlelement>example</xmlelement> element is not allowed in several elements, which
-    means that content cannot be used properly (or tagged semantically) in certain contexts. Adding
+    means that content cannot be tagged as examples in certain contexts. Adding
       <xmlelement>example</xmlelement> to more contexts solves the issue.</shortdesc>
   <prolog>
     <critdates>
@@ -16,6 +16,8 @@
       <revised modified="28. Aug. 2019"/>
       <!--scott.hudson-->
       <revised modified="11. Sep. 2019"/>
+      <!--scott.hudson-->
+      <revised modified="1. Oct. 2019"/>
     </critdates>
   </prolog>
   <refbody>
@@ -33,8 +35,7 @@
         </dlentry>
         <dlentry>
           <dt>Links to any previous versions of the proposal</dt>
-          <dd><xref href="https://lists.oasis-open.org/archives/dita/201906/msg00026.html"
-              format="html" scope="external"/></dd>
+          <dd>Not applicable</dd>
         </dlentry>
         <dlentry>
           <dt>Links to minutes where this proposal was discussed at stage 1 and moved to stage
@@ -42,11 +43,19 @@
           <dd><xref href="https://lists.oasis-open.org/archives/dita/201907/msg00060.html"
               format="html" scope="external"/></dd>
         </dlentry>
-        <!--<dlentry><dt>Reviewers for Stage 2 proposal</dt><dd>Reviews at this stage should ensure the template is completed before it goes to the TC for discussion. For complex proposals, the first draft(s) of a stage 2 proposal will often have points that still need to be worked out by the full TC; those points need to be addressed before voting to stage 3, but that is not required for initial TC discussion.</dd></dlentry>-->
+        <dlentry>
+          <dt>Reviewers for Stage 2 proposal</dt>
+          <dd>
+            <ul id="ul_tdl_vhj_gjb">
+              <li>Carlos Evia, Ph.D.</li>
+              <li>Joyce Lam</li>
+              <li>Kris Eberlein</li>
+            </ul>
+          </dd>
+        </dlentry>
         <dlentry>
           <dt>Links to email discussion that resulted in new versions of the proposal</dt>
-          <dd><xref href="https://lists.oasis-open.org/archives/dita/201907/msg00060.html"
-              format="html" scope="external"/></dd>
+          <dd>Not applicable.</dd>
         </dlentry>
         <dlentry>
           <dt>Link to the GitHub issue</dt>
@@ -58,38 +67,31 @@
     <section id="sect_OrigUseCase">
       <title>Original requirement or use case</title>
       <p>The content model of <xmlelement>example</xmlelement> is much too restrictive, limiting how
-        and where content can be semantically marked as exemplary content. As a result, writers
-        often hardcode paragraphs with "For example:" or other non-semantic constructions.</p>
+        and where content can be semantically marked as examples. As a result, writers often
+        hardcode paragraphs with "For example:" or other non-semantic constructions.</p>
       <p>By allowing <xmlelement>example</xmlelement> in more places, content can be properly tagged
         with the <xmlelement>example</xmlelement> semantic.</p>
-      <p>Proposed to list on 10 JUN 2019. Discussed at 11JUN 2019 TC meeting.</p>
     </section>
     <section id="sect_UseCases">
       <title>Use cases</title>
       <p>When implemented, authors can include example content as part of most block elements. For
-        example:<codeblock>&lt;section id="section_EngineOutClimboutAnti-IceOnD11">
-&lt;title>Engine-out climbout, anti-ice on (D11)&lt;/title>
-&lt;sectiondiv product="JetPlan">
- &lt;p>&lt;synph>D11=&lt;/synph>&lt;/p>
- &lt;example>&lt;codeph>D11=1LE&lt;/codeph>&lt;/example>
- &lt;/sectiondiv>
-&lt;example>&lt;title>Scenario: Engine-out, anti-ice on&lt;/title>
-&lt;p>Enables you to set a divert climb airspeed for the climbout portion
- of the flight under an engine-out, anti-ice on, driftdown scenario. 
-The value is the name of the table data available for the aircraft.&lt;/p>
-&lt;codeblock>1LE&lt;/codeblock>&lt;/example>&lt;/section></codeblock></p>
+        example, between descriptive paragraphs, within sections, and following other block
+        elements.</p>
     </section>
-    <!--<section rev="2.0" id="sect_Terms"><title>New terminology</title><p>If any new terminology is needed to define the proposed solution, call out each new term here and provide a definition. Any new terminology will need to be used consistently across the entire specification.</p></section>-->
+    <section rev="2.0" id="sect_Terms">
+      <title>New terminology</title>
+      <p>None.</p>
+    </section>
     <section id="sect_Solution">
       <title>Proposed solution</title>
       <p>Allow <xmlelement>example</xmlelement> everywhere that <xmlelement>fig</xmlelement> can go
-        today, except do not allow <xmlelement>example</xmlelement> directly within
+        in DITA 1.3, except do not allow <xmlelement>example</xmlelement> directly within
           <xmlelement>example</xmlelement>. Also allow <xmlelement>example</xmlelement> as a child
         of <xmlelement>fig</xmlelement>.</p>
     </section>
     <section id="sect_Benefits">
       <title>Benefits</title>
-      <p>Address the following questions:<dl>
+      <p>This proposal addressed the following questions:<dl>
           <dlentry>
             <dt>Who benefits from this feature?</dt>
             <dd>All writers and information consumers.</dd>
@@ -111,9 +113,9 @@ The value is the name of the table data available for the aircraft.&lt;/p>
             <dd>Significant.</dd>
           </dlentry>
         </dl><ol id="ol_xsl_2w4_w3b">
-          <li>This feature allows <xmlelement>example</xmlelement> to exist where it does today (1.3
-            use of the element is fully backward compatible).</li>
-          <li>This feature allows <xmlelement>example</xmlelement> in most block contexts.</li>
+          <li>This feature allows <xmlelement>example</xmlelement> to exist where it does in DITA
+            1.3. Use of the element is fully backward compatible.</li>
+          <li>This feature allows <xmlelement>example</xmlelement> in most block elements.</li>
           <li>This feature would not create a new context for titled areas, since the additional
             contexts already allow for titled elements. This suggests processors should be able to
             cope with the new context without much difficulty.</li>
@@ -246,7 +248,9 @@ The value is the name of the table data available for the aircraft.&lt;/p>
                 <li>basic.block.nonote</li>
                 <li>basic.block.nopara</li>
                 <li>basic.block.nolq</li>
-              </ul><codeblock>&lt;define name="basic.block">
+              </ul><draft-comment author="Kristen J Eberlein" time="12 September 2019">
+                <p>Save the changes to the grammar files for the stage three proposal.</p>
+              </draft-comment><!--<p><codeblock>&lt;define name="basic.block">
         &lt;a:documentation>Elements common to most body-like contexts&lt;/a:documentation>
         &lt;choice>
           &lt;ref name="dl"/>
@@ -341,9 +345,7 @@ The value is the name of the table data available for the aircraft.&lt;/p>
           &lt;ref name="table"/>
           &lt;ref name="ul"/>
         &lt;/choice>
-      &lt;/define></codeblock></p>
-            <p>The solution requires the addition of a new common element
-              set:<codeblock>&lt;define name="basic.block.noex">
+      &lt;/define></codeblock></p><p>The solution requires the addition of a new common element set:<codeblock>&lt;define name="basic.block.noex">
         &lt;a:documentation>Elements common to most body-like contexts&lt;/a:documentation>
         &lt;choice>
           &lt;ref name="dl"/>
@@ -362,11 +364,7 @@ The value is the name of the table data available for the aircraft.&lt;/p>
           &lt;ref name="table"/>
           &lt;ref name="ul"/>
         &lt;/choice>
-      &lt;/define></codeblock></p>
-            <p>The solution requires the modification of the example.cnt model in
-                <filepath>dita/doctypes/rng/base/topicMod.rng</filepath> to use the new common
-              element set (to prevent nesting of
-              example):<codeblock>&lt;define name="example.cnt">
+      &lt;/define></codeblock></p><p>The solution requires the modification of the example.cnt model in <filepath>dita/doctypes/rng/base/topicMod.rng</filepath> to use the new common element set (to prevent nesting of example):<codeblock>&lt;define name="example.cnt">
       &lt;choice>
         &lt;text/>
         &lt;ref name="basic.block.noex"/>
@@ -376,7 +374,7 @@ The value is the name of the table data available for the aircraft.&lt;/p>
         &lt;ref name="title"/>
         &lt;ref name="txt.incl"/>
       &lt;/choice>
-    &lt;/define></codeblock></p>
+    &lt;/define></codeblock></p>--></p>
           </dd>
         </dlentry>
       </dl>
@@ -398,9 +396,7 @@ The value is the name of the table data available for the aircraft.&lt;/p>
         </dlentry>
         <dlentry>
           <dt>Editors of the DITA specification</dt>
-          <dd>Since the content model appendix is auto-generated, no additional changes to the DITA
-            specification is
-            needed.<!--<ul><li>How many new topics will be required?</li><li>How many existing topics will need to be edited?</li><li>Will the feature require substantial changes to the information architecture of the DITA specification? If so, what?</li><li rev="2.0">If there is new terminology, is it likely to conflict with any usage of those terms in the existing specification?</li></ul>--></dd>
+          <dd>None.<!--<ul><li>How many new topics will be required?</li><li>How many existing topics will need to be edited?</li><li>Will the feature require substantial changes to the information architecture of the DITA specification? If so, what?</li><li rev="2.0">If there is new terminology, is it likely to conflict with any usage of those terms in the existing specification?</li></ul>--></dd>
         </dlentry>
         <dlentry>
           <dt>Vendors of tools</dt>
@@ -414,11 +410,24 @@ The value is the name of the table data available for the aircraft.&lt;/p>
             places that <xmlelement>example</xmlelement> is
             allowed.<!--<ul><li>Will this feature add to the perception that DITA is becoming too complex?</li><li>Will it be simple for end users to understand?</li><li rev="2.0">If the feature breaks backwards compatibility, how many documents are likely to be affected, and what is the cost of migration?</li></ul>--></dd>
         </dlentry>
-        <!--<dlentry><dt>Producing migration instructions or tools</dt><dd><ul><li>How extensive will migration instructions be, if it is integrated into an overall 1.3 → 2.0 migration publication or white paper?</li><li>Will this require an independent white paper or other publication to provide migration details?</li><li>Do migration tools need to be created before this change can be made? If so, how complex will those tools be to create and to use?</li></ul></dd></dlentry>-->
+        <dlentry>
+          <dt>Producing migration instructions or tools</dt>
+          <dd>None.</dd>
+        </dlentry>
       </dl>
     </section>
-    <section id="sect_Examples"><title>Examples</title>See <xref
-        href="#IssueNumber297/sect_UseCases" format="dita"/>, above.</section>
+    <section id="sect_Examples">
+      <title>Examples</title>
+      <codeblock>&lt;section id="sect_Content">
+&lt;title>My code description&lt;/title>
+&lt;sectiondiv product="productname">
+ &lt;p>&lt;synph>variable&lt;/synph>&lt;/p>
+ &lt;example>&lt;codeph>var=123&lt;/codeph>&lt;/example>
+ &lt;/sectiondiv>
+&lt;example>&lt;title>Scenario: when to use this code&lt;/title>
+&lt;p>Lorem ipsum.&lt;/p>
+&lt;codeblock>var=123&lt;/codeblock>&lt;/example>&lt;/section></codeblock>
+    </section>
   </refbody>
 </reference>
 <?Pub Caret -3?>
