@@ -1,0 +1,578 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE dita PUBLIC "-//OASIS//DTD DITA Composite//EN" "ditabase.dtd">
+<dita>
+  <topic id="topic_aqh_5zt_3h">
+    <title>Stage 3 proposal: Feature #21</title>
+    <shortdesc>Resolve inconsistent class values for <xmlelement>shortdesc</xmlelement>,
+        <xmlelement>linktext</xmlelement>, and <xmlelement>searchtitle</xmlelement></shortdesc>
+    <body>
+      <section>
+        <title>Champion</title>
+        <p>Eliot Kimber, Individual Member</p>
+      </section>
+      <section>
+        <title>Tracking information</title>
+        <simpletable frame="all" relcolwidth="1.0* 1.0* 1.0*">
+          <sthead>
+            <stentry>Event</stentry>
+            <stentry>Date</stentry>
+            <stentry>Links</stentry>
+          </sthead>
+          <strow>
+            <stentry>Stage 1 proposal accepted</stentry>
+            <stentry>
+              <p>9 May 2017</p>
+            </stentry>
+            <stentry><xref href="https://lists.oasis-open.org/archives/dita/201705/msg00022.html"
+                format="html" scope="external"/></stentry>
+          </strow>
+          <strow>
+            <stentry>Stage 2 proposal submitted</stentry>
+            <stentry>4 May 2019</stentry>
+            <stentry><xref
+                href="https://www.oasis-open.org/committees/document.php?document_id=65247&amp;wg_abbrev=dita"
+                format="html" scope="external">PDF</xref><p><xref
+                  href="https://tools.oasis-open.org/version-control/browse/wsvn/dita/trunk/DITA-2.0/stage-2/Issue21-ResolveInconsistentClassValues.dita"
+                  format="xml" scope="external">DITA</xref></p></stentry>
+          </strow>
+          <strow>
+            <stentry>Stage 2 proposal discussed</stentry>
+            <stentry>7 May 2019</stentry>
+            <stentry><xref href="https://lists.oasis-open.org/archives/dita/201905/msg00038.html"
+                format="html" scope="external"/></stentry>
+          </strow>
+          <strow>
+            <stentry>Stage 2 proposal approved</stentry>
+            <stentry>14 May 2019</stentry>
+            <stentry><xref href="https://lists.oasis-open.org/archives/dita/201905/msg00043.html"
+                format="html" scope="external"/></stentry>
+          </strow>
+          <strow>
+            <stentry>Stage 3 proposal submitted to reviewers</stentry>
+            <stentry/>
+            <stentry/>
+          </strow>
+          <strow>
+            <stentry>Stage 3 proposal (this document) submitted to TC</stentry>
+            <stentry/>
+            <stentry/>
+          </strow>
+        </simpletable>
+      </section>
+      <section>
+        <title>Approved technical requirements</title>
+        <p>The <xmlelement>shortdesc</xmlelement>, <xmlelement>linktext</xmlelement>, and
+            <xmlelement>searchtitle</xmlelement> elements have the same semantics in maps and topics
+          but in DITA 1.x are separately declared (and thus have different base class values) for
+          maps and topics. These elements should have the same base type in both maps and
+          topics.</p>
+      </section>
+      <section>
+        <title>Dependencies or interrelated proposals</title>
+        <p>No related or dependent proposals identified.</p>
+      </section>
+      <section>
+        <title>Modified grammar files</title>
+        <p>
+          <ul id="ul_v4x_fpk_hjb">
+            <li><filepath>mapMod.rng</filepath> (remove declarations for
+                <xmlelement>shortdesc</xmlelement>, <xmlelement>linktext</xmlelement>, and
+                <xmlelement>linktitle</xmlelement>):<codeblock>   &lt;define name="anchor">
+      &lt;ref name="anchor.element"/>
+    &lt;/define>
+    <line-through>&lt;define name="linktext">
+      &lt;ref name="linktext.element"/>
+    &lt;/define></line-through>
+    &lt;define name="navref">
+      &lt;ref name="navref.element"/>
+    &lt;/define>
+ ...
+    &lt;define name="reltable">
+      &lt;ref name="reltable.element"/>
+    &lt;/define>
+    <line-through>&lt;define name="searchtitle">
+      &lt;ref name="searchtitle.element"/>
+    &lt;/define>
+    &lt;define name="shortdesc">
+      &lt;ref name="shortdesc.element"/>
+    &lt;/define></line-through>
+    &lt;define name="topicmeta">
+      &lt;ref name="topicmeta.element"/>
+    &lt;/define>
+
+...
+
+     <line-through>&lt;div>
+        &lt;a:documentation>LONG NAME: Short Description&lt;/a:documentation>
+        &lt;define name="shortdesc.content">
+          &lt;zeroOrMore>
+            &lt;choice>
+              &lt;ref name="title.cnt"/>
+              &lt;ref name="xref" dita:since="1.3"/>
+            &lt;/choice>
+          &lt;/zeroOrMore>
+        &lt;/define>
+        &lt;define name="shortdesc.attributes">
+          &lt;ref name="univ-atts"/>
+          &lt;optional>
+            &lt;attribute name="outputclass"/>
+          &lt;/optional>
+        &lt;/define>
+        &lt;define name="shortdesc.element">
+          &lt;element name="shortdesc" dita:longName="Short Description">
+            &lt;a:documentation>The short description (&amp;lt;shortdesc>) element occurs between the topic title and the topic body, as the initial paragraph-like content of a topic, or it can be embedded
+              in an abstract element. The short description, which represents the purpose or theme of the topic, is also intended to be used as a link preview and for searching. When used within a
+              DITA map, the short description of the &amp;lt;topicref> can be used to override the short description in the topic. Category: Topic elements&lt;/a:documentation>
+            &lt;ref name="shortdesc.attlist"/>
+            &lt;ref name="shortdesc.content"/>
+          &lt;/element>
+        &lt;/define>
+        &lt;define name="shortdesc.attlist" combine="interleave">
+          &lt;ref name="shortdesc.attributes"/>
+        &lt;/define>
+
+      &lt;/div>
+    &lt;div>
+      &lt;a:documentation>LONG NAME: Link Text&lt;/a:documentation>
+      &lt;define name="linktext.content">
+        &lt;zeroOrMore>
+          &lt;choice>
+            &lt;ref name="words.cnt"/>
+            &lt;ref name="ph"/>
+          &lt;/choice>
+        &lt;/zeroOrMore>
+      &lt;/define>
+      &lt;define name="linktext.attributes">
+        &lt;optional>
+          &lt;attribute name="outputclass"/>
+        &lt;/optional>
+        &lt;ref name="univ-atts"/>
+      &lt;/define>
+      &lt;define name="linktext.element">
+        &lt;a:documentation>The &amp;lt;linktext> element provides the literal label or line of text for a link. In most cases, the text of a link can be resolved during processing by cross reference with
+          the target resource. Use the &amp;lt;linktext> element only when the target cannot be reached, such as when it is a peer or external link, or the target is local but not in DITA format. When
+          used inside a topic, it will be used as the text for the specified link; when used within a map, it will be used as the text for generated links that point to the specified topic. Category:
+          Related Links elements&lt;/a:documentation>
+        &lt;element name="linktext" dita:longName="Link Text">
+          &lt;ref name="linktext.attlist"/>
+          &lt;ref name="linktext.content"/>
+        &lt;/element>
+      &lt;/define>
+      &lt;define name="linktext.attlist" combine="interleave">
+        &lt;ref name="linktext.attributes"/>
+      &lt;/define>
+
+    &lt;/div>
+    &lt;div>
+      &lt;a:documentation>LONG NAME: Search Title&lt;/a:documentation>
+      &lt;define name="searchtitle.content">
+        &lt;zeroOrMore>
+          &lt;ref name="words.cnt"/>
+        &lt;/zeroOrMore>
+      &lt;/define>
+      &lt;define name="searchtitle.attributes">
+        &lt;optional>
+          &lt;attribute name="outputclass"/>
+        &lt;/optional>
+        &lt;ref name="univ-atts"/>
+      &lt;/define>
+      &lt;define name="searchtitle.element">
+        &lt;a:documentation>When your DITA topic is transformed to XHTML, the &amp;lt;searchtitle> element is used to create a title element at the top of the resulting HTML file. This title is normally used
+          in search result summaries by some search engines, such as that in Eclipse (http://eclipse.org); if not set, the XHTML's title element defaults to the source topic's title content (which may
+          not be as well optimized for search summaries). Category: Topic elements&lt;/a:documentation>
+        &lt;element name="searchtitle" dita:longName="Search Title">
+          &lt;ref name="searchtitle.attlist"/>
+          &lt;ref name="searchtitle.content"/>
+        &lt;/element>
+      &lt;/define>
+      &lt;define name="searchtitle.attlist" combine="interleave">
+        &lt;ref name="searchtitle.attributes"/>
+      &lt;/define>
+    &lt;/div></line-through>
+
+...
+
+    <line-through>&lt;define name="linktext.attlist" combine="interleave">
+      &lt;ref name="global-atts"/>
+      &lt;optional>
+        &lt;attribute name="class" a:defaultValue="- map/linktext "/>
+      &lt;/optional>
+    &lt;/define>
+    &lt;define name="searchtitle.attlist" combine="interleave">
+      &lt;ref name="global-atts"/>
+      &lt;optional>
+        &lt;attribute name="class" a:defaultValue="- map/searchtitle "/>
+      &lt;/optional>
+    &lt;/define>
+    &lt;define name="shortdesc.attlist" combine="interleave">
+      &lt;ref name="global-atts"/>
+      &lt;optional>
+        &lt;attribute name="class" a:defaultValue="- map/shortdesc "/>
+      &lt;/optional>
+    &lt;/define></line-through></codeblock></li>
+            <li><filepath>topicMod.rng</filepath>,move declarations for
+                <xmlelement>shortdesc</xmlelement>, <xmlelement>linktext</xmlelement>, and
+                <xmlelement>linktitle</xmlelement> to
+                  <filepath>commonElementsMod.rng</filepath>:<p><filepath>topicMod.rng</filepath></p><codeblock>&lt;define name="linkpool">
+      &lt;ref name="linkpool.element"/>
+    &lt;/define>
+    <line-through>&lt;define name="linktext">
+      &lt;ref name="linktext.element"/>
+    &lt;/define>
+</line-through>    &lt;define name="prolog">
+      &lt;ref name="prolog.element"/>
+    &lt;/define>
+    &lt;define name="related-links">
+      &lt;ref name="related-links.element"/>
+    &lt;/define>
+    <line-through>&lt;define name="searchtitle">
+      &lt;ref name="searchtitle.element"/>
+    &lt;/define>
+</line-through>    &lt;define name="section">
+      &lt;ref name="section.element"/>
+    &lt;/define>
+    &lt;define name="sectiondiv">
+      &lt;ref name="sectiondiv.element"/>
+    &lt;/define>
+    <line-through>&lt;define name="shortdesc">
+      &lt;ref name="shortdesc.element"/>
+    &lt;/define>
+</line-through>    &lt;define name="titlealts">
+      &lt;ref name="titlealts.element"/>
+    &lt;/define>
+
+...
+<line-through>   &lt;div>
+      &lt;a:documentation>LONG NAME: Search Title&lt;/a:documentation>
+
+      &lt;define name="searchtitle.content">
+        &lt;zeroOrMore>
+          &lt;choice>
+            &lt;ref name="words.cnt"/>
+            &lt;ref name="ph"/>
+          &lt;/choice>
+        &lt;/zeroOrMore>
+      &lt;/define>
+      &lt;define name="searchtitle.attributes">
+        &lt;optional dita:since="DITA 1.3">
+          &lt;attribute name="outputclass"/>
+        &lt;/optional>
+        &lt;ref name="univ-atts"/>
+      &lt;/define>
+      &lt;define name="searchtitle.element">
+        &lt;element name="searchtitle" dita:longName="Search Title">
+          &lt;a:documentation>When your DITA topic is transformed to XHTML, the &amp;lt;searchtitle> element is used to create a title element at the top of the resulting HTML file. This title is normally
+            used in search result summaries by some search engines, such as that in Eclipse (http://eclipse.org); if not set, the XHTML's title element defaults to the source topic's title content
+            (which may not be as well optimized for search summaries) Category: Topic elements&lt;/a:documentation>
+          &lt;ref name="searchtitle.attlist"/>
+          &lt;ref name="searchtitle.content"/>
+        &lt;/element>
+      &lt;/define>
+      &lt;define name="searchtitle.attlist" combine="interleave">
+        &lt;ref name="searchtitle.attributes"/>
+      &lt;/define>
+
+    &lt;/div>
+      &lt;div>
+        &lt;a:documentation>LONG NAME: Short Description&lt;/a:documentation>
+        &lt;define name="shortdesc.content">
+          &lt;zeroOrMore>
+            &lt;choice>
+              &lt;ref name="title.cnt"/>
+              &lt;ref name="xref" dita:since="1.3"/>
+            &lt;/choice>
+          &lt;/zeroOrMore>
+        &lt;/define>
+        &lt;define name="shortdesc.attributes">
+          &lt;ref name="univ-atts"/>
+          &lt;optional>
+            &lt;attribute name="outputclass"/>
+          &lt;/optional>
+        &lt;/define>
+        &lt;define name="shortdesc.element">
+          &lt;element name="shortdesc" dita:longName="Short Description">
+            &lt;a:documentation>The short description (&amp;lt;shortdesc>) element occurs between the topic title and the topic body, as the initial paragraph-like content of a topic, or it can be embedded
+              in an abstract element. The short description, which represents the purpose or theme of the topic, is also intended to be used as a link preview and for searching. When used within a
+              DITA map, the short description of the &amp;lt;topicref> can be used to override the short description in the topic. Category: Topic elements&lt;/a:documentation>
+            &lt;ref name="shortdesc.attlist"/>
+            &lt;ref name="shortdesc.content"/>
+          &lt;/element>
+        &lt;/define>
+        &lt;define name="shortdesc.attlist" combine="interleave">
+          &lt;ref name="shortdesc.attributes"/>
+        &lt;/define>
+
+      &lt;/div></line-through>
+
+...
+
+<line-through>     &lt;div>
+        &lt;a:documentation>LONG NAME: Link Text&lt;/a:documentation>
+
+        &lt;define name="linktext.content">
+          &lt;zeroOrMore>
+            &lt;choice>
+              &lt;ref name="words.cnt"/>
+              &lt;ref name="ph"/>
+            &lt;/choice>
+          &lt;/zeroOrMore>
+        &lt;/define>
+        &lt;define name="linktext.attributes">
+          &lt;ref name="univ-atts"/>
+        &lt;/define>
+        &lt;define name="linktext.element">
+          &lt;element name="linktext" dita:longName="linktext">
+            &lt;a:documentation>The &amp;lt;linktext> element provides the literal label or line of text for a link. In most cases, the text of a link can be resolved during processing by cross reference
+              with the target resource. Use the &amp;lt;linktext> element only when the target cannot be reached, such as when it is a peer or external link, or the target is local but not in DITA format.
+              When used inside a topic, it will be used as the text for the specified link; when used within a map, it will be used as the text for generated links that point to the specified topic.
+              Category: Related Links elements&lt;/a:documentation>
+            &lt;ref name="linktext.attlist"/>
+            &lt;ref name="linktext.content"/>
+          &lt;/element>
+        &lt;/define>
+        &lt;define name="linktext.attlist" combine="interleave">
+          &lt;ref name="linktext.attributes"/>
+        &lt;/define>
+
+      &lt;/div></line-through>
+
+...
+
+<line-through>    &lt;define name="linktext.attlist" combine="interleave">
+      &lt;ref name="global-atts"/>
+      &lt;optional>
+        &lt;attribute name="class" a:defaultValue="- topic/linktext "/>
+      &lt;/optional>
+    &lt;/define>
+</line-through>
+
+...
+
+ <line-through>   &lt;define name="searchtitle.attlist" combine="interleave">
+      &lt;ref name="global-atts"/>
+      &lt;optional>
+        &lt;attribute name="class" a:defaultValue="- topic/searchtitle "/>
+      &lt;/optional>
+    &lt;/define>
+</line-through>
+
+...
+
+<line-through>    &lt;define name="shortdesc.attlist" combine="interleave">
+      &lt;ref name="global-atts"/>
+      &lt;optional>
+        &lt;attribute name="class" a:defaultValue="- topic/shortdesc "/>
+      &lt;/optional>
+    &lt;/define>
+</line-through></codeblock><p><filepath>commonElementsMod.rng</filepath>
+                (insertions highlighted in
+                <b>bold</b>):<codeblock>...
+    &lt;define name="lines">
+      &lt;ref name="lines.element"/>
+    &lt;/define>
+<b>    &lt;define name="linktext">
+      &lt;ref name="linktext.element"/>
+    &lt;/define>
+</b>    &lt;define name="longdescref">
+      &lt;ref name="longdescref.element"/>
+    &lt;/define>
+...
+
+    &lt;define name="required-cleanup">
+      &lt;ref name="required-cleanup.element"/>
+    &lt;/define>
+<b>    &lt;define name="searchtitle">
+      &lt;ref name="searchtitle.element"/>
+    &lt;/define>
+</b>    &lt;define name="sl">
+      &lt;ref name="sl.element"/>
+    &lt;/define>
+    &lt;define name="sli">
+      &lt;ref name="sli.element"/>
+    &lt;/define>
+    &lt;define name="simpletable">
+      &lt;ref name="simpletable.element"/>
+    &lt;/define>
+<b>    &lt;define name="shortdesc">
+      &lt;ref name="shortdesc.element"/>
+    &lt;/define>
+</b>    &lt;define name="state">
+      &lt;ref name="state.element"/>
+    &lt;/define>
+
+...
+
+<b>      &lt;div>
+        &lt;a:documentation>LONG NAME: Link Text&lt;/a:documentation>
+        
+        &lt;define name="linktext.content">
+          &lt;zeroOrMore>
+            &lt;choice>
+              &lt;ref name="words.cnt"/>
+              &lt;ref name="ph"/>
+            &lt;/choice>
+          &lt;/zeroOrMore>
+        &lt;/define>
+        &lt;define name="linktext.attributes">
+          &lt;ref name="univ-atts"/>
+        &lt;/define>
+        &lt;define name="linktext.element">
+          &lt;element name="linktext" dita:longName="linktext">
+            &lt;a:documentation>The &amp;lt;linktext> element provides the literal label or line of text for a link. In most cases, the text of a link can be resolved during processing by cross reference
+              with the target resource. Use the &amp;lt;linktext> element only when the target cannot be reached, such as when it is a peer or external link, or the target is local but not in DITA format.
+              When used inside a topic, it will be used as the text for the specified link; when used within a map, it will be used as the text for generated links that point to the specified topic.
+              Category: Related Links elements&lt;/a:documentation>
+            &lt;ref name="linktext.attlist"/>
+            &lt;ref name="linktext.content"/>
+          &lt;/element>
+        &lt;/define>
+        &lt;define name="linktext.attlist" combine="interleave">
+          &lt;ref name="linktext.attributes"/>
+        &lt;/define>        
+      &lt;/div></b>
+
+...
+
+<b>      &lt;div>
+        &lt;a:documentation>LONG NAME: Search Title&lt;/a:documentation>
+        
+        &lt;define name="searchtitle.content">
+          &lt;zeroOrMore>
+            &lt;choice>
+              &lt;ref name="words.cnt"/>
+              &lt;ref name="ph"/>
+            &lt;/choice>
+          &lt;/zeroOrMore>
+        &lt;/define>
+        &lt;define name="searchtitle.attributes">
+          &lt;optional dita:since="DITA 1.3">
+            &lt;attribute name="outputclass"/>
+          &lt;/optional>
+          &lt;ref name="univ-atts"/>
+        &lt;/define>
+        &lt;define name="searchtitle.element">
+          &lt;element name="searchtitle" dita:longName="Search Title">
+            &lt;a:documentation>When your DITA topic is transformed to XHTML, the &amp;lt;searchtitle> element is used to create a title element at the top of the resulting HTML file. This title is normally
+              used in search result summaries by some search engines, such as that in Eclipse (http://eclipse.org); if not set, the XHTML's title element defaults to the source topic's title content
+              (which may not be as well optimized for search summaries) Category: Topic elements&lt;/a:documentation>
+            &lt;ref name="searchtitle.attlist"/>
+            &lt;ref name="searchtitle.content"/>
+          &lt;/element>
+        &lt;/define>
+        &lt;define name="searchtitle.attlist" combine="interleave">
+          &lt;ref name="searchtitle.attributes"/>
+        &lt;/define>        
+      &lt;/div>
+      &lt;div>
+        &lt;a:documentation>LONG NAME: Short Description&lt;/a:documentation>
+        &lt;define name="shortdesc.content">
+          &lt;zeroOrMore>
+            &lt;choice>
+              &lt;ref name="title.cnt"/>
+              &lt;ref name="xref" dita:since="1.3"/>
+            &lt;/choice>
+          &lt;/zeroOrMore>
+        &lt;/define>
+        &lt;define name="shortdesc.attributes">
+          &lt;ref name="univ-atts"/>
+          &lt;optional>
+            &lt;attribute name="outputclass"/>
+          &lt;/optional>
+        &lt;/define>
+        &lt;define name="shortdesc.element">
+          &lt;element name="shortdesc" dita:longName="Short Description">
+            &lt;a:documentation>The short description (&amp;lt;shortdesc>) element occurs between the topic title and the topic body, as the initial paragraph-like content of a topic, or it can be embedded
+              in an abstract element. The short description, which represents the purpose or theme of the topic, is also intended to be used as a link preview and for searching. When used within a
+              DITA map, the short description of the &amp;lt;topicref> can be used to override the short description in the topic. Category: Topic elements&lt;/a:documentation>
+            &lt;ref name="shortdesc.attlist"/>
+            &lt;ref name="shortdesc.content"/>
+          &lt;/element>
+        &lt;/define>
+        &lt;define name="shortdesc.attlist" combine="interleave">
+          &lt;ref name="shortdesc.attributes"/>
+        &lt;/define>        
+      &lt;/div>
+</b>
+
+...
+
+    &lt;define name="li.attlist" combine="interleave">
+      &lt;ref name="global-atts"/>
+      &lt;optional>
+        &lt;attribute name="class" a:defaultValue="- topic/li "/>
+      &lt;/optional>
+    &lt;/define>
+<b>    &lt;define name="linktext.attlist" combine="interleave">
+      &lt;ref name="global-atts"/>
+      &lt;optional>
+        &lt;attribute name="class" a:defaultValue="- topic/linktext "/>
+      &lt;/optional>
+    &lt;/define>
+</b>    &lt;define name="lines.attlist" combine="interleave">
+      &lt;ref name="global-atts"/>
+      &lt;optional>
+        &lt;attribute name="class" a:defaultValue="- topic/lines "/>
+      &lt;/optional>
+    &lt;/define>
+
+...
+
+    &lt;define name="required-cleanup.attlist" combine="interleave">
+      &lt;ref name="global-atts"/>
+      &lt;optional>
+        &lt;attribute name="class" a:defaultValue="- topic/required-cleanup "/>
+      &lt;/optional>
+    &lt;/define>
+<b>    &lt;define name="searchtitle.attlist" combine="interleave">
+      &lt;ref name="global-atts"/>
+      &lt;optional>
+        &lt;attribute name="class" a:defaultValue="- topic/searchtitle "/>
+      &lt;/optional>
+    &lt;/define>
+    &lt;define name="shortdesc.attlist" combine="interleave">
+      &lt;ref name="global-atts"/>
+      &lt;optional>
+        &lt;attribute name="class" a:defaultValue="- topic/shortdesc "/>
+      &lt;/optional>
+    &lt;/define>
+</b>    &lt;define name="simpletable.attlist" combine="interleave">
+      &lt;ref name="global-atts"/>
+      &lt;optional>
+        &lt;attribute name="class" a:defaultValue="- topic/simpletable "/>
+      &lt;/optional>
+    &lt;/define>
+</codeblock></p></li>
+          </ul>
+        </p>
+      </section>
+      <section>
+        <title>Modified terminology</title>
+        <p>No change to terminology.</p>
+      </section>
+      <section>
+        <title>Modified specification documentation</title>
+        <p>No change to specification documentation other than generated references to the map
+          versions of the <xmlelement>shortdesc</xmlelement>, <xmlelement>linktext</xmlelement>, and
+            <xmlelement>linktitle</xmlelement> elements. </p>
+      </section>
+      <section>
+        <title>Migration plans for backwards incompatibilities</title>
+        <p>Documents that do no include literal <xmlatt>class</xmlatt> values for the map versions
+          of <xmlelement>shortdesc</xmlelement>, <xmlelement>linktext</xmlelement>, and
+            <xmlelement>linktitle</xmlelement> will not be affected.</p>
+        <p>Documents that include literal <xmlatt>class</xmlatt> values for the map- version of
+            <xmlelement>shortdesc</xmlelement>, <xmlelement>linktext</xmlelement>, and
+            <xmlelement>linktitle</xmlelement> will need to change "<codeph> map/</codeph>" to
+            "<codeph> topic/</codeph>" in <xmlatt>class</xmlatt> values for those elements.</p>
+        <p>Processors that expect the map versions of the <xmlatt>class</xmlatt> values for
+            <xmlelement>shortdesc</xmlelement>, <xmlelement>linktext</xmlelement>, and
+            <xmlelement>linktitle</xmlelement> and do not already also expect the topic versions
+          must be updated to expect the topic versions.</p>
+        <p>Specializations of the map versions of <xmlelement>shortdesc</xmlelement>,
+            <xmlelement>linktext</xmlelement>, and <xmlelement>linktitle</xmlelement> must be
+          updated to change " map/" to " topic/" in the <xmlatt>class</xmlatt> values for those
+          specializations. </p>
+      </section>
+    </body>
+  </topic>
+</dita>
