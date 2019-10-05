@@ -1,0 +1,301 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE dita PUBLIC "-//OASIS//DTD DITA Composite//EN" "ditabase.dtd">
+<dita>
+  <topic id="topic_aqh_5zt_3h">
+    <title>Stage 3: Feature #34: Remove <xmlelement>topicset</xmlelement> and
+        <xmlelement>topicsetref</xmlelement></title>
+    <shortdesc>Remove <xmlelement>topicset</xmlelement> and
+      <xmlelement>topicsetref</xmlelement></shortdesc>
+    <body>
+      <section>
+        <title>Champion</title>
+        <p>Eliot Kimber, Individual Member</p>
+      </section>
+      <section>
+        <title>Tracking information</title>
+        <simpletable frame="all" relcolwidth="1.0* 1.0* 1.0*">
+          <sthead>
+            <stentry>Event</stentry>
+            <stentry>Date</stentry>
+            <stentry>Links</stentry>
+          </sthead>
+          <strow>
+            <stentry>Stage 1 proposal accepted</stentry>
+            <stentry>
+              <p>30 May 2017</p>
+            </stentry>
+            <stentry><xref href="https://lists.oasis-open.org/archives/dita/201706/msg00013.html"
+                format="html" scope="external"/></stentry>
+          </strow>
+          <strow>
+            <stentry>Stage 2 proposal submitted</stentry>
+            <stentry>11 March 2018</stentry>
+            <stentry>
+              <sl>
+                <sli><xref
+                    href="http://tools.oasis-open.org/version-control/browse/wsvn/dita/trunk/DITA-2.0/stage-2/Issue34-RemoveTopicsetTopicsetref.dita"
+                    format="xml" scope="external">DITA</xref></sli>
+                <sli><xref
+                    href="https://www.oasis-open.org/apps/org/workgroup/dita/download.php/65246/Issue34-RemoveTopicsetTopicsetref.pdf"
+                    format="pdf" scope="external">PDF</xref></sli>
+              </sl>
+            </stentry>
+          </strow>
+          <strow>
+            <stentry>Stage 2 proposal discussed</stentry>
+            <stentry>
+              <p>7 May 2019</p>
+            </stentry>
+            <stentry><xref href="https://lists.oasis-open.org/archives/dita/201905/msg00038.html"
+                format="html" scope="external">Minutes</xref></stentry>
+          </strow>
+          <strow>
+            <stentry>Stage 2 proposal approved</stentry>
+            <stentry>
+              <p>14 May 2019</p>
+            </stentry>
+            <stentry><xref
+                href="https://www.oasis-open.org/apps/org/workgroup/dita/download.php/65336/minutes20190514.txt"
+                format="txt" scope="external">Minutes</xref></stentry>
+          </strow>
+          <strow>
+            <stentry>Stage 3 proposal submitted to reviewers</stentry>
+            <stentry>02 September 2019</stentry>
+            <stentry>
+              <sl>
+                <sli>Bill Burns, Healthwise</sli>
+                <sli>Kristen James Eberlein, Eberlein Consulting LLC</sli>
+              </sl>
+            </stentry>
+          </strow>
+          <strow>
+            <stentry>Stage 3 proposal (this document) submitted to TC</stentry>
+            <stentry>05 October 2019</stentry>
+            <stentry/>
+          </strow>
+        </simpletable>
+      </section>
+      <section>
+        <title>Approved technical requirements</title>
+        <p>The <xmlelement>topicset</xmlelement> and <xmlelement>topicsetref</xmlelement> elements
+          were never clearly defined, provide no obvious value over ordinary
+            <xmlelement>topicref</xmlelement>, and have not be implemented by any tool known to the
+          TC.</p>
+      </section>
+      <section>
+        <title>Dependencies or interrelated proposals</title>
+        <p>None.</p>
+      </section>
+      <section>
+        <title>Modified grammar files</title>
+        <p>
+          <ul>
+            <li><filepath>mapGroupDomain.rng</filepath>:<p>Remove:<codeblock>    <line-through>&lt;define name="topicset">
+      &lt;ref name="topicset.element"/>
+    &lt;/define>
+    &lt;define name="topicsetref">
+      &lt;ref name="topicsetref.element"/>
+    &lt;/define></line-through></codeblock></p><p>Remove:<codeblock>        <line-through>&lt;ref name="topicset.element"/>
+        &lt;ref name="topicsetref.element"/></line-through></codeblock></p><p>Delete
+                entire declarations for patterns "topicset" and
+                "topicsetref":<codeblock>    <line-through>&lt;div>
+      &lt;a:documentation>Topicset&lt;/a:documentation>
+      &lt;define name="topicset.content">
+      ...
+    &lt;/div>
+    &lt;div>
+      &lt;a:documentation>Topicset Reference&lt;/a:documentation>
+      &lt;define name="topicsetref.content">
+     ...
+    &lt;/div></line-through></codeblock></p><p>Remove
+                *.attlist patterns for topicset and
+                topicsetref:<codeblock>    <line-through>&lt;define name="topicset.attlist" combine="interleave">
+      &lt;ref name="global-atts"/>
+      &lt;optional>
+        &lt;attribute name="class" a:defaultValue="+ map/topicref mapgroup-d/topicset "/>
+      &lt;/optional>
+    &lt;/define>
+    &lt;define name="topicsetref.attlist" combine="interleave">
+      &lt;ref name="global-atts"/>
+      &lt;optional>
+        &lt;attribute name="class" a:defaultValue="+ map/topicref mapgroup-d/topicsetref "/>
+      &lt;/optional>
+    &lt;/define></line-through></codeblock></p></li>
+            <li><filepath>mapGroup.ent</filepath><p>Remove references to topicset and topicsetref
+                from
+                <parameterentity>mapgroup-d-topicref</parameterentity>:<codeblock>&lt;!ENTITY % mapgroup-d-topicref
+  "anchorref |
+   keydef |
+   mapref |
+   topicgroup |
+   topichead<line-through> |
+   topicset |
+   topicsetref</line-through>"
+></codeblock></p></li>
+            <li><filepath>mapGroup.mod</filepath>:<p>Remove declarations of
+                  <parameterentity>topicset</parameterentity> and
+                  <parameterentity>topicsetref</parameterentity> parameter
+                entities:<codeblock><line-through>&lt;!ENTITY % topicset    "topicset"                                    >
+&lt;!ENTITY % topicsetref "topicsetref"                                 ></line-through></codeblock></p><p>Remove
+                declarations for topicset and topicsetref
+                elements:<codeblock><line-through>&lt;!--                    LONG NAME: Topicset                        -->
+&lt;!ENTITY % topicset.content
+  ...
+&lt;!ELEMENT  topicset %topicset.content;>
+&lt;!ATTLIST  topicset %topicset.attributes;>
+
+&lt;!--                    LONG NAME: Topicsetref                     -->
+&lt;!ENTITY % topicsetref.content
+  ...
+&lt;!ELEMENT  topicsetref %topicsetref.content;>
+&lt;!ATTLIST  topicsetref %topicsetref.attributes;></line-through></codeblock></p><p>Remove
+                *.attlist declarations for topicset and
+                topicsetref:<codeblock><line-through>&lt;!ATTLIST  topicset     %global-atts;  class CDATA "+ map/topicref mapgroup-d/topicset ">
+&lt;!ATTLIST  topicsetref  %global-atts;  class CDATA "+ map/topicref mapgroup-d/topicsetref "></line-through></codeblock></p></li>
+          </ul>
+        </p>
+      </section>
+      <section>
+        <title>Modified terminology</title>
+        <p>None.</p>
+      </section>
+      <section>
+        <title>Modified specification documentation</title>
+        <p>Update the following topics to remove references to <xmlelement>topicset</xmlelement> and
+            <xmlelement>topicsetref</xmlelement>:<ul id="ul_gvb_bld_ddb">
+            <li><filepath>archSpec/base/ditamap-elements.dita</filepath></li>
+            <li><filepath>langRef/quick-reference/base-elements-a-to-z.dita</filepath></li>
+            <li><filepath>langRef/quick-reference/all-elements-a-to-z.dita</filepath></li>
+            <li><filepath>map-group-elements.ditamap</filepath></li>
+          </ul></p>
+        <p>Remove the following topics entirely:<ul id="ul_idf_wld_ddb">
+            <li><filepath>langRef/base/topicsetref.dita</filepath></li>
+            <li><filepath>langRef/base/topicset.dita</filepath></li>
+          </ul></p>
+        <table frame="all" rowsep="1" colsep="1" id="table_bkh_kks_v3b">
+          <title>Changes to Topics</title>
+          <tgroup cols="3">
+            <colspec colname="newCol1" colnum="1" colwidth="1*"/>
+            <colspec colname="c1" colnum="2" colwidth="1*"/>
+            <colspec colname="c2" colnum="3" colwidth="1*"/>
+            <thead>
+              <row>
+                <entry>Topic</entry>
+                <entry>DITA 1.3 Text</entry>
+                <entry>DITA 2.0 Text</entry>
+              </row>
+            </thead>
+            <tbody>
+              <row>
+                <entry><filepath>ditamap-elements.dita</filepath></entry>
+                <entry>
+                  <dl>
+                    <dlentry>
+                      <dt><xmlelement>topicset</xmlelement></dt>
+                      <dd>Enables authors to define a branch of navigation in a DITA map so that it
+                        can be referenced from another DITA map.</dd>
+                    </dlentry>
+                    <dlentry>
+                      <dt><xmlelement>topicsetref</xmlelement></dt>
+                      <dd>Enables authors to reference a navigation branch that is defined in <ph
+                          rev="errata-01">the current map or in</ph> another DITA map.</dd>
+                    </dlentry>
+                    <dlentry>
+                      <dt/>
+                      <dd/>
+                    </dlentry>
+                  </dl>
+                </entry>
+                <entry>Delete both definition list entries.</entry>
+              </row>
+              <row>
+                <entry><filepath>langRef/quick-reference/base-elements-a-to-z.dita</filepath></entry>
+                <entry>
+                  <codeblock>&lt;sli>&lt;xref keyref="topicset">&lt;/xref>&lt;/sli>
+&lt;sli>&lt;xref keyref="topicsetref">&lt;/xref>&lt;/sli></codeblock>
+                </entry>
+                <entry>Delete both simple list items.</entry>
+              </row>
+              <row>
+                <entry><filepath>langRef/quick-reference/all-elements-a-to-z.dita</filepath></entry>
+                <entry>
+                  <pre>        &lt;sli>&lt;xref keyref="topicset"/>&lt;/sli>
+        &lt;sli>&lt;xref keyref="topicsetref"/>&lt;/sli></pre>
+                </entry>
+                <entry>Delete both simple list items.</entry>
+              </row>
+              <row>
+                <entry><filepath>langRef/map-group-elements.ditamap</filepath></entry>
+                <entry>
+                  <pre>  &lt;topicref href="base/topicset.dita" keys="topicset" />
+  &lt;topicref href="base/topicsetref.dita" keys="topicsetref" /></pre>
+                </entry>
+                <entry>Delete both topicref elements.</entry>
+              </row>
+            </tbody>
+          </tgroup>
+        </table>
+      </section>
+      <section>
+        <title>Migration plans for backwards incompatibilities</title>
+        <p>Anyone currently using these elements will need to either replace them with normal
+          topicrefs or define their own specializations to replace <xmlelement>topicset</xmlelement>
+          or <xmlelement>topicsetref</xmlelement>.</p>
+        <p>Modifying the markup in documents could easily be done in a general DITA 1.x-to-2.0
+          migration tool or with a simple search and replace on "&lt;topicset", "&lt;/topicset",
+          "&lt;topicsetref", and "&lt;/topicsetref" to replace "topicset" and "topicsetref" with
+          "topicref". </p>
+        <p>The following table outlines the basic information for <b>migrating existing
+          content.</b></p>
+        <simpletable frame="all" relcolwidth="1.0* 1.0* 1.0* 1.0*" id="simpletable_afz_3nr_rcb">
+          <sthead>
+            <stentry>Removed Element</stentry>
+            <stentry>Strategy</stentry>
+            <stentry>DITA 1.3 markup</stentry>
+            <stentry>DITA 2.0 markup</stentry>
+          </sthead>
+          <strow>
+            <stentry><xmlelement>topicset</xmlelement></stentry>
+            <stentry>
+              <ol rev="rev-01" id="ol_fdl_h45_bjb">
+                <li>Replace <xmlelement>topicset</xmlelement> with
+                  <xmlelement>topicref</xmlelement>.</li>
+              </ol>
+            </stentry>
+            <stentry>
+              <codeblock>&lt;topicset
+  id="sqlbasics"
+  href="sqlOverview.dita"></codeblock>
+            </stentry>
+            <stentry>
+              <codeblock>&lt;topicref
+  id="sqlbasics"
+  href="sqlOverview.dita"></codeblock>
+            </stentry>
+          </strow>
+          <strow>
+            <stentry><xmlelement>topicsetref</xmlelement></stentry>
+            <stentry>
+              <ol rev="rev-01" id="ol_wkw_tn5_bjb">
+                <li>Replace <xmlelement>topicsetref</xmlelement> with
+                    <xmlelement>topicref</xmlelement>, adding <xmlatt>format</xmlatt> with the value
+                  "ditamap".</li>
+              </ol>
+            </stentry>
+            <stentry>
+              <codeblock>&lt;topicsetref
+  href="#sqlbasics"
+/></codeblock>
+            </stentry>
+            <stentry>
+              <codeblock>&lt;topicref
+  href="#sqlbasics"
+  format="ditamap"
+/></codeblock>
+            </stentry>
+          </strow>
+        </simpletable>
+      </section>
+    </body>
+  </topic>
+</dita>
