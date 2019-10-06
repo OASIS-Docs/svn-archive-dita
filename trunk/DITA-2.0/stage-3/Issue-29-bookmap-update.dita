@@ -1,0 +1,405 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE dita PUBLIC "-//OASIS//DTD DITA Composite//EN" "ditabase.dtd">
+<dita>
+  <topic id="issue-29-stage-three">
+    <title>Stage three: #29 Update <xmlelement>bookmap</xmlelement></title>
+    <shortdesc>Update bookmap to remediate pain points but avoid breaking backwards
+      compatibility</shortdesc>
+    <body>
+      <section>
+        <title>Champion</title>
+        <p>Kristen James Eberlein, Eberlein Consulting LLC</p>
+        <p>The stage two proposal champion was Eric Sirois, IXIASOFT</p>
+      </section>
+      <section>
+        <title>Tracking information</title>
+        <simpletable frame="all" relcolwidth="1.0* 1.0* 1.0*">
+          <sthead>
+            <stentry>Event</stentry>
+            <stentry>Date</stentry>
+            <stentry>Links</stentry>
+          </sthead>
+          <strow>
+            <stentry>Stage 1 proposal accepted</stentry>
+            <stentry>23 May 2017</stentry>
+            <stentry><xref href="https://lists.oasis-open.org/archives/dita/201705/msg00059.html"
+                format="html" scope="external">Minutes</xref></stentry>
+          </strow>
+          <strow>
+            <stentry>Stage 2 proposal submitted</stentry>
+            <stentry>04 February 2019</stentry>
+            <stentry>
+              <sl>
+                <sli><xref
+                    href="http://tools.oasis-open.org/version-control/browse/wsvn/dita/trunk/DITA-2.0/stage-2/Issue29-Bookmap-update.dita"
+                    format="xml" scope="external">DITA</xref></sli>
+                <sli><xref href="https://lists.oasis-open.org/archives/dita/201902/msg00008.html"
+                    format="html" scope="external">HTML</xref></sli>
+              </sl>
+            </stentry>
+          </strow>
+          <strow>
+            <stentry>Stage 2 proposal discussed</stentry>
+            <stentry>
+              <sl>
+                <sli>05 February 2019</sli>
+                <sli>12 February 2019</sli>
+              </sl>
+            </stentry>
+            <stentry>
+              <sl>
+                <sli><xref href="https://lists.oasis-open.org/archives/dita/201902/msg00037.html"
+                    format="html" scope="external">Minutes, 05 February 2019</xref></sli>
+                <sli><xref href="https://lists.oasis-open.org/archives/dita/201902/msg00056.html"
+                    format="html" scope="external">Minutes, 12 February 2019</xref></sli>
+              </sl>
+            </stentry>
+          </strow>
+          <strow>
+            <stentry>Stage 2 proposal approved</stentry>
+            <stentry>19 February 2019</stentry>
+            <stentry><xref href="https://lists.oasis-open.org/archives/dita/201902/msg00057.html"
+                format="html" scope="external">Minutes</xref></stentry>
+          </strow>
+          <strow>
+            <stentry>Stage 3 proposal submitted to reviewers</stentry>
+            <stentry/>
+            <stentry>
+              <sl>
+                <sli>Bill Burns, Healthwise</sli>
+                <sli>Eliot Kimber, Individual member</sli>
+              </sl>
+            </stentry>
+          </strow>
+          <strow>
+            <stentry>Stage 3 proposal (this document) submitted to TC</stentry>
+            <stentry/>
+            <stentry/>
+          </strow>
+        </simpletable>
+      </section>
+      <section>
+        <title>Approved technical requirements</title>
+        <div
+          conref="../stage-2/Issue29-Bookmap-update-revised.dita#IssueNumber00/stage-two-proposed-solution"/>
+      </section>
+      <section>
+        <title>Dependencies or interrelated proposals</title>
+        <p>None</p>
+      </section>
+      <section>
+        <title>Modified grammar files</title>
+        <div
+          conref="../stage-2/Issue29-Bookmap-update-revised.dita#IssueNumber00/modified-grammar-files"/>
+        <p>In the content below, the following conventions are used:</p>
+        <ul>
+          <li>Bold is used to indicate code to be added, for example, <b>addition</b>.</li>
+          <li>Line-through and red text is used to indicate code to be removed, for example,
+              <line-through>removal</line-through>.</li>
+          <li>Ellipses (…) indicate where code is snipped for brevity.</li>
+        </ul>
+        <fig>
+          <title>Changes to <filepath>bookmap.dtd</filepath></title>
+          <codeblock>...
+&lt;!-- ============================================================= -->
+&lt;!--             DOMAIN ENTITY DECLARATIONS                        -->
+&lt;!-- ============================================================= -->
+<b>
+&lt;!-- Do not remove this domain. Doing so will break bookmap.       --></b>
+&lt;!ENTITY % mapgroup-d-dec
+  PUBLIC "-//OASIS//ENTITIES DITA 2.0 Map Group Domain//EN"
+         "../../base/dtd/mapGroup.ent"
+>%mapgroup-d-dec;
+
+&lt;!ENTITY % abbrev-d-dec
+  PUBLIC "-//OASIS//ENTITIES DITA 2.0 Abbreviated Form Domain//EN"
+         "../../technicalContent/dtd/abbreviateDomain.ent"
+>%abbrev-d-dec;
+<b>
+&lt;!-- Do not remove this domain. Doing so will break bookmap.       --></b>
+&lt;!ENTITY % ditavalref-d-dec
+  PUBLIC "-//OASIS//ENTITIES DITA 2.0 DITAVAL Ref Domain//EN"
+         "../../base/dtd/ditavalrefDomain.ent"
+>%ditavalref-d-dec;
+...
+&lt;!-- ============================================================= -->
+&lt;!--                    DOMAIN ELEMENT INTEGRATION                 -->
+&lt;!-- ============================================================= -->
+<b>
+&lt;!-- Do not remove this domain. Doing so will break bookmap.       --></b>
+&lt;!ENTITY % mapgroup-d-def
+  PUBLIC "-//OASIS//ELEMENTS DITA 2.0 Map Group Domain//EN"
+         "../../base/dtd/mapGroup.mod"
+>%mapgroup-d-def;
+
+&lt;!ENTITY % abbrev-d-def
+  PUBLIC "-//OASIS//ELEMENTS DITA 2.0 Abbreviated Form Domain//EN"
+         "../../technicalContent/dtd/abbreviateDomain.mod"
+>%abbrev-d-def;
+<b>
+&lt;!-- Do not remove this domain. Doing so will break bookmap.       --></b>
+&lt;!ENTITY % ditavalref-d-def
+  PUBLIC "-//OASIS//ELEMENTS DITA 2.0 DITAVAL Ref Domain//EN"
+         "../../base/dtd/ditavalrefDomain.mod"
+>%ditavalref-d-def;</codeblock>
+        </fig>
+        <fig>
+          <title>Changes to <filepath>bookmap.mod</filepath></title>
+          <codeblock>...
+&lt;!--                    LONG NAME: Book Map                        -->
+&lt;!ENTITY % bookmap.content
+                       "((%title; |
+                          %booktitle;)?,
+                         (%bookmeta;)?,
+                         <b>(%ditavalref;)*,
+                         (%mapresources;)*,</b>
+                         (%frontmatter;)?,
+                         (%chapter;)*,
+                         (%part;)*,
+                         ((%appendices;)? |
+                          (%appendix;)*),
+                         (%backmatter;)?,
+                         (%reltable;)*)"
+>
+...
+&lt;!--                    LONG NAME: Book Lists                      -->
+&lt;!ENTITY % booklists.content
+                       "(%abbrevlist; |
+                         <b>%amendments; |</b>
+                         %bibliolist; |
+                         %booklist; |
+                         %figurelist; |
+                         %glossarylist; |
+                         %indexlist; |
+                         %tablelist; |
+                         %trademarklist; |
+                         %toc;)*"
+>
+...
+</codeblock>
+        </fig>
+        <fig>
+          <title>Changes to <filepath>mapGroup.ent</filepath></title>
+          <codeblock>...
+&lt;!-- ============================================================= -->
+&lt;!--                    ELEMENT EXTENSION ENTITY DECLARATIONS      -->
+&lt;!-- ============================================================= -->
+
+&lt;!ENTITY % mapgroup-d-topicref
+  "anchorref |
+   keydef |
+   mapref |
+   <b>mapresources |</b>
+   topicgroup |
+   topichead"
+>
+...</codeblock>
+        </fig>
+        <fig>
+          <title>Changes to <filepath>mapGroup.mod</filepath></title>
+          <codeblock>...
+&lt;!-- ============================================================= -->
+&lt;!--                   ELEMENT NAME ENTITIES                       -->
+&lt;!-- ============================================================= -->
+
+&lt;!ENTITY % topichead    "topichead"                                   >
+&lt;!ENTITY % topicgroup   "topicgroup"                                  >
+&lt;!ENTITY % anchorref    "anchorref"                                   >
+&lt;!ENTITY % mapref       "mapref"                                      >
+&lt;!ENTITY % keydef       "keydef"                                      >
+<b>&lt;!ENTITY % mapresources "mapresources"                                ></b>
+...<b>
+&lt;!--                    LONG NAME: Map resources                          -->
+&lt;!ENTITY % mapresources.content
+                       "(
+                         (%topicmeta;)?,
+                         (%data.elements.incl; | %topicref;)*
+                         )"
+>
+&lt;!ENTITY % mapresources.attributes
+              "href
+                          CDATA
+                                    #IMPLIED
+               keyref
+                          CDATA
+                                    #IMPLIED
+               keys
+                          CDATA
+                                    #IMPLIED
+               keyscope
+                          CDATA
+                                    #IMPLIED
+               collection-type
+                          (choice |
+                           family |
+                           sequence |
+                           unordered |
+                           -dita-use-conref-target)
+                                    #IMPLIED
+               processing-role
+                          (normal |
+                           resource-only |
+                           -dita-use-conref-target)
+                                    'resource-only'
+               type
+                          CDATA
+                                    #IMPLIED
+               cascade
+                          CDATA
+                                    #IMPLIED
+               scope
+                          (external |
+                           local |
+                           peer |
+                           -dita-use-conref-target)
+                                    #IMPLIED
+               locktitle
+                          (no |
+                           yes |
+                           -dita-use-conref-target)
+                                    #IMPLIED
+               format
+                          CDATA
+                                    #IMPLIED
+               linking
+                          (none |
+                           normal |
+                           sourceonly |
+                           targetonly |
+                           -dita-use-conref-target)
+                                    #IMPLIED
+               toc
+                          (no |
+                           yes |
+                           -dita-use-conref-target)
+                                    #IMPLIED
+               search
+                          (no |
+                           yes |
+                           -dita-use-conref-target)
+                                    #IMPLIED
+               chunk
+                          CDATA
+                                    #IMPLIED
+               %univ-atts;"
+>
+&lt;!ELEMENT  mapresources %mapresources.content;> 
+&lt;!ATTLIST  mapresources %mapresources.attributes;></b>
+
+&lt;!-- ============================================================= -->
+&lt;!--             SPECIALIZATION ATTRIBUTE DECLARATIONS             -->
+&lt;!-- ============================================================= -->
+  
+&lt;!ATTLIST  anchorref      class CDATA "+ map/topicref mapgroup-d/anchorref ">
+&lt;!ATTLIST  keydef         class CDATA "+ map/topicref mapgroup-d/keydef ">
+&lt;!ATTLIST  mapref         class CDATA "+ map/topicref mapgroup-d/mapref ">
+<b>&lt;!ATTLIST  mapresources   class CDATA "+ map/topicref mapgroup-d/mapresources "></b>
+&lt;!ATTLIST  topicgroup     class CDATA "+ map/topicref mapgroup-d/topicgroup ">
+&lt;!ATTLIST  topichead      class CDATA "+ map/topicref mapgroup-d/topichead "></codeblock>
+        </fig>
+        <fig>
+          <title>Changes to <filepath>bookmap.rng</filepath></title>
+          <codeblock/>
+        </fig>
+        <fig>
+          <title>Changes to <filepath>bookmapMod.rng</filepath></title>
+          <codeblock>...
+&lt;div>
+      &lt;a:documentation>LONG NAME: Book Lists&lt;/a:documentation>
+      &lt;define name="booklists.content">
+        &lt;zeroOrMore>
+          &lt;choice>
+            &lt;ref name="abbrevlist"/>
+            <b>&lt;ref name="amendments"/></b>
+            &lt;ref name="bibliolist"/>
+            &lt;ref name="booklist"/>
+            &lt;ref name="figurelist"/>
+            &lt;ref name="glossarylist"/>
+            &lt;ref name="indexlist"/>
+            &lt;ref name="tablelist"/>
+            &lt;ref name="trademarklist"/>
+            &lt;ref name="toc"/>
+          &lt;/choice>
+        &lt;/zeroOrMore>
+      &lt;/define>
+...</codeblock>
+        </fig>
+        <fig>
+          <title>Changes to <filepath>mapGroupMod.rng</filepath></title>
+          <codeblock/>
+        </fig>
+      </section>
+      <section>
+        <title>Modified terminology</title>
+        <p>None</p>
+      </section>
+      <section>
+        <title>Modified specification documentation</title>
+        <!--<p>Provide a listing of new or modified topics. For existing topics, provide the location of the DITA 1.3 topic; for new topics, suggest where you think the topic should be located in the TOC.</p>-->
+        <p>The following topics need to be modified:</p>
+        <ul>
+          <li><xmlelement>amendments</xmlelement></li>
+          <li><xmlelement>booklists</xmlelement></li>
+          <li>"DITA elements, A to Z" (add link to new <xmlelement>mapresources</xmlelement>
+            topic)</li>
+        </ul>
+        <p>The following new topics need to be added:</p>
+        <ul>
+          <li><xmlelement>mapresources</xmlelement> topic (add to map group submap)</li>
+        </ul>
+        <note>All numeric references here are to the <xref
+            href="http://docs.oasis-open.org/dita/dita/v1.3/errata02/os/complete/part2-tech-content/dita-v1.3-errata02-os-part2-tech-content-complete.html"
+            format="html" scope="external">DITA 1.3 Errata 02 specification</xref>.</note>
+        <p>The following table contains precise suggestions for changes to be made to topics.
+          Deletions are indicated with line through and red text, for example,
+            <line-through>deletion</line-through>.</p>
+        <simpletable frame="all" relcolwidth="1* 2* 3*">
+          <sthead>
+            <stentry>Topic</stentry>
+            <stentry>DITA 1.3 content</stentry>
+            <stentry>DITA 2.0 content</stentry>
+          </sthead>
+          <strow>
+            <stentry>3.10.6.1.3 <xmlelement>amendments</xmlelement></stentry>
+            <stentry>
+              <p>The <xmlelement>amendments</xmlelement> element references a list of amendments or
+                updates to the book. <line-through>It indicates to the processing software that the
+                  author wants an amendments list generated at the particular
+                  location.</line-through></p>
+              <p>...</p>
+              <p><b>Example</b></p>
+              <p><line-through>See bookmap.</line-through></p>
+            </stentry>
+            <stentry>
+              <p>The <xmlelement>amendments</xmlelement> element references a list of amendments or
+                updates to the publication.</p>
+              <p><b>Processing expectations</b></p>
+              <p>The <xmlelement>amendments</xmlelement> element indicates that an amendments list
+                will be generated at that location. If the <xmlelement>amendments</xmlelement>
+                element does not specify a resource, the amendments list is auto-generated by the
+                processor.</p>
+              <p>...</p>
+              <p><b>Example</b></p>
+              <p>The following code sample specifies that that a change history list is generated in
+                the publication frontmatter. The content of the change history list is contained in
+                the DITA resource referenced by <xmlatt>keyref</xmlatt>.</p>
+              <codeblock>&lt;frontmatter>
+  &lt;booklists>
+    &lt;amendments keyref="change-history"/>
+  &lt;/booklists>
+&lt;/frontmatter></codeblock>
+              <p>If the <xmlelement>amendments</xmlelement> element did not reference a resource,
+                the change history list would be auto-generated by the processor.</p>
+            </stentry>
+          </strow>
+        </simpletable>
+      </section>
+      <section>
+        <title>Migration plans for backwards incompatibilities</title>
+        <p>Not applicable</p>
+      </section>
+    </body>
+    <!--<concept id="concept_aqh_5zt_3h"><title>New architectural topic (not specifically for a new element)</title><shortdesc/><conbody/></concept>-->
+    <!--<reference id="mapresources" xml:lang="en-us"><title><xmlelement>mapresources</xmlelement></title><shortdesc>The <xmlelement>mapresources</xmlelement> element</shortdesc><prolog><metadata><keywords/></metadata></prolog><refbody><section id="usage-information"><title>Usage information</title></section><section id="rendering-expectations"><title>Rendering expectations</title></section><section id="processing-expectations"><title>Processing expectations</title></section><section id="specialization-hierarchy"><title>Specialization hierarchy</title><p>The <xmlelement>mapresources</xmlelement> element is specialized from <xmlelement>topicref</xmlelement>. It is defined in the bookmap module.</p></section><section id="attributes"><title>Attributes</title></section><example id="example" otherprops="examples"><title>Example</title></example></refbody></reference>-->
+  </topic>
+</dita>
