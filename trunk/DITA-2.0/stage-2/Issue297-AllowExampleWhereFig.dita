@@ -18,6 +18,10 @@
       <revised modified="11. Sep. 2019"/>
       <!--scott.hudson-->
       <revised modified="1. Oct. 2019"/>
+      <!--scott.hudson-->
+      <revised modified="4. Oct. 2019"/>
+      <!--scott.hudson-->
+      <revised modified="7. Oct. 2019"/>
     </critdates>
   </prolog>
   <refbody>
@@ -26,7 +30,7 @@
       <dl>
         <dlentry>
           <dt>Date that this feature proposal was completed</dt>
-          <dd>11 SEP 2019</dd>
+          <dd>01 OCT 2019</dd>
         </dlentry>
         <dlentry>
           <dt>Champion of the proposal</dt>
@@ -50,6 +54,7 @@
               <li>Carlos Evia, Ph.D.</li>
               <li>Joyce Lam</li>
               <li>Kris Eberlein</li>
+              <li>Robert Anderson</li>
             </ul>
           </dd>
         </dlentry>
@@ -138,27 +143,48 @@
                   <dt>Refactoring of <xmlelement>example</xmlelement></dt>
                   <dd>Add example to the following contexts: <ul id="ul_ggr_l4t_w3b">
                       <li><xmlelement>abstract</xmlelement></li>
-                      <li><xmlelement>body</xmlelement></li>
-                      <li><xmlelement>bodydiv</xmlelement></li>
-                      <li><xmlelement>conbody</xmlelement></li>
-                      <li><xmlelement>conbodydiv</xmlelement></li>
+                    <li><xmlelement>cause</xmlelement></li> 
+                    <li><xmlelement>chdesc</xmlelement></li> 
+                    <li><xmlelement>chdeschd</xmlelement></li>
+                    <li><xmlelement>choice</xmlelement></li>
+                    <li><xmlelement>choption</xmlelement></li>
+                    <li><xmlelement>choptionhd</xmlelement></li>
+                    <li><xmlelement>condition</xmlelement></li> 
+                    <li><xmlelement>context</xmlelement></li>
                       <li><xmlelement>dd</xmlelement></li>
                       <li><xmlelement>div</xmlelement></li>
                       <li><xmlelement>draft-comment</xmlelement></li>
                       <li><xmlelement>entry</xmlelement></li>
+                      <li><xmlelement>fig</xmlelement></li>
                       <li><xmlelement>fn</xmlelement></li>
+                      <li><xmlelement>glossScopeNote</xmlelement></li> 
+                    <li><xmlelement>glossUsage</xmlelement></li> 
+                    <li><xmlelement>glossdef</xmlelement></li> 
+                    <li><xmlelement>info</xmlelement></li>
                       <li><xmlelement>itemgroup</xmlelement></li>
                       <li><xmlelement>li</xmlelement></li>
                       <li><xmlelement>lq</xmlelement></li>
                       <li><xmlelement>note</xmlelement></li>
                       <li><xmlelement>p</xmlelement></li>
                       <li><xmlelement>pd</xmlelement></li>
-                      <li><xmlelement>refbody</xmlelement></li>
-                      <li><xmlelement>refbodydiv</xmlelement></li>
+                        <li><xmlelement>postreq</xmlelement></li>
+                    <li><xmlelement>prereq</xmlelement></li>
+                    <li><xmlelement>propdeschd</xmlelement></li>
+                    <li><xmlelement>proptypehd</xmlelement></li> 
+                    <li><xmlelement>propvaluehd</xmlelement></li>
+                    <li><xmlelement>refsyn</xmlelement></li>
+                    <li><xmlelement>responsibleParty</xmlelement></li>
+                    <li><xmlelement>result</xmlelement></li> 
                       <li><xmlelement>section</xmlelement></li>
                       <li><xmlelement>sectiondiv</xmlelement></li>
                       <li><xmlelement>stentry</xmlelement></li>
-                      <li><xmlelement>taskbody</xmlelement></li>
+                          <li><xmlelement>stepresult</xmlelement></li>
+                    <li><xmlelement>steps-informal</xmlelement></li>
+                    <li><xmlelement>stepsection</xmlelement></li>
+                    <li><xmlelement>steptroubleshooting</xmlelement></li>
+                    <li><xmlelement>stepxmp</xmlelement></li>
+                    <li><xmlelement>tasktroubleshooting</xmlelement></li>
+                    <li><xmlelement>tutorialinfo</xmlelement></li>
                     </ul></dd>
                 </dlentry>
                 <!--<dlentry><dt>Renaming or refactoring an attribute</dt><dd><ul><li>Include the current and new names of the attribute.</li><li>If values of the attribute change in any way, list the old and new values.</li><li>If the element applies to a small set of elements, list the elements; if it is part of a large group of attributes (based on groupings in the DITA 1.3 specification <xref href="http://docs.oasis-open.org/dita/dita/v1.3/errata01/os/complete/part1-base/langRef/attributes/attributes.html" format="html" scope="external">section 3.10 Attributes</xref>), list the group.</li><li>If the attribute has a new or modified specialization ancestry, specify the change.</li></ul></dd></dlentry>-->
@@ -182,8 +208,7 @@
               of authoring with specializations is ultimately improved due to content models that
               more closely model business requirements.</dd>
           </dlentry>
-        </dl>
-      </p>
+        </dl></p>
     </section>
     <section rev="2.0" id="sect_Compatibility">
       <title>Backwards compatibility</title>
@@ -418,6 +443,9 @@
     </section>
     <section id="sect_Examples">
       <title>Examples</title>
+    </section>
+    <example id="ex_IntermixExParas">
+      <title>Intermixing examples with paragraphs</title>
       <codeblock>&lt;section id="sect_Content">
 &lt;title>My code description&lt;/title>
 &lt;sectiondiv product="productname">
@@ -427,7 +455,31 @@
 &lt;example>&lt;title>Scenario: when to use this code&lt;/title>
 &lt;p>Lorem ipsum.&lt;/p>
 &lt;codeblock>var=123&lt;/codeblock>&lt;/example>&lt;/section></codeblock>
-    </section>
+    </example>
+    <example id="ex_ExInTable">
+      <title>New &lt;example> context within a table entry</title>
+      <codeblock> &lt;p>File maintenance commands create, modify, and delete records in the database. 
+An explanation and example of each maintenance command is shown in the following table.&lt;/p>
+&lt;table colsep="1" frame="all" rowsep="1" id="tb_FileMaintenace">
+  &lt;title>file maintenance commands&lt;/title>
+  &lt;tgroup cols="2">
+    &lt;thead>
+      &lt;row>
+        &lt;entry>Command&lt;/entry>
+        &lt;entry>Description&lt;/entry>
+      &lt;/row>
+    &lt;/thead>
+    &lt;tbody>
+      &lt;row>
+        &lt;entry>&lt;cmdname>ADD&lt;/cmdname>&lt;/entry>
+        &lt;entry>
+           &lt;p>New database records are created using the &lt;cmdname>ADD&lt;/cmdname> command.&lt;/p>
+           &lt;p>The following example illustrates the creation of a new record. 
+All parameter settings are strictly optional.&lt;/p>
+           &lt;example>&lt;codeblock>01 OPTIONS ABC,ADD,DEF,HIJK,LMNO,AOW=25000,HF=2&lt;/example>
+       &lt;/entry>
+    &lt;/row></codeblock>
+    </example>
   </refbody>
 </reference>
 <?Pub Caret -3?>
