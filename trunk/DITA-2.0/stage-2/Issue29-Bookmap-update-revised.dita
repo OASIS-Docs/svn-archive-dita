@@ -9,16 +9,11 @@
    <dl>
     <dlentry>
      <dt>Date that this feature proposal was completed</dt>
-     <dd>TBD</dd>
+     <dd>08 October 2019</dd>
     </dlentry>
     <dlentry>
-     <dt>Champions of the proposal</dt>
-     <dd>
-      <sl>
-       <sli>Kristen James Eberlein, Eberlein Consulting LLC</sli>
-       <sli>Eric Sirois, IXIASOFT</sli>
-      </sl>
-     </dd>
+     <dt>Champion of the proposal</dt>
+     <dd>Kristen James Eberlein, Eberlein Consulting LLC</dd>
     </dlentry>
     <dlentry>
      <dt>Links to any previous versions of the proposal</dt>
@@ -43,13 +38,18 @@
     </dlentry>
     <dlentry>
      <dt>Reviewers for stage two proposal</dt>
-     <dd>TBD</dd>
+     <dd>
+            <sl>
+              <sli>Dawn Stevens, Comtech Services, Inc</sli>
+              <sli>Nancy Harrison, Individual member</sli>
+            </sl>
+          </dd>
     </dlentry>
     <dlentry>
      <dt>Links to e-mail discussion that resulted in new versions of the proposal</dt>
      <dd>
-      <p>The following e-mails resulted in this stage two proposal, approved 19 February 2019, being
-       revised and resubmitted to the DITA TC:</p>
+            <p>The following e-mails resulted in this stage two proposal, approved 19 February 2019,
+              being revised and resubmitted to the DITA TC:</p>
             <simpletable frame="topbot" relcolwidth="1* 1* 2* 1*">
               <sthead>
                 <stentry>Date</stentry>
@@ -79,7 +79,6 @@
                     href="https://lists.oasis-open.org/archives/dita/201910/msg00025.html"
                     format="html" scope="external">01 October 2019</xref></stentry>
               </strow>
-              
               <strow>
                 <stentry>01 October 2019</stentry>
                 <stentry>Kristen James Eberlein</stentry>
@@ -87,7 +86,7 @@
                     href="https://lists.oasis-open.org/archives/dita/201910/msg00013.html"
                     format="html" scope="external">Bookmap updates and the glossary reference
                     domains</xref></stentry>
-                <stentry/>
+                <stentry>08 October 2019</stentry>
               </strow>
               <strow>
                 <stentry>01 October 2019</stentry>
@@ -96,7 +95,7 @@
                     href="https://lists.oasis-open.org/archives/dita/201910/msg00014.html"
                     format="html" scope="external">Info from minutes about adding glossary reference
                     domain to bookmap</xref></stentry>
-                <stentry/>
+                <stentry>08 October 2019</stentry>
               </strow>
               <strow>
                 <stentry>02 October 2019</stentry>
@@ -105,10 +104,31 @@
                     href="https://lists.oasis-open.org/archives/dita/201910/msg00016.html"
                     format="html" scope="external">How best to handle
                       <xmlelement>mapresources</xmlelement></xref></stentry>
+                <stentry>08 October 2019</stentry>
+              </strow>
+              <strow>
+                <stentry>07 October 2019</stentry>
+                <stentry>Kristen James Eberlein</stentry>
+                <stentry><xref
+                    href="https://lists.oasis-open.org/archives/dita/201910/msg00047.html"
+                    format="html" scope="external">Integrate glossary reference domain into
+                    bookmap?</xref></stentry>
+                <stentry>08 October 2019</stentry>
+              </strow>
+              <strow>
+                <stentry>07 October 2019</stentry>
                 <stentry/>
+                <stentry><xref
+                    href="https://lists.oasis-open.org/archives/dita/201910/msg00043.html"
+                    format="html" scope="external">Content model and attributes for
+                      <xmlelement>mapresources</xmlelement></xref></stentry>
+                <stentry>08 October 2019</stentry>
               </strow>
             </simpletable>
-     </dd>
+            <p>On 08 October 2019, the DITA TC decided that the issue of integrating the glossary
+              reference domain into bookmap should be considered as part of a separate proposal that
+              focues on glossary design.</p>
+          </dd>
     </dlentry>
     <dlentry>
      <dt>Link to the GitHub issue</dt>
@@ -215,22 +235,42 @@
 </section>
   <section>
    <title>Proposed solution</title>
-   <ul id="stage-2-technical-requirements">
-    <li>Modify the content model of <xmlelement>bookmap</xmlelement> to allow zero or more
-      <xmlelement>ditavalref</xmlelement> elements after <xmlelement>bookmeta</xmlelement></li>
-    <li>Add a <xmlelement>mapresources</xmlelement> element to the map group domain. This element
-          will be:<ul>
-            <li>Specialized from <xmlelement>topicref</xmlelement></li>
-            <li>Have <xmlatt>processing-role</xmlatt> set to <keyword>resource-only</keyword></li>
-          </ul></li>
-    <li>Modify the content model of <xmlelement>bookmap</xmlelement> to allow zero or more
-      <xmlelement>mapresources</xmlelement> elements after <xmlelement>ditavalref</xmlelement></li>
-    <li>Modify the content model of <xmlelement>booklists</xmlelement> to allow zero or more
-      <xmlelement>amendments</xmlelement></li>
-   </ul>
-   <note>This solution adds hard dependencies on two domains to the bookmap module: DITAVALref and
-    map group. This is something that the TC has not previously done in document-type shells and
-    will need to be clearly documented and explained to DITA practitioners.</note>
+      <div id="stage-two-proposed-solution">
+        <ul>
+          <li>Modify the content model of <xmlelement>bookmap</xmlelement> to allow zero or more
+              <xmlelement>ditavalref</xmlelement> elements after
+            <xmlelement>bookmeta</xmlelement></li>
+          <li>Add a <xmlelement>mapresources</xmlelement> element to the map group domain. This
+            element will:<ul>
+              <li>Be specialized from <xmlelement>topicref</xmlelement></li>
+              <li>Have a content model of:<ul>
+                  <li>Zero or one <xmlelement>topicmeta</xmlelement> elements</li>
+                  <li>Zero or more <parameterentity>data.elements.incl</parameterentity>
+                    elements</li>
+                  <li>Zero or more <xmlelement>topicref</xmlelement> elements</li>
+                </ul></li>
+              <li>Have the following attributes: <xmlatt>href</xmlatt>, <xmlatt>keys</xmlatt>,
+                  <xmlatt>keyref</xmlatt>, <xmlatt>keyscope</xmlatt>,
+                  <xmlatt>processing-role</xmlatt>, <xmlatt>type</xmlatt>, <xmlatt>cascade</xmlatt>,
+                  <xmlatt>scope</xmlatt>, <xmlatt>format</xmlatt>, <xmlatt>linking</xmlatt>,
+                  <xmlatt>toc</xmlatt>, <xmlatt>search</xmlatt>, and
+                  <parameterentity>univ-atts</parameterentity> attributes</li>
+              <li>The attributes should have the same values as <xmlelement>keydef</xmlelement>,
+                with the following exceptions:<ul>
+                  <li><xmlatt>processing-role</xmlatt> set to <keyword>resource-only</keyword></li>
+                  <li><xmlatt>keys</xmlatt> attribute is not required</li>
+                </ul></li>
+            </ul></li>
+          <li>Modify the content model of <xmlelement>bookmap</xmlelement> to allow zero or more
+              <xmlelement>mapresources</xmlelement> elements after
+              <xmlelement>ditavalref</xmlelement></li>
+          <li>Modify the content model of <xmlelement>booklists</xmlelement> to allow zero or more
+              <xmlelement>amendments</xmlelement></li>
+        </ul>
+        <note>This solution adds hard dependencies on two domains to the bookmap module: DITAVALref
+          and map group. This is something that the TC has not previously done in document-type
+          shells and will need to be clearly documented and explained to DITA practitioners.</note>
+      </div>
   </section>
 <section><title>Benefits</title><p>This proposal addresses the following questions:<dl>
      <dlentry>
@@ -309,23 +349,7 @@
      </dlentry>
      <dlentry>
       <dt>Processing impact</dt>
-      <dd>
-       <!--<ul><li>How will the feature work?</li><li>Will the feature have an impact on other processing features? For example, will the proposed feature have an impact on key resolution?</li><li>Will the feature have to be evaluated before or after any existing features?</li><li>What edge cases need to be considered?</li></ul>-->
-       <p>The following edge cases need to be discussed by the TC and covered in the
-        specification:</p>
-       <ul>
-        <li>What should processors do if they encounter a <xmlelement>topicref</xmlelement> element
-         with <xmlatt>processing-role</xmlatt> set to <keyword>normal</keyword> in a
-          <xmlelement>mapresources element</xmlelement>? Raised by Robert Anderson at the TC meeting
-         on <xref
-          href="https://www.oasis-open.org/committees/download.php/62798/minutes20180327.txt"
-          format="html" scope="external">27 March 2018</xref>.</li>
-        <li>How should processors handle two or more <xmlelement>ditavalref</xmlelement> elements at
-         the root of bookmap? Raised by Robert Anderson at the TC meeting on <xref
-          href="https://www.oasis-open.org/committees/download.php/62798/minutes20180327.txt"
-          format="html" scope="external">27 March 2018</xref>.</li>
-       </ul>
-      </dd>
+      <dd><!--<ul><li>How will the feature work?</li><li>Will the feature have an impact on other processing features? For example, will the proposed feature have an impact on key resolution?</li><li>Will the feature have to be evaluated before or after any existing features?</li><li>What edge cases need to be considered?</li></ul>-->None</dd>
      </dlentry>
      <dlentry>
       <dt>Overall usability</dt>
@@ -396,23 +420,27 @@ something that was not?</dt>
 <dlentry>
 <dt>Maintainers of the grammar files</dt>
 <dd>
-      <p>The following files will need to be modified:</p>
-      <ul>
-       <li>DTDS:<ul>
-         <li><filepath>bookmap.dtd</filepath></li>
-         <li><filepath>bookmap.mod</filepath></li>
-         <li><filepath>mapGroup.mod</filepath></li>
-         <li><filepath>mapGroup.ent</filepath></li>
-        </ul></li>
-       <li>RNG:<ul>
-         <li><filepath>bookmap.rng</filepath></li>
-         <li><filepath>bookmapMod.rng</filepath></li>
-         <li><filepath>mapGroupDomain.rng</filepath></li>
-        </ul></li>
-      </ul>
-      <note>Comments must be added to the document-type shells. These comments should instruct
-              practitioners to not remove the DITAVALref  or map group domains, expaining that doing
-              so will break bookmap.</note>
+            <div id="modified-grammar-files">
+              <p>The following files will need to be modified:</p>
+              <ul>
+                <li>DTDS:<ul>
+                    <li><filepath>bookmap.dtd</filepath></li>
+                    <li><filepath>bookmap.mod</filepath></li>
+                    <li><filepath>mapGroup.mod</filepath></li>
+                    <li><filepath>mapGroup.ent</filepath></li>
+                  </ul></li>
+                <li>RNG:<ul>
+                    <li><filepath>bookmap.rng</filepath></li>
+                    <li><filepath>bookmapMod.rng</filepath></li>
+                    <li><filepath>mapGroupDomain.rng</filepath></li>
+                  </ul></li>
+              </ul>
+            </div>
+      <note>
+              <p>The following comment must be added to the bookmap  document-type shells.</p>
+              <codeblock>&lt;!-- Do not remove references to the map group or DITAVALref       -->
+&lt;!-- domains. The bookmap specialization requires these domains.   --></codeblock>
+            </note>
      </dd>
 </dlentry>
 <dlentry>
@@ -421,9 +449,9 @@ something that was not?</dt>
       <p>The changes to the DITA specification will be minor to medium:</p>
 <ul>
 <li>A new <xmlelement>mapresources</xmlelement> topic</li>
-       <li>A new topic for the "Examples of branch filtering" section. This topic will illustrate
-        how a DITA practitioner would modify a bookmap document-type shell to remove the DITAVALref
-        domain from the extension elements.</li>
+       <li>A new topic for the "Examples of constraints" section. This topic will illustrate how a
+                DITA practitioner would modify a bookmap document-type shell to remove the
+                DITAVALref domain from the extension elements.</li>
        <li>Adding  <xmlelement>mapresources</xmlelement> to the "DITA elements, A to Z" topic</li>
        <li>Updates to the "Example" section in the <xmlelement>bookmap</xmlelement> topic to show
         usage of <xmlelement>mapresources</xmlelement> and usage of
@@ -434,12 +462,7 @@ something that was not?</dt>
        <li>Updates to the short description in the <xmlelement>booklists</xmlelement> topic</li>
 </ul>
       <draft-comment author="Kristen J Eberlein" time="01 October 2019">
-       <ul>
-        <li>Where will we cover the edge cases called out in the "Technical requirements >
-         Processing impact" section of this proposal?</li>
-        <li>Do we need to make any modification to "Constraints" topics? Do we need a new example
-         topic?</li>
-       </ul>
+              <p>Do we need to make any modification to "Constraints" topics?</p>
       </draft-comment>
       <p>This proposal does not require changes to either the specification information architecture
        or terminology.</p>
