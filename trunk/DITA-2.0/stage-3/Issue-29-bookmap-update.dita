@@ -81,7 +81,8 @@
       <section>
         <title>Approved technical requirements</title>
         <div
-          conref="../stage-2/Issue29-Bookmap-update-revised.dita#IssueNumber00/stage-two-proposed-solution"/>
+          conref="../stage-2/Issue29-Bookmap-update-revised.dita#IssueNumber00/stage-two-proposed-solution"
+        />
       </section>
       <section>
         <title>Dependencies or interrelated proposals</title>
@@ -103,45 +104,80 @@
           <codeblock>...
 &lt;!-- ============================================================= -->
 &lt;!--             DOMAIN ENTITY DECLARATIONS                        -->
-&lt;!-- ============================================================= -->
-<b>
-&lt;!-- Do not remove this domain. Doing so will break bookmap.       --></b>
+&lt;!-- ============================================================= --><b>
+&lt;!-- Do not remove references to the map group or DITAVALref       -->
+&lt;!-- domains. The bookmap specialization requires these domains.   -->
+
 &lt;!ENTITY % mapgroup-d-dec
   PUBLIC "-//OASIS//ENTITIES DITA 2.0 Map Group Domain//EN"
          "../../base/dtd/mapGroup.ent"
 >%mapgroup-d-dec;
 
+&lt;!ENTITY % ditavalref-d-dec
+  PUBLIC "-//OASIS//ENTITIES DITA 2.0 DITAVAL Ref Domain//EN"
+         "../../base/dtd/ditavalrefDomain.ent"
+>%ditavalref-d-dec;</b>
+
+<line-through>
+&lt;!ENTITY % mapgroup-d-dec
+  PUBLIC "-//OASIS//ENTITIES DITA 2.0 Map Group Domain//EN"
+         "../../base/dtd/mapGroup.ent"
+>%mapgroup-d-dec;</line-through>
+
 &lt;!ENTITY % abbrev-d-dec
   PUBLIC "-//OASIS//ENTITIES DITA 2.0 Abbreviated Form Domain//EN"
          "../../technicalContent/dtd/abbreviateDomain.ent"
 >%abbrev-d-dec;
-<b>
-&lt;!-- Do not remove this domain. Doing so will break bookmap.       --></b>
+<line-through>
 &lt;!ENTITY % ditavalref-d-dec
   PUBLIC "-//OASIS//ENTITIES DITA 2.0 DITAVAL Ref Domain//EN"
          "../../base/dtd/ditavalrefDomain.ent"
->%ditavalref-d-dec;
+>%ditavalref-d-dec;</line-through>
 ...
+&lt;!-- ============================================================= -->
+&lt;!--                      MAP ELEMENT INTEGRATION                  -->
+&lt;!-- ============================================================= -->
+
+&lt;!ENTITY % map-type
+  PUBLIC "-//OASIS//ELEMENTS DITA 2.0 Map//EN"
+         "../../base/dtd/map.mod"
+>%map-type;
+
+<b>&lt;!ENTITY % mapgroup-type
+  PUBLIC "-//OASIS//ELEMENTS DITA 2.0 Map Group Domain//EN"
+         "../../base/dtd/mapGroup.mod"
+>%mapgroup-type;</b>
+
+<b>&lt;!ENTITY % ditavalref-type
+  PUBLIC "-//OASIS//ELEMENTS DITA 2.0 DITAVAL Ref Domain//EN"
+         "../../base/dtd/ditavalrefDomain.mod"
+>%ditavalref-type;</b>
+
+&lt;!ENTITY % bookmap-type
+  PUBLIC "-//OASIS//ELEMENTS DITA 2.0 BookMap//EN"
+         "bookmap.mod"
+>%bookmap-type;
+
 &lt;!-- ============================================================= -->
 &lt;!--                    DOMAIN ELEMENT INTEGRATION                 -->
 &lt;!-- ============================================================= -->
-<b>
-&lt;!-- Do not remove this domain. Doing so will break bookmap.       --></b>
+<line-through>
 &lt;!ENTITY % mapgroup-d-def
   PUBLIC "-//OASIS//ELEMENTS DITA 2.0 Map Group Domain//EN"
          "../../base/dtd/mapGroup.mod"
->%mapgroup-d-def;
+>%mapgroup-d-def;</line-through>
 
 &lt;!ENTITY % abbrev-d-def
   PUBLIC "-//OASIS//ELEMENTS DITA 2.0 Abbreviated Form Domain//EN"
          "../../technicalContent/dtd/abbreviateDomain.mod"
 >%abbrev-d-def;
-<b>
-&lt;!-- Do not remove this domain. Doing so will break bookmap.       --></b>
+<line-through>
 &lt;!ENTITY % ditavalref-d-def
   PUBLIC "-//OASIS//ELEMENTS DITA 2.0 DITAVAL Ref Domain//EN"
          "../../base/dtd/ditavalrefDomain.mod"
->%ditavalref-d-def;</codeblock>
+>%ditavalref-d-def;</line-through>
+...
+&lt;!-- ================= End of DITA Book Map Shell ================= --></codeblock>
         </fig>
         <fig>
           <title>Changes to <filepath>bookmap.mod</filepath></title>
@@ -229,13 +265,6 @@
                keyscope
                           CDATA
                                     #IMPLIED
-               collection-type
-                          (choice |
-                           family |
-                           sequence |
-                           unordered |
-                           -dita-use-conref-target)
-                                    #IMPLIED
                processing-role
                           (normal |
                            resource-only |
@@ -251,11 +280,6 @@
                           (external |
                            local |
                            peer |
-                           -dita-use-conref-target)
-                                    #IMPLIED
-               locktitle
-                          (no |
-                           yes |
                            -dita-use-conref-target)
                                     #IMPLIED
                format
@@ -278,9 +302,6 @@
                            yes |
                            -dita-use-conref-target)
                                     #IMPLIED
-               chunk
-                          CDATA
-                                    #IMPLIED
                %univ-atts;"
 >
 &lt;!ELEMENT  mapresources %mapresources.content;> 
@@ -299,11 +320,41 @@
         </fig>
         <fig>
           <title>Changes to <filepath>bookmap.rng</filepath></title>
-          <codeblock/>
+          <codeblock>...
+  &lt;div>
+      &lt;a:documentation>MODULE INCLUSIONS&lt;/a:documentation>    
+      <b>&lt;!-- Do not remove references to the map group or DITAVALref       -->
+      &lt;!-- domains. The bookmap specialization requires these domains.   --></b>
+...</codeblock>
         </fig>
         <fig>
           <title>Changes to <filepath>bookmapMod.rng</filepath></title>
           <codeblock>...
+&lt;div>
+    &lt;a:documentation>ELEMENT TYPE PATTERNS&lt;/a:documentation>
+
+    &lt;div>
+      &lt;a:documentation>LONG NAME: Book Map&lt;/a:documentation>
+      &lt;define name="bookmap.content">
+        &lt;optional>
+          &lt;choice>
+            &lt;ref name="title"/>
+            &lt;ref name="booktitle"/>
+          &lt;/choice>
+        &lt;/optional>
+        &lt;optional>
+          &lt;ref name="bookmeta"/>
+        &lt;/optional>
+        <b>&lt;zeroOrMore>
+          &lt;choice>
+            &lt;ref name="ditavalref"/>
+            &lt;ref name="mapresources"/>
+          &lt;/choice>
+        &lt;/zeroOrMore></b>
+        &lt;optional>
+          &lt;ref name="frontmatter"/>
+        &lt;/optional>
+...
 &lt;div>
       &lt;a:documentation>LONG NAME: Book Lists&lt;/a:documentation>
       &lt;define name="booklists.content">
@@ -326,7 +377,145 @@
         </fig>
         <fig>
           <title>Changes to <filepath>mapGroupMod.rng</filepath></title>
-          <codeblock/>
+          <codeblock>...
+&lt;div>
+    &lt;a:documentation>ELEMENT TYPE NAME PATTERNS&lt;/a:documentation>
+    ...
+    &lt;define name="mapref">
+      &lt;ref name="mapref.element"/>
+    &lt;/define>
+    <b>&lt;define name="mapresources">
+      &lt;ref name="mapresources.element"/>
+    &lt;/define></b>
+    &lt;define name="topicgroup">
+      &lt;ref name="topicgroup.element"/>
+    &lt;/define>
+    ...
+  &lt;div>
+    &lt;a:documentation>Define domain extension patterns&lt;/a:documentation>
+    &lt;define name="mapgroup-d-topicref">
+      &lt;choice>
+        &lt;ref name="anchorref.element"/>
+        &lt;ref name="keydef.element"/>
+        &lt;ref name="mapref.element"/>
+        <b>&lt;ref name="mapresources.element"/></b>
+        &lt;ref name="topicgroup.element"/>
+        &lt;ref name="topichead.element"/>
+      &lt;/choice>
+    &lt;/define>
+    &lt;define name="topicref" combine="choice">
+      &lt;ref name="mapgroup-d-topicref"/>
+    &lt;/define>
+  &lt;/div>
+
+  &lt;div>
+    &lt;a:documentation>Define elements content and attributes&lt;/a:documentation>
+    ...
+    <b>&lt;div>
+      &lt;a:documentation>Map resources&lt;/a:documentation>
+      &lt;define name="mapresources.content">
+        &lt;optional>
+          &lt;ref name="topicmeta"/>
+        &lt;/optional>
+        &lt;zeroOrMore>
+          &lt;choice>
+            &lt;ref name="data.elements.incl"/>
+            &lt;ref name="topicref"/>
+          &lt;/choice>
+        &lt;/zeroOrMore>
+      &lt;/define>
+      &lt;define name="mapresources.attributes">
+        &lt;optional>
+          &lt;attribute name="href"/>
+        &lt;/optional>
+        &lt;optional>
+          &lt;attribute name="keyref"/>
+        &lt;/optional>
+        &lt;optional>
+          &lt;attribute name="keys"/>
+        &lt;/optional>
+        &lt;optional>
+          &lt;attribute name="keyscope" dita:since="1.3"/>
+        &lt;/optional>
+        &lt;optional>
+          &lt;attribute name="processing-role" a:defaultValue="resource-only">
+            &lt;choice>
+              &lt;value>normal&lt;/value>
+              &lt;value>resource-only&lt;/value>
+              &lt;value>-dita-use-conref-target&lt;/value>
+            &lt;/choice>
+          &lt;/attribute>
+        &lt;/optional>
+        &lt;optional>
+          &lt;attribute name="type"/>
+        &lt;/optional>
+        &lt;optional>
+          &lt;attribute name="cascade" dita:since="1.3"/>
+        &lt;/optional>
+        &lt;optional>
+          &lt;attribute name="scope">
+            &lt;choice>
+              &lt;value>external&lt;/value>
+              &lt;value>local&lt;/value>
+              &lt;value>peer&lt;/value>
+              &lt;value>-dita-use-conref-target&lt;/value>
+            &lt;/choice>
+          &lt;/attribute>
+        &lt;/optional>
+        &lt;optional>
+          &lt;attribute name="format"/>
+        &lt;/optional>
+        &lt;optional>
+          &lt;attribute name="linking">
+            &lt;choice>
+              &lt;value>none&lt;/value>
+              &lt;value>normal&lt;/value>
+              &lt;value>sourceonly&lt;/value>
+              &lt;value>targetonly&lt;/value>
+              &lt;value>-dita-use-conref-target&lt;/value>
+            &lt;/choice>
+          &lt;/attribute>
+        &lt;/optional>
+        &lt;optional>
+          &lt;attribute name="toc">
+            &lt;choice>
+              &lt;value>no&lt;/value>
+              &lt;value>yes&lt;/value>
+              &lt;value>-dita-use-conref-target&lt;/value>
+            &lt;/choice>
+          &lt;/attribute>
+        &lt;/optional>
+        &lt;optional>
+          &lt;attribute name="search">
+            &lt;choice>
+              &lt;value>no&lt;/value>
+              &lt;value>yes&lt;/value>
+              &lt;value>-dita-use-conref-target&lt;/value>
+            &lt;/choice>
+          &lt;/attribute>
+        &lt;/optional>
+        &lt;ref name="univ-atts"/>
+      &lt;/define>
+      &lt;define name="mapresources.element">
+        &lt;element name="mapresources">
+          &lt;a:documentation>The &amp;lt;mapresources> element is a convenience element that is used to ... .&lt;/a:documentation>
+          &lt;ref name="mapresources.attlist"/>
+          &lt;ref name="mapresources.content"/>
+        &lt;/element>
+      &lt;/define>
+      &lt;define name="mapresources.attlist" combine="interleave">
+        &lt;ref name="mapresources.attributes"/>
+      &lt;/define>
+    &lt;/div></b>
+    &lt;div>
+    &lt;a:documentation>Specialization attributes. Global attributes and class defaults&lt;/a:documentation>
+    ...
+    <b>&lt;define name="mapresources.attlist" combine="interleave">
+      &lt;optional>
+        &lt;attribute name="class" a:defaultValue="+ map/topicref mapgroup-d/mapresources "/>
+      &lt;/optional>
+    &lt;/define></b>
+...</codeblock>
         </fig>
       </section>
       <section>
