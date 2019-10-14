@@ -404,6 +404,33 @@ something that was not?</dt>
 </dl>
   </section>
 <section><title>Examples</title>
+      <p>A general requirement for DITA processors that produce deliverables (HTML, PDF, online
+        help, etc.) is to provide a reliable way to map from aspects of the DITA source to "anchors"
+        in a deliverable generated from the source, where by "anchor" is meant any
+        uniquely-identified thing in the deliverable that can be linked to in some way. Types of
+        anchors include HTML filenames, IDs on elements in HTML, named anchors in PDF, and help IDs.
+        An obvious use of this is the generation of HTML for a publication: once published to the
+        web, users may bookmark specific HTML pages or even specific HTML elements with
+          <xmlatt>id</xmlatt> values. If the HTML filenames or ID values change when the HTML is
+        republished it can be very disruptive to readers who have previously bookmarked those pages.
+        Thus the processor that produces the HTML should do its best to consistently generate result
+        filenames and ID values. The <xmlatt>copy-to</xmlatt> attribute was an early attempt to
+        satisfy this requirement.</p>
+      <p>The relationship between any aspect of the DITA source and the anchors in any deliverable
+        generated from that source is entirely processor dependent. While keys provide a good base
+        for generating anchors (because they have precise uniqueness rules and are controlled
+        entirely by the map author) they are only one of many possible ways of generating reliable
+        deliverable anchors. Processors should provide ways to manage the source-to-anchor
+        mapping.</p>
+      <p>In the following example, documents that use <xmlatt>copy-to</xmlatt> are updated to use
+          <xmlatt>keys</xmlatt> instead, using the name part of the <xmlatt>copy-to</xmlatt>
+        filenames as the keys. This retains the topicref-specific distinctions that
+          <xmlatt>copy-to</xmlatt> was providing. However, it is up to processors to use the
+          <xmlatt>keys</xmlatt> values in some way when generating deliverables. Other ways to
+        capture the original <xmlatt>copy-to</xmlatt> distinction include using the
+          <xmlelement>resourceid</xmlelement> element or processor-specific
+          <xmlelement>data</xmlelement> or a specialization of <xmlelement>data</xmlelement> within
+        the topicrefs' metadata.</p>
       <p rev="2.0"
         >Before:<codeblock>Root map:
 
@@ -413,17 +440,17 @@ something that was not?</dt>
     &lt;topicref href="topic_a.dita"/>
     &lt;topicref href="topic_b.dita"/>
     &lt;topicref href="topic_c.dita"/>
-    &lt;topicref href="topic_a.dita" copy-to="topic_a-use-02.dita" >
+    &lt;topicref href="topic_a.dita"<b> copy-to="topic_a-use-02.dita"</b> >
       &lt;topicmeta>
         &lt;navtitle>Topic A Second Use&lt;/navtitle>
       &lt;/topicmeta>
     &lt;/topicref>
-    &lt;topicref href="topic_a.dita" copy-to="topic_a-use-03.dita" >
+    &lt;topicref href="topic_a.dita"<b> copy-to="topic_a-use-03.dita"</b> >
       &lt;topicmeta>
         &lt;navtitle>Topic A Third Use&lt;/navtitle>
       &lt;/topicmeta>
     &lt;/topicref>
-    &lt;topicref href="topic_a.dita" copy-to="topic_a-use-04.dita" >
+    &lt;topicref href="topic_a.dita"<b> copy-to="topic_a-use-04.dita"</b> >
       &lt;topicmeta>
         &lt;navtitle>Topic A Fourth Use&lt;/navtitle>
       &lt;/topicmeta>
@@ -463,17 +490,17 @@ Topic that links to copy-to versions of topics:
     &lt;topicref href="topic_a.dita" keys="topic_a"/>
     &lt;topicref href="topic_b.dita" keys="topic_b"/>
     &lt;topicref href="topic_c.dita" keys="topic_c"/>
-    &lt;topicref href="topic_a.dita" keys="topic_a-use-02" >
+    &lt;topicref href="topic_a.dita" <b>keys="topic_a-use-02"</b> >
       &lt;topicmeta>
         &lt;navtitle>Topic A Second Use&lt;/navtitle>
       &lt;/topicmeta>
     &lt;/topicref>
-    &lt;topicref href="topic_a.dita" keys="topic_a-use-03" >
+    &lt;topicref href="topic_a.dita" <b>keys="topic_a-use-03"</b> >
       &lt;topicmeta>
         &lt;navtitle>Topic A Third Use&lt;/navtitle>
       &lt;/topicmeta>
     &lt;/topicref>
-    &lt;topicref href="topic_a.dita" keys="topic_a-use-04" >
+    &lt;topicref href="topic_a.dita" <b>keys="topic_a-use-04"</b> >
       &lt;topicmeta>
         &lt;navtitle>Topic A Fourth Use&lt;/navtitle>
       &lt;/topicmeta>
@@ -487,16 +514,16 @@ Topic that links to specific uses of topic_a:
   &lt;title>Topic B&lt;/title> 
   &lt;body> 
     &lt;p>Link to key "topic_a": 
-      &lt;xref keyref="topic_a"/>
+      &lt;xref <b>keyref="topic_a"</b>/>
     &lt;/p> 
     &lt;p>Link to key "topic_a-use-02": 
-      &lt;xref keyref="topic_a-use-02"/>
+      &lt;xref <b>keyref="topic_a-use-02"</b>/>
     &lt;/p> 
     &lt;p>Link to key "topic_a-use-03": 
-      &lt;xref keyref="topic_a-use-03"/>
+      &lt;xref <b>keyref="topic_a-use-03"</b>/>
     &lt;/p> 
     &lt;p>Link to key "topic_a-use-04": 
-      &lt;xref keyref="topic_a-use-04"/>
+      &lt;xref <b>keyref="topic_a-use-04"</b>/>
     &lt;/p> 
   &lt;/body>
 &lt;/topic></codeblock></p></section>
