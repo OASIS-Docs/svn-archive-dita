@@ -1,0 +1,238 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE dita PUBLIC "-//OASIS//DTD DITA Composite//EN" "ditabase.dtd">
+<dita>
+    <topic id="topic_aqh_5zt_3h">
+        <title>Stage 3: #278 Remove <xmlatt>lockmeta</xmlatt> attribute</title>
+        <shortdesc>Remove the <xmlatt>lockmeta</xmlatt> attribute  from the <xmlelement>topicmeta</xmlelement> and <xmlelement>bookmeta</xmlelement> elements.</shortdesc>
+        <body>
+            <section>
+                <title>Champion</title>
+                <p>Bill Burns, Healthwise, Inc.</p>
+            </section>
+            <section>
+                <title>Tracking information</title>
+                <simpletable frame="all" relcolwidth="1* 1* 1*">
+                    <sthead>
+                        <stentry>Event</stentry>
+                        <stentry>Date</stentry>
+                        <stentry>Links</stentry>
+                    </sthead>
+                    <strow>
+                        <stentry>Stage 1 proposal accepted</stentry>
+                        <stentry>July 16, 2019</stentry>
+                        <stentry/>
+                    </strow>
+                    <strow>
+                        <stentry>Stage 2 proposal submitted</stentry>
+                        <stentry>20 August 2019</stentry>
+                        <stentry><xref href="https://lists.oasis-open.org/archives/dita/201908/msg00072.html" format="html" scope="external"/></stentry>
+                    </strow>
+                    <strow>
+                        <stentry>Stage 2 proposal discussed</stentry>
+                        <stentry>20 August 2019</stentry>
+                        <stentry><xref href="https://lists.oasis-open.org/archives/dita/201908/msg00082.html" format="html" scope="external">Minutes</xref></stentry>
+                    </strow>
+                    <strow>
+                        <stentry>Stage 2 proposal approved</stentry>
+                        <stentry>Aug. 27, 2019</stentry>
+                        <stentry><xref href="https://www.oasis-open.org/apps/org/workgroup/dita/download.php/65640/minutes20190716.txt" format="txt" scope="external">Minutes</xref></stentry>
+                    </strow>
+                    <strow>
+                        <stentry>Stage 3 proposal submitted to reviewers</stentry>
+                        <stentry>Oct. 8, 2019</stentry>
+                        <stentry>
+                            <sl>
+                                <sli>Kristen James Eberlein, Eberlein Consulting LLC</sli>
+                                <sli>Scott Hudson, The Boeing Company</sli>
+                            </sl>
+                        </stentry>
+                    </strow>
+                    <strow>
+                        <stentry>Stage 3 proposal (this document) submitted to TC</stentry>
+                        <stentry/>
+                        <stentry/>
+                    </strow>
+                </simpletable>
+            </section>
+            <section>
+                <title>Approved technical requirements</title>
+                <p>The <xmlatt>lockmeta</xmlatt> attribute is ambiguous and poorly defined. While it was present in the DITA 1.0 DTDs, it was not defined in the spec. An ambiguous definition was added in the DITA 1.1 time frame. Rather than work to define an attribute that we do not understand clear use cases for, the DITA TC recommends removing the <xmlatt>lockmeta</xmlatt> attribute.</p>
+            </section>
+            <section>
+                <title>Dependencies or interrelated proposals</title>
+                <p>None</p>
+            </section>
+            <section>
+                <title>Modified grammar files</title>
+                
+                <simpletable frame="all" relcolwidth="1* 1*" id="simpletable_ztb_q5f_djb">
+                    <sthead>
+                        <stentry>map.mod (1.3)</stentry>
+                        <stentry>map.mod (2.0)</stentry>
+                    </sthead>
+                    <strow>
+                        <stentry>
+                            <codeblock>&lt;!ENTITY % topicmeta.attributes
+              "lockmeta
+                          (no |
+                           yes |
+                           -dita-use-conref-target)
+                                    #IMPLIED
+               %univ-atts;"
+></codeblock>
+                        </stentry>
+                        <stentry>
+                            <codeblock>&lt;!ENTITY % topicmeta.attributes
+              "%univ-atts;"
+></codeblock>
+                        </stentry>
+                    </strow>
+                </simpletable>
+                <simpletable frame="all" relcolwidth="1* 1*" id="simpletable_a4n_y5f_djb">
+                    <sthead>
+                        <stentry>bookmap.mod (1.3)</stentry>
+                        <stentry>bookmap.mod (2.0)</stentry>
+                    </sthead>
+                    <strow>
+                        <stentry>
+                            <codeblock>&lt;!ENTITY % bookmeta.attributes
+              "lockmeta
+                          (no |
+                           yes |
+                           -dita-use-conref-target)
+                                    #IMPLIED
+               %univ-atts;"
+></codeblock>
+                        </stentry>
+                        <stentry>
+                            <codeblock>&lt;!ENTITY % bookmeta.attributes
+              "%univ-atts;"
+></codeblock>
+                        </stentry>
+                    </strow>
+                </simpletable>
+            </section>
+            <simpletable frame="all" relcolwidth="1* 1*" id="simpletable_qrt_2vf_djb">
+                <sthead>
+                    <stentry>mapMod.rng (1.3)</stentry>
+                    <stentry>mapMod.rng (2.0)</stentry>
+                </sthead>
+                <strow>
+                    <stentry>
+                        <codeblock>
+	&lt;define name="topicmeta.attributes">
+        &lt;optional>
+          &lt;attribute name="lockmeta">
+            &lt;choice>
+              &lt;value>no&lt;/value>
+              &lt;value>yes&lt;/value>
+              &lt;value>-dita-use-conref-target&lt;/value>
+            &lt;/choice>
+          &lt;/attribute>
+        &lt;/optional>
+        &lt;ref name="univ-atts"/>
+      &lt;/define></codeblock>
+                    </stentry>
+                    <stentry>
+                        <codeblock>
+      &lt;define name="topicmeta.attributes">
+        &lt;ref name="univ-atts"/>
+      &lt;/define></codeblock>
+                    </stentry>
+                </strow>
+            </simpletable>
+            <simpletable frame="all" relcolwidth="1* 1*" id="simpletable_b11_fvf_djb">
+                <sthead>
+                    <stentry>bookmapMod.rng (1.3)</stentry>
+                    <stentry>bookmapMod.rng (2.0)</stentry>
+                </sthead>
+                <strow>
+                    <stentry>
+                        <codeblock>
+      &lt;define name="bookmeta.attributes">
+        &lt;optional>
+          &lt;attribute name="lockmeta">
+            &lt;choice>
+              &lt;value>no&lt;/value>
+              &lt;value>yes&lt;/value>
+              &lt;value>-dita-use-conref-target&lt;/value>
+            &lt;/choice>
+          &lt;/attribute>
+        &lt;/optional>
+        &lt;ref name="univ-atts"/>
+      &lt;/define></codeblock>
+                    </stentry>
+                    <stentry>
+                        <codeblock>
+      &lt;define name="bookmeta.attributes">
+        &lt;ref name="univ-atts"/>
+      &lt;/define></codeblock>
+                    </stentry>
+                </strow>
+            </simpletable>
+            <section>
+                <title>Modified terminology</title>
+                <p>None</p>
+            </section>
+            <section>
+                <title>Modified specification documentation</title>
+                <p>2.2.4.3, 3.3.1.3, and 3.10.6.2.1</p>
+                <p>The following table contains precise suggestions for changes to be made to topics. Deletions are indicated with line through and red text, for example, <line-through>deletion</line-through>.</p>
+                <simpletable frame="all" relcolwidth="1* 1* 1*" id="simpletable_usg_pjg_djb">
+                    <sthead>
+                        <stentry>Topic</stentry>
+                        <stentry>DITA 2.0, working draft 11 content</stentry>
+                        <stentry>Updated content</stentry>
+                    </sthead>
+                    <strow>
+                        <stentry>2.2.4.3 - Metadata in maps and topics</stentry>
+                        <stentry>In a topic, the metadata elements apply to the entire topic. In a map, they supplement or override any metadata that is provided in the referenced topics. When the same metadata element or attribute is specified in both a map and a topic, by default the value in the map takes precedence; the assumption here is that the author of the map has more knowledge of the reusing context than the author of the topic.<line-through> The @lockmeta attribute on the &lt;topicmeta> element controls whether map-specified values override values in the referenced topic.</line-through></stentry>
+                        <stentry>In a topic, the metadata elements apply to the entire topic. In a map, they supplement or override any metadata that is provided in the referenced topics. When the same metadata element or attribute is specified in both a map and a topic, by default the value in the map takes precedence; the assumption here is that the author of the map has more knowledge of the reusing context than the author of the topic.</stentry>
+                    </strow>
+                    <strow>
+                        <stentry>3.3.1.3 - <xmlelement>topicmeta</xmlelement></stentry>
+                        <stentry>
+                            <p>The following attributes are available on this element: Universal attribute group<line-through> and the attribute defined below</line-through>.</p>
+                            <p><line-through><b>@lockmeta</b></line-through></p>
+                            <p><line-through>By default, metadata in the map supplements or overrides metadata that is specified at the topic level, unless the @lockmeta attribute of the &lt;topicmeta> element is set to "no". Allowable values are "yes", "no", and Using the -dita-use-conref-target value.</line-through></p>
+                        </stentry>
+                        <stentry>The following attributes are available on this element: Universal attribute group.</stentry>
+                    </strow>
+                    <strow>
+                        <stentry>3.10.6.2.1 <xmlelement>bookmeta</xmlelement></stentry>
+                        <stentry>
+                            <p>The following attributes are available on this element: Universal attribute group<line-through> and the attribute defined below.</line-through></p>
+                            <p><line-through><b>@lockmeta</b></line-through></p>
+                            <p><line-through>By default, metadata in the map supplements or overrides metadata that is specified at the topic level, unless the @lockmeta attribute of the &lt;topicmeta> element is set to "no". Allowable values are "yes", "no", and Using the -dita-use-conref-target value.</line-through></p>
+                        </stentry>
+                        <stentry>The following attributes are available on this element: Universal attribute group.</stentry>
+                    </strow>
+                </simpletable>
+            </section>
+            <section>
+                <title>Migration plans for backwards incompatibilities</title>
+                <simpletable frame="all" id="simpletable_j55_ksg_3jb">
+                    <sthead>
+                        <stentry>Impacts</stentry>
+                        <stentry>Migration approach</stentry>
+                    </sthead>
+                    <strow>
+                        <stentry>DITA source</stentry>
+                        <stentry>Remove <xmlatt>lockmeta</xmlatt> from any maps that contain the attribute</stentry>
+                    </strow>
+                    <strow>
+                        <stentry>Processing</stentry>
+                        <stentry>Since processing expectations in earlier specifications were unclear, impacts are unlikely. If implementations built custom processing for <xmlatt>lockmeta</xmlatt>, they will need to modify it. </stentry>
+                    </strow>
+                    <strow>
+                        <stentry>Existing specializations or constraints</stentry>
+                        <stentry>Remove <xmlatt>lockmeta</xmlatt> from existing specializations.</stentry>
+                    </strow>
+                </simpletable>
+            </section>
+        </body>
+    </topic>
+</dita>
+
+
+<?oxy_options track_changes="on"?>
