@@ -210,10 +210,13 @@
         &lt;attribute name="class" a:defaultValue="- map/shortdesc "/>
       &lt;/optional>
     &lt;/define></line-through></codeblock></li>
-            <li><filepath>topicMod.rng</filepath>,move declarations for
-                <xmlelement>shortdesc</xmlelement>, <xmlelement>linktext</xmlelement>, and
-                <xmlelement>linktitle</xmlelement> to
-                  <filepath>commonElementsMod.rng</filepath>:<p><filepath>topicMod.rng</filepath></p><codeblock>&lt;define name="linkpool">
+            <li>Move declarations for <xmlelement>shortdesc</xmlelement>,
+                <xmlelement>linktext</xmlelement>, and <xmlelement>linktitle</xmlelement> fron
+                <filepath>topicMod.rng</filepath> to <filepath>commonElementsMod.rng</filepath>. Add
+                <xmlatt>outputclass</xmlatt> used in map version of
+                <xmlelement>linktext</xmlelement> to <xmlelement>linktext</xmlelement> attributes
+              (was missing from topic version in DITA
+                  1.3).<p><filepath>topicMod.rng</filepath></p><codeblock>&lt;define name="linkpool">
       &lt;ref name="linkpool.element"/>
     &lt;/define>
     <line-through>&lt;define name="linktext">
@@ -414,6 +417,9 @@
           &lt;/zeroOrMore>
         &lt;/define>
         &lt;define name="linktext.attributes">
+          &lt;optional>
+            &lt;attribute name="outputclass"/>
+          &lt;/optional>
           &lt;ref name="univ-atts"/>
         &lt;/define>
         &lt;define name="linktext.element">
@@ -557,10 +563,10 @@
       </section>
       <section>
         <title>Migration plans for backwards incompatibilities</title>
-        <p>Documents that do no include literal <xmlatt>class</xmlatt> values for the map versions
+        <p>Documents that do not include literal <xmlatt>class</xmlatt> values for the map versions
           of <xmlelement>shortdesc</xmlelement>, <xmlelement>linktext</xmlelement>, and
             <xmlelement>linktitle</xmlelement> will not be affected.</p>
-        <p>Documents that include literal <xmlatt>class</xmlatt> values for the map- version of
+        <p>Documents that include literal <xmlatt>class</xmlatt> values for the map version of
             <xmlelement>shortdesc</xmlelement>, <xmlelement>linktext</xmlelement>, and
             <xmlelement>linktitle</xmlelement> will need to change "<codeph> map/</codeph>" to
             "<codeph> topic/</codeph>" in <xmlatt>class</xmlatt> values for those elements.</p>
