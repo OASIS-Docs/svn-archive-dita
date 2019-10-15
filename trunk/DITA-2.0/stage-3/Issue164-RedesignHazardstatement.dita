@@ -78,6 +78,21 @@
               </sl>
             </stentry>
           </strow>
+          <strow>
+            <stentry>Stage 3 proposal updated</stentry>
+            <stentry>15 October 2019<p>Incorporates review comments from Eliot Kimber, Individual
+                member.</p><p>Corrects a typo and uses <xmlatt>keyref</xmlatt> to reference
+                  <xmlelement>hazardsymbol</xmlelement> in all examples.</p></stentry>
+            <stentry>
+              <sl>
+                <sli><xref
+                    href="http://tools.oasis-open.org/version-control/browse/wsvn/dita/trunk/DITA-2.0/stage-3/Issue164-RedesignHazardstatement.dita"
+                    format="xml" scope="external">DITA</xref></sli>
+                <sli><xref href="https://lists.oasis-open.org/archives/dita/201910/msg00098.html"
+                    format="html" scope="external">PDF</xref></sli>
+              </sl>
+            </stentry>
+          </strow>
         </simpletable>
       </section>
       <section>
@@ -579,8 +594,8 @@
             </stentry>
           </strow>
         </simpletable>
-        <p>The following figures contains new content for the examples in the hazard-statement
-          domain topics.</p>
+        <p>The following figures contain new content for the examples in the hazard-statement domain
+          topics.</p>
         <fig>
           <title>Changes to <xmlelement>consequence</xmlelement> example</title>
           <p>In the following code sample, a hazard statement is assigned a "CAUTION" signal word.
@@ -588,7 +603,7 @@
           <codeblock>&lt;hazardstatement type="caution"&gt;
   &lt;messagepanel&gt;
     &lt;typeofhazard&gt;
-      &lt;hazardsymbol href="hotsurface.png"/&gt;
+      &lt;hazardsymbol keyref="hazard-hotsurface"/&gt;
       HOT SURFACES
     &lt;/typeofhazard&gt;
     <b>&lt;consequence&gt;</b>Contact may cause a burn.<b>&lt;/consequence&gt;</b>
@@ -603,7 +618,7 @@
           <codeblock>&lt;hazardstatement type="danger">
   &lt;messagepanel>
     &lt;typeofhazard>
-    &lt;hazardsymbol href="rotatingblade.png"/>
+    &lt;hazardsymbol keyref="hazard-rotatingblade"/>
     Rotating blade&lt;/typeofhazard>
     &lt;consequence>Moving parts can crush and cut.&lt;/consequence>
     &lt;howtoavoid>Follow lockout procedure before servicing.&lt;/howtoavoid>
@@ -618,7 +633,7 @@
           <codeblock>&lt;hazardstatement type="danger">
   &lt;messagepanel>
     &lt;typeofhazard>
-    <b>&lt;hazardsymbol href="rotatingblade.png"/></b>
+    <b>&lt;hazardsymbol keyref="hazard-rotatingblade"/></b>
     Rotating blade&lt;/typeofhazard>
     &lt;consequence>Moving parts can crush and cut.&lt;/consequence>
     &lt;howtoavoid>Follow lockout procedure before servicing.&lt;/howtoavoid>
@@ -634,7 +649,7 @@
     &lt;typeofhazard>Rotating blade&lt;/typeofhazard>
     &lt;consequence>Moving parts can crush and cut.&lt;/consequence>
     &lt;howtoavoid>Follow lockout procedure before servicing.&lt;/howtoavoid>
-    <b>&lt;hazardsymbol href="rotatingblade.png"/></b>
+    <b>&lt;hazardsymbol keyref="hazard-rotatingblade"/></b>
   &lt;/messagepanel>
 &lt;/hazardstatement></codeblock>
         </fig>
@@ -647,10 +662,10 @@
           <codeblock>&lt;hazardstatement type="notice">
   &lt;messagepanel>
     &lt;typeofhazard>
-      &lt;hazardsymbol href="agressivesolvent.png"/>
+      &lt;hazardsymbol keyref="hazard-agressivesolvent"/>
       Machinery Damage&lt;/typeofhazard>
     <b>&lt;howtoavoid></b>
-      &lt;hazardsymbol href="readmanual.png"/>
+      &lt;hazardsymbol keyref="hazard-readmanual"/>
       &lt;ul>
         &lt;li>Do NOT use solvents to clean the drum surface&lt;/sli>
 	 &lt;li>Read manual for proper drum cleaning procedure&lt;/sli>
@@ -666,13 +681,13 @@
           <codeblock>&lt;hazardstatement type="warning">
   <b>&lt;messagepanel></b>
     &lt;typeofhazard>
-      &lt;hazardsymbol keyref="electric-shock-hazard"/>
+      &lt;hazardsymbol keyref="hazard-electricshock"/>
       ELECTRIC SHOCK HAZARD&lt;/typeofhazard>
       &lt;consequence>The equipment must be grounded. Improper grounding, setup, or usage of
                     the system can cause electric shock
       &lt;/consequence>
       &lt;howtoavoid>
-        &lt;hazardsymbol keyref="ground-power-source"/>
+        &lt;hazardsymbol keyref="hazard-groundpowersource"/>
         &lt;ul>
           &lt;li>Turn off and disconnect power at main switch before disconnecting any
               cables or before servicing or installing any equipment.&lt;/li>
@@ -685,7 +700,7 @@
     ...
     <b>&lt;messagepanel></b>
       &lt;typeofhazard>
-        &lt;hazardsymbol keyref="burn-hazard"/>
+        &lt;hazardsymbol keyref="hazard-hotsurface"/>
         BURN HAZARD&lt;/typeofhazard>
         &lt;consequence>Electric sufaces and fluid can become very hot during
                     operation.&lt;/consequence>
@@ -705,7 +720,7 @@
           <codeblock>&lt;hazardstatement type="caution">
   &lt;messagepanel>
     &lt;typeofhazard>
-      &lt;hazardsymbol href="heavy-object.png"/>
+      &lt;hazardsymbol keyref="hazard-heavyobject"/>
       Lifting hazard
     &lt;/typeofhazard>
     &lt;consequence>May result in injury.&lt;/consequence>
@@ -716,7 +731,6 @@
       </section>
       <section>
         <title>Migration plans for backwards incompatibilities</title>
-        <!--<p>If the stage 2 proposal includes any backwards incompatible changes, describe how those will be addressed, or describe the tools that can automate this change.</p>-->
         <p>This proposal contains three backwards-incompatible changes:</p>
         <ul>
           <li>Making the <xmlatt>type</xmlatt> attribute on <xmlelement>hazardstatement</xmlelement>
