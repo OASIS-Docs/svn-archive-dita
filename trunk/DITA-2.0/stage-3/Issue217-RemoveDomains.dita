@@ -230,14 +230,451 @@ attribute contribution for the module; see <i>domains attribute rules and syntax
 value.</stentry>
 <stentry>The text entity name is the attribute domain name, followed by the literal
 <codeph>-d-Att</codeph>. The value of the text entity is the <xmlatt>specializations</xmlatt>
-attribute contribution for the module<line-through>; see <i>domains attribute rules and syntax</i> for details on how to construct this
-value</line-through>.</stentry></strow>
+attribute contribution for the module; see <i>@specializations attribute rules and syntax</i> for details on how to construct this
+value.</stentry></strow>
 </simpletable></p>
-<p>Provide a listing of new or modified topics. For existing topics, provide the location of the
-DITA 1.3 topic; for new topics, suggest where you think the topic should be located in the TOC.</p>
-<p>List the exact language suggested for the topics. For existing topics, you can use a table to
-compare the DITA 1.3 text and the proposed text for DITA 2.0. For new topics, use the templates
-nested within this topic. </p>
+<p>From <xref format="html" scope="external"> DTD: Coding requirements for constraint
+modules</xref>:<simpletable relcolwidth="1* 1*">
+<sthead>
+<stentry>Before</stentry>
+<stentry>After</stentry>
+</sthead>
+<strow>
+<stentry>
+<p>Structural constraint modules have the following requirements:</p>
+<dl>
+<dlentry>
+<dt><xmlatt>domains</xmlatt> contribution entity name and value</dt>
+<dd>The constraint module needs to contain a declaration for a text entity with the name
+<codeph><varname>tagname</varname>-constraints</codeph>, where <varname>tagname</varname> is the
+name of the element type to which the constraints apply. The value of the text entity is the
+<xmlatt>domains</xmlatt> attribute contribution for the module; see <i>domains attribute rules and
+syntax</i> for details on how to construct this value. <p otherprops="examples">For example, the
+following text entity provides the declaration for the strict task constraint that is shipped with
+the DITA
+standard.<codeblock>&lt;!ENTITY taskbody-constraints     
+  "(topic task strictTaskbody-c)"
+></codeblock></p></dd>
+</dlentry>
+</dl>
+</stentry>
+<stentry>[delete full<xmlelement>dlentry</xmlelement> about <xmlatt>domains</xmlatt>]</stentry>
+</strow>
+<strow>
+<stentry>
+<p>Domain constraint modules have the following requirements:</p>
+<dl>
+<dlentry>
+<dt><xmlatt>domains</xmlatt> contribution entity name and value</dt>
+<dd>
+<p>The constraint module needs to contain a declaration for a text entity with the name
+<codeph><varname>domain</varname>Domain-constraints</codeph>, where <varname>domain</varname> is the
+name of the domain to which the constraints apply, for example, "Highlighting" or "Programming".
+The value of the text entity is the <xmlatt>domains</xmlatt> attribute contribution for the module;
+see <i>domains attribute rules and syntax</i> for details on how to construct this value. </p>
+<p otherprops="examples">For example, the following text entity provides the declaration for a
+constraint module that restricts the highlighting domain:</p>
+<codeblock>&lt;!ENTITY HighlightingDomain-constraints     
+  "(topic hi-d basic-HighlightingDomain-c)"
+></codeblock>
+</dd>
+</dlentry>
+</dl>
+</stentry>
+<stentry>[delete full<xmlelement>dlentry</xmlelement> about <xmlatt>domains</xmlatt>]</stentry>
+</strow>
+<strow>
+<stentry>
+<p>When element domains are used to extend a base element, those extensions can be used to replace
+the base element. This form of constraint is done inside the document-type shell.</p>
+<p>Within a document-type shell, domain extensions are implemented by declaring an entity for a base
+element. The value of the entity can omit any base element types from which the other element types
+that are listed are specialized. Omitting a base type constitutes a form of constraint; as with any
+other constraint, this form of constraint must contribute a token to the <xmlatt>domains</xmlatt>
+attribute. That token can be defined in a module file (which does not define any other entities or
+values), or the token can be placed directly into the document-type shell definition for the
+<codeph>included-domains</codeph> entity.</p>
+<p>In the following example, the <xmlelement>pre</xmlelement> base type is removed from the entity
+declaration, effectively allowing only specializations of <xmlelement>pre</xmlelement> but not
+<xmlelement>pre</xmlelement> itself. This omission would require the use of a
+<xmlatt>domains</xmlatt> contribution token within the <codeph>included-domains</codeph> entity.</p>
+</stentry>
+<stentry>
+<p>When element domains are used to extend a base element, those extensions can be used to replace
+the base element. This form of constraint is done inside the document-type shell.</p>
+<p>Within a document-type shell, domain extensions are implemented by declaring an entity for a base
+element. The value of the entity can omit any base element types from which the other element types
+that are listed are specialized. Omitting a base type constitutes a form of
+constraint<line-through>; as with any other constraint, this form of constraint must contribute a
+token to the <xmlatt>domains</xmlatt> attribute. That token can be defined in a module file (which
+does not define any other entities or values), or the token can be placed directly into the
+document-type shell definition for the <codeph>included-domains</codeph> entity</line-through>.</p>
+<p>In the following example, the <xmlelement>pre</xmlelement> base type is removed from the entity
+declaration, effectively allowing only specializations of <xmlelement>pre</xmlelement> but not
+<xmlelement>pre</xmlelement> itself. <line-through>This omission would require the use of a
+<xmlatt>domains</xmlatt> contribution token within the <codeph>included-domains</codeph>
+entity.</line-through></p>
+</stentry>
+</strow>
+</simpletable></p>
+<p>From <xref format="html" scope="external">DTD: Coding requirements for document-type
+shells</xref>:<simpletable relcolwidth="1* 1*">
+<sthead>
+<stentry>Before</stentry>
+<stentry>After</stentry>
+</sthead>
+<strow>
+<stentry>
+<dl>
+<dlentry id="domains-attribute-override">
+<dt> Domains attribute override </dt>
+<dd>
+<p>This section sets the effective value of the <xmlatt>domains</xmlatt> attribute for the top-level
+document type that is configured by the document type shell. It redefines the
+<codeph>included-domains</codeph> entity to include the text entity for each domain, constraint, and
+structural specialization that is either included or reused in the document type shell.</p>
+<p otherprops="examples">In the following example, entities are included for both the
+troubleshooting specialization and the task specialization on which the troubleshooting
+specialization depends; for the highlighting and utilities element domains; for the
+<codeph>newAtt-d</codeph> attribute domain, and for the <codeph>noBasePre-c</codeph> constraint module:<codeblock><![CDATA[<!ENTITY included-domains
+    "&troubleshooting-att;
+     &task-att;
+     &hi-d-att; 
+     &ut-d-att; 
+     &newAtt-d-att;
+     &noBasePre-c-ph;
+   "
+>]]></codeblock></p>
+<note>Although parameter entities (entities that begin with "%") must be defined before they are
+referenced, text entities (entities that begin with "&amp;") can be referenced before they are
+defined. This allows the <codeph>included-domains</codeph>
+<!--parameter -->entity to include the constraint entity, which is not defined until the constraint
+module is referenced later in the document type shell.</note>
+</dd>
+</dlentry>
+</dl>
+</stentry>
+<stentry>
+<dl>
+<dlentry>
+<dt> Specializations attribute override </dt>
+<dd>
+<p>This section sets the effective value of the <xmlatt>specializations</xmlatt> attribute for the
+top-level document type that is configured by the document type shell. It redefines the
+<codeph>included-domains</codeph> entity to include the text entity for each attribute domain
+<line-through>for each domain, constraint, and structural specialization</line-through> that is
+either included or reused in the document type shell.</p>
+<p otherprops="examples">In the following example, entities are included <line-through>for both the
+troubleshooting specialization and the task specialization on which the troubleshooting
+specialization depends; for the highlighting and utilities element domains;</line-through> for the
+<codeph>newAtt-d</codeph> and <codeph>deliveryTarget-d</codeph> attribute domains:<codeblock><![CDATA[<!ENTITY included-domains
+    "&deliveryTarget-d-att;
+     &newAtt-d-att;
+   "
+>]]></codeblock></p>
+<note><line-through>Although parameter entities (entities that begin with "%") must be defined
+before they are referenced, text entities (entities that begin with "&amp;") can be referenced
+before they are defined. This allows the <codeph>included-domains</codeph>
+<!--parameter -->entity to include the constraint entity, which is not defined until the constraint
+module is referenced later in the document type shell.</line-through></note>
+</dd>
+</dlentry>
+</dl>
+</stentry>
+</strow>
+</simpletable></p>
+<p>From DTD: Coding requirements for element type declarations: <simpletable relcolwidth="1* 1*">
+<sthead>
+<stentry>Before</stentry>
+<stentry>After</stentry>
+</sthead>
+<strow>
+<stentry>This topic covers general coding requirements for defining element types in both structural
+and element-domain vocabulary modules. In addition, it covers how to create the
+<xmlatt>domains</xmlatt> attribute contribution for these modules.</stentry>
+<stentry>This topic covers general coding requirements for defining element types in both structural
+and element-domain vocabulary modules. <line-through>In addition, it covers how to create the
+<xmlatt>domains</xmlatt> attribute contribution for these modules.</line-through></stentry>
+</strow>
+<strow>
+<stentry>
+<p><b><xmlatt>domains</xmlatt> attribute contribution</b></p>
+<p>A domain declaration entity is used to construct the effective value of the
+<xmlatt>domains</xmlatt> attribute for a map or topic type.</p>
+<dl>
+<dlentry>
+<dt>Text entity name</dt>
+<dd>
+<p>The name of the text entity is the structural type name or the domain abbreviation, followed by a
+hyphen ("-") and the literal <codeph>att</codeph>.</p>
+</dd>
+</dlentry>
+<dlentry>
+<dt>Text entity values</dt>
+<dd>
+<p>The value of the text entity is the <xmlatt>domains</xmlatt> attribute contribution for the
+current module. See domains attribute rules and syntax for details on how to construct this
+value.</p>
+</dd>
+</dlentry>
+</dl>
+<p otherprops="examples">For example, the <xmlatt>domains</xmlatt> attribute contributions for the
+concept structural module and the highlighting domain module are are constructed as follows.</p>
+<ul otherprops="examples">
+<li>
+<codeph>&lt;!ENTITY concept-att "(topic concept)"></codeph></li>
+<li><codeph>&lt;!ENTITY hi-d-att "(topic hi-d)"></codeph>.</li>
+</ul>
+</stentry>
+<stentry>[remove section]</stentry>
+</strow>
+</simpletable></p>
+<p>From DTD: Coding requirements for structural modules<simpletable relcolwidth="1* 1*">
+<sthead>
+<stentry>Before</stentry>
+<stentry>After</stentry>
+</sthead>
+<strow>
+<stentry>The topic or map element type must set the <xmlatt>DITAArchVersion</xmlatt> attribute to
+the version of DITA in use, typically by referencing the <codeph>arch-atts</codeph> parameter
+entity. It must also set the <xmlatt>domains</xmlatt> attribute to the
+<codeph>included-domains</codeph> entity. These attributes give processors a reliable way to check
+the architecture version and look up the list of domains available in the document type.<p>The
+following example shows how these attributes are defined for the <xmlelement>concept</xmlelement>
+element in DITA
+1.3:</p><codeblock>&lt;!ATTLIST concept    
+  %concept.attributes;
+  %arch-atts;
+  domains  CDATA  "&amp;included-domains;"></codeblock></stentry>
+<stentry>The topic or map element type must set the <xmlatt>DITAArchVersion</xmlatt> attribute to
+the version of DITA in use, typically by referencing the <codeph>arch-atts</codeph> parameter
+entity. It must also set the <xmlatt>specializations</xmlatt> attribute to the
+<codeph>included-domains</codeph> entity. These attributes give processors a reliable way to check
+the architecture version and look up the list of specialized attributes available in the document
+type.<p>The following example shows how these attributes are defined for the
+<xmlelement>concept</xmlelement> element in DITA
+1.3:</p><codeblock>&lt;!ATTLIST concept    
+  %concept.attributes;
+  %arch-atts;
+  specializations  CDATA  "&amp;included-domains;"></codeblock></stentry>
+</strow>
+</simpletable></p>
+<p>From <xref
+href="http://docs.oasis-open.org/dita/dita/v1.3/errata02/os/complete/part1-base/archSpec/base/relax-ng-coding-attribute-domains.html#relax-ng-attribute-domain-module-coding-requirements"
+format="html" scope="external"> RELAX NG: Coding requirements for attribute domain
+modules</xref>:<simpletable relcolwidth="1* 1*" id="simpletable_y2s_ncw_k3b">
+<sthead>
+<stentry>Before</stentry>
+<stentry>After</stentry>
+</sthead>
+<strow>
+<stentry>All vocabulary and constraint modules must document their
+<xmlatt>domains</xmlatt> attribute contribution. The value of the contribution is
+constructed according to the rules found in <i>domains attribute rules and syntax</i>.</stentry>
+<stentry>All vocabulary and constraint modules must document their
+<xmlatt>specializations</xmlatt> attribute contribution. The value of the contribution is
+constructed according to the rules found in <i>@specializations attribute rules and syntax</i>.</stentry>
+</strow>
+<strow>
+<stentry>
+<dl>
+<dlentry>
+<dt>Domains attribute contribution</dt>
+<dd>
+<p>The <xmlatt>domains</xmlatt> contribution must be documented in the module. The value is
+constructed according to the rules found in <i>domains attribute rules and syntax</i>.</p>
+</dd>
+</dlentry>
+</dl>
+</stentry>
+<stentry>
+<dl>
+<dlentry>
+<dt>Specializations attribute contribution</dt>
+<dd>
+<p>The <xmlatt>specializations</xmlatt> contribution must be documented in the module. The value is
+constructed according to the rules found in <i>@specializations attribute rules and syntax</i>.</p>
+</dd>
+</dlentry>
+</dl>
+</stentry>
+</strow>
+</simpletable></p>
+<p>From <xref format="html" scope="external">architectural attributes</xref>:<simpletable
+relcolwidth="1* 1*">
+<sthead>
+<stentry>Before</stentry>
+<stentry>After</stentry>
+</sthead>
+<strow>
+<stentry>
+<dl>
+<dlentry>
+<dt><xmlatt>domains</xmlatt></dt>
+<dd>This attribute identifies the domain modules (and optionally the structural modules) that are
+used in a map or topic. Each module also declares its module dependencies.</dd>
+</dlentry>
+</dl>
+</stentry>
+<stentry>
+<dl>
+<dlentry>
+<dt><xmlatt>specializations</xmlatt></dt>
+<dd>This attribute identifies the specialized attributes that are used in a map or topic.</dd>
+</dlentry>
+</dl>
+</stentry>
+</strow>
+</simpletable></p>
+<p>From <xref format="html" scope="external">conref processing</xref>:<simpletable
+relcolwidth="1* 1*">
+<sthead>
+<stentry>Before</stentry>
+<stentry>After</stentry>
+</sthead>
+<strow>
+<stentry>
+<p>When pulling content with the conref mechanism, if the referenced element is the same type as the
+referencing element, and the set of domains declared on the <xmlatt>domains</xmlatt> attribute in
+the referenced topic or map instance is the same as or a subset of the domains declared in the
+referencing document, the element set allowed in the referenced element is guaranteed to be the same
+as, or a subset of, the element set allowed in the referencing element.</p>
+<p>When pushing content with the conref mechanism, the domain checking algorithm is reversed. In
+this case, if the set of domains declared on the <xmlatt>domains</xmlatt> attribute in the
+referencing topic or map instance is the same as or a subset of the domains declared in the
+referenced document, the element set allowed in the pushed content is guaranteed to be the same as,
+or a subset of, the element set allowed in the new location.</p>
+<p>When both pulling or pushing content with the conref mechanism, processors resolving conrefs
+<term outputclass="RFC-2119">SHOULD</term> tolerate specializations of valid elements and generalize
+elements in the pushed or pulled content fragment as needed for the resolving context.</p>
+<p>Except where allowed by weak constraints, a conref processor <term outputclass="RFC-2119">MUST
+NOT</term> permit resolution of a reuse relationship that could be rendered invalid under the rules
+of either the reused or reusing content.</p>
+</stentry>
+<stentry>
+<p><line-through>When pulling content with the conref mechanism, if the referenced element is the
+same type as the referencing element, and the set of domains declared on the
+<xmlatt>domains</xmlatt> attribute in the referenced topic or map instance is the same as or a
+subset of the domains declared in the referencing document, the element set allowed in the
+referenced element is guaranteed to be the same as, or a subset of, the element set allowed in the
+referencing element.</line-through></p>
+<p><line-through>When pushing content with the conref mechanism, the domain checking algorithm is
+reversed. In this case, if the set of domains declared on the <xmlatt>domains</xmlatt> attribute in
+the referencing topic or map instance is the same as or a subset of the domains declared in the
+referenced document, the element set allowed in the pushed content is guaranteed to be the same as,
+or a subset of, the element set allowed in the new location.</line-through></p>
+<p>When content is reused between two documents with different domains or constraints, it is
+possible for the reused content to include domain extensions that are not defined for the new
+context, or to include elements that would be constrained out of the new context. When
+<line-through>both</line-through> pulling or pushing content with the conref mechanism, processors
+resolving conrefs <term outputclass="RFC-2119">SHOULD</term> tolerate specializations of valid
+elements. Processors <term outputclass="RFC-2119">MAY</term> generalize elements in the pushed or
+pulled content fragment as needed for the resolving context.</p>
+<p><line-through>Except where allowed by weak constraints, a</line-through>A conref processor <term
+outputclass="RFC-2119">MUST NOT</term> permit resolution of a reuse relationship that
+<line-through>could be rendered</line-through> is known to be invalid under the rules of either the
+reused or reusing content.</p>
+</stentry>
+</strow>
+</simpletable></p>
+<p>From <xref format="html" scope="external">constraint rules</xref>:<simpletable
+relcolwidth="1* 1*">
+<sthead>
+<stentry>Before</stentry>
+<stentry>After</stentry>
+</sthead>
+<strow>
+<stentry>
+<dl>
+<dlentry>
+<dt>Contribution to the <xmlatt>domains</xmlatt> attribute</dt>
+<dd>
+<p>Each constraint that is integrated into a DITA document type <term outputclass="RFC-2119"
+>MUST</term> be declared in the <xmlatt>domains</xmlatt> attribute for each structural type that is
+integrated into the document type.  </p>
+<p>For DTDs, the contribution for the <xmlatt>domains</xmlatt> attribute is specified in the
+constraint module file; for XSD and RELAX NG, the contribution to the <xmlatt>domains</xmlatt>
+attribute is specified directly in the document type shell.</p>
+</dd>
+</dlentry>
+</dl>
+</stentry>
+<stentry>
+<dl>
+<dlentry>
+<dt><line-through>Contribution to the <xmlatt>domains</xmlatt> attribute</line-through></dt>
+<dd>
+<p><line-through>Each constraint that is integrated into a DITA document type <term
+outputclass="RFC-2119">MUST</term> be declared in the <xmlatt>domains</xmlatt> attribute for each
+structural type that is integrated into the document type.</line-through></p>
+<p><line-through>For DTDs, the contribution for the <xmlatt>domains</xmlatt> attribute is specified
+in the constraint module file; for XSD and RELAX NG, the contribution to the
+<xmlatt>domains</xmlatt> attribute is specified directly in the document type
+shell.</line-through></p>
+</dd>
+</dlentry>
+</dl>
+</stentry>
+</strow>
+</simpletable></p>
+<p>Remove the topic <xref format="html" scope="external">constraints-conref-compatibility</xref>,
+which explains how to resolve conref with weak vs strong constraints; this process is obsolete with
+the removal of the domain tokens.</p>
+<p>Remove the topic <xref format="html" scope="external">constraints-strong-and-weak</xref>, which
+explains weak vs strong constraints; this distinction is obsolete with the removal of the domain
+tokens.</p>
+<p>From <xref format="html" scope="external">document-type-shells-equivalence</xref>:<simpletable
+relcolwidth="1* 1*">
+<sthead>
+<stentry>Before</stentry>
+<stentry>After</stentry>
+</sthead>
+<strow>
+<stentry>
+<p>A DITA document type is defined by the following:</p>
+<ul>
+<li>The set of modules that are declared in the <xmlatt>domains</xmlatt> attribute on the root
+element of the document</li>
+<li>The values of the <xmlatt>class</xmlatt> attributes of all the elements in the document</li>
+<li>Rules for topic nesting</li>
+</ul>
+</stentry>
+<stentry>
+<p>A DITA document type is defined by the following:</p>
+<ul>
+<li>The set of vocabulary and constraint modules that are integrated by the document type shell</li>
+<li>The values of the <xmlatt>class</xmlatt> attributes of all the elements in the document</li>
+<li>Rules for topic nesting</li>
+</ul>
+</stentry>
+</strow>
+</simpletable></p>
+<p>From <xref format="html" scope="external">Overview of document type shells</xref>:<simpletable
+relcolwidth="1* 1*">
+<sthead>
+<stentry>Before</stentry>
+<stentry>After</stentry>
+</sthead>
+<strow>
+<stentry>
+<p>A DITA document must either have an associated document-type definition or all required
+attributes must be made explicit in the document instances. Most DITA documents have an associated
+document-type shell. DITA documents that reference a document-type shell can be validated using
+standard XML processors. Such validation enables processors to read the XML grammar files and
+determine default values for the <xmlatt>domains</xmlatt> and <xmlatt>class</xmlatt> attributes.
+</p>
+</stentry>
+<stentry>
+<p>A DITA document must either have an associated document-type definition or all required
+attributes must be made explicit in the document instances. Most DITA documents have an associated
+document-type shell. DITA documents that reference a document-type shell can be validated using
+standard XML processors. Such validation enables processors to read the XML grammar files and
+determine default values for the
+<line-through><xmlatt>domains</xmlatt></line-through><xmlatt>specializations</xmlatt> and
+<xmlatt>class</xmlatt> attributes. </p>
+</stentry>
+</strow>
+</simpletable></p>
 </section>
 <section>
 <title>Migration plans for backwards incompatibilities</title>
@@ -245,39 +682,5 @@ nested within this topic. </p>
 addressed, or describe the tools that can automate this change.</p>
 </section>
 </body>
-<concept id="concept_aqh_5zt_3h">
-<title>New architectural topic (not specifically for a new element)</title>
-<shortdesc/>
-<conbody/>
-</concept>
-<reference id="element-name" xml:lang="en-us">
-<title>Element reference topic: <xmlelement>element-name</xmlelement></title>
-<shortdesc/>
-<prolog>
-<metadata>
-<keywords/>
-</metadata>
-</prolog>
-<refbody>
-<section id="usage-information">
-<title>Usage information</title>
-</section>
-<section id="rendering-expectations">
-<title>Rendering expectations</title>
-</section>
-<section id="processing-expectations">
-<title>Processing expectations</title>
-</section>
-<section id="specialization-hierarchy">
-<title>Specialization hierarchy</title>
-</section>
-<section id="attributes">
-<title>Attributes</title>
-</section>
-<example id="example" otherprops="examples">
-<title>Example</title>
-</example>
-</refbody>
-</reference>
 </topic>
 </dita>
