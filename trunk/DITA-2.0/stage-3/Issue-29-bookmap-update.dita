@@ -73,8 +73,41 @@
       </section>
       <section>
         <title>Approved technical requirements</title>
-        <div
-          conref="../stage-2/Issue29-Bookmap-update-revised.dita#IssueNumber00/stage-two-proposed-solution"/>
+        <div>
+          <ul>
+            <li>Modify the content model of <xmlelement>bookmap</xmlelement> to allow zero or more
+                <xmlelement>ditavalref</xmlelement> elements after
+              <xmlelement>bookmeta</xmlelement></li>
+            <li>Add a <xmlelement>mapresources</xmlelement> element to the map group domain. The
+                <xmlelement>mapresources</xmlelement> element will:<ul>
+                <li>Be specialized from <xmlelement>topicref</xmlelement></li>
+                <li>Have a content model of:<ul>
+                    <li>Zero or one <xmlelement>topicmeta</xmlelement> elements</li>
+                    <li>Zero or more <parameterentity>data.elements.incl</parameterentity>
+                      elements</li>
+                    <li>Zero or more <xmlelement>topicref</xmlelement> elements</li>
+                  </ul></li>
+                <li>Have the following attributes: <xmlatt>href</xmlatt>, <xmlatt>keys</xmlatt>,
+                    <xmlatt>keyref</xmlatt>, <xmlatt>keyscope</xmlatt>,
+                    <xmlatt>processing-role</xmlatt>, <xmlatt>type</xmlatt>,
+                    <xmlatt>cascade</xmlatt>, <xmlatt>scope</xmlatt>, <xmlatt>format</xmlatt>,
+                    <xmlatt>linking</xmlatt>, <xmlatt>toc</xmlatt>, <xmlatt>search</xmlatt>, and
+                    <parameterentity>univ-atts</parameterentity> attributes</li>
+                <li>The attributes should have the same values as the corresponding attributes in
+                    <xmlelement>keydef</xmlelement>, with the following exception: the
+                    <xmlatt>keys</xmlatt> attribute is not required.</li>
+              </ul></li>
+            <li>Modify the content model of <xmlelement>bookmap</xmlelement> to allow zero or more
+                <xmlelement>mapresources</xmlelement> elements after
+                <xmlelement>ditavalref</xmlelement></li>
+            <li>Modify the content model of <xmlelement>booklists</xmlelement> to allow zero or more
+                <xmlelement>amendments</xmlelement></li>
+          </ul>
+          <note>This solution adds hard dependencies on two domains to the bookmap module:
+            DITAVALref and map group. This is something that the TC has not previously done in
+            document-type shells and will need to be clearly documented and explained to DITA
+            practitioners.</note>
+        </div>
       </section>
       <section>
         <title>Dependencies or interrelated proposals</title>
@@ -561,9 +594,9 @@
                 processor.</p>
               <p>...</p>
               <p><b>Example</b></p>
-              <p>The following code sample specifies that that a change history list is generated in
-                the publication frontmatter. The content of the change history list is contained in
-                the DITA resource referenced by <xmlatt>keyref</xmlatt>.</p>
+              <p>The following code sample specifies that a change history list is generated in the
+                publication frontmatter. The content of the change history list is contained in the
+                DITA resource referenced by <xmlatt>keyref</xmlatt>.</p>
               <codeblock>&lt;frontmatter>
   &lt;booklists>
     &lt;amendments keyref="change-history"/>
@@ -599,8 +632,8 @@
                 are to be generated at that location in the front or back matter.</p>
               <p>...</p>
               <p><b>Example</b></p>
-              <p>The following code sample indicates that the lists that are generated in the front
-                and back matter of the publication.</p>
+              <p>The following code sample indicates that lists are generated in the front and back
+                matter of the publication.</p>
               <codeblock>&lt;bookmap>
   &lt;booktitle>
     &lt;mainbooktitle>Sample publication&lt;/mainbooktitle>
