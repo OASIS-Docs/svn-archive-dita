@@ -205,6 +205,111 @@ pattern:<codeblock>&lt;domainsContribution>(topic hazard-d)&lt;/domainsContribut
 </section>
 <section>
 <title>Modified specification documentation</title>
+<p>Remove topics <xref
+href="http://docs.oasis-open.org/dita/dita/v1.3/errata02/os/complete/part1-base/archSpec/base/constraints-strong-and-weak.html#concept_ofy_pmz_vq"
+format="html" scope="external" id="concept_ofy_pmz_vq">Weak and strong constraints</xref> and <xref
+href="http://docs.oasis-open.org/dita/dita/v1.3/errata02/os/complete/part1-base/archSpec/base/constraints-conref-compatibility.html#conref-compatibility-constraints"
+format="html" scope="external" id="conref-compatibility-constraints">Conref compatibility with
+constraints</xref> (without domain contributions, there is no longer a distinction and no need for
+processors to process differently).</p>
+<p>Remove the topic <xref
+href="http://docs.oasis-open.org/dita/dita/v1.3/errata02/os/complete/part1-base/archSpec/base/module-compatibility.html"
+format="html" scope="external">Processing documents with different values of the domains
+attribute</xref> which no longer applies.</p>
+<p>For example topics <xref
+href="http://docs.oasis-open.org/dita/dita/v1.3/errata02/os/complete/part1-base/archSpec/base/specialization-including-non-dita-content.html"
+format="html" scope="external">Specializing to include non-DITA content</xref>,  <xref
+href="http://docs.oasis-open.org/dita/dita/v1.3/errata02/os/complete/part1-base/archSpec/base/example-contraints-redefine-content-model.html#reference_cfb_ck4_5p"
+format="html" scope="external">Example: Redefine the content model for the topic element</xref>,
+<xref
+href="http://docs.oasis-open.org/dita/dita/v1.3/errata02/os/complete/part1-base/archSpec/base/example-contraints-subset-domain.html#reference_cfb_ck4_5p"
+format="html" scope="external">Example: Constrain a domain module</xref>, <xref
+href="http://docs.oasis-open.org/dita/dita/v1.3/errata02/os/complete/part1-base/archSpec/base/example-contraints-replace-base-element-w-domain-extensions.html#reference_cfb_ck4_5p"
+format="html" scope="external">Example: Replace a base element with the domain extensions</xref>,
+and  <xref
+href="http://docs.oasis-open.org/dita/dita/v1.3/errata02/os/complete/part1-base/archSpec/base/example-contraints-apply-multiple-constraints.html#reference_cfb_ck4_5p"
+format="html" scope="external">Example: Apply multiple constraints to a single document-type
+shell</xref>, remove the example sections that define <xmlatt>domains</xmlatt>.</p>
+<p>From <xref
+href="http://docs.oasis-open.org/dita/dita/v1.3/errata02/os/complete/part1-base/archSpec/base/specialization-domains-attribute.html"
+format="html" scope="external">domains attribute rules and syntax</xref>:<simpletable
+relcolwidth="1* 1*">
+<sthead>
+<stentry>Before</stentry>
+<stentry>After: replace with the following</stentry>
+</sthead>
+<strow>
+<stentry>
+<p>The <codeph>@domains</codeph> attribute enables processors to determine whether two elements or
+two documents use compatible domains. The attribute is declared on the root element for each topic
+or map type. Each structural, domain, and constraint module defines its ancestry as a parenthesized
+sequence of space-separated module names; the effective value of the <codeph>@domains</codeph>
+attribute is composed of these parenthesized sequences.</p>
+<p>Document type shells collect the values that are provided by each module to construct the
+effective value of the <codeph>@domains</codeph> attribute. Processors can examine the collected
+values when content from one document is used in another, in order to determine whether the content
+is compatible.</p>
+<p>For example, when an author pastes content from one topic into another topic within an XML
+editor, the application can use the <codeph>@domains</codeph> attribute to determine if the two
+topics use compatible domains. If not, copied content from the first topic might need to be
+generalized before it can be placed in the other topic. </p>
+<p>The <codeph>@domains</codeph> attribute serves the same function when an element uses the
+<codeph>@conref</codeph> attribute to reference a more specialized version of the element. For
+example, a <codeph>&lt;note></codeph> element in a concept topic conrefs a
+<codeph>&lt;hazardstatement></codeph> element in a reference document. If the hazard statement
+domain is not available in the concept topic, the <codeph>&lt;hazardstatement></codeph> element is
+generalized to a <codeph>&lt;note></codeph> element when the content reference is resolved.</p>
+<p><b>Syntax and rules</b></p>
+<p><i>structural module rules</i></p>
+<p><i>element domain rules</i></p>
+<p><i>structural constraint rules</i></p>
+<p><i>domain constraint rules</i></p>
+<dl>
+<dlentry>
+<dt id="domainsatt__attribute-domains">attribute domains</dt>
+<dd>
+<p>The value uses an "a" before the initial parenthesis to indicate an attribute domain. Within the
+parenthesis, the value includes the attribute specialization hierarchy, starting with
+<codeph>@props</codeph> or <codeph>@base</codeph>:</p>
+<pre><codeph> 'a(', props-or-base, (' ', attname)+, ')'</codeph></pre>
+<p>For example, the <codeph>@mySelectAttribute</codeph> specialized from <codeph>@props</codeph>
+results in the following value: <codeph>a(props mySelectAttribute)</codeph></p>
+</dd>
+</dlentry>
+</dl>
+<p><i>Example of task with element domains</i></p>
+</stentry>
+<stentry>
+<p>The <xmlatt>specializations</xmlatt> attribute enables processors to determine what attribute
+extensions are available in a document. The attribute is declared on the root element for each topic
+or map type. Each attribute domain defines a token to declare the extension; the effective value of
+the <xmlatt>specializations</xmlatt> attribute is composed of these tokens.</p>
+<p><b>Syntax and rules</b></p>
+<p>The <xmlatt>props</xmlatt> and <xmlatt>base</xmlatt> attributes are the only two core attributes
+available for specialization.</p>
+<p>The <xmlatt>specializations</xmlatt> token for an attribute specialization begins with either
+<codeph>@props</codeph> or <codeph>@base</codeph> followed by a slash, followed by the name of the
+new attribute:<pre><codeph> '@', props-or-base, ('/', attname)+</codeph></pre></p>
+<p>For example:<ul>
+<li>If <xmlatt>props</xmlatt> is specialized to create <xmlatt>myNewProp</xmlatt>, this results in
+the following token: <codeph>@props/myNewProp</codeph></li>
+<li>If <xmlatt>base</xmlatt> is specialized to create <xmlatt>myFirstBase</xmlatt>, this results in
+the following token: <codeph>@base/myFirstBase</codeph></li>
+<li>If that specialized attribute <xmlatt>myFirstBase</xmlatt> is further specialized to create
+<xmlatt>mySecondBase</xmlatt>, this results in the following token:
+<codeph>@base/myFirstBase/mySecondBase</codeph></li>
+</ul></p>
+</stentry>
+</strow>
+</simpletable></p>
+<p>From <xref
+href="http://docs.oasis-open.org/dita/dita/v1.3/errata02/os/complete/part1-base/archSpec/base/generalization-elements.html"
+format="html" scope="external">Element generalization</xref>, remove the section on "Generalization
+and conref", which no longer applies.</p>
+<p>From <xref
+href="http://docs.oasis-open.org/dita/dita/v1.3/errata02/os/complete/part1-base/archSpec/base/generalization-processor-expectations.html"
+format="html" scope="external">Processor expectations when generalizing elements</xref>, remove the
+middle table which involves checking <xmlatt>domains</xmlatt>.</p>
 <p>From <xref
 href="http://docs.oasis-open.org/dita/dita/v1.3/errata02/os/complete/part1-base/archSpec/base/dtd-coding-attribute-domains.html#attdomain"
 format="html" scope="external"> DTD: Coding requirements for attribute domain
@@ -233,8 +338,9 @@ value.</stentry>
 attribute contribution for the module; see <i>@specializations attribute rules and syntax</i> for details on how to construct this
 value.</stentry></strow>
 </simpletable></p>
-<p>From <xref format="html" scope="external"> DTD: Coding requirements for constraint
-modules</xref>:<simpletable relcolwidth="1* 1*">
+<p>From <xref format="html" scope="external"
+href="http://docs.oasis-open.org/dita/dita/v1.3/errata02/os/complete/part1-base/archSpec/base/dtd-coding-constraint-modules.html#constraintsDomainDesignPattern-dtd"
+> DTD: Coding requirements for constraint modules</xref>:<simpletable relcolwidth="1* 1*">
 <sthead>
 <stentry>Before</stentry>
 <stentry>After</stentry>
@@ -269,9 +375,9 @@ standard.<codeblock>&lt;!ENTITY taskbody-constraints
 <dd>
 <p>The constraint module needs to contain a declaration for a text entity with the name
 <codeph><varname>domain</varname>Domain-constraints</codeph>, where <varname>domain</varname> is the
-name of the domain to which the constraints apply, for example, "Highlighting" or "Programming".
-The value of the text entity is the <xmlatt>domains</xmlatt> attribute contribution for the module;
-see <i>domains attribute rules and syntax</i> for details on how to construct this value. </p>
+name of the domain to which the constraints apply, for example, "Highlighting" or "Programming". The
+value of the text entity is the <xmlatt>domains</xmlatt> attribute contribution for the module; see
+<i>domains attribute rules and syntax</i> for details on how to construct this value. </p>
 <p otherprops="examples">For example, the following text entity provides the declaration for a
 constraint module that restricts the highlighting domain:</p>
 <codeblock>&lt;!ENTITY HighlightingDomain-constraints     
@@ -317,8 +423,9 @@ entity.</line-through></p>
 </stentry>
 </strow>
 </simpletable></p>
-<p>From <xref format="html" scope="external">DTD: Coding requirements for document-type
-shells</xref>:<simpletable relcolwidth="1* 1*">
+<p>From <xref format="html" scope="external"
+href="http://docs.oasis-open.org/dita/dita/v1.3/errata02/os/complete/part1-base/archSpec/base/dtd-coding-doctype-shell.html#shell-dtd-coding-reqs"
+>DTD: Coding requirements for document-type shells</xref>:<simpletable relcolwidth="1* 1*">
 <sthead>
 <stentry>Before</stentry>
 <stentry>After</stentry>
@@ -383,7 +490,10 @@ module is referenced later in the document type shell.</line-through></note>
 </stentry>
 </strow>
 </simpletable></p>
-<p>From DTD: Coding requirements for element type declarations: <simpletable relcolwidth="1* 1*">
+<p>From <xref
+href="http://docs.oasis-open.org/dita/dita/v1.3/errata02/os/complete/part1-base/archSpec/base/dtd-coding-element-types.html#general-coding-requirements"
+format="html" scope="external">DTD: Coding requirements for element type declarations</xref>:
+<simpletable relcolwidth="1* 1*">
 <sthead>
 <stentry>Before</stentry>
 <stentry>After</stentry>
@@ -429,7 +539,10 @@ concept structural module and the highlighting domain module are are constructed
 <stentry>[remove section]</stentry>
 </strow>
 </simpletable></p>
-<p>From DTD: Coding requirements for structural modules<simpletable relcolwidth="1* 1*">
+<p>From <xref
+href="http://docs.oasis-open.org/dita/dita/v1.3/errata02/os/complete/part1-base/archSpec/base/dtd-coding-structural-modules.html#dtdStructuralCoding"
+format="html" scope="external">DTD: Coding requirements for structural modules</xref><simpletable
+relcolwidth="1* 1*">
 <sthead>
 <stentry>Before</stentry>
 <stentry>After</stentry>
@@ -500,8 +613,30 @@ constructed according to the rules found in <i>@specializations attribute rules 
 </stentry>
 </strow>
 </simpletable></p>
-<p>From <xref format="html" scope="external">architectural attributes</xref>:<simpletable
-relcolwidth="1* 1*">
+<p>From <xref
+href="http://docs.oasis-open.org/dita/dita/v1.3/errata02/os/complete/part1-base/archSpec/base/relax-ng-coding-doctype-shell.html#concept_rrq_p45_dn"
+format="html" scope="external">RELAX NG: Coding requirements for document-type shells</xref>: change
+equivalent to matching DTD topic above.</p>
+<p>From <xref
+href="http://docs.oasis-open.org/dita/dita/v1.3/errata02/os/complete/part1-base/archSpec/base/dtd-coding-element-types.html#general-coding-requirements"
+format="html" scope="external" id="general-coding-requirements">DTD: Coding requirements for element
+type declarations</xref>: change equiavlent to matching DTD topic above.</p>
+<p>From <xref
+href="http://docs.oasis-open.org/dita/dita/v1.3/errata02/os/complete/part1-base/archSpec/base/relax-ng-coding-structural-modules.html#relax-ng-structural-module-coding-requirements"
+format="html" scope="external" id="relax-ng-structural-module-coding-requirements">RELAX NG: Coding
+requirements for structural modules</xref>: change equivalent to matching DTD topic above.</p>
+<p>From <xref
+href="http://docs.oasis-open.org/dita/dita/v1.3/errata02/os/complete/part1-base/archSpec/base/relax-ng-coding-element-domains.html#relax-ng-element-domain-module-coding-requirements"
+format="html" scope="external" id="relax-ng-element-domain-module-coding-requirements">RELAX NG:
+Coding requirements for element domain modules</xref>: change equivalent to matching DTD topic
+above.</p>
+<p>From <xref
+href="http://docs.oasis-open.org/dita/dita/v1.3/errata02/os/complete/part1-base/archSpec/base/relax-ng-coding-constraint-modules.html#relax-ng-constraint-module-coding-requirements"
+format="html" scope="external" id="relax-ng-constraint-module-coding-requirements">RELAX NG: Coding
+requirements for constraint modules</xref>: change equivalent to matching DTD topic above.</p>
+<p>From <xref format="html" scope="external"
+href="http://docs.oasis-open.org/dita/dita/v1.3/errata02/os/complete/part1-base/archSpec/base/architectural-attributes.html#architectural-attributes"
+>architectural attributes</xref>:<simpletable relcolwidth="1* 1*">
 <sthead>
 <stentry>Before</stentry>
 <stentry>After</stentry>
@@ -526,8 +661,9 @@ used in a map or topic. Each module also declares its module dependencies.</dd>
 </stentry>
 </strow>
 </simpletable></p>
-<p>From <xref format="html" scope="external">conref processing</xref>:<simpletable
-relcolwidth="1* 1*">
+<p>From <xref format="html" scope="external"
+href="http://docs.oasis-open.org/dita/dita/v1.3/errata02/os/complete/part1-base/archSpec/base/conref-processing.html#concept_wf2_3sb_lq"
+>Processing conrefs</xref>:<simpletable relcolwidth="1* 1*">
 <sthead>
 <stentry>Before</stentry>
 <stentry>After</stentry>
@@ -577,8 +713,9 @@ reused or reusing content.</p>
 </stentry>
 </strow>
 </simpletable></p>
-<p>From <xref format="html" scope="external">constraint rules</xref>:<simpletable
-relcolwidth="1* 1*">
+<p>From <xref format="html" scope="external"
+href="http://docs.oasis-open.org/dita/dita/v1.3/errata02/os/complete/part1-base/archSpec/base/constraint-rules.html#concept_ycp_3jm_vp"
+>constraint rules</xref>:<simpletable relcolwidth="1* 1*">
 <sthead>
 <stentry>Before</stentry>
 <stentry>After</stentry>
@@ -591,7 +728,7 @@ relcolwidth="1* 1*">
 <dd>
 <p>Each constraint that is integrated into a DITA document type <term outputclass="RFC-2119"
 >MUST</term> be declared in the <xmlatt>domains</xmlatt> attribute for each structural type that is
-integrated into the document type.  </p>
+integrated into the document type. </p>
 <p>For DTDs, the contribution for the <xmlatt>domains</xmlatt> attribute is specified in the
 constraint module file; for XSD and RELAX NG, the contribution to the <xmlatt>domains</xmlatt>
 attribute is specified directly in the document type shell.</p>
@@ -623,8 +760,10 @@ the removal of the domain tokens.</p>
 <p>Remove the topic <xref format="html" scope="external">constraints-strong-and-weak</xref>, which
 explains weak vs strong constraints; this distinction is obsolete with the removal of the domain
 tokens.</p>
-<p>From <xref format="html" scope="external">document-type-shells-equivalence</xref>:<simpletable
-relcolwidth="1* 1*">
+<p>From <xref
+href="http://docs.oasis-open.org/dita/dita/v1.3/errata02/os/complete/part1-base/archSpec/base/document-type-shells-equivalence.html#document-type-shells-equivalence"
+format="html" scope="external" id="document-type-shells-equivalence">Equivalence of document-type
+shells</xref>:<simpletable relcolwidth="1* 1*">
 <sthead>
 <stentry>Before</stentry>
 <stentry>After</stentry>
@@ -649,8 +788,9 @@ element of the document</li>
 </stentry>
 </strow>
 </simpletable></p>
-<p>From <xref format="html" scope="external">Overview of document type shells</xref>:<simpletable
-relcolwidth="1* 1*">
+<p>From <xref format="html" scope="external"
+href="http://docs.oasis-open.org/dita/dita/v1.3/errata02/os/complete/part1-base/archSpec/base/document-type-shells.html#createCustomDocType"
+>Overview of document type shells</xref>:<simpletable relcolwidth="1* 1*">
 <sthead>
 <stentry>Before</stentry>
 <stentry>After</stentry>
@@ -675,11 +815,47 @@ determine default values for the
 </stentry>
 </strow>
 </simpletable></p>
+<p>From <xref
+href="http://docs.oasis-open.org/dita/dita/v1.3/errata02/os/complete/part1-base/archSpec/base/specialization-vocabulary-modules.html"
+format="html" scope="external">Vocabulary modules</xref>:<simpletable relcolwidth="1* 1*">
+<sthead>
+<stentry>Before</stentry>
+<stentry>After</stentry>
+</sthead>
+<strow>
+<stentry>
+<p>The name (or short name) of an element domain module is used to identify the module in
+<xmlatt>class</xmlatt> and <xmlatt>domains</xmlatt> attribute values.</p>
+</stentry>
+<stentry>
+<p>The name (or short name) of an element domain module is used to identify the module in
+<xmlatt>class</xmlatt>
+<line-through>and <xmlatt>domains</xmlatt></line-through> attribute
+value<line-through>s</line-through>.</p>
+</stentry>
+</strow>
+</simpletable></p>
 </section>
 <section>
 <title>Migration plans for backwards incompatibilities</title>
-<p>If the stage 2 proposal includes any backwards incompatible changes, describe how those will be
-addressed, or describe the tools that can automate this change.</p>
+<p>Processors will need to be updated to understand the new attribute name and syntax.</p>
+<p>The specification already recommends against specifying <xmlatt>domains</xmlatt> in source files
+(it can instead be read from the grammar files). However, it is legal to include it in source. If
+included, a search/replace expression that finds the <xmlatt>domains</xmlatt> attribute in source
+files can be used to rename it to <xmlatt>specializations</xmlatt>.</p>
+<p>Remaining modifications affect grammar files rather than source, which cannot easily be
+automated. The following items in grammar files will need to be migrated manually:</p>
+<ul>
+<li>Specialized topics and maps must change the declaration of <xmlatt>domains</xmlatt> on the topic
+or map element to be named <xmlatt>specializations</xmlatt></li>
+<li>Attribute domains will need to be updated to use the new <xmlatt>domains</xmlatt> token
+syntax.</li>
+<li>Configured document type shells will remove all domain tokens (apart from attribute domains)
+from the <codeph>included-domains</codeph> entity.</li>
+<li>Configured document type shells will remove references to ENT files that do nothing but declare
+an entity for structural domain contributions to <xmlatt>domains</xmlatt></li>
+<li>All modules (except attribute domain modules) will remove declarations of existing tokens.</li>
+</ul>
 </section>
 </body>
 </topic>
