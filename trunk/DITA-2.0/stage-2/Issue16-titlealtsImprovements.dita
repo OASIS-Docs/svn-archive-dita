@@ -82,6 +82,21 @@
         <li>The <xmlelement>navtitle</xmlelement> and <xmlelement>searchtitle</xmlelement> elements
           will be extracted to a new Alternative Titles domain, and made specializations of
             <xmlelement>titlealt</xmlelement>.</li>
+        <li>The <xmlelement>linktext</xmlelement> element as used in maps will be refactored into
+          two distinct elements.<dl>
+            <dlentry>
+              <dt><xmlelement>linktitle</xmlelement></dt>
+              <dd>A specialization of <xmlelement>titlealt</xmlelement> in the Alternative Titles
+                domain, for use when determining the text to use for links to the referenced
+                resource.</dd>
+            </dlentry>
+            <dlentry>
+              <dt><xmlelement>keytext</xmlelement></dt>
+              <dd>A new base element for specifying the text to use when the element is referenced
+                via key from an element in a topic.</dd>
+            </dlentry>
+          </dl><note>The <xmlelement>linktext</xmlelement> element as used within topic
+              <xmlelement>link</xmlelement> tags will not be modified.</note></li>
       </ul>
   </section>
 <section><title>Benefits</title>
@@ -100,6 +115,7 @@
           <dd>Formalized alternate titles for maps and map specializations.</dd>
           <dd>Applicability of custom alternate title specializations for topics, maps, and
             topicrefs.</dd>
+          <dd>Greater clarity in the markup to use for link text.</dd>
         </dlentry>
         <dlentry>
           <dt>How many people probably will make use of this feature?</dt>
@@ -137,10 +153,15 @@
             are taken together, the effect is that a topicref's entry for a given
               <xmlatt>title-role</xmlatt> token takes precedence over any matching role in the
             topic.</note></li>
-        <li>New "Alternate Titles" domain, containing <xmlelement>navtitle</xmlelement> and
-            <xmlelement>searchtitle</xmlelement>, both as specializations of
-            <xmlelement>titlealt</xmlelement>, to be included in all distributed topic and map
-          types.</li>
+        <li>When one <xmlelement>topicref</xmlelement> has a <xmlatt>keyref</xmlatt> to another, and
+          the target <xmlelement>topicref</xmlelement> includes alternate titles, those alternate
+          titles are inherited by the referencing element. Any alternate titles on the referencing
+          element take precedence over those from the key definition that carry the same
+            <xmlatt>title-role</xmlatt> token.</li>
+        <li>New "Alternate Titles" domain, containing <xmlelement>navtitle</xmlelement>,
+            <xmlelement>searchtitle</xmlelement>, and <xmlelement>linktitle</xmlelement>, all as
+          specializations of <xmlelement>titlealt</xmlelement>, to be included in all distributed
+          topic and map types.</li>
         <li>Unlike previous versions of DITA, the navigation title is defined as the
             <xmlelement>titlealt</xmlelement> with <codeph>title-role="navtitle"</codeph>, rather
           than the <xmlelement>navititle</xmlelement> element specifically. The
@@ -158,8 +179,21 @@
             <xmlelement>searchtitle</xmlelement> will specify
             <codeph>title-role="searchtitle"</codeph> by default. Processor expectations for search
           titles are unchanged.</li>
+        <li>Link Title will be redefined as the <xmlelement>titlealt</xmlelement> with
+            <codeph>title-role="linktitle"</codeph>, rather than the
+            <xmlelement>linktext</xmlelement> element. The new <xmlelement>linktitle</xmlelement>
+          element will specify <codeph>title-role="linktitle"</codeph> by default.</li>
         <li>The title role of <codeph>"hint"</codeph> is reserved, and indicates that processors
           must ignore the alternate title that carries it.</li>
+        <li>A new base element, <xmlelement>keytext</xmlelement>, will be available for use when
+          specifying the text to use for key references to the enclosing
+            <xmlelement>topicref</xmlelement>. The link title may still be used to specify keyref
+          text, but <xmlelement>keytext</xmlelement> is the preferred element for this purpose, and
+          takes precedence.</li>
+        <li>When a <xmlelement>topicref</xmlelement> without a <xmlelement>keytext</xmlelement>
+          element carries a key reference to a <xmlelement>topicref</xmlelement> element that does
+          specify <xmlelement>keytext</xmlelement>, that key text is inherited by the referencing
+            <xmlelement>topicref</xmlelement>.</li>
         <li>With the exception of <codeph>"navtitle"</codeph>, <codeph>"searchtitle"</codeph>, and
             <codeph>"hint"</codeph>, no special processing or output presentation is prescribed for
             <xmlelement>titlealt</xmlelement> roles. Processors should ignore them by default.</li>
@@ -170,15 +204,30 @@
       <p>In current versions of DITA, <xmlelement>navtitle</xmlelement> in a map is essentially
         ignored unless <xmlatt>locktitle</xmlatt> is set to "yes". Since <xmlatt>locktitle</xmlatt>
         will be removed, and the new behavior will be for a map's alternate titles, including
-        navtitles, to take precedence over those in the topics, many - possibly most - existing uses
-        of <xmlelement>navtitle</xmlelement> in maps will likely prove problematic unless they are
-        modified.</p>
+        navigation titles, to take precedence over those in the topics, many - possibly most -
+        existing uses of <xmlelement>navtitle</xmlelement> in maps will likely prove problematic
+        unless they are modified.</p>
       <p>The recommended migration solution is to add <codeph>title-role="hint"</codeph> to
         non-locked <xmlelement>navtitle</xmlelement> elements, since that is often the <i>actual</i>
         role being served by the element - as information for map authors without having to open the
         topic, but ignored for purposes of publication. Since this would override the default
           <xmlatt>title-role</xmlatt> of the element, it's no longer a navigation title as far as
         DITA processors are concerned, and will be ignored.</p>
+      <p>Any <xmlelement>linktext</xmlelement> elements in maps will need to be renamed
+          <xmlelement>linktitle</xmlelement>. Those inside <xmlelement>topicref</xmlelement>
+        elements that define keys should also copy the element to
+        <xmlelement>keytext</xmlelement>.</p>
+      <p>The DITA 1.x rules for key-base text will be replaced with the following simplified
+        algorithm for finding text for empty key references:</p>
+      <ol id="ul_i15_yjs_yjb">
+        <li>The <xmlelement>keytext</xmlelement> element, if present.</li>
+        <li>The link title (<xmlelement>linktitle</xmlelement> or <xmlelement>titlealt</xmlelement>
+          with a <xmlatt>title-role</xmlatt> including "linktitle"), if present.</li>
+        <li>Normal title discovery.</li>
+      </ol>
+      <p>If the contents of the <xmlelement>keytext</xmlelement> or link title contain markup
+        invalid in context of the key reference, processors SHOULD remove those elements that would
+        not be legal.</p>
       <p>The specialization hierarchy of <xmlelement>navtitle</xmlelement> and
           <xmlelement>searchtitle</xmlelement> will be changed, to <codeph>"- topic/titlealt
           altTitles-d/navtitle "</codeph> and <codeph>"- topic/titlealt altTitles-d/searchtitle
@@ -196,15 +245,29 @@
           explicit <xmlatt>title-role</xmlatt> attribute specifying a role appropriate to the
           particular case.</li>
       </ul>
+      <p>For <xmlelement>linktext</xmlelement> elements in maps:</p>
+      <ul id="ul_ygb_pzn_yjb">
+        <li>The element should be renamed <xmlelement>linktitle</xmlelement>.</li>
+        <li>An additional <xmlelement>keytext</xmlelement> element with the same contents should be
+          generated when the enclosing <xmlelement>topicref</xmlelement> specifies
+            <xmlatt>keys</xmlatt>.</li>
+      </ul>
+      <p>Uses of <xmlelement>keyword</xmlelement> to specify key text in maps will need to be
+        modified such that the contents of the first keyword are copied to a new
+          <xmlelement>keytext</xmlelement> element. Other ways of specifying key text - e.g. using
+        matching elements - will require manual cleanup.</p>
       <p>Any <xmlatt>locktitle</xmlatt> attributes must be removed.</p>
       <p>Any instances of content with explicit <xmlatt>class</xmlatt> attributes will need to be
         modified with the new specialization hierarchy of <xmlelement>navtitle</xmlelement> and
           <xmlelement>searchtitle</xmlelement>.</p>
-      <p>Processors will need to tweak <xmlelement>navtitle</xmlelement> handling as well as
-        implementing generic <xmlelement>titlealt</xmlelement> handling and merging.</p>
-      <p>Existing map specializations may choose to modify their content model for alternate titles
-        to take advantage of this feature, but existing approaches will also continue to work (and
-        be a burden on processors).</p>
+      <p>Processors will need to tweak <xmlelement>navtitle</xmlelement>,
+          <xmlelement>searchtitle</xmlelement>, and <xmlelement>linktext</xmlelement> handling as
+        well as implementing generic <xmlelement>titlealt</xmlelement> handling and merging.
+        Processors will need to implement support for <xmlelement>keytext</xmlelement>.</p>
+      <p>Existing map specializations that use other mechanisms for alternative titles - such as
+          <xmlelement>ph</xmlelement> specializations inside <xmlelement>title</xmlelement> - may
+        choose to modify their content model for alternate titles to take advantage of this feature,
+        but existing approaches will also continue to work (and be a burden on processors).</p>
 </section>
   <section>
    <title>Costs</title>
@@ -223,6 +286,10 @@
                   <li>Architectural specification topic describing <xmlelement>titlealt</xmlelement>
                     processing, specifically merging of alternative titles between topicrefs and
                     topics, with examples.</li>
+                  <li>New language reference topic for <xmlelement>keytext</xmlelement>.</li>
+                  <li>Update to the topic <b>Processing key references to generate text or link
+                      text</b> to discuss <xmlelement>keytext</xmlelement> and describe the new,
+                    simpler algorithm.</li>
                 </ul></li>
 <li>Updates to existing topics:<ul id="ul_l1v_lzt_3fb">
                   <li>The language reference topic for <xmlelement>titlealts</xmlelement> will
@@ -241,7 +308,9 @@
 <dlentry>
 <dt>Vendors of tools</dt>
 <dd>Processors will need to implement <xmlelement>titlealt</xmlelement> reconciliation between
-            topics and maps, as well as updating <xmlelement>navtitle</xmlelement> handling.</dd>
+            topics and maps, as well as updating <xmlelement>navtitle</xmlelement> handling. They
+            will also need to modify the algorithm used for determining text for empty key
+            references.</dd>
 </dlentry>
 <dlentry>
 <dt>DITA community-at-large</dt>
@@ -261,6 +330,8 @@
                         <xmlelement>booktitle</xmlelement> as a special-case. Finally, it will
                       remove the counter-intuitiveness inherent in the <xmlatt>locktitle</xmlatt>
                       attribute.</dd>
+                    <dd>The new algorithm for key reference text determination is much simpler than
+                      the existing one, and so will reduce complexity.</dd>
                   </dlentry>
                   <dlentry>
                     <dt>Will it be simple for end users to understand?</dt>
@@ -276,6 +347,7 @@
 <dd>As noted above, many existing <xmlelement>navtitle</xmlelement> elements in map will likely
             require explicit <xmlatt>title-role</xmlatt> attributes to avoid undesired navigation
             title behavior, and <xmlatt>locktitle</xmlatt> attributes must be removed.</dd>
+          <dd>Certain </dd>
 </dlentry>
 </dl>
   </section>
@@ -413,6 +485,64 @@
 &lt;titlealt title-role="flipbookTitle">Stuff&lt;/titlealt>
 &lt;titlealt title-role="breadcrumbTitle">Doin' Stuff&lt;/titlealt>
 &lt;titlealt title-role="longTitle">That thing you do when there's stuff that needs doing.&lt;/titlealt></codeblock>
+    </section>
+    <section id="section_pb4_4ns_yjb">
+      <title>Example: Specifying Key Reference Text</title>
+      <p>The following element specifies the text to use for empty key references using the
+          <xmlelement>keytext</xmlelement> element.</p>
+      <codeblock>&lt;keydef keys="companyName">
+  &lt;topicmeta>
+    &lt;keytext>Acme, Inc.&lt;/keytext>
+  &lt;/topicmeta>
+&lt;/keydef></codeblock>
+    </section>
+    <section id="section_k5s_z4s_yjb">
+      <title>Example: Multiple Titles and Key Text and their Uses</title>
+      <p>The following topicref contains a number of alternate titles as well as key text.</p>
+      <codeblock>&lt;topicref keys="about" href="about.dita">
+  &lt;topicmeta>
+    &lt;navtitle>About the Product&lt;/navtitle>
+    &lt;linktitle>About This Product&lt;/linktitle>
+    &lt;searchtitle>About&lt;/searchtitle>
+    &lt;titlealt title-role="hint actual">About the Acme TextMax 5000&lt;/titlealt>
+    &lt;keytext>the "about" page&lt;/keytext>
+  &lt;/topicmeta>
+&lt;/topicref></codeblock>
+      <ol id="ol_av5_mps_yjb">
+        <li>The <xmlelement>navtitle</xmlelement> will be used when rendering the table of
+          contents.</li>
+        <li>The <xmlelement>linktitle</xmlelement> will be used when generating parent/child/sibling
+          and relationship table-based related links to this topic.</li>
+        <li>The <xmlelement>searchtitle</xmlelement> will be used to provide the title in systems
+          that support dynamic content searches.</li>
+        <li>The <xmlelement>titlealt</xmlelement> with the roles of "hint" and "actual" describes
+          the actual title of the topic for the benefit of map authors, but will not be used in
+          output by default. Custom processing may make use of the "actual" role for some purpose,
+          but the DITA standard prescribes no special processing for it.</li>
+        <li>The <xmlelement>keytext</xmlelement> is used for empty key references to the "about"
+          key.</li>
+      </ol>
+    </section>
+    <section id="section_jyp_txs_yjb">
+      <title>Example: Alternate Titles and Key Text in Topicref Key References</title>
+      <p>The following topicref carries a key reference to the topicref in the previous example. It
+        also provides some alternate key text and titles.</p>
+      <codeblock>&lt;topicref keyref="about">
+  &lt;topicmeta>
+    &lt;navtitle>About, Again&lt;/navtitle>
+    &lt;keytext>the alternate "about" page&lt;/keytext>
+  &lt;/topicmeta>
+&lt;/topicref></codeblock>
+      <ol id="ol_nkk_5zs_yjb">
+        <li>The <xmlelement>navtitle</xmlelement> replaces the navigation title from the "about" key
+          definition. The other alternate titles from that key definition are inherited by this
+          topic reference. The other alternate titles from the "about" key definition are inherited
+          by this <xmlelement>topicref</xmlelement>.</li>
+        <li>The <xmlelement>keytext</xmlelement> overrides that on the "about" key definition. If
+          this <xmlelement>topicref</xmlelement> had not specified a
+            <xmlelement>keytext</xmlelement>, it would have inherited the one from the "about" key
+          definition.</li>
+      </ol>
     </section>
 </refbody>
 </reference><?Pub Caret -3?>
