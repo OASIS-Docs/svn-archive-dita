@@ -8,7 +8,7 @@ specialized attributes, replace the existing parenthetical syntax with a simpler
 syntax..</shortdesc>
 <body>
 <section>
-<title>Champion</title>
+<title>Robert D. Anderson</title>
 <p>Provide information about the champion. If the proposal is submitted by a subcommittee, include
 the name of the point person. He or she should have prepared this proposal and thoroughly understand
 all of the content. The point person must be present at the TC calls when this proposal is
@@ -51,11 +51,11 @@ scope="external"/></stentry>
 <strow>
 <stentry>Stage 3 proposal submitted to reviewers</stentry>
 <stentry>2 December 2019</stentry>
-<stentry>Carsten Brennecke, Kris Eberlein, Eliot Kimber</stentry>
+<stentry>Carsten Brennecke, Eliot Kimber</stentry>
 </strow>
 <strow>
 <stentry>Stage 3 proposal (this document) submitted to TC</stentry>
-<stentry/>
+<stentry>9 December 2019</stentry>
 <stentry/>
 </strow>
 </simpletable>
@@ -163,6 +163,22 @@ specialization of <xmlatt>thing1</xmlatt>, and so on.</li>
 </stentry>
 </strow>
 </simpletable>
+<simpletable relcolwidth="1* 1*">
+<sthead>
+<stentry>RNG modules (before)</stentry>
+<stentry>RNG modules (after)</stentry>
+</sthead>
+<strow>
+<stentry>Most RNG elements use the <xmlelement>domainsContribution</xmlelement> element as metadata.
+That metadata contains the token added to 1.3 level RNG shells to assemble the
+<xmlatt>domains</xmlatt> attribute, and was also used to generate DTD and XSD files with 1.3. For
+example:<codeblock>&lt;domainsContribution>a(props audience)&lt;/domainsContribution></codeblock></stentry>
+<stentry>This element is not an externally defined part of our RNG grammar, but we should still
+update it based on the name change, so that <xmlelement>domainsContribution</xmlelement> becomes
+<xmlelement>specializationsContribution</xmlelement>. For
+example:<codeblock>&lt;specializationsContribution>@props/audience&lt;/specializationsContribution></codeblock></stentry>
+</strow>
+</simpletable>
 <simpletable relcolwidth="1* 1*" id="simpletable_q51_qkv_k3b">
 <sthead>
 <stentry>Audience, deliveryTarget, platform, product, and otherprops RNG modules (before)</stentry>
@@ -173,7 +189,7 @@ specialization of <xmlatt>thing1</xmlatt>, and so on.</li>
 pattern:<codeblock>&lt;domainsContribution>a(props audience)&lt;/domainsContribution></codeblock></stentry>
 <stentry>Keep the XML syntax the same because this is for external tools (not part of the grammar),
 but change the token for the new
-syntax:<codeblock>&lt;domainsContribution>@props/audience&lt;/domainsContribution></codeblock></stentry>
+syntax:<codeblock>&lt;specializationsContribution>@props/audience&lt;/specializationsContribution></codeblock></stentry>
 </strow>
 </simpletable>
 <simpletable relcolwidth="1* 1*" id="simpletable_g43_mjv_k3b">
@@ -259,11 +275,61 @@ example, a <codeph>&lt;note></codeph> element in a concept topic conrefs a
 <codeph>&lt;hazardstatement></codeph> element in a reference document. If the hazard statement
 domain is not available in the concept topic, the <codeph>&lt;hazardstatement></codeph> element is
 generalized to a <codeph>&lt;note></codeph> element when the content reference is resolved.</p>
+<p><i>Example of task with element domains</i></p>
+</stentry>
+<stentry>
+<p>The <xmlatt>specializations</xmlatt> attribute enables processors to determine what attribute
+extensions are available in a document. The attribute is declared on the root element for each topic
+or map type. Each attribute domain defines a token to declare the extension; the effective value of
+the <xmlatt>specializations</xmlatt> attribute is composed of these tokens.</p>
+</stentry>
+</strow>
+<strow>
+<stentry>
 <p><b>Syntax and rules</b></p>
-<p><i>structural module rules</i></p>
-<p><i>element domain rules</i></p>
-<p><i>structural constraint rules</i></p>
-<p><i>domain constraint rules</i></p>
+<p>Each domain and constraint module MUST provide a value for use by the <codeph>@domains</codeph>
+attribute. Each structural vocabulary module SHOULD provide a value for use by the
+<codeph>@domains</codeph> attribute, and it MUST do so when it has a dependency on elements from any
+module that is not part of its specialization ancestry.</p>
+<p>Values provided for the <codeph>@domains</codeph> attribute values are specified from root module
+(map or topic) to the provided module.</p>
+</stentry>
+<stentry>
+<p><b>Syntax and rules</b></p>
+<p>The <xmlatt>props</xmlatt> and <xmlatt>base</xmlatt> attributes are the only two core attributes
+available for specialization. Each specialization of one of these attributes <term>MUST</term>
+provide a token for use by the <xmlatt>specializations</xmlatt> attribute.</p>
+</stentry>
+</strow>
+<strow>
+<stentry>
+<dl>
+<dlentry>
+<dt>structural modules</dt>
+<dd><i>[rules for this section]</i></dd>
+</dlentry>
+<dlentry>
+<dt>structural modules with dependencies</dt>
+<dd><i>[rules for this section]</i></dd>
+</dlentry>
+<dlentry>
+<dt>element domains</dt>
+<dd><i>[rules for this section]</i></dd>
+</dlentry>
+<dlentry>
+<dt>structural constraint modules</dt>
+<dd><i>[rules for this section]</i></dd>
+</dlentry>
+<dlentry>
+<dt>domain constraint modules</dt>
+<dd><i>[rules for this section]</i></dd>
+</dlentry>
+</dl>
+</stentry>
+<stentry><i>Delete all of these sections from 2.0</i></stentry>
+</strow>
+<strow>
+<stentry>
 <dl>
 <dlentry>
 <dt id="domainsatt__attribute-domains">attribute domains</dt>
@@ -277,16 +343,8 @@ results in the following value: <codeph>a(props mySelectAttribute)</codeph></p>
 </dd>
 </dlentry>
 </dl>
-<p><i>Example of task with element domains</i></p>
 </stentry>
 <stentry>
-<p>The <xmlatt>specializations</xmlatt> attribute enables processors to determine what attribute
-extensions are available in a document. The attribute is declared on the root element for each topic
-or map type. Each attribute domain defines a token to declare the extension; the effective value of
-the <xmlatt>specializations</xmlatt> attribute is composed of these tokens.</p>
-<p><b>Syntax and rules</b></p>
-<p>The <xmlatt>props</xmlatt> and <xmlatt>base</xmlatt> attributes are the only two core attributes
-available for specialization.</p>
 <p>The <xmlatt>specializations</xmlatt> token for an attribute specialization begins with either
 <codeph>@props</codeph> or <codeph>@base</codeph> followed by a slash, followed by the name of the
 new attribute:<pre><codeph> '@', props-or-base, ('/', attname)+</codeph></pre></p>
@@ -566,7 +624,7 @@ entity. It must also set the <xmlatt>specializations</xmlatt> attribute to the
 the architecture version and look up the list of specialized attributes available in the document
 type.<p>The following example shows how these attributes are defined for the
 <xmlelement>concept</xmlelement> element in DITA
-1.3:</p><codeblock>&lt;!ATTLIST concept    
+2.0:</p><codeblock>&lt;!ATTLIST concept    
   %concept.attributes;
   %arch-atts;
   specializations  CDATA  "&amp;included-domains;"></codeblock></stentry>
@@ -754,12 +812,14 @@ shell.</line-through></p>
 </stentry>
 </strow>
 </simpletable></p>
-<p>Remove the topic <xref format="html" scope="external">constraints-conref-compatibility</xref>,
-which explains how to resolve conref with weak vs strong constraints; this process is obsolete with
-the removal of the domain tokens.</p>
-<p>Remove the topic <xref format="html" scope="external">constraints-strong-and-weak</xref>, which
-explains weak vs strong constraints; this distinction is obsolete with the removal of the domain
-tokens.</p>
+<p>Remove the topic <xref format="html" scope="external"
+href="http://docs.oasis-open.org/dita/dita/v1.3/errata02/os/complete/part1-base/archSpec/base/constraints-conref-compatibility.html"
+>Conref compatibility with constraints</xref>, which explains how to resolve conref with weak vs
+strong constraints; this process is obsolete with the removal of the domain tokens.</p>
+<p>Remove the topic <xref format="html" scope="external"
+href="http://docs.oasis-open.org/dita/dita/v1.3/errata02/os/complete/part1-base/archSpec/base/constraints-strong-and-weak.html"
+>Weak and strong constraints</xref>, which explains weak vs strong constraints; this distinction is
+obsolete with the removal of the domain tokens.</p>
 <p>From <xref
 href="http://docs.oasis-open.org/dita/dita/v1.3/errata02/os/complete/part1-base/archSpec/base/document-type-shells-equivalence.html#document-type-shells-equivalence"
 format="html" scope="external" id="document-type-shells-equivalence">Equivalence of document-type
