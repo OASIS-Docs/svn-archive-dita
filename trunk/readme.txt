@@ -6,11 +6,9 @@ http://tools.oasis-open.org/version-control/browse/wsvn/dita
 -------------------------------------------
 This repository contains current information in the
 following directories:
- * admininstration
- * DITA2.0
- 
-All other directories contain historic and
-archived information.
+ * admininstration - how-to information
+ * DITA2.0 - Stage 2 and Stage 3 proposals for DITA 2.0
+ * obsolete - historic and archived information.
 
 -------------------------------------------
 2.0 GitHub repositories
