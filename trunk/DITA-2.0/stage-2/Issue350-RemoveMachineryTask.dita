@@ -1,0 +1,515 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE reference PUBLIC "-//OASIS//DTD DITA Reference//EN"
+ "reference.dtd">
+<reference id="IssueNumber350" xml:lang="en-us">
+ <title>DITA 2.0 proposed feature #350: Remove Machinery Task document type</title>
+ <shortdesc>Remove the machinery task and the associated Task requirements domain from the DITA 2.0
+  specification.</shortdesc>
+ <refbody>
+  <section>
+   <title>Date and version information</title>
+   <p>Include the following information:<dl>
+     <dlentry>
+      <dt>Date that this feature proposal was completed</dt>
+      <dd>March 17. 2020</dd>
+     </dlentry>
+     <dlentry>
+      <dt>Champion of the proposal</dt>
+      <dd>Zoë Lawson</dd>
+     </dlentry>
+     <dlentry>
+      <dt>Links to any previous versions of the proposal</dt>
+      <dd>N/A</dd>
+     </dlentry>
+     <dlentry>
+      <dt>Links to minutes where this proposal was discussed at stage 1 and moved to stage 2</dt>
+      <dd><xref
+        href="https://www.oasis-open.org/apps/org/workgroup/dita/email/archives/202003/msg00021.html"
+        format="html" scope="external"/></dd>
+     </dlentry>
+     <dlentry>
+      <dt>Reviewers for Stage 2 proposal</dt>
+      <dd>
+       <ul>
+        <li>Robert Anderson</li>
+       </ul>
+      </dd>
+     </dlentry>
+     <dlentry>
+      <dt>Links to e-mail discussion that resulted in new versions of the proposal</dt>
+      <dd>N/A</dd>
+     </dlentry>
+     <dlentry>
+      <dt>Link to the GitHub issue</dt>
+      <dd><xref href="https://github.com/oasis-tcs/dita/issues/350" format="html" scope="external"
+       /></dd>
+     </dlentry>
+    </dl></p>
+  </section>
+  <section>
+   <title>Original requirement or use case</title>
+   <p>As discussed March 3, 2020 and many times before, the goal is to remove the Machinery task
+    from the official OASIS 2.0 release. We can still create a 2.0 compatible version of the grammar
+    files for release on GitHub, but the TC does not currently have anyone with the expertise to
+    validate the content model/elements/specification documents as needed for compatibility with
+    2.0.</p>
+  </section>
+  <section>
+   <title>Use cases</title>
+   <p>The current Machinery Task type and associated Task Requirements domain contains several very
+    specific elements for specific use cases that are no longer well understood by the Technical
+    Council. Maintaining these elements without the domain knowledge would provide a lower quality
+    product than the Technical Council wants to provide. </p>
+   <p>Removing this document type and associated domain will reduce the complexity of the
+    specification and reduce the technical burden on the people maintaining the grammar files. </p>
+  </section>
+  <section rev="2.0">
+   <title>New terminology</title>
+   <p>None</p>
+  </section>
+  <section>
+   <title>Proposed solution</title>
+   <p>Remove the Machinery Task shell and the associated Task requirements domain from the Tech Comm
+    package.</p>
+  </section>
+  <section>
+   <title>Benefits</title>
+   <p>Address the following questions:<dl>
+     <dlentry>
+      <dt>Who will benefit from this feature?</dt>
+      <dd>Readers of the specification will not be overwhelmed by extra information about a
+       complicated document type and domain that they most likely do not need.</dd>
+     </dlentry>
+     <dlentry>
+      <dt>What is the expected benefit?</dt>
+      <dd>Ensuring the Technical Council provides quality content with the release of DITA 2.0.</dd>
+     </dlentry>
+     <dlentry>
+      <dt>How many people probably will make use of this feature?</dt>
+      <dd>Few outside of those who work in the machinery field.</dd>
+     </dlentry>
+     <dlentry>
+      <dt>How much of a positive impact is expected for the users who will make use of the
+       feature?</dt>
+      <dd>Minor. </dd>
+     </dlentry>
+    </dl></p>
+  </section>
+  <section>
+   <title>Technical requirements</title>
+   <p>Provide a detailed description of how the solution will work. Be sure to include the following details:<dl>
+     <dlentry>
+      <dt>Adding new elements or attributes</dt>
+      <dd>N/A</dd>
+     </dlentry>
+     <dlentry rev="2.0">
+      <dt>Renaming or refactoring elements and attributes</dt>
+      <dd>N/A</dd>
+     </dlentry>
+     <dlentry rev="2.0">
+      <dt>Removing elements or attributes</dt>
+      <dd>
+       <dl>
+        <dlentry>
+         <dt>Removing a topic or map specialization</dt>
+         <dd>
+          <p>Machinery Task</p>
+          <p>Remove <filepath>dita-techcomm\doctypes\dtd\machineryIndustry</filepath>, including
+            <filepath>catalog.xml</filepath>, <filepath>machineryTask.dtd</filepath>, and
+            <filepath>machineryTaskbodyConstraint.mod</filepath>.</p>
+          <p>Remove <filepath>dita-techcomm\doctypes\rng\machineryIndustry</filepath>, including
+            <filepath>catalog.xml</filepath>, <filepath>machineryTask.rng</filepath>, and
+            <filepath>machineryTaskbodyConstraintMod.rng</filepath>.</p>
+         </dd>
+        </dlentry>
+        <dlentry>
+         <dt>Removing a domain entirely, or from select document types</dt>
+         <dd>
+          <p>Task requirements domain</p>
+          <p>Remove
+            <filepath>dita-techcomm\doctypes\dtd\technicalContent\dtd\taskreqDomain.ent</filepath>
+           and
+            <filepath>dita-techcomm\doctypes\dtd\technicalContent\dtd\taskreqDomain.mod</filepath>.</p>
+          <p>Remove
+            <filepath>dita-techcomm\doctypes\rng\technicalContent\rng\taskreqDomain.rng</filepath>.</p>
+          <p>Update any <filepath>catalog.xml</filepath> files that reference the Task requirements
+           domain.</p>
+         </dd>
+        </dlentry>
+        <dlentry>
+         <dt>Removing an element</dt>
+         <dd>
+          <p>All of the following elements are members of the Task requirements domain that are a
+           part of the Machinery Task shell.</p>
+          <ul id="elelist">
+           <li><xmlelement>prelreqs</xmlelement></li>
+           <li><xmlelement>closereqs</xmlelement></li>
+           <li><xmlelement>reqconds</xmlelement></li>
+           <li><xmlelement>reqcond</xmlelement></li>
+           <li><xmlelement>noconds</xmlelement></li>
+           <li><xmlelement>reqcontp</xmlelement></li>
+           <li><xmlelement>reqpers</xmlelement></li>
+           <li><xmlelement>personnel</xmlelement></li>
+           <li><xmlelement>perscat</xmlelement></li>
+           <li><xmlelement>perskill</xmlelement></li>
+           <li><xmlelement>esttime</xmlelement></li>
+           <li><xmlelement>supeqli</xmlelement></li>
+           <li><xmlelement>supequi</xmlelement></li>
+           <li><xmlelement>supequip</xmlelement></li>
+           <li><xmlelement>nosupeq</xmlelement></li>
+           <li><xmlelement>supplies</xmlelement></li>
+           <li><xmlelement>supply</xmlelement></li>
+           <li><xmlelement>supplyli</xmlelement></li>
+           <li><xmlelement>nosupply</xmlelement></li>
+           <li><xmlelement>spare</xmlelement></li>
+           <li><xmlelement>spares</xmlelement></li>
+           <li><xmlelement>sparesli</xmlelement></li>
+           <li><xmlelement>nospares</xmlelement></li>
+           <li><xmlelement>nosafety</xmlelement></li>
+           <li><xmlelement>safecond</xmlelement></li>
+           <li><xmlelement>safety</xmlelement></li>
+          </ul>
+         </dd>
+        </dlentry>
+        <dlentry>
+         <dt>Removing an attribute</dt>
+         <dd>There are no specialized attributes included in the Machinery Task or Task requirements
+          domain.</dd>
+        </dlentry>
+       </dl>
+      </dd>
+     </dlentry>
+     <dlentry>
+      <dt>Processing impact</dt>
+      <dd>Any processor that provides special processing for Machinery Task and the Task
+       requirements domain may remove the special processing.</dd>
+     </dlentry>
+    </dl><dl>
+     <dlentry>
+      <dt>Overall usability</dt>
+      <dd>Those who use the Machinery Task today will have to get the grammar files separately from
+       the specification.</dd>
+     </dlentry>
+    </dl></p>
+  </section>
+  <section rev="2.0">
+   <title>Backwards compatibility</title>
+   <dl>
+    <dlentry>
+     <dt>Was this change previously announced in an earlier version of DITA?</dt>
+     <dd>No.</dd>
+    </dlentry>
+    <dlentry>
+     <dt>Removing a document type that was shipped in DITA 1.3?</dt>
+     <dd>Yes, Machinery Task.</dd>
+    </dlentry>
+    <dlentry>
+     <dt>Removing a domain that was shipped in DITA 1.3?</dt>
+     <dd>Yes, the Task requirements domain. This only affects the Machinery Task document type.</dd>
+    </dlentry>
+    <dlentry>
+     <dt>Removing a domain from a document type shell that was shipped in DITA 1.3?</dt>
+     <dd>None.</dd>
+    </dlentry>
+    <dlentry>
+     <dt>Removing or renaming an element that was shipped in DITA 1.3?</dt>
+     <dd>Yes, but only from the Task requirements domain.<ul conref="#IssueNumber350/elelist">
+       <li/>
+      </ul></dd>
+    </dlentry>
+    <dlentry>
+     <dt>Removing or renaming an attribute that was shipped in DITA 1.3?</dt>
+     <dd>No.</dd>
+    </dlentry>
+    <dlentry>
+     <dt>Changing the meaning of an element or attribute in a way that would disallow existing
+      usage?</dt>
+     <dd>No.</dd>
+    </dlentry>
+    <dlentry>
+     <dt>Changing a content model by removing something that was previously allowed, or by requiring
+      something that was not?</dt>
+     <dd>Other than removing a document type, no.</dd>
+    </dlentry>
+    <dlentry>
+     <dt>Changing specialization ancestry?</dt>
+     <dd>No.</dd>
+    </dlentry>
+    <dlentry>
+     <dt>Removing or replacing a processing feature that was defined in DITA 1.3?</dt>
+     <dd>No.</dd>
+    </dlentry>
+    <dlentry>
+     <dt>Are element or attribute groups being renamed or shuffled?</dt>
+     <dd>No.</dd>
+    </dlentry>
+   </dl>
+  </section>
+  <section rev="2.0">
+   <title>Migration plan</title>
+   <dl>
+    <dlentry>
+     <dt>Might any existing documents need to be migrated?</dt>
+     <dd>
+      <p>Optionally, if possible, users of the Machinery Task domain should retrieve the provided
+       grammar files from GitHub and adapt them to their DITA 2.0 implementation. </p>
+      <p>Otherwise, convert the elements to their task domain equivalents, perhaps with an
+        <xmlatt>outputclass</xmlatt> for formatting using search and replace.</p>
+      <table frame="all">
+       <tgroup cols="2">
+        <colspec colname="c1" colnum="1" colwidth="1*"/>
+        <colspec colname="c2" colnum="2" colwidth="1*"/>
+        <thead>
+         <row>
+          <entry>Task requirement elements</entry>
+          <entry>Suggested original element</entry>
+         </row>
+        </thead>
+        <tbody>
+         <row>
+          <entry><xmlelement>prelreqs</xmlelement></entry>
+          <entry><xmlelement>prereq </xmlelement> with <xmlelement>outputclass</xmlelement> set to
+            <userinput>prelreqs</userinput></entry>
+         </row>
+         <row>
+          <entry><xmlelement>closereqs</xmlelement></entry>
+          <entry><xmlelement>postreq </xmlelement> with <xmlelement>outputclass</xmlelement> set to
+            <userinput>closereqs</userinput></entry>
+         </row>
+         <row>
+          <entry><xmlelement>reqconds</xmlelement></entry>
+          <entry><xmlelement>ul </xmlelement> with <xmlelement>outputclass</xmlelement> set to
+            <userinput>reqconds</userinput></entry>
+         </row>
+         <row>
+          <entry><xmlelement>reqcond</xmlelement></entry>
+          <entry><xmlelement>li </xmlelement> with <xmlelement>outputclass</xmlelement> set to
+            <userinput>reqcond</userinput></entry>
+         </row>
+         <row>
+          <entry><xmlelement>noconds</xmlelement></entry>
+          <entry><xmlelement>li </xmlelement> with <xmlelement>outputclass</xmlelement> set to
+            <userinput>noconds</userinput></entry>
+         </row>
+         <row>
+          <entry><xmlelement>reqcontp</xmlelement></entry>
+          <entry><xmlelement>li </xmlelement> with <xmlelement>outputclass</xmlelement> set to
+            <userinput>reqcontp</userinput></entry>
+         </row>
+         <row>
+          <entry><xmlelement>reqpers</xmlelement></entry>
+          <entry><xmlelement>ul </xmlelement> with <xmlelement>outputclass</xmlelement> set to
+            <userinput>reqpers</userinput></entry>
+         </row>
+         <row>
+          <entry><xmlelement>personnel</xmlelement></entry>
+          <entry><xmlelement>li </xmlelement> with <xmlelement>outputclass</xmlelement> set to
+            <userinput>personnel</userinput></entry>
+         </row>
+         <row>
+          <entry><xmlelement>perscat</xmlelement></entry>
+          <entry><xmlelement>li </xmlelement> with <xmlelement>outputclass</xmlelement> set to
+            <userinput>perscat</userinput></entry>
+         </row>
+         <row>
+          <entry><xmlelement>perskill</xmlelement></entry>
+          <entry><xmlelement>li </xmlelement> with <xmlelement>outputclass</xmlelement> set to
+            <userinput>perskill</userinput></entry>
+         </row>
+         <row>
+          <entry><xmlelement>esttime</xmlelement></entry>
+          <entry><xmlelement>li </xmlelement> with <xmlelement>outputclass</xmlelement> set to
+            <userinput>esttime</userinput></entry>
+         </row>
+         <row>
+          <entry><xmlelement>supeqli</xmlelement></entry>
+          <entry><xmlelement>ul </xmlelement> with <xmlelement>outputclass</xmlelement> set to
+            <userinput>supeqli</userinput></entry>
+         </row>
+         <row>
+          <entry><xmlelement>supequi</xmlelement></entry>
+          <entry><xmlelement>li </xmlelement> with <xmlelement>outputclass</xmlelement> set to
+            <userinput>supequi</userinput></entry>
+         </row>
+         <row>
+          <entry><xmlelement>supequip</xmlelement></entry>
+          <entry><xmlelement>p </xmlelement> with <xmlelement>outputclass</xmlelement> set to
+            <userinput>supequip</userinput></entry>
+         </row>
+         <row>
+          <entry><xmlelement>nosupeq</xmlelement></entry>
+          <entry><xmlelement>data </xmlelement> with <xmlelement>outputclass</xmlelement> set to
+            <userinput>nosupeq</userinput></entry>
+         </row>
+         <row>
+          <entry><xmlelement>supplies</xmlelement></entry>
+          <entry><xmlelement>p </xmlelement> with <xmlelement>outputclass</xmlelement> set to
+            <userinput>supplies</userinput></entry>
+         </row>
+         <row>
+          <entry><xmlelement>supply</xmlelement></entry>
+          <entry><xmlelement>li </xmlelement> with <xmlelement>outputclass</xmlelement> set to
+            <userinput>supply</userinput></entry>
+         </row>
+         <row>
+          <entry><xmlelement>supplyli</xmlelement></entry>
+          <entry><xmlelement>ul </xmlelement> with <xmlelement>outputclass</xmlelement> set to
+            <userinput>supplyli</userinput></entry>
+         </row>
+         <row>
+          <entry><xmlelement>nosupply</xmlelement></entry>
+          <entry><xmlelement>data </xmlelement> with <xmlelement>outputclass</xmlelement> set to
+            <userinput>nosupply</userinput></entry>
+         </row>
+         <row>
+          <entry><xmlelement>spare</xmlelement></entry>
+          <entry><xmlelement>li </xmlelement> with <xmlelement>outputclass</xmlelement> set to
+            <userinput>spare</userinput></entry>
+         </row>
+         <row>
+          <entry><xmlelement>spares</xmlelement></entry>
+          <entry><xmlelement>p </xmlelement> with <xmlelement>outputclass</xmlelement> set to
+            <userinput>spares</userinput></entry>
+         </row>
+         <row>
+          <entry><xmlelement>sparesli</xmlelement></entry>
+          <entry><xmlelement>ul </xmlelement> with <xmlelement>outputclass</xmlelement> set to
+            <userinput>sparesli</userinput></entry>
+         </row>
+         <row>
+          <entry><xmlelement>nospares</xmlelement></entry>
+          <entry><xmlelement>data </xmlelement> with <xmlelement>outputclass</xmlelement> set to
+            <userinput>nospares</userinput></entry>
+         </row>
+         <row>
+          <entry><xmlelement>nosafety</xmlelement></entry>
+          <entry><xmlelement>li </xmlelement> with <xmlelement>outputclass</xmlelement> set to
+            <userinput>nosafety</userinput></entry>
+         </row>
+         <row>
+          <entry><xmlelement>safecond</xmlelement></entry>
+          <entry><xmlelement>li </xmlelement> with <xmlelement>outputclass</xmlelement> set to
+            <userinput>safecond</userinput></entry>
+         </row>
+         <row>
+          <entry><xmlelement>safety</xmlelement></entry>
+          <entry><xmlelement>ol </xmlelement> with <xmlelement>outputclass</xmlelement> set to
+            <userinput>safety</userinput></entry>
+         </row>
+        </tbody>
+       </tgroup>
+      </table>
+      <p>You also need to search for the Machine Task document type declaration:</p>
+      <codeblock>&lt;!DOCTYPE task PUBLIC "-//OASIS//DTD DITA Machinery Task//EN" "machineryTask.dtd"></codeblock>
+      <p>and replace it with the task document type declaration:</p>
+      <codeblock>&lt;!DOCTYPE task PUBLIC "-//OASIS//DTD DITA Task//EN" "task.dtd"></codeblock>
+     </dd>
+    </dlentry>
+    <dlentry>
+     <dt>Might any existing processors or implementations need to change their expectations?</dt>
+     <dd>Vendors may remove support for the Machinery Task type and the Task requirements
+      domain.</dd>
+    </dlentry>
+    <dlentry>
+     <dt>Might any existing specialization or constraint modules need to be migrated?</dt>
+     <dd>No.</dd>
+    </dlentry>
+    <dlentry>
+     <dt>If no migration need is anticipated, why not?</dt>
+     <dd>N/A</dd>
+    </dlentry>
+   </dl>
+  </section>
+  <section>
+   <title>Costs</title>
+   <p>Outline the impact (time and effort) of the feature on the following groups.</p>
+   <dl>
+    <dlentry>
+     <dt>Maintainers of the grammar files</dt>
+     <dd>Remove the grammar files.</dd>
+    </dlentry>
+    <dlentry>
+     <dt>Editors of the DITA specification</dt>
+     <dd>
+      <p>The removal of the document type and domain must be mentioned in the list of changes and
+       migration information.</p>
+      <p>Remove the following topics from the base specification:</p>
+      <ul>
+       <li><filepath>archSpec\base\example-contraints-correct-machinery-task-constraint.dita</filepath></li>
+      </ul>
+      <p>Remove the following topics from the Tech Comm specification:</p>
+      <ul>
+       <li><filepath>archSpec\technicalContent\dita-machinerytask-topic.dita</filepath></li>
+      </ul>
+      <p>I cannot find the source for the following in the current specifications:</p>
+      <ul>
+       <li><filepath>langRef/containers/mitask-d.html</filepath></li>
+       <li><filepath>langRef/technicalContent/prelreqs.html</filepath></li>
+       <li><filepath>langRef/technicalContent/closereqs.html</filepath></li>
+       <li><filepath>langRef/technicalContent/reqconds.html</filepath></li>
+       <li><filepath>langRef/technicalContent/reqcond.html</filepath></li>
+       <li><filepath>langRef/technicalContent/noconds.html</filepath></li>
+       <li><filepath>langRef/technicalContent/reqcontp.html</filepath></li>
+       <li><filepath>langRef/technicalContent/reqpers.html</filepath></li>
+       <li><filepath>langRef/technicalContent/personnel.html</filepath></li>
+       <li><filepath>langRef/technicalContent/perscat.html</filepath></li>
+       <li><filepath>langRef/technicalContent/perskill.html</filepath></li>
+       <li><filepath>langRef/technicalContent/esttime.html</filepath></li>
+       <li><filepath>langRef/technicalContent/supeqli.html</filepath></li>
+       <li><filepath>langRef/technicalContent/supequi.html</filepath></li>
+       <li><filepath>langRef/technicalContent/supequip.html</filepath></li>
+       <li><filepath>langRef/technicalContent/nosupeq.html</filepath></li>
+       <li><filepath>langRef/technicalContent/supplies.html</filepath></li>
+       <li><filepath>langRef/technicalContent/supply.html</filepath></li>
+       <li><filepath>langRef/technicalContent/supplyli.html</filepath></li>
+       <li><filepath>langRef/technicalContent/nosupply.html</filepath></li>
+       <li><filepath>langRef/technicalContent/spare.html</filepath></li>
+       <li><filepath>langRef/technicalContent/spares.html</filepath></li>
+       <li><filepath>langRef/technicalContent/sparesli.html</filepath></li>
+       <li><filepath>langRef/technicalContent/nospares.html</filepath></li>
+       <li><filepath>langRef/technicalContent/nosafety.html</filepath></li>
+       <li><filepath>langRef/technicalContent/safecond.html</filepath></li>
+       <li><filepath>langRef/technicalContent/safety.html</filepath></li>
+      </ul>
+     </dd>
+    </dlentry>
+    <dlentry>
+     <dt>Vendors of tools</dt>
+     <dd>Vendors must remove support for the Machinery Task document type and the Task requirements
+      domain.</dd>
+    </dlentry>
+    <dlentry>
+     <dt>DITA community-at-large</dt>
+     <dd>
+      <ul>
+       <li>Will this feature add to the perception that DITA is becoming too complex? No.</li>
+       <li>Will it be simple for end users to understand? Yes.</li>
+       <li rev="2.0">If the feature breaks backwards compatibility, how many documents are likely to
+        be affected, and what is the cost of migration? Not many, only those using the Machinery
+        Task document type and the Task Requirements domain.</li>
+      </ul>
+     </dd>
+    </dlentry>
+    <dlentry>
+     <dt>Producing migration instructions or tools</dt>
+     <dd>
+      <ul>
+       <li>How extensive will migration instructions be, if it is integrated into an overall 1.3 →
+        2.0 migration publication or white paper? Additions to the search and replace
+        recommendations.</li>
+       <li>Will this require an independent white paper or other publication to provide migration
+        details? No.</li>
+       <li>Do migration tools need to be created before this change can be made? No. If so, how
+        complex will those tools be to create and to use?</li>
+      </ul>
+     </dd>
+    </dlentry>
+   </dl>
+  </section>
+  <section>
+   <title>Examples</title>
+   <p>N/A</p>
+  </section>
+ </refbody>
+</reference><?Pub Caret -3?>
+<?Pub *0000003625?>
