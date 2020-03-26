@@ -1,0 +1,363 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE reference PUBLIC "-//OASIS//DTD DITA Reference//EN"
+ "reference.dtd">
+  <reference id="IssueNumber292">
+    <title>Stage three: #292: Add <xmlatt>colspan</xmlatt>, <xmlatt>rowspan</xmlatt>,
+      <xmlatt>headers</xmlatt>, <xmlatt>scope</xmlatt>, and <xmlelement>title</xmlelement> to
+      <xmlelement>simpletable</xmlelement></title>
+    <shortdesc>The <xmlelement>simpletable</xmlelement> in DITA 1.3 does not allow custom definition
+    of the number of columns or rows that a cell should span. Likewise, the
+      <xmlelement>simpletable</xmlelement> content model in DITA 1.3 does not include a caption or
+    title for a table. Allowing column/row spanning and title will make the
+      <xmlelement>simpletable</xmlelement> element more similar to the HTML5 table, which should
+    make it more usable for authors working in web contexts and also more compatible with content
+    structures in HDITA (the Lightweight DITA authoring format that is based on HTML5).</shortdesc>
+    <refbody>
+      <section>
+        <title>Champion</title>
+<p>Carlos Evia</p>
+      </section>
+      <section>
+        <title>Tracking information</title>
+        <simpletable frame="all" relcolwidth="1.0* 1.0* 1.0*">
+          <sthead>
+            <stentry>Event</stentry>
+            <stentry>Date</stentry>
+            <stentry>Links</stentry>
+          </sthead>
+          <strow>
+            <stentry>Stage 1 proposal accepted</stentry>
+            <stentry>Aug 6 2019</stentry>
+            <stentry><xref href="https://lists.oasis-open.org/archives/dita/201908/msg00027.html"
+format="html" scope="external"/></stentry>
+          </strow>
+          <strow>
+            <stentry>Stage 2 proposal submitted</stentry>
+            <stentry>Jan 21 2020</stentry>
+            <stentry>
+<ul>
+<li>DITA version: <xref
+  href="http://tools.oasis-open.org/version-control/browse/wsvn/dita/trunk/DITA-2.0/stage-2/Issue292-simpletable-Update-revised.dita"
+                    scope="external" format="dita"/></li>
+<li>PDF version: <xref
+  href="https://www.oasis-open.org/apps/org/workgroup/dita/email/archives/202001/msg00025/Issue292-simpletable-Update-revised.pdf"
+format="pdf" scope="external"/></li>
+</ul>
+</stentry>
+          </strow>
+          <strow>
+            <stentry>Stage 2 proposal discussed</stentry>
+            <stentry>Jan 21 2020</stentry>
+            <stentry><xref
+href="https://www.oasis-open.org/committees/download.php/61199/minutes20170711.txt" format="txt"
+scope="external"/></stentry>
+          </strow>
+          <strow>
+            <stentry>Stage 2 proposal approved</stentry>
+            <stentry>Jan 21 2020</stentry>
+            <stentry><xref
+              href="https://www.oasis-open.org/apps/org/workgroup/dita/download.php/66592/latest/minutes20200121.txt" format="html" scope="external"/></stentry>
+          </strow>
+          <strow>
+            <stentry>Stage 3 proposal submitted to reviewers</stentry>
+            <stentry>Mar 18 2020; revised Mar 25 2020</stentry>
+            <stentry>Sent to Robert Anderson, Carsten Brennecke</stentry>
+          </strow>
+          <strow>
+            <stentry>Stage 3 proposal (this document) submitted</stentry>
+            <stentry>Mar 27 2020</stentry>
+            <stentry><xref
+              href="https://tools.oasis-open.org/version-control/svn/dita/trunk/DITA-2.0/stage-3/"
+              format="html" scope="external">Issue292-stage3-simpletableUpdate.dita</xref></stentry>
+          </strow>
+        </simpletable>
+      </section>
+      <section>
+        <title>Approved technical requirements</title>
+      <ul>
+        <li>Add <xmlelement>title</xmlelement> as optional first child of
+            <xmlelement>simpletable</xmlelement></li>
+        <li>Add <xmlatt>colspan</xmlatt>, <xmlatt>rowspan</xmlatt>, <xmlatt>headers</xmlatt>, and
+            <xmlatt>scope</xmlatt> as optional attributes to <xmlelement>stentry</xmlelement>
+        </li>
+      </ul>
+      </section>
+      <section>
+        <title>Dependencies or interrelated proposals</title>
+      <p>The grammar file changes presented in this proposal are needed in the entries for
+          <xmlelement>properties</xmlelement> and <xmlelement>choicetable</xmlelement> in the
+        technical content package.</p>
+      </section>
+      <section id="section_y2k_nnn_blb">
+      <title>Modified Grammar files</title>
+      <p>The following files must be modified:</p>
+      <ul id="ul_kcv_rmn_blb">
+        <li>(DTD): <filepath>commonElements.mod</filepath></li>
+        <li>(RNG): <filepath>commonElementsMod.rng</filepath></li>
+      </ul>
+    </section>
+    <section id="section_z2k_nnn_blb">
+      <fig>
+        <title>Changes to <filepath>commonElements.mod</filepath></title>
+        <codeblock>&lt;!--                    LONG NAME: Simple Table                    -->
+&lt;!ENTITY % simpletable.content
+                       <b>"((%title;)?,
+</b>                         (%sthead;)?,
+                         (%strow;)+)"
+>
+</codeblock>
+        <codeblock>&lt;!ENTITY % stentry.attributes
+              "specentry
+                          CDATA
+                                    #IMPLIED
+               %univ-atts;
+               outputclass
+                          CDATA
+                                    #IMPLIED"
+               <b>colspan
+                         NMTOKEN
+                                    #IMPLIED
+               rowspan
+                         NMTOKEN
+                                    #IMPLIED
+               scope
+                          (row |
+                           col |
+                           rowgroup |
+                           colgroup |
+                           -dita-use-conref-target)
+                                    #IMPLIED
+               headers
+                          NMTOKENS
+                                    #IMPLIED"
+</b>></codeblock>
+      </fig>
+    </section>
+    <section>
+      <fig id="fig_l3r_kyn_blb">
+        <title>Changes to <filepath>commonElementsMod.rng</filepath></title>
+        <codeblock>&lt;div>
+        &lt;a:documentation>LONG NAME: Simple Table&lt;/a:documentation>
+        &lt;define name="simpletable.content">
+          <b>&lt;optional>
+            &lt;ref name="title"/>
+          &lt;/optional>
+</b>          &lt;optional>
+            &lt;ref name="sthead"/>
+          &lt;/optional></codeblock>
+      </fig>
+    </section>
+    <section>
+      <codeblock>  &lt;define name="stentry.attributes">
+          &lt;optional>
+            &lt;attribute name="specentry"/>
+          &lt;/optional>
+          &lt;ref name="univ-atts"/>
+          &lt;optional>
+            &lt;attribute name="outputclass"/>
+          &lt;/optional>
+         <b>&lt;optional>
+           &lt;attribute name="colspan">
+            &lt;data type="NMTOKEN"/>
+           &lt;/attribute>
+          &lt;/optional>
+          &lt;optional>
+           &lt;attribute name="rowspan">
+            &lt;data type="NMTOKEN"/>
+           &lt;/attribute>
+          &lt;/optional>
+          &lt;optional>
+            &lt;attribute name="scope">
+             &lt;choice>
+              &lt;value>row&lt;/value>
+              &lt;value>col&lt;/value>
+              &lt;value>rowgroup&lt;/value>
+              &lt;value>colgroup&lt;/value>
+              &lt;value>-dita-use-conref-target&lt;/value>
+             &lt;/choice>
+            &lt;/attribute>
+          &lt;/optional>
+          &lt;optional>
+           &lt;attribute name="headers">
+            &lt;data type="NMTOKENS"/>
+           &lt;/attribute>
+    &lt;/optional></b>    
+        &lt;/define></codeblock>
+    </section>
+<section>
+<title>Modified terminology</title>
+<p>No new or updated terminology.</p>
+</section>
+      <section id="section_zrg_h24_blb">
+      <title>Modified specification documentation</title>
+    </section>
+    <section id="section_asg_h24_blb"><title>Changes to <filepath>simpletable.dita</filepath>
+      </title>
+      <table frame="all" rowsep="1" colsep="1" id="table_rqg_gqz_clb">
+        <title>Before/after changes</title>
+        <tgroup cols="2">
+          <colspec colname="c1" colnum="1" colwidth="1*"/>
+          <colspec colname="c2" colnum="2" colwidth="1*"/>
+          <thead>
+            <row>
+              <entry>Current language</entry>
+              <entry>Proposed language</entry>
+            </row>
+          </thead>
+          <tbody>
+            <row>
+              <entry><term>Short description:</term> Simple tables are tables that are regular in
+                structure and do not need a caption.</entry>
+              <entry><term>Short description:</term> Simple table is a basic tabular environment to
+                present organized content.</entry>
+            </row>
+            <row>
+              <entry><term>Usage information:</term> Choose the <xmlelement>simpletable</xmlelement>
+                element when you want to show information in regular rows and columns.</entry>
+              <entry><term>Usage information:</term>  Choose the simple table environment when close
+                control of tabular formatting is not as important. The main advantage of simple
+                table is for compatibility with HTML5 tables.</entry>
+            </row>
+            <row>
+              <entry><term>Example:
+                </term><codeblock>&lt;simpletable&gt;
+  &lt;sthead&gt;
+    &lt;stentry&gt;P&lt;/stentry&gt;
+    &lt;stentry&gt;not P&lt;/stentry&gt;
+  &lt;/sthead&gt;
+  &lt;strow&gt;
+    &lt;stentry&gt;true&lt;/stentry&gt;
+    &lt;stentry&gt;false&lt;/stentry&gt;
+  &lt;/strow&gt;
+  &lt;strow&gt;
+    &lt;stentry&gt;false&lt;/stentry&gt;
+    &lt;stentry&gt;true&lt;/stentry&gt;
+  &lt;/strow&gt;
+&lt;/simpletable&gt;</codeblock></entry>
+              <entry><term>Example:</term>
+                <codeblock>&lt;simpletable>
+  <b>&lt;title>Food log for today&lt;/title></b>
+  &lt;sthead>
+    &lt;stentry>Meal&lt;/stentry>
+    &lt;stentry>Food&lt;/stentry>
+  &lt;/sthead>
+  &lt;strow>
+    &lt;stentry <b>colspan="2"</b>>Fasting period&lt;/stentry>
+  &lt;/strow>
+  &lt;strow>
+    &lt;stentry>Lunch&lt;/stentry>
+    &lt;stentry <b>rowspan="2"</b>>Chicken&lt;/stentry>
+  &lt;/strow>
+  &lt;strow>
+    &lt;stentry>Dinner&lt;/stentry>
+  &lt;/strow>
+&lt;/simpletable></codeblock><p>The
+                    <xmlatt>keycol</xmlatt> example can remain in the topic without affecting the
+                  proposed changes.</p></entry>
+            </row>
+          </tbody>
+        </tgroup>
+      </table>
+      </section>
+    <section id="section_ajt_4rz_clb">
+      <title>Changes to <filepath>table.dita</filepath></title>
+      <table frame="all" rowsep="1" colsep="1" id="table_wjd_rrz_clb">
+        <title>Before/after changes</title>
+        <tgroup cols="2">
+          <colspec colname="c1" colnum="1" colwidth="1*"/>
+          <colspec colname="c2" colnum="2" colwidth="1*"/>
+          <thead>
+            <row>
+              <entry>Current language</entry>
+              <entry>Proposed language</entry>
+            </row>
+          </thead>
+          <tbody>
+            <row>
+              <entry><term>Short description:</term> The <xmlelement>table</xmlelement> element
+                organizes arbitrarily complex relationships of tabular information. This standard
+                table markup allows column or row spanning and table captions or descriptions. An
+                optional title allowed inside the <xmlelement>table</xmlelement> element provides a
+                caption to describe the table.</entry>
+              <entry><term>Short description:</term> The table element organizes arbitrarily complex
+                relationships of tabular information.</entry>
+            </row>
+          </tbody>
+        </tgroup>
+      </table>
+    </section>
+    <section id="section_z2j_2f4_blb">
+      <title>Changes to <filepath>stentry.dita</filepath></title>
+      <p>The short description for <xmlelement>stentry</xmlelement> in the 2.0 draft spec still
+        works for this proposal. List of attributes and examples would need to be updated The
+        example should be reused from <xmlelement>simpletable</xmlelement>. </p>
+    </section>
+    <section id="section_bdp_dsz_clb">
+      <title>Changes to <filepath>simpletableAttributes.dita</filepath></title>
+      <p>Append the following to the existing paragraph on attributes:</p>
+      <dl>
+        <dlentry>
+          <dt><xmlatt>colspan</xmlatt></dt>
+          <dd>Specifies the number of columns that a cell is to span inside a simple table.</dd>
+        </dlentry>
+        <dlentry>
+          <dt><xmlatt>headers</xmlatt></dt>
+          <dd>Content can be reused from attribute in <filepath>entry.dita</filepath> (as long as
+            the TC approves its usage in <xmlelement>stentry</xmlelement>)</dd>
+        </dlentry>
+        <dlentry>
+          <dt><xmlatt>rowspan</xmlatt></dt>
+          <dd>Specifies the number of rows  that a cell is to span inside a simple table. </dd>
+        </dlentry>
+        <dlentry>
+          <dt><xmlatt>scope</xmlatt></dt>
+          <dd>Content can be reused from attribute in <filepath>entry.dita</filepath> (as long as
+            the TC approves its usage in <xmlelement>stentry</xmlelement>)</dd>
+        </dlentry>
+      </dl>
+    </section>
+    <section id="section_qzn_ctg_dlb">
+      <title>Changes to <filepath>table-elements.dita</filepath></title>
+      <table frame="all" rowsep="1" colsep="1" id="table_ht2_ftg_dlb">
+        <title>Before/after changes</title>
+        <tgroup cols="2">
+          <colspec colname="c1" colnum="1" colwidth="1*"/>
+          <colspec colname="c2" colnum="2" colwidth="1*"/>
+          <thead>
+            <row>
+              <entry>Current language</entry>
+              <entry>Proposed language</entry>
+            </row>
+          </thead>
+          <tbody>
+            <row>
+              <entry>The other table structure in DITA is called
+                  <xmlelement>simpletable</xmlelement>. As the name implies, it is structurally less
+                complex than the OASIS table, and it can be used as a very simple, regular table for
+                which close control of formatting is not as important. The main advantage of
+                  <xmlelement>simpletable</xmlelement> is for describing lists of data with regular
+                headings, such as telephone directory listings, display adapter configuration data,
+                or API properties. </entry>
+              <entry>
+                <p>The other table structure in DITA is called <xmlelement>simpletable</xmlelement>.
+                  As the name implies, it is structurally less complex than the OASIS table, and it
+                  can be used as a table for which close control of formatting is not as important.
+                  The main advantage of <xmlelement>simpletable</xmlelement> is for compatibility
+                  with HTML5 tables. </p>
+              </entry>
+            </row>
+          </tbody>
+        </tgroup>
+      </table>
+    </section>
+<section>
+<title>Migration plans for backwards incompatibilities</title>
+<p>The proposed changes will not affect backwards compatibility because the
+          <xmlelement>title</xmlelement> (for <xmlelement>simpletable</xmlelement>) element and
+          <xmlatt>rowspan</xmlatt>, <xmlatt>colspan</xmlatt>, <xmlatt>headers</xmlatt>, and
+          <xmlatt>scope</xmlatt> attributes (for <xmlelement>stentry</xmlelement>) will be optional.
+        Existing <xmlelement>simpletable</xmlelement> implementations will not need the proposed
+        changes.</p>
+</section>
+    </refbody>
+  </reference>
