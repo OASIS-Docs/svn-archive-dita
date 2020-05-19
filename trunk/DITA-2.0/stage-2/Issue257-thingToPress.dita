@@ -9,11 +9,11 @@
  <refbody>
   <section>
    <title>Date and version information</title>
-   <draft-comment author="Zoe">Draft 3</draft-comment>
+   <draft-comment author="Zoe">Draft 4</draft-comment>
    <p>Include the following information:<dl>
      <dlentry>
       <dt>Date that this feature proposal was completed</dt>
-      <dd><!--June 19, 2019--><!--August 26, 2019-->March 15, 2020</dd>
+      <dd><!--June 19, 2019--><!--August 26, 2019--><!--March 15, 2020-->April 12, 2020</dd>
      </dlentry>
      <dlentry>
       <dt>Champion of the proposal</dt>
@@ -21,9 +21,14 @@
      </dlentry>
      <dlentry>
       <dt>Links to any previous versions of the proposal</dt>
-      <dd>Original email: <xref
-        href="https://lists.oasis-open.org/archives/dita/201906/msg00033.html" format="html"
-        scope="external"/></dd>
+      <dd>
+              <p>Original email: <xref
+                  href="https://lists.oasis-open.org/archives/dita/201906/msg00033.html"
+                  format="html" scope="external"/></p>
+              <p>Draft 3: <xref
+                  href="https://www.oasis-open.org/apps/org/workgroup/dita/email/archives/202003/msg00025.html"
+                  format="html" scope="external"/></p>
+            </dd>
      </dlentry>
      <dlentry>
       <dt>Links to minutes where this proposal was discussed at stage 1 and moved to stage 2</dt>
@@ -42,10 +47,32 @@
      </dlentry>
      <dlentry>
       <dt>Links to e-mail discussion that resulted in new versions of the proposal</dt>
-      <dd rev="3.0"><xref
-                href="https://www.oasis-open.org/apps/org/workgroup/dita/download.php/66383/minutes20191203.txt"
-                format="txt" scope="external"/></dd>
+      <dd>
+              <ul>
+                <li rev="3.0"><xref
+                    href="https://www.oasis-open.org/apps/org/workgroup/dita/download.php/66383/minutes20191203.txt"
+                    format="txt" scope="external"/></li>
+                <li><xref
+                    href="https://dita-users.groups.io/g/main/topic/any_interest_in_a_hardware/72542815"
+                    format="html" scope="external"/></li>
+              </ul>
+            </dd>
      </dlentry>
+          <dlentry rev="4.0">
+            <dt>Links to meeting minutes that resulted in new versions of the proposal</dt>
+            <dd>
+              <ul>
+                <li><xref href="https://lists.oasis-open.org/archives/dita/202003/msg00039.html"
+                    format="html" scope="external"/></li>
+                <li><xref
+                    href="https://www.oasis-open.org/apps/org/workgroup/dita/download.php/66958/minutes20200324.txt"
+                    format="txt" scope="external"/></li>
+                <li><xref
+                    href="https://www.oasis-open.org/apps/org/workgroup/dita/email/archives/202004/msg00001.html"
+                    format="html" scope="external"/></li>
+              </ul>
+            </dd>
+          </dlentry>
      <dlentry>
       <dt>Link to the GitHub issue</dt>
       <dd><xref href="https://github.com/oasis-tcs/dita/issues/257" format="html" scope="external"
@@ -86,34 +113,27 @@
   <section rev="3.0">
       <title>New terminology</title>
       <!--<p>The <xmlelement>kbd</xmlelement> element would inherit from topic/ph and could be defined as follows:</p><p>The <xmlelement>kbd</xmlelement> element represents the name of a key, button, switch, or other physical control on a device. This element is part of the DITA software domain, a special set of DITA elements designed to document software tasks, concepts and reference information.</p>-->
-      <p>The <xmlelement>hwcontrol</xmlelement> element would inherit from
-          <parmname>topic/ph</parmname> and be defined as follows:</p>
+      <p>The <xmlelement>hwcontrol</xmlelement> element would inherit from <parmname rev="4.0"
+          >topic/keyword</parmname> and be defined as follows:</p>
       <p id="hwcontrol">The <xmlelement>hwcontrol</xmlelement> element represents the name of a key,
         button, switch, or other physical control on a device. <ph id="hwdesc">This element is part
           of the DITA hardware domain, a special set of DITA elements designed to document hardware
           tasks, concepts, and reference information.</ph></p>
-      <draft-comment author="Zoe">Do we want the @type? Part of me says yes, but how do we come up
-        with a list? My intention is that it's here for people to specialize. Can we leave this
-        @type blank so people can constrain it however they'd like? (e.g.
-        outputclass?)</draft-comment>
-      <p>The <xmlelement>hwcontrol</xmlelement> element contains a <xmlatt>type</xmlatt> attribute
+      <draft-comment author="Zoe">Changed to <xmlatt>hwtype</xmlatt> My intention is that it's here
+        for people to specialize. Can we leave this <xmlatt>hwtype</xmlatt> blank so people can
+        constrain it however they'd like? (Or do we follow Robert's suggestion and just use
+          <xmlatt>outputclass</xmlatt>?)</draft-comment>
+      <p>The <xmlelement>hwcontrol</xmlelement> element contains a <xmlatt>hwtype</xmlatt> attribute
         to identify the type of hardware control. </p>
       <p>The <xmlelement>partno</xmlelement> element would inherit from
           <parmname>topic/data</parmname> and be defined as follows:</p>
-      <p id="partno">The <xmlelement>partno</xmlelement> element represents the part number for the
-        parent <xmlelement>hwcontrol</xmlelement> object. <ph conref="#IssueNumber257/hwdesc"/></p>
-      <draft-comment author="Zoe">Keith Schengili-Roberts proposed the following two elements in
-        addition via email.</draft-comment>
-      <p>The <xmlelement>continuous-control</xmlelement> element would inherit from
-          <parmname>topic/ph</parmname> and be defined as follows:</p>
-      <p id="continuous-control">The <xmlelement>continuous-control</xmlelement> element represents
-        hardware controls that do not have discrete states, such as sliders, knobs, or pedals. <ph
-          conref="#IssueNumber257/hwdesc"/></p>
-      <p>The <xmlelement>discrete-control</xmlelement> element would inherit from
-          <parmname>topic/ph</parmname> and be defined as follows:</p>
-      <p id="discrete-control">The <xmlelement>discrete-control</xmlelement> element represents
-        hardware controls that have discrete states such as a button or a switch. <ph
-          conref="#IssueNumber257/hwdesc"/></p>
+      <p id="partno" rev="4.0">The <xmlelement>partno</xmlelement> element represents a part number.
+          <ph conref="#IssueNumber257/hwdesc"/></p>
+      <draft-comment author="Zoe" rev="4.0">At this time, based on the discussions, having a single
+        element that could be specialized into <xmlelement>continuous-control</xmlelement> and
+          <xmlelement>discrete-control</xmlelement> later seems to be the current concensus.
+        Commenting out the suggestions for now.</draft-comment>
+      <!--<p>The <xmlelement>continuous-control</xmlelement> element would inherit from <parmname>topic/ph</parmname> and be defined as follows:</p><p id="continuous-control">The <xmlelement>continuous-control</xmlelement> element represents hardware controls that do not have discrete states, such as sliders, knobs, or pedals. <ph conref="#IssueNumber257/hwdesc"/></p><p>The <xmlelement>discrete-control</xmlelement> element would inherit from <parmname>topic/ph</parmname> and be defined as follows:</p><p id="discrete-control">The <xmlelement>discrete-control</xmlelement> element represents hardware controls that have discrete states such as a button or a switch. <ph conref="#IssueNumber257/hwdesc"/></p>-->
     </section>
   <section rev="3.0">
       <title>Proposed solution</title>
@@ -191,12 +211,11 @@
                               and the <xmlatt>type</xmlatt> attribute.</li>
                             <li>
                               <p conref="#IssueNumber257/hwcontrol"/>
+                              <draft-comment author="Zoe">I'm not sure this is the correct list of
+                                content. We want <xmlelement>image</xmlelement> and
+                                  <xmlelement>data</xmlelement> definitely</draft-comment>
                             </li>
-                            <li>Use the same content model as <xmlelement>uicontrol</xmlelement>
-                              with the addition of <xmlelement>partno</xmlelement><draft-comment
-                                author="Zoe">I'm not sure this is the correct list of content. We
-                                want <xmlelement>image</xmlelement> and
-                                  <xmlelement>data</xmlelement> definitely</draft-comment></li>
+                            <!--<li>Use the same content model as <xmlelement>uicontrol</xmlelement> with the addition of <xmlelement>partno</xmlelement></li>-->
                             <li>Yes, this is translatable. It is a phrase element.</li>
                             <li>Inheritance would be <parmname>+ topic/ph
                               hw-d/hwcontrol</parmname></li>
