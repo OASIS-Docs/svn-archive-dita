@@ -9,11 +9,12 @@
  <refbody>
   <section>
    <title>Date and version information</title>
-   <draft-comment author="Zoe">Draft 4</draft-comment>
+   <draft-comment author="Zoe">Draft 5</draft-comment>
    <p>Include the following information:<dl>
      <dlentry>
       <dt>Date that this feature proposal was completed</dt>
-      <dd><!--June 19, 2019--><!--August 26, 2019--><!--March 15, 2020-->April 12, 2020</dd>
+      <dd><!--June 19, 2019--><!--August 26, 2019--><!--March 15, 2020--><!--April 12, 2020--><!--May 19, 2020-->May
+              25, 2020</dd>
      </dlentry>
      <dlentry>
       <dt>Champion of the proposal</dt>
@@ -28,6 +29,9 @@
               <p>Draft 3: <xref
                   href="https://www.oasis-open.org/apps/org/workgroup/dita/email/archives/202003/msg00025.html"
                   format="html" scope="external"/></p>
+              <p>Draft 4:  <xref
+                  href="https://www.oasis-open.org/apps/org/workgroup/dita/email/archives/202005/msg00013.html"
+                  format="html" scope="external"/></p>
             </dd>
      </dlentry>
      <dlentry>
@@ -39,7 +43,7 @@
       <dt>Reviewers for Stage 2 proposal</dt>
       <dd>
        <ul>
-        <li>Bill Burns<draft-comment author="Zoe">Do I need a 3rd reviewer?</draft-comment></li>
+        <li>Bill Burns</li>
         <li>Kris Eberlein</li>
         <li>Kieth Schengilli-Roberts</li>
        </ul>
@@ -48,6 +52,16 @@
      <dlentry>
       <dt>Links to e-mail discussion that resulted in new versions of the proposal</dt>
       <dd>
+              <p>Draft 5:</p>
+              <ul>
+                <li><xref
+                    href="https://www.oasis-open.org/apps/org/workgroup/dita/email/archives/202005/msg00013.html"
+                    format="html" scope="external"/></li>
+                <li><xref
+                    href="https://www.oasis-open.org/apps/org/workgroup/dita/email/archives/202005/msg00014.html"
+                    format="html" scope="external"/></li>
+              </ul>
+              <p>Draft 3:</p>
               <ul>
                 <li rev="3.0"><xref
                     href="https://www.oasis-open.org/apps/org/workgroup/dita/download.php/66383/minutes20191203.txt"
@@ -62,13 +76,16 @@
             <dt>Links to meeting minutes that resulted in new versions of the proposal</dt>
             <dd>
               <ul>
-                <li><xref href="https://lists.oasis-open.org/archives/dita/202003/msg00039.html"
+                <li>17 March 2020 — <xref href="https://lists.oasis-open.org/archives/dita/202003/msg00039.html"
                     format="html" scope="external"/></li>
-                <li><xref
+                <li>24 March 2020 — <xref
                     href="https://www.oasis-open.org/apps/org/workgroup/dita/download.php/66958/minutes20200324.txt"
                     format="txt" scope="external"/></li>
-                <li><xref
+                <li>7 April 2020 — <xref
                     href="https://www.oasis-open.org/apps/org/workgroup/dita/email/archives/202004/msg00001.html"
+                    format="html" scope="external"/></li>
+                <li>19 May 2020 — <xref
+                    href="https://www.oasis-open.org/apps/org/workgroup/dita/email/archives/202005/msg00023.html"
                     format="html" scope="external"/></li>
               </ul>
             </dd>
@@ -94,7 +111,7 @@
     trim this down to something like <codeph>&lt;kbd>CTRL+S&lt;/kbd></codeph>. </p>
    <p>Potentially this would be a small addition to the software elements domain. There is also an
     argument that this could be a new domain for hardware elements. </p>
-      <p rev="3.0">After further discussion with the Technical Council, it was decided to instead
+      <p rev="3.0">After further discussion with the Technical Committee, it was decided to instead
         create a new domain for elements associated with documenting hardware. </p>
   </section>
   <section>
@@ -112,28 +129,18 @@
   </section>
   <section rev="3.0">
       <title>New terminology</title>
-      <!--<p>The <xmlelement>kbd</xmlelement> element would inherit from topic/ph and could be defined as follows:</p><p>The <xmlelement>kbd</xmlelement> element represents the name of a key, button, switch, or other physical control on a device. This element is part of the DITA software domain, a special set of DITA elements designed to document software tasks, concepts and reference information.</p>-->
-      <p>The <xmlelement>hwcontrol</xmlelement> element would inherit from <parmname rev="4.0"
-          >topic/keyword</parmname> and be defined as follows:</p>
+      <draft-comment author="Zoe">Changed to topic/ph</draft-comment>
+      <p>The <xmlelement>hwcontrol</xmlelement> element would inherit from <parmname rev="5.0"
+          >topic/ph</parmname> and be defined as follows:</p>
       <p id="hwcontrol">The <xmlelement>hwcontrol</xmlelement> element represents the name of a key,
         button, switch, or other physical control on a device. <ph id="hwdesc">This element is part
           of the DITA hardware domain, a special set of DITA elements designed to document hardware
           tasks, concepts, and reference information.</ph></p>
-      <draft-comment author="Zoe">Changed to <xmlatt>hwtype</xmlatt> My intention is that it's here
-        for people to specialize. Can we leave this <xmlatt>hwtype</xmlatt> blank so people can
-        constrain it however they'd like? (Or do we follow Robert's suggestion and just use
-          <xmlatt>outputclass</xmlatt>?)</draft-comment>
-      <p>The <xmlelement>hwcontrol</xmlelement> element contains a <xmlatt>hwtype</xmlatt> attribute
-        to identify the type of hardware control. </p>
+      <draft-comment author="Zoe">Changed to topic/keyword</draft-comment>
       <p>The <xmlelement>partno</xmlelement> element would inherit from
-          <parmname>topic/data</parmname> and be defined as follows:</p>
+          <parmname>topic/keyword</parmname> and be defined as follows:</p>
       <p id="partno" rev="4.0">The <xmlelement>partno</xmlelement> element represents a part number.
           <ph conref="#IssueNumber257/hwdesc"/></p>
-      <draft-comment author="Zoe" rev="4.0">At this time, based on the discussions, having a single
-        element that could be specialized into <xmlelement>continuous-control</xmlelement> and
-          <xmlelement>discrete-control</xmlelement> later seems to be the current concensus.
-        Commenting out the suggestions for now.</draft-comment>
-      <!--<p>The <xmlelement>continuous-control</xmlelement> element would inherit from <parmname>topic/ph</parmname> and be defined as follows:</p><p id="continuous-control">The <xmlelement>continuous-control</xmlelement> element represents hardware controls that do not have discrete states, such as sliders, knobs, or pedals. <ph conref="#IssueNumber257/hwdesc"/></p><p>The <xmlelement>discrete-control</xmlelement> element would inherit from <parmname>topic/ph</parmname> and be defined as follows:</p><p id="discrete-control">The <xmlelement>discrete-control</xmlelement> element represents hardware controls that have discrete states such as a button or a switch. <ph conref="#IssueNumber257/hwdesc"/></p>-->
     </section>
   <section rev="3.0">
       <title>Proposed solution</title>
@@ -144,7 +151,6 @@
         <li><xmlelement>hwcontrol</xmlelement></li>
         <li><xmlelement>partno</xmlelement></li>
       </ul>
-      <!--<p>Add a new element <xmlelement id="elname">kbd</xmlelement> to the software domain to semantically mark "things you press", such as keys or buttons on a keyboard.</p><p>The initial proposal was for <xmlelement>keyboard</xmlelement>, however in discussion, there were objections to that term. <xmlelement>kbd</xmlelement> is the closest equivalent in HTML5. Other possibilities include: </p><ul><li><xmlelement>keypress</xmlelement></li><li><xmlelement>keycap</xmlelement></li><li><xmlelement>cmdkey</xmlelement></li><li><xmlelement>button</xmlelement></li><li><xmlelement>btn</xmlelement></li><li><xmlelement>pushbutton</xmlelement> (archaic) </li></ul><p>We are trying to avoid the use of "key" so that we do not have an element with the same name as an important DITA concept that is unrelated.</p>-->
     </section>
   <section>
    <title>Benefits</title>
@@ -195,27 +201,94 @@
          <dt>Adding a topic or map specialization</dt>
          <dd>N/A</dd>
         </dlentry>
-        <dlentry>
-         <dt>Adding a domain</dt>
-         <dd>N/A</dd>
-        </dlentry>
+        <dlentry rev="5.0">
+                  <dt>Adding a domain</dt>
+                  <dd><draft-comment author="Zoe">Just realized I need to update this section. Not
+                      entirely sure what needs to go here.<p>Also, Where am I adding this domain? To
+                        base? or to Tech Comm? We've been discussing base, but it feels like it
+                        should be Tech Comm??</p></draft-comment>Adding a new domain,
+                      <parmname>hw-d</parmname>. </dd>
+                </dlentry>
         <dlentry rev="3.0">
                   <dt>Adding an element</dt>
-                  <dd><dl>
+                  <dd>
+                    <dl>
                       <dlentry>
-                        <dt><xmlelement>hwdomain</xmlelement></dt>
+                        <dt><xmlelement>hwcontrol</xmlelement></dt>
                         <dd>
                           <ul>
                             <li>Attributes: Universal attribute group, outputclass,
-                                <xmlatt>keyref</xmlatt> (Same as <xmlelement>uicontrol</xmlelement>)
-                              and the <xmlatt>type</xmlatt> attribute.</li>
+                                <xmlatt>keyref</xmlatt> (Same as <xmlelement>ph</xmlelement>, no
+                              changes)</li>
                             <li>
                               <p conref="#IssueNumber257/hwcontrol"/>
-                              <draft-comment author="Zoe">I'm not sure this is the correct list of
-                                content. We want <xmlelement>image</xmlelement> and
-                                  <xmlelement>data</xmlelement> definitely</draft-comment>
                             </li>
-                            <!--<li>Use the same content model as <xmlelement>uicontrol</xmlelement> with the addition of <xmlelement>partno</xmlelement></li>-->
+                            <li rev="Draft 5">Content model: <dl>
+                                <dlentry>
+                                  <dt>Contains:</dt>
+                                  <dd>
+                                    <p>text data, <xmlelement>data</xmlelement>,
+                                        <xmlelement>data-about</xmlelement>,
+                                        <xmlelement>foreign</xmlelement>,
+                                        <xmlelement>image</xmlelement>,
+                                        <xmlelement>indexterm</xmlelement>,
+                                        <xmlelement>indextermref</xmlelement>,
+                                        <xmlelement>keyword</xmlelement>,
+                                        <xmlelement>partno</xmlelement>,
+                                      <xmlelement>ph</xmlelement>, <xmlelement>sort-as</xmlelement>,
+                                        <xmlelement>text</xmlelement>,
+                                        <xmlelement>unknown</xmlelement></p>
+                                    <p>As well as any elements included due to inheritence. </p>
+                                  </dd>
+                                </dlentry>
+                                <dlentry>
+                                  <dt>Contained by:</dt>
+                                  <dd>
+                                    <p><xmlelement>abstract</xmlelement>,
+                                        <xmlelement>alt</xmlelement>, <xmlelement>b</xmlelement>,
+                                        <xmlelement>bodydiv</xmlelement>,
+                                        <xmlelement>consequence</xmlelement>,
+                                        <xmlelement>data</xmlelement>, <xmlelement>dd</xmlelement>,
+                                        <xmlelement>ddhd</xmlelement>,
+                                      <xmlelement>desc</xmlelement>, <xmlelement>div</xmlelement>,
+                                        <xmlelement>draft-comment</xmlelement>,
+                                        <xmlelement>dt</xmlelement>, <xmlelement>dthd</xmlelement>,
+                                        <xmlelement>entry</xmlelement>,
+                                        <xmlelement>example</xmlelement>,
+                                        <xmlelement>figgroup</xmlelement>,
+                                        <xmlelement>fn</xmlelement>,
+                                        <xmlelement>howtoavoid</xmlelement>,
+                                        <xmlelement>i</xmlelement>,
+                                        <xmlelement>index-see</xmlelement>,
+                                        <xmlelement>index-see-also</xmlelement>,
+                                        <xmlelement>indexterm</xmlelement>,
+                                        <xmlelement>itemgroup</xmlelement>,
+                                        <xmlelement>li</xmlelement>,
+                                        <xmlelement>line-through</xmlelement>,
+                                        <xmlelement>lines</xmlelement>,
+                                        <xmlelement>linkinfo</xmlelement>,
+                                        <xmlelement>linktext</xmlelement>,
+                                        <xmlelement>lq</xmlelement>,
+                                        <xmlelement>navtitle</xmlelement>,
+                                        <xmlelement>note</xmlelement>,
+                                        <xmlelement>overline</xmlelement>,
+                                        <xmlelement>p</xmlelement>, <xmlelement>ph</xmlelement>,
+                                        <xmlelement>pre</xmlelement>, <xmlelement>q</xmlelement>,
+                                        <xmlelement>searchtitle</xmlelement>,
+                                        <xmlelement>section</xmlelement>,
+                                        <xmlelement>sectiondiv</xmlelement>,
+                                        <xmlelement>shortdesc</xmlelement>,
+                                        <xmlelement>sli</xmlelement>,
+                                        <xmlelement>source</xmlelement>,
+                                        <xmlelement>stentry</xmlelement>,
+                                        <xmlelement>title</xmlelement>, <xmlelement>tt</xmlelement>,
+                                        <xmlelement>typeofhazard</xmlelement>,
+                                        <xmlelement>u</xmlelement>,
+                                      <xmlelement>xref</xmlelement></p>
+                                    <p>As well as any elements included due to inheritence. </p>
+                                  </dd>
+                                </dlentry>
+                              </dl></li>
                             <li>Yes, this is translatable. It is a phrase element.</li>
                             <li>Inheritance would be <parmname>+ topic/ph
                               hw-d/hwcontrol</parmname></li>
@@ -226,19 +299,90 @@
                         <dt><xmlelement>partno</xmlelement></dt>
                         <dd>
                           <ul>
-                            <li>Attributes: Data element attributes group , Link relationship
-                              attribute group , Universal attribute group , and outputclass. (Same
-                              as <xmlelement>bookpartno</xmlelement>)</li>
+                            <li>Attributes: Universal attribute group, outputclass,
+                                <xmlatt>keyref</xmlatt> (Same as <xmlelement>keyword</xmlelement>,
+                              no changes)</li>
                             <li>
                               <p conref="#IssueNumber257/partno"/>
                             </li>
-                            <li>Use the same content model as <xmlelement>bookpartno</xmlelement>
-                              for contains.<draft-comment author="Zoe">I'm not sure this is the
-                                correct list of content. Shouldn't this just be text? maybe ph so
-                                you can conref something in? Maybe data?</draft-comment>The
-                                <xmlelement>partno</xmlelement> can be contained by the same as
-                                <xmlelement>uicontrol</xmlelement>, with the addition of
-                                <xmlelement>hwcontrol</xmlelement>.</li>
+                            <li>Content model:<dl>
+                                <dlentry>
+                                  <dt>Contains:</dt>
+                                  <dd>
+                                    <p>text data, <xmlelement>draft-comment</xmlelement>,
+                                        <xmlelement>required-cleanup</xmlelement>,
+                                        <xmlelement>text</xmlelement>,
+                                      <xmlelement>tm</xmlelement></p>
+                                    <p>As well as any elements included due to inheritence. </p>
+                                  </dd>
+                                </dlentry>
+                                <dlentry>
+                                  <dt>Contained By:</dt>
+                                  <dd>
+                                    <p><xmlelement>abstract</xmlelement>,
+                                        <xmlelement>alt</xmlelement>,
+                                        <xmlelement>author</xmlelement>, <xmlelement>b</xmlelement>,
+                                        <xmlelement>bodydiv</xmlelement>,
+                                        <xmlelement>brand</xmlelement>,
+                                        <xmlelement>category</xmlelement>,
+                                        <xmlelement>cite</xmlelement>,
+                                        <xmlelement>component</xmlelement>,
+                                        <xmlelement>consequence</xmlelement>,
+                                        <xmlelement>coords</xmlelement>,
+                                        <xmlelement>copyrholder</xmlelement>,
+                                        <xmlelement>data</xmlelement>, <xmlelement>dd</xmlelement>,
+                                        <xmlelement>ddhd</xmlelement>,
+                                      <xmlelement>desc</xmlelement>, <xmlelement>div</xmlelement>,
+                                        <xmlelement>draft-comment</xmlelement>,
+                                        <xmlelement>dt</xmlelement>, <xmlelement>dthd</xmlelement>,
+                                        <xmlelement>entry</xmlelement>,
+                                        <xmlelement>example</xmlelement>,
+                                        <xmlelement>featnum</xmlelement>,
+                                        <xmlelement>figgroup</xmlelement>,
+                                        <xmlelement>fn</xmlelement>,
+                                        <xmlelement>howtoavoid</xmlelement>,
+                                        <xmlelement>i</xmlelement>,
+                                        <xmlelement>index-base</xmlelement>,
+                                        <xmlelement>index-see</xmlelement>,
+                                        <xmlelement>index-see-also</xmlelement>,
+                                        <xmlelement>index-sort-as</xmlelement>,
+                                        <xmlelement>indexterm</xmlelement>,
+                                        <xmlelement>itemgroup</xmlelement>,
+                                        <xmlelement>keywords</xmlelement>,
+                                        <xmlelement>li</xmlelement>,
+                                        <xmlelement>line-through</xmlelement>,
+                                        <xmlelement>lines</xmlelement>,
+                                        <xmlelement>linkinfo</xmlelement>,
+                                        <xmlelement>linktext</xmlelement>,
+                                        <xmlelement>lq</xmlelement>,
+                                        <xmlelement>navtitle</xmlelement>,
+                                        <xmlelement>note</xmlelement>,
+                                        <xmlelement>overline</xmlelement>,
+                                        <xmlelement>p</xmlelement>, <xmlelement>ph</xmlelement>,
+                                        <xmlelement>platform</xmlelement>,
+                                        <xmlelement>pre</xmlelement>,
+                                        <xmlelement>prodname</xmlelement>,
+                                        <xmlelement>prognum</xmlelement>,
+                                        <xmlelement>publisher</xmlelement>,
+                                        <xmlelement>q</xmlelement>,
+                                        <xmlelement>searchtitle</xmlelement>,
+                                        <xmlelement>section</xmlelement>,
+                                        <xmlelement>sectiondiv</xmlelement>,
+                                        <xmlelement>series</xmlelement>,
+                                        <xmlelement>shortdesc</xmlelement>,
+                                        <xmlelement>sli</xmlelement>,
+                                        <xmlelement>sort-as</xmlelement>,
+                                        <xmlelement>source</xmlelement>,
+                                        <xmlelement>stentry</xmlelement>,
+                                        <xmlelement>sub</xmlelement>, <xmlelement>sup</xmlelement>,
+                                        <xmlelement>title</xmlelement>, <xmlelement>tt</xmlelement>,
+                                        <xmlelement>typeofhazard</xmlelement>,
+                                        <xmlelement>u</xmlelement>, <xmlelement>xref</xmlelement>
+                                    </p>
+                                    <p>As well as any elements included due to inheritence. </p>
+                                  </dd>
+                                </dlentry>
+                              </dl></li>
                             <li>Yes, this is translatable. The part number itself may be different
                               per country.</li>
                             <li>Inheritance would be <parmname>+ topic/data
@@ -246,16 +390,24 @@
                           </ul>
                         </dd>
                       </dlentry>
-                    </dl><!--<ul><li><xmlelement conref="#IssueNumber257/elname"/> with Universal attribute group, outputclass, and @keyref. (Same as <xmlelement>userinput</xmlelement>)</li><li>The <xmlelement conref="#IssueNumber257/elname"/> element represents the name of keys or buttons a user should press, for example "CTRL+Z" or "ENTER". This element is part of the DITA software domain, a special set of DITA elements designed to document software tasks, concepts and reference information.</li><li>Use the same content model as <xmlelement>cmdname</xmlelement>.</li><li>Yes, this is translatable. It is a phrase element.</li><li>Inheritance would be <codeph>+ topic/ph sw-d/kbd</codeph></li></ul>--><p>DTDs:</p><draft-comment
-                      author="Zoe">These are a guess. I know that large portions of these are wrong
-                      because we haven't finalized the content models
-                        yet.</draft-comment><p><filepath>hwDomain.ent</filepath></p><codeblock>&lt;?xml version="1.0" encoding="UTF-8"?>
+                    </dl>
+                    <p>DTDs:</p>
+                    <draft-comment author="Zoe">These three files are total guesses. I tried. No
+                      idea what I'm doing. I tried making a local version, but couldn't get it to
+                      validate in Oxygen, guessing it's just me being ignorant. I don't think I
+                      properly set up the inheritance. I don't grok what's in the entity references.
+                      e.g. I don't understand the difference between %words.cnt or #PCDATA,
+                      etc.</draft-comment>
+                    <p><filepath>hardwareDomain.ent</filepath></p>
+                    <codeblock>&lt;?xml version="1.0" encoding="UTF-8"?>
 &lt;!-- ============================================================= -->
 &lt;!--                    HEADER                                     -->
 &lt;!-- ============================================================= -->
 &lt;!--  MODULE:    DITA Hardware Domain                              -->
 &lt;!--  VERSION:   2.0                                               -->
-&lt;!--  DATE:      March 2020                                        -->
+&lt;!--  DATE:      [[[Release date]]]                                -->
+&lt;!--  PURPOSE:   Declaring the elements and specialization         -->
+&lt;!--             attributes for the Hardware Domain                -->
 &lt;!--                                                               -->
 &lt;!-- ============================================================= -->
 &lt;!-- ============================================================= -->
@@ -264,18 +416,14 @@
 &lt;!--                                                               -->
 &lt;!--  Refer to this file by the following public identifier or an  -->
 &lt;!--       appropriate system identifier                           -->
-&lt;!-- PUBLIC "-//OASIS//ELEMENTS DITA Hardware Domain//EN"          -->
-&lt;!--       Delivered as file "hwDomain.mod"                        -->
+<draft-comment author="Zoe">FYI, I copied this from the software domain. 
+This declaration in the softwareDomain.ent file was for the ELEMENTS, 
+Is that a boo-boo, or is this the boo-boo? 
+I was getting confused when looking at catalog.xml files.</draft-comment>&lt;!-- PUBLIC "-//OASIS//ENTITIES DITA 2.0 Hardware Domain//EN"      -->
+&lt;!--       Delivered as file "hardwareDomain.ent"                  -->
 &lt;!-- ============================================================= -->
-&lt;!-- SYSTEM:     Darwin Information Typing Architecture (DITA)     -->
-&lt;!--                                                               -->
-&lt;!-- PURPOSE:    Declaring the elements and specialization         -->
-&lt;!--             attributes for the Hardware Domain                -->
-&lt;!--                                                               -->
-&lt;!-- ORIGINAL CREATION DATE:                                       -->
-&lt;!--             March 2020                                        -->
-&lt;!--                                                               -->
-&lt;!--             (C) Copyright OASIS Open 2020.                    -->
+&lt;!--             (C) Copyright OASIS Open 2005, 2009.              -->
+&lt;!--             (C) Copyright IBM Corporation 2001, 2004.         -->
 &lt;!--             All Rights Reserved.                              -->
 &lt;!--                                                               -->
 &lt;!--  UPDATES:                                                     -->
@@ -285,28 +433,25 @@
 &lt;!--                    ELEMENT EXTENSION ENTITY DECLARATIONS      -->
 &lt;!-- ============================================================= -->
 
-&lt;!ENTITY % hw-d-ph
-  "hwcontrol"
->
-&lt;!ENTITY % hw-d-data
+&lt;!ENTITY % hw-d-keyword
   "partno"
 >
-&lt;!-- ============================================================= -->
-&lt;!--                    DOMAIN ENTITY DECLARATION                  -->
-&lt;!-- ============================================================= -->
-
-&lt;!ENTITY hw-d-att
-  "(topic hw-d)"
+&lt;!ENTITY % sw-d-ph
+  "hwcontrol"
 >
 
-&lt;!-- ================ End DITA Hardware Domain ================== -->
-</codeblock><p><filepath>hwDomain.mod</filepath></p><codeblock>&lt;?xml version="1.0" encoding="UTF-8"?>
+&lt;!-- ================ End DITA Software Domain ================== -->
+ </codeblock>
+                    <p><filepath>hardwareDomain.mod</filepath></p>
+                    <codeblock>&lt;?xml version="1.0" encoding="UTF-8"?>
 &lt;!-- ============================================================= -->
 &lt;!--                    HEADER                                     -->
 &lt;!-- ============================================================= -->
 &lt;!--  MODULE:    DITA Hardware Domain                              -->
 &lt;!--  VERSION:   2.0                                               -->
-&lt;!--  DATE:      March 2020                                        -->
+&lt;!--  DATE:      [[[Release date]]]                                -->
+&lt;!--  PURPOSE:   Declaring the elements and specialization         -->
+&lt;!--             attributes for the Hardware Domain                -->
 &lt;!--                                                               -->
 &lt;!-- ============================================================= -->
 &lt;!-- ============================================================= -->
@@ -315,18 +460,11 @@
 &lt;!--                                                               -->
 &lt;!--  Refer to this file by the following public identifier or an  -->
 &lt;!--       appropriate system identifier                           -->
-&lt;!-- PUBLIC "-//OASIS//ELEMENTS DITA Hardware Domain//EN"          -->
-&lt;!--       Delivered as file "hwDomain.mod"                        -->
+&lt;!-- PUBLIC "-//OASIS//ELEMENTS DITA 2.0 Hardware Domain//EN"      -->
+&lt;!--       Delivered as file "hardwareDomain.mod"                  -->
 &lt;!-- ============================================================= -->
-&lt;!-- SYSTEM:     Darwin Information Typing Architecture (DITA)     -->
-&lt;!--                                                               -->
-&lt;!-- PURPOSE:    Declaring the elements and specialization         -->
-&lt;!--             attributes for the Hardware Domain                -->
-&lt;!--                                                               -->
-&lt;!-- ORIGINAL CREATION DATE:                                       -->
-&lt;!--             March 2020                                        -->
-&lt;!--                                                               -->
-&lt;!--             (C) Copyright OASIS Open 2020.                    -->
+&lt;!--             (C) Copyright OASIS Open 2005, 2009.              -->
+&lt;!--             (C) Copyright IBM Corporation 2001, 2004.         -->
 &lt;!--             All Rights Reserved.                              -->
 &lt;!--                                                               -->
 &lt;!--  UPDATES:                                                     -->
@@ -336,18 +474,18 @@
 &lt;!--                   ELEMENT NAME ENTITIES                       -->
 &lt;!-- ============================================================= -->
 
-&lt;!ENTITY % hwcontrol   "hwcontrol"                                   >
-&lt;!ENTITY % partno    "partno"                                        >
+&lt;!ENTITY % hwcontrol  "hwcontrol"                                    >
+&lt;!ENTITY % partno     "partno"                                       >
 
 &lt;!-- ============================================================= -->
 &lt;!--                    ELEMENT DECLARATIONS                       -->
 &lt;!-- ============================================================= -->
 
-&lt;!--                    LONG NAME: Hardware Control          -->
+&lt;!--                    LONG NAME: Hardware Control                -->
 &lt;!ENTITY % hwcontrol.content
                        "(%words.cnt; |
                          %image; |
-                         %shortcut;)*"
+                         %partno;)*"
 >
 &lt;!ENTITY % hwcontrol.attributes
               "keyref
@@ -358,11 +496,11 @@
 &lt;!ELEMENT  hwcontrol %hwcontrol.content;>
 &lt;!ATTLIST  hwcontrol %hwcontrol.attributes;>
 
-&lt;!--                    LONG NAME: Part Number          -->
+
+&lt;!--                    LONG NAME: Part Number                  -->
 &lt;!ENTITY % partno.content
-                       "(%words.cnt; |
-                         %image; |
-                         %shortcut;)*"
+                       "(#PCDATA |
+                         %text;)*"
 >
 &lt;!ENTITY % partno.attributes
               "keyref
@@ -373,87 +511,153 @@
 &lt;!ELEMENT  partno %partno.content;>
 &lt;!ATTLIST  partno %partno.attributes;>
 
+
 &lt;!-- ============================================================= -->
 &lt;!--             SPECIALIZATION ATTRIBUTE DECLARATIONS             -->
 &lt;!-- ============================================================= -->
   
 &lt;!ATTLIST  hwcontrol    class CDATA "+ topic/ph hw-d/hwcontrol ">
-&lt;!ATTLIST  data         class CDATA "+ topic/data hw-d/partno ">
+&lt;!ATTLIST  parnno       class CDATA "+ topic/keyword hw-d/partno ">
 
 &lt;!-- ================== End of DITA Hardware Domain ==================== -->
  </codeblock>
-                      &lt;/codeblock><!--<draft-comment author="Zoe">This was recommended by Bill Burns</draft-comment>
-          <codeblock>
-&lt;!ENTITY % kbd           "kbd"                                     >
-&lt;!-\-                    LONG NAME: Keyboard                      -\->
-&lt;!ENTITY % kbd.content   "(%words.cnt;)*"                          >
-&lt;!ENTITY % kbd.attributes "%univ-atts; 
-                           %ishlabelxpath-general-default;
-                           %ishlinkxpath-general-default;
-                           outputclass 
-                           CDATA                     #IMPLIED"     >
-&lt;!ELEMENT kbd    %kbd.content;>
-&lt;!ATTLIST kbd    %kbd.attributes;>
-</codeblock>--><p>RNG:</p><draft-comment
-                      author="Zoe"
-                    >TBD</draft-comment><!--<draft-comment author="Zoe">This is a guess</draft-comment>
-          <codeblock>softwareDomain.rng
-...
+                    <p>RNG:</p>
+                    <codeblock>&lt;?xml version="1.0" encoding="UTF-8"?>
+&lt;?xml-model href="urn:oasis:names:tc:dita:rng:vocabularyModuleDesc.rng"
+                         schematypens="http://relaxng.org/ns/structure/1.0"?>
+&lt;grammar xmlns:a="http://relaxng.org/ns/compatibility/annotations/1.0" xmlns:dita="http://dita.oasis-open.org/architecture/2005/" xmlns="http://relaxng.org/ns/structure/1.0"
+  xmlns:sch="http://purl.oclc.org/dsdl/schematron">
+  &lt;moduleDesc xmlns="http://dita.oasis-open.org/architecture/2005/">
+    &lt;moduleTitle>DITA Hardware Domain&lt;/moduleTitle>
+    &lt;headerComment xml:space="preserve">
+=============================================================
+                   HEADER                                    
+=============================================================
+ MODULE:    DITA Hardware Domain                             
+ VERSION:   2.0                                              
+ DATE:      [[[Release date]]]                                    
+ PURPOSE:   Declaring the elements and specialization        
+            attributes for the Hardware Domain               
+                                                             
+=============================================================
+
+=============================================================
+                   PUBLIC DOCUMENT TYPE DEFINITION           
+                   TYPICAL INVOCATION                        
+                                                             
+ Refer to this file by the following public identifier or an 
+      appropriate system identifier 
+PUBLIC "-//OASIS//ELEMENTS DITA 2.0 Hardware Domain//EN"
+      Delivered as file "hardwareDomain.mod"                      
+
+=============================================================
+            (C) Copyright OASIS Open 2005, 2009.             
+            (C) Copyright IBM Corporation 2001, 2004.        
+            All Rights Reserved.                             
+                                                             
+ UPDATES:                                                    
+=============================================================  
+&lt;/headerComment>
+    &lt;moduleMetadata>
+      &lt;moduleType>elementdomain&lt;/moduleType>
+      &lt;moduleShortName>hw-d&lt;/moduleShortName>
+      &lt;modulePublicIds>
+        &lt;dtdMod>-//OASIS//ELEMENTS DITA&lt;var presep=" " name="ditaver"/> Hardware Domain//EN&lt;/dtdMod>
+        &lt;dtdEnt>-//OASIS//ENTITIES DITA&lt;var presep=" " name="ditaver"/> Hardware Domain//EN&lt;/dtdEnt>
+        &lt;xsdMod>urn:oasis:names:tc:dita:xsd:softwareDomain.xsd&lt;var presep=":" name="ditaver"/>&lt;/xsdMod>
+        &lt;rncMod>urn:oasis:names:tc:dita:rnc:softwareDomain.rnc&lt;var presep=":" name="ditaver"/>&lt;/rncMod>
+        &lt;rngMod>urn:oasis:names:tc:dita:rng:softwareDomain.rng&lt;var presep=":" name="ditaver"/>&lt;/rngMod>
+      &lt;/modulePublicIds>
+    &lt;/moduleMetadata>
+  &lt;/moduleDesc>
   &lt;div>
     &lt;a:documentation>DOMAIN EXTENSION PATTERNS&lt;/a:documentation>
-    ...
-    &lt;define name="sw-d-ph">
-      &lt;choice>
-        &lt;ref name="filepath.element"/>
-        &lt;ref name="msgph.element"/>
-        &lt;ref name="systemoutput.element"/>
-        &lt;ref name="userinput.element"/>
-        <b>&lt;ref name="kbd.element"/></b>
-      &lt;/choice>
+    &lt;define name="hw-d-ph">
+      &lt;ref name="hwcontrol.element"/>
     &lt;/define>
-...
+    &lt;define name="hw-d-keyword">
+        &lt;ref name="partno.element"/>
+    &lt;/define>
+    &lt;define name="ph" combine="choice">
+      &lt;ref name="hw-d-ph"/>
+    &lt;/define>
+    &lt;define name="keyword" combine="choice">
+      &lt;ref name="hw-d-keyword"/>
+    &lt;/define>
+  &lt;/div>
   &lt;div>
     &lt;a:documentation>ELEMENT TYPE NAME PATTERNS&lt;/a:documentation>
-...
-    <b>&lt;define name="kbd">
-      &lt;ref name="kbd.element"/>
-    &lt;/define></b>
-...
-    <b>&lt;div>
-      &lt;a:documentation> LONG NAME: Keyboard &lt;/a:documentation>
-      &lt;define name="kbd.content">
+    &lt;define name="hwcontrol">
+      &lt;ref name="hwcontrol.element"/>
+    &lt;/define>
+    &lt;define name="partno">
+      &lt;ref name="partno.element"/>
+    &lt;/define>
+
+  &lt;/div>
+  &lt;div>
+    &lt;a:documentation>ELEMENT TYPE DECLARATIONS&lt;/a:documentation>
+    &lt;div>
+      &lt;a:documentation> LONG NAME: Hardware Control &lt;/a:documentation>
+      &lt;define name="hwcontrol.content">
         &lt;zeroOrMore>
           &lt;ref name="words.cnt"/>
+          &lt;ref name="partno.element"/>
         &lt;/zeroOrMore>
       &lt;/define>
-      &lt;define name="kbd.attributes">
+      &lt;define name="hwcontrol.attributes">
         &lt;ref name="univ-atts"/>
       &lt;/define>
-      &lt;define name="kbd.element">
-        &lt;element name="kbd" dita:longName="Keyboard">
+      &lt;define name="hwcontrol.element">
+        &lt;element name="hwcontrol" dita:longName="Hardware Control">
           &lt;a:documentation>
-            &lt;![CDATA[The keyboard (&lt;kbd>) element represents the name of a key, button, switch, or other physical control on a device. This element is part of the DITA software domain, a special set of DITA elements designed to document software tasks, concepts and reference information.
-    Category: Software elements
+            &lt;![CDATA[The hwcontrol (&lt;hwcontrol>) element represents the name of a key, button, switch, or other physical control on a device. This element is part of the DITA hardware domain, a special set of DITA elements designed to document hardware tasks, concepts, and reference information.
+    Category: Hardware elements
   ]]&gt;&lt;/a:documentation>
-          &lt;ref name="kbd.attlist"/>
-          &lt;ref name="kbd.content"/>
+          &lt;ref name="hwcontrol.attlist"/>
+          &lt;ref name="hwcontrol.content"/>
         &lt;/element>
       &lt;/define>
-      &lt;define name="kbd.attlist" combine="interleave">
-        &lt;ref name="kbd.attributes"/>
+      &lt;define name="hwcontrol.attlist" combine="interleave">
+        &lt;ref name="hwcontrol.attributes"/>
       &lt;/define>
-    &lt;/div></b>
-...
-  &lt;div>
-    &lt;a:documentation>SPECIALIZATION ATTRIBUTE DECLARATIONS&lt;/a:documentation>
-...
-    <b>&lt;define name="kbd.attlist" combine="interleave">
-      &lt;optional>
-        &lt;attribute name="class" a:defaultValue="+ topic/ph sw-d/kbd "/>
-      &lt;/optional>
-    &lt;/define></b>
 
-</codeblock>--></dd>
+    &lt;/div>
+    &lt;div>
+      &lt;a:documentation> LONG NAME: Part Number &lt;/a:documentation>
+      &lt;define name="partno.content">
+        &lt;zeroOrMore>
+          &lt;choice>
+            &lt;ref name="words.cnt"/>
+          &lt;/choice>
+        &lt;/zeroOrMore>
+      &lt;/define>
+      &lt;define name="partno.attributes">
+        &lt;ref name="display-atts"/>
+        &lt;optional>
+          &lt;attribute name="spectitle"/>
+        &lt;/optional>
+        &lt;ref name="univ-atts"/>
+      &lt;/define>
+      &lt;define name="partno.element">
+        &lt;element name="partno" dita:longName="Part Number">
+          &lt;a:documentation>
+            &lt;![CDATA[The partno element represents a part number. This element is part of the DITA hardware domain, a special set of DITA elements designed to document hardware tasks, concepts, and reference information.
+    Category: Hardware elements
+  ]]&gt;&lt;/a:documentation>
+          &lt;ref name="partno.attlist"/>
+          &lt;ref name="partno.content"/>
+        &lt;/element>
+      &lt;/define>
+      &lt;define name="partno.attlist" combine="interleave">
+        &lt;ref name="partno.attributes"/>
+      &lt;/define>
+
+    &lt;/div>
+  &lt;/div>
+&lt;/grammar>
+</codeblock>
+                  </dd>
                 </dlentry>
         <dlentry>
          <dt>Adding an attribute</dt>
@@ -630,13 +834,15 @@
   </section>
   <section>
    <title>Examples</title>
-      <draft-comment author="Zoe">I will need help coming up with a part number example. Not
-        entirely sure how you would use it.</draft-comment>
+      <draft-comment author="Zoe">Need to work on examples showing @outputclass for
+        type.</draft-comment>
    <codeblock>&lt;step>&lt;cmd>If the command is already running, 
-select the command window and press &lt;<xmlelement>hwcontrol</xmlelement>>CTRL+C&lt;/<xmlelement>hwcontrol</xmlelement>>
+select the command window and press &lt;hwcontrol>CTRL+C&lt;/hwcontrol>
 to end processing.&lt;/cmd>&lt;/step></codeblock>
-   <codeblock>&lt;step>&lt;cmd>After entering the amount you received, press &lt;<xmlelement>hwcontrol</xmlelement>>Amt Tend&lt;/<xmlelement>hwcontrol</xmlelement>>.&lt;/cmd>
+   <codeblock>&lt;step>&lt;cmd>After entering the amount you received, press &lt;hwcontrol>Amt Tend&lt;/hwcontrol>.&lt;/cmd>
 &lt;stepresult>This opens the cash drawer. The display shows the amount of change to give the customer.&lt;/stepresult>&lt;/step></codeblock>
+      <draft-comment author="Zoe">I will need help coming up with a part number example. Waiting for
+        examples from Deb and Dawn</draft-comment>
   </section>
  </refbody>
 </reference><?Pub Caret -3?>
