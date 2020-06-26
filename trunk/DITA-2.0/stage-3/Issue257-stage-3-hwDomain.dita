@@ -1,0 +1,552 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE dita PUBLIC "-//OASIS//DTD DITA Composite//EN" "ditabase.dtd">
+<dita>
+  <topic id="issue-29-stage-three">
+    <title>Stage three: #257 X</title>
+    <shortdesc conref="../stage-2/Issue257-thingToPress.dita#IssueNumber257/shortdesc"/>
+    <body>
+      <section>
+        <title>Champion</title>
+        <sl>
+          <sli>Zoe Lawson, Casenet LLC</sli>
+          <sli>Kristen James Eberlein, Eberlein Consulting LLC (grammar file work)</sli>
+        </sl>
+      </section>
+      <section>
+        <title>Tracking information</title>
+        <simpletable frame="all" relcolwidth="1.0* 1.0* 1.0*">
+          <sthead>
+            <stentry>Event</stentry>
+            <stentry>Date</stentry>
+            <stentry>Links</stentry>
+          </sthead>
+          <strow>
+            <stentry>Stage 1 proposal accepted</stentry>
+            <stentry>18 June 2019</stentry>
+            <stentry><xref href="https://lists.oasis-open.org/archives/dita/201906/msg00068.html"
+                format="html" scope="external">Minutes</xref></stentry>
+          </strow>
+          <strow>
+            <stentry>Stage 2 proposal submitted</stentry>
+            <stentry>22 June 2020</stentry>
+            <stentry/>
+          </strow>
+          <strow>
+            <stentry>Stage 2 proposal discussed</stentry>
+            <stentry>23 June 2020</stentry>
+            <stentry><xref href="https://lists.oasis-open.org/archives/dita/202006/msg00020.html"
+                format="html" scope="external">Minutes</xref></stentry>
+          </strow>
+          <strow>
+            <stentry>Stage 2 proposal approved</stentry>
+            <stentry>30 June 2020</stentry>
+            <stentry/>
+          </strow>
+          <strow>
+            <stentry>Stage 3 proposal submitted to reviewers</stentry>
+            <stentry/>
+            <stentry>Include names of reviewers</stentry>
+          </strow>
+          <strow>
+            <stentry>Stage 3 proposal (this document) submitted to TC</stentry>
+            <stentry/>
+            <stentry/>
+          </strow>
+        </simpletable>
+      </section>
+      <section>
+        <title>Approved technical requirements</title>
+        <sectiondiv conref="../stage-2/Issue257-thingToPress.dita#IssueNumber257/approved-solution"/>
+      </section>
+      <section>
+        <title>Dependencies or interrelated proposals</title>
+        <p>None</p>
+      </section>
+      <section>
+        <title>New grammar files</title>
+        <p>The following files must be created:</p>
+        <ul>
+          <li>(DTD) <filepath>hwDomain.ent</filepath> and <filepath>hwDomain.mod</filepath></li>
+          <li>(RNG) <filepath>hwDomain.rng</filepath></li>
+        </ul>
+        <fig>
+          <title><filepath>hwDomain.ent</filepath></title>
+          <codeblock>&lt;?xml version="1.0" encoding="UTF-8"?>
+&lt;!-- =============================================================  -->
+&lt;!--                     HEADER                                      -->
+&lt;!--  =============================================================  -->
+&lt;!--   MODULE:    DITA Hardware Domain                              -->
+&lt;!--   VERSION:   2.0                                                 -->
+&lt;!--   DATE:      [[[Release date]]]                                       -->
+&lt;!--                                                                 -->
+&lt;!--  =============================================================  -->
+&lt;!--  =============================================================       -->
+&lt;!--                                                               -->
+
+&lt;!-- ============================================================= -->
+&lt;!--                    ELEMENT EXTENSION ENTITY DECLARATIONS      -->
+&lt;!-- ============================================================= -->
+
+&lt;!ENTITY % hw-d-ph
+  "hwcontrol"
+>
+&lt;!ENTITY % hw-d-keyword
+  "partno"
+>
+
+&lt;!-- ============================================================= -->
+&lt;!--                    DOMAIN ENTITY DECLARATION                  -->
+&lt;!-- ============================================================= -->
+
+&lt;!ENTITY hw-d-att
+  "(topic hw-d)"
+>
+
+&lt;!-- ================ End DITA Hardware Domain ==================== --></codeblock>
+        </fig>
+        <fig>
+          <title><filepath>hwDomain.mod</filepath></title>
+          <codeblock>&lt;?xml version="1.0" encoding="UTF-8"?>
+&lt;!-- =============================================================  -->
+&lt;!--                     HEADER                                      -->
+&lt;!--  =============================================================  -->
+&lt;!--   MODULE:    DITA Hardware Domain                              -->
+&lt;!--   VERSION:   2.0                                                 -->
+&lt;!--   DATE:      [[[Release date]]]                                       -->
+&lt;!--                                                                 -->
+&lt;!--  =============================================================  -->
+&lt;!--  =============================================================       -->
+&lt;!--                                                               -->
+
+&lt;!-- ============================================================= -->
+&lt;!--                   ELEMENT NAME ENTITIES                       -->
+&lt;!-- ============================================================= -->
+
+&lt;!ENTITY % hwControl  "hwcontrol"                                    >
+&lt;!ENTITY % partno     "partno"                                       >
+
+&lt;!-- ============================================================= -->
+&lt;!--                    ELEMENT DECLARATIONS                       -->
+&lt;!-- ============================================================= -->
+
+&lt;!--                    LONG NAME:  Hardware control               -->
+&lt;!ENTITY % hwcontrol.content
+                       "(%ph.cnt;)*"
+>
+&lt;!ENTITY % hwcontrol.attributes
+              "keyref
+                          CDATA
+                                    #IMPLIED
+               %univ-atts;"
+>
+&lt;!ELEMENT  hwcontrol %hwcontrol.content;>
+&lt;!ATTLIST  hwcontrol %hwcontrol.attributes;>
+
+
+&lt;!--                    LONG NAME: Part number                      -->
+&lt;!ENTITY % partno.content
+                       "(#PCDATA |
+                         %draft-comment; |
+                         %required-cleanup; |
+                         %text; |
+                         %tm;)*"
+>
+&lt;!ENTITY % partno.attributes
+              "keyref
+                          CDATA
+                                    #IMPLIED
+               %univ-atts;"
+>
+&lt;!ELEMENT  partno %partno.content;>
+&lt;!ATTLIST  partno %partno.attributes;>
+
+&lt;!-- ============================================================= -->
+&lt;!--             SPECIALIZATION ATTRIBUTE DECLARATIONS             -->
+&lt;!-- ============================================================= -->
+  
+&lt;!ATTLIST  hwcontrol   class CDATA "+ topic/ph hw-d/hwcontrol ">
+&lt;!ATTLIST  partno      class CDATA "+ topic/keyword hw-d/partno ">
+
+&lt;!-- ================== End of DITA Hardware Domain ============== -->
+ </codeblock>
+        </fig>
+        <fig>
+          <title><filepath>hwDomain.rng</filepath></title>
+          <codeblock>&lt;?xml version="1.0" encoding="UTF-8"?>
+&lt;?xml-model href="urn:oasis:names:tc:dita:rng:vocabularyModuleDesc.rng"
+                         schematypens="http://relaxng.org/ns/structure/1.0"?>
+&lt;grammar xmlns:a="http://relaxng.org/ns/compatibility/annotations/1.0"
+  xmlns:dita="http://dita.oasis-open.org/architecture/2005/"
+  xmlns="http://relaxng.org/ns/structure/1.0">
+  &lt;moduleDesc xmlns="http://dita.oasis-open.org/architecture/2005/">
+    &lt;moduleTitle>DITA Hardware Domain&lt;/moduleTitle>
+    &lt;headerComment xml:space="preserve">&lt;![CDATA[
+============================================================= 
+                    HEADER                                     
+ ============================================================= 
+  MODULE:    DITA Hardware Domain                             
+  VERSION:   2.0                                                
+  DATE:      [[[Release date]]]                                      
+                                                               
+ ============================================================= 
+
+ =============================================================      
+ ]]&gt;&lt;/headerComment>
+    &lt;moduleMetadata>
+      &lt;moduleType>elementdomain&lt;/moduleType>
+      &lt;moduleShortName>hw-d&lt;/moduleShortName>
+      &lt;modulePublicIds>
+        &lt;dtdMod>-//OASIS//ELEMENTS DITA&lt;var presep=" " name="ditaver"/> Hardware Domain//EN&lt;/dtdMod>
+        &lt;dtdEnt>-//OASIS//ENTITIES DITA&lt;var presep=" " name="ditaver"/> Hardware Domain//EN&lt;/dtdEnt>
+        &lt;rngMod>urn:oasis:names:tc:dita:rng:hwDomain.rng&lt;var presep=":" name="ditaver"/>&lt;/rngMod>
+      &lt;/modulePublicIds>
+      &lt;domainsContribution>(topic hw-d)&lt;/domainsContribution>
+    &lt;/moduleMetadata>
+  &lt;/moduleDesc>
+  &lt;div>
+    &lt;a:documentation>DOMAIN EXTENSION PATTERNS&lt;/a:documentation>
+    &lt;define name="hw-d-ph">
+      &lt;ref name="hwcontrol.element"/>
+    &lt;/define>
+    &lt;define name="ph" combine="choice">
+      &lt;ref name="hw-d-ph"/>
+    &lt;/define>
+    &lt;define name="hw-d-keyword">
+      &lt;ref name="partno.element"/>
+    &lt;/define>
+    &lt;define name="keyword" combine="choice">
+      &lt;ref name="hw-d-keyword"/>
+    &lt;/define>
+  &lt;/div>
+  &lt;div>
+    &lt;a:documentation> LONG NAME: Hardware control &lt;/a:documentation>
+    &lt;define name="hwcontrol.content">
+      &lt;zeroOrMore>
+        &lt;choice>
+          &lt;ref name="ph.cnt"/>
+        &lt;/choice>
+      &lt;/zeroOrMore>
+    &lt;/define>
+    &lt;define name="hwcontrol.attributes">
+      &lt;optional>
+        &lt;attribute name="keyref"/>
+      &lt;/optional>
+      &lt;ref name="univ-atts"/>
+    &lt;/define>
+    &lt;define name="hwcontrol.element">
+      &lt;element name="hwcontrol" dita:longName="Hardware Control" dita:since="2.0">
+        &lt;a:documentation>The hwcontrol (&amp;lt;hwcontrol&amp;gt;) element is used to ... &lt;/a:documentation>
+        &lt;ref name="hwcontrol.attlist"/>
+        &lt;ref name="hwcontrol.content"/>
+      &lt;/element>
+    &lt;/define>
+    &lt;define name="hwcontrol.attlist" combine="interleave">
+      &lt;ref name="hwcontrol.attributes"/>
+    &lt;/define>
+  &lt;/div>
+
+  &lt;div>
+    &lt;a:documentation>LONG NAME: Part number&lt;/a:documentation>
+    &lt;define name="partno.content">
+      &lt;zeroOrMore>
+        &lt;choice>
+          &lt;text/>
+          &lt;ref name="draft-comment"/>
+          &lt;ref name="required-cleanup"/>
+          &lt;ref name="text"/>
+          &lt;ref name="tm"/>
+        &lt;/choice>
+      &lt;/zeroOrMore>
+    &lt;/define>
+    &lt;define name="partno.attributes">
+      &lt;optional>
+        &lt;attribute name="keyref"/>
+      &lt;/optional>
+      &lt;ref name="univ-atts"/>
+    &lt;/define>
+    &lt;define name="partno.element">
+      &lt;element name="partno" dita:longName="Part number">
+        &lt;a:documentation>The &amp;lt;partno> element ... &lt;/a:documentation>
+        &lt;ref name="partno.attlist"/>
+        &lt;ref name="partno.content"/>
+      &lt;/element>
+    &lt;/define>
+    &lt;define name="partno.attlist" combine="interleave">
+      &lt;ref name="partno.attributes"/>
+    &lt;/define>
+  &lt;/div>
+
+  &lt;div>
+    &lt;a:documentation>DOMAIN EXTENSION PATTERNS&lt;/a:documentation>
+    &lt;define name="hw-d-ph" combine="choice">
+      &lt;choice>
+        &lt;ref name="hwcontrol.element"/>
+      &lt;/choice>
+    &lt;/define>
+    &lt;define name="ph" combine="choice">
+      &lt;ref name="hw-d-ph"/>
+    &lt;/define>
+    &lt;define name="hw-d-keyword" combine="choice">
+      &lt;choice>
+        &lt;ref name="partno.element"/>
+      &lt;/choice>
+    &lt;/define>
+    &lt;define name="keyword" combine="choice">
+      &lt;ref name="hw-d-keyword"/>
+    &lt;/define>
+  &lt;/div>
+  &lt;div>
+    &lt;a:documentation> Specialization attributes. Global attributes and class defaults &lt;/a:documentation>
+    &lt;define name="hwcontrol.attlist" combine="interleave">
+      &lt;optional>
+        &lt;attribute name="class" a:defaultValue="+ topic/ph hw-d/hwcontrol "/>
+      &lt;/optional>
+    &lt;/define>
+    &lt;define name="partno.attlist" combine="interleave">
+      &lt;optional>
+        &lt;attribute name="class" a:defaultValue="+ topic/keyword hw-d/partno "/>
+      &lt;/optional>
+    &lt;/define>
+  &lt;/div>
+
+&lt;/grammar></codeblock>
+        </fig>
+      </section>
+      <section>
+        <title>Modified grammar files</title>
+        <p>The following document-type shells must be modified:</p>
+        <dl>
+          <dlentry>
+            <dt>DTD</dt>
+            <dd>
+              <ul>
+                <li><filepath>bookmap.dtd</filepath></li>
+                <li><filepath>concept.dtd</filepath></li>
+                <li><filepath>ditabase.dtd</filepath></li>
+                <li><filepath>generalTask.dtd</filepath></li>
+                <li><filepath>glossentry.dtd</filepath></li>
+                <li><filepath>glossgroup.dtd</filepath></li>
+                <li><filepath>map.dtd</filepath></li>
+                <li><filepath>reference.dtd</filepath></li>
+                <li><filepath>task.dtd</filepath></li>
+                <li><filepath>topic.dtd</filepath></li>
+                <li><filepath>troubleshooting.dtd</filepath></li>
+              </ul>
+            </dd>
+          </dlentry>
+          <dlentry>
+            <dt>RNG</dt>
+            <dd>
+              <ul>
+                <li><filepath>bookmap.rng</filepath></li>
+                <li><filepath>concept.rng</filepath></li>
+                <li><filepath>ditabase.rng</filepath></li>
+                <li><filepath>generalTask.rng</filepath></li>
+                <li><filepath>glossentry.rng</filepath></li>
+                <li><filepath>glossgroup.rng</filepath></li>
+                <li><filepath>map.rng</filepath></li>
+                <li><filepath>reference.rng</filepath></li>
+                <li><filepath>task.rng</filepath></li>
+                <li><filepath>topic.rng</filepath></li>
+                <li><filepath>troubleshooting.rng</filepath></li>
+              </ul>
+            </dd>
+          </dlentry>
+        </dl>
+        <p>In the content below, the following conventions are used:</p>
+        <ul>
+          <li>Bold is used to indicate code to be added, for example, <b>addition</b>.</li>
+          <li>Ellipses (…) indicate where code is snipped for brevity.</li>
+        </ul>
+        <fig>
+          <title>Changes to DTD-based document-type shells</title>
+          <codeblock>
+...
+&lt;!-- ============================================================= -->
+&lt;!--             DOMAIN ENTITY DECLARATIONS                        -->
+&lt;!-- ============================================================= -->
+...
+<b>&lt;!ENTITY % hw-d-dec
+  PUBLIC "-//OASIS//ENTITIES DITA 2.0 Hardware Domain//EN"
+         "hwDomain.ent"
+>%hw-d-dec;</b>
+...
+&lt;!-- ============================================================= -->
+&lt;!--                    DOMAIN EXTENSIONS                          -->
+&lt;!-- ============================================================= -->
+...
+&lt;!ENTITY % ph           "ph |
+                         %hi-d-ph; |
+                         <b>%hw-d-ph; |</b>
+                         %pr-d-ph; |
+                         %sw-d-ph; |
+                         %ui-d-ph; |
+                         %equation-d-ph;
+                        ">
+...
+&lt;!ENTITY % keyword      "keyword |
+                         <b>%hw-d-keyword; |</b>                         
+                         %markup-d-keyword; |
+                         %pr-d-keyword; |
+                         %sw-d-keyword; |
+                         %ui-d-keyword; |
+                         %xml-d-keyword;
+                        ">
+...
+&lt;!-- ============================================================= -->
+&lt;!--                    DOMAINS ATTRIBUTE OVERRIDE                 -->
+&lt;!-- ============================================================= -->
+
+&lt;!ENTITY included-domains
+                          "&amp;concept-att;
+                           &amp;abbrev-d-att;
+                           &amp;audienceAtt-d-att;
+                           &amp;deliveryTargetAtt-d-att;
+                           &amp;otherpropsAtt-d-att;
+                           &amp;platformAtt-d-att;
+                           &amp;productAtt-d-att;
+                           &amp;equation-d-att;
+                           &amp;hazard-d-att;
+                           &amp;hi-d-att;
+                           <b>&amp;hw-d-att;</b>
+                           &amp;markup-d-att;
+                           &amp;mathml-d-att;
+                           &amp;pr-d-att;
+                           &amp;relmgmt-d-att;
+                           &amp;sw-d-att;
+                           &amp;svg-d-att;
+                           &amp;ui-d-att;
+                           &amp;ut-d-att;
+                           &amp;xml-d-att;
+  "
+>
+...
+&lt;!-- ============================================================= -->
+&lt;!--                    DOMAIN ELEMENT INTEGRATION                 -->
+&lt;!-- ============================================================= -->
+
+...
+<b>&lt;!ENTITY % hw-d-def
+  PUBLIC "-//OASIS//ELEMENTS DITA 2.0 Hardware Domain//EN"
+         "hwDomain.mod"
+>%hw-d-def;</b>
+...</codeblock>
+        </fig>
+        <fig>
+          <title>Changes to RNG-based document-type shells</title>
+          <codeblock>...
+  &lt;div>
+    &lt;a:documentation>DOMAINS ATTRIBUTE&lt;/a:documentation>
+    &lt;define name="domains-att" combine="interleave">
+      &lt;optional>
+        &lt;attribute name="domains"
+          a:defaultValue="(topic abbrev-d)
+                         (topic concept)
+                         (topic equation-d)
+                         (topic hazard-d)
+                         (topic hi-d)
+                         <b>(topic hw-d)</b>
+...
+  &lt;div>
+    &lt;a:documentation>MODULE INCLUSIONS&lt;/a:documentation>
+    ...
+    <b>&lt;include href="hwDomain.rng"/></b>
+    ...</codeblock>
+        </fig>
+      </section>
+      <section>
+        <title>Modified catalog files</title>
+        <p>The catalog files must be modified.</p>
+        <p>In the content below, the following conventions are used:</p>
+        <ul>
+          <li>Bold is used to indicate code to be added, for example, <b>addition</b>.</li>
+          <li>Ellipses (…) indicate where code is snipped for brevity.</li>
+        </ul>
+        <fig>
+          <title><filepath>dtd/technicalContent/catalog.xml</filepath></title>
+          <codeblock>...
+   <b>&lt;public publicId="-//OASIS//ELEMENTS DITA 2.0 Hardware Domain//EN"
+           uri="dtd/hwDomain.mod"/>
+   &lt;public publicId="-//OASIS//ELEMENTS DITA 2.x Hardware Domain//EN"
+           uri="dtd/hwDomain.mod"/>
+   &lt;public publicId="-//OASIS//ENTITIES DITA 2.0 Hardware Domain//EN"
+           uri="dtd/hwDomain.ent"/>
+   &lt;public publicId="-//OASIS//ENTITIES DITA 2.x Hardware Domain//EN"
+           uri="dtd/hwDomain.ent"/></b>
+...</codeblock>
+        </fig>
+        <fig>
+          <title><filepath>rng/technicalContent/catalog.xml</filepath></title>
+          <codeblock>&lt;?xml version="1.0" encoding="UTF-8"?>
+&lt;catalog xmlns="urn:oasis:names:tc:entity:xmlns:xml:catalog">
+&lt;!--DITA Technical Communications modules-->
+   &lt;group>&lt;!-- System ID (URL) catalog entries -->
+      ...     
+      <b>&lt;system systemId="urn:oasis:names:tc:dita:rng:hwDomain.rng:2.0"
+              uri="rng/hwDomain.rng"/>
+      &lt;system systemId="urn:oasis:names:tc:dita:rng:hwDomainDomain.rng:2.x"
+              uri="rng/hwDomain.rng"/></b>
+...
+&lt;group>&lt;!-- Public ID (URN) catalog entries -->
+...
+      <b>&lt;uri name="urn:oasis:names:tc:dita:rng:hwDomain.rng:2.0"
+           uri="rng/hwDomain.rng"/>
+      &lt;uri name="urn:oasis:names:tc:dita:rng:hwDomain.rng:2.x"
+           uri="rng/hwDomain.rng"/></b></codeblock>
+        </fig>
+      </section>
+      <section>
+        <title>Modified terminology</title>
+        <p>None</p>
+      </section>
+      <section>
+        <title>Modified specification documentation</title>
+        <p>Provide a listing of new or modified topics. For existing topics, provide the location of
+          the DITA 1.3 topic; for new topics, suggest where you think the topic should be located in
+          the TOC.</p>
+        <p>List the exact language suggested for the topics. For existing topics, you can use a
+          table to compare the DITA 1.3 text and the proposed text for DITA 2.0. For new topics, use
+          the templates nested within this topic. </p>
+      </section>
+      <section>
+        <title>Migration plans for backwards incompatibilities</title>
+        <p>If the stage 2 proposal includes any backwards incompatible changes, describe how those
+          will be addressed, or describe the tools that can automate this change.</p>
+      </section>
+    </body>
+    <concept id="concept_aqh_5zt_3h">
+      <title>New architectural topic (not specifically for a new element)</title>
+      <shortdesc/>
+      <conbody/>
+    </concept>
+    <reference id="element-name" xml:lang="en-us">
+      <title>Element reference topic: <xmlelement>element-name</xmlelement></title>
+      <shortdesc/>
+      <prolog>
+        <metadata>
+          <keywords/>
+        </metadata>
+      </prolog>
+      <refbody>
+        <section id="usage-information">
+          <title>Usage information</title>
+        </section>
+        <section id="rendering-expectations">
+          <title>Rendering expectations</title>
+        </section>
+        <section id="processing-expectations">
+          <title>Processing expectations</title>
+        </section>
+        <section id="specialization-hierarchy">
+          <title>Specialization hierarchy</title>
+        </section>
+        <section id="attributes">
+          <title>Attributes</title>
+        </section>
+        <example id="example" otherprops="examples">
+          <title>Example</title>
+        </example>
+      </refbody>
+    </reference>
+  </topic>
+</dita>
