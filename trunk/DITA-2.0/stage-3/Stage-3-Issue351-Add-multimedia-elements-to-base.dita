@@ -1,0 +1,1098 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE dita PUBLIC "-//OASIS//DTD DITA Composite//EN" "ditabase.dtd">
+<dita>
+  <topic id="issue-29-stage-three">
+    <title>Stage three: #351 Add multimedia elements to base</title>
+    <shortdesc>Add multimedia elements to base.</shortdesc>
+    <body>
+      <section>
+        <title>Champion</title>
+        <p>Kristen James Eberlein, Eberlein Consulting LLC</p>
+      </section>
+      <section>
+        <title>Tracking information</title>
+        <simpletable frame="all" relcolwidth="1.0* 1.0* 1.0*">
+          <sthead>
+            <stentry>Event</stentry>
+            <stentry>Date</stentry>
+            <stentry>Links</stentry>
+          </sthead>
+          <strow>
+            <stentry>Stage 1 proposal accepted</stentry>
+            <stentry/>
+            <stentry/>
+          </strow>
+          <strow>
+            <stentry>Stage 2 proposal submitted</stentry>
+            <stentry/>
+            <stentry/>
+          </strow>
+          <strow>
+            <stentry>Stage 2 proposal discussed</stentry>
+            <stentry/>
+            <stentry/>
+          </strow>
+          <strow>
+            <stentry>Stage 2 proposal approved</stentry>
+            <stentry/>
+            <stentry/>
+          </strow>
+          <strow>
+            <stentry>Stage 3 proposal submitted to reviewers</stentry>
+            <stentry/>
+            <stentry/>
+          </strow>
+          <strow>
+            <stentry>Stage 3 proposal (this document) submitted to TC</stentry>
+            <stentry/>
+            <stentry/>
+          </strow>
+        </simpletable>
+      </section>
+      <section>
+        <title>Approved technical requirements</title>
+        <sectiondiv
+          conref="../stage-2/Stage-2-351-add-multimedia-elements-to-base.dita#Issue351/solution"/>
+      </section>
+      <section>
+        <title>Dependencies or interrelated proposals</title>
+        <p>None</p>
+      </section>
+      <section>
+        <title>Modified grammar files</title>
+        <p>The following files must be modified:</p>
+        <ul>
+          <li>(DITD) <filepath>commonElements.mod</filepath></li>
+          <li>(RNG) <filepath>commonElements.rng</filepath></li>
+        </ul>
+        <p>In the content below, the following conventions are used:</p>
+        <ul>
+          <li>Bold is used to indicate code to be added, for example, <b>addition</b>.</li>
+          <li>Line-through and red text is used to indicate code to be removed, for example,
+              <line-through>removal</line-through>.</li>
+          <li>Ellipses (…) indicate where code is snipped for brevity.</li>
+        </ul>
+      </section>
+      <fig>
+        <title>Changes to <filepath>commonElements.mod</filepath></title>
+        <codeblock>...
+&lt;!-- ============================================================= -->
+&lt;!--                   ELEMENT NAME ENTITIES                       -->
+&lt;!-- ============================================================= -->
+...
+&lt;!ENTITY % audio           "audio"                                   >
+&lt;!ENTITY % video           "video"                                   >
+&lt;!ENTITY % media-source    "media-source"                            >
+&lt;!ENTITY % media-track     "media-track"                             >
+...
+&lt;!-- ============================================================= -->
+&lt;!--                    ELEMENT DECLARATIONS                       -->
+&lt;!-- ============================================================= -->
+...
+&lt;!--                    LONG NAME: Audio                           -->
+&lt;!ENTITY % audio.content
+                       "((%desc;)?,
+                         (%longdescref;)?,
+                         (%fallback;)?,
+                         (%media-source;)*,
+                         (%media-track;)*,
+                         (%foreign.unknown.incl;)*)"
+>
+&lt;!ENTITY % audio.attributes
+              "autoplay
+                          (true |
+                           false |
+                           -dita-use-conref-target)
+                                    'true'
+               controls
+                          (true |
+                           false |
+                           -dita-use-conref-target)
+                                    'true'
+               loop
+                          (true |
+                           false |
+                           -dita-use-conref-target)
+                                    'true'
+               muted
+                          (true |
+                           false |
+                           -dita-use-conref-target)
+                                    'true'
+               href
+                          CDATA
+                                    #IMPLIED
+               keyref
+                          CDATA
+                                    #IMPLIED
+               
+               type
+                          CDATA
+                                    #IMPLIED
+               tabindex
+                          NMTOKEN
+                                    #IMPLIED
+               %univ-atts;"
+>
+&lt;!ELEMENT  audio %audio.content;>
+&lt;!ATTLIST  audio %audio.attributes;>
+
+&lt;!--                    LONG NAME: Video                            -->
+&lt;!ENTITY % video.content
+                       "((%desc;)?,
+                         (%longdescref;)?,
+                         (%fallback;)?,
+                         (%media-source;)*,
+                         (%media-track;)*,
+                         (%foreign.unknown.incl;)*)"
+>
+&lt;!ENTITY % video.attributes
+              "autoplay
+                          (true |
+                           false |
+                           -dita-use-conref-target)
+                                    'true'
+               controls
+                          (true |
+                           false |
+                           -dita-use-conref-target)
+                                    'true'
+               loop
+                          (true |
+                           false |
+                           -dita-use-conref-target)
+                                    'true'
+               muted
+                          (true |
+                           false |
+                           -dita-use-conref-target)
+                                    'true'
+               poster
+                          CDATA
+                                    #IMPLIED
+               href
+                          CDATA
+                                    #IMPLIED
+               keyref
+                          CDATA
+                                    #IMPLIED
+               
+               type
+                          CDATA
+                                    #IMPLIED
+               tabindex
+                          NMTOKEN
+                                    #IMPLIED
+               %univ-atts;"
+>
+&lt;!ELEMENT  video %video.content;>
+&lt;!ATTLIST  video %video.attributes;>
+
+
+&lt;!--                    LONG NAME: Media source                -->
+&lt;!ENTITY % media-source.content
+                       "EMPTY"
+>
+&lt;!ENTITY % media-source.attributes
+              "href
+                          CDATA
+                                    #IMPLIED
+               keyref
+                          CDATA
+                                    #IMPLIED
+               type
+                          CDATA
+                                    #IMPLIED
+               %univ-atts;"
+>
+&lt;!ELEMENT  media-source %media-source.content;>
+&lt;!ATTLIST  media-source %media-source.attributes;>
+
+&lt;!--                    LONG NAME: Media track                -->
+&lt;!ENTITY % media-track.content
+                       "EMPTY"
+>
+&lt;!ENTITY % media-track.attributes
+              "%univ-atts;
+               href
+                          CDATA
+                                    #IMPLIED
+               keyref
+                          CDATA
+                                    #IMPLIED
+               type
+                          (subtitles |
+                           captions |
+                           descriptions |
+                           chapters |
+                           metadata |
+                           -dita-use-conref-target)
+                                    #IMPLIED
+               %univ-atts;"
+>
+&lt;!ELEMENT  media-track %media-track.content;>
+&lt;!ATTLIST  media-track %media-track.attributes;>
+...
+&lt;!-- ============================================================= -->
+&lt;!--             SPECIALIZATION ATTRIBUTE DECLARATIONS             -->
+&lt;!-- ============================================================= -->
+...  
+&lt;!ATTLIST  audio          class CDATA "- topic/audio ">
+&lt;!ATTLIST  video          class CDATA "- topic/video ">
+&lt;!ATTLIST  media-source   class CDATA "- topic/media-source ">
+&lt;!ATTLIST  media-track    class CDATA "+- topic/media-track ">
+...</codeblock>
+      </fig>
+      <fig>
+        <title>Changes to <filepath>commonElements.rng</filepath></title>
+        <codeblock>...
+  &lt;div>
+    &lt;a:documentation>ELEMENT TYPE NAME PATTERNS&lt;/a:documentation>
+    ...
+    <b>&lt;define name="audio">
+      &lt;ref name="audio.element"/>
+    &lt;/define>
+    &lt;define name="video">
+      &lt;ref name="video.element"/>
+    &lt;/define>  
+    &lt;define name="media-source">
+      &lt;ref name="media-source.element"/>
+    &lt;/define>
+    &lt;define name="media-track">
+      &lt;ref name="media-track.element"/>
+    &lt;/define></b>
+    ...
+  &lt;/div>
+  &lt;div>
+    ...
+    <b>&lt;a:documentation xml:space="preserve"> LONG NAME: Audio&lt;/a:documentation>
+    &lt;define name="audio.content">
+      &lt;optional>
+        &lt;ref name="desc"/>
+      &lt;/optional>
+      &lt;optional>
+        &lt;ref name="longdescref"/>
+      &lt;/optional>
+      &lt;optional>
+        &lt;ref name="fallback"/>
+      &lt;/optional>
+      &lt;zeroOrMore>
+        &lt;ref name="media-source"/>
+      &lt;/zeroOrMore>
+      &lt;zeroOrMore>
+        &lt;ref name="media-track"/>
+      &lt;/zeroOrMore>
+      &lt;zeroOrMore>
+        &lt;ref name="foreign.unknown.incl"/>
+      &lt;/zeroOrMore>
+    &lt;/define>
+    &lt;define name="audio.attributes">
+      &lt;optional>
+        &lt;attribute name="autoplay" a:defaultValue="true">
+          &lt;choice>
+            &lt;value>true&lt;/value>
+            &lt;value>false&lt;/value>
+            &lt;value>-dita-use-conref-target&lt;/value>
+          &lt;/choice>
+        &lt;/attribute>
+      &lt;/optional>
+            &lt;optional>
+        &lt;attribute name="controls" a:defaultValue="true">
+          &lt;choice>
+            &lt;value>true&lt;/value>
+            &lt;value>false&lt;/value>
+            &lt;value>-dita-use-conref-target&lt;/value>
+          &lt;/choice>
+        &lt;/attribute>
+      &lt;/optional>
+            &lt;optional>
+        &lt;attribute name="loop" a:defaultValue="true">
+          &lt;choice>
+            &lt;value>true&lt;/value>
+            &lt;value>false&lt;/value>
+            &lt;value>-dita-use-conref-target&lt;/value>
+          &lt;/choice>
+        &lt;/attribute>
+      &lt;/optional>
+      &lt;optional>
+        &lt;attribute name="muted" a:defaultValue="true">
+          &lt;choice>
+            &lt;value>true&lt;/value>
+            &lt;value>false&lt;/value>
+            &lt;value>-dita-use-conref-target&lt;/value>
+          &lt;/choice>
+        &lt;/attribute>
+      &lt;/optional>
+      &lt;optional>
+        &lt;attribute name="href"/>
+      &lt;/optional>
+      &lt;optional>
+        &lt;attribute name="keyref"/>
+      &lt;/optional>
+      &lt;optional>
+        &lt;attribute name="type"/>
+      &lt;/optional>
+      &lt;optional>
+        &lt;attribute name="tabindex">
+          &lt;data type="NMTOKEN"/>
+        &lt;/attribute>
+      &lt;/optional>
+      &lt;ref name="univ-atts"/>
+    &lt;/define>
+    &lt;define name="audio.element">
+      &lt;element name="audio" dita:longName="Audio">
+        &lt;a:documentation>DITA's &amp;lt;audio> element corresponds to the HTML &amp;lt;audio> element.
+          Category: Body elements&lt;/a:documentation>
+        &lt;ref name="audio.attlist"/>
+        &lt;ref name="audio.content"/>
+      &lt;/element>
+    &lt;/define>
+    &lt;define name="audio.attlist" combine="interleave">
+      &lt;ref name="audio.attributes"/>
+    &lt;/define>
+  &lt;/div>
+  &lt;div>
+    &lt;a:documentation xml:space="preserve"> LONG NAME: Video&lt;/a:documentation>
+    &lt;define name="video.content">
+      &lt;optional>
+        &lt;ref name="desc"/>
+      &lt;/optional>
+      &lt;optional>
+        &lt;ref name="longdescref"/>
+      &lt;/optional>
+      &lt;optional>
+        &lt;ref name="fallback"/>
+      &lt;/optional>
+      &lt;zeroOrMore>
+        &lt;ref name="media-source"/>
+      &lt;/zeroOrMore>
+      &lt;zeroOrMore>
+        &lt;ref name="media-track"/>
+      &lt;/zeroOrMore>
+      &lt;zeroOrMore>
+        &lt;ref name="foreign.unknown.incl"/>
+      &lt;/zeroOrMore>
+    &lt;/define>
+    &lt;define name="video.attributes">
+      &lt;optional>
+        &lt;attribute name="autoplay" a:defaultValue="true">
+          &lt;choice>
+            &lt;value>true&lt;/value>
+            &lt;value>false&lt;/value>
+            &lt;value>-dita-use-conref-target&lt;/value>
+          &lt;/choice>
+        &lt;/attribute>
+      &lt;/optional>
+            &lt;optional>
+        &lt;attribute name="controls" a:defaultValue="true">
+          &lt;choice>
+            &lt;value>true&lt;/value>
+            &lt;value>false&lt;/value>
+            &lt;value>-dita-use-conref-target&lt;/value>
+          &lt;/choice>
+        &lt;/attribute>
+      &lt;/optional>
+            &lt;optional>
+        &lt;attribute name="loop" a:defaultValue="true">
+          &lt;choice>
+            &lt;value>true&lt;/value>
+            &lt;value>false&lt;/value>
+            &lt;value>-dita-use-conref-target&lt;/value>
+          &lt;/choice>
+        &lt;/attribute>
+      &lt;/optional>
+      &lt;optional>
+        &lt;attribute name="muted" a:defaultValue="true">
+          &lt;choice>
+            &lt;value>true&lt;/value>
+            &lt;value>false&lt;/value>
+            &lt;value>-dita-use-conref-target&lt;/value>
+          &lt;/choice>
+        &lt;/attribute>
+      &lt;/optional>
+      &lt;optional>
+        &lt;attribute name="poster"/>
+      &lt;/optional>
+      &lt;optional>
+        &lt;attribute name="href"/>
+      &lt;/optional>
+      &lt;optional>
+        &lt;attribute name="keyref"/>
+      &lt;/optional>
+      &lt;optional>
+        &lt;attribute name="type"/>
+      &lt;/optional>
+      &lt;optional>
+        &lt;attribute name="height">
+          &lt;data type="NMTOKEN"/>
+        &lt;/attribute>
+      &lt;/optional>
+      &lt;optional>
+        &lt;attribute name="width">
+          &lt;data type="NMTOKEN"/>
+        &lt;/attribute>
+      &lt;/optional>
+      &lt;optional>
+        &lt;attribute name="tabindex">
+          &lt;data type="NMTOKEN"/>
+        &lt;/attribute>
+      &lt;/optional>
+      &lt;ref name="univ-atts"/>
+    &lt;/define>
+    &lt;define name="video.element">
+      &lt;element name="video" dita:longName="Video">
+        &lt;a:documentation>DITA's &amp;lt;video> element corresponds to the HTML &amp;lt;video> element.
+          Category: Body elements&lt;/a:documentation>
+        &lt;ref name="video.attlist"/>
+        &lt;ref name="video.content"/>
+      &lt;/element>
+    &lt;/define>
+    &lt;define name="video.attlist" combine="interleave">
+      &lt;ref name="video.attributes"/>
+    &lt;/define>
+  &lt;/div>
+  
+  &lt;div>
+    &lt;a:documentation xml:space="preserve"> LONG NAME: Media source &lt;/a:documentation>
+    &lt;define name="media-source.content">
+      &lt;empty/>
+    &lt;/define>
+    &lt;define name="media-source.attributes">
+      &lt;optional>
+        &lt;attribute name="href"/>
+      &lt;/optional>
+      &lt;optional>
+        &lt;attribute name="keyref"/>
+      &lt;/optional>
+        &lt;attribute name="type"/>
+      &lt;ref name="univ-atts"/>
+    &lt;/define>
+    &lt;define name="media-source.element">
+      &lt;element name="media-source" dita:longName="Audio">
+        &lt;a:documentation>DITA's &amp;lt;media-source> element corresponds to the HTML &amp;lt;source> element within &amp;lt;video> and &amp;lt;audio> elements.&lt;/a:documentation>
+        &lt;ref name="media-source.attlist"/>
+        &lt;ref name="media-source.content"/>
+      &lt;/element>
+    &lt;/define>
+    &lt;define name="media-source.attlist" combine="interleave">
+      &lt;ref name="media-source.attributes"/>
+    &lt;/define>
+  &lt;/div>
+  
+  &lt;div>
+    &lt;a:documentation xml:space="preserve"> LONG NAME: Media track &lt;/a:documentation>
+    &lt;define name="media-track.content">
+      &lt;empty/>
+    &lt;/define>
+    &lt;define name="media-track.attributes">
+      &lt;optional>
+        &lt;attribute name="href"/>
+      &lt;/optional>
+      &lt;optional>
+        &lt;attribute name="keyref"/>
+      &lt;/optional>
+      &lt;optional>
+        &lt;attribute name="type">
+          &lt;choice>
+            &lt;value>subtitles&lt;/value>
+            &lt;value>captions&lt;/value>
+            &lt;value>descriptions&lt;/value>
+            &lt;value>chapters&lt;/value>
+            &lt;value>metadata&lt;/value>
+            &lt;value>-dita-use-conref-target&lt;/value>
+          &lt;/choice>
+        &lt;/attribute>
+      &lt;/optional>
+      &lt;ref name="univ-atts"/>
+    &lt;/define>
+    &lt;define name="media-track.element">
+      &lt;element name="media-track" dita:longName="Audio object reference">
+        &lt;a:documentation>DITA's &amp;lt;media-track> element corresponds to the HTML &amp;lt;track> element within &amp;lt;video> and &amp;lt;audio> elements.&lt;/a:documentation>
+        &lt;ref name="media-track.attlist"/>
+        &lt;ref name="media-track.content"/>
+      &lt;/element>
+    &lt;/define>
+    &lt;define name="media-track.attlist" combine="interleave">
+      &lt;ref name="media-track.attributes"/>
+    &lt;/define></b>
+    ...
+  &lt;/div>
+  &lt;div>
+    &lt;a:documentation> Specialization attributes. Global attributes and class defaults &lt;/a:documentation>
+    ...
+    <b>&lt;define name="audio.attlist" combine="interleave">
+      &lt;optional>
+        &lt;attribute name="class"
+          a:defaultValue="- topic/audio "/>
+      &lt;/optional>
+    &lt;/define>
+    &lt;define name="video.attlist" combine="interleave">
+      &lt;optional>
+        &lt;attribute name="class"
+          a:defaultValue="- topic/video "/>
+      &lt;/optional>
+    &lt;/define>
+    &lt;define name="media-source.attlist" combine="interleave">
+      &lt;optional>
+        &lt;attribute name="class"
+          a:defaultValue="- topic/media-source "/>
+      &lt;/optional>
+    &lt;/define>
+    &lt;define name="media-track.attlist" combine="interleave">
+      &lt;optional>
+        &lt;attribute name="class"
+          a:defaultValue="- topic/media-track "/>
+      &lt;/optional>
+    &lt;/define></b>
+    ...
+  &lt;/div>
+&lt;/grammar></codeblock>
+      </fig>
+      <section>
+        <title>Modified terminology</title>
+        <p>None</p>
+        <!--<p>List any new or modified terms that are or should be part of the terminology topic: <xref href="http://docs.oasis-open.org/dita/dita/v1.3/errata01/os/complete/part1-base/archSpec/base/dita-terminology.html" format="html" scope="external"/>.</p><p>The exact definitions should be part of the following section.</p>-->
+      </section>
+      <section>
+        <title>Modified specification documentation</title>
+        <p>The following element-reference topics will be added to the specification:</p>
+        <ul>
+          <li><xref href="#audio" format="dita"/></li>
+          <li><xref href="#media-source" format="dita"/></li>
+          <li><xref href="#media-track" format="dita"/></li>
+          <li><xref href="#video" format="dita"/></li>
+        </ul>
+        <p>The following topic will need to be modified: "Element-by-element recommendations for
+          translators."</p>
+      </section>
+      <section>
+        <title>Migration plans for backwards incompatibilities</title>
+        <p>Not applicable.</p>
+      </section>
+    </body>
+    <reference id="audio">
+      <title><xmlelement>audio</xmlelement></title>
+      <shortdesc>Audio is sound that the human ear is capable of
+        hearing.<!--An audio object references a sound or audio stream.--></shortdesc>
+      <prolog>
+        <metadata>
+          <keywords>
+            <indexterm>multimedia
+              elements<indexterm><xmlelement>audio</xmlelement></indexterm></indexterm>
+          </keywords>
+        </metadata>
+      </prolog>
+      <refbody>
+        <section>
+          <title>Usage information</title>
+          <div platform="dita">
+            <p>The <xmlelement>audio</xmlelement> element is modeled on the HTML5
+                <xmlelement>audio</xmlelement> element.</p>
+            <p>An audio resource can be referenced by <xmlatt>href</xmlatt>,
+              <xmlatt>keyref</xmlatt>, and nested <xmlelement>media-source</xmlelement> elements.
+              Nested <xmlelement>media-source</xmlelement> elements enable extensive configuration
+              of how the audio resource is presented.</p>
+            <p>Behaviors such as auto-playing, looping, and muting are determined by attributes.
+              When not specified, the default behavior is determined by the user agent that is used
+              to present the media.</p>
+          </div>
+          <draft-comment author="Kristen J Eberlein" time="22 April 2019" audience="tc-reviewers">
+            <p>If we keep the above wording, we need to define the term <term>user agent</term>.</p>
+          </draft-comment>
+        </section>
+        <section platform="dita">
+          <title>Rendering expectations</title>
+          <p>When an audio resource cannot be rendered in a meaningful way, processors <term
+              outputclass="RFC-2119">SHOULD</term> present the contents of the
+              <xmlelement>fallback</xmlelement> element, if it is present.</p>
+        </section>
+        <section>
+          <title>Attributes</title>
+          <div platform="dita">
+            <p>The following attributes are available on this element: <xref
+                keyref="attributes-universal"/> and the attributes defined below.</p>
+            <dl>
+              <dlentry>
+                <dt><xmlatt>autoplay</xmlatt></dt>
+                <dd>Specifies whether the resource automatically plays when it is presented. The
+                  following values are recognized: <keyword>true</keyword>,
+                  <keyword>false</keyword>, and <keyword>-dita-use-conref-target </keyword>. The
+                  default value is <keyword>true</keyword>.</dd>
+              </dlentry>
+              <dlentry>
+                <dt><xmlatt>controls</xmlatt></dt>
+                <dd>Specifies whether the presentation of the resource includes user interface
+                  controls. The following values are recognized: <keyword>true</keyword>,
+                    <keyword>false</keyword>, and <keyword>-dita-use-conref-target </keyword>. The
+                  default value is <keyword>true</keyword>.</dd>
+              </dlentry>
+              <dlentry>
+                <dt><!--<xmlatt>data</xmlatt>--><xmlatt>href</xmlatt></dt>
+                <!--KJE: RDA and I discussed this on 29 April 2019. We could not come up with a phrasing that would not include "should". Adding this comment so that we don't have the discussion again.-->
+                <dd>Specifies the absolute or relative URI of the audio resource. If
+                    <xmlatt>href</xmlatt> is specified, <xmlatt>type</xmlatt> should be specified
+                  also.</dd>
+              </dlentry>
+              <dlentry>
+                <dt><!--<xmlatt>datakeyref</xmlatt>--><xmlatt>keyref</xmlatt></dt>
+                <dd>Provides a key reference to the audio resource. When specified and the key is
+                  resolvable, the key-provided URI is used. If the key referenced by
+                    <xmlatt>keyref</xmlatt> cannot be resolved, and <xmlatt>href</xmlatt> is
+                  specified, that value provided by <xmlatt>href</xmlatt> is used as a fallback. If
+                  the key referenced by <xmlatt>keyref</xmlatt> has no associated resource, only
+                  link text, and the<xmlelement> audio</xmlelement> element does not contain a
+                    <xmlelement>fallback</xmlelement> element, the link text becomes fallback
+                  content.</dd>
+                <dd>
+                  <draft-comment author="Kristen J Eberlein" time="17 May 2019"
+                    audience="tc-reviewers">
+                    <p>Robert and I discussed and reworked the above description today, in response
+                      to feedback from Chris Nitchie. </p>
+                    <p>However, this content is really about key resolution; we need to ensure that
+                      this is covered clearly (and probably with normative language) in the primary
+                      topics about key resolution.</p>
+                  </draft-comment>
+                </dd>
+              </dlentry>
+              <dlentry>
+                <dt><xmlatt>loop</xmlatt></dt>
+                <dd>Specifies whether the resource loops when played. The following values are
+                  recognized: <keyword>true</keyword>, <keyword>false</keyword>, and
+                    <keyword>-dita-use-conref-target </keyword>. The default value is
+                    <keyword>true</keyword>.</dd>
+              </dlentry>
+              <dlentry>
+                <dt><xmlatt>muted</xmlatt></dt>
+                <dd>Specifies whether the resource is muted. The following values are recognized:
+                    <keyword>true</keyword>, <keyword>false</keyword>, and
+                    <keyword>-dita-use-conref-target </keyword>. The default value is
+                    <keyword>true</keyword>.</dd>
+              </dlentry>
+              <dlentry>
+                <dt><xmlatt>tabindex</xmlatt></dt>
+                <dd>Indicates whether the audio resource can be focused and where it participates in
+                  sequential keyboard navigation. See <xref
+                    href="https://html.spec.whatwg.org/#the-tabindex-attribute" format="html"
+                    scope="external"><xmlatt>tabindex</xmlatt></xref> in the HTML specification
+                  (WHATWG version).</dd>
+              </dlentry>
+              <dlentry>
+                <dt><xmlatt>type</xmlatt></dt>
+                <dd>Indicates the MIME type for the audio resource. This attribute enables
+                  processors to avoid loading unsupported resources. If <xmlatt>type</xmlatt> is not
+                  specified and <xmlatt>keyref</xmlatt> is specified, the effective type for the key
+                  named by the <xmlatt>keyref</xmlatt> attribute is used as the value. If an
+                  explicit <xmlatt>type</xmlatt> is not specified on either the
+                    <xmlelement>audio</xmlelement> element or key definition, processors can use
+                  other means, such the URI file extension, to determine the effective MIME type of
+                  the audio resource.</dd>
+              </dlentry>
+            </dl>
+          </div>
+        </section>
+        <example otherprops="examples">
+          <title>Examples</title>
+          <fig>
+            <title>An <xmlelement>audio</xmlelement> element that uses direct addressing</title>
+            <p>In the following code sample, an audio resource is referenced using direct
+              addressing. The <xmlatt>type</xmlatt> attribute specifies the MIME type of the audio
+              resource. </p>
+            <codeblock>&lt;audio href="message.mp3" type="audio/mp3"/> </codeblock>
+          </fig>
+          <fig>
+            <title>An <xmlelement>audio</xmlelement> element that uses indirect addressing</title>
+            <p>In the following code sample, the audio resource is addressed using a key
+              reference:</p>
+            <codeblock>&lt;audio keyref="message"/></codeblock>
+            <p>Both the URI and the MIME type are specified on the key definition:</p>
+            <codeblock>&lt;keydef keys="message" href="message.mp3" type="audio/mp3"/></codeblock>
+          </fig>
+          <fig>
+            <title>An <xmlelement>audio</xmlelement> element with multiple formats</title>
+            <p>In the following code sample, <xmlelement>media-source</xmlelement> elements are used
+              to specify the different audio formats that are available.</p>
+            <codeblock>&lt;audio>
+  &lt;media-source href="message.mp3" type="audio/mp3"/>
+  &lt;media-source href="message.wav" type="audio/wav"/>
+&lt;/audio></codeblock>
+          </fig>
+          <fig>
+            <title>Example of a complex <xmlelement>audio</xmlelement> element</title>
+            <p>The following code sample specifies an audio resource and defines multiple
+              presentational details; it also provides fallback behavior for when the audio resource
+              cannot be rendered.</p>
+            <codeblock>&lt;audio autoplay="true"
+                controls="true"
+                loop="false"
+                muted="false">
+  &lt;desc>A sound file narrating the performance of this procedure.&lt;/desc>
+  &lt;fallback>The audio track walking through this procedure is not available.&lt;/fallback>
+  &lt;!-- Multiple formats, with URI and MIME type referenced using a key -->
+  &lt;media-source keyref="walkthrough-mp3"/>
+  &lt;media-source keyref="walkthrough-wav"/>
+&lt;/audio></codeblock>
+          </fig>
+        </example>
+      </refbody>
+    </reference>
+    <reference id="media-source">
+      <title><xmlelement>media-source</xmlelement></title>
+      <shortdesc>The media source specifies the location of an audio or video resource.</shortdesc>
+      <prolog>
+        <metadata>
+          <keywords>
+            <indexterm>multimedia
+                elements<indexterm><xmlelement>media-source</xmlelement></indexterm></indexterm>
+          </keywords>
+        </metadata>
+      </prolog>
+      <refbody>
+        <section>
+          <title>Usage information</title>
+          <p>The media source is modeled on the <xmlelement>source</xmlelement> element used in
+            HTML5 media elements.</p>
+        </section>
+        <section>
+          <title>Rendering expectations</title>
+          <p platform="dita">When multiple <xmlelement>media-source</xmlelement> elements are
+            present, the user agent evaluates them in document order and selects the first resource
+            that can be played.</p>
+        </section>
+        <section>
+          <title>Attributes</title>
+          <div platform="dita">
+            <p>The following attributes are available on this element: <xref
+                keyref="attributes-universal"/> and the attributes defined below.</p>
+            <dl>
+              <dlentry>
+                <dt><!--<xmlatt>value</xmlatt>--><xmlatt>href</xmlatt></dt>
+                <dd>Specifies the URI of the media resource.</dd>
+              </dlentry>
+              <dlentry>
+                <dt><xmlatt>keyref</xmlatt></dt>
+                <dd>Specifies a key reference to the media
+                  resource.<!--If both <xmlatt>keyref</xmlatt> and <xmlatt>value</xmlatt> are specified, the resource referenced by <xmlatt>keyref</xmlatt> takes precedence unless the key cannot be resolved, in which case the resource specified by <xmlatt>value</xmlatt> is used as a fallback.--></dd>
+              </dlentry>
+              <!--<dlentry><dt><xmlatt>name</xmlatt></dt><dd>The value is fixed to <keyword>source</keyword>.</dd></dlentry>-->
+              <dlentry>
+                <dt><xmlatt>type</xmlatt></dt>
+                <dd>Specifies the MIME type of the media resource.</dd>
+              </dlentry>
+              <!--<dlentry><dt><xmlatt>valuetype</xmlatt></dt><dd>The value is fixed to <keyword>ref</keyword>.</dd></dlentry>-->
+            </dl>
+          </div>
+        </section>
+        <example id="example" otherprops="examples">
+          <title>Example</title>
+          <p>See <xref keyref="elements-audio"/> and <xref keyref="elements-video"/>.</p>
+        </example>
+      </refbody>
+    </reference>
+    <reference id="media-track">
+      <title><xmlelement>media-track</xmlelement></title>
+      <shortdesc>Media track settings specify the location of supplemental text-based data for the
+        referenced media, for example, subtitles or descriptions.</shortdesc>
+      <prolog>
+        <metadata>
+          <keywords>
+            <indexterm>multimedia
+                elements<indexterm><xmlelement>media-track</xmlelement></indexterm></indexterm>
+          </keywords>
+        </metadata>
+      </prolog>
+      <refbody>
+        <section>
+          <title>Usage information</title>
+          <draft-comment author="Kristen J Eberlein" time="22 April 2019" audience="spec-editors">
+            <p>This topic currently uses all the following terms:</p>
+            <ul>
+              <li>Track resources</li>
+              <li>Media track settings</li>
+              <li>Track</li>
+              <li>Track information</li>
+            </ul>
+            <p>We need to pick our preferred terminology and stick with it.</p>
+          </draft-comment>
+          <p>The media track settings are modeled on the <xmlelement>track</xmlelement> element used
+            in HTML5 media elements. They refer to track resources that use <xref
+              href="https://www.w3.org/TR/webvtt1/" format="html" scope="external">Web Video Text
+              Track Format (WebVTT)</xref>. </p>
+        </section>
+        <section>
+          <title>Attributes</title>
+          <div platform="dita">
+            <p>The following attributes are available on this element: <xref
+                keyref="attributes-universal"/> and the attributes defined below.</p>
+            <dl>
+              <dlentry>
+                <dt><xmlatt>href</xmlatt></dt>
+                <dd>Specifies the URI of the track resource.</dd>
+              </dlentry>
+              <dlentry>
+                <dt><xmlatt>keyref</xmlatt></dt>
+                <dd>A key reference to the track
+                  resource.<!--If both <xmlatt>keyref</xmlatt> and <xmlatt>href</xmlatt> are specified, the resource referenced by <xmlatt>keyref</xmlatt> takes precedence unless the key cannot be resolved, in which case the resource specified by <xmlatt>href</xmlatt> is used as a fallback.--></dd>
+              </dlentry>
+              <!--<dlentry><dt><xmlatt>name</xmlatt></dt><dd>The value is fixed to <keyword>track</keyword>.</dd></dlentry>-->
+              <dlentry>
+                <dt><xmlatt>type</xmlatt></dt>
+                <dd>Specifies the usage for the track resource. This attribute is modeled on the
+                    <xmlatt>kind</xmlatt> attribute on the HTML5 <xmlelement>track</xmlelement>
+                  element, as described by the <xref
+                    href="https://www.w3.org/TR/2011/WD-html5-author-20110809/the-track-element.html#attr-track-kind"
+                    format="html" scope="external"><cite>W3C HTML5 specification</cite></xref>. The
+                  values for this attribute are derived from the HTML5 standard:<dl>
+                    <dlentry>
+                      <dt>captions</dt>
+                      <dd>Transcription or translation of the dialogue, sound effects, relevant
+                        musical cues, and other relevant audio information. This is intended for use
+                        when the soundtrack is unavailable (for example, because it is muted or
+                        because the user is hard-of-hearing). This information is rendered over the
+                        video and labeled as appropriate for hard-of-hearing users.</dd>
+                    </dlentry>
+                    <dlentry>
+                      <dt>chapters</dt>
+                      <dd>Chapter titles, which are intended to be used for navigating the media
+                        resource. The chapter titles are rendered as an interactive list in the
+                        interface for the user agent.</dd>
+                    </dlentry>
+                    <dlentry>
+                      <dt>descriptions</dt>
+                      <dd>Textual descriptions of the video component of the media resource. This is
+                        intended for audio synthesis when the visual component is unavailable (for
+                        example, because the user is interacting with the application without a
+                        screen or because the user is blind). Descriptions are synthesized as
+                        separate audio tracks.</dd>
+                    </dlentry>
+                    <dlentry>
+                      <dt>metadata</dt>
+                      <dd>Tracks intended for use from script. This metadata is not displayed by the
+                        user agent.</dd>
+                    </dlentry>
+                    <dlentry>
+                      <dt>subtitles</dt>
+                      <dd>Transcription or translation of the dialogue, suitable for when the sound
+                        is available but not understood (for example, because the user does not
+                        understand the language of the soundtrack). Subtitles are rendered over the
+                        video.</dd>
+                    </dlentry>
+                    <dlentry>
+                      <dt>-dita-use-conref-target</dt>
+                      <dd>See <xref keyref="attributes-useconreftarget"/> for more information.
+                      </dd>
+                    </dlentry>
+                  </dl></dd>
+              </dlentry>
+            </dl>
+          </div>
+        </section>
+        <example id="example" otherprops="examples">
+          <title>Example</title>
+          <p>See <xref keyref="elements-video"/>.</p>
+        </example>
+      </refbody>
+    </reference>
+    <reference id="video">
+      <title><xmlelement>video</xmlelement></title>
+      <shortdesc>A video is a recording of moving visual images.</shortdesc>
+      <prolog>
+        <metadata>
+          <keywords>
+            <indexterm>multimedia
+              elements<indexterm><xmlelement>video</xmlelement></indexterm></indexterm>
+          </keywords>
+        </metadata>
+      </prolog>
+      <refbody>
+        <section>
+          <title>Usage information</title>
+          <div platform="dita">
+            <p>The <xmlelement>video</xmlelement> element is modeled on the HTML5
+                <xmlelement>video</xmlelement> element.</p>
+            <p>A video resource can be referenced by <xmlatt>href</xmlatt>, <xmlatt>keyref</xmlatt>,
+              and nested <xmlelement>media-source</xmlelement> elements. Nested
+                <xmlelement>media-source</xmlelement> elements enable extensive configuration of how
+              the video resource is presented.</p>
+            <p>Behaviors such as auto-playing, looping, and muting are determined by attributes.
+              When not specified, the default behavior is determined by the user agent that is used
+              to present the media.</p>
+          </div>
+        </section>
+        <section>
+          <title>Rendering expectations</title>
+          <p>The video resource typically is rendered in the main flow of the content.</p>
+          <p>Processors <term outputclass="RFC-2119">SHOULD</term> scale the video resource when
+            values are provided for the <xmlatt>height</xmlatt> and <xmlatt>width</xmlatt>
+            attributes. The following expectations apply:<ul>
+              <li>If a height value is specified and no width value is specified, processors <term
+                  outputclass="RFC-2119">SHOULD</term> scale the width by the same factor as the
+                height.</li>
+              <li>If a width value is specified and no height value is specified, processors <term
+                  outputclass="RFC-2119">SHOULD</term> scale the height by the same factor as the
+                width.</li>
+              <li>If both a height value and width value are specified, implementations <term
+                  outputclass="RFC-2119">MAY</term> ignore one of the two values when they are
+                unable to scale to each direction using different factors.</li>
+            </ul></p>
+          <p platform="dita">When a video resource cannot be rendered in a meaningful way,
+            processors <term outputclass="RFC-2119">SHOULD</term> render the contents of the
+              <xmlelement>fallback</xmlelement> element, if it is present.</p>
+        </section>
+        <section>
+          <title>Attributes</title>
+          <p>The following attributes are available on this element: <xref
+              keyref="attributes-universal"/> and the attributes defined below.</p>
+          <dl>
+            <dlentry>
+              <dt><xmlatt>autoplay</xmlatt></dt>
+              <dd>Specifies whether the resource automatically plays when it is presented. The
+                following values are recognized: <keyword>true</keyword>, <keyword>false</keyword>,
+                and <keyword>-dita-use-conref-target </keyword>. The default value is
+                  <keyword>true</keyword>.</dd>
+            </dlentry>
+            <dlentry>
+              <dt><xmlatt>controls</xmlatt></dt>
+              <dd>Specifies whether the presentation of the resource includes user interface
+                controls. The following values are recognized: <keyword>true</keyword>,
+                  <keyword>false</keyword>, and <keyword>-dita-use-conref-target </keyword>. The
+                default value is <keyword>true</keyword>.</dd>
+            </dlentry>
+            <dlentry>
+              <dt><xmlatt>height</xmlatt></dt>
+              <dd>Indicates the vertical dimension for the resulting display. The value of this
+                attribute is a real number (expressed in decimal notation) optionally followed by a
+                unit of measure from the set of cm, em, in, mm, pc, pt, px, and Q (centimeters, ems,
+                inches, picas, points, pixels, millimeters, and quarter-millimeters, respectively).
+                The default unit is px (pixels). Possible values include: "5", "5in", and "10.5cm".
+              </dd>
+            </dlentry>
+            <dlentry platform="dita">
+              <!--KJE: RDA and I discussed this on 29 April 2019. We could not come up with a phrasing that would not include "should". Adding this comment so that we don't have the discussion again.-->
+              <dt><!--<xmlatt>data</xmlatt>--><xmlatt>href</xmlatt></dt>
+              <dd>Specifies the absolute or relative URI of the video resource. If
+                  <xmlatt>href</xmlatt> is specified, <xmlatt>type</xmlatt> should be specified
+                also.</dd>
+            </dlentry>
+            <dlentry platform="dita">
+              <dt><!--<xmlatt>datakeyref</xmlatt>--><xmlatt>keyref</xmlatt></dt>
+              <dd>Provides a key reference to the video resource. When specified and the key is
+                resolvable, the key-provided URI is used. If the key referenced by
+                  <xmlatt>keyref</xmlatt> cannot be resolved, and <xmlatt>href</xmlatt> is
+                specified, that value provided by <xmlatt>href</xmlatt> is used as a fallback. If
+                the key referenced by <xmlatt>keyref</xmlatt> has no associated resource, only link
+                text, and the<xmlelement>video</xmlelement> element does not contain a
+                  <xmlelement>fallback</xmlelement> element, the link text becomes fallback
+                content.</dd>
+            </dlentry>
+            <dlentry>
+              <dt><xmlatt>loop</xmlatt></dt>
+              <dd>Specifies whether the resource loops when played. The following values are
+                recognized: <keyword>true</keyword>, <keyword>false</keyword>, and
+                  <keyword>-dita-use-conref-target </keyword>. The default value is
+                  <keyword>true</keyword>.</dd>
+            </dlentry>
+            <dlentry>
+              <dt><xmlatt>muted</xmlatt></dt>
+              <dd>Specifies whether the resource is muted. The following values are recognized:
+                  <keyword>true</keyword>, <keyword>false</keyword>, and
+                  <keyword>-dita-use-conref-target </keyword>. The default value is
+                  <keyword>true</keyword>.</dd>
+            </dlentry>
+            <dlentry>
+              <dt><xmlatt>poster</xmlatt></dt>
+              <dd>Specifies the image that is rendered before video playback begins.<draft-comment
+                  author="Kristen J Eberlein" time="28 June 2020">
+                  <p>Is this an absolute or relative URI? A key reference?</p>
+                </draft-comment></dd>
+            </dlentry>
+            <dlentry platform="dita">
+              <dt><xmlatt>tabindex</xmlatt></dt>
+              <dd>Indicates whether the video resource can be focused and where it participates in
+                sequential keyboard navigation. See <xref
+                  href="https://html.spec.whatwg.org/#the-tabindex-attribute" format="html"
+                  scope="external"><xmlatt>tabindex</xmlatt></xref> in the HTML specification
+                (WHATWG version).</dd>
+            </dlentry>
+            <dlentry platform="dita">
+              <!-- Identical to definition in video topic -->
+              <dt><xmlatt>type</xmlatt></dt>
+              <dd>Indicates the MIME type for the video resource. This attribute enables processors
+                to avoid loading unsupported resources. If <xmlatt>type</xmlatt> is not specified
+                and <xmlatt>keyref</xmlatt> is specified, the effective type for the key named by
+                the <xmlatt>keyref</xmlatt> attribute is used as the value. If an explicit
+                  <xmlatt>type</xmlatt> is not specified on either the
+                  <xmlelement>video</xmlelement> element or key definition, processors can use other
+                means, such the URI file extension, to determine the effective MIME type of the
+                video.</dd>
+            </dlentry>
+            <dlentry>
+              <dt><xmlatt>width</xmlatt></dt>
+              <dd>Indicates the horizontal dimension for the resulting display. The value of this
+                attribute is a real number (expressed in decimal notation) optionally followed by a
+                unit of measure from the set of cm, em, in, mm, pc, pt, px, and Q (centimeters, ems,
+                inches, picas, points, pixels, millimeters, and quarter-millimeters, respectively).
+                The default unit is px (pixels). Possible values include: "5", "5in", and "10.5cm".
+              </dd>
+            </dlentry>
+          </dl>
+        </section>
+        <example otherprops="examples">
+          <title>Examples</title>
+          <fig id="fig_amp_v4z_4hb">
+            <title>A <xmlelement>video</xmlelement> element that uses direct addressing</title>
+            <p>In the following code sample, a video resource is referenced using direct addressing.
+              The <xmlatt>type</xmlatt> attribute specifies the MIME type of the video. </p>
+            <codeblock>&lt;video href="video.mp4" type="video/mp4"/></codeblock>
+          </fig>
+          <fig>
+            <title>A <xmlelement>video</xmlelement> element that uses indirect addressing</title>
+            <p>In the following code sample, the video resource is addressed using a key
+              reference:</p>
+            <codeblock>&lt;video keyref="video"/></codeblock>
+            <p>Both the URI and the MIME type are specified on the key definition:</p>
+            <codeblock>&lt;keydef keys="video" href="video.mp4" type="video/mp4"/></codeblock>
+          </fig>
+          <fig id="fig_ql2_cpz_4hb">
+            <title>A <xmlelement>video</xmlelement> element with multiple formats</title>
+            <p>In the following code sample, <xmlelement>media-source</xmlelement> elements are used
+              to specify the different video formats that are available.</p>
+            <codeblock>&lt;video>
+  &lt;media-source href="video.mp4" type="video/mp4"/>
+  &lt;media-source href="video.ogg" type="video/ogg"/>
+  &lt;media-source href="video.webm" type="video/webm"/>
+&lt;/video></codeblock>
+          </fig>
+          <fig id="fig_wsb_jpz_4hb">
+            <title>Example of a <xmlelement>video</xmlelement> element with multiple formats and
+              multilingual subtitles</title>
+            <p>The following code sample defines multiple presentational details for a video that is
+              available in multiple formats. The video is referenced using key reference and a
+              fallback image is provided for use when the video cannot be displayed.</p>
+            <codeblock>&lt;video height="300px"
+                loop="false"
+                muted="false"
+                poster="demo1-video-poster"
+                width="400px">
+  &lt;desc>A video illustrating this procedure.&lt;/desc>
+  &lt;fallback>
+    &lt;image href="video-not-available.png">
+      &lt;alt>This video cannot be displayed.&lt;/alt>
+    &lt;/image>
+  &lt;/fallback>
+  &lt;!-- Multiple formats, referenced via key. The key definition 
+       specifies both the URI and the MIME type -->
+  &lt;media-source keyref="demo1-video-mp4"/>
+  &lt;media-source keyref="demo1-video-ogg"/>
+  &lt;media-source keyref="demo1-video-webm"/>
+  &lt;!-- Subtitle tracks in English, French and German.
+       Each key definition provides a URI and sets type="subtitles". -->
+  &lt;media-track xml:lang="en" keyref="demo1-video-subtitles-en"/>
+  &lt;media-track xml:lang="fr" keyref="demo1-video-subtitles-fr"/>
+  &lt;media-track xml:lang="de" keyref="demo1-video-subtitles-de"/>
+&lt;/video></codeblock>
+          </fig>
+        </example>
+      </refbody>
+    </reference>
+  </topic>
+</dita>

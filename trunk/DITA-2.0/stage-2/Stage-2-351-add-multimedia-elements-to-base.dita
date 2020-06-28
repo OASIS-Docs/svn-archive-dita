@@ -1,0 +1,286 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE reference PUBLIC "-//OASIS//DTD DITA Reference//EN" "reference.dtd">
+<reference id="Issue351" xml:lang="en-us">
+ <title>Stage two: #351 Add multimedia elements to base</title>
+ <shortdesc id="shortdesc">Add multimedia elements to base.</shortdesc>
+ <refbody>
+  <section>
+   <title>Date and version information</title>
+   <p>This proposal includes the following information:</p>
+   <dl>
+    <dlentry>
+     <dt>Date that this feature proposal was completed</dt>
+     <dd>21 April 2020</dd>
+    </dlentry>
+    <dlentry>
+     <dt>Champion of the proposal</dt>
+     <dd>Kristen James Eberlein, Eberlein Consulting LLC</dd>
+    </dlentry>
+    <dlentry>
+     <dt>Links to any previous versions of the proposal</dt>
+     <dd>Not applicable</dd>
+    </dlentry>
+    <dlentry>
+     <dt>Links to minutes where this proposal was discussed at stage 1 and moved to stage 2</dt>
+     <dd>The original proposal to add a multimedia domain was first discussed at the DITA TC meeting
+       on<xref href="https://lists.oasis-open.org/archives/dita/201705/msg00048.html" format="html"
+       scope="external">22 May 2017</xref>. Chris Nitchie, Oberon Technologies, then championed the
+      proposal and carried it through stage two and stage three. On XXX, the DITA TC decided to
+      revisit the proposal and add the multimedia elements to the base.</dd>
+    </dlentry>
+    <dlentry>
+     <dt>Reviewers for Stage 2 proposal</dt>
+     <dd>Carlos Evia, Virginia Tech, and Chris Nitchie, Individual member</dd>
+    </dlentry>
+    <dlentry>
+     <dt>Links to e-mail discussion that resulted in new versions of the proposal</dt>
+     <dd>Not applicable</dd>
+    </dlentry>
+    <dlentry>
+     <dt>Link to the GitHub issue</dt>
+     <dd><xref href="https://github.com/oasis-tcs/dita/issues/351" format="html" scope="external"
+       >Issue 351: Add multimedia elements to base</xref></dd>
+    </dlentry>
+   </dl>
+  </section>
+  <section>
+   <title>Original requirement or use case</title>
+   <p>DITA needs elements to explicitly reference audio and video content.</p>
+   <p>Originally, this was planned to be a DITA 1.3-compatible domain, designed to provide support
+    for Lightweight DITA. Once it was clear that Lightweight DITA will be released at the same time
+    as (or later than) DITA 2.0, the TC decided these elements should be base DITA 2.0 elements
+    instead of a domain.</p>
+  </section>
+  <section>
+   <title>Use cases</title>
+   <p>DITA topics need to easily reference audio and video content.</p>
+  </section>
+  <section rev="2.0">
+   <title>New terminology</title>
+   <p>Not applicable.</p>
+  </section>
+  <section id="proposed-solution">
+   <title>Proposed solution</title>
+   <sectiondiv id="solution">
+    <p>Four new, unspecialized elements will be added to the DITA 2.0 base:</p>
+    <dl>
+     <dlentry>
+      <dt><xmlelement>audio</xmlelement></dt>
+      <dd><b>Description:</b> Audio is sound that the human ear is capable of hearing.</dd>
+      <dd><b>Content model:</b><ul>
+        <li> Zero or one <xmlelement>desc</xmlelement>, <xmlelement>longdescref</xmlelement>, and
+          <xmlelement>fallback</xmlelement></li>
+        <li> Zero or more <xmlelement>media-source</xmlelement>,
+          <xmlelement>media-track</xmlelement>, and
+          <parameterentity>foreign.unknown.incl</parameterentity></li>
+       </ul></dd>
+      <dd><b>Contained by:</b> Everywhere that <xmlelement>object</xmlelement> is available</dd>
+      <dd><b>Attributes:</b><ul>
+        <li>Universal attributes</li>
+        <li><xmlatt>href</xmlatt>, <xmlatt>keyref</xmlatt>, and <xmlatt>type</xmlatt></li>
+        <li><xmlatt>autoplay</xmlatt>, <xmlatt>controls</xmlatt>, <xmlatt>loop</xmlatt>,
+          <xmlatt>muted</xmlatt>, and <xmlatt>tabindex</xmlatt></li>
+       </ul></dd>
+     </dlentry>
+     <dlentry>
+      <dt><xmlelement>media-source</xmlelement></dt>
+      <dd><b>Description:</b> The media source specifies the location of an audio or video
+       resource.</dd>
+      <dd><b>Content model:</b> Empty</dd>
+      <dd><b>Contained by:</b>
+       <xmlelement>audio</xmlelement> and <xmlelement>video</xmlelement></dd>
+      <dd><b>Attributes:</b><ul>
+        <li>Universal attributes</li>
+        <li><xmlatt>href</xmlatt>, <xmlatt>keyref</xmlatt>, and <xmlatt>type</xmlatt></li>
+       </ul></dd>
+     </dlentry>
+     <dlentry>
+      <dt><xmlelement>media-track</xmlelement></dt>
+      <dd><b>Description:</b> Media track settings specify the location of supplemental text-based
+       data for the referenced media, for example, subtitles or descriptions.</dd>
+      <dd><b>Content model:</b> Empty</dd>
+      <dd><b>Contained by:</b>
+       <xmlelement>audio</xmlelement> and <xmlelement>video</xmlelement></dd>
+      <dd><b>Attributes:</b><ul>
+        <li>Universal attributes</li>
+        <li><xmlatt>href</xmlatt>, <xmlatt>keyref</xmlatt>, and <xmlatt>type</xmlatt></li>
+       </ul></dd>
+     </dlentry>
+     <dlentry>
+      <dt><xmlelement>video</xmlelement></dt>
+      <dd><b>Description:</b> A video is a recording of moving visual images.</dd>
+      <dd><b>Content model:</b><ul>
+        <li> Zero or one <xmlelement>desc</xmlelement> and <xmlelement>fallback</xmlelement></li>
+        <li>Zero or more <xmlelement>media-source</xmlelement></li>
+        <li>Zero or more <xmlelement>media-track</xmlelement></li>
+       </ul></dd>
+      <dd><b>Contained by:</b> Everywhere that <xmlelement>object</xmlelement> is available</dd>
+      <dd><b>Attributes:</b><ul>
+        <li>Universal attributes</li>
+        <li><xmlatt>href</xmlatt>, <xmlatt>keyref</xmlatt>, and <xmlatt>type</xmlatt></li>
+        <li><xmlatt>height</xmlatt> and <xmlatt>width</xmlatt></li>
+        <li><xmlatt>autoplay</xmlatt>, <xmlatt>controls</xmlatt>, <xmlatt>loop</xmlatt>,
+          <xmlatt>muted</xmlatt>, <xmlatt>poster</xmlatt>, and <xmlatt>tabindex</xmlatt></li>
+       </ul></dd>
+     </dlentry>
+    </dl>
+   </sectiondiv>
+  </section>
+  <section>
+   <title>Benefits</title>
+   <p>This proposal addresses the following questions:</p>
+   <dl>
+    <dlentry>
+     <dt>Who will benefit from this feature?</dt>
+     <dd>All DITA implementations with content that includes multimedia elements.</dd>
+    </dlentry>
+    <dlentry>
+     <dt>What is the expected benefit?</dt>
+     <dd>Ease of authoring DITA topics that reference multimedia content.</dd>
+    </dlentry>
+    <dlentry>
+     <dt>How many people probably will make use of this feature?</dt>
+     <dd>Many.</dd>
+    </dlentry>
+    <dlentry>
+     <dt>How much of a positive impact is expected for the users who will make use of the
+      feature?</dt>
+     <dd>Significant.</dd>
+    </dlentry>
+   </dl>
+  </section>
+  <section>
+   <title>Technical requirements</title>
+   <dl>
+    <dlentry>
+     <dt>Adding new elements or attributes</dt>
+     <dd>
+      <p>See <xref href="#Issue351/proposed-solution" format="dita"/> above.</p>
+      <p>The <xmlelement>fallback</xmlelement> element already has been added to the DITA 2.0 base
+       as part of the implemented proposal #27, "Multimedia domain."</p>
+     </dd>
+    </dlentry>
+   </dl>
+   <dl>
+    <dlentry>
+     <dt>Processing impact</dt>
+     <dd>
+      <p>Most of the elements and attributes have one-to-one mappings to the equivalent HTML5
+       markup, thus making HTML conversions relatively simple. Conversions into other output
+       formats, such as PDF, will require extra effort.</p>
+     </dd>
+    </dlentry>
+   </dl>
+   <p>
+    <dl>
+     <dlentry>
+      <dt>Overall usability</dt>
+      <dd>This proposal will make it much simpler to reference audio and video content from DITA
+       topics.</dd>
+     </dlentry>
+    </dl>
+   </p>
+  </section>
+  <section rev="2.0">
+   <title>Backwards compatibility</title>
+   <p>This proposal does not introduce any backwards incompatibility.</p>
+  </section>
+  <section rev="2.0">
+   <title>Migration plan</title>
+   <p>Not applicable.</p>
+  </section>
+  <section>
+   <title>Costs</title>
+   <p>This proposal will have an impact on the following groups:</p>
+   <dl>
+    <dlentry>
+     <dt>Maintainers of the grammar files</dt>
+     <dd>The new elements will need to be added to the base.</dd>
+    </dlentry>
+    <dlentry>
+     <dt>Editors of the DITA specification</dt>
+     <dd>
+      <ul>
+       <li>Four new topics will be required. The topics introduced as part of issue #27, "Multimedia
+        domain," can be reworked. These topics have already been through an extensive DITAweb
+        review.</li>
+       <li>Some existing topics will need to be edited: Container topic for body elements,
+        recommendations for translators, etc.</li>
+      </ul>
+     </dd>
+    </dlentry>
+    <dlentry>
+     <dt>Vendors of tools</dt>
+     <dd>
+      <p>Tool vendors will need to update the following:</p>
+      <ul>
+       <li>Authoring environments to simplify authoring of <xmlelement>audio</xmlelement> and
+         <xmlelement>video</xmlelement> elements</li>
+       <li>Processors to ensure proper handling of <xmlelement>audio</xmlelement> and
+         <xmlelement>video</xmlelement> elements for various output formats</li>
+      </ul>
+     </dd>
+    </dlentry>
+    <dlentry>
+     <dt>DITA community-at-large</dt>
+     <dd>
+      <p>This proposal will make it much easier for DITA authors to code references to audio and
+       video content, thus reducing the perception of DITA complexity.</p>
+     </dd>
+    </dlentry>
+    <dlentry>
+     <dt>Producing migration instructions or tools</dt>
+     <dd>
+      <p>Not applicable</p>
+     </dd>
+    </dlentry>
+   </dl>
+  </section>
+  <section>
+   <title>Examples</title>
+   <p>This section contains example of the markup for the new elements.</p>
+   <fig>
+    <title>An <xmlelement>audio</xmlelement> element with a single source</title>
+    <codeblock>&lt;audio data="mysong.mp3"/></codeblock>
+   </fig>
+   <fig>
+    <title>An <xmlelement>audio</xmlelement> element with three formats</title>
+    <codeblock>
+&lt;audio href="mysong.mp3">
+   &lt;fallback>Audio playback is unavailable.&lt;/fallback>
+   &lt;media-source href="mysong.wav" type="audio/wav" />
+   &lt;media-source href="mysong.ogg" type="audio/ogg" />
+&lt;/audio></codeblock>
+   </fig>
+   <fig>
+    <title>An <xmlelement>audio</xmlelement> element with controls turned on and looping turned
+     off</title>
+    <codeblock>
+&lt;audio href="mysong.mp3" autoplay="false" controls="true" loop="false">
+   &lt;fallback>Audio playback is unavailable&lt;/fallback>
+&lt;/audio></codeblock>
+   </fig>
+   <fig>
+    <title>A <xmlelement>video</xmlelement> element referenced by key</title>
+    <codeblock>
+&lt;video keyref="exampleVideo"/>
+</codeblock>
+   </fig>
+   <fig>
+    <title>A fuller example of a <xmlelement>video</xmlelement> element</title>
+    <codeblock>
+&lt;video width="500px" height="300px"
+       autoplay="true" controls="false" poster="poster.png">
+  &lt;fallback>Video playback not available.&lt;/fallback>
+  &lt;media-source href="myvideo.mp4" type="video/mpeg-4"/>
+  &lt;media-source href="myvideo.ogg" type="video/ogg"/>
+  &lt;media-track href="myvideo-subtitles-en.vtt" type="subtitles" xml:lang="en"/>
+  &lt;media-track href="myvideo-subtitles-fr.vtt" type="subtitles" xml:lang="fr"/>
+&lt;/video>
+</codeblock>
+   </fig>
+  </section>
+ </refbody>
+</reference>
+<?Pub Caret -3?>
+<?Pub *0000003625?>
