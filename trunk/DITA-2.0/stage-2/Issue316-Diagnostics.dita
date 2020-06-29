@@ -1,0 +1,522 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE reference PUBLIC "-//OASIS//DTD DITA Reference//EN" "reference.dtd">
+<reference id="IssueNumber00" xml:lang="en-us">
+	<title>Stage 2: #316 Add &lt;diagnostics> to troubleshooting topic</title>
+	<shortdesc>Add a new optional <xmlelement>diagnostics</xmlelement> element to the
+			<xmlelement>troubleshooting</xmlelement> topic to provide a distinct, semantic location
+		to provide guidelines for determining what is the cause of the given condition in order to
+		then apply the appropriate remedy for that cause. </shortdesc>
+	<refbody>
+		<section><title>Date and version information</title><p> <dl>
+			<dlentry>
+				<dt>Date that this feature proposal was completed</dt>
+				<dd>TBD</dd>
+			</dlentry>
+			<dlentry>
+				<dt>Champion of the proposal</dt>
+				<dd>Dawn Stevens, Comtech Services, Inc</dd>
+			</dlentry>
+			<dlentry>
+				<dt>Links to any previous versions of the proposal</dt>
+				<dd>N/A</dd>
+			</dlentry>
+			<dlentry>
+				<dt>Links to minutes where this proposal was discussed at stage 1 and moved to stage 2</dt>
+						<dd/>
+			</dlentry>
+			<dlentry>
+				<dt>Reviewers for Stage 2 proposal</dt>
+				<dd>Scott Hudson, Nancy Harrison, Kris Eberlein</dd>
+			</dlentry>
+			<dlentry>
+				<dt>Links to e-mail discussion that resulted in new versions of the proposal</dt>
+				<dd>N/A</dd>
+			</dlentry>
+			<dlentry>
+				<dt>Link to the GitHub issue</dt>
+				<dd><xref href="https://github.com/oasis-tcs/dita/issues/316" format="html" scope="external"
+							/></dd>
+			</dlentry>
+			</dl> </p></section>
+		<section><title>Original requirement or use case</title><p>In troubleshooting topics, there are
+				several possible relationships between a problem's cause and its solution(s):<ul
+					id="ul_etq_msv_nlb">
+					<li>One cause, one solution</li>
+					<li>One cause, many solutions</li>
+					<li>Many causes, one solution</li>
+					<li>Many causes, each with their own solution</li>
+				</ul></p>In the cases where more than one solution exists, particularly the last
+			situation, users of the troubleshooting topic must first be able to determine which
+			cause applies to their symptoms before they can begin to implement the solution. There
+			is no semantic element in which to place this type of diagnostic information. Current
+			options are to place the information in one of two places:<ul id="ul_lqj_xsv_nlb">
+				<li>In the Condition section. This section is meant to simply describe the problem,
+					not diagnose why it is happening.</li>
+				<li>In a Cause section. Because <xmlelement>cause</xmlelement> is linked to
+						<xmlelement>remedy</xmlelement> in a
+						<xmlelement>troubleSolution</xmlelement> pairing, this solution is
+					problematic. Authors must have a single <xmlelement>troubleSolution</xmlelement>
+					with only the <xmlelement>cause</xmlelement> to do the diagnostics, and then
+					have a sequence of <xmlelement>troubleSolution</xmlelement> pairings to give the
+					solutions for each issue. Also diagnostics might be procedural in nature, which
+					forces authors to either use an <xmlelement>ol</xmlelement> in
+						<xmlelement>cause</xmlelement> or use the even more non-semantic workaround
+					of using <xmlelement>remedy</xmlelement> for the diagnostic information.</li>
+			</ul></section>
+		<section id="section_w2j_lfv_k3b"> <title>Modified grammar files</title> <p>The following files must be modified:</p> <dl>
+			<dlentry>
+				<dt>DTDs</dt>
+				<dd>troubleshooting.mod</dd>
+			</dlentry>
+			<dlentry>
+				<dt>RNGs</dt>
+				<dd>troubleshootingMod.rng</dd>
+			</dlentry>
+			</dl> </section>
+		<section><title>Use cases</title>
+			<p>This proposal will enable troubleshooting authors to:<dl>
+					<dlentry>
+						<dt>Add diagnostics tables</dt>
+						<dd>In a diagnostic table, authors map observable symptoms related to the
+							condition to a specific cause. In this case, the symptoms are observable
+							without the user having to take a specific action – they can simply
+							observe that the symptom exists. For example, a particular light is on
+							or off.</dd>
+					</dlentry>
+					<dlentry>
+						<dt>Add step-by-step instructions for diagnosing the problem and determining
+							the cause</dt>
+						<dd>Some causes may not be simply observable, but require the user to
+							perform a series of steps to determine the cause of the problem; for
+							example, set breakpoints, send commands, push buttons, and so on. </dd>
+					</dlentry>
+				</dl></p></section>
+		<section rev="2.0"> <title>New terminology</title>
+			<p>Not applicable</p> </section>
+		<section id="section_alg_3vv_nlb">
+			<title>Proposed solution</title>
+			<p>Modify the content model of <xmlelement>troublebody</xmlelement> to allow zero or more new
+					<xmlelement>diagnostics</xmlelement> elements after
+					<xmlelement>condition</xmlelement>. The <xmlelement>diagnostics</xmlelement>
+				element will in turn contain two new diagnostic elements,
+					<xmlelement>diagnostics-general</xmlelement> and
+					<xmlelement>diagnostics-steps</xmlelement> to address the two use cases
+				described earlier.</p>
+		</section>
+		<section><title>Benefits</title><p> <dl>
+			<dlentry>
+				<dt>Who will benefit from this feature?</dt>
+				<dd>Authors writing complex troubleshooting information.</dd>
+			</dlentry>
+			<dlentry>
+				<dt>What is the expected benefit?</dt>
+				<dd>Authors have a separate and semantic location to place diagnostic information.</dd>
+			</dlentry>
+					<dlentry>
+						<dt>How many people probably will make use of this feature?</dt>
+						<dd>Most troubleshooting authors.</dd>
+					</dlentry>
+			<dlentry>
+				<dt>How much of a positive impact is expected for the users who will make use of the feature?</dt>
+				<dd>Significant.</dd>
+			</dlentry>
+			</dl> </p></section>
+		<section id="section_kt5_sxv_nlb">
+			<title>Technical requirements</title>
+			<p>This proposal involves the following changes:</p>
+			<p>
+				<dl>
+					<dlentry>
+						<dt>Adding an element</dt>
+						<dd>
+							<p>This proposal will add three elements:<ul>
+									<li>Add <xmlelement>diagnostics</xmlelement> element which
+											will:<ul id="ul_plq_kwv_nlb">
+											<li>Be specialized from <xmlelement>bodydiv</xmlelement></li>
+											<li>Have a content model of:<ul id="ul_w1r_2xv_nlb">
+												<li>Zero or one
+												<xmlelement>diagnostics-general</xmlelement></li>
+												<li>Zero or one
+												<xmlelement>diagnostics-steps</xmlelement></li>
+												</ul>
+											</li>
+										</ul></li>
+									<li>Add a <xmlelement>diagnostics-general</xmlelement> element
+										which will:<ul id="ul_ny3_jxv_nlb">
+											<li>Be specialized from <xmlelement>section</xmlelement></li>
+											<li>Have an identical content model as
+												<xmlelement>cause</xmlelement></li>
+											<li>Provide a location to add a diagnostics table</li>
+										</ul></li>
+									<li>Add <xmlelement>diagnostics-steps</xmlelement> which
+											will:<ul id="ul_dvj_lxv_nlb">
+											<li>Be specialized from <xmlelement>section</xmlelement></li>
+											<li>Remove <xmlelement>responsible-party</xmlelement>
+												from the <xmlelement>remedy</xmlelement> content
+												model, but otherwise be identical</li>
+											<li>Provide a location to add step-by-step diagnostic
+												instructions</li>
+										</ul></li>
+								</ul></p>
+						</dd>
+					</dlentry>
+					<dlentry>
+						<dt>Refactoring an element</dt>
+						<dd>The content model of <xmlelement>troublebody</xmlelement> will be modified to allow zero
+							or one <xmlelement>diagnostics</xmlelement> elements following
+								<xmlelement>condition</xmlelement> and preceding
+								<xmlelement>troubleSolution</xmlelement></dd>
+					</dlentry>
+					<dlentry>
+						<dt>Processing impact</dt>
+						<dd>None</dd>
+					</dlentry>
+					<dlentry>
+						<dt>Overall usability</dt>
+						<dd>Improved semantics for current and future users</dd>
+					</dlentry>
+				</dl>
+			</p>
+		</section>
+		<section rev="2.0" id="section_kxw_rkw_nlb">
+			<title>Backwards compatibility</title>
+			<p>This proposal addresses the following questions:</p>
+			<dl>
+				<dlentry>
+					<dt>Was this change previously announced in an earlier version of DITA?</dt>
+					<dd>No</dd>
+				</dlentry>
+				<dlentry>
+					<dt>Removing a document type that was shipped in DITA 1.3?</dt>
+					<dd>No</dd>
+				</dlentry>
+				<dlentry>
+					<dt>Removing a domain that was shipped in DITA 1.3?</dt>
+					<dd>No</dd>
+				</dlentry>
+				<dlentry>
+					<dt>Removing a domain from a document type shell was shipped in DITA 1.3?</dt>
+					<dd>No</dd>
+				</dlentry>
+				<dlentry>
+					<dt>Removing or renaming an element that was shipped in DITA 1.3?</dt>
+					<dd>No</dd>
+				</dlentry>
+				<dlentry>
+					<dt>Removing or renaming an attribute that was shipped in DITA 1.3?</dt>
+					<dd>No</dd>
+				</dlentry>
+				<dlentry>
+					<dt>Changing the meaning of an element or attribute in a way that would disallow
+						existing usage?</dt>
+					<dd>No</dd>
+				</dlentry>
+				<dlentry>
+					<dt>Changing a content model by removing something that was previously allowed,
+						or by requiring something that was not?</dt>
+					<dd>No</dd>
+				</dlentry>
+				<dlentry>
+					<dt>Changing specialization ancestry?</dt>
+					<dd>No</dd>
+				</dlentry>
+				<dlentry>
+					<dt>Removing or replacing a processing feature that was defined in DITA
+						1.3?</dt>
+					<dd>No</dd>
+				</dlentry>
+				<dlentry>
+					<dt>Are element or attribute groups being renamed or shuffled?</dt>
+					<dd>No</dd>
+				</dlentry>
+			</dl>
+		</section>
+		<section rev="2.0"> <title>Migration plan</title> <dl>
+			<dlentry>
+					<dt>Might any existing documents need to be migrated?</dt>
+					<dd>Optionally people who used a workaround and documented their diagnostic
+						instructions using <xmlelement>condition</xmlelement>,
+							<xmlelement>cause</xmlelement>, and/or <xmlelement>remedy</xmlelement>
+						might want to migrate their content to the more semantic section; however
+						their existing solutions would still work.</dd>
+				</dlentry>
+			<dlentry>
+					<dt>Might any existing processors or implementations need to change their
+						expectations?</dt>
+					<dd>No</dd>
+				</dlentry>
+			<dlentry>
+				<dt>Might any existing specialization or constraint modules need to be migrated?</dt>
+				<dd>If a specialization was created for the same purpose, a company might want to adopt the new
+						standard instead.</dd>
+			</dlentry>
+			</dl> </section>
+		<section id="section_zsh_cqw_nlb">
+			<title>Costs</title>
+			<p>This proposal has a (time and effort) impact on the following groups:</p>
+			<dl>
+				<dlentry>
+					<dt>Maintainers of the grammar files</dt>
+					<dd>
+						<div id="modified-grammar-files">
+							<p>The following files will need to be modified:</p>
+							<ul id="ul_ath_cqw_nlb">
+								<li>DTDS:<ul id="ul_bth_cqw_nlb">
+										<li><filepath>troubleshooting.mod</filepath></li>
+									</ul></li>
+								<li>RNG:<ul id="ul_cth_cqw_nlb">
+										<li><filepath>troubleshootingMod.rng</filepath></li>
+									</ul></li>
+							</ul>
+						</div>
+					</dd>
+				</dlentry>
+				<dlentry>
+					<dt>Editors of the DITA specification</dt>
+					<dd>
+						<p>The changes to the DITA specification will be minor to medium:</p>
+						<ul id="ul_dth_cqw_nlb">
+							<li>Update Section 2.7.1.6 to discuss new structure</li>
+							<li>Update to section 3.10.4:<ul id="ul_khl_rqw_nlb">
+									<li>New sections on the three new elements</li>
+									<li>New example in 3.10.4.1 with new elements added</li>
+								</ul></li>
+						</ul>
+					</dd>
+				</dlentry>
+				<dlentry>
+					<dt>Vendors of tools</dt>
+					<dd>As all elements are specializations of existing elements that behave the same way, no
+						special processing needs to be added.</dd>
+				</dlentry>
+				<dlentry>
+					<dt>DITA community-at-large</dt>
+					<dd>The changes should not add to a perception of DITA complexity. The changes
+						should be simple and intuitive for end users to understand.</dd>
+				</dlentry>
+				<dlentry>
+					<dt>Producing migration instructions or tools</dt>
+					<dd>Not applicable</dd>
+				</dlentry>
+			</dl>
+		</section>
+		<section id="section_it3_nrw_nlb">
+			<title>Examples</title>
+			<p>This section provides examples of the new markup enabled by this proposal.</p>
+			<fig id="fig_jt3_nrw_nlb">
+				<title>Adding a diagnostics table to a troubleshooting topic</title>
+				<p>The following code sample shows how a troubleshooting topic would provide a
+					diagnostic table to help a user determine which cause and therefore which
+					solution applies to them.</p>
+				<codeblock>&lt;?xml version="1.0" encoding="UTF-8"?>
+&lt;!DOCTYPE troubleshooting PUBLIC "-//OASIS//DTD DITA 2.0 Troubleshooting//EN" "troubleshooting.dtd">
+&lt;troubleshooting>
+    &lt;title>Car is making funny noises.&lt;/title>
+    &lt;shortdesc/>
+    &lt;prolog/>
+    &lt;troublebody>
+       &lt;condition>
+           &lt;p>You probably know how your vehicle sounds when it’s running properly. Listening to your 
+              car can help you troubleshoot problems. If you hear a strange sound, pay attention and 
+              react accordingly.
+           &lt;/p>
+        &lt;/condition>
+       &lt;diagnostics>
+           &lt;diagnostics-general>
+              &lt;table frame="all" id="table_r2k_4sw_nlb">
+            	&lt;tgroup cols="2">
+              	  &lt;colspec colname="c1" colnum="1" colwidth="1*"/>
+              	  &lt;colspec colname="c2" colnum="2" colwidth="1*"/>
+               	 &lt;thead>
+               	     &lt;row>
+                	        &lt;entry>Symptom&lt;/entry>
+                	        &lt;entry>Probable Cause&lt;/entry>
+                 	   &lt;/row>
+                	&lt;/thead>
+                	&lt;tbody>
+                	    &lt;row>
+                	        &lt;entry>Clunking noise on bumps only&lt;/entry>
+                	        &lt;entry>&lt;xref href="#./checkstruts"/>&lt;/entry>
+                	    &lt;/row>
+                	    &lt;row>
+                	        &lt;entry>Continuous clunking noise&lt;/entry>
+                	        &lt;entry>&lt;xref href="#./checkballjoints"/>&lt;/entry>
+                	    &lt;/row>
+                	    &lt;row>
+                	        &lt;entry>Ticks when in neutral&lt;/entry>
+                	        &lt;entry>&lt;xref href="#./checkexhaust"/>&lt;/entry>
+                	    &lt;/row>
+                	    &lt;row>
+                	        &lt;entry>Ticks only in reverse&lt;/entry>
+                	        &lt;entry>&lt;xref href="#./checkbrakes"/>&lt;/entry>
+                	    &lt;/row>
+                	    &lt;row>
+                	        &lt;entry>Ticks in turns and curves&lt;/entry>
+                	        &lt;entry>&lt;xref href="#./checkcvjoint"/>&lt;/entry>
+                	    &lt;/row>
+                	    &lt;row>
+                	        &lt;entry>Only ticks when cold&lt;/entry>
+                	        &lt;entry>&lt;xref href="#./checkcatalyticconverter"/>&lt;/entry>
+                	    &lt;/row>
+                	    &lt;row>
+                	        &lt;entry>Ticks only at slow speed&lt;/entry>
+                	        &lt;entry>xref href="#./checkwheels"/>&lt;/entry>
+                	    &lt;/row>
+                	&lt;/tbody>
+           	 &lt;/tgroup>
+        	&lt;/table>
+            &lt;/diagnostics-general>
+       &lt;/diagnostics>
+       &lt;troubleSolution>
+            &lt;remedy id="checkstruts">
+              &lt;title>Checking your struts&lt;/title>
+              &lt;steps>
+                &lt;step>
+                   ...
+                &lt;/step>
+                ...
+              &lt;/steps>
+            &lt;/remedy>
+       &lt;/troubleSolution>
+       &lt;troubleSolution>
+            &lt;remedy id="checkballjoints">
+              &lt;title>Checking your ball joints&lt;/title>
+		&lt;steps>
+                &lt;step>
+                   ...
+                &lt;/step>
+                ...
+              &lt;/steps>
+            &lt;/remedy>
+       &lt;/troubleSolution>
+	&lt;troubleSolution>
+            &lt;remedy id="checkexhaust">
+              &lt;title>Checking your exhaust&lt;/title>
+		&lt;steps>
+                &lt;step>
+                   ...
+                &lt;/step>
+                ...
+              &lt;/steps>
+            &lt;/remedy>
+       &lt;/troubleSolution>
+	&lt;troubleSolution>
+            &lt;remedy id="checkbrakes">
+              &lt;title>Checking your brakes&lt;/title>
+		&lt;steps>
+                &lt;step>
+                   ...
+                &lt;/step>
+                ...
+              &lt;/steps>
+            &lt;/remedy>
+       &lt;/troubleSolution>
+	&lt;troubleSolution>
+            &lt;remedy id="checkcvjoint">
+              &lt;title>Checking your CV joints&lt;/title>
+		&lt;steps>
+                &lt;step>
+                   ...
+                &lt;/step>
+                ...
+              &lt;/steps>
+            &lt;/remedy>
+       &lt;/troubleSolution>
+	&lt;troubleSolution>
+            &lt;remedy id="checkcatalyticconverter">
+              &lt;title>Checking your catalytic converter&lt;/title>
+		&lt;steps>
+                &lt;step>
+                   ...
+                &lt;/step>
+                ...
+              &lt;/steps>
+            &lt;/remedy>
+       &lt;/troubleSolution>
+	&lt;troubleSolution>
+            &lt;remedy id="checkwheels">
+              &lt;title>Checking your wheels&lt;/title>
+		&lt;steps>
+                &lt;step>
+                   ...
+                &lt;/step>
+                ...
+              &lt;/steps>
+            &lt;/remedy>
+       &lt;/troubleSolution>
+&lt;/troubleshooting></codeblock>
+			</fig>
+			<fig id="fig_kt3_nrw_nlb">
+				<title>Adding step-by-step diagnostics to a troubleshooting topic</title>
+				<p>The following code sample shows how a troubleshooting topic would provide
+					step-by-step instructions to help a user determine which cause and therefore
+					which solution applies to them.</p>
+				<codeblock>&lt;?xml version="1.0" encoding="UTF-8"?>
+&lt;!DOCTYPE troubleshooting PUBLIC "-//OASIS//DTD DITA 2.0 Troubleshooting//EN" "troubleshooting.dtd">
+&lt;troubleshooting>
+    &lt;title>
+    &lt;shortdesc>
+    &lt;prolog/>
+    &lt;troublebody>
+       &lt;condition>
+       &lt;diagnostics>
+           &lt;diagnostics-steps>
+              &lt;steps>
+            	&lt;step>
+            	    &lt;cmd>OPen the command prompt and type &lt;userinput>ipconfig&lt;/userinput>.&lt;/cmd>
+            	    &lt;info>
+            	        &lt;p>The Default Gateway (listed last) is your router’s IP. Your computer’s IP
+            	            address is the number next to “IP Address.” If your computer’s IP address
+            	            starts with 169, the computer is not receiving a valid IP address. See
+            	            &lt;xref href="#./ipaddress"/>&lt;/p>
+            	    &lt;/info>
+            	&lt;/step>
+            	&lt;step>
+            	    &lt;cmd>If your address does not start with 169, type &lt;userinput>tracert
+            	            8.8.8.8&lt;/userinput> to view each step between your router and the Google DNS
+            	            servers.&lt;/cmd>
+            	    &lt;info>If the error comes up early along the pathway, see &lt;xref href="#./resetnetwork"/>&lt;/info>
+            	&lt;/step>
+            	&lt;step>
+            	    &lt;cmd>If everything is working with Google, use the command
+            	            &lt;cmdname>nslookup&lt;/cmdname> to determine if there's a problem with the
+            	        server you are trying to connect to.&lt;/cmd>
+            	    &lt;info>If you received results such as &lt;msgph>Timed Out&lt;/msgph>, &lt;msgph>Server Failure&lt;/msgph>, 
+                           &lt;msgph>Refused&lt;/msgph>, &lt;msgph>No Response from Server&lt;/msgph>, or &lt;msgph>Network is 
+                           Unreachable&lt;?msgph>, the problem originates in the DNS server for your destination. &lt;/info>
+            	&lt;/step>
+            	&lt;step>
+            	    &lt;cmd>If the previous steps turn up no problems, contact your ISP to see if they're having issues.&lt;/cmd>
+            	&lt;/step>
+        	&lt;/steps>
+           &lt;/diagnostics-steps>   
+       &lt;/diagnostics>
+       &lt;troubleSolution>
+            &lt;remedy id="ipaddress">
+              &lt;title>Resetting Your IP Address&lt;/title>
+		&lt;steps>
+                &lt;step>
+                   ...
+                &lt;/step>
+                ...
+              &lt;/steps>
+            &lt;/remedy>
+       &lt;/troubleSolution>
+       &lt;troubleSolution>
+            &lt;remedy id="resetnetwork">
+              &lt;title>Resetting Your Local Network&lt;/title>
+		&lt;steps>
+                &lt;step>
+                   ...
+                &lt;/step>
+                ...
+              &lt;/steps>
+            &lt;/remedy>
+       &lt;/troubleSolution>
+&lt;/troubleshooting></codeblock>
+			</fig>
+		</section>
+	</refbody>
+</reference>
+<?Pub Caret -3?>
+<?Pub *0000003625?>
