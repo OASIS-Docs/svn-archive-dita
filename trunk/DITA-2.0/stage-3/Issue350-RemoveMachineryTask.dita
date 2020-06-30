@@ -8,7 +8,7 @@
     <body>
       <section>
         <title>Champion</title>
-        <p>Zoë L Lawson, Casenet, LLC</p>
+        <p>Zoë L Lawson</p>
       </section>
       <section>
         <title>Tracking information</title>
@@ -61,8 +61,13 @@
           </strow>
           <strow>
             <stentry>Stage 3 proposal submitted to reviewers</stentry>
-            <stentry/>
-            <stentry>Include names of reviewers</stentry>
+            <stentry>28 June 2020</stentry>
+            <stentry>
+              <sl>
+                <sli>Kris Eberlein</sli>
+                <sli>Robert Anderson</sli>
+              </sl>
+            </stentry>
           </strow>
           <strow>
             <stentry>Stage 3 proposal (this document) submitted to TC</stentry>
@@ -87,38 +92,194 @@
       </section>
       <section>
         <title>Modified grammar files</title>
-        <p>The following files must be modified:</p>
+        <p>The following files must be removed:</p>
         <ul>
-          <li>(DTD) <filepath>bookmap.mod</filepath></li>
-          <li>(RNG) <filepath>bookmapMod.rng</filepath></li>
+          <li><filepath>dtd/machineryIndustry/machineryTask.dtd</filepath></li>
+          <li><filepath>dtd/machineryIndustry/machineryTaskbodyConstraint.mod</filepath></li>
+          <li><filepath>dtd/technicalContent/dtd/taskreqDomain.ent</filepath></li>
+          <li><filepath>dtd/technicalContent/dtd/taskreqDomain.mod</filepath></li>
+          <li><filepath>rng/machineryIndustry/rng/machineryTask.rng</filepath></li>
+          <li><filepath>rng/machineryIndustry/rng/machineryTaskbodyConstraintMod.rng</filepath></li>
+          <li><filepath>rng/technicalContent/rng/taskreqDomain.rng</filepath></li>
+        </ul>
+        <p>The entire folder <filepath>machineryIndustry</filepath> can be removed from both the
+            <filepath>dtd</filepath> and <filepath>rng</filepath> folders.</p>
+      </section>
+      <section>
+        <title>Modified catalog files</title>
+        <p>The following catalogs must be modified:</p>
+        <p>In the content below, the following conventions are used:</p>
+        <ul>
+          <li>Strike-through is used to indicate code to be removed, for example,
+              <line-through>remove</line-through>.</li>
+          <li>Ellipses (…) indicate where code is snipped for brevity.</li>
+        </ul>
+        <ul>
+          <li>The root dtd and rng catalogs that reference <codeph> &lt;nextCatalog
+              catalog="machineryIndustry/catalog.xml"/> </codeph>.<ul>
+              <li><filepath>dtd/catalog.xml</filepath><codeblock>&lt;?xml version="1.0" encoding="UTF-8"?>
+&lt;catalog xmlns="urn:oasis:names:tc:entity:xmlns:xml:catalog">
+   &lt;nextCatalog catalog="bookmap/catalog.xml"/>
+   &lt;nextCatalog catalog="classificationMap/catalog.xml"/>
+   <line-through>&lt;nextCatalog catalog="machineryIndustry/catalog.xml"/></line-through>
+   &lt;nextCatalog catalog="technicalContent/catalog.xml"/>
+   &lt;nextCatalog catalog="xnal/catalog.xml"/>
+&lt;/catalog></codeblock></li>
+              <li><filepath>rng/catalog.xml</filepath><codeblock>&lt;?xml version="1.0" encoding="UTF-8"?>
+&lt;catalog xmlns="urn:oasis:names:tc:entity:xmlns:xml:catalog">
+   &lt;nextCatalog catalog="bookmap/catalog.xml"/>
+   &lt;nextCatalog catalog="classificationMap/catalog.xml"/>
+   <line-through>&lt;nextCatalog catalog="machineryIndustry/catalog.xml"/></line-through>
+   &lt;nextCatalog catalog="technicalContent/catalog.xml"/>
+   &lt;nextCatalog catalog="xnal/catalog.xml"/>
+&lt;/catalog>
+</codeblock></li>
+            </ul></li>
+          <li>The Technical Content catalog that references the Task Requirements Domain.<ul>
+              <li><filepath>dtd/technicalContent/catalog.xml</filepath><codeblock>...
+   <line-through>&lt;public publicId="-//OASIS//ELEMENTS DITA 2.0 Task Requirements Domain//EN"</line-through>
+           <line-through>uri="dtd/taskreqDomain.mod"/></line-through>
+   <line-through>&lt;public publicId="-//OASIS//ELEMENTS DITA 2.x Task Requirements Domain//EN"</line-through>
+           <line-through>uri="dtd/taskreqDomain.mod"/></line-through>
+   <line-through>&lt;public publicId="-//OASIS//ENTITIES DITA 2.0 Task Requirements Domain//EN"</line-through>
+           <line-through>uri="dtd/taskreqDomain.ent"/></line-through>
+   <line-through>&lt;public publicId="-//OASIS//ENTITIES DITA 2.x Task Requirements Domain//EN"</line-through>
+           <line-through>uri="dtd/taskreqDomain.ent"/></line-through>
+...</codeblock></li>
+              <li><filepath>rng/technicalContent/catalog.xml</filepath><codeblock>...
+      <line-through>&lt;system systemId="urn:oasis:names:tc:dita:rng:taskreqDomain.rng:2.0"</line-through>
+              <line-through>uri="rng/taskreqDomain.rng"/></line-through>
+      <line-through>&lt;system systemId="urn:oasis:names:tc:dita:rng:taskreqDomain.rng:2.x"</line-through>
+              <line-through>uri="rng/taskreqDomain.rng"/></line-through>
+...</codeblock></li>
+            </ul></li>
         </ul>
       </section>
-      <fig>
-        <title>Changes to <filepath>bookmap.mod</filepath></title>
-        <codeblock/>
-      </fig>
-      <fig>
-        <title>Changes to <filepath>bookmapMod.rng</filepath></title>
-        <codeblock/>
-      </fig>
       <section>
         <title>Modified terminology</title>
         <p>None</p>
-        <!--<p>List any new or modified terms that are or should be part of the terminology topic: <xref href="http://docs.oasis-open.org/dita/dita/v1.3/errata01/os/complete/part1-base/archSpec/base/dita-terminology.html" format="html" scope="external"/>.</p><p>The exact definitions should be part of the following section.</p>-->
       </section>
       <section>
         <title>Modified specification documentation</title>
-        <p>Provide a listing of new or modified topics. For existing topics, provide the location of
-          the DITA 1.3 topic; for new topics, suggest where you think the topic should be located in
-          the TOC.</p>
-        <p>List the exact language suggested for the topics. For existing topics, you can use a
-          table to compare the DITA 1.3 text and the proposed text for DITA 2.0. For new topics, use
-          the templates nested within this topic. </p>
+        <p>Modify the following topics and maps:</p>
+        <ul>
+          <li><filepath>dita-techcomm/specification/archSpec/archSpec-technicalContent.ditamap</filepath>
+            <codeblock>...
+<line-through>&lt;topicref href="technicalContent/dita-machinerytask-topic.dita"/></line-through>
+...</codeblock></li>
+          <li><filepath>dita-techcomm/specification/langRef/technicalContent-elements.ditamap</filepath><codeblock>...
+        <line-through>&lt;!--Task requirements domain--></line-through>
+        <line-through>&lt;topicref href="containers/mitask-d.dita"></line-through>
+            <line-through>&lt;topicref href="technicalContent/prelreqs.dita" keys="prelreqs" navtitle="prelreqs"/></line-through>
+            <line-through>&lt;topicref href="technicalContent/closereqs.dita" keys="closereqs" navtitle="closereqs"/></line-through>
+            <line-through>&lt;topicref href="technicalContent/reqconds.dita" keys="reqconds" navtitle="reqconds"/></line-through>
+            <line-through>&lt;topicref href="technicalContent/reqcond.dita" keys="reqcond" navtitle="reqcond"/></line-through>
+            <line-through>&lt;topicref href="technicalContent/noconds.dita" keys="noconds" navtitle="noconds"/></line-through>
+            <line-through>&lt;topicref href="technicalContent/reqcontp.dita" keys="reqcontp" navtitle="reqcontp"/></line-through>
+            <line-through>&lt;topicref href="technicalContent/reqpers.dita" keys="reqpers" navtitle="reqpers"/></line-through>
+            <line-through>&lt;topicref href="technicalContent/personnel.dita" keys="personnel" navtitle="personnel"/></line-through>
+            <line-through>&lt;topicref href="technicalContent/perscat.dita" keys="perscat" navtitle="perscat"/></line-through>
+            <line-through>&lt;topicref href="technicalContent/perskill.dita" keys="perskill" navtitle="perskill"/></line-through>
+            <line-through>&lt;topicref href="technicalContent/esttime.dita" keys="esttime" navtitle="esttime"/></line-through>
+            <line-through>&lt;topicref href="technicalContent/supeqli.dita" keys="supeqli" navtitle="supeqli"/></line-through>
+            <line-through>&lt;topicref href="technicalContent/supequi.dita" keys="supequi" navtitle="supequi"/></line-through>
+            <line-through>&lt;topicref href="technicalContent/supequip.dita" keys="supequip" navtitle="supequip"/></line-through>
+            <line-through>&lt;topicref href="technicalContent/nosupeq.dita" keys="nosupeq" navtitle="nosupeq"/></line-through>
+            <line-through>&lt;topicref href="technicalContent/supplies.dita" keys="supplies" navtitle="supplies"/></line-through>
+            <line-through>&lt;topicref href="technicalContent/supply.dita" keys="supply" navtitle="supply"/></line-through>
+            <line-through>&lt;topicref href="technicalContent/supplyli.dita" keys="supplyli" navtitle="supplyli"/></line-through>
+            <line-through>&lt;topicref href="technicalContent/nosupply.dita" keys="nosupply" navtitle="nosupply"/></line-through>
+            <line-through>&lt;topicref href="technicalContent/spare.dita" keys="spare" navtitle="spare"/></line-through>
+            <line-through>&lt;topicref href="technicalContent/spares.dita" keys="spares" navtitle="spares"/></line-through>
+            <line-through>&lt;topicref href="technicalContent/sparesli.dita" keys="sparesli" navtitle="sparesli"/></line-through>
+            <line-through>&lt;topicref href="technicalContent/nospares.dita" keys="nospares" navtitle="nospares"/></line-through>
+            <line-through>&lt;topicref href="technicalContent/nosafety.dita" keys="nosafety" navtitle="nosafety"/></line-through>
+            <line-through>&lt;topicref href="technicalContent/safecond.dita" keys="safecond" navtitle="safecond"/></line-through>
+            <line-through>&lt;topicref href="technicalContent/safety.dita" keys="safety" navtitle="safety"/></line-through>
+            <line-through>&lt;/topicref></line-through>
+...</codeblock></li>
+          <li>Confirm the elements are removed from
+              <filepath>dita-techcomm/specification/langRef/quick-reference/technicalContent-elements-a-to-z.dita</filepath><codeblock>...
+        <line-through>&lt;sli>&lt;xref keyref="closereqs"/>&lt;/sli></line-through>
+...
+        <line-through>&lt;sli>&lt;xref keyref="esttime"/>&lt;/sli></line-through>
+...
+        <line-through>&lt;sli>&lt;xref keyref="noconds"/>&lt;/sli></line-through>
+        <line-through>&lt;sli>&lt;xref keyref="nosafety"/>&lt;/sli></line-through>
+        <line-through>&lt;sli>&lt;xref keyref="nospares"/>&lt;/sli></line-through>
+        <line-through>&lt;sli>&lt;xref keyref="nosupeq"/>&lt;/sli></line-through>
+        <line-through>&lt;sli>&lt;xref keyref="nosupply"/>&lt;/sli></line-through>
+...
+        <line-through>&lt;sli>&lt;xref keyref="perscat"/>&lt;/sli></line-through>
+        <line-through>&lt;sli>&lt;xref keyref="perskill"/>&lt;/sli></line-through>
+...
+        <line-through>&lt;sli>&lt;xref keyref="personnel"/>&lt;/sli></line-through>
+...
+        <line-through>&lt;sli>&lt;xref keyref="prelreqs"/>&lt;/sli></line-through>
+...
+        <line-through>&lt;sli>&lt;xref keyref="reqcond"/>&lt;/sli></line-through>
+        <line-through>&lt;sli>&lt;xref keyref="reqconds"/>&lt;/sli></line-through>
+        <line-through>&lt;sli>&lt;xref keyref="reqcontp"/>&lt;/sli></line-through>
+        <line-through>&lt;sli>&lt;xref keyref="reqpers"/>&lt;/sli></line-through>
+...
+        <line-through>&lt;sli>&lt;xref keyref="safecond"/>&lt;/sli></line-through>
+        <line-through>&lt;sli>&lt;xref keyref="safety"/>&lt;/sli></line-through>
+...
+        <line-through>&lt;sli>&lt;xref keyref="spare"/>&lt;/sli></line-through>
+        <line-through>&lt;sli>&lt;xref keyref="spares"/>&lt;/sli></line-through>
+        <line-through>&lt;sli>&lt;xref keyref="sparesli"/>&lt;/sli></line-through>
+...
+        <line-through>&lt;sli>&lt;xref keyref="supeqli"/>&lt;/sli></line-through>
+        <line-through>&lt;sli>&lt;xref keyref="supequi"/>&lt;/sli></line-through>
+        <line-through>&lt;sli>&lt;xref keyref="supequip"/>&lt;/sli></line-through>
+        <line-through>&lt;sli>&lt;xref keyref="supplies"/>&lt;/sli></line-through>
+        <line-through>&lt;sli>&lt;xref keyref="supply"/>&lt;/sli></line-through>
+        <line-through>&lt;sli>&lt;xref keyref="supplyli"/>&lt;/sli></line-through>
+...</codeblock></li>
+        </ul>
+        
+        <p>Remove the following topics:</p>
+        <ul>
+          <li><filepath>dita-techcomm/specification/archSpec/technicalContent/dita-machinerytask-topic.dita</filepath></li>
+          <li><filepath>dita-techcomm/specification/langRef/task-requirements-domain.ditamap</filepath></li>
+          <li><filepath>dita-techcomm/specification/langRef/containers/mitask-d.dita</filepath></li>
+          <li><filepath>dita-techcomm/specification/langRef/technicalContent/prelreqs.dita</filepath></li>
+          <li><filepath>dita-techcomm/specification/langRef/technicalContent/closereqs.dita</filepath></li>
+          <li><filepath>dita-techcomm/specification/langRef/technicalContent/reqconds.dita</filepath></li>
+          <li><filepath>dita-techcomm/specification/langRef/technicalContent/reqcond.dita</filepath></li>
+          <li><filepath>dita-techcomm/specification/langRef/technicalContent/noconds.dita</filepath></li>
+          <li><filepath>dita-techcomm/specification/langRef/technicalContent/reqcontp.dita</filepath></li>
+          <li><filepath>dita-techcomm/specification/langRef/technicalContent/reqpers.dita</filepath></li>
+          <li><filepath>dita-techcomm/specification/langRef/technicalContent/personnel.dita</filepath></li>
+          <li><filepath>dita-techcomm/specification/langRef/technicalContent/perscat.dita</filepath></li>
+          <li><filepath>dita-techcomm/specification/langRef/technicalContent/perskill.dita</filepath></li>
+          <li><filepath>dita-techcomm/specification/langRef/technicalContent/esttime.dita</filepath></li>
+          <li><filepath>dita-techcomm/specification/langRef/technicalContent/supeqli.dita</filepath></li>
+          <li><filepath>dita-techcomm/specification/langRef/technicalContent/supequi.dita</filepath></li>
+          <li><filepath>dita-techcomm/specification/langRef/technicalContent/supequip.dita</filepath></li>
+          <li><filepath>dita-techcomm/specification/langRef/technicalContent/nosupeq.dita</filepath></li>
+          <li><filepath>dita-techcomm/specification/langRef/technicalContent/supplies.dita</filepath></li>
+          <li><filepath>dita-techcomm/specification/langRef/technicalContent/supply.dita</filepath></li>
+          <li><filepath>dita-techcomm/specification/langRef/technicalContent/supplyli.dita</filepath></li>
+          <li><filepath>dita-techcomm/specification/langRef/technicalContent/nosupply.dita</filepath></li>
+          <li><filepath>dita-techcomm/specification/langRef/technicalContent/spare.dita</filepath></li>
+          <li><filepath>dita-techcomm/specification/langRef/technicalContent/spares.dita</filepath></li>
+          <li><filepath>dita-techcomm/specification/langRef/technicalContent/sparesli.dita</filepath></li>
+          <li><filepath>dita-techcomm/specification/langRef/technicalContent/nospares.dita</filepath></li>
+          <li><filepath>dita-techcomm/specification/langRef/technicalContent/nosafety.dita</filepath></li>
+          <li><filepath>dita-techcomm/specification/langRef/technicalContent/safecond.dita</filepath></li>
+          <li><filepath>dita-techcomm/specification/langRef/technicalContent/safety.dita</filepath></li>
+        </ul>
+        <!--<p>List the exact language suggested for the topics. For existing topics, you can use a table to compare the DITA 1.3 text and the proposed text for DITA 2.0. For new topics, use the templates nested within this topic. </p>-->
       </section>
       <section>
         <title>Migration plans for backwards incompatibilities</title>
-        <p>If the stage 2 proposal includes any backwards incompatible changes, describe how those
-          will be addressed, or describe the tools that can automate this change.</p>
+        <p>The Machinery Task domain is going to be removed from DITA 2.0. However, the files will
+          be modified to work with 2.0 and be made available in a DITA GitHub repository similar to
+            (<xref href="https://github.com/oasis-tcs/dita" format="html" scope="external"/>). </p>
+        <draft-comment author="Zoe" time="Draft 1">Do I need to include anything else here? Do I
+          need to explain how we'll get the files ready to work with 2.0? Or will all of that happen
+          outside of the formal process?</draft-comment>
       </section>
     </body>
     <!--<concept id="concept_aqh_5zt_3h"><title>New architectural topic (not specifically for a new element)</title><shortdesc/><conbody/></concept>-->
