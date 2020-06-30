@@ -1,0 +1,391 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE reference PUBLIC "-//OASIS//DTD DITA Reference//EN"
+ "reference.dtd">
+<reference id="IssueNumber00" xml:lang="en-us">
+<title>DITA 2.0 proposed feature #361: Split syntax and programming domains</title>
+<shortdesc>Split syntax diagram from programming domain so that they can be used (and supported)
+  independently.</shortdesc>
+<refbody>
+<section><title>Date and version information</title><p>Include the following information:<dl>
+<dlentry>
+<dt>Date that this feature proposal was completed</dt>
+<dd>June 30 2020</dd>
+</dlentry>
+<dlentry>
+<dt>Champion of the proposal</dt>
+<dd>Robert D Anderson</dd>
+</dlentry>
+<dlentry>
+<dt>Links to any previous versions of the proposal</dt>
+<dd>Original email to list: <xref
+        href="https://lists.oasis-open.org/archives/dita/202006/msg00038.html" format="html"
+        scope="external"/></dd>
+</dlentry>
+<dlentry>
+<dt>Links to minutes where this proposal was discussed at stage 1 and moved to stage 2</dt>
+<dd>June 30, 2020: link TBD</dd>
+</dlentry>
+<dlentry>
+<dt>Reviewers for Stage 2 proposal</dt>
+<dd/>
+</dlentry>
+<dlentry>
+<dt>Links to e-mail discussion that resulted in new versions of the proposal</dt>
+<dd>N/A</dd>
+</dlentry>
+<dlentry>
+<dt>Link to the GitHub issue</dt>
+<dd><xref href="https://github.com/oasis-tcs/dita/issues/361" format="html" scope="external"/></dd>
+</dlentry>
+</dl></p></section>
+<section><title>Original requirement or use case</title><p>Presented June 30, 2020: split syntax diagram domain from programming domain for easier
+    maintenance and support, and to simplify the process for hiding syntax diagram elements by those
+    who do not need them. The end result will be the existing programming domain (unchanged apart
+    from removal of these elements), and a new syntax diagram domain (containing the 15 elements
+    used for syntax diagram markup).</p></section>
+<section><title>Use cases</title><p>Splitting the domains has the following advantages:</p>
+   <ul id="ul_bj1_vdr_2mb">
+    <li>Authors that use some of the programming domain elements but do not need the 15 syntax
+     diagram elements can more easily remove them. With DITA 1.x this required the use of a
+     constraint, but with this proposal the domain is simply not included in the shell.</li>
+    <li>The grouping is more logical. The syntax diagram markup is made of the one diagram container
+      <xmlelement>syntaxdiagram</xmlelement>, along with 14 nested elements that can only ever be
+     used inside of the diagram. This is over half of the current programming domain for a set of
+     elements that most authors do not use. Placing them in a separate domain clarifies the intent,
+     that these are <b>only</b> related to syntax diagram markup.</li>
+    <li>Few applications today support rendering of syntax diagram markup as an actual diagram. To
+     my knowledge, the only tool that has been maintained within the last few years is this one, at
+     github: <xref href="https://github.com/robander/svg-syntaxdiagrams" format="html"
+      scope="external">svg-syntaxdiagrams</xref>. Separating the domains allows applications to
+     accurately claim full support for the programming domain, even if they do not have any support
+     for diagrams.</li>
+   </ul></section>
+<section rev="2.0">
+<title>New terminology</title>
+<p>N/A</p>
+</section>
+  <section>
+   <title>Proposed solution</title>
+   <ul id="ul_xvz_42r_2mb">
+    <li>The following 15 syntax diagram elements will be moved to a new "Syntax diagram domain":
+      <xref
+      href="http://docs.oasis-open.org/dita/dita/v1.3/errata02/os/complete/part2-tech-content/langRef/technicalContent/syntaxdiagram.html#syntaxdiagram"
+      format="html" scope="external" id="syntaxdiagram">syntaxdiagram</xref>, <xref
+       href="http://docs.oasis-open.org/dita/dita/v1.3/errata02/os/complete/part2-tech-content/langRef/technicalContent/groupseq.html#groupseq"
+       format="html" scope="external" id="groupseq">groupseq</xref>, 
+       <xref
+       href="http://docs.oasis-open.org/dita/dita/v1.3/errata02/os/complete/part2-tech-content/langRef/technicalContent/groupchoice.html#groupchoice"
+       format="html" scope="external" id="groupchoice">groupchoice</xref>,  <xref
+       href="http://docs.oasis-open.org/dita/dita/v1.3/errata02/os/complete/part2-tech-content/langRef/technicalContent/groupcomp.html#groupcomp"
+       format="html" scope="external" id="groupcomp">groupcomp</xref>, <xref
+       href="http://docs.oasis-open.org/dita/dita/v1.3/errata02/os/complete/part2-tech-content/langRef/technicalContent/fragment.html#fragment"
+       format="html" scope="external" id="fragment">fragment</xref>, <xref
+       href="http://docs.oasis-open.org/dita/dita/v1.3/errata02/os/complete/part2-tech-content/langRef/technicalContent/fragref.html#fragref"
+       format="html" scope="external" id="fragref">fragref</xref>, <xref
+       href="http://docs.oasis-open.org/dita/dita/v1.3/errata02/os/complete/part2-tech-content/langRef/technicalContent/synblk.html#synblk"
+       format="html" scope="external" id="synblk">synblk</xref>, <xref
+       href="http://docs.oasis-open.org/dita/dita/v1.3/errata02/os/complete/part2-tech-content/langRef/technicalContent/synnote.html#synnote"
+       format="html" scope="external" id="synnote">synnote</xref>, <xref
+       href="http://docs.oasis-open.org/dita/dita/v1.3/errata02/os/complete/part2-tech-content/langRef/technicalContent/synnoteref.html#synnoteref"
+       format="html" scope="external" id="synnoteref">synnoteref</xref>, <xref
+       href="http://docs.oasis-open.org/dita/dita/v1.3/errata02/os/complete/part2-tech-content/langRef/technicalContent/kwd.html#kwd"
+       format="html" scope="external" id="kwd">kwd</xref>, <xref
+       href="http://docs.oasis-open.org/dita/dita/v1.3/errata02/os/complete/part2-tech-content/langRef/technicalContent/var.html#var"
+       format="html" scope="external" id="var">var</xref>, <xref
+       href="http://docs.oasis-open.org/dita/dita/v1.3/errata02/os/complete/part2-tech-content/langRef/technicalContent/oper.html#oper"
+       format="html" scope="external" id="oper">oper</xref>, <xref
+       href="http://docs.oasis-open.org/dita/dita/v1.3/errata02/os/complete/part2-tech-content/langRef/technicalContent/delim.html#delim"
+       format="html" scope="external" id="delim">delim</xref>, <xref
+       href="http://docs.oasis-open.org/dita/dita/v1.3/errata02/os/complete/part2-tech-content/langRef/technicalContent/sep.html#sep"
+       format="html" scope="external" id="sep">sep</xref>, <xref
+       href="http://docs.oasis-open.org/dita/dita/v1.3/errata02/os/complete/part2-tech-content/langRef/technicalContent/repsep.html#repsep"
+       format="html" scope="external" id="repsep">repsep</xref></li>
+    <li>Content models and attribute sets are unmodified, apart from the <xmlatt>class</xmlatt>
+     attribute. The domain token for these elements will switch from <codeph>pr-d/NAME</codeph> to
+      <codeph>syntaxdiagram-d/NAME</codeph>.</li>
+    <li>File and entity names for these elements will match current patterns for domains.</li>
+    <li>The 11 remaining elements in the programming domain are unmodified.</li>
+   </ul>
+  </section>
+<section><title>Benefits</title><p>Address the following questions:<dl>
+<dlentry>
+<dt>Who will benefit from this feature?</dt>
+<dd>Information architects, authors, and tool implementors.</dd>
+</dlentry>
+<dlentry>
+<dt>What is the expected benefit?</dt>
+<dd>
+       <ul id="ul_vgz_3fr_2mb">
+        <li>Information architects can more easily exclude this set of elements.</li>
+        <li>Authors using those custom shells will not see these elements in insert-markup lists,
+         reducing confusion about elements (such as <xmlelement>kwd</xmlelement> vs the base element
+          <xmlelement>keyword</xmlelement>).</li>
+        <li>Tool implementors can now claim support for the programming domain, without needing to
+         develop support for rendering syntax diagrams.</li>
+       </ul>
+      </dd>
+</dlentry>
+<dlentry>
+<dt>How many people probably will make use of this feature?</dt>
+<dd>Many.</dd>
+</dlentry>
+<dlentry>
+<dt>How much of a positive impact is expected for the users who will make use of the feature?</dt>
+<dd>Minor positive impact.</dd>
+</dlentry>
+</dl></p></section>
+<section><title>Technical requirements</title><p>
+    <dl>
+     <dlentry>
+      <dt>Adding new elements or attributes</dt>
+      <dd>
+       <dl>
+        <dlentry>
+         <dt>Adding a domain</dt>
+         <dd>In the OASIS shells, all shells that currently use the programming domain will also get
+          the syntax diagram domain.</dd>
+        </dlentry>
+        <dlentry>
+         <dt>Adding an element</dt>
+         <dd>N/A</dd>
+        </dlentry>
+        <dlentry>
+         <dt>Adding an attribute</dt>
+         <dd>N/A</dd>
+        </dlentry>
+       </dl>
+      </dd>
+     </dlentry>
+     <dlentry rev="2.0">
+      <dt>Renaming or refactoring elements and attributes</dt>
+      <dd>
+       <dl>
+        <dlentry>
+         <dt>Renaming or refactoring an element</dt>
+         <dd>All syntax diagram elements will have their domain token modified to use
+           <codeph>syntaxdiagram-d/</codeph> in place of <codeph>pr-d/</codeph>. All other
+          information about the element (names, ancestry, content models, and attribute lists) are
+          unaffected.</dd>
+        </dlentry>
+        <dlentry>
+         <dt>Renaming or refactoring an attribute</dt>
+         <dd>N/A</dd>
+        </dlentry>
+       </dl>
+      </dd>
+     </dlentry>
+     <dlentry rev="2.0">
+      <dt>Removing elements or attributes</dt>
+      <dd>
+       <dl>
+        <dlentry>
+         <dt>Removing a topic or map specialization</dt>
+         <dd>N/A</dd>
+        </dlentry>
+        <dlentry>
+         <dt>Removing a domain entirely, or from select document types</dt>
+         <dd>N/A</dd>
+        </dlentry>
+        <dlentry>
+         <dt>Removing an element</dt>
+         <dd>Elements will be removed from the programming domain, but re-integrated using the
+          syntax diagram domain.</dd>
+        </dlentry>
+        <dlentry>
+         <dt>Removing an attribute</dt>
+         <dd>N/A</dd>
+        </dlentry>
+       </dl>
+      </dd>
+     </dlentry>
+     <dlentry>
+      <dt>Processing impact</dt>
+      <dd>Tools with any support for the syntax diagram names today will need to be updated to
+       recognize new class attribute tokens. The change has no other processing impact; tools that
+       do not support syntax diagrams today are unlikely to add that support (with or without this
+       proposed change).</dd>
+     </dlentry>
+    </dl>
+    <dl>
+     <dlentry>
+      <dt>Overall usability</dt>
+      <dd>No impact to authors.</dd>
+     </dlentry>
+    </dl>
+   </p></section>
+<section rev="2.0">
+<title>Backwards compatibility</title>
+<p>DITA 2.0 is the first DITA release that is open to changes affecting backwards compatibility. To
+help highlight any impact, does this proposal involve any of the following?</p>
+<dl>
+<dlentry>
+<dt>Was this change previously announced in an earlier version of DITA?</dt>
+<dd>No.</dd>
+</dlentry>
+<dlentry>
+<dt>Removing a document type that was shipped in DITA 1.3?</dt>
+<dd>No.</dd>
+</dlentry>
+<dlentry>
+<dt>Removing a domain that was shipped in DITA 1.3?</dt>
+<dd>No.</dd>
+</dlentry>
+<dlentry>
+<dt>Removing a domain from a document type shell that was shipped in DITA 1.3?</dt>
+     <dd>No, but it is splitting one domain into two, so some elements will be dropped without an
+      update to shells.</dd>
+</dlentry>
+<dlentry>
+<dt>Removing or renaming an element that was shipped in DITA 1.3?</dt>
+<dd>No.</dd>
+</dlentry>
+<dlentry>
+<dt>Removing or renaming an attribute that was shipped in DITA 1.3?</dt>
+<dd>No.</dd>
+</dlentry>
+<dlentry>
+<dt>Changing the meaning of an element or attribute in a way that would disallow existing
+usage?</dt>
+<dd>No.</dd>
+</dlentry>
+<dlentry>
+<dt>Changing a content model by removing something that was previously allowed, or by requiring
+something that was not?</dt>
+<dd>No.</dd>
+</dlentry>
+<dlentry>
+<dt>Changing specialization ancestry?</dt>
+<dd>Yes; all syntax diagram elements will now use <codeph>syntaxdiagram-d/</codeph> where they
+      previously used <codeph>pr-d/</codeph></dd>
+</dlentry>
+<dlentry>
+<dt>Removing or replacing a processing feature that was defined in DITA 1.3?</dt>
+<dd>No.</dd>
+</dlentry>
+<dlentry>
+<dt>Are element or attribute groups being renamed or shuffled?</dt>
+<dd>The programming domain is being split into two groups.</dd>
+</dlentry>
+</dl>
+</section>
+<section rev="2.0">
+<title>Migration plan</title>
+<p>If the answer to any question in the previous section is "yes":</p>
+<dl>
+<dlentry>
+<dt>Might any existing documents need to be migrated?</dt>
+<dd>It is possible, though unlikely, that documents save class attributes in the content file. Those
+      class attributes would need to be updated.</dd>
+</dlentry>
+<dlentry>
+<dt>Might any existing processors or implementations need to change their expectations?</dt>
+<dd>Yes, they need to add support for the new <xmlatt>class</xmlatt> attribute token for these
+      already-defined elements. Otherwise no change.</dd>
+</dlentry>
+<dlentry>
+<dt>Might any existing specialization or constraint modules need to be migrated?</dt>
+<dd>
+      <ul id="ul_dcl_5gr_2mb">
+       <li>If anyone has specialized syntax diagrams, the ancestry would need to change in those
+        specialized elements. This is considered extremely unlikely.</li>
+       <li>Constraint modules that remove the syntax diagram markup can be discarded in favor of
+        simply not including the new domain. If the constraint also modifies other programming
+        domain behavior, then it can be simplifed by removing any portion related to diagrams.</li>
+       <li>Authors that use custom shells, and wish to continue using syntax diagrams, will need to
+        add this domain to their shell along with other OASIS domain modules.</li>
+      </ul>
+     </dd>
+</dlentry>
+<dlentry>
+<dt>If no migration need is anticipated, why not?</dt>
+<dd>N/A</dd>
+</dlentry>
+</dl>
+</section>
+  <section>
+   <title>Costs</title>
+   <p>Outline the impact (time and effort) of the feature on the following groups.</p>
+<dl>
+<dlentry>
+<dt>Maintainers of the grammar files</dt>
+<dd>Small amount of time to split the domain files.</dd>
+</dlentry>
+<dlentry>
+<dt>Editors of the DITA specification</dt>
+<dd>
+<ul>
+<li>A new topic will be required to group the new domain elements.</li>
+<li>The syntax diagram element topics will need very minor elements to correct the domain
+        inheritance.</li>
+</ul>
+</dd>
+</dlentry>
+<dlentry>
+<dt>Vendors of tools</dt>
+<dd>Tools will need to be updated to recognize the new domain tokens alongside the old domain
+      tokens.</dd>
+</dlentry>
+<dlentry>
+<dt>DITA community-at-large</dt>
+<dd>
+<ul>
+<li>Will this feature add to the perception that DITA is becoming too complex? No</li>
+<li>Will it be simple for end users to understand? Yes</li>
+<li rev="2.0">If the feature breaks backwards compatibility, how many documents are likely to be
+        affected, and what is the cost of migration? Only impact is to grammar files, content files
+        should be unaffected</li>
+</ul>
+</dd>
+</dlentry>
+<dlentry>
+<dt>Producing migration instructions or tools</dt>
+<dd>
+<ul>
+<li>How extensive will migration instructions be, if it is integrated into an overall 1.3 → 2.0
+        migration publication or white paper? Minimal; search-and-replace for 15 class attribute
+        tokens.</li>
+<li>Will this require an independent white paper or other publication to provide migration details?
+        No</li>
+<li>Do migration tools need to be created before this change can be made? If so, how complex will
+        those tools be to create and to use? No</li>
+</ul>
+</dd>
+</dlentry>
+</dl>
+  </section>
+<section><title>Examples</title>
+   <p>The class attributes for these elements are
+    currently:<codeblock>&lt;!ATTLIST  syntaxdiagram class CDATA "+ topic/fig pr-d/syntaxdiagram ">
+&lt;!ATTLIST  delim        class CDATA "+ topic/ph pr-d/delim ">
+&lt;!ATTLIST  fragment     class CDATA "+ topic/figgroup pr-d/fragment ">
+&lt;!ATTLIST  fragref      class CDATA "+ topic/xref pr-d/fragref ">
+&lt;!ATTLIST  groupchoice  class CDATA "+ topic/figgroup pr-d/groupchoice ">
+&lt;!ATTLIST  groupcomp    class CDATA "+ topic/figgroup pr-d/groupcomp ">
+&lt;!ATTLIST  groupseq     class CDATA "+ topic/figgroup pr-d/groupseq ">
+&lt;!ATTLIST  kwd          class CDATA "+ topic/keyword pr-d/kwd ">
+&lt;!ATTLIST  oper         class CDATA "+ topic/ph pr-d/oper ">
+&lt;!ATTLIST  repsep       class CDATA "+ topic/ph pr-d/repsep ">
+&lt;!ATTLIST  sep          class CDATA "+ topic/ph pr-d/sep ">
+&lt;!ATTLIST  synblk       class CDATA "+ topic/figgroup pr-d/synblk ">
+&lt;!ATTLIST  synnote      class CDATA "+ topic/fn pr-d/synnote ">
+&lt;!ATTLIST  synnoteref   class CDATA "+ topic/xref pr-d/synnoteref ">
+&lt;!ATTLIST  var          class CDATA "+ topic/ph pr-d/var "></codeblock></p>
+   <p>After the update they will
+    be:<codeblock>&lt;!ATTLIST  syntaxdiagram class CDATA "+ topic/fig syntaxdiagram-d/syntaxdiagram ">
+&lt;!ATTLIST  delim        class CDATA "+ topic/ph syntaxdiagram-d/delim ">
+&lt;!ATTLIST  fragment     class CDATA "+ topic/figgroup syntaxdiagram-d/fragment ">
+&lt;!ATTLIST  fragref      class CDATA "+ topic/xref syntaxdiagram-d/fragref ">
+&lt;!ATTLIST  groupchoice  class CDATA "+ topic/figgroup syntaxdiagram-d/groupchoice ">
+&lt;!ATTLIST  groupcomp    class CDATA "+ topic/figgroup syntaxdiagram-d/groupcomp ">
+&lt;!ATTLIST  groupseq     class CDATA "+ topic/figgroup syntaxdiagram-d/groupseq ">
+&lt;!ATTLIST  kwd          class CDATA "+ topic/keyword syntaxdiagram-d/kwd ">
+&lt;!ATTLIST  oper         class CDATA "+ topic/ph syntaxdiagram-d/oper ">
+&lt;!ATTLIST  repsep       class CDATA "+ topic/ph syntaxdiagram-d/repsep ">
+&lt;!ATTLIST  sep          class CDATA "+ topic/ph syntaxdiagram-d/sep ">
+&lt;!ATTLIST  synblk       class CDATA "+ topic/figgroup syntaxdiagram-d/synblk ">
+&lt;!ATTLIST  synnote      class CDATA "+ topic/fn syntaxdiagram-d/synnote ">
+&lt;!ATTLIST  synnoteref   class CDATA "+ topic/xref syntaxdiagram-d/synnoteref ">
+&lt;!ATTLIST  var          class CDATA "+ topic/ph syntaxdiagram-d/var "></codeblock></p></section>
+</refbody>
+</reference><?Pub Caret -3?>
+<?Pub *0000003625?>
