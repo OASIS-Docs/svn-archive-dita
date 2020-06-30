@@ -1,0 +1,422 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE dita PUBLIC "-//OASIS//DTD DITA Composite//EN" "ditabase.dtd">
+<dita>
+  <topic id="topic_aqh_5zt_3h">
+    <title>Stage 3: #316 Add <xmlelement>diagnostics element</xmlelement> to troubleshooting
+      topic</title>
+    <shortdesc>Add an optional <xmlelement>diagnostics</xmlelement> element to the troubleshooting
+      topic. This element will provide a location for authors to provide information about how to
+      determine the cause of a problem and thus apply the correct remedy.</shortdesc>
+    <body>
+      <section>
+        <title>Champion</title>
+        <sl>
+          <sli>Dawn Stevens, Comtech Services, Inc.</sli>
+          <sli>Kristen James Eberlein, Eberlein Consulting LLC (grammar file implementation)</sli>
+        </sl>
+      </section>
+      <section>
+        <title>Tracking information</title>
+        <simpletable frame="all" relcolwidth="1.0* 1.0* 1.0*">
+          <sthead>
+            <stentry>Event</stentry>
+            <stentry>Date</stentry>
+            <stentry>Links</stentry>
+          </sthead>
+          <strow>
+            <stentry>Stage 1 proposal accepted</stentry>
+            <stentry/>
+            <stentry>Include link to meeting minutes</stentry>
+          </strow>
+          <strow>
+            <stentry>Stage 2 proposal submitted</stentry>
+            <stentry/>
+            <stentry>Include links to DITA and HTML versions</stentry>
+          </strow>
+          <strow>
+            <stentry>Stage 2 proposal discussed</stentry>
+            <stentry/>
+            <stentry>Include link to meeting minutes</stentry>
+          </strow>
+          <strow>
+            <stentry>Stage 2 proposal approved</stentry>
+            <stentry/>
+            <stentry>Include link to meeting minutes</stentry>
+          </strow>
+          <strow>
+            <stentry>Stage 3 proposal submitted to reviewers</stentry>
+            <stentry/>
+            <stentry>Include names of reviewers</stentry>
+          </strow>
+          <strow>
+            <stentry>Stage 3 proposal (this document) submitted to TC</stentry>
+            <stentry/>
+            <stentry/>
+          </strow>
+        </simpletable>
+      </section>
+      <section>
+        <title>Approved technical requirements</title>
+        <p conref="../stage-2/Issue316-Diagnostics.dita#IssueNumber00/proposed-solution"/>
+        <p conref="../stage-2/Issue316-Diagnostics.dita#IssueNumber00/technical-requirements"/>
+      </section>
+      <section>
+        <title>Dependencies or interrelated proposals</title>
+        <p>None.</p>
+      </section>
+      <section>
+        <title>Modified grammar files</title>
+        <p>This proposal will require modifications to the following files:</p>
+        <ul>
+          <li><filepath>troubleshooting.mod</filepath></li>
+          <li><filepath>troubleshooting.rng</filepath></li>
+        </ul>
+        <p>In the content below, the following conventions are used:</p>
+        <ul>
+          <li>Bold is used to indicate code to be added, for example, <b>addition</b>.</li>
+          <li>Line-through and red text is used to indicate code to be removed, for example,
+              <line-through>removal</line-through>.</li>
+          <li>Ellipses (…) indicate where code is snipped for brevity.</li>
+        </ul>
+        <fig>
+          <title>Changes to <filepath>troubleshooting.mod</filepath></title>
+          <codeblock>...
+&lt;!-- ============================================================= -->
+&lt;!--                   ELEMENT NAME ENTITIES                       -->
+&lt;!-- ============================================================= -->
+
+&lt;!ENTITY % troubleshooting          "troubleshooting"                >
+&lt;!ENTITY % troublebody              "troublebody"                    >
+&lt;!ENTITY % cause                    "cause"                          >
+&lt;!ENTITY % condition                "condition"                      >
+&lt;!ENTITY % remedy                   "remedy"                         ><b>
+&lt;!ENTITY % diagnostics              "diagnostics"                    >
+&lt;!ENTITY % diagnostics-general      "diagnostics-general"            >
+&lt;!ENTITY % diagnostics-steps        "diagnostics-steps"              ></b>
+&lt;!ENTITY % responsibleParty         "responsibleParty"               >
+&lt;!ENTITY % troubleSolution          "troubleSolution"                >
+
+&lt;!-- ============================================================= -->
+&lt;!--                    ELEMENT DECLARATIONS                       -->
+&lt;!-- ============================================================= -->
+...
+
+
+&lt;!--                    LONG NAME: Troubleshooting Body            -->
+&lt;!ENTITY % troublebody.content
+                       "((%condition;)?,
+                         <b>(%diagnostics;)?,</b>
+                         (%troubleSolution;)+)?"
+...<b>
+&lt;!--                    LONG NAME: Diagnostics                      -->
+&lt;!ENTITY % diagnostics.content
+                       "((%diagnostics-general;)|(%diagnostics-steps;)?)"
+>
+&lt;!ENTITY % diagnostics.attributes
+              "%univ-atts;"
+>
+&lt;!ELEMENT  diagnostics %diagnostics.content;>
+&lt;!ATTLIST  diagnostics %diagnostics.attributes;>
+
+&lt;!--                    LONG NAME: Diagnostics general              -->
+&lt;!ENTITY % diagnostics-general.content
+                       "(%section.blocks.only.cnt;)?"
+>
+&lt;!ENTITY % diagnostics-general.attributes
+              "%univ-atts;
+               spectitle
+                          CDATA
+                                    #IMPLIED"
+>
+&lt;!ELEMENT  diagnostics-general %diagnostics-general.content;>
+&lt;!ATTLIST  diagnostics-general %diagnostics-general.attributes;>
+
+&lt;!--                    LONG NAME: Diagnostics steps                -->
+&lt;!ENTITY % diagnostics-steps.content
+                       "((%title;)?,
+                         (%steps; |
+                          %steps-unordered; |
+                          %steps-informal;))"
+>
+&lt;!ENTITY % diagnostics-steps.attributes
+              "%univ-atts;
+               spectitle
+                          CDATA
+                                    #IMPLIED"
+>
+&lt;!ELEMENT  diagnostics-steps %diagnostics-steps.content;>
+&lt;!ATTLIST  diagnostics-steps %diagnostics-steps.attributes;></b>
+
+&lt;!-- ============================================================= -->
+&lt;!--             SPECIALIZATION ATTRIBUTE DECLARATIONS             -->
+&lt;!-- ============================================================= -->
+  
+&lt;!ATTLIST  troubleshooting     class CDATA "- topic/topic troubleshooting/troubleshooting ">
+&lt;!ATTLIST  troublebody         class CDATA "- topic/body troubleshooting/troublebody ">
+&lt;!ATTLIST  troubleSolution     class CDATA "- topic/bodydiv troubleshooting/troubleSolution ">
+&lt;!ATTLIST  cause               class CDATA "- topic/section troubleshooting/cause ">
+&lt;!ATTLIST  condition           class CDATA "- topic/section troubleshooting/condition "><b>
+&lt;!ATTLIST  diagnostics         class CDATA "- topic/bodydiv troubleshooting/diagnostics ">
+&lt;!ATTLIST  diagnostics-general class CDATA "- topic/section troubleshooting/diagnostics-general ">
+&lt;!ATTLIST  diagnostics-steps   class CDATA "- topic/section troubleshooting/diagnostics-steps "></b>
+&lt;!ATTLIST  remedy              class CDATA "- topic/section troubleshooting/remedy ">
+&lt;!ATTLIST  responsibleParty    class CDATA "- topic/p troubleshooting/responsibleParty ">
+  
+&lt;!-- ================== End of DITA Troubleshooting <line-through>Domain</line-through><b>Topic</b> ==================== --></codeblock>
+        </fig>
+        <fig>
+          <title>Changes to <filepath>troubleshooting.rng</filepath></title>
+          <codeblock>...
+  &lt;div>
+    &lt;a:documentation>ELEMENT TYPE NAME PATTERNS&lt;/a:documentation>
+    ...
+    <b>&lt;define name="diagnostics">
+      &lt;ref name="diagnostics.element"/>
+    &lt;/define>
+    &lt;define name="diagnostics-general">
+      &lt;ref name="diagnostics-general.element"/>
+    &lt;/define>
+    &lt;define name="diagnostics-steps">
+      &lt;ref name="diagnostics-steps.element"/>
+    &lt;/define>
+</b>  &lt;/div>
+...
+  &lt;div>
+    &lt;a:documentation>ELEMENT TYPE DECLARATIONS&lt;/a:documentation>
+    &lt;div>
+    ...
+    &lt;div>
+      &lt;a:documentation> LONG NAME: Troubleshooting Body &lt;/a:documentation>
+      &lt;define name="troublebody.content">
+        &lt;optional>
+          &lt;optional>
+            &lt;ref name="condition"/>
+          &lt;/optional>
+          <b>&lt;optional>
+            &lt;ref name="diagnostics"/>
+          &lt;/optional></b>
+          &lt;oneOrMore>
+            &lt;ref name="troubleSolution"/>
+          &lt;/oneOrMore>
+        &lt;/optional>
+      &lt;/define>
+      ...
+      <b>&lt;div>
+      &lt;a:documentation> LONG NAME: Diagnostics &lt;/a:documentation>
+      &lt;define name="diagnostics.content">
+          &lt;choice>
+            &lt;ref name="diagnostics-general"/>
+            &lt;ref name="diagnostics-steps"/>
+          &lt;/choice>        
+      &lt;/define>
+      &lt;define name="diagnostics.attributes">
+        &lt;ref name="univ-atts"/>
+      &lt;/define>
+      &lt;define name="diagnostics.element">
+        &lt;element name="diagnostics" dita:longName="Diagnostics" dita:since="2.0">
+          &lt;a:documentation>
+            &lt;![CDATA[
+    Category: Troubleshooting elements
+  ]]&gt;&lt;/a:documentation>
+          &lt;ref name="diagnostics.attlist"/>
+          &lt;ref name="diagnostics.content"/>
+        &lt;/element>
+      &lt;/define>
+      &lt;define name="diagnostics.attlist" combine="interleave">
+        &lt;ref name="diagnostics.attributes"/>
+      &lt;/define>  
+    &lt;/div>
+        &lt;div>
+      &lt;a:documentation> LONG NAME: Diagnostics General &lt;/a:documentation>
+      &lt;define name="diagnostics-general.content">
+        &lt;optional>
+          &lt;ref name="section.blocks.only.cnt"/>
+        &lt;/optional>
+      &lt;/define>
+      &lt;define name="diagnostics-general.attributes">
+        &lt;ref name="univ-atts"/>
+        &lt;optional>
+          &lt;attribute name="spectitle"/>
+        &lt;/optional>
+      &lt;/define>
+      &lt;define name="diagnostics-general.element">
+        &lt;element name="diagnostics-general" dita:longName="Diagnostics General" dita:since="2.0">
+          &lt;a:documentation>
+            &lt;![CDATA[
+    Category: Troubleshooting elements
+  ]]&gt;&lt;/a:documentation>
+          &lt;ref name="diagnostics-general.attlist"/>
+          &lt;ref name="diagnostics-general.content"/>
+        &lt;/element>
+      &lt;/define>
+      &lt;define name="diagnostics-general.attlist" combine="interleave">
+        &lt;ref name="diagnostics-general.attributes"/>
+      &lt;/define>
+    &lt;/div>
+    &lt;div>
+      &lt;a:documentation> LONG NAME: Diagnostics Steps &lt;/a:documentation>
+      &lt;define name="diagnostic-steps.content">
+        &lt;optional>
+          &lt;ref name="title"/>
+        &lt;/optional>
+        &lt;choice>
+          &lt;ref name="steps"/>
+          &lt;ref name="steps-unordered"/>
+          &lt;ref name="steps-informal"/>
+        &lt;/choice>
+      &lt;/define>
+      &lt;define name="diagnostic-steps.attributes">
+        &lt;optional>
+          &lt;attribute name="spectitle"/>
+        &lt;/optional>
+        &lt;ref name="univ-atts"/>
+      &lt;/define>
+      &lt;define name="diagnostics-steps.element">
+        &lt;element name="diagnostic-steps" dita:longName="Diagnostics Steps" dita:since="2.0">
+          &lt;a:documentation>
+            &lt;![CDATA[
+    Category: Troubleshooting elements
+  ]]&gt;&lt;/a:documentation>
+          &lt;ref name="diagnostic-steps.attlist"/>
+          &lt;ref name="diagnostic-steps.content"/>
+        &lt;/element>
+      &lt;/define>
+      &lt;define name="diagnostic-steps.attlist" combine="interleave">
+        &lt;ref name="diagnostic-steps.attributes"/>
+      &lt;/define>
+    &lt;/div></b>
+    &lt;/div>
+    &lt;div>
+    &lt;a:documentation>SPECIALIZATION ATTRIBUTE DECLARATIONS&lt;/a:documentation>
+    ...
+    <b>&lt;define name="diagnostics.attlist" combine="interleave">
+      &lt;optional>
+        &lt;attribute name="class" a:defaultValue="- topic/bodydiv troubleshooting/diagnostics "/>
+      &lt;/optional>
+    &lt;/define>
+        &lt;define name="diagnostics-general.attlist" combine="interleave">
+      &lt;optional>
+        &lt;attribute name="class" a:defaultValue="- topic/section troubleshooting/diagnostics-general "/>
+      &lt;/optional>
+    &lt;/define>
+        &lt;define name="diagnostics-steps.attlist" combine="interleave">
+      &lt;optional>
+        &lt;attribute name="class" a:defaultValue="- topic/section troubleshooting/diagnostics-steps "/>
+      &lt;/optional>
+    &lt;/define></b>
+  &lt;/div>
+  ...</codeblock>
+        </fig>
+      </section>
+<section>
+<title>Modified terminology</title>
+<p>None.</p>
+</section>
+      <section>
+        <title>Modified specification documentation</title>
+        <p>Provide a listing of new or modified topics. For existing topics, provide the location of
+the DITA 1.3 topic; for new topics, suggest where you think the topic should be located in the
+TOC.</p>
+        <p>List the exact language suggested for the topics. For existing topics, you can use a
+table to compare the DITA 1.3 text and the proposed text for DITA 2.0. For new topics, use the
+templates nested within this topic. </p>
+      </section>
+<section>
+<title>Migration plans for backwards incompatibilities</title>
+<p>Not applicable.</p>
+</section>
+    </body>
+    <concept id="concept_aqh_5zt_3h">
+      <title>New architectural topic (not specifically for a new element)</title>
+      <shortdesc/>
+      <conbody/>
+    </concept>
+<reference id="diagnostics" xml:lang="en-us">
+      <title><xmlelement>diagnostics</xmlelement></title>
+      <shortdesc/>
+      <prolog>
+        <metadata>
+          <keywords/>
+        </metadata>
+      </prolog>
+      <refbody>
+        <section id="usage-information">
+          <title>Usage information</title>
+        </section>
+        <section id="rendering-expectations">
+          <title>Rendering expectations</title>
+        </section>
+        <section id="processing-expectations">
+          <title>Processing expectations</title>
+        </section>
+        <section id="specialization-hierarchy">
+          <title>Specialization hierarchy</title>
+        </section>
+        <section id="attributes">
+          <title>Attributes</title>
+        </section>
+        <example id="example" otherprops="examples">
+          <title>Example</title>
+        </example>
+      </refbody>
+    </reference>
+    <reference xml:lang="en-us" id="reference_qgc_jq4_2mb">
+      <title><xmlelement>diagnostics-general</xmlelement></title>
+      <shortdesc/>
+      <prolog>
+        <metadata>
+          <keywords/>
+        </metadata>
+      </prolog>
+      <refbody>
+        <section>
+          <title>Usage information</title>
+        </section>
+        <section>
+          <title>Rendering expectations</title>
+        </section>
+        <section>
+          <title>Processing expectations</title>
+        </section>
+        <section>
+          <title>Specialization hierarchy</title>
+        </section>
+        <section>
+          <title>Attributes</title>
+        </section>
+        <example otherprops="examples">
+          <title>Example</title>
+        </example>
+      </refbody>
+    </reference>
+    <reference xml:lang="en-us" id="reference_xvd_kq4_2mb">
+      <title><xmlelement>diagnostics-steps</xmlelement></title>
+      <shortdesc/>
+      <prolog>
+        <metadata>
+          <keywords/>
+        </metadata>
+      </prolog>
+      <refbody>
+        <section>
+          <title>Usage information</title>
+        </section>
+        <section>
+          <title>Rendering expectations</title>
+        </section>
+        <section>
+          <title>Processing expectations</title>
+        </section>
+        <section>
+          <title>Specialization hierarchy</title>
+        </section>
+        <section>
+          <title>Attributes</title>
+        </section>
+        <example otherprops="examples">
+          <title>Example</title>
+        </example>
+      </refbody>
+    </reference>
+  </topic>
+</dita>
