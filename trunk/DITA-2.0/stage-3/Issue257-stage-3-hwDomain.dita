@@ -45,7 +45,12 @@
           <strow>
             <stentry>Stage 3 proposal submitted to reviewers</stentry>
             <stentry/>
-            <stentry>Include names of reviewers</stentry>
+            <stentry>
+              <sl>
+                <sli>Deb Bissantz</sli>
+                <sli>Dr. Carsten Brennecke</sli>
+              </sl>
+            </stentry>
           </strow>
           <strow>
             <stentry>Stage 3 proposal (this document) submitted to TC</stentry>
@@ -123,7 +128,7 @@
 &lt;!--                   ELEMENT NAME ENTITIES                       -->
 &lt;!-- ============================================================= -->
 
-&lt;!ENTITY % hwControl  "hwcontrol"                                    >
+&lt;!ENTITY % hwcontrol  "hwcontrol"                                    >
 &lt;!ENTITY % partno     "partno"                                       >
 
 &lt;!-- ============================================================= -->
@@ -132,7 +137,7 @@
 
 &lt;!--                    LONG NAME:  Hardware control               -->
 &lt;!ENTITY % hwcontrol.content
-                       "(%ph.cnt;)*"
+                       "(%ph.cnt;)*"<draft-comment author="Zoe">do we leave this as ph.cnt, or do we try to add our constraints here?</draft-comment>
 >
 &lt;!ENTITY % hwcontrol.attributes
               "keyref
@@ -502,50 +507,118 @@
       </section>
       <section>
         <title>Modified specification documentation</title>
-        <p>Provide a listing of new or modified topics. For existing topics, provide the location of
-          the DITA 1.3 topic; for new topics, suggest where you think the topic should be located in
-          the TOC.</p>
-        <p>List the exact language suggested for the topics. For existing topics, you can use a
-          table to compare the DITA 1.3 text and the proposed text for DITA 2.0. For new topics, use
-          the templates nested within this topic. </p>
+        <p>Three new topics.</p>
+        <ul>
+          <li><filepath>langref/containers/hwdomain.dita</filepath> - Container for the Hardware
+            domain.</li>
+          <li><filepath>langRef/technicalContent/hwcontrol.dita</filepath></li>
+          <li><filepath>langRef/technicalContent/partno.dita</filepath></li>
+        </ul>
+        <p>Suggest this is added to
+          <filepath>langRef/technicalContent-elements.ditamap</filepath>.</p>
+        <codeblock>...
+   &lt;!--Equation domain-->
+   &lt;mapref href="equation-domain-elements.ditamap"/>
+   <b>&lt;!--Hardware domain-->
+   &lt;mapref href="hardware-domain-elements.ditamap"/></b>
+   &lt;!--Markup domain-->
+   &lt;mapref href="markup-domain-elements.ditamap"/>
+...</codeblock>
+        <p>One new ditamap, <filepath>langRef/hardware-domain-elements.ditamap</filepath>.</p>
+        <codeblock>&lt;?xml version="1.0" encoding="UTF-8"?>
+&lt;!DOCTYPE map PUBLIC "-//OASIS//DTD DITA Map//EN" "map.dtd">
+&lt;map>
+ &lt;title>Software domain elements&lt;/title>
+ &lt;topicref href="containers/hwdomain.dita" navtitle="Hardware domain">
+  &lt;topicref href="technicalContent/hwcontrol.dita" keys="hwcontrol" navtitle="hwcontrol"/>
+  &lt;topicref href="technicalContent/partno.dita" keys="partno" navtitle="partno"/>
+ &lt;/topicref>
+&lt;/map>
+</codeblock>
       </section>
-      <section>
-        <title>Migration plans for backwards incompatibilities</title>
-        <p>If the stage 2 proposal includes any backwards incompatible changes, describe how those
-          will be addressed, or describe the tools that can automate this change.</p>
-      </section>
+      <!--<section><title>Migration plans for backwards incompatibilities</title><p>If the stage 2 proposal includes any backwards incompatible changes, describe how those will be addressed, or describe the tools that can automate this change.</p></section>-->
     </body>
-    <concept id="concept_aqh_5zt_3h">
-      <title>New architectural topic (not specifically for a new element)</title>
-      <shortdesc/>
+    <concept id="hwdomain">
+      <title>Hardware domain</title>
+      <shortdesc>The hardware domain elements are used to document physical devices.</shortdesc>
       <conbody/>
     </concept>
-    <reference id="element-name" xml:lang="en-us">
-      <title>Element reference topic: <xmlelement>element-name</xmlelement></title>
-      <shortdesc/>
+    <reference id="hwcontrol" xml:lang="en-us">
+      <title><xmlelement>hwcontrol</xmlelement></title>
+      <shortdesc>The <xmlelement>hwcontrol</xmlelement> element represents the name of a key,
+        button, switch, or other physical control on a device. <ph id="hwdesc">This element is part
+          of the DITA hardware domain, a special set of DITA elements designed to document hardware
+          information.</ph></shortdesc>
       <prolog>
         <metadata>
-          <keywords/>
+          <keywords>
+            <indexterm>hardware controls</indexterm>
+            <indexterm>hardware components<indexterm>controls</indexterm></indexterm>
+            <indexterm>hardware
+              domain<indexterm><xmlelement>hwcontrol</xmlelement></indexterm></indexterm>
+          </keywords>
         </metadata>
       </prolog>
       <refbody>
         <section id="usage-information">
           <title>Usage information</title>
+          <p>If you require different output between different types of hardware controls, you can
+            use the <xmlatt>outputclass</xmlatt> attribute to distinguish between different types of
+            usage. </p>
         </section>
-        <section id="rendering-expectations">
-          <title>Rendering expectations</title>
-        </section>
-        <section id="processing-expectations">
-          <title>Processing expectations</title>
-        </section>
+        <!--<section id="rendering-expectations"><title>Rendering expectations</title></section>-->
+        <!--<section id="processing-expectations"><title>Processing expectations</title></section>-->
         <section id="specialization-hierarchy">
           <title>Specialization hierarchy</title>
+          <p>The <xmlelement>hwcontrol</xmlelement> element is specialized from
+              <xmlelement>ph</xmlelement>. It is defined in the hardware domain module.</p>
         </section>
-        <section id="attributes">
-          <title>Attributes</title>
-        </section>
+        <!--<section id="attributes"><title>Attributes</title></section>-->
         <example id="example" otherprops="examples">
           <title>Example</title>
+          <codeblock>&lt;step>&lt;cmd>If the command is already running, 
+select the command window and press &lt;hwcontrol>CTRL+C&lt;/hwcontrol>
+to end processing.&lt;/cmd>&lt;/step></codeblock>
+          <codeblock>&lt;step>&lt;cmd>After entering the amount you received, press &lt;hwcontrol>Amt Tend&lt;/hwcontrol>.&lt;/cmd>
+&lt;stepresult>This opens the cash drawer. The display shows the amount of change to give the customer.&lt;/stepresult>&lt;/step></codeblock>
+          <codeblock>&lt;step>&lt;cmd>To set your machine for this type of hem, set the &lt;hwcontrol outputclass="knob">Stitch Length&lt;/hwcontrol> to 
+&lt;userinput>3&lt;/userinput> and the &lt;hwcontrol outputclass="lever">Stitch Selector&lt;/hwcontrol> to &lt;userinput>D&lt;/userinput>.</codeblock>
+          <codeblock>&lt;step>&lt;cmd>To sew backwards, set the &lt;hwcontrol outputclass="discrete-control">Stitch Length&lt;/hwcontrol> to 
+&lt;userinput>Reverse&lt;/userinput> and press the &lt;hwcontrol outputclass="continuous-control">pedal&lt;/hwcontrol> with your foot.</codeblock>
+        </example>
+      </refbody>
+    </reference>
+    <reference xml:lang="en-us" id="partno">
+      <title><xmlelement>partno</xmlelement></title>
+      <shortdesc>The <xmlelement>partno</xmlelement> element represents a part number. This element
+        is part of the DITA hardware domain, a special set of DITA elements designed to document
+        hardware information.</shortdesc>
+      <prolog>
+        <metadata>
+          <keywords>
+            <indexterm>part number</indexterm>
+            <indexterm>hardware
+              domain<indexterm><xmlelement>partno</xmlelement></indexterm></indexterm>
+          </keywords>
+        </metadata>
+      </prolog>
+      <refbody>
+        <!--<section><title>Usage information</title></section>-->
+        <!--<section id="rendering-expectations"><title>Rendering expectations</title></section>-->
+        <!--<section id="processing-expectations"><title>Processing expectations</title></section>-->
+        <section>
+          <title>Specialization hierarchy</title>
+          <p>The <xmlelement>partno</xmlelement> element is specialized from
+              <xmlelement>keyword</xmlelement>. It is defined in the hardware domain module.</p>
+        </section>
+        <!--<section id="attributes"><title>Attributes</title></section>-->
+        <example otherprops="examples">
+          <title>Example</title>
+          <codeblock>&lt;p>The basic model, &lt;partno>DB-123-456&lt;/partno>, is an entry model. Most users can take advantage of all features with 
+little to no set up. The &lt;partno>DB-123-456&lt;/partno> is available with all systems.</codeblock>
+          <codeblock>&lt;step>
+    &lt;cmd>Place the replacement &lt;hwcontrol>Component &lt;partno>DB-123-789&lt;/partno>&lt;/hwcontrol> in the slot and secure with the 4 screws.&lt;/cmd>
+   &lt;/step></codeblock>
         </example>
       </refbody>
     </reference>
