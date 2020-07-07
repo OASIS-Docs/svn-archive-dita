@@ -19,8 +19,9 @@
           </sthead>
           <strow>
             <stentry>Stage 1 proposal accepted</stentry>
-            <stentry/>
-            <stentry/>
+            <stentry>24 March 2020</stentry>
+            <stentry><xref href="https://lists.oasis-open.org/archives/dita/202003/msg00045.html"
+                format="html" scope="external">Minutes</xref></stentry>
           </strow>
           <strow>
             <stentry>Stage 2 proposal submitted</stentry>
@@ -59,9 +60,25 @@
         <p>None</p>
       </section>
       <section>
+        <title>Removed grammar files</title>
+        <p>The following files must be removed:</p>
+        <ul>
+          <li><filepath>dtd/base/mediaDomain.ent</filepath></li>
+          <li><filepath>dtd/base/mediaDomain.mod</filepath></li>
+          <li><filepath>rng/base/mediaDomain.rng</filepath></li>
+        </ul>
+        <p>The following files must be modified to remove references to the removed files:</p>
+        <ul>
+          <li><filepath>dtd/base/catalog.xml</filepath></li>
+          <li>
+            <filepath>rng/base/catalog.xml</filepath></li>
+        </ul>
+      </section>
+      <section>
         <title>Modified grammar files</title>
         <p>The following files must be modified:</p>
         <ul>
+          <li>(DITD) <filepath>commonElements.ent</filepath></li>
           <li>(DITD) <filepath>commonElements.mod</filepath></li>
           <li>(RNG) <filepath>commonElements.rng</filepath></li>
         </ul>
@@ -74,17 +91,21 @@
         </ul>
       </section>
       <fig>
-        <title>Changes to <filepath>commonElements.mod</filepath></title>
+        <title>Changes to <filepath>commonElements.ent</filepath></title>
         <codeblock>...
 &lt;!-- ============================================================= -->
-&lt;!--                   ELEMENT NAME ENTITIES                       -->
+&lt;!--                    ELEMENT NAME ENTITIES                      -->
 &lt;!-- ============================================================= -->
 ...
-&lt;!ENTITY % audio           "audio"                                   >
-&lt;!ENTITY % video           "video"                                   >
-&lt;!ENTITY % media-source    "media-source"                            >
-&lt;!ENTITY % media-track     "media-track"                             >
-...
+&lt;!ENTITY % audio             "audio"                                 >
+&lt;!ENTITY % video             "video"                                 >
+&lt;!ENTITY % media-source      "media-source"                          >
+&lt;!ENTITY % media-track       "media-track"                           >
+...</codeblock>
+      </fig>
+      <fig>
+        <title>Changes to <filepath>commonElements.mod</filepath></title>
+        <codeblock>...
 &lt;!-- ============================================================= -->
 &lt;!--                    ELEMENT DECLARATIONS                       -->
 &lt;!-- ============================================================= -->
@@ -170,7 +191,7 @@
                poster
                           CDATA
                                     #IMPLIED
-               poster-keyref                          
+               posterkeyref                          
                           CDATA
                                     #IMPLIED
                href
@@ -216,15 +237,13 @@
                        "EMPTY"
 >
 &lt;!ENTITY % media-track.attributes
-              "%univ-atts;
-               href
+              "href
                           CDATA
                                     #IMPLIED
                keyref
                           CDATA
                                     #IMPLIED
-               type
-                          (subtitles |
+               kind       (subtitles |
                            captions |
                            descriptions |
                            chapters |
@@ -243,14 +262,14 @@
 &lt;!ATTLIST  audio          class CDATA "- topic/audio ">
 &lt;!ATTLIST  video          class CDATA "- topic/video ">
 &lt;!ATTLIST  media-source   class CDATA "- topic/media-source ">
-&lt;!ATTLIST  media-track    class CDATA "+- topic/media-track ">
+&lt;!ATTLIST  media-track    class CDATA "- topic/media-track ">
 ...</codeblock>
         <p>In addition, <xmlelement>audio</xmlelement> and <xmlelement>video</xmlelement> must be
           added to the following entities:</p>
         <ul>
           <li><parameterentity>basic.block</parameterentity></li>
-          <li><parameterentity>basic.block.nonote</parameterentity></li>
           <li><parameterentity>basic.blocknotbl</parameterentity></li>
+          <li><parameterentity>basic.block.nonote</parameterentity></li>
           <li><parameterentity>basic.block.nopara</parameterentity></li>
           <li><parameterentity>basic.block.nolq</parameterentity></li>
           <li><parameterentity>basic.block.notbnofg</parameterentity></li>
@@ -258,7 +277,7 @@
         </ul>
       </fig>
       <fig>
-        <title>Changes to <filepath>commonElements.rng</filepath></title>
+        <title>Changes to <filepath>commonElementsMod.rng</filepath></title>
         <codeblock>...
   &lt;div>
     &lt;a:documentation>ELEMENT TYPE NAME PATTERNS&lt;/a:documentation>
@@ -279,6 +298,7 @@
   &lt;/div>
   &lt;div>
     ...
+  &lt;div>
     <b>&lt;a:documentation xml:space="preserve"> LONG NAME: Audio&lt;/a:documentation>
     &lt;define name="audio.content">
       &lt;optional>
@@ -434,7 +454,7 @@
         &lt;attribute name="keyref"/>
       &lt;/optional>
       &lt;optional>
-        &lt;attribute name="poster-keyref"/>
+        &lt;attribute name="posterkeyref"/>
       &lt;/optional>
       &lt;optional>
         &lt;attribute name="type"/>
@@ -509,7 +529,7 @@
         &lt;attribute name="keyref"/>
       &lt;/optional>
       &lt;optional>
-        &lt;attribute name="type">
+        &lt;attribute name="kind">
           &lt;choice>
             &lt;value>subtitles&lt;/value>
             &lt;value>captions&lt;/value>
@@ -568,8 +588,8 @@
           added to the following patterns:</p>
         <ul>
           <li>basic.block</li>
-          <li>basic.block.nonote</li>
           <li>basic.blocknotbl</li>
+          <li>basic.block.nonote</li>
           <li>basic.block.nopara</li>
           <li>basic.block.nolq</li>
           <li>basic.block.notbnofg</li>
@@ -655,14 +675,14 @@
                   default value is <keyword>true</keyword>.</dd>
               </dlentry>
               <dlentry>
-                <dt><!--<xmlatt>data</xmlatt>--><xmlatt>href</xmlatt></dt>
+                <dt><xmlatt>href</xmlatt></dt>
                 <!--KJE: RDA and I discussed this on 29 April 2019. We could not come up with a phrasing that would not include "should". Adding this comment so that we don't have the discussion again.-->
                 <dd>Specifies the absolute or relative URI of the audio resource. If
                     <xmlatt>href</xmlatt> is specified, <xmlatt>type</xmlatt> should be specified
                   also.</dd>
               </dlentry>
               <dlentry>
-                <dt><!--<xmlatt>datakeyref</xmlatt>--><xmlatt>keyref</xmlatt></dt>
+                <dt><xmlatt>keyref</xmlatt></dt>
                 <dd>Provides a key reference to the audio resource. When specified and the key is
                   resolvable, the key-provided URI is used. If the key referenced by
                     <xmlatt>keyref</xmlatt> cannot be resolved, and <xmlatt>href</xmlatt> is
@@ -793,20 +813,17 @@
                 keyref="attributes-universal"/> and the attributes defined below.</p>
             <dl>
               <dlentry>
-                <dt><!--<xmlatt>value</xmlatt>--><xmlatt>href</xmlatt></dt>
+                <dt><xmlatt>href</xmlatt></dt>
                 <dd>Specifies the URI of the media resource.</dd>
               </dlentry>
               <dlentry>
                 <dt><xmlatt>keyref</xmlatt></dt>
-                <dd>Specifies a key reference to the media
-                  resource.<!--If both <xmlatt>keyref</xmlatt> and <xmlatt>value</xmlatt> are specified, the resource referenced by <xmlatt>keyref</xmlatt> takes precedence unless the key cannot be resolved, in which case the resource specified by <xmlatt>value</xmlatt> is used as a fallback.--></dd>
+                <dd>Specifies a key reference to the media resource.</dd>
               </dlentry>
-              <!--<dlentry><dt><xmlatt>name</xmlatt></dt><dd>The value is fixed to <keyword>source</keyword>.</dd></dlentry>-->
               <dlentry>
                 <dt><xmlatt>type</xmlatt></dt>
                 <dd>Specifies the MIME type of the media resource.</dd>
               </dlentry>
-              <!--<dlentry><dt><xmlatt>valuetype</xmlatt></dt><dd>The value is fixed to <keyword>ref</keyword>.</dd></dlentry>-->
             </dl>
           </div>
         </section>
@@ -858,12 +875,10 @@
               </dlentry>
               <dlentry>
                 <dt><xmlatt>keyref</xmlatt></dt>
-                <dd>A key reference to the track
-                  resource.<!--If both <xmlatt>keyref</xmlatt> and <xmlatt>href</xmlatt> are specified, the resource referenced by <xmlatt>keyref</xmlatt> takes precedence unless the key cannot be resolved, in which case the resource specified by <xmlatt>href</xmlatt> is used as a fallback.--></dd>
+                <dd>A key reference to the track resource.</dd>
               </dlentry>
-              <!--<dlentry><dt><xmlatt>name</xmlatt></dt><dd>The value is fixed to <keyword>track</keyword>.</dd></dlentry>-->
               <dlentry>
-                <dt><xmlatt>type</xmlatt></dt>
+                <dt><xmlatt>kind</xmlatt></dt>
                 <dd>Specifies the usage for the track resource. This attribute is modeled on the
                     <xmlatt>kind</xmlatt> attribute on the HTML5 <xmlelement>track</xmlelement>
                   element, as described by the <xref
@@ -874,8 +889,8 @@
                       <dt>captions</dt>
                       <dd>Transcription or translation of the dialogue, sound effects, relevant
                         musical cues, and other relevant audio information. This is intended for use
-                        when the soundtrack is unavailable (for example, because it is muted or
-                        because the user is hard-of-hearing). This information is rendered over the
+                        when the soundtrack is unavailable, for example, because it is muted or
+                        because the user is hard-of-hearing. This information is rendered over the
                         video and labeled as appropriate for hard-of-hearing users.</dd>
                     </dlentry>
                     <dlentry>
@@ -887,9 +902,9 @@
                     <dlentry>
                       <dt>descriptions</dt>
                       <dd>Textual descriptions of the video component of the media resource. This is
-                        intended for audio synthesis when the visual component is unavailable (for
+                        intended for audio synthesis when the visual component is unavailable, for
                         example, because the user is interacting with the application without a
-                        screen or because the user is blind). Descriptions are synthesized as
+                        screen or because the user is blind. Descriptions are synthesized as
                         separate audio tracks.</dd>
                     </dlentry>
                     <dlentry>
@@ -900,8 +915,8 @@
                     <dlentry>
                       <dt>subtitles</dt>
                       <dd>Transcription or translation of the dialogue, suitable for when the sound
-                        is available but not understood (for example, because the user does not
-                        understand the language of the soundtrack). Subtitles are rendered over the
+                        is available but not understood, for example, because the user does not
+                        understand the language of the soundtrack. Subtitles are rendered over the
                         video.</dd>
                     </dlentry>
                     <dlentry>
@@ -996,13 +1011,13 @@
             </dlentry>
             <dlentry platform="dita">
               <!--KJE: RDA and I discussed this on 29 April 2019. We could not come up with a phrasing that would not include "should". Adding this comment so that we don't have the discussion again.-->
-              <dt><!--<xmlatt>data</xmlatt>--><xmlatt>href</xmlatt></dt>
+              <dt><xmlatt>href</xmlatt></dt>
               <dd>Specifies the absolute or relative URI of the video resource. If
                   <xmlatt>href</xmlatt> is specified, <xmlatt>type</xmlatt> should be specified
                 also.</dd>
             </dlentry>
             <dlentry platform="dita">
-              <dt><!--<xmlatt>datakeyref</xmlatt>--><xmlatt>keyref</xmlatt></dt>
+              <dt><xmlatt>keyref</xmlatt></dt>
               <dd>Provides a key reference to the video resource. When specified and the key is
                 resolvable, the key-provided URI is used. If the key referenced by
                   <xmlatt>keyref</xmlatt> cannot be resolved, and <xmlatt>href</xmlatt> is
@@ -1028,10 +1043,12 @@
             </dlentry>
             <dlentry>
               <dt><xmlatt>poster</xmlatt></dt>
-              <dd>Specifies the image that is rendered before video playback begins.<draft-comment
-                  author="Kristen J Eberlein" time="28 June 2020">
-                  <p>Is this an absolute or relative URI? A key reference?</p>
-                </draft-comment></dd>
+              <dd>Specifies the absolute or relative URI of the image that is rendered before video
+                playback begins.</dd>
+            </dlentry>
+            <dlentry>
+              <dt><xmlatt>posterkeyref</xmlatt></dt>
+              <dd>Provides a key reference for the poster image.</dd>
             </dlentry>
             <dlentry platform="dita">
               <dt><xmlatt>tabindex</xmlatt></dt>
@@ -1042,7 +1059,6 @@
                 (WHATWG version).</dd>
             </dlentry>
             <dlentry platform="dita">
-              <!-- Identical to definition in video topic -->
               <dt><xmlatt>type</xmlatt></dt>
               <dd>Indicates the MIME type for the video resource. This attribute enables processors
                 to avoid loading unsupported resources. If <xmlatt>type</xmlatt> is not specified

@@ -10,7 +10,7 @@
    <dl>
     <dlentry>
      <dt>Date that this feature proposal was completed</dt>
-     <dd>28 June 2020</dd>
+     <dd>06 July 2020</dd>
     </dlentry>
     <dlentry>
      <dt>Champion of the proposal</dt>
@@ -33,7 +33,12 @@
     </dlentry>
     <dlentry>
      <dt>Reviewers for Stage 2 proposal</dt>
-     <dd>Carlos Evia, Virginia Tech, and Chris Nitchie, Individual member</dd>
+     <dd>
+      <sl>
+       <sli>Carlos Evia, Virginia Tech</sli>
+       <sli>Chris Nitchie, Individual member</sli>
+      </sl>
+     </dd>
     </dlentry>
     <dlentry>
      <dt>Links to e-mail discussion that resulted in new versions of the proposal</dt>
@@ -105,8 +110,11 @@
       <dd><b>Contained by:</b>
        <xmlelement>audio</xmlelement> and <xmlelement>video</xmlelement></dd>
       <dd><b>Attributes:</b><ul>
-        <li>Universal attributes</li>
-        <li><xmlatt>href</xmlatt>, <xmlatt>keyref</xmlatt>, and <xmlatt>type</xmlatt></li>
+        <li>Universal attributes. <ph rev="review-1">Note that <xmlatt>xml:lang</xmlatt> on
+           <xmlelement>media-track</xmlelement>will specify the language of the target resource,
+          analogous to <xmlatt>lang</xmlatt> on <xmlelement>track</xmlelement> in HTML5.</ph></li>
+        <li><xmlatt>href</xmlatt>, <xmlatt>keyref</xmlatt>, and <xmlatt rev="review-1"
+         >kind</xmlatt></li>
        </ul></dd>
      </dlentry>
      <dlentry>
@@ -124,7 +132,7 @@
         <li><xmlatt>height</xmlatt> and <xmlatt>width</xmlatt></li>
         <li><xmlatt>autoplay</xmlatt>, <xmlatt>controls</xmlatt>, <xmlatt>loop</xmlatt>,
           <xmlatt>muted</xmlatt>, <xmlatt>poster</xmlatt>, and <xmlatt>tabindex</xmlatt></li>
-        <li><xmlatt>poster-keyref</xmlatt></li>
+        <li><xmlatt rev="review-1">posterkeyref</xmlatt></li>
        </ul></dd>
      </dlentry>
     </dl>
@@ -169,9 +177,15 @@
     <dlentry>
      <dt>Processing impact</dt>
      <dd>
-      <p>Most of the elements and attributes have one-to-one mappings to the equivalent HTML5
-       markup, thus making HTML conversions relatively simple. Conversions into other output
-       formats, such as PDF, will require extra effort.</p>
+      <p>Implementers will need to add the new markup to their processing logic for key resolution,
+       especially <xmlatt>posterkeyref</xmlatt> on the <xmlelement>video</xmlelement> element.</p>
+      <p rev="review-1">Tools and systems that manage, analyze, and report on relationships between
+       objects will need to be updated to consider the <xmlelement>audio</xmlelement>,
+        <xmlelement>video</xmlelement>, <xmlelement>media-source</xmlelement>, and
+        <xmlelement>media-track</xmlelement> elements.</p>
+      <p rev="review-1">Most of the elements and attributes have one-to-one mappings to the
+       equivalent HTML5 markup, thus making HTML conversions relatively simple. Conversions into
+       other output formats, such as PDF, will require extra effort.</p>
      </dd>
     </dlentry>
    </dl>
@@ -222,6 +236,8 @@
          <xmlelement>video</xmlelement> elements</li>
        <li>Processors to ensure proper handling of <xmlelement>audio</xmlelement> and
          <xmlelement>video</xmlelement> elements for various output formats</li>
+       <li rev="review-1">Tools and systems that manage, analyze, and report on relationships
+        between objects</li>
       </ul>
      </dd>
     </dlentry>
@@ -250,7 +266,7 @@
    <fig>
     <title>An <xmlelement>audio</xmlelement> element with three formats</title>
     <codeblock>
-&lt;audio href="mysong.mp3">
+&lt;audio href="mysong.mp3" <ph rev="review-1">type="audio/mpeg"</ph>>
    &lt;fallback>Audio playback is unavailable.&lt;/fallback>
    &lt;media-source href="mysong.wav" type="audio/wav" />
    &lt;media-source href="mysong.ogg" type="audio/ogg" />
@@ -276,10 +292,10 @@
 &lt;video width="500px" height="300px"
        autoplay="true" controls="false" poster="poster.png">
   &lt;fallback>Video playback not available.&lt;/fallback>
-  &lt;media-source href="myvideo.mp4" type="video/mpeg-4"/>
-  &lt;media-source href="myvideo.ogg" type="video/ogg"/>
-  &lt;media-track href="myvideo-subtitles-en.vtt" type="subtitles" xml:lang="en"/>
-  &lt;media-track href="myvideo-subtitles-fr.vtt" type="subtitles" xml:lang="fr"/>
+  &lt;media-source href="myvideo.mp4" <ph rev="review-1">kind</ph>="video/mpeg-4"/>
+  &lt;media-source href="myvideo.ogg" <ph rev="review-1">kind</ph>="video/ogg"/>
+  &lt;media-track href="myvideo-subtitles-en.vtt" <ph rev="review-1">kind</ph>="subtitles" xml:lang="en"/>
+  &lt;media-track href="myvideo-subtitles-fr.vtt" <ph rev="review-1">kind</ph>="subtitles" xml:lang="fr"/>
 &lt;/video>
 </codeblock>
    </fig>
