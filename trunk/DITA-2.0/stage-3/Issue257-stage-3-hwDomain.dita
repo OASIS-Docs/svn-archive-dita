@@ -48,7 +48,7 @@
           </strow>
           <strow>
             <stentry>Stage 3 proposal submitted to reviewers</stentry>
-            <stentry>8 July 2020</stentry>
+            <stentry>8 July 2020<p>Revised 26 July 2020</p></stentry>
             <stentry>
               <sl>
                 <sli>Deb Bissantz</sli>
@@ -58,7 +58,7 @@
           </strow>
           <strow>
             <stentry>Stage 3 proposal (this document) submitted to TC</stentry>
-            <stentry/>
+            <stentry>27 July 2020</stentry>
             <stentry/>
           </strow>
         </simpletable>
@@ -139,10 +139,7 @@
 &lt;!--                    ELEMENT DECLARATIONS                       -->
 &lt;!-- ============================================================= -->
 
-&lt;!--                    LONG NAME:  Hardware control               --><draft-comment author="Zoe">This limits what can be contained within hwcontrol. 
-However, it does not allow ph or keyword. 
-On the plus side, that means we're not inheriting a zillion bizarre elements,
-On the down side, no ph or keyword. Is that okay?</draft-comment>
+&lt;!--                    LONG NAME:  Hardware control               -->
 &lt;!ENTITY % hwcontrol.content
                      "(#PCDATA |
                %include; |
@@ -165,9 +162,10 @@ On the down side, no ph or keyword. Is that okay?</draft-comment>
 &lt;!ATTLIST  hwcontrol %hwcontrol.attributes;>
 
 
-&lt;!--                    LONG NAME: Part number                      -->
+&lt;!--                    LONG NAME: Part number                      --><draft-comment author="Zoe" time="Draft 2">I added data to partno</draft-comment>
 &lt;!ENTITY % partno.content
                        "(#PCDATA |
+                         %data; |
                          %draft-comment; |
                          %required-cleanup; |
                          %text; |
@@ -277,12 +275,13 @@ files and how to make sure they work.</draft-comment>&lt;?xml version="1.0" enco
     &lt;/define>
   &lt;/div>
   
-  &lt;div>
+<draft-comment author="Zoe" time="Draft 2">I added data to partno</draft-comment>  &lt;div>
     &lt;a:documentation>LONG NAME: Part number&lt;/a:documentation>
     &lt;define name="partno.content">
       &lt;zeroOrMore>
         &lt;choice>
           &lt;text/>
+          &lt;ref name="data"/>
           &lt;ref name="draft-comment"/>
           &lt;ref name="required-cleanup"/>
           &lt;ref name="text"/>
