@@ -1,0 +1,139 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE dita PUBLIC "-//OASIS//DTD DITA Composite//EN" "ditabase.dtd">
+<dita>
+  <topic id="topic_aqh_5zt_3h">
+    <title>Stage 3: #361: Split syntax and programming domains</title>
+    <shortdesc>Split syntax diagram from programming domain so that they can be used (and supported)
+      independently.</shortdesc>
+    <body>
+      <section>
+        <title>Champion</title>
+        <p>Robert D Anderson</p>
+      </section>
+      <section>
+        <title>Tracking information</title>
+        <simpletable frame="all" relcolwidth="1.0* 1.0* 1.0*">
+          <sthead>
+            <stentry>Event</stentry>
+            <stentry>Date</stentry>
+            <stentry>Links</stentry>
+          </sthead>
+          <strow>
+            <stentry>Stage 1 proposal accepted</stentry>
+            <stentry>June 30, 2020</stentry>
+            <stentry><xref href="https://lists.oasis-open.org/archives/dita/202007/msg00011.html"
+                format="html" scope="external"/></stentry>
+          </strow>
+          <strow>
+            <stentry>Stage 2 proposal submitted</stentry>
+            <stentry>June 30, 2020</stentry>
+            <stentry><xref href="https://lists.oasis-open.org/archives/dita/202007/msg00002.html"
+                format="html" scope="external"/></stentry>
+          </strow>
+          <strow>
+            <stentry>Stage 2 proposal discussed</stentry>
+            <stentry>7 July 2020</stentry>
+            <stentry><xref href="https://lists.oasis-open.org/archives/dita/202007/msg00010.html"
+                format="html" scope="external"/></stentry>
+          </strow>
+          <strow>
+            <stentry>Stage 2 proposal approved</stentry>
+            <stentry>28 July 2020</stentry>
+            <stentry><xref href="https://lists.oasis-open.org/archives/dita/202008/msg00000.html"
+                format="html" scope="external"/></stentry>
+          </strow>
+          <strow>
+            <stentry>Stage 3 proposal submitted to reviewers</stentry>
+            <stentry>25 August 2020</stentry>
+            <stentry>Frank Wegmann, Deb Bissantz, Chris Nitchie</stentry>
+          </strow>
+          <strow>
+            <stentry>Stage 3 proposal (this document) submitted to TC</stentry>
+            <stentry/>
+            <stentry/>
+          </strow>
+        </simpletable>
+      </section>
+      <section>
+        <title>Approved technical requirements</title>
+        <p>Split the programming domain into two comains, with
+            <xmlelement>syntaxdiagram</xmlelement> and child elements in a new syntax diagram
+          domain.</p>
+      </section>
+      <section>
+        <title>Dependencies or interrelated proposals</title>
+        <p>N/A.</p>
+      </section>
+      <section>
+        <title>Modified grammar files</title>
+        <p>List the files that must be modified and provide the exact code modifications (preferably
+          RNG, as DTD / XSD should be generated).<ul id="ul_ttl_bmc_5mb">
+            <li>No impact to base map and topic (this only affects the technical content
+              package).</li>
+            <li>Grammar file updates to technical content include shell updates (every shell
+              including programming domain now adds syntax domain), and the work to split
+              programming into two modules. These changes are recorded here: <xref
+                href="https://github.com/robander/dita-techcomm/commit/fa2939e317e87711360e54e86b1b8edacb6bd423"
+                format="html" scope="external"/></li>
+            <li>Specifically:<ul id="ul_q4l_ff3_5mb">
+                <li>Create a new domain module (RNG and DTD) for syntax.</li>
+                <li>Include all elements that are moving from the programming domain.</li>
+                <li>Delete those same elements from the programming domain.</li>
+                <li>Update class attributes for syntax elements so that they are specializations of
+                  the programming domain.</li>
+                <li>Update shells to include the new domain.</li>
+              </ul></li>
+          </ul></p>
+      </section>
+<section>
+<title>Modified terminology</title>
+<p>N/A</p>
+</section>
+      <section>
+        <title>Modified specification documentation</title>
+        <p>Only minor changes affecting the inheritance section, as well as the TOC to create a new
+          group for the syntax diagram domain.</p>
+        <p>Changes are recorded here: <xref
+            href="https://github.com/robander/dita-techcomm/commit/37bc0d8a5d810853e5ea62f40a3bc3f974f982b9"
+            format="html" scope="external"/></p>
+        <p>With one additional change recorded here: <xref
+            href="https://github.com/robander/dita-techcomm/commit/f754bc596398be2e702252276c8bb82bc18b7d18"
+            format="html" scope="external"/></p>
+        <p>Specifically: <ul id="ul_d4j_kf3_5mb">
+            <li>Create a new section of the TOC for the syntax diagram domain, and move relevant
+              languge spec topics from the programming domain into the new section.</li>
+            <li>Create a new container for the new domain.</li>
+            <li>Update the inheritance section and the index entries for all elements that moved, so
+              that they list the new domain.</li>
+            <li>Update the "Element by element recommendations for translators" topic to match the
+              split, with a new table for the new domain.</li>
+            <li>Tweak a couple of examples that mention synph just to clean up the language (refer
+              to syntax phrase rather than synph).</li>
+            <li>Add the new domain to a list of domains that are part of the technical content
+              specification.</li>
+          </ul></p>
+      </section>
+<section>
+<title>Migration plans for backwards incompatibilities</title>
+<p>Tools that process syntax diagram elements should search and replace <xmlatt>class</xmlatt>
+          matches for all of the moved elements, replacing them with either the new class attribute
+          pattern, or with both (so that processors can handle both 1.x and 2.x).</p>
+        <p>Specifically, for each of the migrated elements, the token on the left part of the class
+          attribute has changed from <codeph>pr-d/</codeph> to
+          <codeph>syntaxdiagram-d/</codeph>.</p>
+        <p>So, for example, a processor that currently includes support for
+            <codeph>pr-d/syntaxdiagram</codeph> will alternatively:<ul id="ul_zc4_mg3_5mb">
+            <li>Change all processing that looks for <codeph>pr-d/syntaxdiagram</codeph> so that it
+              looks for both the original <codeph>pr-d/syntaxdiagram</codeph> and the new
+                <codeph>syntaxdiagram-d/syntaxdiagram</codeph> (thus supporting both DITA 1.x and
+              DITA 2.x).</li>
+            <li>Or, change all processing that currently looks for
+                <codeph>pr-d/syntaxdiagram</codeph> so that it looks for the new token
+                <codeph>syntaxdiagram-d/syntaxdiagram</codeph>. Even in this case, a separate
+              processing step that normalizes class attributes to the old or new value would allow
+              the processor to work with both DITA 1.x and DITA 2.x.</li>
+          </ul></p>
+</section>
+    </body>
+  </topic>
+</dita>
