@@ -75,7 +75,7 @@
           </strow>
           <strow>
             <stentry>Stage 3 proposal (this document) submitted to TC</stentry>
-            <stentry/>
+            <stentry>01 September 2020</stentry>
             <stentry/>
           </strow>
         </simpletable>
@@ -154,22 +154,22 @@
                           (true |
                            false |
                            -dita-use-conref-target)
-                                    'true'
+                                    #IMPLIED
                controls
                           (true |
                            false |
                            -dita-use-conref-target)
-                                    'true'
+                                    #IMPLIED
                loop
                           (true |
                            false |
                            -dita-use-conref-target)
-                                    'true'
+                                    #IMPLIED
                muted
                           (true |
                            false |
                            -dita-use-conref-target)
-                                    'true'
+                                    #IMPLIED
                href
                           CDATA
                                     #IMPLIED
@@ -202,22 +202,22 @@
                           (true |
                            false |
                            -dita-use-conref-target)
-                                    'true'
+                                    #IMPLIED
                controls
                           (true |
                            false |
                            -dita-use-conref-target)
-                                    'true'
+                                    #IMPLIED
                loop
                           (true |
                            false |
                            -dita-use-conref-target)
-                                    'true'
+                                    #IMPLIED
                muted
                           (true |
                            false |
                            -dita-use-conref-target)
-                                    'true'
+                                    #IMPLIED
                poster
                           CDATA
                                     #IMPLIED
@@ -355,7 +355,7 @@
     &lt;/define>
     &lt;define name="audio.attributes">
       &lt;optional>
-        &lt;attribute name="autoplay" a:defaultValue="true">
+        &lt;attribute name="autoplay">
           &lt;choice>
             &lt;value>true&lt;/value>
             &lt;value>false&lt;/value>
@@ -364,7 +364,7 @@
         &lt;/attribute>
       &lt;/optional>
             &lt;optional>
-        &lt;attribute name="controls" a:defaultValue="true">
+        &lt;attribute name="controls">
           &lt;choice>
             &lt;value>true&lt;/value>
             &lt;value>false&lt;/value>
@@ -373,7 +373,7 @@
         &lt;/attribute>
       &lt;/optional>
             &lt;optional>
-        &lt;attribute name="loop" a:defaultValue="true">
+        &lt;attribute name="loop">
           &lt;choice>
             &lt;value>true&lt;/value>
             &lt;value>false&lt;/value>
@@ -382,7 +382,7 @@
         &lt;/attribute>
       &lt;/optional>
       &lt;optional>
-        &lt;attribute name="muted" a:defaultValue="true">
+        &lt;attribute name="muted">
           &lt;choice>
             &lt;value>true&lt;/value>
             &lt;value>false&lt;/value>
@@ -442,7 +442,7 @@
     &lt;/define>
     &lt;define name="video.attributes">
       &lt;optional>
-        &lt;attribute name="autoplay" a:defaultValue="true">
+        &lt;attribute name="autoplay">
           &lt;choice>
             &lt;value>true&lt;/value>
             &lt;value>false&lt;/value>
@@ -451,7 +451,7 @@
         &lt;/attribute>
       &lt;/optional>
             &lt;optional>
-        &lt;attribute name="controls" a:defaultValue="true">
+        &lt;attribute name="controls">
           &lt;choice>
             &lt;value>true&lt;/value>
             &lt;value>false&lt;/value>
@@ -460,7 +460,7 @@
         &lt;/attribute>
       &lt;/optional>
             &lt;optional>
-        &lt;attribute name="loop" a:defaultValue="true">
+        &lt;attribute name="loop">
           &lt;choice>
             &lt;value>true&lt;/value>
             &lt;value>false&lt;/value>
@@ -469,7 +469,7 @@
         &lt;/attribute>
       &lt;/optional>
       &lt;optional>
-        &lt;attribute name="muted" a:defaultValue="true">
+        &lt;attribute name="muted">
           &lt;choice>
             &lt;value>true&lt;/value>
             &lt;value>false&lt;/value>
@@ -635,7 +635,6 @@
       <section>
         <title>Modified terminology</title>
         <p>None</p>
-        <!--<p>List any new or modified terms that are or should be part of the terminology topic: <xref href="http://docs.oasis-open.org/dita/dita/v1.3/errata01/os/complete/part1-base/archSpec/base/dita-terminology.html" format="html" scope="external"/>.</p><p>The exact definitions should be part of the following section.</p>-->
       </section>
       <section>
         <title>Modified specification documentation</title>
@@ -646,6 +645,8 @@
           <li><xref href="#media-track" format="dita"/></li>
           <li><xref href="#video" format="dita"/></li>
         </ul>
+        <p>The current topics for the multimedia domain (and any references to them) will be
+          removed.</p>
         <p>The following topic will need to be modified: "Element-by-element recommendations for
           translators."</p>
       </section>
@@ -673,9 +674,8 @@
             <p>The <xmlelement>audio</xmlelement> element is modeled on the HTML5
                 <xmlelement>audio</xmlelement> element.</p>
             <p>An audio resource can be referenced by <xmlatt>href</xmlatt>,
-              <xmlatt>keyref</xmlatt>, and nested <xmlelement>media-source</xmlelement> elements.
-              Nested <xmlelement>media-source</xmlelement> elements enable extensive configuration
-              of how the audio resource is presented.</p>
+              <xmlatt>keyref</xmlatt>, and nested <xmlelement>media-source</xmlelement>
+              elements.</p>
             <p>Behaviors such as auto-playing, looping, and muting are determined by attributes.
               When not specified, the default behavior is determined by the user agent that is used
               to present the media.</p>
@@ -715,25 +715,7 @@
               </dlentry>
               <dlentry>
                 <dt><xmlatt>keyref</xmlatt></dt>
-                <dd>Specifies a key reference to the audio resource. When specified and the key is
-                  resolvable, the key-provided URI is used. If the key referenced by
-                    <xmlatt>keyref</xmlatt> cannot be resolved, and <xmlatt>href</xmlatt> is
-                  specified, that value provided by <xmlatt>href</xmlatt> is used as a fallback. If
-                  the key referenced by <xmlatt>keyref</xmlatt> has no associated resource, only
-                  link text, and the<xmlelement> audio</xmlelement> element does not contain a
-                    <xmlelement>fallback</xmlelement> element, the link text becomes fallback
-                  content.</dd>
-                <dd>
-                  <draft-comment author="Kristen J Eberlein" time="17 May 2019"
-                    audience="tc-reviewers">
-                    <p>Robert and I discussed and reworked the above description today, in response
-                      to feedback from Chris Nitchie. </p>
-                    <p>However, this content is really about key resolution; we need to ensure that
-                      this is covered clearly (and probably with normative language) in the primary
-                      topics about key resolution. Then the content should be removed from this
-                      topic.</p>
-                  </draft-comment>
-                </dd>
+                <dd>Specifies a key reference to the audio resource.</dd>
               </dlentry>
               <dlentry>
                 <dt><xmlatt>loop</xmlatt></dt>
@@ -753,7 +735,7 @@
                 <dt><xmlatt>tabindex</xmlatt></dt>
                 <dd>Specifies whether the audio resource can be focused and where it participates in
                   sequential keyboard navigation. See <xref
-                    href="https://html.spec.whatwg.org/#the-tabindex-attribute" format="html"
+                    href="https://html.spec.whatwg.org/dev/interaction.html#the-tabindex-attribute" format="html"
                     scope="external"><xmlatt>tabindex</xmlatt></xref> in the HTML specification
                   (WHATWG version).</dd>
               </dlentry>
@@ -906,9 +888,9 @@
                 <dd>Specifies the usage for the track resource. This attribute is modeled on the
                     <xmlatt>kind</xmlatt> attribute on the HTML5 <xmlelement>track</xmlelement>
                   element, as described by the <xref
-                    href="https://www.w3.org/TR/2011/WD-html5-author-20110809/the-track-element.html#attr-track-kind"
-                    format="html" scope="external"><cite>W3C HTML5 specification</cite></xref>. The
-                  values for this attribute are derived from the HTML5 standard:<dl>
+                    href="https://html.spec.whatwg.org/dev/media.html#dom-TrackList-getKind-categories"
+                    format="html" scope="external"><cite>HTML specification, WHATWG
+                    version</cite></xref>. The values for this attribute are derived from the HTML5 standard:<dl>
                     <dlentry>
                       <dt>captions</dt>
                       <dd>Transcription or translation of the dialogue, sound effects, relevant
@@ -981,9 +963,7 @@
             <p>The <xmlelement>video</xmlelement> element is modeled on the HTML5
                 <xmlelement>video</xmlelement> element.</p>
             <p>A video resource can be referenced by <xmlatt>href</xmlatt>, <xmlatt>keyref</xmlatt>,
-              and nested <xmlelement>media-source</xmlelement> elements. Nested
-                <xmlelement>media-source</xmlelement> elements enable extensive configuration of how
-              the video resource is presented.</p>
+              and nested <xmlelement>media-source</xmlelement> elements.</p>
             <p>Behaviors such as auto-playing, looping, and muting are determined by attributes.
               When not specified, the default behavior is determined by the user agent that is used
               to present the media.</p>
@@ -1045,25 +1025,7 @@
             </dlentry>
             <dlentry platform="dita">
               <dt><xmlatt>keyref</xmlatt></dt>
-              <dd>Specifies a key reference to the video resource. When specified and the key is
-                resolvable, the key-provided URI is used. If the key referenced by
-                  <xmlatt>keyref</xmlatt> cannot be resolved, and <xmlatt>href</xmlatt> is
-                specified, that value provided by <xmlatt>href</xmlatt> is used as a fallback. If
-                the key referenced by <xmlatt>keyref</xmlatt> has no associated resource, only link
-                text, and the<xmlelement>video</xmlelement> element does not contain a
-                  <xmlelement>fallback</xmlelement> element, the link text becomes fallback
-                content.</dd>
-              <dd>
-                <draft-comment author="Kristen J Eberlein" time="17 May 2019"
-                  audience="tc-reviewers">
-                  <p>Robert and I discussed and reworked the above description today, in response to
-                    feedback from Chris Nitchie. </p>
-                  <p>However, this content is really about key resolution; we need to ensure that
-                    this is covered clearly (and probably with normative language) in the primary
-                    topics about key resolution. Then the content should be removed from this
-                    topic.</p>
-                </draft-comment>
-              </dd>
+              <dd>Specifies a key reference to the video resource.</dd>
             </dlentry>
             <dlentry>
               <dt><xmlatt>loop</xmlatt></dt>
