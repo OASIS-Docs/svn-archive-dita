@@ -9,7 +9,9 @@
         <dl>
           <dlentry>
             <dt>Date that this feature proposal was completed</dt>
-            <dd>22 Aug 2019</dd>
+            <dd><?oxy_delete author="ekimber" timestamp="20201003T114239-0500" content="22"?><?oxy_insert_start author="ekimber" timestamp="20201003T114239-0500"?>03<?oxy_insert_end?>
+              <?oxy_delete author="ekimber" timestamp="20201003T114241-0500" content="Aug"?><?oxy_insert_start author="ekimber" timestamp="20201003T114241-0500"?>Oct<?oxy_insert_end?>
+              20<?oxy_delete author="ekimber" timestamp="20201003T114248-0500" content="19"?><?oxy_insert_start author="ekimber" timestamp="20201003T114248-0500"?>20<?oxy_insert_end?></dd>
           </dlentry>
           <dlentry>
             <dt>Champion of the proposal</dt>
@@ -30,6 +32,7 @@
             <dt>Reviewers for Stage 2 proposal</dt>
             <dd>Chris Nitchie, Oberon Technologies</dd>
             <dd>Robert Anderson IBM</dd>
+            <dd>Kris Eberlein, Eberlein Consulting</dd>
           </dlentry>
           <dlentry>
             <dt>Links to e-mail discussion that resulted in new versions of the proposal</dt>
@@ -123,16 +126,7 @@
               description.</dd>
           </dlentry>
         </dl></p>
-      <p>While the DITA standard cannot require processors to do anything with keys beyond simply
-        resolving them per the specification, the use of keys does provide distinct names for topic
-        uses, names that can be persistent because they are under the complete control of map
-        authors. Thus DITA users can choose to impose persistence policies and naming conventions on
-        keys. Having done so, keys make ideal candidates as the basis by which deliverable-producing
-        processors can produce persistent deliverable anchors and bind other deliverable-specific
-        choices (for example, a processor could use the effective key names on uses of topics to
-        construct the deliverable anchors for those uses: HTML filenames, PDF anchors, etc.). But of
-        course keys and conventions for their use is not the only way that processors could choose
-        to meet these requirements.</p>
+      <?oxy_delete author="ekimber" timestamp="20201003T112704-0500" content="&lt;p&gt;While the DITA standard cannot require processors to do anything with keys beyond simply resolving them per the specification, the use of keys does provide distinct names for topic uses, names that can be persistent because they are under the complete control of map authors. Thus DITA users can choose to impose persistence policies and naming conventions on keys. Having done so, keys make ideal candidates as the basis by which deliverable-producing processors can produce persistent deliverable anchors and bind other deliverable-specific choices (for example, a processor could use the effective key names on uses of topics to construct the deliverable anchors for those uses: HTML filenames, PDF anchors, etc.). But of course keys and conventions for their use is not the only way that processors could choose to meet these requirements.&lt;/p&gt;"?>
       <p>As something that is clearly processor-specific and is a weak solution at best to the
         requirements it was trying to satisfy, <xmlatt>copy-to</xmlatt> is not an appropriate
         feature of the DITA standard and should be removed.</p>
@@ -149,6 +143,24 @@
           is likely that the language added in DITA 1.2 around the implications of
             <xmlatt>copy-to</xmlatt> on topic heads and the implication for the generation of
           title-only topics was a Bad Idea and should simply be removed from DITA 2.0.</li>
+        <?oxy_insert_start author="ekimber" timestamp="20201003T103657-0500"?>
+        <li>Highlight the use of the <xmlelement>resourceid</xmlelement> element as a general
+          facility for associating deliverable-specific anchors with topics and uses of topics. This
+          does not change the semantics of <xmlelement>resourceid</xmlelement> in any way but simply
+          highlights its utility for this purpose. Suggest the use of the existing starter set of
+            <xmlatt>deliveryTarget</xmlatt> values as values for the <xmlatt>appname</xmlatt>
+          attribute in order to indicate the intended deliverable type for a given resource id,
+          i.e., <codeph>&lt;resourceid appname="pdf" appid="chapter-01"/></codeph>. Also observe
+          that normal filtering can be used with the <xmlatt>deliveryTarget</xmlatt> attribute to
+          author deliverable-specific <xmlelement>resourceid</xmlelement> elements without depending
+          on <xmlatt>appname</xmlatt>, which might be a more convenient or more interchangeable way
+          to associate resource IDs with specific deliverable types.<p>Add discussion to the
+              <xmlelement>resourceid</xmlelement> element reference entry for this use of
+              <xmlelement>resourceid</xmlelement> as distinct from the use of
+              <xmlelement>resourceid</xmlelement> specifically for help delivery, emphasizing the
+            general utility of <xmlelement>resourceid</xmlelement> for defining anchors associated
+            with uses of topics or with topics without regard to use context.</p></li>
+        <?oxy_insert_end?>
       </ul>
   </section>
 <section><title>Benefits</title><p>
@@ -210,8 +222,10 @@
               <p>Processors that currently handle <xmlatt>copy-to</xmlatt> can remove or disable
                 that code if desired.</p>
               <p>Processors will almost certainly need to add new features to enable appropriate
-                anchor generation based on the use of keys or other author-provided hints
-                  (<xmlatt>outputclass</xmlatt> values, new run time parameters, etc.).</p>
+                anchor generation based on the use of
+                keys<?oxy_insert_start author="ekimber" timestamp="20201003T103728-0500"?>,
+                  <xmlelement>resourceid</xmlelement>,<?oxy_insert_end?> or other author-provided
+                hints (<xmlatt>outputclass</xmlatt> values, new run time parameters, etc.). </p>
             </dd>
           </dlentry>
         </dl>
@@ -220,9 +234,14 @@
             <dt>Overall usability</dt>
             <dd>Documents that currently use <xmlatt>copy-to</xmlatt> will need to be migrated to
               replace <xmlatt>copy-to</xmlatt> with the appropriate replacement, i.e., the use of
-              unique keys for each use of a topic where <xmlatt>copy-to</xmlatt> was previously used
-              to distinguish different uses of the topic and for which there are direct URI
-              references to the effective source file defined by <xmlatt>copy-to</xmlatt>.</dd>
+              unique keys <?oxy_insert_start author="ekimber" timestamp="20201003T103759-0500"?>or
+                <xmlelement>resourceid</xmlelement> values <?oxy_insert_end?>for each use of a topic
+              where <xmlatt>copy-to</xmlatt> was previously used to distinguish different uses of
+              the topic<?oxy_insert_start author="ekimber" timestamp="20201003T103835-0500"?> and
+              the use of keys and key references<?oxy_insert_end?>
+              <?oxy_delete author="ekimber" timestamp="20201003T103846-0500" content="and for which"?><?oxy_insert_start author="ekimber" timestamp="20201003T103846-0500"?>to
+              topics for which<?oxy_insert_end?> there are direct URI references to the effective
+              source file defined by <xmlatt>copy-to</xmlatt>.</dd>
           </dlentry>
         </dl>
       </p></section>
@@ -272,10 +291,12 @@ something that was not?</dt>
 <dlentry>
 <dt>Removing or replacing a processing feature that was defined in DITA 1.3?</dt>
 <dd>This change removes the ability to <i>directly</i> define the effective filename of a referenced
-            topic. However, processors are encouraged to use <xmlatt>keys</xmlatt> values for that
-            where appropriate or necessary (for example, to determine the filename of HTML files
-            resulting from referenced topics).<p>Removing the current (likely unused) ability to
-              impose short descriptions onto effective copies of topics.</p></dd>
+            topic. However, processors are encouraged to use <xmlatt>keys</xmlatt>
+            <?oxy_delete author="ekimber" timestamp="20201003T103944-0500" content="values "?><?oxy_insert_start author="ekimber" timestamp="20201003T103934-0500"?>or
+              <xmlelement>resourceid</xmlelement> values <?oxy_insert_end?>for that where
+            appropriate or necessary (for example, to determine the filename of HTML files resulting
+            from referenced topics).<p>Removing the current (likely unused) ability to impose short
+              descriptions onto effective copies of topics.</p></dd>
 </dlentry>
 <dlentry>
 <dt>Are element or attribute groups being renamed or shuffled?</dt>
@@ -312,6 +333,12 @@ something that was not?</dt>
                 target filename as the <xmlatt>keyref</xmlatt> or <xmlatt>conkeyref</xmlatt> value,
                 assuming that the migration tool also uses the <xmlatt>copy-to</xmlatt> value as a
                 new value for <xmlatt>keys</xmlatt>.</li>
+              <?oxy_insert_start author="ekimber" timestamp="20201003T104042-0500"?>
+              <li>Add <xmlelement>resourceid</xmlelement> elements to topic references or to topics
+                in order to assign anchors to the uses of a topic (when used within topic
+                references) or to a topic without regard to use context (when used within a topic's
+                prolog).</li>
+              <?oxy_insert_end?>
             </ul></dd>
 </dlentry>
 <dlentry>
@@ -320,7 +347,9 @@ something that was not?</dt>
             <p>Processors that depend on or expect the use of <xmlatt>copy-to</xmlatt>, for example
               to signal the generation of distinct artifacts from that use of a topic, will need to
               provide other ways to provide that signal, such as rules associated with the use of
-              keys or <xmlatt>outputclass</xmlatt> values.</p>
+              keys<?oxy_insert_start author="ekimber" timestamp="20201003T104212-0500"?>,
+                <xmlelement>resourceid</xmlelement>,<?oxy_insert_end?> or
+                <xmlatt>outputclass</xmlatt> values.</p>
           </dd>
 </dlentry>
 <dlentry>
@@ -372,8 +401,9 @@ something that was not?</dt>
                     shortdesc replacement when <xmlatt>copy-to</xmlatt> is specified similar to the
                     statement in <filepath>metadata-in-maps-and-topics.dita</filepath>. Remove this
                     language.</li>
-                </ul><p>Five topics in the language reference (not counting topics that reflect
-                  generated attribute lists):</p><ul id="ul_kqy_nzp_xgb">
+                </ul><p><?oxy_delete author="ekimber" timestamp="20201003T113326-0500" content="Five"?><?oxy_insert_start author="ekimber" timestamp="20201003T113326-0500"?>Six<?oxy_insert_end?>
+                  topics in the language reference (not counting topics that reflect generated
+                  attribute lists):</p><ul id="ul_kqy_nzp_xgb">
                   <li><filepath>dvrResourcePrefix.dita</filepath> and
                       <filepath>dvrResourceSuffix.dita</filepath> use the reusable phrase
                     "ditavalref-copyto" from <filepath>conref-file.dita</filepath>. The statement is
@@ -388,6 +418,10 @@ something that was not?</dt>
                       <xmlatt>copy-to</xmlatt> to impose a short description.</li>
                   <li><filepath>shortdesc.dita</filepath> refers to the implication for
                       <xmlatt>copy-to</xmlatt> on the imposition of short descriptions.</li>
+                  <?oxy_insert_start author="ekimber" timestamp="20201003T113332-0500"?>
+                  <li><filepath>resourceid.dita</filepath> to add additional discussion on the use
+                    of <xmlelement>resourceid</xmlelement> as a general anchor-defining facility. </li>
+                  <?oxy_insert_end?>
                 </ul><p>The non-normative appendix
                     <filepath>interoperability-considerations.dita</filepath> has a section on the
                   implications for <xmlatt>copy-to</xmlatt>. That section can be removed.</p></li>
@@ -418,6 +452,12 @@ something that was not?</dt>
                   PDF there is normally no useful presentation distinction between topicheads and
                   title-only topics because both should contribute to the titled hierarchy reflected
                   in the main content flow of the deliverable.</li>
+                <?oxy_insert_start author="ekimber" timestamp="20201003T104828-0500"?>
+                <li>Implement the use of <xmlelement>resourceid</xmlelement> to define deliverable
+                  anchor IDs when <xmlelement>resourceid</xmlelement> either specifies no
+                    <xmlatt>appname</xmlatt> value or when the processor associates the
+                    <xmlatt>appname</xmlatt> value with a deliverable being produced.</li>
+                <?oxy_insert_end?>
               </ul></p></dd>
         </dlentry>
 <dlentry>
@@ -445,7 +485,12 @@ something that was not?</dt>
                     <xmlatt>copy-to</xmlatt> is applied can simply be literally copied to the
                   effective URIs defined by the <xmlatt>copy-to</xmlatt> values. This results in
                   content duplication but avoids any need to modify direct URI references to the
-                  topics at their <xmlatt>copy-to</xmlatt>-defined URIs.</p></li>
+                  topics at their <xmlatt>copy-to</xmlatt>-defined
+                  URIs.</p><?oxy_insert_start author="ekimber" timestamp="20201003T105120-0500"?><p>Likewise,
+                    <xmlatt>copy-to</xmlatt> values could be moved to
+                    <xmlelement>resourceid</xmlelement> elements where the <xmlatt>copy-to</xmlatt>
+                  value is used as the <xmlatt>appid</xmlatt> value and the appropriate
+                    <xmlatt>appname</xmlatt> value is set.</p><?oxy_insert_end?></li>
               <li>Because it will be up to deliverable-producing tools to add new features that
                 satisfy the requirements <xmlatt>copy-to</xmlatt> addressed, users will need to
                 upgrade their tools when those tools implement the features they need. However,
@@ -455,11 +500,13 @@ something that was not?</dt>
                 deliverable requirements will need to understand how to meet those requirements
                 using whatever <xmlatt>copy-to</xmlatt> replacing features their tools provide. For
                 many users this will likely involve a more sophisticated use of keys or simply a use
-                of keys where they were not using keys before. For some users it may require the use
-                of key scopes or a more sophisticated use of key scopes (for example, adding key
-                scopes to ensure that appropriately-distinct deliverable artifacts are produced
-                where key scopes where not previously required simply to ensure key uniqueness or to
-                provide use-specific values for keys).</li>
+                of keys where they were not using keys
+                before<?oxy_insert_start author="ekimber" timestamp="20201003T105246-0500"?> or the
+                use of <xmlelement>resourceid</xmlelement> elements<?oxy_insert_end?>. For some
+                users it may require the use of key scopes or a more sophisticated use of key scopes
+                (for example, adding key scopes to ensure that appropriately-distinct deliverable
+                artifacts are produced where key scopes where not previously required simply to
+                ensure key uniqueness or to provide use-specific values for keys).</li>
             </ul>
 </dd>
 </dlentry>
@@ -507,7 +554,9 @@ something that was not?</dt>
         for generating anchors (because they have precise uniqueness rules and are controlled
         entirely by the map author) they are only one of many possible ways of generating reliable
         deliverable anchors. Processors should provide ways to manage the source-to-anchor
-        mapping.</p>
+        mapping.<?oxy_insert_start author="ekimber" timestamp="20201003T105400-0500"?> The
+          <xmlelement>resourceid</xmlelement> element also provides a way to define anchors for
+        specific deliverable types or deliverable-producing processors.<?oxy_insert_end?></p>
       <p>In the following example, documents that use <xmlatt>copy-to</xmlatt> are updated to use
           <xmlatt>keys</xmlatt> instead, using the name part of the <xmlatt>copy-to</xmlatt>
         filenames as the keys. This retains the topicref-specific distinctions that
@@ -677,7 +726,163 @@ Topic that links to specific uses of topic_a:
         content was migrated to a CCMS that replaced all the original filenames with some kind of
         opaque object identifier, the key names would be unchanged and a processor that used the key
         names to determine deliverable anchors would produce a consistent result.</p>
+      <?oxy_insert_start author="ekimber" timestamp="20201003T105922-0500"?>
+      <p>The following solution uses <xmlelement>resourceid</xmlelement> to explicitly define
+        anchors for the re-use topics, separate from any keys they may have:</p>
+      <fig id="fig_vtr_3jf_fnb">
+        <title>Alternative After: Use of <xmlelement>resourceid</xmlelement></title>
+        <codeblock>Root map:
+
+&lt;map>
+ &lt;title>Reused Topics Test 01&lt;/title>
+  &lt;topicref href="reuse_with_copy_to_01.dita">
+    &lt;topicref href="topic_a.dita" keys="topic_a">
+      &lt;topicmeta>
+        <b>&lt;resourceid appid="topic.A"/></b>
+      &lt;/topicmeta>
+    &lt;/topicref>
+    &lt;topicref href="topic_b.dita" keys="topic_b">
+      &lt;topicmeta>
+        <b>&lt;resourceid appid="topic.B"/></b>
+      &lt;/topicmeta>
+    &lt;/topicref>
+    &lt;topicref href="topic_c.dita" keys="topic_c">
+      &lt;topicmeta>
+        <b>&lt;resourceid appid="topic.C"/></b>
+      &lt;/topicmeta>
+    &lt;/topicref>
+    &lt;topicref href="topic_a.dita" keys="topic_a-use-02" >
+      &lt;topicmeta>
+        &lt;navtitle>Topic A Second Use&lt;/navtitle>
+        <b>&lt;resourceid appid="topic.A2"/></b>
+      &lt;/topicmeta>
+    &lt;/topicref>
+    &lt;topicref href="topic_a.dita" keys="topic_a-use-03" >
+      &lt;topicmeta>
+        &lt;navtitle>Topic A Third Use&lt;/navtitle>
+        <b>&lt;resourceid appid="topic.A3"/></b>
+      &lt;/topicmeta>
+    &lt;/topicref>
+    &lt;topicref href="topic_a.dita" keys="topic_a-use-04" >
+      &lt;topicmeta>
+        &lt;navtitle>Topic A Fourth Use&lt;/navtitle>
+        <b>&lt;resourceid appid="topic.A4"/></b>
+      &lt;/topicmeta>
+    &lt;/topicref>
+  &lt;/topicref>
+  &lt;topichead keys="install-win-linux-macos">
+    &lt;topicmeta>
+      &lt;navtitle>Installation instructions for Windows, Linux, and macOS&lt;/navtitle>
+      <b>&lt;resourceid appid="installing-all-os"/></b>
+    &lt;/topicmeta>
+    &lt;topicref keyscope="install-win" keys="installing" href="installing-windows.dita>
+      &lt;topicmeta>
+        <b>&lt;resourceid appid="installing-windows"/></b>
+      &lt;/topicmeta>
+      &lt;topicref keys="install-info" href="install-info.dita>
+        &lt;topicmeta>
+          <b>&lt;resourceid appid="install-info-windows"/></b>
+        &lt;/topicmeta>
+      &lt;/topicref>
+      &lt;topicref keys="installing-dbase" href="installing-dbase-windows.dita>
+        &lt;topicmeta>
+          <b>&lt;resourceid appid="installing-dbase-windows"/></b>
+        &lt;/topicmeta>
+      &lt;/topicref>
+    &lt;/topicref>
+      ...
+    &lt;/topicref>
+    &lt;topicref keyscope="install-linux" keys="installing" href="installing-linux.dita>
+      &lt;topicmeta>
+        <b>&lt;resourceid appid="installing-linux"/></b>
+      &lt;/topicmeta>
+      &lt;topicref keys="install-info" href="install-info.dita">
+        &lt;topicmeta>
+          <b>&lt;resourceid appid="install-info-linux"/></b>
+        &lt;/topicmeta>
+      &lt;/topicref>
+      &lt;topicref keys="installing-dbase" href="installing-dbase-linux.dita>
+        &lt;topicmeta>
+          <b>&lt;resourceid appid="installing-dbase-linux"/></b>
+        &lt;/topicmeta>
+      &lt;/topicref>
+      ...
+    &lt;/topicref>
+    &lt;topicref keyscope="install-macos" keys="installing" href="installing-macos.dita>
+      &lt;topicmeta>
+        &lt;resourceid appid="installing-macos"/>
+      &lt;/topicmeta>
+      &lt;topicref keys="install-info" href="install-info.dita copy-to="install-info-macos.dita">
+        &lt;topicmeta>
+          <b>&lt;resourceid appid="install-info-macos"/></b>
+        &lt;/topicmeta>
+      &lt;/topicref>
+      &lt;topicref keys="installing-dbase" href="installing-macos-linux.dita>
+        &lt;topicmeta>
+          <b>&lt;resourceid appid="installing-dbase-macos"/></b>
+        &lt;/topicmeta>
+      &lt;/topicref>
+    &lt;/topicref>
+      ...
+    &lt;/topicref>
+  &lt;/topichead>
+&lt;/map>
+
+Topic that links to specific uses of topic_a:
+
+&lt;topic id="topic_b"> 
+  &lt;title>Topic B&lt;/title> 
+  &lt;body> 
+    &lt;p>Link to key "topic_a": 
+      &lt;xref keyref="topic_a"/>
+    &lt;/p> 
+    &lt;p>Link to key "topic_a-use-02": 
+      &lt;xref keyref="topic_a-use-02"/>
+    &lt;/p> 
+    &lt;p>Link to key "topic_a-use-03": 
+      &lt;xref keyref="topic_a-use-03"/>
+    &lt;/p> 
+    &lt;p>Link to key "topic_a-use-04": 
+      &lt;xref keyref="topic_a-use-04"/>
+    &lt;/p> 
+  &lt;/body>
+&lt;/topic></codeblock>
+      </fig>
+      <p>In this version of the solution, in addition to defining the keys, which are needed to
+        simply enable cross references to the topics as used, the map now includes
+          <xmlelement>resourceid</xmlelement> elements that specify <xmlatt>appid</xmlatt> values,
+        which serve to define the intended anchors for the topics in each place they are referenced
+        (each use context of each topic). A processor generating HTML could use the
+          <xmlelement>resourceid</xmlelement> values as the filenames for the HTML files generated
+        from each use of the topic. A processor generating PDF could use the
+          <xmlelement>resourceid</xmlelement> values as the PDF named anchor names. Note that the
+          <xmlelement>resourceid</xmlelement>
+        <xmlatt>appid</xmlatt> values do not necessarily match the key names used for the topicrefs:
+          <xmlelement>resourceid</xmlelement> lets you completely separate the key names from anchor
+        IDs, making the source more flexible at the cost of additional markup within the map.</p>
+      <p>In this example the <xmlelement>resourceid</xmlelement> elements only specify
+          <xmlatt>appid</xmlatt>, as that is the minimum needed to associate an anchor with a given
+        topic or use of a topic. If there was a need to have different anchors for different
+        deliverables, for example, to maintain consistency with previously published versions or to
+        accommodate the anchor details of a given deliverable type, you could include
+          <xmlatt>appname</xmlatt> or use <xmlatt>deliveryTarget</xmlatt> and filtering to have
+        different anchors for different deliverables, i.e.:</p>
+      <codeblock>&lt;topicref keys="installing-dbase" href="installing-macos-linux.dita>
+  &lt;topicmeta>
+    &lt;resourceid appid="installing-dbase-macos" <b>appname="html"</b>/>
+    &lt;resourceid appid="install:dbase:macos" <b>appname="pdf"</b>/>
+  &lt;/topicmeta>
+&lt;/topicref></codeblock>
+      <p>or</p>
+      <codeblock>&lt;topicref keys="installing-dbase" href="installing-macos-linux.dita>
+  &lt;topicmeta>
+    &lt;resourceid appid="installing-dbase-macos" <b>deliveryTarget="html"</b>/>
+    &lt;resourceid appid="install:dbase:macos" <b>deliveryTarget="pdf"</b>/>
+  &lt;/topicmeta>
+&lt;/topicref></codeblock>
+      <?oxy_insert_end?>
     </section>
 </refbody>
 </reference><?Pub Caret -3?>
 <?Pub *0000003625?>
+<?oxy_options track_changes="on"?>
