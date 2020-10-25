@@ -1,0 +1,450 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE reference PUBLIC "-//OASIS//DTD DITA Reference//EN" "reference.dtd">
+<reference id="Issue345" xml:lang="en-us">
+  <title>Stage two: #345 New element for defining variable text</title>
+  <shortdesc id="shortdesc">Add a new <xmlelement>keytext</xmlelement> element to the base and
+    establish new rules for determining effective text content for variable text that is defined
+    using keys</shortdesc>
+  <refbody>
+    <section>
+      <title>Champion</title>
+      <p>Kristen James Eberlein, Eberlein Consulting LLC</p>
+    </section>
+    <section>
+      <title>Tracking information</title>
+      <table frame="all" id="stage-2">
+        <tgroup cols="3">
+          <colspec colname="c1" colwidth="1.0*"/>
+          <colspec colname="c2" colwidth="1.0*"/>
+          <colspec colname="c3" colwidth="1.0*"/>
+          <thead>
+            <row>
+              <entry>Event</entry>
+              <entry>Date</entry>
+              <entry>Links</entry>
+            </row>
+          </thead>
+          <tbody>
+            <row>
+              <entry>Initial suggestion</entry>
+              <entry>03 December 2020</entry>
+              <entry/>
+            </row>
+            <row>
+              <entry>Stage 1 proposal accepted</entry>
+              <entry>28 January 2020</entry>
+              <entry>
+                <sl>
+                  <sli><xref href="https://lists.oasis-open.org/archives/dita/202001/msg00034.html"
+                      format="html" scope="external">Minutes</xref></sli>
+                  <sli><xref href="https://github.com/oasis-tcs/dita/issues/345" format="html"
+                      scope="external">GitHub issue</xref></sli>
+                </sl>
+              </entry>
+            </row>
+            <row>
+              <entry>Stage 2 proposal submitted to reviewers</entry>
+              <entry/>
+              <entry/>
+            </row>
+            <row>
+              <entry>Stage 2 proposal submitted</entry>
+              <entry/>
+              <entry/>
+            </row>
+            <row>
+              <entry>Stage 2 proposal discussed</entry>
+              <entry/>
+              <entry/>
+            </row>
+            <row>
+              <entry>Stage 2 proposal approved</entry>
+              <entry/>
+              <entry/>
+            </row>
+            <!--<strow rev="01"><stentry>Stage 2 proposal reopened</stentry><stentry/><stentry/></strow>
+        <strow rev="01">
+          <stentry>Revised stage 2 proposal submitted to reviewer</stentry>
+          <stentry/>
+          <stentry/>
+        </strow>
+        <strow rev="01">
+          <stentry>Revised stage 2 proposal submitted to TC</stentry>
+          <stentry/>
+          <stentry/>
+        </strow>
+        <strow rev="01">
+          <stentry>Revised stage 2 proposal approved</stentry>
+          <stentry/>
+          <stentry/>
+        </strow>-->
+          </tbody>
+        </tgroup>
+      </table>
+    </section>
+    <section>
+      <title>Original requirement or use case</title>
+      <p>This proposal was a consequence of the development for <cite>DITA 2.0 proposal #16 Add
+            <xmlelement>titlealts</xmlelement> to map</cite>. As this proposal advanced to stage
+        three, the champion (Chris Nitchie, individual member) uncovered previously unnoticed
+        technical issues. Issue #16 was returned to stage two and the need for a new element to
+        define variable text was added as a dependency. <xref
+          href="https://lists.oasis-open.org/archives/dita/202004/msg00003.html" format="html"
+          scope="external"><cite>DITA 2.0 proposal #16 Add <xmlelement>titlealts</xmlelement> to
+            map</cite></xref> was re-approved at stage two on 21 April 2020.</p>
+      <p>[KJE: Need to modify the above content to accurately reflect issue #16.]</p>
+    </section>
+    <section>
+      <title>Use cases</title>
+      <p>DITA users need to define variable text using key references. This functionality was added
+        in the DITA 1.2 release, but the rules outlined in the specification for how such
+        references are resolved were complex. The specification was edited thoroughly for the DITA
+        1.3 release, but the rules for determining the effective text content remained complex and
+        often yielded results that DITA users did not expect.</p>
+      <p>The following are common use cases for variable text:</p>
+      <ul>
+        <li>Alternate text for images</li>
+        <li>Book or document titles</li>
+        <li>File names and locations</li>
+        <li>Link text</li>
+        <li>Product names</li>
+        <li>Product slogans and taglines</li>
+        <li>Terms</li>
+      </ul>
+      <p>The common use cases for variable text require that the content model for an new element
+        designed for variable text definition must permit the following elements and domains, in
+        addition to PCDATA:</p>
+      <ul>
+        <li>Domains<ul>
+            <li>Highlight</li>
+            <li>Software</li>
+            <li>XML mention</li>
+          </ul></li>
+        <li>Elements<ul>
+            <li><xmlelement>cite</xmlelement></li>
+            <li><xmlelement>keyword</xmlelement></li>
+            <li><xmlelement>image</xmlelement></li>
+            <li><xmlelement>keyword</xmlelement></li>
+            <li><xmlelement>q</xmlelement></li>
+            <li><xmlelement>term</xmlelement></li>
+            <li><xmlelement>text</xmlelement></li>
+            <li><xmlelement>tm</xmlelement></li>
+          </ul></li>
+      </ul>
+      <p>By adding the <xmlelement>keytext</xmlelement> to the base and establishing new rules for
+        determining effective text content, the DITA TC can simplify the specification, make it
+        easier for processors to implement the specification, and ease complexity for DITA authors
+        and information architects who author and define variable text.</p>
+    </section>
+    <section rev="2.0">
+      <title>New terminology</title>
+      <p>None</p>
+    </section>
+    <section id="proposed-solution">
+      <title>Proposed solution</title>
+      <sectiondiv id="solution">
+        <p>The <xmlelement>keytext</xmlelement>element will be added to the base. This element will
+          have the following characteristics:</p>
+        <dl>
+          <dlentry>
+            <dt>Content model</dt>
+            <dd>
+              <p>The <xmlelement>keytext</xmlelement> element will have the same content model as
+                  <xmlelement>ph</xmlelement>.</p>
+              <codeblock>        &lt;define name="keytext.content">
+          &lt;zeroOrMore>
+            &lt;choice>
+              &lt;ref name="ph.cnt"/>
+            &lt;/choice>
+          &lt;/zeroOrMore>
+        &lt;/define></codeblock>
+              <p>This yields the following effective content model:</p>
+              <codeblock>&lt;define name="keytext.content">
+    &lt;zeroOrMore>
+       &lt;choice>
+       &lt;!-- ph.cnt -->
+          &lt;ref name="image"/>
+       &lt;!-- basic.ph  --> 
+          &lt;ref name="cite"/>
+          &lt;ref name="include"/>
+          &lt;ref name="keyword"/>
+          &lt;ref name="ph"/>
+          &lt;ref name="q"/>
+          &lt;ref name="term"/>
+          &lt;ref name="text"/>
+          &lt;ref name="tm"/>
+          &lt;ref name="xref"/>
+          &lt;ref name="state"/>  
+       &lt;!-- data.elements.incl  --> 
+          &lt;ref name="data"/>
+          &lt;ref name="data-about"/>  
+       &lt;!-- foreign.unknown.incl  --> 
+          &lt;ref name="foreign"/>
+          &lt;ref name="unknown"/>
+       &lt;!-- txt.incl  -->
+          &lt;ref name="draft-comment"/>
+          &lt;ref name="fn"/>
+          &lt;ref name="indexterm"/>
+          &lt;ref name="required-cleanup"/>       
+       &lt;/choice>
+    &lt;/zeroOrMore>
+&lt;/define></codeblock>
+              <!--<fig><title>Content model for <textentity>ph.cnt</textentity></title><codeblock>      &lt;define name="ph.cnt">
+        &lt;choice>
+          &lt;text/>
+          &lt;ref name="basic.ph"/>
+          &lt;ref name="data.elements.incl"/>
+          &lt;ref name="foreign.unknown.incl"/>
+          &lt;ref name="image"/>
+          &lt;ref name="txt.incl"/>
+        &lt;/choice>
+      &lt;/define></codeblock></fig>-->
+              <!--<fig><title>Content model for <textentity>basic.ph</textentity></title><codeblock>      &lt;define name="basic.ph">
+        &lt;choice>
+          &lt;ref name="cite"/>
+          &lt;ref name="include"/>
+          &lt;ref name="keyword"/>
+          &lt;ref name="ph"/>
+          &lt;ref name="q"/>
+          &lt;ref name="term"/>
+          &lt;ref name="text"/>
+          &lt;ref name="tm"/>
+          &lt;ref name="xref"/>
+          &lt;ref name="state"/>
+        &lt;/choice>
+      &lt;/define></codeblock></fig>-->
+              <!--<fig><title>Content model for <textentity>data.elements.incl</textentity></title><codeblock>      &lt;define name="data.elements.incl">
+        &lt;choice>
+          &lt;ref name="data"/>
+          &lt;ref name="data-about"/>
+        &lt;/choice>
+      &lt;/define></codeblock></fig>-->
+              <!--<fig><title>Content model for <textentity>foreign.unknown.incl</textentity></title><codeblock>      &lt;define name="foreign.unknown.incl">
+        &lt;choice>
+          &lt;ref name="foreign"/>
+          &lt;ref name="unknown"/>
+        &lt;/choice>
+      &lt;/define></codeblock></fig>-->
+              <!--<fig><title>Content model for <textentity>txt.incl</textentity></title><codeblock>      &lt;define name="txt.incl">
+        &lt;choice>
+          &lt;ref name="draft-comment"/>
+          &lt;ref name="fn"/>
+          &lt;ref name="indexterm"/>
+          &lt;ref name="required-cleanup"/>
+        &lt;/choice>
+      &lt;/define></codeblock></fig>-->
+            </dd>
+          </dlentry>
+          <dlentry>
+            <dt>Attributes</dt>
+            <dd>
+              <p>The <xmlelement>keytext</xmlelement> element will have the same attributes as
+                  <xmlelement>ph</xmlelement>.</p>
+              <codeblock>        &lt;define name="keytext.attributes">
+          &lt;optional>
+            &lt;attribute name="keyref"/>
+          &lt;/optional>
+          &lt;ref name="univ-atts"/>
+        &lt;/define></codeblock>
+            </dd>
+          </dlentry>
+        </dl>
+        <p>The rules for determining effective text content, which in DITA 1.3 were defined in <xref
+            href="http://docs.oasis-open.org/dita/dita/v1.3/errata01/os/complete/part3-all-inclusive/archSpec/base/processing-keyref-for-text.html"
+            format="html" scope="external">2.3.4.9 Processing key references to generate text or
+            link text</xref>, will change as follows:</p>
+        <lq>
+          <p>Processors <b>MUST</b> resolve variable text that is defined using keys by using the
+            following sequence:</p>
+          <ol>
+            <li>Effect text content is taken from the <xmlelement>keytext</xmlelement> element.</li>
+            <li>Effective text content is taken from the <xmlelement>linktext</xmlelement>
+              element.</li>
+            <li>Effective text content is determined by the processor. Appropriate fallback actions
+              might include retrieving text content from a <xmlelement>navtitle</xmlelement>
+              element.</li>
+          </ol>
+        </lq>
+      </sectiondiv>
+    </section>
+    <section>
+      <title>Benefits</title>
+      <p>This proposal addresses the following questions:</p>
+      <dl>
+        <dlentry>
+          <dt>Who will benefit from this feature?</dt>
+          <dd>All new DITA implementations which need to define variable text using keys; all
+            processors that resolve variable text defined using keys; editors of the DITA
+            specification</dd>
+        </dlentry>
+        <dlentry>
+          <dt>What is the expected benefit?</dt>
+          <dd>Ease of defining variable text using keys; easing of developing processors that
+            resolved variable text defined using keys; simplification of the DITA specification</dd>
+        </dlentry>
+        <dlentry>
+          <dt>How many people probably will make use of this feature?</dt>
+          <dd>Many</dd>
+        </dlentry>
+        <dlentry>
+          <dt>How much of a positive impact is expected for the users who will make use of the
+            feature?</dt>
+          <dd>Significant</dd>
+        </dlentry>
+      </dl>
+    </section>
+    <section>
+      <title>Technical requirements</title>
+      <dl>
+        <dlentry>
+          <dt>Adding new elements or attributes</dt>
+          <dd>
+            <p>See <xref href="#./proposed-solution" format="dita"/> above.</p>
+          </dd>
+        </dlentry>
+      </dl>
+      <dl>
+        <dlentry>
+          <dt>Processing impact</dt>
+          <dd>
+            <p>Processors will need to revise the processing logic that is used for resolving
+              variable text defined using keys.</p>
+            <p>Tools and systems that manage, analyze, and report on relationships between objects
+              will need to be updated to consider the <xmlelement>keytext</xmlelement> element.</p>
+          </dd>
+        </dlentry>
+      </dl>
+      <p>
+        <dl>
+          <dlentry>
+            <dt>Overall usability</dt>
+            <dd>This proposal will make it much simpler for processors to resolve key references to
+              variable text.</dd>
+          </dlentry>
+        </dl>
+      </p>
+    </section>
+    <section>
+      <title>Backwards compatibility</title>
+      <p>This proposal disallows the following markup pattern that is commonly used in DITA 1.2 and
+        1.3:</p>
+      <codeblock>    &lt;keydef keys="stage-date">
+      &lt;topicmeta>
+        &lt;keywords>
+          &lt;keyword>14 October 2020&lt;/keyword>
+        &lt;/keywords>
+      &lt;/topicmeta>
+    &lt;/keydef></codeblock>
+    </section>
+    <section>
+      <title>Migration plan</title>
+      <p>If implementations have defined variable text using the <xmlelement>keyword</xmlelement>
+        element, they will need to migrate to using <xmlelement>keytext</xmlelement> or
+          <xmlelement>linktext</xmlelement> (as appropriate). This can be accomplished by the
+        following mechanisms:</p>
+      <ul>
+        <li>Manual updates</li>
+        <li>Global search-and-replace across DITA maps that include key definitions</li>
+        <li>Simple scripting</li>
+      </ul>
+    </section>
+    <section>
+      <title>Costs</title>
+      <p>This proposal will have an impact on the following groups:</p>
+      <dl>
+        <dlentry>
+          <dt>Maintainers of the grammar files</dt>
+          <dd>The new element will need to be added to the base.</dd>
+        </dlentry>
+        <dlentry>
+          <dt>Editors of the DITA specification</dt>
+          <dd>
+            <ul>
+              <li>One new element-reference topic is required. It will be added to "basic map
+                elements".</li>
+              <li>The following existing topics will need to be edited. The numeric references in
+                the following list are to the version 1.3, errata 02 version of the DITA specification.<ul>
+                  <li>2.3.4.9 Processing key references to generate text or link text</li>
+                  <li>2.3.4.10.2 Examples: Key definitions for variable text</li>
+                  <li>3.1.1 Base DITA elements, A to Z</li>
+                  <li>B.6 Element-by-element recommendations for translators</li>
+                </ul></li>
+            </ul>
+          </dd>
+        </dlentry>
+        <dlentry>
+          <dt>Vendors of tools</dt>
+          <dd>
+            <p>Tool vendors will need to update the following:</p>
+            <ul>
+              <li>Authoring environments to support authoring of variable text using the new
+                  <xmlelement>keytext</xmlelement> element</li>
+              <li>Processors to ensure correct resolution of the <xmlelement>keytext</xmlelement>
+                element</li>
+              <li>Tools and systems that manage, analyze, and report on relationships between
+                objects</li>
+            </ul>
+          </dd>
+        </dlentry>
+        <dlentry>
+          <dt>DITA community-at-large</dt>
+          <dd>
+            <!--<p>For authors new to DITA, this proposal will make it simpler for them to understand the mechanisms of defining keys for variable text.</p>-->
+            <p>Authors and information architects currently using DITA might find it disruptive to
+              shift to using a new element for defining key-based variable text.</p>
+          </dd>
+        </dlentry>
+        <dlentry>
+          <dt>Producing migration instructions or tools</dt>
+          <dd>
+            <p>The changes required by this proposal can be covered in the planned committee note:
+                <cite>Migrating to DITA 2.0</cite>.</p>
+          </dd>
+        </dlentry>
+      </dl>
+    </section>
+    <section>
+      <title>Examples</title>
+      <p>This section contains examples of the markup for the <xmlelement>keytext</xmlelement> and
+        the new processing logic for resolving variable text that is defined using keys.</p>
+      <fig>
+        <title>Simple <xmlelement>keytext</xmlelement> element</title>
+        <p>The following code sample shows how simple variable text can be defined using the
+            <xmlelement>keytext</xmlelement> element:</p>
+        <codeblock>&lt;keydef keys="company-name">
+  &lt;topicmeta>
+    &lt;keytext>Acme Widget Company&lt;/keytext>
+  &lt;/topicmeta>
+&lt;/keydef></codeblock>
+      </fig>
+      <fig>
+        <title>More complex <xmlelement>keytext</xmlelement> element</title>
+        <p>The following code sample shows a variable-text definition that includes highlighting
+          elements:</p>
+        <codeblock>&lt;keydef keys="company-name">
+  &lt;topicmeta>
+    &lt;keytext translate="no">
+      &lt;i>Super&lt;/i> Widget Squared&lt;sup>2&lt;/sup>
+    &lt;/keytext>
+  &lt;/topicmeta>
+&lt;/keydef></codeblock>
+      </fig>
+      <fig>
+        <title>New processing logic</title>
+        <p>The following sample shows a key definition that includes several elements within the
+            <xmlelement>topicmeta</xmlelement> element:</p>
+        <codeblock>&lt;keydef href="http://www.example.com" keys="company-name">
+  &lt;topicmeta>
+    &lt;navtitle>Acme Tools web site&lt;/navtitle>
+    &lt;keytext>Acme Tools&lt;/keytext>
+    &lt;linktext>Acme Tools Web Portal&lt;/linktext>
+  &lt;/topicmeta>
+&lt;/keydef></codeblock>
+        <p>Once processed, the effective text content of <codeph>&lt;ph
+            keyref="company-name"/></codeph> is <keyword>Acme Tools</keyword>.</p>
+      </fig>
+    </section>
+  </refbody>
+</reference>
+<?Pub Caret -3?>
+<?Pub *0000003625?>
