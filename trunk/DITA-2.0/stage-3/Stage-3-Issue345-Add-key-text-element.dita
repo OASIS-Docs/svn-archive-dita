@@ -11,15 +11,9 @@
       </section>
       <section>
         <title>Tracking information: Stage 2</title>
-        <table conref="../stage-2/Stage-2-345-new-element-for-key-text.dita#Issue345/stage-2">
-          <tgroup cols="1">
-            <tbody>
-              <row>
-                <entry/>
-              </row>
-            </tbody>
-          </tgroup>
-        </table>
+        <simpletable conref="../stage-2/Stage-2-345-new-element-for-key-text.dita#Issue345/stage-2">
+          <strow/>
+        </simpletable>
       </section>
       <section>
         <title>Tracking information: Stage three</title>
@@ -83,8 +77,8 @@
         <title>Modified grammar files</title>
         <p>The following files must be modified:</p>
         <ul>
-          <li>(DTD) <filepath>XXX</filepath></li>
-          <li>(RNG) <filepath>XXX</filepath></li>
+          <li>(DTD) <filepath>map.mod</filepath></li>
+          <li>(RNG) <filepath>mapMod.rng</filepath></li>
         </ul>
         <p>In the content below, the following conventions are used:</p>
         <ul>
@@ -95,11 +89,11 @@
         </ul>
       </section>
       <fig>
-        <title>Changes to <filepath>XXX</filepath></title>
+        <title>Changes to <filepath>map.mod</filepath></title>
         <codeblock/>
       </fig>
       <fig>
-        <title>Changes to <filepath>XXX</filepath></title>
+        <title>Changes to <filepath>mapMod.rng</filepath></title>
         <codeblock/>
       </fig>
       <section>
@@ -129,35 +123,112 @@
         <fig>
           <title>2.3.4.10.2 Examples: Key definitions for variable text</title>
         </fig>
+        <fig>
+          <title>2.3.4.10.3 Example: Scoped key definitions for variable text</title>
+          <ol>
+            <li>Modify the first paragraph of the topic to clarify the example:<ul>
+                <li>(Old version) The Acme Tractor Company produces two models of tractor: X and Y.
+                  Their product manual contains sets of instructions for each model. While most
+                  maintenance procedures are different for each model, the instructions for changing
+                  the oil are identical for both model X and model Y. The company policies call for
+                  including the specific model number in each topic, so a generic topic that could
+                  be used for both models is not permitted.</li>
+                <li>(New version) The Acme Tractor Company produces two models of tractor: X and Y.
+                  Their product manual contains sets of instructions for each model; until now, the
+                  maintenance procedures have been different for each model. Now, the product manual
+                  needs to add instructions for changing the oil, and the procedure is identical for
+                  both model X and model Y. The company policies call for including the specific
+                  model number in each topic, so a generic topic that could be used for both models
+                  is not permitted. Scoped keys can solve this problem.</li>
+              </ul></li>
+            <li>Modify step one to clarify the procedure:<ul>
+                <li>(Old) The authoring team references the model information in the
+                    <filepath>changing-the-oil.dita</filepath> topic by using the following
+                  mark-up:<codeblock>&lt;keyword keyref="model"/></codeblock></li>
+                <li>(New) (Old) The authoring team creates the new
+                    <filepath>changing-the-oil.dita</filepath>; the topic uses the following markup
+                  to reference the product
+                  model:<codeblock>&lt;keyword keyref="model"/></codeblock></li>
+              </ul></li>
+            <li>In step 4, make the following replacements:<ul>
+                <li>(Old version) <codeph>&lt;linktext>X&lt;/linktext></codeph> and
+                    <codeph>&lt;linktext>Y&lt;/linktext></codeph></li>
+                <li>(New version) <codeph>&lt;keytext>X&lt;/keytext></codeph> and
+                    <codeph>&lt;keytext>Y&lt;/keytext></codeph></li>
+              </ul></li>
+          </ol>
+        </fig>
       </section>
       <section>
         <title>Migration plans for backwards incompatibilities</title>
-        <p>[Add content here]</p>
+        <sectiondiv
+          conref="../stage-2/Stage-2-345-new-element-for-key-text.dita#Issue345/migration-plan"/>
       </section>
     </body>
     <reference id="keytext">
       <title><xmlelement>keytext</xmlelement></title>
-      <shortdesc/>
+      <shortdesc>A <xmlelement>keytext</xmlelement> element specifies variable or link text; it also
+        specifies alternate text for images that are referenced by keys.</shortdesc>
       <prolog>
         <metadata>
-          <keywords/>
+          <keywords>
+            <indexterm>elements<indexterm>basic
+                  map<indexterm><xmlelement>keytext</xmlelement></indexterm></indexterm></indexterm>
+          </keywords>
         </metadata>
       </prolog>
       <refbody>
-        <section id="usage-information">
-          <title>Usage information</title>
-        </section>
-        <section id="rendering-expectations">
-          <title>Rendering expectations</title>
-        </section>
+        <!--<section id="usage-information"><title>Usage information</title></section>-->
+        <!--<section id="rendering-expectations"><title>Rendering expectations</title></section>-->
         <section id="processing-expectations">
           <title>Processing expectations</title>
         </section>
         <section id="attributes">
           <title>Attributes</title>
+          <p>The following attributes are available on this element: <xref
+              keyref="attributes-universal"/>.</p>
         </section>
         <example id="example" otherprops="examples">
-          <title>Example</title>
+          <title>Examples</title>
+          <p>The section contains examples of how the <xmlelement>keytext</xmlelement> element can
+            be used.</p>
+          <fig>
+            <title>Simple example</title>
+            <p>The following code sample shows how variable text can be defined using the
+                <xmlelement>keytext</xmlelement> element:</p>
+            <codeblock>&lt;keydef keys="company-name">
+  &lt;topicmeta>
+    &lt;keytext translate="no">Acme Widget Company&lt;/keytext>
+  &lt;/topicmeta>
+&lt;/keydef></codeblock>
+          </fig>
+          <fig>
+            <title>More complex element</title>
+            <p>The following code sample shows a variable-text definition that includes highlighting
+              elements:</p>
+            <codeblock>&lt;keydef keys="company-name">
+  &lt;topicmeta>
+    &lt;keytext translate="no">
+      &lt;i>Super&lt;/i> Widget Squared&lt;sup>2&lt;/sup>
+    &lt;/keytext>
+  &lt;/topicmeta>
+&lt;/keydef></codeblock>
+          </fig>
+          <fig>
+            <title>Alternate text for an image</title>
+            <p>DITA implementations often reference images using keys. In those cases, the
+                <xmlelement>keytext</xmlelement> element provides the alternate text for the image.
+              The following sample shows the markup for the <xmlelement>keytext</xmlelement>
+              element</p>
+            <codeblock>&lt;keydef keys="company-logo" href="images/logo.jpg" format="jpg">
+  &lt;topicmeta>
+    &lt;linktext>Blue Acorn logo&lt;/linktext>
+  &lt;/topicmeta>
+&lt;/keydef></codeblock>
+            <p>The image can be referenced by <codeph>&lt;image keyref="company-logo"/></codeph>.
+              When rendered to mediums that support alternate text, the alternate text is displayed
+              for screen readers and other types of assistive technology.</p>
+          </fig>
         </example>
       </refbody>
     </reference>

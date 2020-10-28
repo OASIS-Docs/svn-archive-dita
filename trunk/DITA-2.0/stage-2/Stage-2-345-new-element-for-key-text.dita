@@ -12,77 +12,56 @@
     </section>
     <section>
       <title>Tracking information</title>
-      <table frame="all" id="stage-2">
-        <tgroup cols="3">
-          <colspec colname="c1" colwidth="1.0*"/>
-          <colspec colname="c2" colwidth="1.0*"/>
-          <colspec colname="c3" colwidth="1.0*"/>
-          <thead>
-            <row>
-              <entry>Event</entry>
-              <entry>Date</entry>
-              <entry>Links</entry>
-            </row>
-          </thead>
-          <tbody>
-            <row>
-              <entry>Initial suggestion</entry>
-              <entry>03 December 2020</entry>
-              <entry><xref href="https://lists.oasis-open.org/archives/dita/201912/msg00029.html"
-                  format="html" scope="external">Minutes</xref></entry>
-            </row>
-            <row>
-              <entry>Stage 1 proposal accepted</entry>
-              <entry>28 January 2020</entry>
-              <entry>
-                <sl>
-                  <sli><xref href="https://lists.oasis-open.org/archives/dita/202001/msg00034.html"
-                      format="html" scope="external">Minutes</xref></sli>
-                  <sli><xref href="https://github.com/oasis-tcs/dita/issues/345" format="html"
-                      scope="external">GitHub issue</xref></sli>
-                </sl>
-              </entry>
-            </row>
-            <row>
-              <entry>Stage 2 proposal submitted to reviewers</entry>
-              <entry>25 October 2020</entry>
-              <entry>Robert Anderson, Oracle</entry>
-            </row>
-            <row>
-              <entry>Stage 2 proposal submitted to TC</entry>
-              <entry>26 October 2020</entry>
-              <entry><xref href="https://lists.oasis-open.org/archives/dita/202010/msg00052.html"
-                  format="html" scope="external">E-mail</xref></entry>
-            </row>
-            <row>
-              <entry>Stage 2 proposal discussed by TC</entry>
-              <entry/>
-              <entry/>
-            </row>
-            <row>
-              <entry>Stage 2 proposal approved by TC</entry>
-              <entry/>
-              <entry/>
-            </row>
-            <!--<strow rev="01"><stentry>Stage 2 proposal reopened</stentry><stentry/><stentry/></strow>
-        <strow rev="01">
-          <stentry>Revised stage 2 proposal submitted to reviewer</stentry>
+      <simpletable frame="all" relcolwidth="1* 1* 1*" id="stage-2">
+        <sthead>
+          <stentry>Event</stentry>
+          <stentry>Date</stentry>
+          <stentry>Links</stentry>
+        </sthead>
+        <strow>
+          <stentry>Initial suggestion</stentry>
+          <stentry>03 December 2020</stentry>
+          <stentry><xref href="https://lists.oasis-open.org/archives/dita/201912/msg00029.html"
+              format="html" scope="external">Minutes</xref></stentry>
+        </strow>
+        <strow>
+          <stentry>Stage 1 proposal accepted</stentry>
+          <stentry>28 January 2020</stentry>
+          <stentry>
+            <sl>
+              <sli><xref href="https://lists.oasis-open.org/archives/dita/202001/msg00034.html"
+                  format="html" scope="external">Minutes</xref></sli>
+              <sli><xref href="https://github.com/oasis-tcs/dita/issues/345" format="html"
+                  scope="external">GitHub issue</xref></sli>
+            </sl>
+          </stentry>
+        </strow>
+        <strow>
+          <stentry>Stage 2 proposal submitted to reviewers</stentry>
+          <stentry>25 October 2020</stentry>
+          <stentry>Robert Anderson, Oracle</stentry>
+        </strow>
+        <strow>
+          <stentry>Stage 2 proposal submitted to TC</stentry>
+          <stentry>26 October 2020</stentry>
+          <stentry><xref href="https://lists.oasis-open.org/archives/dita/202010/msg00052.html"
+              format="html" scope="external">E-mail</xref></stentry>
+        </strow>
+        <strow>
+          <stentry>Stage 2 proposal discussed by TC</stentry>
+          <stentry>
+            <sl>
+              <sli>Early feedback: 27 October 2020</sli>
+            </sl>
+          </stentry>
+          <stentry>&lt;Add link to minutes for 27 October 2020></stentry>
+        </strow>
+        <strow>
+          <stentry>Stage 2 proposal approved by TC</stentry>
           <stentry/>
           <stentry/>
         </strow>
-        <strow rev="01">
-          <stentry>Revised stage 2 proposal submitted to TC</stentry>
-          <stentry/>
-          <stentry/>
-        </strow>
-        <strow rev="01">
-          <stentry>Revised stage 2 proposal approved</stentry>
-          <stentry/>
-          <stentry/>
-        </strow>-->
-          </tbody>
-        </tgroup>
-      </table>
+      </simpletable>
     </section>
     <section>
       <title>Original requirement or use case</title>
@@ -124,6 +103,7 @@
         <li>Elements<ul>
             <li><xmlelement>cite</xmlelement></li>
             <li><xmlelement>keyword</xmlelement></li>
+            <li><xmlelement>ph</xmlelement></li>
             <li><xmlelement>q</xmlelement></li>
             <li><xmlelement>term</xmlelement></li>
             <li><xmlelement>text</xmlelement></li>
@@ -338,7 +318,7 @@
             <xmlelement>keytext</xmlelement> element:</p>
         <codeblock>&lt;keydef keys="company-name">
   &lt;topicmeta>
-    &lt;keytext>Acme Widget Company&lt;/keytext>
+    &lt;keytext translate="no">Acme Widget Company&lt;/keytext>
   &lt;/topicmeta>
 &lt;/keydef></codeblock>
       </fig>
@@ -351,6 +331,16 @@
     &lt;keytext translate="no">
       &lt;i>Super&lt;/i> Widget Squared&lt;sup>2&lt;/sup>
     &lt;/keytext>
+  &lt;/topicmeta>
+&lt;/keydef></codeblock>
+      </fig>
+      <fig>
+        <title><xmlelement>keytext</xmlelement> provides alternate text for the image</title>
+        <p>DITA implementations often reference images using keys. In those cases, the
+            <xmlelement>keytext</xmlelement> element provides the alternate text for the image:</p>
+        <codeblock>&lt;keydef keys="company-logo" href="images/logo.jpg>
+  &lt;topicmeta>
+    &lt;keytext>Blue Acorn logo&lt;/keytext>
   &lt;/topicmeta>
 &lt;/keydef></codeblock>
       </fig>
