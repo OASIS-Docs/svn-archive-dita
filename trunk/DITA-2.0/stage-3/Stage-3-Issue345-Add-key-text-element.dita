@@ -17,7 +17,7 @@
       </section>
       <section>
         <title>Tracking information: Stage three</title>
-        <simpletable frame="all" relcolwidth="1.0* 1.0* 1.0*">
+        <simpletable frame="all" relcolwidth="1.5* 1* 1.5*">
           <sthead>
             <stentry>Event</stentry>
             <stentry>Date</stentry>
@@ -71,7 +71,7 @@
       </section>
       <section>
         <title>Dependencies or interrelated proposals</title>
-        <p>None</p>
+        <p>Proposal #16, Improvements to alternate titles</p>
       </section>
       <section>
         <title>Modified grammar files</title>
@@ -90,11 +90,187 @@
       </section>
       <fig>
         <title>Changes to <filepath>map.mod</filepath></title>
-        <codeblock/>
+        <codeblock>...
+&lt;!-- ============================================================= -->
+&lt;!--                   ELEMENT NAME ENTITIES                       -->
+&lt;!-- ============================================================= -->
+...
+&lt;!ENTITY % topicmeta   "topicmeta"                                   >
+<b>&lt;!ENTITY % keytext     "keytext"                                     ></b>
+...
+<!-- ============================================================= -->
+<!--                    ELEMENT DECLARATIONS                       -->
+<!-- ============================================================= -->
+... 
+&lt;!--                    LONG NAME: Topic Metadata                  -->
+&lt;!ENTITY % topicmeta.content
+                       "((%navtitle;)?,
+                         <b>(%keytext;)?,</b>
+                         (%linktext;)?,
+                         (%searchtitle;)?,
+                         (%shortdesc;)?,
+                         (%author;)*,
+                         (%source;)?,
+                         (%publisher;)?,
+                         (%copyright;)*,
+                         (%critdates;)?,
+                         (%permissions;)?,
+                         (%metadata;)*,
+                         (%audience;)*,
+                         (%category;)*,
+                         (%keywords;)*,
+                         (%prodinfo;)*,
+                         (%othermeta;)*,
+                         (%resourceid;)*,
+                         (%ux-window;)*,
+                         (%data.elements.incl; |
+                          %foreign.unknown.incl;)*)"
+>
+&lt;!ENTITY % topicmeta.attributes
+              "%univ-atts;"
+>
+&lt;!ELEMENT  topicmeta %topicmeta.content;>
+&lt;!ATTLIST  topicmeta %topicmeta.attributes;>       
+ 
+<b>&lt;!--                    LONG NAME: Key text                             -->
+&lt;!ENTITY % keytext.content
+                       "((%cite; |
+                          %data; |
+                          %keyword; |
+                          %ph; |
+                          %q; |
+                          %term; |
+                          %text; |
+                          %tm;)*)"
+>
+&lt;!ENTITY % keytext.attributes
+              "%univ-atts;"
+>
+&lt;!ELEMENT  keytext %keytext.content;>
+&lt;!ATTLIST  keytext %keytext.attributes;></b>
+...
+&lt;!-- ============================================================= -->
+&lt;!--             SPECIALIZATION ATTRIBUTE DECLARATIONS             -->
+&lt;!-- ============================================================= -->
+...
+<b>&lt;!ATTLIST  keytext        class CDATA "- map/keytext "      >
+...</b></codeblock>
       </fig>
       <fig>
         <title>Changes to <filepath>mapMod.rng</filepath></title>
-        <codeblock/>
+        <codeblock>...
+  &lt;div>
+    &lt;a:documentation>ELEMENT TYPE NAME PATTERNS&lt;/a:documentation>
+    ...
+    <b>&lt;define name="keytext">
+      &lt;ref name="text.element"/>
+    &lt;/define></b>
+    ...
+    <b>&lt;div>
+      &lt;a:documentation>LONG NAME: Key text&lt;/a:documentation>
+      &lt;define name="keytext.content">
+        &lt;zeroOrMore>
+          &lt;choice>
+            &lt;ref name="cite"/>
+            &lt;ref name="data"/>
+            &lt;ref name="keyword"/>
+            &lt;ref name="ph"/>
+            &lt;ref name="q"/>
+            &lt;ref name="term"/>
+            &lt;ref name="text"/>
+            &lt;ref name="tm"/>
+          &lt;/choice>
+        &lt;/zeroOrMore>
+      &lt;/define>
+      &lt;define name="keytext.attributes">
+        &lt;ref name="univ-atts"/>
+      &lt;/define>
+      &lt;define name="keytext.element">
+        &lt;element name="keytext" dita:longName="Key text">
+          &lt;ref name="keytext.attlist"/>
+          &lt;ref name="keytext.content"/>
+        &lt;/element>
+      &lt;/define>
+      &lt;define name="keytext.attlist" combine="interleave">
+        &lt;ref name="keytext.attributes"/>
+      &lt;/define>
+    &lt;/div></b>
+    ...
+    &lt;/div>
+    &lt;div>
+      &lt;a:documentation>LONG NAME: Topic Metadata&lt;/a:documentation>
+      &lt;define name="topicmeta.content">
+        <b>&lt;optional>
+          &lt;ref name="keytext"/>
+        &lt;/optional>
+</b>        &lt;optional>
+          &lt;ref name="navtitle"/>
+        &lt;/optional>
+        &lt;optional>
+          &lt;ref name="linktext"/>
+        &lt;/optional>
+        &lt;optional>
+          &lt;ref name="searchtitle"/>
+        &lt;/optional>
+        &lt;optional>
+          &lt;ref name="shortdesc"/>
+        &lt;/optional>
+        &lt;zeroOrMore>
+          &lt;ref name="author"/>
+        &lt;/zeroOrMore>
+        &lt;optional>
+          &lt;ref name="source"/>
+        &lt;/optional>
+        &lt;optional>
+          &lt;ref name="publisher"/>
+        &lt;/optional>
+        &lt;zeroOrMore>
+          &lt;ref name="copyright"/>
+        &lt;/zeroOrMore>
+        &lt;optional>
+          &lt;ref name="critdates"/>
+        &lt;/optional>
+        &lt;optional>
+          &lt;ref name="permissions"/>
+        &lt;/optional>
+        &lt;zeroOrMore>
+          &lt;ref name="metadata"/>
+        &lt;/zeroOrMore>
+        &lt;zeroOrMore>
+          &lt;ref name="audience"/>
+        &lt;/zeroOrMore>
+        &lt;zeroOrMore>
+          &lt;ref name="category"/>
+        &lt;/zeroOrMore>
+        &lt;zeroOrMore>
+          &lt;ref name="keywords"/>
+        &lt;/zeroOrMore>
+        &lt;zeroOrMore>
+          &lt;ref name="prodinfo"/>
+        &lt;/zeroOrMore>
+        &lt;zeroOrMore>
+          &lt;ref name="othermeta"/>
+        &lt;/zeroOrMore>
+        &lt;zeroOrMore>
+          &lt;ref name="resourceid"/>
+        &lt;/zeroOrMore>
+        &lt;zeroOrMore>
+          &lt;ref name="ux-window"/>
+        &lt;/zeroOrMore>
+        &lt;zeroOrMore>
+          &lt;choice>
+            &lt;ref name="data.elements.incl"/>
+            &lt;ref name="foreign.unknown.incl"/>
+          &lt;/choice>
+        &lt;/zeroOrMore>
+      &lt;/define>
+      ...
+      <b>&lt;define name="keytext.attlist" combine="interleave">
+        &lt;optional>
+          &lt;attribute name="class" a:defaultValue="- map/keytext "/>
+        &lt;/optional>
+    &lt;/define></b>
+    ...</codeblock>
       </fig>
       <section>
         <title>Modified terminology</title>
@@ -116,46 +292,96 @@
         <p>The following figures contain precise suggestions for changes to be made to topics.
           Deletions are indicated with line through and red text, for example,
             <line-through>deletion</line-through>. Additions are indicated with underlines and green
-          text; for example, <u>addition</u></p>
+          text; for example, <u>addition</u>.</p>
         <fig>
           <title>2.3.4.9 Processing key references to generate text or link text</title>
+          <p>See <xref href="#processing-key-references" format="dita"/>. Because the topic was
+            extensively edited, it does not show additions and deletions.</p>
         </fig>
         <fig>
           <title>2.3.4.10.2 Examples: Key definitions for variable text</title>
+          <ol>
+            <li>Modify the first paragraph of the topic:<p>In the following example, a
+                "product-name" key is defined. <line-through>The key definition contains a child
+                    <xmlelement>keyword</xmlelement> element nested within a
+                    <xmlelement>keydef</xmlelement>element.</line-through>
+                <u>The key definition contains a child <xmlelement>keytext</xmlelement> element
+                  nested within the <xmlelement>topicmeta</xmlelement>element.</u></p></li>
+            <li>Modify the first code
+              block:<codeblock>&lt;map&gt;
+  &lt;keydef keys="product-name"&gt;
+    &lt;topicmeta&gt;
+     <line-through>&lt;keywords&gt;
+       <b>&lt;keyword&gt;Thing-O-Matic&lt;/keyword&gt;</b>
+     &lt;/keywords&gt;</line-through>
+      <u>&lt;keytext>Thing-O-Matic&lt;/keytext></u>
+    &lt;/topicmeta&gt;
+  &lt;/keydef&gt;
+&lt;/map&gt;</codeblock></li>
+            <li>Modify the second code
+              block:<codeblock>&lt;map&gt;
+  &lt;keydef keys="product-name" href="thing-o-matic.dita"&gt;
+    &lt;topicmeta&gt;
+     <line-through>&lt;keywords&gt;
+       <b>&lt;keyword&gt;Thing-O-Matic&lt;/keyword&gt;</b>
+     &lt;/keywords&gt;</line-through>
+      <u>&lt;keytext>Thing-O-Matic&lt;/keytext></u>
+    &lt;/topicmeta&gt;
+  &lt;/keydef&gt;
+&lt;/map&gt;</codeblock></li>
+          </ol>
         </fig>
         <fig>
           <title>2.3.4.10.3 Example: Scoped key definitions for variable text</title>
           <ol>
-            <li>Modify the first paragraph of the topic to clarify the example:<ul>
-                <li>(Old version) The Acme Tractor Company produces two models of tractor: X and Y.
-                  Their product manual contains sets of instructions for each model. While most
-                  maintenance procedures are different for each model, the instructions for changing
-                  the oil are identical for both model X and model Y. The company policies call for
-                  including the specific model number in each topic, so a generic topic that could
-                  be used for both models is not permitted.</li>
-                <li>(New version) The Acme Tractor Company produces two models of tractor: X and Y.
-                  Their product manual contains sets of instructions for each model; until now, the
-                  maintenance procedures have been different for each model. Now, the product manual
-                  needs to add instructions for changing the oil, and the procedure is identical for
-                  both model X and model Y. The company policies call for including the specific
-                  model number in each topic, so a generic topic that could be used for both models
-                  is not permitted. Scoped keys can solve this problem.</li>
-              </ul></li>
-            <li>Modify step one to clarify the procedure:<ul>
-                <li>(Old) The authoring team references the model information in the
-                    <filepath>changing-the-oil.dita</filepath> topic by using the following
-                  mark-up:<codeblock>&lt;keyword keyref="model"/></codeblock></li>
-                <li>(New) (Old) The authoring team creates the new
-                    <filepath>changing-the-oil.dita</filepath>; the topic uses the following markup
-                  to reference the product
-                  model:<codeblock>&lt;keyword keyref="model"/></codeblock></li>
-              </ul></li>
-            <li>In step 4, make the following replacements:<ul>
-                <li>(Old version) <codeph>&lt;linktext>X&lt;/linktext></codeph> and
-                    <codeph>&lt;linktext>Y&lt;/linktext></codeph></li>
-                <li>(New version) <codeph>&lt;keytext>X&lt;/keytext></codeph> and
-                    <codeph>&lt;keytext>Y&lt;/keytext></codeph></li>
-              </ul></li>
+            <li>Modify the first paragraph of the topic to clarify the example:<p>The Acme Tractor
+                Company produces two models of tractor: X and Y. Their product manual contains sets
+                of instructions for each model<u>; until now, the maintenance procedures have been
+                  different for each model. Now, the product manual needs to add instructions for
+                  changing the oil, and the procedure is identical for both model X and model Y.</u>
+                While most maintenance procedures are different for each model, the instructions for
+                changing the oil are identical for both model X and model Y. The company policies
+                call for including the specific model number in each topic, so a generic topic that
+                could be used for both models is not permitted. <u>Scoped keys can solve this
+                  problem.</u></p></li>
+            <li>Modify step one to clarify the procedure:<p><line-through>The authoring team
+                  references the model information in the <filepath>changing-the-oil.dita</filepath>
+                  topic by using the following mark-up:</line-through>
+                <u>The authoring team creates the new <filepath>changing-the-oil.dita</filepath>;
+                  the topic uses the following markup to reference the product
+              model:</u></p><codeblock>&lt;keyword keyref="model"/></codeblock></li>
+            <li>In step 4, make the following
+              replacements:<codeblock>&lt;map>
+  &lt;!-- Model X: Maintenance procedures -->
+  &lt;topicgroup keyscope="model-x">
+    <b>&lt;keydef keys="model">
+      &lt;topicmeta>
+        <line-through>&lt;linktext>X&lt;/linktext></line-through>
+        <u>&lt;keytext>X&lt;/keytext></u>
+      &lt;/topicmeta>
+    &lt;/keydef></b>
+    &lt;topicref href="model-x-procedures.dita">
+      &lt;topicref href="model-x/replacing-a-tire.dita"/>
+      &lt;topicref href="model-x/adding-fluid.dita"/>
+      <b>&lt;topicref href="common/changing-the-oil.dita"/></b>
+    &lt;/topicref>
+  &lt;/topicgroup>
+
+&lt;!-- Model Y: Maintenance procedures -->
+  &lt;topicgroup keyscope="model-y">
+    <b>&lt;keydef keys="model">
+      &lt;topicmeta>
+        <line-through>&lt;linktext>Y&lt;/linktext></line-through>
+        <u>&lt;keytext>Y&lt;/keytext></u>
+      &lt;/topicmeta>
+    &lt;/keydef></b>
+    &lt;topicref href="model-y-procedures.dita">
+      &lt;topicref href="model-y/replacing-a-tire.dita"/>
+      &lt;topicref href="model-y/adding-fluid.dita"/>
+      <b>&lt;topicref href="common/changing-the-oil.dita"/></b>
+    &lt;/topicref>
+  &lt;/topicgroup>
+&lt;/map></codeblock></li>
           </ol>
         </fig>
       </section>
@@ -165,6 +391,98 @@
           conref="../stage-2/Stage-2-345-new-element-for-key-text.dita#Issue345/migration-plan"/>
       </section>
     </body>
+    <concept xml:lang="en-us" id="processing-key-references">
+      <title>Processing key references to generate text or link text</title>
+      <shortdesc>Variable text can be specified by key definitions. Processors determine the
+        effective text by retrieving the content of elements in a specific sequence.</shortdesc>
+      <conbody>
+        <!--<note>The processing described in this topic is unrelated to the <xmlatt>conkeyref</xmlatt> attribute. In that case <xmlatt>conkeyref</xmlatt> is used to determine the target of a <xmlatt>conref</xmlatt> attribute, after which the normal <xmlatt>conref</xmlatt> rules apply.</note>-->
+        <dl>
+          <dlentry>
+            <dt>Empty elements</dt>
+            <dd>
+              <p>Empty elements that specify a key reference might get their effective content from
+                the referenced key definitions. <term>Empty elements</term> are defined as elements
+                that meet the following criteria:</p>
+              <ul>
+                <li>Have no text content, including white space</li>
+                <li>Have no
+                  sub-elements<!--<draft-comment author="robander" time="September 16 2014" disposition="historic">There is a recognized edge case that could confuse processors. What if my specialization has a required kid. For validity, I must include that kid. (Same issue tends to come up with conref on something like &lt;step> or &lt;table>). For example, if I have an image with required &lt;alt> child, to be valid it must be: &lt;myImage keyref="a">&lt;alt/>&lt;/myImage>. This can never be empty, thus can never pull the alt-text along with @href. <p>Not sure what the alternative is though. Originally considered text: "Have no sub-elements that contain text or result in text". But as Chris pointed out this is troublesome - how can a processor know if a child element will result in text? Will &lt;myData/> result in text? What if it results in text for PDF but not HTML - then does my effective content get pulled from the key for one and not the other? What if you have &lt;keyword> child with @conref, but @conref doesn't resolve or pulls nothing? In that case again we have something that may be empty now but resolve later. So, for now using the much simpler "no sub-elements" rule, while recognizing that the edge case exists.</p></draft-comment>--></li>
+                <li>Have no attributes that would be used as text content</li>
+              </ul>
+            </dd>
+          </dlentry>
+          <dlentry>
+            <dt>Key definitions with child <xmlelement>topicmeta</xmlelement> elements</dt>
+            <dd>
+              <p>When an empty element references a key definition that has a child
+                  <xmlelement>topicmeta</xmlelement> element, content from that
+                  <xmlelement>topicmeta</xmlelement> element is used to determine the effective
+                content of the referencing element. Effective content from the key definition
+                becomes the element content, with the following exceptions: </p>
+              <ul>
+                <li>For empty <xmlelement>image</xmlelement> elements, the effective content is used
+                  as alternate text. This is equivalent to creating an <xmlelement>alt</xmlelement>
+                  sub-element to hold that content.</li>
+                <li>For empty <xmlelement>link</xmlelement> elements, the effective content is used
+                  as link text,. This is equivalent to creating a <xmlelement>linktext</xmlelement>
+                  sub-element to hold that content.</li>
+                <li>For empty <xmlelement>link</xmlelement> and <xmlelement>xref</xmlelement>
+                  elements, a key definition can provide a short description in addition to the
+                  normal effective content. If the key definition includes
+                    <xmlelement>shortdesc</xmlelement> inside of <xmlelement>topicmeta</xmlelement>,
+                  the content of the <xmlelement>shortdesc</xmlelement> element also provides
+                  effective content for a <xmlelement>desc</xmlelement>
+                  sub-element.<!--<draft-comment author="robander" time="29 July 2014" disposition="open">Original DITA 1.2 text for this was: "For <xmlelement>link</xmlelement> tags with a <xmlatt>keyref</xmlatt> attribute, the contents of the <xmlelement>shortdesc</xmlelement> tag in the key-defining element should provide the <xmlelement>desc</xmlelement> contents." This restatement expands that to &lt;xref> which I believe is the intent. It also tries to stay consistent by using the term "effective content". Hopefully it is as clear / clearer.</draft-comment>--></li>
+                <li>The <xmlelement>longdescref</xmlelement> and
+                    <xmlelement>longquoteref</xmlelement> elements are empty elements with no
+                  effective content. Key definitions do not set effective text for these
+                  elements.</li>
+                <li>The <xmlelement>param</xmlelement> element does not have any effective content,
+                  so key definitions do not result in effective content for
+                    <xmlelement>param</xmlelement> elements.</li>
+              </ul>
+            </dd>
+          </dlentry>
+          <dlentry>
+            <dt>Processing rules</dt>
+            <dd>
+              <p>Processors <term outputclass="RFC-2119">MUST</term> resolve variable text that is
+                defined using keys by using the following sequence:<ol>
+                  <li>Effective text content is taken from the <xmlelement>keytext</xmlelement>
+                    element.</li>
+                  <li>Effective text content is taken from the <xmlelement>titlealt</xmlelement>
+                    element with <xmlatt>title-role</xmlatt> set to <keyword>linking</keyword>.</li>
+                  <li>Effective text content is taken from the <xmlelement>titlealt</xmlelement>
+                    element with <xmlatt>title-role</xmlatt> set to
+                    <keyword>navigation</keyword>.</li>
+                  <li>Effective text content is taken from the title of the referenced document, if
+                    available.</li>
+                  <li>Effective text content is determined by the processor.</li>
+                </ol></p>
+            </dd>
+          </dlentry>
+          <dlentry>
+            <dt>Generalization of effective content</dt>
+            <dd>
+              <p>When the effective content for a key reference element results in invalid elements,
+                those elements <term outputclass="RFC-2119">SHOULD</term> be generalized to produce
+                a valid result. </p>
+              <p>For example, <xmlelement>keytext</xmlelement> in the key definition might use a
+                domain specialization of <xmlelement>keyword</xmlelement> that is not valid in the
+                key reference context, in which case the specialized element is generalized to
+                  <xmlelement>keyword</xmlelement>. If the generalized content is also not valid, a
+                text equivalent is used instead. For example, <xmlelement>keytext</xmlelement> might
+                include <xmlelement>ph</xmlelement> or a specialized <xmlelement>ph</xmlelement> in
+                the key definition, but neither of those are valid as the effective content for a
+                  <xmlelement>keyword</xmlelement>. In that case, the text content of the
+                  <xmlelement>ph</xmlelement> is used.</p>
+            </dd>
+          </dlentry>
+        </dl>
+        <!--For posterity / easy reference, the text from DITA 1.2 that was expanded to most of the above: <p>When a key definition has a <xmlelement>topicmeta</xmlelement> subelement, elements that refer to that key and that are empty may get their effective content from the first matching subelement of the <xmlelement>topicmeta</xmlelement> subelement of the key-defining <xmlelement>topicref</xmlelement>. If no matching element is found, the contents of the <xmlelement>linktext</xmlelement> tag, if present, should be used. Elements within <xmlelement>linktext</xmlelement> that do not match the content model of the key reference directly or after generalization should be skipped. For <xmlelement>link</xmlelement> tags with a <xmlatt>keyref</xmlatt> attribute, the contents of the <xmlelement>shortdesc</xmlelement> tag in the key-defining element should provide the <xmlelement>desc</xmlelement> contents.</p>-->
+      </conbody>
+    </concept>
     <reference id="keytext">
       <title><xmlelement>keytext</xmlelement></title>
       <shortdesc>A <xmlelement>keytext</xmlelement> element specifies variable or link text; it also
@@ -182,6 +500,10 @@
         <!--<section id="rendering-expectations"><title>Rendering expectations</title></section>-->
         <section id="processing-expectations">
           <title>Processing expectations</title>
+          <p>See <xref href="#processing-key-references" format="dita"/>.</p>
+          <draft-comment author="Kristen J Eberlein" time="31 October 2020">
+            <p>Should this be a related link instead of a cross reference?</p>
+          </draft-comment>
         </section>
         <section id="attributes">
           <title>Attributes</title>
@@ -203,7 +525,7 @@
 &lt;/keydef></codeblock>
           </fig>
           <fig>
-            <title>More complex element</title>
+            <title>More complex example</title>
             <p>The following code sample shows a variable-text definition that includes highlighting
               elements:</p>
             <codeblock>&lt;keydef keys="company-name">
@@ -216,9 +538,9 @@
           </fig>
           <fig>
             <title>Alternate text for an image</title>
-            <p>DITA implementations often reference images using keys. In those cases, the
+            <p>DITA implementations often reference images using keys. In such cases, the
                 <xmlelement>keytext</xmlelement> element provides the alternate text for the image.
-              The following sample shows the markup for the <xmlelement>keytext</xmlelement>
+              The following code sample shows the markup for the <xmlelement>keytext</xmlelement>
               element</p>
             <codeblock>&lt;keydef keys="company-logo" href="images/logo.jpg" format="jpg">
   &lt;topicmeta>
@@ -229,6 +551,23 @@
               When rendered to mediums that support alternate text, the alternate text is displayed
               for screen readers and other types of assistive technology.</p>
           </fig>
+          <fig>
+            <title>Variable text that is conditionally processed</title>
+            <p>DITA implementations often need to conditionally process product names. The following
+              code sample shows a <xmlelement>keytext</xmlelement> element that contains
+                <xmlelement>ph</xmlelement> elements that are conditionally processed:</p>
+            <codeblock>&lt;keydef keys="company-name">
+  &lt;topicmeta>
+    &lt;keytext translate="no">
+      &lt;ph product="cat">Acme Widgets for Cats&lt;/ph
+      &lt;ph product="dog">Acme Widgets for Dogs&lt;/ph>
+      &lt;ph product="pig">Acme Widgets for Pigs&lt;/ph>
+    &lt;/keytext>
+  &lt;/topicmeta>
+&lt;/keydef></codeblock>
+          </fig>
+          <fig
+            conref="../stage-2/Stage-2-345-new-element-for-key-text.dita#Issue345/example-processing-logic"/>
         </example>
       </refbody>
     </reference>
