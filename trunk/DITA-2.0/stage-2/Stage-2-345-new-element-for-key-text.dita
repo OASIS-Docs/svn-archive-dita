@@ -12,7 +12,7 @@
     </section>
     <section>
       <title>Tracking information</title>
-      <simpletable frame="all" relcolwidth="1* 1* 1*" id="stage-2">
+      <simpletable frame="all" relcolwidth="1.5* 1* 1.5*" id="stage-2">
         <sthead>
           <stentry>Event</stentry>
           <stentry>Date</stentry>
@@ -37,24 +37,33 @@
           </stentry>
         </strow>
         <strow>
+          <stentry>Stage 2 proposal submitted to TC for early feedback</stentry>
+          <stentry>26 October 2020</stentry>
+          <stentry>&lt;Add link to minutes for 27 October 2020></stentry>
+        </strow>
+        <strow>
           <stentry>Stage 2 proposal submitted to reviewers</stentry>
-          <stentry>25 October 2020</stentry>
-          <stentry>Robert Anderson, Oracle</stentry>
+          <stentry>30 October 2020</stentry>
+          <stentry>
+            <sl>
+              <sli>Robert Anderson, Oracle</sli>
+              <sli>Dawn Stevens, Comtech Services</sli>
+              <sli>Chris Nitchie, Individual member</sli>
+              <sli>Carsten Brennecke, SAP</sli>
+              <sli>Frank Wegmann, Software AG</sli>
+            </sl>
+          </stentry>
         </strow>
         <strow>
           <stentry>Stage 2 proposal submitted to TC</stentry>
-          <stentry>26 October 2020</stentry>
+          <stentry/>
           <stentry><xref href="https://lists.oasis-open.org/archives/dita/202010/msg00052.html"
               format="html" scope="external">E-mail</xref></stentry>
         </strow>
         <strow>
           <stentry>Stage 2 proposal discussed by TC</stentry>
-          <stentry>
-            <sl>
-              <sli>Early feedback: 27 October 2020</sli>
-            </sl>
-          </stentry>
-          <stentry>&lt;Add link to minutes for 27 October 2020></stentry>
+          <stentry/>
+          <stentry/>
         </strow>
         <strow>
           <stentry>Stage 2 proposal approved by TC</stentry>
@@ -84,12 +93,15 @@
       <p>The following are common use cases for variable text:</p>
       <ul>
         <li>Alternate text for images</li>
-        <li>Book or document titles</li>
+        <li>Document titles and numbers</li>
         <li>File names and locations</li>
         <li>Link text</li>
-        <li>Product names</li>
-        <li>Product slogans and taglines</li>
+        <li>Operating system names and versions</li>
+        <li>Product and feature names</li>
+        <li>Product slogans and tag lines</li>
+        <li>Release dates</li>
         <li>Terms</li>
+        <li>Web site URLs</li>
       </ul>
       <p>The common use cases for variable text require that the content model for an new element
         designed for variable text definition contain the following elements and domains, in
@@ -135,13 +147,25 @@
           <ol>
             <li>Effective text content is taken from the <xmlelement>keytext</xmlelement>
               element.</li>
-            <li>Effective text content is taken from the <xmlelement>linktext</xmlelement>
-              element.</li>
-            <li>Effective text content is determined by the processor. Appropriate fallback actions
-              might include retrieving text content from a <xmlelement>navtitle</xmlelement> element
-              or the title of the referenced document.</li>
+            <li>Effective text content is taken from the <xmlelement>titlealt</xmlelement> element
+              with <xmlatt>title-role</xmlatt> set to <keyword>linking</keyword>.</li>
+            <li>Effective text content is taken from the <xmlelement>titlealt</xmlelement> element
+              with <xmlatt>title-role</xmlatt> set to <keyword>navigation</keyword>.</li>
+            <li>Effective text content is taken from the title of the referenced document, if
+              available.</li>
+            <li>Effective text content is determined by the processor.</li>
           </ol>
         </lq>
+        <note>
+          <ul>
+            <li>The above rules do not provide for the <xmlelement>abbreviated-form</xmlelement>
+              element. Rules for <xmlelement>abbreviated-form</xmlelement> will be covered in the
+              DITA 2.0 specification for technical content.</li>
+            <li>This proposal intersects with proposal #16, which establishes the creation of a new
+                <xmlelement>titlealt</xmlelement> element that carries the
+                <xmlatt>title-role</xmlatt> attribute.</li>
+          </ul>
+        </note>
       </sectiondiv>
     </section>
     <section>
@@ -196,6 +220,8 @@
        &lt;/choice>
     &lt;/zeroOrMore>
 &lt;/define></codeblock>
+                  <p>The content of the <xmlelement>keytext</xmlelement> element is
+                    translatable.</p>
                 </dd>
               </dlentry>
               <dlentry>
@@ -244,7 +270,7 @@
       <sectiondiv id="migration-plan">
         <p>If implementations have defined variable text using the <xmlelement>keyword</xmlelement>
           element, they will need to migrate to using <xmlelement>keytext</xmlelement> or
-            <xmlelement>linktext</xmlelement> (as appropriate). This can be accomplished by the
+            <xmlelement>linktitle</xmlelement> (as appropriate). This can be accomplished by the
           following mechanisms:</p>
         <ul>
           <li>Manual updates</li>
@@ -352,14 +378,15 @@
   &lt;topicmeta>
     &lt;navtitle>Acme Tools web site&lt;/navtitle>
     &lt;keytext>Acme Tools&lt;/keytext>
-    &lt;linktext>Acme Tools Web Portal&lt;/linktext>
+    &lt;linktitle>Acme Tools Web Portal&lt;/linktext>
   &lt;/topicmeta>
 &lt;/keydef></codeblock>
         <p>Once processed, the effective text content of both <codeph>&lt;ph
             keyref="company-name"/></codeph> and <codeph>&lt;xref keyref="company-name"/></codeph>
           is <keyword>Acme Tools</keyword>.</p>
-        <p>To set distinct text values for both the company name and link text associated with the
-          company Web site, use two different key definitions.</p>
+        <p>To set distinct text values for both the company name and the link title that associated
+          with the company Web site, best practices call for using two different key
+          definitions.</p>
       </fig>
     </section>
   </refbody>
