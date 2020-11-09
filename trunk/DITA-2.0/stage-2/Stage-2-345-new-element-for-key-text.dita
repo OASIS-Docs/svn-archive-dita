@@ -105,11 +105,12 @@
         <li>Terms</li>
         <li>Web site URLs</li>
       </ul>
-      <p>These common use cases for variable text require that the content model for an new element
+      <p>These common use cases for variable text require that the content model for a new element
         designed for variable text definition contain the following elements (and all elements
         specialized from them), in addition to PCDATA:</p>
       <ul>
         <li><xmlelement>cite</xmlelement></li>
+        <li><xmlelement>data</xmlelement></li>
         <li><xmlelement>keyword</xmlelement></li>
         <li><xmlelement>ph</xmlelement></li>
         <li><xmlelement>q</xmlelement></li>
@@ -255,13 +256,15 @@
       <title>Backwards compatibility</title>
       <p>This proposal disallows the following markup pattern that is commonly used in DITA 1.2 and
         1.3:</p>
-      <codeblock>    &lt;keydef keys="stage-date">
+      <codeblock>    &lt;keydef keys="company-name">
       &lt;topicmeta>
         &lt;keywords>
-          &lt;keyword>14 October 2020&lt;/keyword>
+          &lt;keyword translate="no">Acme Widget Company&lt;/keyword>
         &lt;/keywords>
       &lt;/topicmeta>
     &lt;/keydef></codeblock>
+      <p>This DITA 2.0 proposal calls for replacing the above clumsy markup pattern with the simpler
+          <xmlelement>keytext</xmlelement> element.</p>
     </section>
     <section>
       <title>Migration plan</title>
@@ -366,7 +369,7 @@
         <title><xmlelement>keytext</xmlelement> provides alternate text for the image</title>
         <p>DITA implementations often reference images using keys. In those cases, the
             <xmlelement>keytext</xmlelement> element provides the alternate text for the image:</p>
-        <codeblock>&lt;keydef keys="company-logo" href="images/logo.jpg>
+        <codeblock>&lt;keydef keys="company-logo" href="images/logo.jpg">
   &lt;topicmeta>
     &lt;keytext>Blue Acorn logo&lt;/keytext>
   &lt;/topicmeta>
