@@ -104,8 +104,8 @@
 ... 
 &lt;!--                    LONG NAME: Topic Metadata                  -->
 &lt;!ENTITY % topicmeta.content
-                       "((%navtitle;)?,
-                         <b>(%keytext;)?,</b>
+                       "(<b>(%keytext;)?,</b>
+                         (%navtitle;)?,
                          (%linktext;)?,
                          (%searchtitle;)?,
                          (%shortdesc;)?,
@@ -401,7 +401,12 @@
           <p>In the example section, in the code block, replace <xmlelement>linktext</xmlelement>
             with <xmlelement>keytext</xmlelement>.</p>
         </fig>
+        <fig>
+          <title>3.10.5.2.1 <xmlelement>abbreviated-form</xmlelement></title>
+        </fig>
       </section>
+      <p>See <xref href="#abbreviated-form" format="dita"/>. Because the topic was extensively
+        edited, it does not show additions and deletions.</p>
       <section>
         <title>Migration plans for backwards incompatibilities</title>
         <sectiondiv
@@ -585,6 +590,118 @@
           </fig>
           <fig
             conref="../stage-2/Stage-2-345-new-element-for-key-text.dita#Issue345/example-processing-logic"/>
+        </example>
+      </refbody>
+    </reference>
+    <reference id="abbreviated-form" xml:lang="en-us">
+      <title><xmlelement>abbreviated-form</xmlelement></title>
+      <shortdesc>The <xmlelement>abbreviated-form</xmlelement> element represents a reference to a
+        term that might appear in both expanded and abbreviated forms.</shortdesc>
+      <prolog>
+        <metadata>
+          <keywords>
+            <indexterm><xmlelement>abbreviated-form</xmlelement></indexterm>
+            <indexterm>glossary-related
+                elements<indexterm><xmlelement>abbreviated-form</xmlelement></indexterm></indexterm>
+            <indexterm>processing
+                expectations<indexterm><xmlelement>abbreviated-form</xmlelement></indexterm></indexterm>
+          </keywords>
+        </metadata>
+      </prolog>
+      <refbody>
+        <section id="usage-information">
+          <title>Usage information</title>
+          <p>The long and short forms of the term typically are defined in a
+              <xmlelement>glossentry</xmlelement> topic. The applicable term is displayed when
+            processors render an <xmlelement>abbreviated-form</xmlelement> element.</p>
+        </section>
+        <section id="rendering-expectations">
+          <title>Rendering expectations</title>
+          <p>The <xmlelement>abbreviated-form</xmlelement> element is designed to reference a
+              <xmlelement>glossentry</xmlelement> topic that contains both a term and an abbreviated
+            form of that term. The topic also might provide a surface form that differs from the
+            original term. The full term or surface form is rendered in introductory contexts where
+            the term might be unfamiliar to a reader. In other contexts, a processor substitutes the
+            abbreviated form of the term. Note that the definition of an introductory context will
+            differ for every deliverable format.</p>
+          <!--<p>For instance, a process composing a book deliverable might emit the surface form of a term on the first reference to the <xmlelement>glossentry</xmlelement> topic within the book or for every reference within a copyright or a warranty-related warning. A process generating an online page might emit the surface form as a hover tooltip on every instance of the term.</p>-->
+          <p>The following rules determine how processors render an
+              <xmlelement>abbreviated-form</xmlelement> element that references a
+              <xmlelement>glossentry</xmlelement> topic:</p>
+          <simpletable frame="topbot" relcolwidth="1* 2*">
+            <sthead>
+              <stentry>Location of the <xmlelement>abbreviated-form</xmlelement> element</stentry>
+              <stentry>Rendering logic</stentry>
+            </sthead>
+            <strow>
+              <stentry>Introductory context</stentry>
+              <stentry>Render the contents of the <xmlelement>glossSurfaceForm</xmlelement> element.
+                If a <xmlelement>glossSurfaceForm</xmlelement> element is empty or not present,
+                render the contents of the <xmlelement>glossterm</xmlelement> element.</stentry>
+            </strow>
+            <strow>
+              <stentry>Non-introductory context</stentry>
+              <stentry>Render the contents of the <xmlelement>glossAcronym</xmlelement> element. If
+                a <xmlelement>glossAcronym</xmlelement> element is empty or not present, render the
+                contents of the <xmlelement>glossterm</xmlelement> element.</stentry>
+            </strow>
+          </simpletable>
+          <!--<p><ol><li>If the referenced topic is not a <xmlelement>glossentry</xmlelement> topic (or a specialization of <xmlelement>glossentry</xmlelement>), the title of the topic <term outputclass="RFC-2119">SHOULD</term> be displayed.</li><li>If the <xmlelement>abbreviated-form</xmlelement> element is located in an introductory context, and the referenced topic contains a non-empty <xmlelement>glossSurfaceForm</xmlelement> element, processors <term outputclass="RFC-2119">SHOULD</term> render the contents of the <xmlelement>glossSurfaceForm</xmlelement> element from the referenced <xmlelement>glossentry</xmlelement> topic.</li><li>Otherwise, if <xmlelement>abbreviated-form</xmlelement> is located in an introductory context, processors <term outputclass="RFC-2119">SHOULD</term> render the contents of the <xmlelement>glossterm</xmlelement> element from the referenced <xmlelement>glossentry</xmlelement> topic.</li><li>Otherwise (in non-introductory contexts), if the referenced <xmlelement>glossentry</xmlelement> topic contains a non-empty <xmlelement>glossAcronym</xmlelement> element, processors <term outputclass="RFC-2119">SHOULD</term> render the abbreviated form of the term by displaying the contents of the <xmlelement>glossAcronym</xmlelement> element from the referenced <xmlelement>glossentry</xmlelement> topic.</li><li>Otherwise, processors <term outputclass="RFC-2119">SHOULD</term> render the contents of the <xmlelement>glossterm</xmlelement> element from the referenced <xmlelement>glossentry</xmlelement> topic.</li></ol></p>-->
+          <!--<p>For instance, if an <xmlelement>abbreviated-form</xmlelement> element with the attribute <codeph>keyref="abs"</codeph> provided the first occurrence of the ABS term within a book, the sentence could be rendered as follows:</p><lq>"The Anti-lock Brake System (ABS) will prevent the car from skidding in adverse weather conditions."</lq><p>If the ABS term had appeared previously within the book, the same sentence could instead be rendered as follows:</p><lq>"The ABS will prevent the car from skidding in adverse weather conditions."</lq>-->
+        </section>
+        <section id="specialization-hierarchy">
+          <title>Specialization hierarchy</title>
+          <p>The <xmlelement>abbreviated-form</xmlelement> element is specialized from
+              <xmlelement>term</xmlelement>. It is defined in the abbreviated-form domain
+            module.</p>
+        </section>
+        <section id="attributes">
+          <title>Attributes</title>
+          <p>The following attributes are available on this element: <xref
+              keyref="attributes-universal"/> and <xref keyref="attributes-keyref"
+                ><xmlatt>keyref</xmlatt></xref>.</p>
+        </section>
+        <example id="example" otherprops="examples">
+          <title>Example</title>
+          <p>The following code sample shows the content of a glossary entry topic that defines the
+              <keyword>Anti-lock Braking System</keyword> term:</p>
+          <codeblock>&lt;glossentry id="abs-definition">
+  &lt;glossterm>Anti-lock Braking System&lt;/glossterm>
+  &lt;glossBody>
+    &lt;glossSurfaceForm>Anti-lock Braking System (ABS)&lt;/glossSurfaceForm>
+    &lt;glossAlt>
+      &lt;glossAcronym>ABS&lt;/glossAcronym>
+    &lt;/glossAlt>
+  &lt;/glossBody>
+&lt;/glossentry></codeblock>
+          <p>Note that the topic contains three important elements:</p>
+          <dl>
+            <dlentry>
+              <dt><xmlelement>glossterm</xmlelement></dt>
+              <dd>Specifies a general version of the term. This version is used as fallback if other
+                versions are not specified.</dd>
+            </dlentry>
+            <dlentry>
+              <dt><xmlelement>glossSurfaceForm</xmlelement></dt>
+              <dd>Specifies the term as is appropriate for an introductory context.</dd>
+            </dlentry>
+            <dlentry>
+              <dt><xmlelement>glossAcronym</xmlelement></dt>
+              <dd>Specifies the acronym associated with the term.</dd>
+            </dlentry>
+          </dl>
+          <!--<p>The <xmlelement>glossentry</xmlelement> topic will be added to a map in the following manner. Again, the key (in this case "abs") does not need to match the term or acronym value.</p><codeblock>&lt;glossref keys="abs" href="antilock.dita"/></codeblock>-->
+          <p>Once the glossary entry topic is assigned a key, the author can reference the glossary
+            entry topic by using the following markup:</p>
+          <codeblock>&lt;section>An &lt;abbreviated-form keyref="abs"/> helps a
+driver to stop. For this reason many find an
+&lt;abbreviated-form keyref="abs"/> useful.
+&lt;/section></codeblock>
+          <p>The first use of the <xmlelement>abbreviated-form</xmlelement> element will be rendered
+            as the surface term, while the second (and following) uses of the term will be rendered
+            as the acronym:</p>
+          <lq>An Anti-lock Braking System (ABS) helps a driver to stop. For this reason many find an
+            ABS useful.</lq>
         </example>
       </refbody>
     </reference>
