@@ -1,0 +1,2095 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE dita PUBLIC "-//OASIS//DTD DITA Composite//EN" "ditabase.dtd">
+<dita>
+  <topic id="topic_aqh_5zt_3h">
+    <title>Stage 3: #16 Alternate Titles</title>
+    <shortdesc>Provides a mechanism by which authors and content architects can provide alternate
+      titles for topics and maps.</shortdesc>
+    <body>
+      <section>
+        <title>Champion</title>
+        <p><xref href="mailto:chris.nitchie@oberontech.com" format="html" scope="external">Chris
+            Nitchie</xref></p>
+      </section>
+      <section>
+        <title>Tracking information</title>
+        <simpletable frame="all" relcolwidth="1.0* 1.0* 1.0*">
+          <sthead>
+            <stentry>Event</stentry>
+            <stentry>Date</stentry>
+            <stentry>Links</stentry>
+          </sthead>
+          <strow>
+            <stentry>Stage 1 proposal accepted</stentry>
+            <stentry>May 2, 2017</stentry>
+            <stentry><xref href="https://lists.oasis-open.org/archives/dita/201705/msg00015.html"
+                format="html" scope="external"/></stentry>
+          </strow>
+          <strow>
+            <stentry>Stage 2 proposal submitted</stentry>
+            <stentry>February 16, 2020</stentry>
+            <stentry><xref
+                href="https://www.oasis-open.org/apps/org/workgroup/dita/download.php/66981/Issue16-titlealtsImprovements.html"
+                format="html" scope="external"/></stentry>
+          </strow>
+          <strow>
+            <stentry>Stage 2 proposal discussed</stentry>
+            <stentry>December 3, 2019; January 28, 2020; April 14, 2020 (minutes missing)</stentry>
+            <stentry><xref
+                href="https://www.oasis-open.org/committees/document.php?document_id=66383&amp;wg_abbrev=dita"
+                format="php" scope="external"/>, <xref
+                href="https://www.oasis-open.org/apps/org/workgroup/dita/download.php/66599/minutes20200128.txt"
+                format="txt" scope="external"/></stentry>
+          </strow>
+          <strow>
+            <stentry>Stage 2 proposal approved</stentry>
+            <stentry>April 21, 2020</stentry>
+            <stentry><xref
+                href="https://www.oasis-open.org/apps/org/workgroup/dita/download.php/67054/minutes20200421.txt"
+                format="txt" scope="external"/></stentry>
+          </strow>
+          <strow>
+            <stentry>Stage 3 proposal submitted to reviewers</stentry>
+            <stentry>December 6, 2020</stentry>
+            <stentry>Robert Anderson, Kris Eberlein, Frank Wegman</stentry>
+          </strow>
+          <strow>
+            <stentry>Stage 3 proposal (this document) submitted to TC</stentry>
+            <stentry/>
+            <stentry/>
+          </strow>
+        </simpletable>
+      </section>
+      <section>
+        <title>Approved technical requirements</title>
+        <p>We should allow alternative titles inside <xmlelement>map</xmlelement> as well as
+            <xmlelement>topic</xmlelement>. We should also add a zero-or-more
+            <xmlelement>titlealt</xmlelement> element that can be specialized for specific purposes,
+          and consider making <xmlelement>navtitle</xmlelement> and
+            <xmlelement>searchtitle</xmlelement> specializations of
+            <xmlelement>titlealt</xmlelement>.</p>
+        <p>In developing applications that leverage DITA, you very frequently need to determine a
+          document's title. It should be as simple as looking for the <xmlelement>title</xmlelement>
+          element, or its specialization, at the top level of the file. However, this doesn’t work
+          for bookmap, because its title element - <xmlelement>booktitle</xmlelement> - is actually
+          a collection of pseudo-title elements specialized from <xmlelement>ph</xmlelement> -
+            <xmlelement>mainbooktitle</xmlelement> and <xmlelement>booktitlealt</xmlelement>. So you
+          have to write special-case code to handle BookMap, which is irksome. Even then, it won’t
+          work for other <xmlelement>map</xmlelement> types that use a similar trick (like D4P
+          PubMap). Adding <xmlelement>titlealts</xmlelement> to <xmlelement>map</xmlelement> solves
+          it for new map types.</p>
+      </section>
+      <section>
+        <title>Dependencies or interrelated proposals</title>
+        <p>This proposal is related to <xref href="https://github.com/oasis-tcs/dita/issues/345"
+            format="html" scope="external">Issue 345</xref>.</p>
+      </section>
+      <section>
+        <title>Modified grammar files</title>
+        <p>These modifications can be reviewed on GitHub: <xref
+            href="https://github.com/ctnitchie/dita/commit/ce203a9560abc507e33e2c61540b105a33454f20"
+            format="html" scope="external"/></p>
+        <fig id="fig_p4d_thk_nnb">
+          <title>commonElementsMod.rng</title>
+          <ul id="ul_jn5_5hk_nnb">
+            <li>Remove <xmlelement>navtitile</xmlelement> and
+              <xmlelement>searchtitle</xmlelement></li>
+            <li>Remove <xmlelement>linktext</xmlelement> (to be moved to
+                <filepath>topicMod.rng</filepath>)</li>
+            <li>Add <xmlelement>titlealt</xmlelement></li>
+          </ul>
+          <codeblock><line-through>      &lt;div>
+        &lt;a:documentation>LONG NAME: Navigation Title&lt;/a:documentation>
+        &lt;define name="navtitle.content">
+          &lt;zeroOrMore>
+            &lt;choice>
+              &lt;ref name="words.cnt"/>
+              &lt;ref name="ph"/>
+              &lt;ref name="draft-comment"/>
+              &lt;ref name="required-cleanup"/>
+            &lt;/choice>
+          &lt;/zeroOrMore>
+        &lt;/define>
+        &lt;define name="navtitle.attributes">
+          &lt;ref name="univ-atts"/>
+        &lt;/define>
+        &lt;define name="navtitle.element">
+          &lt;element name="navtitle" dita:longName="Navigation Title">
+            &lt;a:documentation>The navigation title (&amp;lt;navtitle>) element is one of a set of alternate titles that can be included inside the &amp;lt;titlealts> element. This navigation title may differ
+              from the first level heading that shows in the main browser window. Use &amp;lt;navtitle> when the actual title of the topic isn't appropriate for use in navigation panes or online contents
+              (for example, because the actual title is too long). Category: Topic elements&lt;/a:documentation>
+            &lt;ref name="navtitle.attlist"/>
+            &lt;ref name="navtitle.content"/>
+          &lt;/element>
+        &lt;/define>
+        &lt;define name="navtitle.attlist" combine="interleave">
+          &lt;ref name="navtitle.attributes"/>
+        &lt;/define>
+
+      &lt;/div>
+</line-through></codeblock>
+          <codeblock><line-through>      &lt;div>
+        &lt;a:documentation>LONG NAME: Search Title&lt;/a:documentation>
+        
+        &lt;define name="searchtitle.content">
+          &lt;zeroOrMore>
+            &lt;choice>
+              &lt;ref name="words.cnt"/>
+              &lt;ref name="ph"/>
+            &lt;/choice>
+          &lt;/zeroOrMore>
+        &lt;/define>
+        &lt;define name="searchtitle.attributes">
+          &lt;ref name="univ-atts"/>
+        &lt;/define>
+        &lt;define name="searchtitle.element">
+          &lt;element name="searchtitle" dita:longName="Search Title">
+            &lt;a:documentation>When your DITA topic is transformed to XHTML, the &amp;lt;searchtitle> element is used to create a title element at the top of the resulting HTML file. This title is normally
+              used in search result summaries by some search engines, such as that in Eclipse (http://eclipse.org); if not set, the XHTML's title element defaults to the source topic's title content
+              (which may not be as well optimized for search summaries) Category: Topic elements&lt;/a:documentation>
+            &lt;ref name="searchtitle.attlist"/>
+            &lt;ref name="searchtitle.content"/>
+          &lt;/element>
+        &lt;/define>
+        &lt;define name="searchtitle.attlist" combine="interleave">
+          &lt;ref name="searchtitle.attributes"/>
+        &lt;/define>
+        
+      &lt;/div>
+</line-through></codeblock>
+          <codeblock><line-through>     &lt;div>
+        &lt;a:documentation>LONG NAME: Link Text&lt;/a:documentation>
+        
+        &lt;define name="linktext.content">
+          &lt;zeroOrMore>
+            &lt;choice>
+              &lt;ref name="words.cnt"/>
+              &lt;ref name="ph"/>
+            &lt;/choice>
+          &lt;/zeroOrMore>
+        &lt;/define>
+        &lt;define name="linktext.attributes">
+          &lt;ref name="univ-atts"/>
+        &lt;/define>
+        &lt;define name="linktext.element">
+          &lt;element name="linktext" dita:longName="linktext">
+            &lt;a:documentation>The &amp;lt;linktext> element provides the literal label or line of text for a link. In most cases, the text of a link can be resolved during processing by cross reference
+              with the target resource. Use the &amp;lt;linktext> element only when the target cannot be reached, such as when it is a peer or external link, or the target is local but not in DITA format.
+              When used inside a topic, it will be used as the text for the specified link; when used within a map, it will be used as the text for generated links that point to the specified topic.
+              Category: Related Links elements&lt;/a:documentation>
+            &lt;ref name="linktext.attlist"/>
+            &lt;ref name="linktext.content"/>
+          &lt;/element>
+        &lt;/define>
+        &lt;define name="linktext.attlist" combine="interleave">
+          &lt;ref name="linktext.attributes"/>
+        &lt;/define>
+        
+      &lt;/div>
+ </line-through></codeblock>
+          <codeblock><u>      &lt;div>
+        &lt;a:documentation>LONG NAME: Alternate Title&lt;/a:documentation>
+        &lt;define name="titlealt.content">
+          &lt;zeroOrMore>
+            &lt;choice>
+              &lt;ref name="words.cnt"/>
+              &lt;ref name="ph"/>
+              &lt;ref name="draft-comment"/>
+              &lt;ref name="required-cleanup"/>
+            &lt;/choice>
+          &lt;/zeroOrMore>
+        &lt;/define>
+        &lt;define name="titlealt.attributes">
+          &lt;attribute name="title-role"/>
+          &lt;ref name="univ-atts"/>
+        &lt;/define>
+        &lt;define name="titlealt.element">
+          &lt;element name="titlealt" dita:longName="Alternate Title">
+            &lt;a:documentation>Specifies an alternative title fulfilling a particular role. Category: Topic elements&lt;/a:documentation>
+            &lt;ref name="titlealt.attlist"/>
+            &lt;ref name="titlealt.content"/>
+          &lt;/element>
+        &lt;/define>
+        &lt;define name="titlealt.attlist" combine="interleave">
+          &lt;ref name="titlealt.attributes"/>
+        &lt;/define>
+
+      &lt;/div>
+</u></codeblock>
+          <codeblock><line-through>    &lt;define name="linktext.attlist" combine="interleave">
+      &lt;optional>
+        &lt;attribute name="class" a:defaultValue="- topic/linktext "/>
+      &lt;/optional>
+    &lt;/define>
+</line-through></codeblock>
+          <codeblock><line-through>    &lt;define name="navtitle.attlist" combine="interleave">
+      &lt;optional>
+        &lt;attribute name="class" a:defaultValue="- topic/navtitle "/>
+      &lt;/optional>
+    &lt;/define>
+</line-through></codeblock>
+          <codeblock><line-through>    &lt;define name="searchtitle.attlist" combine="interleave">
+      &lt;optional>
+        &lt;attribute name="class" a:defaultValue="- topic/searchtitle "/>
+      &lt;/optional>
+    &lt;/define>
+</line-through></codeblock>
+          <codeblock><u>    &lt;define name="titlealt.attlist" combine="interleave">
+      &lt;optional>
+        &lt;attribute name="class" a:defaultValue="- topic/titlealt "/>
+      &lt;/optional>
+    &lt;/define>
+</u></codeblock>
+        </fig>
+        <fig id="fig_w4p_43k_nnb">
+          <title>topicMod.rng</title>
+          <ul id="ul_ydt_p3k_nnb">
+            <li>Remove <xmlelement>titlealts</xmlelement></li>
+            <li>Add <xmlelement>linktext</xmlelement> from
+                <filepath>commonElementsMod.rng</filepath></li>
+            <li>Add <xmlelement>titlealt</xmlelement> to <xmlelement>prolog</xmlelement></li>
+          </ul>
+          <codeblock>    &lt;define name="linkpool">
+      &lt;ref name="linkpool.element"/>
+    &lt;/define>
+<u>    &lt;define name="linktext">
+      &lt;ref name="linktext.element"/>
+    &lt;/define>
+</u>    &lt;define name="prolog">
+      &lt;ref name="prolog.element"/>
+    &lt;/define>
+    &lt;define name="related-links">
+      &lt;ref name="related-links.element"/>
+    &lt;/define>
+    &lt;define name="section">
+      &lt;ref name="section.element"/>
+    &lt;/define>
+    &lt;define name="sectiondiv">
+      &lt;ref name="sectiondiv.element"/>
+    &lt;/define>
+    <line-through>&lt;define name="titlealts">
+      &lt;ref name="titlealts.element"/>
+    &lt;/define></line-through>
+</codeblock>
+          <codeblock>      &lt;define name="topic.content">
+        &lt;ref name="title"/>
+        <line-through>&lt;optional>
+          &lt;ref name="titlealts"/>
+        &lt;/optional></line-through>
+        &lt;optional>
+          &lt;choice>
+            &lt;ref name="shortdesc"/>
+            &lt;ref name="abstract"/>
+          &lt;/choice>
+        &lt;/optional>
+</codeblock>
+          <codeblock><line-through>    &lt;div>
+      &lt;a:documentation>LONG NAME: Title Alternatives&lt;/a:documentation>
+
+      &lt;define name="titlealts.content">
+        &lt;optional>
+          &lt;ref name="navtitle"/>
+        &lt;/optional>
+        &lt;optional>
+          &lt;ref name="searchtitle"/>
+        &lt;/optional>
+      &lt;/define>
+      &lt;define name="titlealts.attributes">
+        &lt;ref name="univ-atts"/>
+      &lt;/define>
+      &lt;define name="titlealts.element">
+        &lt;element name="titlealts" dita:longName="Title Alternatives">
+          &lt;a:documentation>The alternate title element (&amp;lt;titlealts>) is optional, but can occur after the topic title. Two elements can be inserted as sub-elements of &amp;lt;titlealts>: navigation
+            title &amp;lt;navtitle> and search title &amp;lt;searchtitle>. Category: Topic elements&lt;/a:documentation>
+          &lt;ref name="titlealts.attlist"/>
+          &lt;ref name="titlealts.content"/>
+        &lt;/element>
+      &lt;/define>
+      &lt;define name="titlealts.attlist" combine="interleave">
+        &lt;ref name="titlealts.attributes"/>
+      &lt;/define>
+    &lt;/div>
+</line-through></codeblock>
+          <codeblock>        &lt;define name="prolog.content">
+          <u>&lt;zeroOrMore>
+            &lt;ref name="titlealt"/>
+          &lt;/zeroOrMore></u>
+          &lt;zeroOrMore>
+            &lt;ref name="author"/>
+          &lt;/zeroOrMore>
+</codeblock>
+          <codeblock><u>      &lt;div>
+        &lt;a:documentation>LONG NAME: Link Text&lt;/a:documentation>
+        
+        &lt;define name="linktext.content">
+          &lt;zeroOrMore>
+            &lt;choice>
+              &lt;ref name="words.cnt"/>
+              &lt;ref name="ph"/>
+            &lt;/choice>
+          &lt;/zeroOrMore>
+        &lt;/define>
+        &lt;define name="linktext.attributes">
+          &lt;ref name="univ-atts"/>
+        &lt;/define>
+        &lt;define name="linktext.element">
+          &lt;element name="linktext" dita:longName="linktext">
+            &lt;a:documentation>The &amp;lt;linktext> element provides the literal label or line of text for a link. In most cases, the text of a link can be resolved during processing by cross reference
+              with the target resource. Use the &amp;lt;linktext> element only when the target cannot be reached, such as when it is a peer or external link, or the target is local but not in DITA format.
+              When used inside a topic, it will be used as the text for the specified link; when used within a map, it will be used as the text for generated links that point to the specified topic.
+              Category: Related Links elements&lt;/a:documentation>
+            &lt;ref name="linktext.attlist"/>
+            &lt;ref name="linktext.content"/>
+          &lt;/element>
+        &lt;/define>
+        &lt;define name="linktext.attlist" combine="interleave">
+          &lt;ref name="linktext.attributes"/>
+        &lt;/define>
+        
+      &lt;/div>
+</u></codeblock>
+          <codeblock><u>    &lt;define name="linktext.attlist" combine="interleave">
+      &lt;optional>
+        &lt;attribute name="class" a:defaultValue="- topic/linktext "/>
+      &lt;/optional>
+    &lt;/define>
+</u></codeblock>
+          <codeblock><line-through>    &lt;define name="titlealts.attlist" combine="interleave">
+      &lt;optional>
+        &lt;attribute name="class" a:defaultValue="- topic/titlealts "/>
+      &lt;/optional>
+    &lt;/define>
+</line-through></codeblock>
+        </fig>
+        <fig id="fig_flf_4jk_nnb">
+          <title>mapMod.rng</title>
+          <ul id="ul_vgf_pjk_nnb">
+            <li>Add <xmlelement>titlealt</xmlelement> to <xmlelement>topicmeta</xmlelement></li>
+            <li>Remove <xmlelement>navtitle</xmlelement>, <xmlelement>searchtitle</xmlelement>, and
+                <xmlelement>linktext</xmlelement> from <xmlelement>topicmeta</xmlelement></li>
+          </ul>
+          <codeblock>    &lt;div>
+      &lt;a:documentation>LONG NAME: Topic Metadata&lt;/a:documentation>
+      &lt;define name="topicmeta.content">
+        <line-through>&lt;optional>
+          &lt;ref name="navtitle"/>
+        &lt;/optional>
+        &lt;optional>
+          &lt;ref name="linktext"/>
+        &lt;/optional>
+        &lt;optional>
+          &lt;ref name="searchtitle"/>
+        &lt;/optional></line-through>
+        <u>&lt;zeroOrMore>
+          &lt;ref name="titlealt"/>
+        &lt;/zeroOrMore></u>
+        &lt;optional>
+          &lt;ref name="shortdesc"/>
+        &lt;/optional>
+</codeblock>
+        </fig>
+        <fig id="fig_jhq_wjk_nnb">
+          <title>ditavalrefDomain.rng</title>
+          <ul id="ul_vnr_xjk_nnb">
+            <li>Remove <xmlelement>navtitle</xmlelement> from
+              <xmlelement>ditavalmeta</xmlelement></li>
+            <li>Add <xmlelement>titlealt</xmlelement> to <xmlelement>ditavalmeta</xmlelement></li>
+          </ul>
+          <codeblock>    &lt;define name="ditavalmeta.content">
+      &lt;group>
+        <line-through>&lt;optional>
+          &lt;ref name="navtitle"/>
+        &lt;/optional></line-through>
+        <u>&lt;zeroOrMore>
+          &lt;ref name="titlealt"/>
+        &lt;/zeroOrMore>
+</u></codeblock>
+        </fig>
+        <fig id="fig_slw_bkk_nnb">
+          <title>basetopic.rng</title>
+          <ul id="ul_mbc_fkk_nnb">
+            <li>Add an include for the new <filepath>alternativeTitlesDomain.rng</filepath>.</li>
+          </ul>
+          <codeblock>    &lt;include href="topicMod.rng">
+      &lt;define name="topic-info-types">
+        &lt;ref name="topic.element"/>
+      &lt;/define>
+
+    &lt;/include>
+    <u>&lt;include href="alternativeTitlesDomain.rng" dita:since="2.0"/></u>
+    &lt;include href="audienceAttDomain.rng" dita:since="2.0"/>
+    &lt;include href="deliveryTargetAttDomain.rng"/>
+    &lt;include href="otherpropsAttDomain.rng" dita:since="2.0"/>
+</codeblock>
+        </fig>
+        <fig id="fig_vg1_3kk_nnb">
+          <title>basemap.rng</title>
+          <ul id="ul_usp_3kk_nnb">
+            <li>Add an include for the new <filepath>alternativeTitlesDomain.rng</filepath>.</li>
+          </ul>
+          <codeblock>      &lt;include href="mapMod.rng"/>
+      &lt;include href="mapGroupDomain.rng"/>
+
+      <u>&lt;include href="alternativeTitlesDomain.rng" dita:since="2.0"/></u>
+      &lt;include href="audienceAttDomain.rng" dita:since="2.0"/>
+      &lt;include href="deliveryTargetAttDomain.rng"/>
+      &lt;include href="otherpropsAttDomain.rng" dita:since="2.0"/>
+</codeblock>
+        </fig>
+        <fig id="fig_mr4_s4k_nnb">
+          <title>subjectSchemeMod.rng</title>
+          <ul id="ul_lys_t4k_nnb">
+            <li>Remove <xmlelement>navtitle</xmlelement> and add <xmlelement>titlealt</xmlelement>
+              to <xmlelement>subjectHeadMeta</xmlelement></li>
+            <li>
+              <codeblock>      &lt;define name="subjectHeadMeta.content">
+        <line-through>&lt;optional>
+          &lt;ref name="navtitle"/>
+        &lt;/optional></line-through>
+        <u>&lt;zeroOrMore>
+          &lt;ref name="titlealt"/>
+        &lt;/zeroOrMore></u>
+        &lt;optional>
+          &lt;ref name="shortdesc"/>
+        &lt;/optional>
+      &lt;/define>
+</codeblock>
+            </li>
+          </ul>
+        </fig>
+        <fig id="fig_d2x_y4k_nnb">
+          <title>subjectScheme.rng</title>
+          <ul id="ul_xtq_dpk_nnb">
+            <li>Add an include for <filepath>alternativeTitlesDomain.rng</filepath></li>
+          </ul>
+          <codeblock>      &lt;include href="../base/mapMod.rng"/>
+      &lt;include href="../base/mapGroupDomain.rng"/>
+
+      &lt;include href="subjectSchemeMod.rng"/>
+      
+      <u>&lt;include href="../base/alternativeTitlesDomain.rng" dita:since="2.0"/></u>
+      &lt;include href="../base/audienceAttDomain.rng" dita:since="2.0"/>
+      &lt;include href="../base/deliveryTargetAttDomain.rng"/>
+</codeblock>
+        </fig>
+        <fig id="fig_rwv_nkk_nnb">
+          <title>alternativeTitlesDomain.rng</title>
+          <codeblock>&lt;?xml version="1.0" encoding="UTF-8"?>
+&lt;?xml-model href="urn:oasis:names:tc:dita:rng:vocabularyModuleDesc.rng"
+                         schematypens="http://relaxng.org/ns/structure/1.0"?>
+&lt;grammar xmlns:a="http://relaxng.org/ns/compatibility/annotations/1.0"
+    xmlns:dita="http://dita.oasis-open.org/architecture/2005/" 
+    xmlns="http://relaxng.org/ns/structure/1.0">
+    &lt;moduleDesc xmlns="http://dita.oasis-open.org/architecture/2005/">
+        &lt;moduleTitle>DITA Alternative Titles Domain&lt;/moduleTitle>
+        &lt;headerComment>
+            =============================================================
+            HEADER                                    
+            =============================================================
+            MODULE:    DITA Alternative Titles Domain                            
+            VERSION:   2.0                                              
+            DATE:      [[[Release date]]]                                    
+            PURPOSE:   Declaring the elements and specialization        
+            attributes for the DITA Alternative Titles Domain         
+            
+            =============================================================
+            
+            =============================================================
+            PUBLIC DOCUMENT TYPE DEFINITION           
+            TYPICAL INVOCATION                        
+            
+            Refer to this file by the following public identifier or an
+            appropriate system identifier 
+            PUBLIC "-//OASIS//ELEMENTS DITA 2.0 Alternative Titles Domain//EN"
+            Delivered as file "alternativeTitlesDomain.mod"                     
+            
+            =============================================================
+            
+            (C) Copyright OASIS Open 2005, 2020.             
+            (C) Copyright IBM Corporation 2001, 2004.        
+            All Rights Reserved.                             
+            
+            UPDATES:                                                    
+            =============================================================
+        &lt;/headerComment>
+        &lt;moduleMetadata>
+            &lt;moduleType>elementdomain&lt;/moduleType>
+            &lt;moduleShortName>alternativeTitles-d&lt;/moduleShortName>
+            &lt;modulePublicIds>
+                &lt;dtdMod>-//OASIS//ELEMENTS DITA&lt;var presep=" " name="ditaver"/> Alternative Titles Domain//EN&lt;/dtdMod>
+                &lt;dtdEnt>-//OASIS//ENTITIES DITA&lt;var presep=" " name="ditaver"/> Alternative Titles Domain//EN&lt;/dtdEnt>
+                &lt;rngMod>urn:oasis:names:tc:dita:rng:alternativeTitlesDomain.rng&lt;var presep=":" name="ditaver"/>&lt;/rngMod>
+            &lt;/modulePublicIds>
+        &lt;/moduleMetadata>
+    &lt;/moduleDesc>
+    
+    &lt;div>
+        &lt;a:documentation>DOMAIN EXTENSION PATTERNS&lt;/a:documentation>
+        
+        &lt;define name="alternativeTitles-d-titlealt">
+            &lt;choice>
+                &lt;ref name="navtitle.element"/>
+                &lt;ref name="searchtitle.element"/>
+                &lt;ref name="linktitle.element"/>
+                &lt;ref name="subtitle.element"/>
+                &lt;ref name="titlehint.element"/>
+            &lt;/choice>
+        &lt;/define>
+        
+        &lt;define name="titlealt" combine="choice">
+            &lt;ref name="alternativeTitles-d-titlealt"/>
+        &lt;/define>
+    &lt;/div>
+    &lt;div>
+        &lt;a:documentation>ELEMENT TYPE NAME PATTERNS&lt;/a:documentation>
+        &lt;define name="navtitle">
+            &lt;ref name="navtitle.element"/>
+        &lt;/define>
+        &lt;define name="searchtitle">
+            &lt;ref name="searchtitle.element"/>
+        &lt;/define>
+        &lt;define name="linktitle">
+            &lt;ref name="linktitle.element"/>
+        &lt;/define>
+        &lt;define name="subtitle">
+            &lt;ref name="subtitle.element"/>
+        &lt;/define>
+        &lt;define name="titlehint">
+            &lt;ref name="titlehint.element"/>
+        &lt;/define>
+    &lt;/div>
+    &lt;div>
+        &lt;a:documentation>ELEMENT TYPE DECLARATIONS&lt;/a:documentation>
+        &lt;div>
+            &lt;a:documentation>LONG NAME: Navigation Title&lt;/a:documentation>
+            &lt;define name="navtitle.content">
+                &lt;zeroOrMore>
+                    &lt;choice>
+                        &lt;ref name="words.cnt"/>
+                        &lt;ref name="ph"/>
+                        &lt;ref name="draft-comment"/>
+                        &lt;ref name="required-cleanup"/>
+                    &lt;/choice>
+                &lt;/zeroOrMore>
+            &lt;/define>
+            &lt;define name="navtitle.attributes">
+                &lt;optional>
+                    &lt;attribute name="title-role" a:defaultValue="navigation"/>
+                &lt;/optional>
+                &lt;ref name="univ-atts"/>
+            &lt;/define>
+            &lt;define name="navtitle.element"> 
+                &lt;element name="navtitle" dita:longName="Navigation Title">
+                    &lt;a:documentation>Specifies the title to use when displaying the resource in the context of a
+                        navigational aid, such as a table of contents. Category: Topic elements&lt;/a:documentation>
+                    &lt;ref name="navtitle.attlist"/>
+                    &lt;ref name="navtitle.content"/>
+                &lt;/element>
+            &lt;/define>
+            &lt;define name="navtitle.attlist" combine="interleave">
+                &lt;ref name="navtitle.attributes"/>
+            &lt;/define>
+        &lt;/div>
+        &lt;div>
+            &lt;a:documentation>LONG NAME: Search Title&lt;/a:documentation>
+            
+            &lt;define name="searchtitle.content">
+                &lt;zeroOrMore>
+                    &lt;choice>
+                        &lt;ref name="words.cnt"/>
+                        &lt;ref name="ph"/>
+                        &lt;ref name="draft-comment"/>
+                        &lt;ref name="required-cleanup"/>
+                    &lt;/choice>
+                &lt;/zeroOrMore>
+            &lt;/define>
+            &lt;define name="searchtitle.attributes">
+                &lt;optional>
+                    &lt;attribute name="title-role" a:defaultValue="search"/>
+                &lt;/optional>
+                &lt;ref name="univ-atts"/>
+            &lt;/define>
+            &lt;define name="searchtitle.element">
+                &lt;element name="searchtitle" dita:longName="Search Title">
+                    &lt;a:documentation>Specifies the title to display for this resource in search results for output
+                        systems that support topic-based searching. Category: Topic elements&lt;/a:documentation>
+                    &lt;ref name="searchtitle.attlist"/>
+                    &lt;ref name="searchtitle.content"/>
+                &lt;/element>
+            &lt;/define>
+            &lt;define name="searchtitle.attlist" combine="interleave">
+                &lt;ref name="searchtitle.attributes"/>
+            &lt;/define>
+            
+        &lt;/div>
+        &lt;div>
+            &lt;a:documentation>LONG NAME: Link Title&lt;/a:documentation>
+            
+            &lt;define name="linktitle.content">
+                &lt;zeroOrMore>
+                    &lt;choice>
+                        &lt;ref name="words.cnt"/>
+                        &lt;ref name="ph"/>
+                        &lt;ref name="draft-comment"/>
+                        &lt;ref name="required-cleanup"/>
+                    &lt;/choice>
+                &lt;/zeroOrMore>
+            &lt;/define>
+            &lt;define name="linktitle.attributes">
+                &lt;optional>
+                    &lt;attribute name="title-role" a:defaultValue="linking"/>
+                &lt;/optional>
+                &lt;ref name="univ-atts"/>
+            &lt;/define>
+            &lt;define name="linktitle.element">
+                &lt;element name="linktitle" dita:longName="Link Title">
+                    &lt;a:documentation>Spedifies the title to use when populating empty links or
+                        cross-references to this topic. May also be used as a fallback for certain
+                        other alternative titles. Category: Topic elements&lt;/a:documentation>
+                    &lt;ref name="linktitle.attlist"/>
+                    &lt;ref name="linktitle.content"/>
+                &lt;/element>
+            &lt;/define>
+            &lt;define name="linktitle.attlist" combine="interleave">
+                &lt;ref name="linktitle.attributes"/>
+            &lt;/define>
+            
+        &lt;/div>
+        &lt;div>
+            &lt;a:documentation>LONG NAME: Subtitle&lt;/a:documentation>
+            
+            &lt;define name="subtitle.content">
+                &lt;zeroOrMore>
+                    &lt;choice>
+                        &lt;ref name="words.cnt"/>
+                        &lt;ref name="ph"/>
+                        &lt;ref name="draft-comment"/>
+                        &lt;ref name="required-cleanup"/>
+                    &lt;/choice>
+                &lt;/zeroOrMore>
+            &lt;/define>
+            &lt;define name="subtitle.attributes">
+                &lt;optional>
+                    &lt;attribute name="title-role" a:defaultValue="subtitle"/>
+                &lt;/optional>
+                &lt;ref name="univ-atts"/>
+            &lt;/define>
+            &lt;define name="subtitle.element">
+                &lt;element name="subtitle" dita:longName="Subtitle">
+                    &lt;a:documentation>Specifies a secondary or subordinate title. Category: Topic elements&lt;/a:documentation>
+                    &lt;ref name="subtitle.attlist"/>
+                    &lt;ref name="subtitle.content"/>
+                &lt;/element>
+            &lt;/define>
+            &lt;define name="subtitle.attlist" combine="interleave">
+                &lt;ref name="subtitle.attributes"/>
+            &lt;/define>
+            
+        &lt;/div>
+        &lt;div>
+            &lt;a:documentation>LONG NAME: titlehint&lt;/a:documentation>
+            
+            &lt;define name="titlehint.content">
+                &lt;zeroOrMore>
+                    &lt;choice>
+                        &lt;ref name="words.cnt"/>
+                        &lt;ref name="ph"/>
+                        &lt;ref name="draft-comment"/>
+                        &lt;ref name="required-cleanup"/>
+                    &lt;/choice>
+                &lt;/zeroOrMore>
+            &lt;/define>
+            &lt;define name="titlehint.attributes">
+                &lt;optional>
+                    &lt;attribute name="title-role" a:defaultValue="hint"/>
+                &lt;/optional>
+                &lt;ref name="univ-atts"/>
+            &lt;/define>
+            &lt;define name="titlehint.element">
+                &lt;element name="titlehint" dita:longName="titlehint">
+                    &lt;a:documentation>For use in DITA maps to indicate the title of the referenced
+                        resource for the convenience of map authors; not used in output.
+                        Category: Topic elements&lt;/a:documentation>
+                    &lt;ref name="titlehint.attlist"/>
+                    &lt;ref name="titlehint.content"/>
+                &lt;/element>
+            &lt;/define>
+            &lt;define name="titlehint.attlist" combine="interleave">
+                &lt;ref name="titlehint.attributes"/>
+            &lt;/define>
+            
+        &lt;/div>
+    &lt;/div>
+    &lt;div>
+        &lt;a:documentation>SPECIALIZATION ATTRIBUTE DECLARATIONS&lt;/a:documentation>
+        &lt;define name="navtitle.attlist" combine="interleave">
+            &lt;optional>
+                &lt;attribute name="class" a:defaultValue="+ topic/titlealt alternativeTitles-d/navtitle "/>
+            &lt;/optional>
+        &lt;/define>
+        &lt;define name="searchtitle.attlist" combine="interleave">
+            &lt;optional>
+                &lt;attribute name="class" a:defaultValue="+ topic/titlealt alternativeTitles-d/searchtitle "/>
+            &lt;/optional>
+        &lt;/define>
+        &lt;define name="linktitle.attlist" combine="interleave">
+            &lt;optional>
+                &lt;attribute name="class" a:defaultValue="+ topic/titlealt alternativeTitles-d/linktitle "/>
+            &lt;/optional>
+        &lt;/define>
+        &lt;define name="subtitle.attlist" combine="interleave">
+            &lt;optional>
+                &lt;attribute name="class" a:defaultValue="+ topic/titlealt alternativeTitles-d/subtitle "/>
+            &lt;/optional>
+        &lt;/define>
+        &lt;define name="titlehint.attlist" combine="interleave">
+            &lt;optional>
+                &lt;attribute name="class" a:defaultValue="+ topic/titlealt alternativeTitles-d/titlehint "/>
+            &lt;/optional>
+        &lt;/define>
+    &lt;/div>
+&lt;/grammar>
+</codeblock>
+        </fig>
+      </section>
+      <section>
+        <title>Modified terminology</title>
+        <p>None.</p>
+      </section>
+      <section>
+        <title>Modified specification documentation</title>
+        <note>This proposal eschews the topic, "Processing key references to generate text or link
+          text." It will be significantly reworked as part of <xref
+            href="https://github.com/oasis-tcs/dita/issues/345" format="html" scope="external">Issue
+            345</xref> and may reference various aspects of this proposal.</note>
+        <note>In addition to these changes, the <xmlelement>titlealt</xmlelement> element must be
+          added to <filepath>base-elements-a-to-z.dita</filepath>; that change is not explicitly
+          written here.</note>
+        <note>The language reference topics for <xmlelement>navtitle</xmlelement> and
+            <xmlelement>searchtitle</xmlelement> are effectively being rewritten, so will appear in
+          the 'New Topics' section.</note>
+        <fig id="fig_hwc_syd_xnb">
+          <title>Defining controlled values for attributes
+              (<filepath>controlled-values-for-attributes.dita</filepath>)</title>
+          <simpletable frame="all" relcolwidth="1* 1*" id="simpletable_gsx_5yd_xnb">
+            <sthead>
+              <stentry>DITA 1.3</stentry>
+              <stentry>DITA 2.0</stentry>
+            </sthead>
+            <strow>
+              <stentry>        <p>The subject definitions can include additional information within a
+                <xmlelement>topicmeta</xmlelement> element to clarify the meaning of a value:<ul>
+                  <li>The <xmlelement>navtitle</xmlelement> element can provide a more readable value
+                    name.</li>
+                  <li>The <xmlelement>shortdesc</xmlelement> element can provide a definition.</li>
+                </ul></p>
+              </stentry>
+              <stentry>        <p>The subject definitions can include additional information within a
+                <xmlelement>topicmeta</xmlelement> element to clarify the meaning of a value:<ul>
+                  <li>A <xmlelement>titlealt</xmlelement> element with a <xmlatt>title-role</xmlatt>
+                    of <codeph>navigation</codeph> (e.g. the <xmlelement>navtitle</xmlelement>
+                    element) can provide a more readable value name.</li>
+                  <li>The <xmlelement>shortdesc</xmlelement> element can provide a definition.</li>
+                </ul></p>
+              </stentry>
+            </strow>
+          </simpletable>
+        </fig>
+        <fig id="fig_qyj_1zd_xnb">
+          <title>DITA map attributes (<filepath>ditamap-attribues.dita</filepath>)</title>
+          <simpletable frame="all" relcolwidth="1* 1*" id="simpletable_qfm_czd_xnb">
+            <sthead>
+              <stentry>DITA 1.3</stentry>
+              <stentry>DITA 2.0</stentry>
+            </sthead>
+            <strow>
+              <stentry>
+                <dl>				<dlentry>
+                  <dt><xmlatt>locktitle</xmlatt></dt>
+                  <dd>
+                    <p> If <xmlatt>locktitle</xmlatt> is set to "yes", the <xmlelement>navtitle</xmlelement>
+                      element is used if it is present. Otherwise, the
+                      <xmlelement>navtitle</xmlelement> element is ignored and the
+                      navigation title is retrieved from the referenced file. </p>
+                  </dd>
+                </dlentry>
+                </dl>
+              </stentry>
+              <stentry>(deleted)</stentry>
+            </strow>
+          </simpletable>
+        </fig>
+        <fig id="fig_rlr_hzd_xnb">
+          <title>Metadata in maps and topics
+            (<filepath>metadata-in-maps-and-topics.dita</filepath>)</title>
+          <simpletable frame="all" relcolwidth="1* 1*" id="simpletable_slr_hzd_xnb">
+            <sthead>
+              <stentry>DITA 1.3</stentry>
+              <stentry>DITA 2.0</stentry>
+            </sthead>
+            <strow>
+              <stentry>    <p>The <xmlelement>navtitle</xmlelement> element is an exception to the rule of how metadata
+                specified by the <xmlelement>topicmeta</xmlelement> element cascades. The content of the
+                <xmlelement>navtitle</xmlelement> element is used as a navigation title only if the
+                <xmlatt>locktitle</xmlatt> attribute of the parent <xmlelement>topicref</xmlelement> element
+                is set to "yes".</p>
+              </stentry>
+              <stentry>(deleted)</stentry>
+            </strow>
+          </simpletable>
+        </fig>
+        <fig id="fig_xxs_lzd_xnb">
+          <title><ph>Reconciling topic and map metadata elements</ph>
+              (<filepath>reconciling-topic-and-map-metadata.dita</filepath>)</title>
+          <simpletable frame="all" relcolwidth="1* 1*" id="simpletable_yxs_lzd_xnb">
+            <sthead>
+              <stentry>DITA 1.3</stentry>
+              <stentry>DITA 2.0</stentry>
+            </sthead>
+            <strow>
+              <stentry>Elements that can apply only to the specific
+                  <xmlelement>topicref</xmlelement> element, such as
+                  <xmlelement>linktext</xmlelement>, do not cascade.</stentry>
+              <stentry>Elements that can apply only to the specific
+                  <xmlelement>topicref</xmlelement> element, such as
+                  <xmlelement>titlealt</xmlelement>, do not cascade.</stentry>
+            </strow>
+          </simpletable>
+        </fig>
+        <fig id="fig_zym_xzd_xnb">
+          <title><ph>Conformance</ph> (<filepath>conformance.dita</filepath>)</title>
+          <ol>
+            <li><xmlelement>desc</xmlelement>, as described in <xref keyref="elements-desc"/></li>
+            <li><xmlelement>draft-comment</xmlelement>, as described in <xref keyref="elements-draft-comment"
+            /></li>
+            <li><xmlelement>image</xmlelement>, as described in <xref keyref="elements-image"/></li>
+            <li><xmlelement>linklist</xmlelement>, as described in <xref keyref="elements-linklist"/></li>
+            <li><line-through><xmlelement>navtitle</xmlelement>, as described in <xref
+                  keyref="elements-navtitle"/></line-through></li>
+            <li><xmlelement>pre</xmlelement>, as described in <xref keyref="elements-pre"/></li>
+            <li><xmlelement>q</xmlelement>, as described in <xref keyref="elements-q"/></li>
+            <li><xmlelement>related-links</xmlelement>, as described in <xref keyref="elements-related-links"
+            /></li>
+            <li><xmlelement>relcolspec</xmlelement>, as described in <xref keyref="elements-relcolspec"/></li>
+            <li><xmlelement>reltable</xmlelement>, as described in <xref keyref="elements-reltable"/></li>
+            <li><line-through><xmlelement>searchtitle</xmlelement>, as described in <xref
+                  keyref="elements-searchtitle"/></line-through></li>
+            <li><xmlelement>shortdesc</xmlelement>, as described in <xref keyref="elements-shortdesc"/></li>
+            <li><xmlelement>title</xmlelement>, as described in <xref keyref="elements-title"/></li>
+            <li><xmlelement>topichead</xmlelement>, as described in <xref keyref="elements-topichead"/></li>
+            <li><u><xmlelement>titlealt</xmlelement>, as described in <xref
+                  keyref="elements-titlealt"/></u></li>
+          </ol>
+        </fig>
+        <fig id="fig_rjs_312_xnb">
+          <title><ph>Attributes common to many map elements</ph>
+              (<filepath>commonMapAttributes.dita</filepath>)</title>
+          <simpletable frame="all" relcolwidth="1* 1*" id="simpletable_sjs_312_xnb">
+            <sthead>
+              <stentry>DITA 1.3</stentry>
+              <stentry>DITA 2.0</stentry>
+            </sthead>
+            <strow>
+              <stentry><dl>    <dlentry>
+                <dt><xmlatt>locktitle</xmlatt></dt>
+                <dd>If the <xmlatt>locktitle</xmlatt> attribute is set to <keyword>yes</keyword>, the content
+                  of the <xmlelement>navtitle</xmlelement> element is used for a navigation title, if it is
+                  present. If the <xmlatt>locktitle</xmlatt> attribute is not present or set to
+                  <keyword>no</keyword>, the content of the <xmlelement>navtitle</xmlelement> element is
+                  ignored, and the title of the referenced topic is used as a navigation title. <p>Allowable
+                    values for <xmlatt>locktitle</xmlatt> are:<dl>
+                      <dlentry>
+                        <dt>yes </dt>
+                        <dd>The content of the <xmlelement>navtitle</xmlelement> element is used for a navigation
+                          title.</dd>
+                      </dlentry>
+                      <dlentry>
+                        <dt>no </dt>
+                        <dd>The content of the <xmlelement>navtitle</xmlelement> element is ignored. This is the
+                          processing default. </dd>
+                      </dlentry>
+                      <dlentry conkeyref="reuse-attributes/ditauseconref"
+                        platform="dita">
+                        <dt> </dt>
+                        <dd> </dd>
+                      </dlentry>
+                    </dl></p></dd>
+              </dlentry>
+              </dl></stentry>
+              <stentry>(deleted)</stentry>
+            </strow>
+          </simpletable>
+        </fig>
+        <fig id="fig_umx_r12_xnb">
+          <title>Topicref-element attributes group
+              (<filepath>topicrefElementAttributes.dita</filepath>)</title>
+          <simpletable frame="all" relcolwidth="1* 1*" id="simpletable_vmx_r12_xnb">
+            <sthead>
+              <stentry>DITA 1.3</stentry>
+              <stentry>DITA 2.0</stentry>
+            </sthead>
+            <strow>
+              <stentry><ph>The <xmlatt>copy-to</xmlatt> attribute is not supported for references to
+                  resources where the effective value for <xmlatt>scope</xmlatt> is "peer" or
+                  "external".</ph><p>Use the <xmlelement>linktext</xmlelement> and
+                    <xmlelement>shortdesc</xmlelement> in the <xmlelement>topicref</xmlelement>'s
+                    <xmlelement>topicmeta</xmlelement> to provide a unique name and short
+                  description for the new copy. </p></stentry>
+              <stentry>(deleted, assuming copy-to is removed)</stentry>
+            </strow>
+          </simpletable>
+        </fig>
+        <fig id="fig_zjv_1b2_xnb">
+          <title><ph><xmlelement>linktext</xmlelement></ph>
+            (<filepath>linktext.dita</filepath>)</title>
+          <simpletable frame="all" relcolwidth="1* 1*" id="simpletable_akv_1b2_xnb">
+            <sthead>
+              <stentry>DITA 1.3</stentry>
+              <stentry>DITA 2.0</stentry>
+            </sthead>
+            <strow>
+              <stentry><fig id="figure-1">
+                <title>Link text with key definitions</title>
+                <p>See <xref keyref="elements-keydef"/> for an example of <xmlelement>linktext</xmlelement>
+                  used with key definitions.</p>
+              </fig>
+                <fig id="figure-2">
+                  <title>Link text in a map</title>
+                  <p>The following code sample shows a <xmlelement>linktext</xmlelement> element that is used
+                    in a relationship table. The generated link from <filepath>maintenance.dita</filepath> to
+                    <filepath>installation.dita</filepath> will use the specified link text, while the link
+                    from <filepath>installation.dita</filepath> to <filepath>maintenance.dita</filepath> will
+                    use link text that is based on the title of the topic.</p>
+                  <!--<p>In this context, the link text should be used for any links that are generated to <filepath>installation.dita</filepath>, rather than generating link text based on the title of the topic.</p>-->
+                  <codeblock>&lt;map>
+  &lt;title>Relationship map&lt;/title>
+  &lt;reltable>
+    &lt;relrow>
+      &lt;relcell>
+        &lt;topicref href="installation.dita">
+          &lt;topicmeta>
+            <b>&lt;linktext></b>Initial set-up information<b>&lt;/linktext></b>
+          &lt;/topicmeta>
+        &lt;/topicref>
+      &lt;/relcell>
+      &lt;relcell>
+        &lt;topicref href="maintenance.dita"/>
+      &lt;/relcell>
+    &lt;/relrow>
+  &lt;/reltable>
+&lt;/map></codeblock>
+                </fig>
+              </stentry>
+              <stentry>(deleted)</stentry>
+            </strow>
+          </simpletable>
+        </fig>
+        <fig id="fig_sjv_fb2_xnb">
+          <title><ph><xmlelement>linktext</xmlelement></ph>
+            (<filepath>linktext.dita</filepath>)</title>
+          <simpletable frame="all" relcolwidth="1* 1*" id="simpletable_tjv_fb2_xnb">
+            <sthead>
+              <stentry>DITA 1.3</stentry>
+              <stentry>DITA 2.0</stentry>
+            </sthead>
+            <strow>
+              <stentry>
+                <fig id="fig_ujv_fb2_xnb">
+                  <title>Link text with key definitions</title>
+                  <p>See <xref keyref="elements-keydef"/> for an example of
+                      <xmlelement>linktext</xmlelement> used with key definitions.</p>
+                </fig>
+                <fig id="fig_vjv_fb2_xnb">
+                  <title>Link text in a map</title>
+                  <p>The following code sample shows a <xmlelement>linktext</xmlelement> element
+                    that is used in a relationship table. The generated link from
+                      <filepath>maintenance.dita</filepath> to
+                      <filepath>installation.dita</filepath> will use the specified link text, while
+                    the link from <filepath>installation.dita</filepath> to
+                      <filepath>maintenance.dita</filepath> will use link text that is based on the
+                    title of the topic.</p>
+                  <!--<p>In this context, the link text should be used for any links that are generated to <filepath>installation.dita</filepath>, rather than generating link text based on the title of the topic.</p>-->
+                  <codeblock>&lt;map>
+  &lt;title>Relationship map&lt;/title>
+  &lt;reltable>
+    &lt;relrow>
+      &lt;relcell>
+        &lt;topicref href="installation.dita">
+          &lt;topicmeta>
+            <b>&lt;linktext></b>Initial set-up information<b>&lt;/linktext></b>
+          &lt;/topicmeta>
+        &lt;/topicref>
+      &lt;/relcell>
+      &lt;relcell>
+        &lt;topicref href="maintenance.dita"/>
+      &lt;/relcell>
+    &lt;/relrow>
+  &lt;/reltable>
+&lt;/map></codeblock>
+                </fig>
+              </stentry>
+              <stentry>(deleted)</stentry>
+            </strow>
+          </simpletable>
+        </fig>
+        <fig id="fig_f3x_gb2_xnb">
+          <title><ph><xmlelement>relatedSubjects</xmlelement></ph>
+              (<filepath>relatedSubjects.dita</filepath>)</title>
+          <simpletable frame="all" relcolwidth="1* 1*" id="simpletable_g3x_gb2_xnb">
+            <sthead>
+              <stentry>DITA 1.3</stentry>
+              <stentry>DITA 2.0</stentry>
+            </sthead>
+            <strow>
+              <stentry>      <p>The information architect can identify the relationship by specifying a
+                <xmlatt>keys</xmlatt> attribute, label the relationship by specifying a
+                <xmlelement>navtitle</xmlelement> element, and provide a consensus definition of the
+                associative relationship by referencing a topic. If the relationship has an identifying key,
+                the content provider can use the <xmlatt>keyref</xmlatt> attribute to specify the same
+                relationship for different subjects.</p>
+              </stentry>
+              <stentry>      <p>The information architect can identify the relationship by specifying a
+                <xmlatt>keys</xmlatt> attribute, label the relationship by specifying a
+                <xmlelement>titlealt</xmlelement> with a <xmlatt>title-role</xmlatt> of
+                <codeph>navigation</codeph> or <codeph>linking</codeph> such as
+                <xmlelement>navtitle</xmlelement> or <xmlelement>linktitle</xmlelement>, and provide a
+                consensus definition of the associative relationship by referencing a topic. If the
+                relationship has an identifying key, the content provider can use the
+                <xmlatt>keyref</xmlatt> attribute to specify the same relationship for different
+                subjects.</p>
+              </stentry>
+            </strow>
+          </simpletable>
+        </fig>
+        <fig id="fig_o5s_lb2_xnb">
+          <title><ph><xmlelement>relcolspec</xmlelement></ph>
+            (<filepath>relcolspec.dita</filepath>)</title>
+          <simpletable frame="all" relcolwidth="1* 1*" id="simpletable_p5s_lb2_xnb">
+            <sthead>
+              <stentry>DITA 1.3</stentry>
+              <stentry>DITA 2.0</stentry>
+            </sthead>
+            <strow>
+              <stentry><ul>          <li>If the <xmlelement>relcolspec</xmlelement> element contains a
+                <xmlelement>topicref</xmlelement> element that references a DITA resource and the
+                <xmlatt>locktitle</xmlatt> attribute is set to "yes," the value of the
+                <xmlelement>topicref</xmlelement> element's navigation title is used for the
+                label.</li>
+                <li>If the <xmlelement>relcolspec</xmlelement> element contains a
+                  <xmlelement>topicref</xmlelement> element that references a DITA resource and the
+                  <xmlatt>locktitle</xmlatt> attribute is missing or set to "no," the label is derived
+                  from the <xmlelement>navtitle</xmlelement> or <xmlelement>title</xmlelement> element
+                  specified within the topic.</li>
+              </ul></stentry>
+              <stentry><ul>          <li>If the <xmlelement>relcolspec</xmlelement> element contains a
+                <xmlelement>topicref</xmlelement> element that references a DITA resource, the value
+                of the <xmlelement>topicref</xmlelement> element's navigation title is used for the
+                label.</li>
+                <li>If the <xmlelement>relcolspec</xmlelement> element contains a
+                  <xmlelement>topicref</xmlelement> element that references a DITA resource and contains
+                  no navigation title, the label is derived from the navigation title or, lacking that,
+                  the title the topic.</li>
+              </ul></stentry>
+            </strow>
+            <strow>
+              <stentry>      <p>The following section shows how relationship table columns can reference topics and specify
+                titles for use when generating groups of links.</p>
+                <fig id="fig_y15_jrw_3nb">
+                  <title>Relationship table column headers with topics and titles</title>
+                  <p>The following code sample shows how topics and titles can be specified in a relationship
+                    table column header. </p>
+                  <codeblock>&lt;reltable>
+  &lt;relheader>
+    <b>&lt;relcolspec type="task"></b>
+      &lt;topicref navtitle="Troubleshooting" href="tbs.dita" locktitle="yes"/>
+    <b>&lt;/relcolspec></b>
+    <b>&lt;relcolspec type="reference"></b>
+      &lt;topicref navtitle="Messages" href="msg.dita" locktitle="yes"/>
+    <b>&lt;/relcolspec></b>
+  &lt;/relheader>
+  &lt;relrow>
+    &lt;relcell>
+      &lt;topicref navtitle="Debugging login errors" href="debug_login.dita"/>
+    &lt;/relcell>
+    &lt;relcell>
+      &lt;topicref navtitle="Login not found" href="login_error_1.dita"/>
+    &lt;/relcell>
+  &lt;/relrow>
+  &lt;relrow>
+    &lt;relcell>
+      &lt;topicref navtitle="Checking access controls" href="checking_access.dita"/>
+    &lt;/relcell>
+    &lt;relcell>
+      &lt;topicref navtitle="Login not allowed" href="login_error_2.dita"/>
+    &lt;/relcell>
+  &lt;/relrow>
+&lt;/reltable></codeblock></fig>
+              </stentry>
+              <stentry>      <fig>
+                  <title>Relationship table column headers with topics and titles</title>
+                  <p>The following code sample shows how topics and titles can be specified in a
+                    relationship table column header. </p>
+                  <codeblock>&lt;reltable>
+  &lt;relheader>
+    <b>&lt;relcolspec type="task"></b>
+      &lt;topicref href="tbs.dita">
+        &lt;topicmeta>&lt;navtitle>Troubleshooting&lt;/navtitle>&lt;/topicmeta>
+      &lt;/topicref>
+    <b>&lt;/relcolspec></b>
+    <b>&lt;relcolspec type="reference"></b>
+      &lt;topicref href="msg.dita">
+        &lt;topicmeta>&lt;navtitle>Messages&lt;/navtitle>&lt;/topicmeta>
+      &lt;/topicref>
+    <b>&lt;/relcolspec></b>
+  &lt;/relheader>
+  &lt;relrow>
+    &lt;relcell>
+      &lt;topicref href="debug_login.dita"/>
+        &lt;topicmeta>&lt;linktitle>Debugging login errors&lt;/linktitle>&lt;/topicmeta>
+      &lt;/topicref>
+    &lt;/relcell>
+    &lt;relcell>
+      &lt;topicref href="login_error_1.dita">
+        &lt;topicmeta>&lt;linktitle>Login not found&lt;/linktitle>&lt;/topicmeta>
+      &lt;/topicref>
+    &lt;/relcell>
+  &lt;/relrow>
+  &lt;relrow>
+    &lt;relcell>
+      &lt;topicref href="checking_access.dita">
+        &lt;topicmeta>&lt;linktitle>Checking access controls&lt;/linktitle>&lt;/topicmeta>
+      &lt;/topicref>
+    &lt;/relcell>
+    &lt;relcell>
+      &lt;topicref href="login_error_2.dita">
+        &lt;topicmeta>&lt;linktitle>Login not allowed&lt;/linktitle>&lt;/topicmeta>
+      &lt;/topicref>
+    &lt;/relcell>
+  &lt;/relrow>
+&lt;/reltable></codeblock>
+                </fig>
+              </stentry>
+            </strow>
+          </simpletable>
+        </fig>
+        <fig id="fig_gb4_vb2_xnb">
+          <title><ph><xmlelement>sort-as</xmlelement></ph>
+            (<filepath>sort-as.dita</filepath>)</title>
+          <simpletable frame="all" relcolwidth="1* 1*" id="simpletable_hb4_vb2_xnb">
+            <sthead>
+              <stentry>DITA 1.3</stentry>
+              <stentry>DITA 2.0</stentry>
+            </sthead>
+            <strow>
+              <stentry>      <ul>
+                <li>For topics, the <xmlelement>sort-as</xmlelement> element can be included directly in
+                  <xmlelement>title</xmlelement>, <xmlelement>searchtitle</xmlelement>, or
+                  <xmlelement>navtitle</xmlelement> when the different forms of title need different
+                  effective sort phrases. If the effective sort phrase is common to all the titles for a
+                  topic, the <xmlelement>sort-as</xmlelement> element can be included as a direct child of
+                  the <xmlelement>prolog</xmlelement> element in the topic.</li>
+                <li>For glossary entry topics, the <xmlelement>sort-as</xmlelement> element can be included
+                  directly in <xmlelement>glossterm</xmlelement> or as a direct child of the
+                  <xmlelement>prolog</xmlelement> element.</li>
+                <li>For topic references, the <xmlelement>sort-as</xmlelement> element can be included
+                  directly in the <xmlelement>navtitle</xmlelement> element within
+                  <xmlelement>topicmeta</xmlelement> or as a child of
+                  <xmlelement>topicmeta</xmlelement>.</li>
+                <li>For definition list items, the <xmlelement>sort-as</xmlelement> element can be included
+                  in the <xmlelement>dt</xmlelement> element.</li>
+                <li>For index entries, the <xmlelement>sort-as</xmlelement> can be included as a child of
+                  <xmlelement>indexterm</xmlelement>. In a multilevel <xmlelement>indexterm</xmlelement>
+                  element, the <xmlelement>sort-as</xmlelement> element only affects the level in which it
+                  occurs.</li>
+              </ul>
+              </stentry>
+              <stentry>      <ul>
+                <li>For topics, the <xmlelement>sort-as</xmlelement> element can be included directly in
+                  <xmlelement>title</xmlelement> or  <xmlelement>titlealt</xmlelement> when the different
+                  forms of title need different effective sort phrases. If the effective sort phrase is
+                  common to all the titles for a topic, the <xmlelement>sort-as</xmlelement> element can be
+                  included as a direct child of the <xmlelement>prolog</xmlelement> element in the
+                  topic.</li>
+                <li>For glossary entry topics, the <xmlelement>sort-as</xmlelement> element can be included
+                  directly in <xmlelement>glossterm</xmlelement> or as a direct child of the
+                  <xmlelement>prolog</xmlelement> element.</li>
+                <li>For topic references, the <xmlelement>sort-as</xmlelement> element can be included
+                  directly in the <xmlelement>titlealt</xmlelement> element with a
+                  <xmlatt>title-role</xmlatt> of <codeph>navigation</codeph>, such as
+                  <xmlelement>navtitle</xmlelement>, within <xmlelement>topicmeta</xmlelement> or as a
+                  child of <xmlelement>topicmeta</xmlelement>.</li>
+                <li>For definition list items, the <xmlelement>sort-as</xmlelement> element can be included
+                  in the <xmlelement>dt</xmlelement> element.</li>
+                <li>For index entries, the <xmlelement>sort-as</xmlelement> can be included as a child of
+                  <xmlelement>indexterm</xmlelement>. In a multilevel <xmlelement>indexterm</xmlelement>
+                  element, the <xmlelement>sort-as</xmlelement> element only affects the level in which it
+                  occurs.</li>
+              </ul>
+              </stentry>
+            </strow>
+          </simpletable>
+        </fig>
+        <fig id="fig_vtk_cc2_xnb">
+          <title><ph><xmlelement>subjectdef</xmlelement></ph>
+            (<filepath>subjectdef.dita</filepath>)</title>
+          <simpletable frame="all" relcolwidth="1* 1*" id="simpletable_wtk_cc2_xnb">
+            <sthead>
+              <stentry>DITA 1.3</stentry>
+              <stentry>DITA 2.0</stentry>
+            </sthead>
+            <strow>
+              <stentry>                <fig id="usage-information">
+                <title>Usage information</title>
+                <p>The <xmlelement>subjectdef</xmlelement> can use a
+                  <xmlelement>navtitle</xmlelement> element to supply a label
+                  for the subject; the <xmlatt>href</xmlatt> attribute can be used to
+                  reference a topic that captures the consensus definition for the
+                  subject. To use the <xmlelement>navtitle</xmlelement> as a subject
+                  label, set the <xmlatt>locktitle</xmlatt> attribute on the
+                  <xmlelement>subjectdef</xmlelement> element to "yes".</p>
+              </fig>
+                <fig id="processing-expectations">
+                  <title>Processing expectations</title>
+                  <p>As with normal <xmlelement>topicref</xmlelement> processing, when the
+                    <xmlelement>subjectdef</xmlelement> element specifies a
+                    <xmlelement>navtitle</xmlelement> and refers to a topic,
+                    processors should use the actual topic title in place of the
+                    <xmlelement>navtitle</xmlelement>. </p>
+                </fig>
+              </stentry>
+              <stentry>                <fig>
+                  <title>Usage information</title>
+                  <p>The <xmlelement>subjectdef</xmlelement> can use a
+                      <xmlelement>titlealt</xmlelement> element with a <xmlatt>title-role</xmlatt>
+                    of <codeph>navigation</codeph>, such as <xmlelement>navtitle</xmlelement>, to
+                    supply a label for the subject; the <xmlatt>href</xmlatt> attribute can be used
+                    to reference a topic that captures the consensus definition for the subject.</p>
+                </fig>
+              </stentry>
+            </strow>
+          </simpletable>
+        </fig>
+        <fig id="fig_arh_lc2_xnb">
+          <title><ph><xmlelement>topicgroup</xmlelement></ph>
+            (<filepath>topicgroup.dita</filepath>)</title>
+          <simpletable frame="all" relcolwidth="1* 1*" id="simpletable_brh_lc2_xnb">
+            <sthead>
+              <stentry>DITA 1.3</stentry>
+              <stentry>DITA 2.0</stentry>
+            </sthead>
+            <strow>
+              <stentry>      <p>A <xmlelement>navtitle</xmlelement> element within the <xmlelement>topicmeta</xmlelement>
+                element inside of a <xmlelement>topicgroup</xmlelement> can be used to hold descriptive
+                information about the grouped <xmlelement>topicref</xmlelement> elements.</p>
+              </stentry>
+              <stentry>      <p>Most <xmlelement>titlealt</xmlelement> elements within the
+                <xmlelement>topicmeta</xmlelement> element inside of a <xmlelement>topicgroup</xmlelement>
+                have no effect on rendered publications, but can be used to hold descriptive information
+                about the grouped <xmlelement>topicref</xmlelement> elements.</p>
+              </stentry>
+            </strow>
+          </simpletable>
+        </fig>
+        <fig id="fig_ht5_pc2_xnb">
+          <title><ph><xmlelement>topichead</xmlelement></ph>
+            (<filepath>topichead.dita</filepath>)</title>
+          <simpletable frame="all" relcolwidth="1* 1*" id="simpletable_it5_pc2_xnb">
+            <sthead>
+              <stentry>DITA 1.3</stentry>
+              <stentry>DITA 2.0</stentry>
+            </sthead>
+            <strow>
+              <stentry>      <p>The content of the <xmlelement>navtitle</xmlelement> element appears as a heading when the
+                  map is rendered as a table of content. In print contexts, it also appears as a
+                  heading in the rendered content.</p>
+              </stentry>
+              <stentry>      <p>The content of the <xmlelement>titlealt</xmlelement> element with a
+                    <xmlatt>title-role</xmlatt> of <xmlatt>navigation</xmlatt>, such as
+                    <xmlelement>navtitle</xmlelement>, appears as a heading when the map is rendered
+                  as a table of content. In print contexts, it also appears as a heading in the
+                  rendered content.</p>
+              </stentry>
+            </strow>
+          </simpletable>
+        </fig>
+        <fig id="fig_ith_zc2_xnb">
+          <title><ph><xmlelement>topichead</xmlelement></ph>
+            (<filepath>topichead.dita</filepath>)</title>
+          <simpletable frame="all" relcolwidth="1* 1*" id="simpletable_jth_zc2_xnb">
+            <sthead>
+              <stentry>DITA 1.3</stentry>
+              <stentry>DITA 2.0</stentry>
+            </sthead>
+            <strow>
+              <stentry>
+                <p>The content of the <xmlelement>navtitle</xmlelement> element appears as a heading
+                  when the map is rendered as a table of content. In print contexts, it also appears
+                  as a heading in the rendered content.</p>
+              </stentry>
+              <stentry>
+                <p>The content of the <xmlelement>titlealt</xmlelement> element with a
+                    <xmlatt>title-role</xmlatt> of <xmlatt>navigation</xmlatt>, such as
+                    <xmlelement>navtitle</xmlelement>, appears as a heading when the map is rendered
+                  as a table of content. In print contexts, it also appears as a heading in the
+                  rendered content.</p>
+              </stentry>
+            </strow>
+          </simpletable>
+        </fig>
+        <fig id="fig_fqb_hd2_xnb">
+          <title><ph>Element-by-element recommendations for translators</ph>
+              (<filepath>elementsMerged.dita</filepath>)</title>
+          <p>Rather than compare the two versions, here are the changes that must be made:</p>
+          <ul id="ul_f3b_qd2_xnb">
+            <li><xmlelement>navtitle</xmlelement>, <xmlelement>searchtitle</xmlelement>, and
+                <xmlelement>titlealts</xmlelement> must be removed from the <b>Topic elements</b>
+              table.</li>
+            <li><xmlelement>titlealt</xmlelement> must be added to the <b>Topic elements</b>
+              table:<simpletable>        <strow>
+                <stentry><xmlelement>titlealt</xmlelement></stentry>
+                <stentry>N/A</stentry>
+                <stentry>block</stentry>
+                <stentry>block</stentry>
+                <stentry>yes</stentry>
+                <stentry/>
+              </strow>
+              </simpletable></li>
+            <li>Remove <xmlelement>linktext</xmlelement> and <xmlelement>searchtitle</xmlelement>
+              from <b>Map elements</b></li>
+            <li>Add a new table for <b>Alternative title elements</b>
+              <simpletable id="simpletable_k3d_lrh_rnb">
+                <sthead>
+                  <stentry>Element name</stentry>
+                  <stentry>Specialized from</stentry>
+                  <stentry>Inherits everything from ancestor?</stentry>
+                  <stentry>Block/Inline (presentation)</stentry>
+                  <stentry>Block/Inline (translation)</stentry>
+                  <stentry>Translatable content?</stentry>
+                  <stentry>Translatable attributes?</stentry>
+                </sthead>
+                <strow>
+                  <stentry><xmlelement>linktitle</xmlelement></stentry>
+                  <stentry><xmlelement>titlealt</xmlelement></stentry>
+                  <stentry>yes</stentry>
+                  <stentry>N/A (metadata)</stentry>
+                  <stentry>block</stentry>
+                  <stentry>yes</stentry>
+                  <stentry/>
+                </strow>
+                <strow>
+                  <stentry><xmlelement>navtitle</xmlelement></stentry>
+                  <stentry><xmlelement>titlealt</xmlelement></stentry>
+                  <stentry>yes</stentry>
+                  <stentry>N/A (metadata)</stentry>
+                  <stentry>block</stentry>
+                  <stentry>yes</stentry>
+                  <stentry/>
+                </strow>
+                <strow>
+                  <stentry><xmlelement>searchtitle</xmlelement></stentry>
+                  <stentry><xmlelement>titlealt</xmlelement></stentry>
+                  <stentry>yes</stentry>
+                  <stentry>N/A (metadata)</stentry>
+                  <stentry>block</stentry>
+                  <stentry>yes</stentry>
+                  <stentry/>
+                </strow>
+                <strow>
+                  <stentry><xmlelement>subtitle</xmlelement></stentry>
+                  <stentry><xmlelement>titlealt</xmlelement></stentry>
+                  <stentry>yes</stentry>
+                  <stentry>block</stentry>
+                  <stentry>block</stentry>
+                  <stentry>yes</stentry>
+                  <stentry/>
+                </strow>
+                <strow>
+                  <stentry><xmlelement>titlehint</xmlelement></stentry>
+                  <stentry><xmlelement>titlealt</xmlelement></stentry>
+                  <stentry>yes</stentry>
+                  <stentry>N/A (metadata)</stentry>
+                  <stentry>block</stentry>
+                  <stentry>yes</stentry>
+                  <stentry/>
+                </strow>
+              </simpletable>
+            </li>
+          </ul>
+        </fig>
+      </section>
+      <section>
+        <title>Migration plans for backwards incompatibilities</title>
+        <p>For <xmlelement>navtitle</xmlelement> elements in maps:</p>
+        <ul id="ul_qcf_mzg_kfb">
+          <li>Existing maps containing <xmlelement>navititle</xmlelement> with
+              <codeph>locktitle="yes"</codeph> remain unchanged except for the removal of
+              <xmlatt>locktitle</xmlatt>.</li>
+          <li>Other occurrences of <xmlelement>navititle</xmlelement> in maps should be converted to
+              <xmlelement>titlehint</xmlelement> or be given an explicit <xmlatt>title-role</xmlatt>
+            attribute specifying a role appropriate to the particular case.</li>
+        </ul>
+        <p>Any <xmlatt>locktitle</xmlatt> attributes must be removed.</p>
+        <p>Any instances of content with explicit <xmlatt>class</xmlatt> attributes will need to be
+          modified with the new specialization hierarchy of <xmlelement>navtitle</xmlelement> and
+            <xmlelement>searchtitle</xmlelement>.</p>
+        <p>Processors will need to tweak <xmlelement>navtitle</xmlelement> handling as well as
+          implementing generic <xmlelement>titlealt</xmlelement> handling and merging.</p>
+        <p>Existing map specializations may choose to modify their content model for alternate
+          titles to take advantage of this feature, but existing approaches will also continue to
+          work (and be a burden on processors).</p>
+      </section>
+    </body>
+    <reference id="titlealt">
+      <title>Element reference topic: <xmlelement>titlealt</xmlelement></title>
+      <shortdesc>An alternative title is used to convey information about a document in contexts
+        other than straightforward display.</shortdesc>
+      <prolog>
+        <metadata>
+          <keywords>
+            <indexterm>processing
+                expectations<indexterm><xmlelement>titlealt</xmlelement></indexterm></indexterm>
+          </keywords>
+        </metadata>
+      </prolog>
+      <refbody>
+        <section id="section_c2t_k5k_nnb">
+          <title>Usage Information</title>
+          <p>Alternative titles can be used in topics and in maps. When used directly beneath a root
+              <xmlelement>map</xmlelement> element, the alternative title applies to the map itself.
+            When used inside a <xmlelement>topicref</xmlelement> or specialization of
+              <xmlelement>topicref</xmlelement>, the alternative title applies to the resource
+            referenced by the <xmlelement>topicref</xmlelement>. When the referenced resource is a
+            DITA topic, the alternative titles from the <xmlelement>topicref</xmlelement> are merged
+            with those authored directly in the topic, with the alternative titles from the
+              <xmlelement>topicref</xmlelement> taking higher priority.</p>
+          <p>The roles of an alternative title are specified by its <xmlatt>title-role</xmlatt>
+            attribute. Multiple roles may be specified, separated by white space. An alternative
+            title must specify at least one role.</p>
+          <p>Some roles may not be meaningful in certain contexts. For example, a navigational
+            alternate title is not meaningful in the context of a
+              <xmlelement>topicgroup</xmlelement> element's <xmlelement>topicmeta</xmlelement>,
+            since the element is not part of a publication's navigational structure. Such alternate
+            titles <term outputclass="RFC-2119">SHOULD</term> be ignored by processors.</p>
+        </section>
+        <section id="section_awx_mvk_nnb">
+          <title>Processing expectations</title>
+          <p>The processing of an alternative title depends on its roles. Processors are required to
+            support the following role tokens.</p>
+          <dl>
+            <dlentry>
+              <dt><codeph>linking</codeph></dt>
+              <dd>The title for use in generated <xmlelement>link</xmlelement> elements, or in such
+                elements with no manually authored <xmlelement>linktext</xmlelement>. In addition,
+                this is the fallback alternative title for <codeph>navigation</codeph> and
+                  <codeph>search</codeph> roles. Other, non-standardized title roles meant for use
+                in link generation should also use this as a fallback.</dd>
+            </dlentry>
+            <dlentry>
+              <dt><codeph>navigation</codeph></dt>
+              <dd>The title for use in tables of content and other navigation aids. In some cases,
+                when processing a <xmlelement>topicref</xmlelement> that has no
+                  <xmlatt>href</xmlatt>, this should also be used as the title of the generated
+                pseudo-topic, if applicable. If not present, this role is fulfilled by the
+                  <codeph>linking</codeph> role.</dd>
+            </dlentry>
+            <dlentry>
+              <dt><codeph>search</codeph></dt>
+              <dd>The title for use in search results for systems that support content search. If
+                not present, this role is fulfilled by the <codeph>linking</codeph> role.</dd>
+            </dlentry>
+            <dlentry>
+              <dt><codeph>subtitle</codeph></dt>
+              <dd>A subtitle for the document, generally to be rendered below the primary title in a
+                smaller size.</dd>
+            </dlentry>
+            <dlentry>
+              <dt><codeph>hint</codeph></dt>
+              <dd>A hint for the benefit of map authors, allowing them to see the title of a
+                referenced resource without needing to access the resource itself. Does not have an
+                effect on processing or output.</dd>
+            </dlentry>
+            <dlentry>
+              <dt><codeph>-dita-use-conref-target</codeph></dt>
+              <dd>When present, instructs processors to use the <xmlatt>title-role</xmlatt> tokens
+                from the element referenced by <xmlatt>conref</xmlatt> or
+                <xmlatt>conkeyref</xmlatt>. All other tokens are ignored, replaced by those on the
+                referenced element.</dd>
+            </dlentry>
+          </dl>
+          <p>Other roles may be defined by processors, authors, or content architects for specific
+            purposes. Content architects are encouraged to develop specializations of this element
+            specifying default roles for use by their authors for specific use cases. The base DITA
+            vocabulary contains an alternative titles domain providing specializations of this
+            element that fulfill each of the above roles.</p>
+          <p>Alternative titles bearing roles that are not recognized by the processor <keyword
+              outputclass="RFC-2119">MUST</keyword> be ignored and not appear in output.</p>
+        </section>
+        <section id="section_pwf_1xk_nnb">
+          <title>Attributes</title>
+          <p platform="lwdita">The following attributes are available on this element: <xref
+              keyref="attributes-universal"/>, <xref keyref="attributes-universal/class"
+                ><xmlatt>class</xmlatt></xref>, <xref keyref="attributes-universal/outputclass"
+                ><xmlatt>outputclass</xmlatt></xref>, and the attributes listed below.</p>
+          <dl>
+            <dlentry>
+              <dt><xmlatt>title-role</xmlatt></dt>
+              <dd>Specifies the role or roles fulfilled by the alternative title. Multiple roles are
+                separated by white space.</dd>
+            </dlentry>
+          </dl>
+        </section>
+        <example id="example" otherprops="examples">
+          <title>Examples</title>
+          <p>This section contains examples of how the <xmlelement>titlealt</xmlelement> element can
+            be used.</p>
+          <fig id="fig_zzv_3zk_nnb">
+            <title>Subtitles</title>
+            <p>The following map specifies a subtitle.</p>
+            <codeblock>&lt;map>
+  &lt;title>Publication title&lt;/title>
+  &lt;topicmeta>
+    &lt;titlealt title-role="subtitle">Publication subtitle&lt;/titlealt>
+  &lt;/topicmeta>
+&lt;/map></codeblock>
+          </fig>
+          <fig id="fig_gyy_mzk_nnb">
+            <title>Alternative titles with multiple roles</title>
+            <p>The following alternative title serves both as a navigation title and a search
+              title.</p>
+            <codeblock>&lt;titlealt title-role="navigation search">Short title&lt;/titlealt></codeblock>
+          </fig>
+          <fig id="fig_n2k_yf2_xnb">
+            <title>Example: Multiple Titles and their Uses</title>
+            <p>The following topicref contains a number of alternative titles.</p>
+            <codeblock>&lt;topicref keys="about" href="about.dita">
+  &lt;topicmeta>
+    &lt;titlealt title-role="navigation">About the Product&lt;/titlealt>
+    &lt;titlealt title-role="linking">About This Product&lt;/titlealt>
+    &lt;titlealt title-role="search">About&lt;/titlealt>
+    &lt;titlealt title-role="hint">About the Acme TextMax 5000&lt;/titlealt>
+  &lt;/topicmeta>
+&lt;/topicref></codeblock>
+            <ol id="ol_av5_mps_yjb">
+              <li>The <codeph>navigation</codeph> title will be used when rendering the table of
+                contents.</li>
+              <li>The <codeph>linking</codeph> title will be used when generating
+                parent/child/sibling and relationship table-based related links to this topic.</li>
+              <li>The <codeph>search</codeph> title will be used to provide the title in systems
+                that support dynamic content searches.</li>
+              <li>The <codeph>hint</codeph> title describes the actual title of the topic for the
+                benefit of map authors, but will not be used in output.</li>
+            </ol>
+          </fig>
+          <fig id="fig_kpg_vyk_nnb">
+            <title>Custom title roles</title>
+            <p>A content architect could create a Topic specialization with custom
+                <xmlelement>titlealt</xmlelement> specializations called
+                <xmlelement>windowtitle</xmlelement> and <xmlelement>breadcrumbtitle</xmlelement>.
+              These specializations specify default <xmlatt>title-role</xmlatt> values of
+                <codeph>window</codeph> and <codeph>breadcrumb</codeph>, respectively, so that
+              authors do not have to specify those roles explicitly. Content containing these
+              specializations could look like the following.</p>
+            <codeblock>&lt;helpTopic id="topic167">
+  &lt;title>Doing the Thing in the Place where the Stuff Is&lt;/title>
+  &lt;prolog>
+    &lt;windowtitle>Doing Things&lt;/windowtitle>
+    &lt;breadcrumbtitle>Things&lt;/breadcrumbtitle>
+  &lt;/prolog></codeblock>
+            <p>They could also incorporate these elements into their map document type shell,
+              enabling map authors to override the values in topics.</p>
+            <codeblock>&lt;topicref href="topic167.dita">
+  &lt;topicmeta>
+    &lt;breadcrumbtitle>Thing Doing&lt;/breadcrumbtitle>
+  &lt;/topicmeta>
+&lt;/topicref></codeblock>
+          </fig>
+          <fig id="fig_kpm_rxk_nnb">
+            <title>Navigation titles and precedence</title>
+            <p>Consider the following series of topic references:</p>
+            <codeblock>&lt;topicref href="topics.dita#one"/>
+&lt;topicref href="topics.dita#two">
+  &lt;topicmeta>
+    &lt;titlealt title-role="navigation">Topic Two (Map navigation title)&lt;/titlealt>
+  &lt;/topicmeta>
+&lt;/topicref>
+&lt;topicref href="topics.dita#three">
+  &lt;topicmeta>
+    &lt;titlealt title-role="linking">Topic Three (Map linking title)&lt;/titlealt>
+  &lt;/topicmeta>
+&lt;/topicref>
+&lt;topicref href="topics.dita#four">
+  &lt;topicmeta>
+    &lt;titlealt title-role="linking">Topic Four (Map linking title)&lt;/titlealt>
+  &lt;/topicmeta>
+&lt;/topicref></codeblock>
+            <p>Here is the ditabase document containing those topics:</p>
+            <codeblock>&lt;dita>
+  &lt;topic id="one">
+    &lt;title>Topic One&lt;/title>
+  &lt;/topic>
+  &lt;topic id="two">
+    &lt;title>Topic Two&lt;/title>
+    &lt;prolog>
+      &lt;titlealt title-role="navigation">Topic Two (Topic navigation title)&lt;/titlealt>
+    &lt;/prolog>
+  &lt;/topic>
+  &lt;topic id="three">
+    &lt;title>Topic Three&lt;/title>
+  &lt;/topic>
+  &lt;topic id="four">
+    &lt;title>Topic Four&lt;/title>
+    &lt;prolog>
+      &lt;titlealt title-role="navigation">Topic Four (Topic navigation title)&lt;/titlealt>
+    &lt;/prolog>
+  &lt;/topic>
+&lt;/dita></codeblock>
+            <p>The resulting navigation structure would be as follows:</p>
+            <ol id="ul_z2w_rx5_dgb">
+              <li><b>Topic One</b> - The navigation title is pulled from the title of the topic,
+                since neither the map nor the topic specify a navigation title.</li>
+              <li><b>Topic Two (Map navigation title)</b> - The navigation title comes from the map,
+                as its navigation title takes precedence over that in the topic.</li>
+              <li><b>Topic Three (Map linking title)</b> - The navigation title comes from the map,
+                which serves as the fallback for navigation titles when no
+                  <codeph>navigation</codeph> alternative title is provided.</li>
+              <li><b>Topic Four (Topic navigation title)</b> - The navigation title comes from the
+                topic. Even though the map specifies a <xmlelement>titlealt</xmlelement> with a role
+                of <codeph>linking</codeph>, and normally maps take precedence, a
+                  <codeph>linking</codeph> alternative title is only used for navigation when there
+                is no <codeph>navigation</codeph> alternative title available. In this case, the one
+                from the topic is present, and so is used. To override the topic's navigation title
+                in this case, the topic reference would have to explicitly provide a
+                  <codeph>navigation</codeph> alternative title.</li>
+            </ol>
+          </fig>
+          <fig id="fig_o2k_yf2_xnb">
+            <title>Example: Reconciling Map and Topic Alternative Titles</title>
+            <p>A <xmlelement>topicref</xmlelement> contains the following titles:</p>
+            <codeblock>&lt;topicref href="topic.dita">
+  &lt;topicmeta>
+    &lt;titlealt title-role="breadcrumbTitle">Doin' Stuff&lt;/titlealt>
+    &lt;titlealt title-role="longTitle">That thing you do when there's stuff that needs doing.&lt;/titlealt>
+  &lt;/topicmeta.
+&lt;/topicref></codeblock>
+            <p>The referenced topic has the following prolog:</p>
+            <codeblock>&lt;prolog>
+  &lt;titlealt title-role="subtitle">Doing Stuff&lt;/titlealt>
+  &lt;titlealt title-role="breadcrumbTitle flipbookTitle">Stuff&lt;/titlealt>
+&lt;/prolog></codeblock>
+            <p>During processing, the two sets of elements will be concatenated together (logically,
+              if not physically), with the map's elements coming first:</p>
+            <codeblock>&lt;titlealt title-role="breadcrumbTitle">Doin' Stuff&lt;/titlealt>
+&lt;titlealt title-role="longTitle">That thing you do when there's stuff that needs doing.&lt;/titlealt>
+&lt;titlealt title-role="subtitle">Doing Stuff&lt;/titlealt>
+&lt;titlealt title-role="breadcrumbTitle flipbookTitle">Stuff&lt;/titlealt></codeblock>
+            <p>Note that <codeph>breadcrumbTitle</codeph> is specified in both the map and the
+              topic, and the map's value takes precedence. However, that same alternative title in
+              the topic specifies an additional role of <codeph>flipbookTitle</codeph>, which is not
+              overridden by the map, and so should be preserved.</p>
+            <p>The equivalent merged alternative titles, with duplicates removed, would look as
+              follows.</p>
+            <codeblock>&lt;titlealt title-role="subtitle">Doing Stuff&lt;/titlealt>
+&lt;titlealt title-role="flipbookTitle">Stuff&lt;/titlealt>
+&lt;titlealt title-role="breadcrumbTitle">Doin' Stuff&lt;/titlealt>
+&lt;titlealt title-role="longTitle">That thing you do when there's stuff that needs doing.&lt;/titlealt></codeblock>
+          </fig>
+          <fig id="fig_p2k_yf2_xnb">
+            <title>Example: Conrefs and Title Roles</title>
+            <p>Consider the following conrefs:</p>
+            <codeblock>&lt;titlealt title-role="linking" conref="titles.dita#someAltTitle"></codeblock>
+            <p>In this case, the roles for the resolved element will be <codeph>linking</codeph>;
+              any other roles specified on the referenced element will be lost.</p>
+            <codeblock>&lt;titlealt title-role="-dita-use-conref-target" conref="titles.dita#someAltTitle"></codeblock>
+            <p>In this case, the roles for the resolved element will be whatever is specified on the
+              referenced element.</p>
+            <p>Other tokens will have no effect when <codeph>-dita-use-conref-target</codeph> is
+              present.</p>
+            <codeblock>&lt;titlealt title-role="search -dita-use-conref-target" conref="titles.dita#someAltTitle"></codeblock>
+            <p>In this case, the resolved element's title roles will be those from the referenced
+              element, and <codeph>search</codeph> is ignored.</p>
+          </fig>
+          <fig id="fig_q2k_yf2_xnb">
+            <title>Keyrefs and alternative titles</title>
+            <p>Consider the following two topic references:</p>
+            <codeblock>&lt;topicref keys="a">
+  &lt;topicmeta>
+    &lt;titlealt title-role="linking">Linking Title from Keyref&lt;/titlealt>
+    &lt;titlealt title-role="navigation">Navigation Title from Keyref&lt;/titlealt>
+  &lt;/topicmeta>
+&lt;/topicref>
+&lt;topicref keyref="a">
+  &lt;topicmeta>
+    &lt;titlealt title-role="navigation">Navigation Title&lt;/titlealt>
+  &lt;/topicmeta>
+&lt;/topicref></codeblock>
+            <p>The resolved titles would look something like this:</p>
+            <codeblock>&lt;titlealt title-role="navigation">Navigation Title&lt;/titlealt>
+&lt;titlealt title-role="linking">Linking Title from Keyref&lt;/titlealt>
+&lt;titlealt title-role="navigation">Navigation Title from Keyref&lt;/titlealt></codeblock>
+            <p>That is, the "local" alternative titles come before those pulled from the key
+              reference. In cases where only a single alternative title of a given role can be used,
+              the first takes precedence, so the <codeph>navigation</codeph> title from the key
+              reference has no effect.</p>
+          </fig>
+        </example>
+      </refbody>
+    </reference>
+    <reference id="emphasisdomain" xml:lang="en-us">
+      <title>Element reference section: Alternative titles domain elements</title>
+      <shortdesc>The alternative title elements are used to describe alternative titles for
+        resources for use in specific use cases.</shortdesc>
+      <prolog>
+        <metadata>
+          <keywords>
+            <indexterm>domains<indexterm>alternative titles</indexterm></indexterm>
+          </keywords>
+        </metadata>
+      </prolog>
+      <reference id="linktext" xml:lang="en-us">
+        <title><xmlelement>linktitle</xmlelement></title>
+        <shortdesc>A link title is an alternative title for a resource to be used with references to
+          the resource that do not otherwise specify text for display.</shortdesc>
+        <prolog>
+          <metadata>
+            <keywords>
+              <indexterm>processing
+                  expectations<indexterm><xmlelement>linktitle</xmlelement></indexterm></indexterm>
+            </keywords>
+          </metadata>
+        </prolog>
+        <refbody>
+          <section id="section_fpd_43h_rnb">
+            <title>Usage information</title>
+            <p>Link titles are alternative titles for use in cases where a hyperlink or
+              cross-reference to a resource has no text explicitly authored. This includes, but is
+              not limited to, the following cases.</p>
+            <ul id="ul_j53_z3h_rnb">
+              <li>Empty <xmlelement>xref</xmlelement> elements.</li>
+              <li>Manually-authored <xmlelement>link</xmlelement> elements that do not specify a
+                  <xmlelement>linktext</xmlelement> element.</li>
+              <li>Generated <xmlelement>link</xmlelement> elements based on a map structure or
+                relationship table.</li>
+              <li>Navigation link when no <xmlelement>titlealt</xmlelement> with a
+                  <xmlatt>title-role</xmlatt> of <codeph>navigation</codeph> is present, such as
+                  <xmlelement>navtitle</xmlelement>.</li>
+              <li>Search result links when no <xmlelement>titlealt</xmlelement> with a
+                  <xmlatt>title-role</xmlatt> of <codeph>search</codeph> is present, such as
+                  <xmlelement>searchtitle</xmlelement>.</li>
+            </ul>
+          </section>
+          <section id="section_jhh_njh_rnb">
+            <title>Processing expectations</title>
+            <p>The <xmlelement>linktitle</xmlelement> element is a specialization of
+                <xmlelement>titlealt</xmlelement> with the <xmlatt>title-role</xmlatt> set to
+                <codeph>linking</codeph>. Processing is dictated by the rules for
+                <xmlelement>titlealt</xmlelement>.</p>
+          </section>
+          <section id="specialization-hierachy">
+            <title>Specialization hierarchy</title>
+            <p>The <xmlelement>linktitle</xmlelement> element is specialized from
+                <xmlelement>titlealt</xmlelement>. It is defined in the alternativeTitle-domain
+              module.</p>
+          </section>
+          <section id="attributes">
+            <title>Attributes</title>
+            <p>The following attributes are available on this element: <xref
+                keyref="attributes-universal"/>, <xref keyref="attributes-universal/class"
+                  ><xmlatt>class</xmlatt></xref>, <xref keyref="attributes-universal/outputclass"
+                  ><xmlatt>outputclass</xmlatt></xref>, and the <xmlatt>title-role</xmlatt>
+              attribute set to <codeph>linking</codeph>.</p>
+          </section>
+          <example id="example" otherprops="examples">
+            <title>Examples</title>
+            <p>This section contains examples of how the <xmlelement>linktitle</xmlelement> element
+              can be used.</p>
+            <fig id="figure-3">
+              <title>Link title within a map</title>
+              <p>The following code sample shows how a <xmlelement>linktitle</xmlelement> element
+                can be used within a <xmlelement>topicref</xmlelement> to provide text for a related
+                link to a non-DITA resource:</p>
+              <codeblock>&lt;topicref href="SQLJ-example.html" format="html" scope="local"&gt;
+  &lt;topicmeta>
+    <b>&lt;linktitle&gt;</b>Accessing relational data with SQLJ<b>&lt;/linktitle&gt;</b>
+  &lt;/topicmeta>
+&lt;/topicref></codeblock>
+            </fig>
+            <fig id="fig_ofj_dkh_rnb">
+              <title>Link title within a topic</title>
+              <p>The following code sample shows how a <xmlelement>linktitle</xmlelement> element
+                can be used within a topic's prolog to provide default text for use in
+                cross-references, rather than using the topic's title.</p>
+              <codeblock>&lt;topic id="topic">
+  &lt;title>Circuitry in the C-283 Drive Train&lt;/title>
+  &lt;prolog>
+    <b>&lt;linktitle>Drive Train Circuitry&lt;/linktitle></b>
+  &lt;/prolog>
+</codeblock>
+            </fig>
+          </example>
+        </refbody>
+      </reference>
+      <reference id="navtitle" xml:lang="en-us">
+        <title><xmlelement>navtitle</xmlelement></title>
+        <shortdesc conkeyref="reuse-navtitle/shortdesc"/>
+        <prolog>
+          <metadata>
+            <keywords>
+              <indexterm>processing
+                  expectations<indexterm><xmlelement>navtitle</xmlelement></indexterm></indexterm>
+            </keywords>
+          </metadata>
+        </prolog>
+        <refbody>
+          <section conkeyref="reuse-navtitle/usage-information" id="usage-information"
+            ><title/><p/></section>
+          <section conkeyref="reuse-navtitle/processing-expectations" id="processing-expectations"
+            ><title/><p/></section>
+          <section id="specialization-hierachy">
+            <title>Specialization hierarchy</title>
+            <p>The <xmlelement>navtitle</xmlelement> element is specialized from
+                <xmlelement>titlealt</xmlelement>. It is defined in the alternativeTitle-domain
+              module.</p>
+          </section>
+          <section conkeyref="reuse-navtitle/attributes" id="attributes"/>
+          <example id="example" otherprops="examples">
+            <title>Examples</title>
+            <p>This section contains examples of how the <xmlelement>navtitle</xmlelement> element
+              can be used.</p>
+            <fig id="fig_qs3_gg2_xnb">
+              <title><xmlelement>navtitle</xmlelement> in a topic</title>
+              <p>The following code sample shows a <xmlelement>navtitle</xmlelement> element used in
+                a topic. The <xmlelement>navtitle</xmlelement> element contains a shorter title that
+                processors render in a TOC or navigation pane when the topic is published.</p>
+              <codeblock>&lt;task id="publishing-dita">
+  &lt;title>Publishing a DITA information set in PDF&lt;/title>
+  &lt;shortdesc>You can quickly publish your DITA information to PDF.
+  &lt;/shortdesc>
+  &lt;prolog>
+    &lt;navtitle>Publishing in PDF&lt;/navtitle>
+  &lt;/prolog>
+  &lt;!-- ... -->
+&lt;/task></codeblock>
+            </fig>
+            <fig id="fig_rs3_gg2_xnb">
+              <title><xmlelement>navtitle</xmlelement> in a map</title>
+              <p>The following code sample shows <xmlelement>navtitle</xmlelement> elements used in
+                a DITA map. The navigation title in the map takes precedence over any navigation
+                titles specified in the topic.</p>
+              <codeblock>&lt;map xml:lang="en">
+  &lt;title>Publishing a DITA information set&lt;/title>
+  &lt;topicref href="GUID-gibberish.dita">
+    &lt;topicmeta>
+      &lt;navtitle>Publishing to PDF&lt;/navtitle>
+    &lt;/topicmeta>
+  &lt;/topicref>
+&lt;/map></codeblock>
+            </fig>
+          </example>
+        </refbody>
+      </reference>
+      <reference id="searchtitle" xml:lang="en-us">
+        <title><xmlelement>searchtitle</xmlelement></title>
+        <shortdesc>A search title is a title that is displayed by search tools.</shortdesc>
+        <prolog>
+          <metadata>
+            <keywords>
+              <indexterm>processing
+                  expectations<indexterm><xmlelement>searchtitle</xmlelement></indexterm></indexterm>
+            </keywords>
+          </metadata>
+        </prolog>
+        <refbody>
+          <section id="usage-information">
+            <title>Usage information</title>
+            <p>A search title is useful when the topic has a title that makes sense in the context
+              of a single information set, but might be too general in a list of search results. For
+              example, a topic title of "Markup example" might make sense as part of a guide to
+              DITA, but when found among thousands of unrelated topics, a search title of "DITA
+              markup example" is more useful.</p>
+          </section>
+          <section id="processing-expectations">
+            <title>Processing expectations</title>
+            <p>The <xmlelement>searchtitle</xmlelement> element is a specialization of
+                <xmlelement>titlealt</xmlelement> with the <xmlatt>title-role</xmlatt> set to
+                <codeph>search</codeph>. Processing is dictated by the rules for
+                <xmlelement>titlealt</xmlelement>.</p>
+          </section>
+          <section id="specialization-hierachy">
+            <title>Specialization hierarchy</title>
+            <p>The <xmlelement>searchtitle</xmlelement> element is specialized from
+                <xmlelement>titlealt</xmlelement>. It is defined in the alternativeTitle-domain
+              module.</p>
+          </section>
+          <section id="attributes">
+            <title>Attributes</title>
+            <p>The following attributes are available on this element: <xref
+                keyref="attributes-universal"/>, <xref keyref="attributes-universal/class"
+                  ><xmlatt>class</xmlatt></xref>, <xref keyref="attributes-universal/outputclass"
+                  ><xmlatt>outputclass</xmlatt></xref>, and the <xmlatt>title-role</xmlatt>
+              attribute set to <codeph>navigation</codeph>.</p>
+          </section>
+          <example id="example" otherprops="examples">
+            <title>Examples</title>
+            <p>This section contains examples of how the <xmlelement>searchtitle</xmlelement>
+              element can be used.</p>
+            <fig id="fig_ebt_gg2_xnb">
+              <title>Search title used in a topic</title>
+              <p>In the following code sample, the title "Programming Example" is useful in a set of
+                information about XSLT basics; however, the same title is not helpful among a set of
+                search results from the entire Internet. In the latter case, a title of "Example of
+                basic programming in XSLT" will be more useful:</p>
+              <codeblock>&lt;topic id="programming-example"&gt;
+  &lt;title&gt;Programming example&lt;/title&gt;
+  &lt;prolog&gt;
+    &lt;searchtitle&gt;Example of basic programming in XSLT&lt;/searchtitle&gt;
+  &lt;/prolog&gt;
+  &lt;body&gt; 
+    &lt;!-- ... -->  
+  &lt;/body&gt;
+&lt;/topic&gt;</codeblock>
+            </fig>
+            <fig id="fig_fbt_gg2_xnb">
+              <title>Search title in a map</title>
+              <p>When <xmlelement>searchtitle</xmlelement> is used in maps, the element provides a
+                new search title for the topic when used in that specific context. For example, if
+                the following code sample is from a map that includes information about programming
+                in many languages, searches among that information set will be most useful when they
+                return "Example of programming in XSLT":</p>
+              <codeblock>&lt;topicref href="programming-example.dita">
+  &lt;topicmeta>
+    &lt;navtitle>Programming example&lt;/navtitle>
+    &lt;searchtitle>Example of programming in XSLT&lt;/searchtitle>
+  &lt;/topicmeta>
+&lt;/topicref></codeblock>
+            </fig>
+          </example>
+        </refbody>
+      </reference>
+      <reference id="subtitle" xml:lang="en-us">
+        <title><xmlelement>subtitle</xmlelement></title>
+        <shortdesc>A subtitle is an subordinate title for a resource to be used to augment the
+          information about the resource in certain display contexts.</shortdesc>
+        <prolog>
+          <metadata>
+            <keywords>
+              <indexterm>processing
+                  expectations<indexterm><xmlelement>subtitle</xmlelement></indexterm></indexterm>
+            </keywords>
+          </metadata>
+        </prolog>
+        <refbody>
+          <section id="section_fpd_43h_rnb">
+            <title>Usage information</title>
+            <p>Subtitles specify a subordinate title to be displayed alongside the title in certain
+              display contexts.</p>
+          </section>
+          <section id="section_jhh_njh_rnb">
+            <title>Processing expectations</title>
+            <p>The <xmlelement>subtitle</xmlelement> element is a specialization of
+                <xmlelement>titlealt</xmlelement> with the <xmlatt>title-role</xmlatt> set to
+                <codeph>linking</codeph>. Processing is dictated by the rules for
+                <xmlelement>titlealt</xmlelement>.</p>
+          </section>
+          <section id="specialization-hierachy">
+            <title>Specialization hierarchy</title>
+            <p>The <xmlelement>subtitle</xmlelement> element is specialized from
+                <xmlelement>titlealt</xmlelement>. It is defined in the alternativeTitle-domain
+              module.</p>
+          </section>
+          <section id="attributes">
+            <title>Attributes</title>
+            <p>The following attributes are available on this element: <xref
+                keyref="attributes-universal"/>, <xref keyref="attributes-universal/class"
+                  ><xmlatt>class</xmlatt></xref>, <xref keyref="attributes-universal/outputclass"
+                  ><xmlatt>outputclass</xmlatt></xref>, and the <xmlatt>title-role</xmlatt>
+              attribute set to <codeph>subtitle</codeph>.</p>
+          </section>
+          <example id="example" otherprops="examples">
+            <title>Examples</title>
+            <p>This section contains examples of how the <xmlelement>subtitle</xmlelement> element
+              can be used.</p>
+            <fig id="figure-3">
+              <title>Subtitle within a map</title>
+              <p>The following code sample shows how a map may carry a subtitle for the
+                publication.</p>
+              <codeblock>&lt;map>
+  &lt;title>Map title&lt;/title>
+  &lt;topicmeta>
+    <b>&lt;subtitle>Sub title&lt;/subtitle></b>
+  &lt;/topicmeta>
+&lt;/map></codeblock>
+            </fig>
+            <fig id="fig_ofj_dkh_rnb">
+              <title>Subtitle within a topic</title>
+              <p>The following code sample shows how a topic may carry a subtitle.</p>
+              <codeblock>&lt;topic id="topic">
+  &lt;title>Getting started&lt;/title>
+  &lt;prolog>
+    <b>&lt;subtitle>An introduction to the Acme Inc. processing system&lt;/subtitle></b>
+  &lt;/prolog>
+</codeblock>
+            </fig>
+          </example>
+        </refbody>
+      </reference>
+      <reference id="titlehint" xml:lang="en-us">
+        <title><xmlelement>titlehint</xmlelement></title>
+        <shortdesc>A title hint provides information to map authors about the title of the
+          referenced resource.</shortdesc>
+        <prolog>
+          <metadata>
+            <keywords>
+              <indexterm>processing
+                  expectations<indexterm><xmlelement>titlehint</xmlelement></indexterm></indexterm>
+            </keywords>
+          </metadata>
+        </prolog>
+        <refbody>
+          <section id="section_fpd_43h_rnb">
+            <title>Usage information</title>
+            <p>Title hints are intended to provide the title of referenced resources to map authors
+              when the title may not be immediately accessible. It is not rendered as part of the
+              publication.</p>
+          </section>
+          <section id="section_jhh_njh_rnb">
+            <title>Processing expectations</title>
+            <p>The <xmlelement>titlehint</xmlelement> element is a specialization of
+                <xmlelement>titlealt</xmlelement> with the <xmlatt>title-role</xmlatt> set to
+                <codeph>linking</codeph>. Processing is dictated by the rules for
+                <xmlelement>titlealt</xmlelement>.</p>
+          </section>
+          <section id="specialization-hierachy">
+            <title>Specialization hierarchy</title>
+            <p>The <xmlelement>titlehint</xmlelement> element is specialized from
+                <xmlelement>titlealt</xmlelement>. It is defined in the alternativeTitle-domain
+              module.</p>
+          </section>
+          <section id="attributes">
+            <title>Attributes</title>
+            <p>The following attributes are available on this element: <xref
+                keyref="attributes-universal"/>, <xref keyref="attributes-universal/class"
+                  ><xmlatt>class</xmlatt></xref>, <xref keyref="attributes-universal/outputclass"
+                  ><xmlatt>outputclass</xmlatt></xref>, and the <xmlatt>title-role</xmlatt>
+              attribute set to <codeph>hint</codeph>.</p>
+          </section>
+          <example id="example" otherprops="examples">
+            <title>Examples</title>
+            <p>This section contains examples of how the <xmlelement>titlehint</xmlelement> element
+              can be used.</p>
+            <fig id="figure-3">
+              <title>Referencing remote DITA resources</title>
+              <p>The following code sample shows how <xmlelement>titlehint</xmlelement> can be used
+                to show the title of a referenced topic to map authors in the context of a CMS with
+                opaque URIs.</p>
+              <codeblock>&lt;topicref href="x-id://AOE82KJAW1B0">
+  &lt;topicmeta>
+    <b>&lt;titlehint>Getting started&lt;/titlehint></b>
+  &lt;/topicmeta>
+&lt;/topicref></codeblock>
+            </fig>
+          </example>
+        </refbody>
+      </reference>
+    </reference>
+  </topic>
+</dita>
