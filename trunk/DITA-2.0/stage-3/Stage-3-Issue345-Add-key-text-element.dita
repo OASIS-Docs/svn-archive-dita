@@ -3,7 +3,9 @@
 <dita>
   <topic id="issue-29-stage-three">
     <title>Stage three: #345 New element for defining variable text</title>
-    <shortdesc conref="../stage-2/Stage-2-345-new-element-for-key-text.dita#Issue345/shortdesc"/>
+    <shortdesc>Add a new <xmlelement>keytext</xmlelement> element to the base and establish new
+      rules for determining effective text content for variable text that is defined using
+      keys</shortdesc>
     <body>
       <section>
         <title>Champion</title>
@@ -11,8 +13,69 @@
       </section>
       <section>
         <title>Tracking information: Stage 2</title>
-        <simpletable conref="../stage-2/Stage-2-345-new-element-for-key-text.dita#Issue345/stage-2">
-          <strow/>
+        <simpletable frame="all" relcolwidth="1.5* 1* 1.5*">
+          <sthead>
+            <stentry>Event</stentry>
+            <stentry>Date</stentry>
+            <stentry>Links</stentry>
+          </sthead>
+          <strow>
+            <stentry>Initial suggestion</stentry>
+            <stentry>03 December 2019</stentry>
+            <stentry><xref href="https://lists.oasis-open.org/archives/dita/201912/msg00029.html"
+                format="html" scope="external">Minutes, 03 December 2019</xref></stentry>
+          </strow>
+          <strow>
+            <stentry>Stage 1 proposal accepted</stentry>
+            <stentry>28 January 2020</stentry>
+            <stentry>
+              <sl>
+                <sli><xref href="https://lists.oasis-open.org/archives/dita/202001/msg00034.html"
+                    format="html" scope="external">Minutes, 28 January 2020</xref></sli>
+                <sli><xref href="https://github.com/oasis-tcs/dita/issues/345" format="html"
+                    scope="external">GitHub issue</xref></sli>
+              </sl>
+            </stentry>
+          </strow>
+          <strow>
+            <stentry>Stage 2 proposal submitted to TC for early feedback</stentry>
+            <stentry><xref href="https://lists.oasis-open.org/archives/dita/202010/msg00052.html"
+                format="html" scope="external">E-mail, 26 October 2020</xref></stentry>
+            <stentry><xref href="https://lists.oasis-open.org/archives/dita/202010/msg00066.html"
+                format="html" scope="external">Minutes, 27 October 2020</xref></stentry>
+          </strow>
+          <strow>
+            <stentry>Stage 2 proposal submitted to reviewers</stentry>
+            <stentry><xref href="https://lists.oasis-open.org/archives/dita/202010/msg00065.html"
+                format="html" scope="external">E-mail, 30 October 2020</xref></stentry>
+            <stentry>
+              <sl>
+                <sli>Robert Anderson, Oracle</sli>
+                <sli>Dawn Stevens, Comtech Services</sli>
+                <sli>Chris Nitchie, Individual member</sli>
+                <sli>Carsten Brennecke, SAP</sli>
+                <sli>Frank Wegmann, Software AG</sli>
+              </sl>
+            </stentry>
+          </strow>
+          <strow>
+            <stentry>Stage 2 proposal submitted to TC</stentry>
+            <stentry>10 November 2020</stentry>
+            <stentry><xref href="https://lists.oasis-open.org/archives/dita/202011/msg00028.html"
+                format="html" scope="external">Minutes, 10 November 2020</xref></stentry>
+          </strow>
+          <strow>
+            <stentry>Stage 2 proposal discussed by TC</stentry>
+            <stentry>17 November 2020</stentry>
+            <stentry><xref href="https://lists.oasis-open.org/archives/dita/202011/msg00043.html"
+                format="html" scope="external">Minutes, 17 November 2020</xref></stentry>
+          </strow>
+          <strow>
+            <stentry>Stage 2 proposal approved by TC</stentry>
+            <stentry>01 December 2020</stentry>
+            <stentry><xref href="https://lists.oasis-open.org/archives/dita/202012/msg00005.html"
+                format="html" scope="external">Minutes, 01 December 2020</xref></stentry>
+          </strow>
         </simpletable>
       </section>
       <section>
@@ -36,7 +99,7 @@
           </strow>
           <strow>
             <stentry>Stage 3 proposal submitted to TC</stentry>
-            <stentry/>
+            <stentry>08 December 2020</stentry>
             <stentry/>
           </strow>
           <strow>
@@ -73,7 +136,41 @@
       </section>
       <section>
         <title>Approved technical requirements</title>
-        <sectiondiv conref="../stage-2/Stage-2-345-new-element-for-key-text.dita#Issue345/solution"/>
+        <sectiondiv>
+          <p>The <xmlelement>keytext</xmlelement> element will be added to the base vocabulary. This
+            element will be an optional child of <xmlelement>topicmeta</xmlelement> in
+              <xmlelement>map</xmlelement>, occurring at most once.</p>
+          <p>The rules for determining effective text content, which in DITA 1.3 were defined in
+              <xref
+              href="http://docs.oasis-open.org/dita/dita/v1.3/errata01/os/complete/part3-all-inclusive/archSpec/base/processing-keyref-for-text.html"
+              format="html" scope="external"><cite>2.3.4.9 Processing key references to generate
+                text or link text</cite></xref>, will change to the following:</p>
+          <lq>
+            <p>Processors <b>MUST</b> resolve variable text that is defined using keys by using the
+              following sequence:</p>
+            <ol>
+              <!--<li>For the <xmlelement>abbreviated-form</xmlelement> element, follow the rules outlined in the most recent DITA specification that contains an <xmlelement>abbreviated-form</xmlelement> element reference topic.</li>-->
+              <li>Effective text content is taken from the <xmlelement>keytext</xmlelement>
+                element.</li>
+              <li>Effective text content is taken from the <xmlelement>titlealt</xmlelement> element
+                with <xmlatt>title-role</xmlatt> set to <keyword>linking</keyword>.</li>
+              <li>Effective text content is taken from the <xmlelement>titlealt</xmlelement> element
+                with <xmlatt>title-role</xmlatt> set to <keyword>navigation</keyword>.</li>
+              <li>Effective text content is taken from the <xmlelement>titlealt</xmlelement> element
+                with <xmlatt>title-role</xmlatt> set to a processor-recognized value.</li>
+              <li>Effective text content is taken from the title of the referenced document, if
+                available.</li>
+              <li>Effective text content is determined by the processor.</li>
+            </ol>
+          </lq>
+          <p>The DITA 1.3 rules for resolving the content of the
+              <xmlelement>abbreviated-form</xmlelement> will be moved to the "Rendering
+            expectations" section in the DITA 2.0 element reference topic for
+              <xmlelement>abbreviated-form</xmlelement>.</p>
+          <note>This proposal intersects with proposal #16, which establishes the creation of a new
+              <xmlelement>titlealt</xmlelement> element that carries the <xmlatt>title-role</xmlatt>
+            attribute.</note>
+        </sectiondiv>
       </section>
       <section>
         <title>Dependencies or interrelated proposals</title>
@@ -140,14 +237,15 @@
  
 <b>&lt;!--                    LONG NAME: Key text                             -->
 &lt;!ENTITY % keytext.content
-                       "((%cite; |
+                        "(#PCDATA |
+                          %cite; |
                           %data; |
                           %keyword; |
                           %ph; |
                           %q; |
                           %term; |
                           %text; |
-                          %tm;)*)"
+                          %tm;)*"
 >
 &lt;!ENTITY % keytext.attributes
               "%univ-atts;"
@@ -169,7 +267,7 @@
     &lt;a:documentation>ELEMENT TYPE NAME PATTERNS&lt;/a:documentation>
     ...
     <b>&lt;define name="keytext">
-      &lt;ref name="text.element"/>
+      &lt;ref name="keytext.element"/>
     &lt;/define></b>
     ...
     <b>&lt;div>
@@ -177,6 +275,7 @@
       &lt;define name="keytext.content">
         &lt;zeroOrMore>
           &lt;choice>
+            &lt;text/>
             &lt;ref name="cite"/>
             &lt;ref name="data"/>
             &lt;ref name="keyword"/>
@@ -287,9 +386,16 @@
         <p>The following element-reference topic will be added to the specification: <xref
             href="#keytext" format="dita"/></p>
         <p>In addition the following topics will be modified:</p>
-        <ul
-          conref="../stage-2/Stage-2-345-new-element-for-key-text.dita#Issue345/topics-to-be-modified">
-          <li/>
+        <ul>
+          <li>2.2.4.5 Reconciling topic and map metadata elements</li>
+          <li>2.3.4.9 Processing key references to generate text or link text</li>
+          <li>2.3.4.10.10 Example: Link modification or removal</li>
+          <li>2.3.4.10.2 Examples: Key definitions for variable text</li>
+          <li>2.3.4.10.3 Example: Scoped key definitions for variable text</li>
+          <li>3.1.1 Base DITA elements, A to Z</li>
+          <li>3.3.2.2 <xmlelement>keydef</xmlelement></li>
+          <li>3.10.5.2.1 <xmlelement>abbreviated-form</xmlelement></li>
+          <li>B.6 Element-by-element recommendations for translators</li>
         </ul>
         <p>The numeric references are to the version 1.3, errata 02 version of the DITA
           specification.</p>
@@ -313,36 +419,8 @@
         </fig>
         <fig>
           <title>2.3.4.10.2 Examples: Key definitions for variable text</title>
-          <ol>
-            <li>Modify the first paragraph of the topic:<p>In the following example, a
-                "product-name" key is defined. <line-through>The key definition contains a child
-                    <xmlelement>keyword</xmlelement> element nested within a
-                    <xmlelement>keydef</xmlelement>element.</line-through>
-                <u>The key definition contains a child <xmlelement>keytext</xmlelement> element
-                  nested within the <xmlelement>topicmeta</xmlelement>element.</u></p></li>
-            <li>Modify the first code
-              block:<codeblock>&lt;map&gt;
-  &lt;keydef keys="product-name"&gt;
-    &lt;topicmeta&gt;
-     <line-through>&lt;keywords&gt;
-       <b>&lt;keyword&gt;Thing-O-Matic&lt;/keyword&gt;</b>
-     &lt;/keywords&gt;</line-through>
-      <u>&lt;keytext>Thing-O-Matic&lt;/keytext></u>
-    &lt;/topicmeta&gt;
-  &lt;/keydef&gt;
-&lt;/map&gt;</codeblock></li>
-            <li>Modify the third code
-              block:<codeblock>&lt;map&gt;
-  &lt;keydef keys="product-name" href="thing-o-matic.dita"&gt;
-    &lt;topicmeta&gt;
-     <line-through>&lt;keywords&gt;
-       <b>&lt;keyword&gt;Thing-O-Matic&lt;/keyword&gt;</b>
-     &lt;/keywords&gt;</line-through>
-      <u>&lt;keytext>Thing-O-Matic&lt;/keytext></u>
-    &lt;/topicmeta&gt;
-  &lt;/keydef&gt;
-&lt;/map&gt;</codeblock></li>
-          </ol>
+          <p>See <xref href="#concept_g5x_y2z_lp" format="dita"/>. The topic does not show additions
+            and deletions.</p>
         </fig>
         <fig>
           <title>2.3.4.10.3 Example: Scoped key definitions for variable text</title>
@@ -360,8 +438,8 @@
             <li>Modify step one to clarify the procedure:<p><line-through>The authoring team
                   references the model information in the <filepath>changing-the-oil.dita</filepath>
                   topic by using the following mark-up:</line-through>
-                <u>The authoring team creates the new <filepath>changing-the-oil.dita</filepath>;
-                  the topic uses the following markup to reference the product
+                <u>The authoring team creates the new <filepath>changing-the-oil.dita</filepath>.
+                  The new topic uses the following markup to reference the product
               model:</u></p><codeblock>&lt;keyword keyref="model"/></codeblock></li>
             <li>In step 4, make the following
               replacements:<codeblock>&lt;map>
@@ -404,21 +482,31 @@
         </fig>
         <fig>
           <title>3.3.2.2 <xmlelement>keydef</xmlelement></title>
-          <p>In the example section, in the code block, replace <xmlelement>linktext</xmlelement>
-            with <xmlelement>keytext</xmlelement>.</p>
-          <note>This topic was revised extensively during rework for alignment with LwDITA. Be sure
-            to compare with the current topic in GitHub, not the 1.3 specification.</note>
+          <p>See <xref href="#keydef" format="dita"/>. The topic does not show additions and
+            deletions. (Note that this topic was revised extensively during the rework for alignment
+            with LwDITA, so do not compare it with the DITA 1.2 specification.)</p>
         </fig>
         <fig>
           <title>3.10.5.2.1 <xmlelement>abbreviated-form</xmlelement></title>
         </fig>
       </section>
-      <p>See <xref href="#abbreviated-form" format="dita"/>. Because the topic was extensively
-        edited, it does not show additions and deletions.</p>
+      <p>See <xref href="#abbreviated-form" format="dita"/>. This topic does not show additions and
+        deletions. (Confused why this is here? The <xmlelement>abbreviated-form</xmlelement>element
+        has rules for how variable text is rendered.)</p>
       <section>
         <title>Migration plans for backwards incompatibilities</title>
-        <sectiondiv
-          conref="../stage-2/Stage-2-345-new-element-for-key-text.dita#Issue345/migration-plan"/>
+        <sectiondiv>
+          <p>If implementations have defined variable text using the
+              <xmlelement>keyword</xmlelement> element, they will need to migrate to using
+              <xmlelement>keytext</xmlelement> or <xmlelement>linktext</xmlelement> (as
+            appropriate). This can be accomplished by the following mechanisms:</p>
+          <ul>
+            <li>Manual updates</li>
+            <li>(For very simple cases only) Global search-and-replace across DITA maps that include
+              key definitions</li>
+            <li>Scripting</li>
+          </ul>
+        </sectiondiv>
       </section>
     </body>
     <concept xml:lang="en-us" id="processing-key-references">
@@ -432,8 +520,9 @@
             <dt>Empty elements</dt>
             <dd>
               <p>Empty elements that specify a key reference might get their effective content from
-                the referenced key definitions. <term>Empty elements</term> are defined as elements
-                that meet the following criteria:</p>
+                the referenced key definitions. For the purpose of determining variable text,
+                  <term>empty elements</term> are defined as elements that meet the following
+                criteria:</p>
               <ul>
                 <li>Have no text content, including white space</li>
                 <li>Have no
@@ -486,6 +575,9 @@
                   <li>Effective text content is taken from the <xmlelement>titlealt</xmlelement>
                     element with <xmlatt>title-role</xmlatt> set to
                     <keyword>navigation</keyword>.</li>
+                  <li>Effective text content is taken from the <xmlelement>titlealt</xmlelement>
+                    element with <xmlatt>title-role</xmlatt> set to a processor-recognized
+                    value.</li>
                   <li>Effective text content is taken from the title of the referenced document, if
                     available.</li>
                   <li>Effective text content is determined by the processor.</li>
@@ -513,6 +605,125 @@
         <!--For posterity / easy reference, the text from DITA 1.2 that was expanded to most of the above: <p>When a key definition has a <xmlelement>topicmeta</xmlelement> subelement, elements that refer to that key and that are empty may get their effective content from the first matching subelement of the <xmlelement>topicmeta</xmlelement> subelement of the key-defining <xmlelement>topicref</xmlelement>. If no matching element is found, the contents of the <xmlelement>linktext</xmlelement> tag, if present, should be used. Elements within <xmlelement>linktext</xmlelement> that do not match the content model of the key reference directly or after generalization should be skipped. For <xmlelement>link</xmlelement> tags with a <xmlatt>keyref</xmlatt> attribute, the contents of the <xmlelement>shortdesc</xmlelement> tag in the key-defining element should provide the <xmlelement>desc</xmlelement> contents.</p>-->
       </conbody>
     </concept>
+    <concept xml:lang="en-us" id="concept_g5x_y2z_lp">
+      <title>Examples: Key definitions for variable text</title>
+      <shortdesc>Key definitions can store variable text, such as product names and slogans.
+        Depending on the key definition, the key reference also might represent a hyperlink to a
+        resource.</shortdesc>
+      <conbody>
+        <section>
+          <title>Variable text defined using keys</title>
+          <p>In the following example, the "product-name" key definition stores variable text. The
+            key definition contains a child <xmlelement>keytext</xmlelement> element nested within a
+              <xmlelement>topicmeta</xmlelement> element.</p>
+          <codeblock>&lt;map&gt;
+  &lt;keydef keys="product-name"&gt;
+    &lt;topicmeta&gt;
+     <b>&lt;keytext&gt;Thing-O-Matic&lt;/keytext></b>
+    &lt;/topicmeta&gt;
+  &lt;/keydef&gt;
+&lt;/map&gt;</codeblock>
+          <p>A topic can reference the variable text by using <xmlatt>keyref</xmlatt> on an inline
+            element such as <xmlelement>keyword</xmlelement>, <xmlelement>ph</xmlelement>, or
+              <xmlelement>text</xmlelement>, for example: </p>
+          <codeblock>&lt;keyword keyref="product-name"/&gt; is a product designed to ...</codeblock>
+          <p>When processed, the effective value of the <xmlelement>keyword</xmlelement> element is
+              <keyword>Thing-O-Matic</keyword>, and the effective sentence is "Thing-O-Matic is a
+            product designed to …".</p>
+        </section>
+        <section>
+          <title>Variable text defined using keys and a linked resource</title>
+          <p>In the following example, the key definition contains both a reference to a resource
+            and variable text.</p>
+          <codeblock>&lt;map&gt;
+  &lt;keydef keys="product-name" href="thing-o-matic.dita"&gt;
+    &lt;topicmeta&gt;
+     <b>&lt;keytext&gt;Thing-O-Matic&lt;/keytext></b>
+    &lt;/topicmeta&gt;
+  &lt;/keydef&gt;
+&lt;/map&gt;</codeblock>
+          <p>When the key reference from the first example is processed, the effective sentence is
+            "Thing-O-Matic is a product designed to …". The phrase "Thing-O-Matic" also is a link to
+            the <filepath>thing-o-matic.dita</filepath> topic. Note that the title of the
+              <filepath>thing-o-matic</filepath> topic is not used as link text, as the processing
+            rules specify that the content of the <xmlelement>keytext</xmlelement> element takes
+            precedence.</p>
+        </section>
+      </conbody>
+    </concept>
+    <reference id="keydef" xml:lang="en-us">
+      <title><xmlelement>keydef</xmlelement></title>
+      <shortdesc>A key definition provides a simple way to define a key without making the
+        definition itself a part of rendered content.</shortdesc>
+      <prolog>
+        <metadata>
+          <keywords>
+            <indexterm>convenience
+              elements<indexterm><xmlelement>keydef</xmlelement></indexterm></indexterm>
+            <indexterm>mapgroup
+              domain<indexterm><xmlelement>keydef</xmlelement></indexterm></indexterm>
+            <indexterm>keys<indexterm>definition<indexterm>examples</indexterm></indexterm></indexterm>
+            <indexterm>maps<indexterm>examples<indexterm>key
+              definition</indexterm></indexterm></indexterm>
+          </keywords>
+        </metadata>
+      </prolog>
+      <refbody>
+        <section id="usage-information">
+          <title>Usage information</title>
+          <div platform="dita">
+            <p>The <xmlelement>keydef</xmlelement> element is a convenience element. It is
+              equivalent to a <xmlelement>topicref</xmlelement> element with
+                <xmlatt>processing-role</xmlatt> set to <keyword>resource-only</keyword>. </p>
+            <p>Attributes defaulted on the <xmlelement>keydef</xmlelement> element ensure that key
+              definitions do not appear in tables of contents, do not add extra links, and are not
+              rendered as topics.</p>
+          </div>
+        </section>
+        <section id="specialization-hierarchy">
+          <title>Specialization hierarchy</title>
+          <p>The <xmlelement>keydef</xmlelement> element is specialized from
+              <xmlelement>topicref</xmlelement>. It is defined in the mapgroup-domain module.</p>
+        </section>
+        <section id="attributes">
+          <title>Attributes</title>
+          <p>&lt;Content removed, so as to generate proposal without generating errors re broken
+            attributes. This proposal DOES NOT makes changes to attributes.></p>
+        </section>
+        <example id="example" otherprops="examples">
+          <title>Example</title>
+          <p>The following code sample shows several different types of key definitions:</p>
+          <codeblock>&lt;map>
+  &lt;title>Possible keys for use in the DITA specification&lt;/title>
+  &lt;!-- Key definition #1-->
+  &lt;keydef keys="dita-tc" scope="external" format="html"
+          href="https://www.oasis-open.org/committees/tc_home.php?wg_abbrev=dita">
+    &lt;topicmeta>
+      &lt;linktext>DITA Technical Committee&lt;/linktext>
+    &lt;/topicmeta>
+  &lt;/keydef>
+  &lt;!-- Key definition #2-->
+  &lt;keydef keys="addressing" href="dita-addressing.dita"/>
+  &lt;!-- Key definition #3-->
+  &lt;keydef keys="dita-version">
+    &lt;topicmeta>
+      &lt;linktext>2.0&lt;/linktext>
+    &lt;/topicmeta>
+  &lt;/keydef>
+&lt;/map></codeblock>
+          <ol>
+            <li>The first <xmlelement>keydef</xmlelement> element defines a key that links to a Web
+              page. It contains link text; it also specifies the necessary <xmlatt>scope</xmlatt>
+              and <xmlatt>format</xmlatt> attributes, so that authors do not need to include them
+              when they reference this key.</li>
+            <li>The second <xmlelement>keydef</xmlelement> element defines a key for a local DITA
+              topic about addressing in DITA; that topic is available to resolve link text.</li>
+            <li>The third <xmlelement>keydef</xmlelement> element defines a text-only key that
+              specifies the current DITA version number.</li>
+          </ol>
+        </example>
+      </refbody>
+    </reference>
     <reference id="keytext">
       <title><xmlelement>keytext</xmlelement></title>
       <shortdesc>A <xmlelement>keytext</xmlelement> element specifies variable or link text; it also
@@ -538,7 +749,8 @@
         <section id="attributes">
           <title>Attributes</title>
           <p>The following attributes are available on this element: <xref
-              keyref="attributes-universal"/>.</p>
+              href="../../../../Git/dita/specification/langRef/attributes/universalAttributes.dita"
+            />.</p>
         </section>
         <example id="example" otherprops="examples">
           <title>Examples</title>
@@ -578,8 +790,9 @@
   &lt;/topicmeta>
 &lt;/keydef></codeblock>
             <p>The image can be referenced by <codeph>&lt;image keyref="company-logo"/></codeph>.
-              When rendered to mediums that support alternate text, the alternate text is displayed
-              for screen readers and other types of assistive technology.</p>
+              When rendered to mediums that support alternate text, the effective alternative text
+              for the image is "Blue Acorn," as though a literal <xmlelement>alt</xmlelement>element
+              had been a child of the <xmlelement>image</xmlelement></p>
           </fig>
           <fig>
             <title>Variable text that is conditionally processed</title>
@@ -596,8 +809,24 @@
   &lt;/topicmeta>
 &lt;/keydef></codeblock>
           </fig>
-          <fig
-            conref="../stage-2/Stage-2-345-new-element-for-key-text.dita#Issue345/example-processing-logic"/>
+          <fig>
+            <title>Processing logic</title>
+            <p>The following sample shows a key definition that includes several elements within the
+                <xmlelement>topicmeta</xmlelement> element:</p>
+            <codeblock>&lt;keydef href="http://www.example.com" keys="company-name">
+  &lt;topicmeta>
+    &lt;keytext>Acme Tools&lt;/keytext>
+    &lt;navtitle>Acme Tools web site&lt;/navtitle>
+    &lt;linktext>Acme Tools Web Portal&lt;/linktext>
+  &lt;/topicmeta>
+&lt;/keydef></codeblock>
+            <p>Once processed, the effective text content of both <codeph>&lt;ph
+                keyref="company-name"/></codeph> and <codeph>&lt;xref
+                keyref="company-name"/></codeph> is <keyword>Acme Tools</keyword>.</p>
+            <p>To set distinct text values for both the company name and the link text that is
+              associated with the company Web site, best practices call for using two different key
+              definitions.</p>
+          </fig>
         </example>
       </refbody>
     </reference>
@@ -628,10 +857,11 @@
           <p>The <xmlelement>abbreviated-form</xmlelement> element is designed to reference a
               <xmlelement>glossentry</xmlelement> topic that contains both a term and an abbreviated
             form of that term. The topic also might provide a surface form that differs from the
-            original term. The full term or surface form is rendered in introductory contexts where
-            the term might be unfamiliar to a reader. In other contexts, a processor substitutes the
-            abbreviated form of the term. Note that the definition of an introductory context will
-            differ for every deliverable format.</p>
+            base term. The full term or surface form is rendered in introductory contexts where the
+            term might be unfamiliar to a reader. In other contexts, a processor substitutes the
+            abbreviated form of the term. Note that the definition of introductory context is
+            necessarily dependent on delivery format details, processor behavior, and editorial
+            policy.</p>
           <!--<p>For instance, a process composing a book deliverable might emit the surface form of a term on the first reference to the <xmlelement>glossentry</xmlelement> topic within the book or for every reference within a copyright or a warranty-related warning. A process generating an online page might emit the surface form as a hover tooltip on every instance of the term.</p>-->
           <p>The following rules determine how processors render an
               <xmlelement>abbreviated-form</xmlelement> element that references a
@@ -666,7 +896,9 @@
         <section id="attributes">
           <title>Attributes</title>
           <p>The following attributes are available on this element: <xref
-              keyref="attributes-universal"/> and <xref keyref="attributes-keyref"
+              href="../../../../Git/dita/specification/langRef/attributes/universalAttributes.dita"
+            /> and <xref
+              href="../../../../Git/dita/specification/langRef/attributes/thekeyrefattribute.dita"
                 ><xmlatt>keyref</xmlatt></xref>.</p>
         </section>
         <example id="example" otherprops="examples">
