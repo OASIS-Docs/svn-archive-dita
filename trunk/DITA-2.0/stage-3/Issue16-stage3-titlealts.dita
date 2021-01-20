@@ -50,8 +50,8 @@
           </strow>
           <strow>
             <stentry>Stage 3 proposal submitted to reviewers</stentry>
-            <stentry>December 6, 2020</stentry>
-            <stentry>Robert Anderson, Kris Eberlein, Frank Wegman</stentry>
+            <stentry>December 6, 2020, January 16 2021</stentry>
+            <stentry>Robert Anderson, Kris Eberlein, Frank Wegmann</stentry>
           </strow>
           <strow>
             <stentry>Stage 3 proposal (this document) submitted to TC</stentry>
@@ -92,7 +92,7 @@
         <fig id="fig_p4d_thk_nnb">
           <title>commonElementsMod.rng</title>
           <ul id="ul_jn5_5hk_nnb">
-            <li>Remove <xmlelement>navtitile</xmlelement> and
+            <li>Remove <xmlelement>navtitle</xmlelement> and
               <xmlelement>searchtitle</xmlelement></li>
             <li>Remove <xmlelement>linktext</xmlelement> (to be moved to
                 <filepath>topicMod.rng</filepath>)</li>
@@ -335,7 +335,7 @@
         &lt;define name="linktext.element">
           &lt;element name="linktext" dita:longName="linktext">
             &lt;a:documentation>The &amp;lt;linktext> element provides the literal label or line of text for a link. In most cases, the text of a link can be resolved during processing by cross reference
-              with the target resource. Use the &amp;lt;linktext> element only when the target cannot be reached, such as when it is a peer or external link, or the target is local but not in DITA format.
+              with the target resource. Use the &amp;lt;linktext> element only when the target cannot be reached, such as when it is a peer or external link, or the target is local, but not in DITA format.
               When used inside a topic, it will be used as the text for the specified link; when used within a map, it will be used as the text for generated links that point to the specified topic.
               Category: Related Links elements&lt;/a:documentation>
             &lt;ref name="linktext.attlist"/>
@@ -441,8 +441,8 @@
           <ul id="ul_lys_t4k_nnb">
             <li>Remove <xmlelement>navtitle</xmlelement> and add <xmlelement>titlealt</xmlelement>
               to <xmlelement>subjectHeadMeta</xmlelement></li>
-            <li>
-              <codeblock>      &lt;define name="subjectHeadMeta.content">
+          </ul>
+          <codeblock>      &lt;define name="subjectHeadMeta.content">
         <line-through>&lt;optional>
           &lt;ref name="navtitle"/>
         &lt;/optional></line-through>
@@ -454,8 +454,6 @@
         &lt;/optional>
       &lt;/define>
 </codeblock>
-            </li>
-          </ul>
         </fig>
         <fig id="fig_d2x_y4k_nnb">
           <title>subjectScheme.rng</title>
@@ -643,7 +641,7 @@
             &lt;/define>
             &lt;define name="linktitle.element">
                 &lt;element name="linktitle" dita:longName="Link Title">
-                    &lt;a:documentation>Spedifies the title to use when populating empty links or
+                    &lt;a:documentation>Specifies the title to use when populating empty links or
                         cross-references to this topic. May also be used as a fallback for certain
                         other alternative titles. Category: Topic elements&lt;/a:documentation>
                     &lt;ref name="linktitle.attlist"/>
@@ -766,8 +764,8 @@
           added to <filepath>base-elements-a-to-z.dita</filepath>; that change is not explicitly
           written here.</note>
         <note>The language reference topics for <xmlelement>navtitle</xmlelement> and
-            <xmlelement>searchtitle</xmlelement> are effectively being rewritten, so will appear in
-          the 'New Topics' section.</note>
+            <xmlelement>searchtitle</xmlelement> are effectively being rewritten, so they will
+          appear in the 'New Topics' section.</note>
         <fig id="fig_hwc_syd_xnb">
           <title>Defining controlled values for attributes
               (<filepath>controlled-values-for-attributes.dita</filepath>)</title>
@@ -847,11 +845,19 @@
               <stentry>DITA 2.0</stentry>
             </sthead>
             <strow>
-              <stentry>Elements that can apply only to the specific
-                  <xmlelement>topicref</xmlelement> element, such as
+              <stentry>This column indicates whether the specified metadata value cascades to nested
+                  <xmlelement>topicref</xmlelement> elements. For example, when an
+                  <xmlelement>audience</xmlelement> element is set to "user" at the map level, all
+                child <xmlelement>topicref</xmlelement> elements implicitly have an
+                  <xmlelement>audience</xmlelement> element set to "user" also. Elements that can
+                apply only to the specific <xmlelement>topicref</xmlelement> element, such as
                   <xmlelement>linktext</xmlelement>, do not cascade.</stentry>
-              <stentry>Elements that can apply only to the specific
-                  <xmlelement>topicref</xmlelement> element, such as
+              <stentry>This column indicates whether the specified metadata value cascades to nested
+                  <xmlelement>topicref</xmlelement> elements. For example, when an
+                  <xmlelement>audience</xmlelement> element is set to "user" at the map level, all
+                child <xmlelement>topicref</xmlelement> elements implicitly have an
+                  <xmlelement>audience</xmlelement> element set to "user" also. Elements that can
+                apply only to the specific <xmlelement>topicref</xmlelement> element, such as
                   <xmlelement>titlealt</xmlelement>, do not cascade.</stentry>
             </strow>
           </simpletable>
@@ -1070,26 +1076,41 @@
               <stentry>DITA 2.0</stentry>
             </sthead>
             <strow>
-              <stentry><ul>          <li>If the <xmlelement>relcolspec</xmlelement> element contains a
-                <xmlelement>topicref</xmlelement> element that references a DITA resource and the
-                <xmlatt>locktitle</xmlatt> attribute is set to "yes," the value of the
-                <xmlelement>topicref</xmlelement> element's navigation title is used for the
-                label.</li>
-                <li>If the <xmlelement>relcolspec</xmlelement> element contains a
-                  <xmlelement>topicref</xmlelement> element that references a DITA resource and the
-                  <xmlatt>locktitle</xmlatt> attribute is missing or set to "no," the label is derived
-                  from the <xmlelement>navtitle</xmlelement> or <xmlelement>title</xmlelement> element
-                  specified within the topic.</li>
-              </ul></stentry>
-              <stentry><ul>          <li>If the <xmlelement>relcolspec</xmlelement> element contains a
-                <xmlelement>topicref</xmlelement> element that references a DITA resource, the value
-                of the <xmlelement>topicref</xmlelement> element's navigation title is used for the
-                label.</li>
-                <li>If the <xmlelement>relcolspec</xmlelement> element contains a
-                  <xmlelement>topicref</xmlelement> element that references a DITA resource and contains
-                  no navigation title, the label is derived from the navigation title or, lacking that,
-                  the title the topic.</li>
-              </ul></stentry>
+              <stentry>
+                <ul id="ul_u1n_wnw_1bb">
+                  <li>If the <xmlelement>relcolspec</xmlelement> element contains a
+                      <xmlelement>topicref</xmlelement> element that references a non-DITA resource,
+                    the value of the <xmlelement>topicref</xmlelement> element's navigation title is
+                    used for the label.</li>
+                  <li>If the <xmlelement>relcolspec</xmlelement> element contains a
+                      <xmlelement>topicref</xmlelement> element that references a DITA resource and
+                    the <xmlatt>locktitle</xmlatt> attribute is set to "yes," the value of the
+                      <xmlelement>topicref</xmlelement> element's navigation title is used for the
+                    label.</li>
+                  <li>If the <xmlelement>relcolspec</xmlelement> element contains a
+                      <xmlelement>topicref</xmlelement> element that references a DITA resource and
+                    the <xmlatt>locktitle</xmlatt> attribute is missing or set to "no," the label is
+                    derived from the <xmlelement>navtitle</xmlelement> or
+                      <xmlelement>title</xmlelement> element specified within the topic.</li>
+                  <li>If no title is specified and no <xmlelement>topicref</xmlelement> is present
+                    in the <xmlelement>relcolspec</xmlelement>, a rendering tool might choose to
+                    generate a title for the links generated from that column.</li>
+                </ul>
+              </stentry>
+              <stentry>
+                <ul>
+                  <li>If the <xmlelement>relcolspec</xmlelement> element contains a
+                      <xmlelement>topicref</xmlelement> element that specifies a navigation title,
+                    that navigation title is used for the label.</li>
+                  <li>If the <xmlelement>relcolspec</xmlelement> element contains a
+                      <xmlelement>topicref</xmlelement> element that does not specify a navigation
+                    title but does reference a DITA topic, the label is derived from the navigation
+                    title of the referenced topic or, lacking that, the title of the topic.</li>
+                  <li>If no title is specified and no <xmlelement>topicref</xmlelement> is present
+                    in the <xmlelement>relcolspec</xmlelement>, a rendering tool might choose to
+                    generate a title for the links generated from that column.</li>
+                </ul>
+              </stentry>
             </strow>
             <strow>
               <stentry>      <p>The following section shows how relationship table columns can reference topics and specify
@@ -1312,30 +1333,6 @@
             </strow>
           </simpletable>
         </fig>
-        <fig id="fig_ith_zc2_xnb">
-          <title><ph><xmlelement>topichead</xmlelement></ph>
-            (<filepath>topichead.dita</filepath>)</title>
-          <simpletable frame="all" relcolwidth="1* 1*" id="simpletable_jth_zc2_xnb">
-            <sthead>
-              <stentry>DITA 1.3</stentry>
-              <stentry>DITA 2.0</stentry>
-            </sthead>
-            <strow>
-              <stentry>
-                <p>The content of the <xmlelement>navtitle</xmlelement> element appears as a heading
-                  when the map is rendered as a table of content. In print contexts, it also appears
-                  as a heading in the rendered content.</p>
-              </stentry>
-              <stentry>
-                <p>The content of the <xmlelement>titlealt</xmlelement> element with a
-                    <xmlatt>title-role</xmlatt> of <xmlatt>navigation</xmlatt>, such as
-                    <xmlelement>navtitle</xmlelement>, appears as a heading when the map is rendered
-                  as a table of content. In print contexts, it also appears as a heading in the
-                  rendered content.</p>
-              </stentry>
-            </strow>
-          </simpletable>
-        </fig>
         <fig id="fig_fqb_hd2_xnb">
           <title><ph>Element-by-element recommendations for translators</ph>
               (<filepath>elementsMerged.dita</filepath>)</title>
@@ -1421,10 +1418,11 @@
         <title>Migration plans for backwards incompatibilities</title>
         <p>For <xmlelement>navtitle</xmlelement> elements in maps:</p>
         <ul id="ul_qcf_mzg_kfb">
-          <li>Existing maps containing <xmlelement>navititle</xmlelement> with
-              <codeph>locktitle="yes"</codeph> remain unchanged except for the removal of
+          <li>Existing maps containing <xmlelement>navtitle</xmlelement> with
+              <codeph>locktitle="yes"</codeph> specified on the containing
+              <xmlelement>topicref</xmlelement> remain unchanged except for the removal of
               <xmlatt>locktitle</xmlatt>.</li>
-          <li>Other occurrences of <xmlelement>navititle</xmlelement> in maps should be converted to
+          <li>Other occurrences of <xmlelement>navtitle</xmlelement> in maps should be converted to
               <xmlelement>titlehint</xmlelement> or be given an explicit <xmlatt>title-role</xmlatt>
             attribute specifying a role appropriate to the particular case.</li>
         </ul>
@@ -1435,8 +1433,13 @@
         <p>Processors will need to tweak <xmlelement>navtitle</xmlelement> handling as well as
           implementing generic <xmlelement>titlealt</xmlelement> handling and merging.</p>
         <p>Existing map specializations may choose to modify their content model for alternate
-          titles to take advantage of this feature, but existing approaches will also continue to
-          work (and be a burden on processors).</p>
+          titles to take advantage of this feature, but existing approaches, such as
+            <xmlelement>ph</xmlelement> specializations within <xmlelement>title</xmlelement> to
+          denote alternate titles, will also continue to work in cases where styling is expecting
+          such structures. Such approaches are not recommended due to the added burden of
+          identifying a resource's "real" title should be as simple as reading the contents of the
+            <xmlelement>title</xmlelement> element, and that is complicated when the title and its
+          alternates are all contained there.</p>
       </section>
     </body>
     <reference id="titlealt">
@@ -1469,7 +1472,7 @@
             alternate title is not meaningful in the context of a
               <xmlelement>topicgroup</xmlelement> element's <xmlelement>topicmeta</xmlelement>,
             since the element is not part of a publication's navigational structure. Such alternate
-            titles <term outputclass="RFC-2119">SHOULD</term> be ignored by processors.</p>
+            titles should be ignored by processors.</p>
         </section>
         <section id="section_awx_mvk_nnb">
           <title>Processing expectations</title>
@@ -1478,11 +1481,12 @@
           <dl>
             <dlentry>
               <dt><codeph>linking</codeph></dt>
-              <dd>The title for use in generated <xmlelement>link</xmlelement> elements, or in such
-                elements with no manually authored <xmlelement>linktext</xmlelement>. In addition,
-                this is the fallback alternative title for <codeph>navigation</codeph> and
-                  <codeph>search</codeph> roles. Other, non-standardized title roles meant for use
-                in link generation should also use this as a fallback.</dd>
+              <dd>The title for use in references to the resources generated from DITA map
+                structures, such as hierarchical parent/child/sibling links and links generated from
+                relationship tables. In addition, this is the fallback alternative title for
+                  <codeph>navigation</codeph> and <codeph>search</codeph> roles. Other,
+                non-standardized title roles meant for use in link generation should also use this
+                as a fallback.</dd>
             </dlentry>
             <dlentry>
               <dt><codeph>navigation</codeph></dt>
@@ -1558,7 +1562,7 @@
               title.</p>
             <codeblock>&lt;titlealt title-role="navigation search">Short title&lt;/titlealt></codeblock>
           </fig>
-          <fig id="fig_n2k_yf2_xnb">
+          <fig id="fig_hyw_pwq_34b">
             <title>Example: Multiple Titles and their Uses</title>
             <p>The following topicref contains a number of alternative titles.</p>
             <codeblock>&lt;topicref keys="about" href="about.dita">
@@ -1657,12 +1661,14 @@
                 of <codeph>linking</codeph>, and normally maps take precedence, a
                   <codeph>linking</codeph> alternative title is only used for navigation when there
                 is no <codeph>navigation</codeph> alternative title available. In this case, the one
-                from the topic is present, and so is used. To override the topic's navigation title
-                in this case, the topic reference would have to explicitly provide a
-                  <codeph>navigation</codeph> alternative title.</li>
+                from the topic is present, and is therefore used. To override the topic's navigation
+                title in this case, the topic reference would have to explicitly provide a
+                  <codeph>navigation</codeph> alternative title. The <codeph>linking</codeph> title
+                in the map still applies as the resource's linking title, just not its navigation
+                title.</li>
             </ol>
           </fig>
-          <fig id="fig_o2k_yf2_xnb">
+          <fig id="fig_iyw_pwq_34b">
             <title>Example: Reconciling Map and Topic Alternative Titles</title>
             <p>A <xmlelement>topicref</xmlelement> contains the following titles:</p>
             <codeblock>&lt;topicref href="topic.dita">
@@ -1688,10 +1694,10 @@
               overridden by the map, and so should be preserved.</p>
             <p>The equivalent merged alternative titles, with duplicates removed, would look as
               follows.</p>
-            <codeblock>&lt;titlealt title-role="subtitle">Doing Stuff&lt;/titlealt>
-&lt;titlealt title-role="flipbookTitle">Stuff&lt;/titlealt>
-&lt;titlealt title-role="breadcrumbTitle">Doin' Stuff&lt;/titlealt>
-&lt;titlealt title-role="longTitle">That thing you do when there's stuff that needs doing.&lt;/titlealt></codeblock>
+            <codeblock>&lt;titlealt title-role="breadcrumbTitle">Doin' Stuff&lt;/titlealt>
+&lt;titlealt title-role="longTitle">That thing you do when there's stuff that needs doing.&lt;/titlealt>
+&lt;titlealt title-role="subtitle">Doing Stuff&lt;/titlealt>
+&lt;titlealt title-role="flipbookTitle">Stuff&lt;/titlealt></codeblock>
           </fig>
           <fig id="fig_p2k_yf2_xnb">
             <title>Example: Conrefs and Title Roles</title>
@@ -1699,16 +1705,15 @@
             <codeblock>&lt;titlealt title-role="linking" conref="titles.dita#someAltTitle"></codeblock>
             <p>In this case, the roles for the resolved element will be <codeph>linking</codeph>;
               any other roles specified on the referenced element will be lost.</p>
-            <codeblock>&lt;titlealt title-role="-dita-use-conref-target" conref="titles.dita#someAltTitle"></codeblock>
+            <codeblock>&lt;titlealt title-role="search -dita-use-conref-target" conref="titles.dita#someAltTitle"></codeblock>
             <p>In this case, the roles for the resolved element will be whatever is specified on the
               referenced element.</p>
-            <p>Other tokens will have no effect when <codeph>-dita-use-conref-target</codeph> is
-              present.</p>
-            <codeblock>&lt;titlealt title-role="search -dita-use-conref-target" conref="titles.dita#someAltTitle"></codeblock>
-            <p>In this case, the resolved element's title roles will be those from the referenced
-              element, and <codeph>search</codeph> is ignored.</p>
+            <note>The <codeph>search</codeph> token has no effect, and will be ignored. The presence
+              of <codeph>-dita-use-conref-target</codeph> in <xmlatt>title-role</xmlatt> overrides
+              all other tokens. The roles on the referencing and referenced elements are not merged;
+              only those from the referenced element apply.</note>
           </fig>
-          <fig id="fig_q2k_yf2_xnb">
+          <fig id="fig_jyw_pwq_34b">
             <title>Keyrefs and alternative titles</title>
             <p>Consider the following two topic references:</p>
             <codeblock>&lt;topicref keys="a">
@@ -1748,7 +1753,8 @@
       <reference id="linktext" xml:lang="en-us">
         <title><xmlelement>linktitle</xmlelement></title>
         <shortdesc>A link title is an alternative title for a resource to be used with references to
-          the resource that do not otherwise specify text for display.</shortdesc>
+          the resource generated from relationships defined in map structures, such as relationship
+          tables and parent-to-child links.</shortdesc>
         <prolog>
           <metadata>
             <keywords>
@@ -1761,21 +1767,16 @@
           <section id="section_fpd_43h_rnb">
             <title>Usage information</title>
             <p>Link titles are alternative titles for use in cases where a hyperlink or
-              cross-reference to a resource has no text explicitly authored. This includes, but is
-              not limited to, the following cases.</p>
+              cross-reference to a resource is generated based on relationships described by a DITA
+              map. This includes, but is not limited to, the following cases:</p>
             <ul id="ul_j53_z3h_rnb">
-              <li>Empty <xmlelement>xref</xmlelement> elements.</li>
-              <li>Manually-authored <xmlelement>link</xmlelement> elements that do not specify a
-                  <xmlelement>linktext</xmlelement> element.</li>
-              <li>Generated <xmlelement>link</xmlelement> elements based on a map structure or
-                relationship table.</li>
-              <li>Navigation link when no <xmlelement>titlealt</xmlelement> with a
-                  <xmlatt>title-role</xmlatt> of <codeph>navigation</codeph> is present, such as
-                  <xmlelement>navtitle</xmlelement>.</li>
-              <li>Search result links when no <xmlelement>titlealt</xmlelement> with a
-                  <xmlatt>title-role</xmlatt> of <codeph>search</codeph> is present, such as
-                  <xmlelement>searchtitle</xmlelement>.</li>
+              <li>Links from a topic to its child topics in the map hierarchy.</li>
+              <li>Links from a topic to its parent topic in the map hierarchy.</li>
+              <li>Links between sibling topics when the parent <xmlelement>topicref</xmlelement>
+                element's <xmlatt>collection-type</xmlatt> is <codeph>sequence</codeph> or
+                  <codeph>family</codeph>.</li>
             </ul>
+            <p>Processors may use this title for other custom linking scenarios.</p>
           </section>
           <section id="section_jhh_njh_rnb">
             <title>Processing expectations</title>
@@ -1816,8 +1817,10 @@
             <fig id="fig_ofj_dkh_rnb">
               <title>Link title within a topic</title>
               <p>The following code sample shows how a <xmlelement>linktitle</xmlelement> element
-                can be used within a topic's prolog to provide default text for use in
-                cross-references, rather than using the topic's title.</p>
+                can be used within a topic's prolog to provide text for generated links to this
+                topic. Note that this <xmlelement>linktitle</xmlelement> may be overridden by any
+                  <xmlelement>topicref</xmlelement> element that references this topic via its
+                  <xmlelement>topicmeta</xmlelement>.</p>
               <codeblock>&lt;topic id="topic">
   &lt;title>Circuitry in the C-283 Drive Train&lt;/title>
   &lt;prolog>
@@ -2055,7 +2058,7 @@
             <title>Processing expectations</title>
             <p>The <xmlelement>titlehint</xmlelement> element is a specialization of
                 <xmlelement>titlealt</xmlelement> with the <xmlatt>title-role</xmlatt> set to
-                <codeph>linking</codeph>. Processing is dictated by the rules for
+                <codeph>hint</codeph>. Processing is dictated by the rules for
                 <xmlelement>titlealt</xmlelement>.</p>
           </section>
           <section id="specialization-hierachy">
