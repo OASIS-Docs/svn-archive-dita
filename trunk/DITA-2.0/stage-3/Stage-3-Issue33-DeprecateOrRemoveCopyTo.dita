@@ -1,0 +1,2441 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE dita PUBLIC "-//OASIS//DTD DITA Composite//EN" "ditabase.dtd">
+<dita>
+  <topic id="topic_aqh_5zt_3h">
+    <title>Stage 3 proposal: Feature #33</title>
+    <shortdesc>Remove the <xmlatt>copy-to</xmlatt> attribute, replace with enhancements to the
+        <xmlelement>resourceid</xmlelement> element.</shortdesc>
+    <body>
+      <section>
+        <title>Champion</title>
+        <p>Eliot Kimber</p>
+      </section>
+      <section>
+        <title>Tracking information</title>
+        <simpletable frame="all" relcolwidth="1.0* 1.0* 1.0*">
+          <sthead>
+            <stentry>Event</stentry>
+            <stentry>Date</stentry>
+            <stentry>Links</stentry>
+          </sthead>
+          <strow>
+            <stentry>Stage 1 proposal accepted</stentry>
+            <stentry>30 May 2017</stentry>
+            <stentry><xref href="https://lists.oasis-open.org/archives/dita/201706/msg00013.html"
+                format="html" scope="external"/></stentry>
+          </strow>
+          <strow>
+            <stentry>Stage 2 proposal submitted</stentry>
+            <stentry>13 Dec 2020</stentry>
+            <stentry>PDF: <xref
+                href="https://www.oasis-open.org/apps/org/workgroup/dita/download.php/68220/Issue33-DeprecateOrRemoveCopyTo.pdf"
+                format="pdf" scope="external"/></stentry>
+          </strow>
+          <strow>
+            <stentry>Stage 2 proposal discussed</stentry>
+            <stentry>15 Dec 2020</stentry>
+            <stentry><xref href="https://lists.oasis-open.org/archives/dita/202012/msg00028.html"
+                format="html" scope="external"/></stentry>
+          </strow>
+          <strow>
+            <stentry>Stage 2 proposal approved</stentry>
+            <stentry>2 Feb 2021</stentry>
+            <stentry><xref href="https://lists.oasis-open.org/archives/dita/202102/msg00010.html"
+                format="html" scope="external"/></stentry>
+          </strow>
+          <strow>
+            <stentry>Stage 3 proposal submitted to reviewers</stentry>
+            <stentry>15 March 2021</stentry>
+            <stentry>Robert Anderson, Chris Nitchie, Eric Sirois</stentry>
+          </strow>
+          <strow>
+            <stentry>Stage 3 proposal (this document) submitted to TC</stentry>
+            <stentry>3 May 2021</stentry>
+            <stentry/>
+          </strow>
+        </simpletable>
+      </section>
+      <section>
+        <title>Approved technical requirements</title>
+        <p>The removal of the <xmlatt>copy-to</xmlatt> attribute involves the following changes to
+          the DITA markup design:<ul id="ul_usq_mc1_3pb">
+            <li>Remove <xmlatt>copy-to</xmlatt> from all elements</li>
+            <li>Add the new <xmlatt>appid-role</xmlatt> attribute to
+                <xmlelement>resourceid</xmlelement></li>
+            <li>Define the <xmlatt>appid-role</xmlatt> token
+              <keyword>deliverable-anchor</keyword></li>
+          </ul></p>
+      </section>
+      <section>
+        <title>Dependencies or interrelated proposals</title>
+        <p>No direct dependent or interrelated proposals.</p>
+      </section>
+      <section>
+        <title>Modified grammar files</title>
+        <p>
+          <simpletable frame="all" relcolwidth="1* 1*" id="simpletable_p53_nqp_54b">
+            <sthead>
+              <stentry><filepath>mapGroupDomain.rng</filepath> (before)</stentry>
+              <stentry><filepath>mapGroupDomain.rng</filepath> (after)</stentry>
+            </sthead>
+            <strow>
+              <stentry>
+                <codeblock>...
+&lt;define name="topichead.attributes">
+        &lt;optional>
+          &lt;attribute name="navtitle"/>
+        &lt;/optional>
+        &lt;optional>
+          &lt;attribute name="outputclass"/>
+        &lt;/optional>
+        &lt;optional>
+          &lt;attribute name="keys"/>
+        &lt;/optional>
+        &lt;optional>
+          &lt;attribute name="copy-to"/>
+        &lt;/optional>
+        &lt;ref name="topicref-atts"/>
+        &lt;ref name="univ-atts"/>
+      &lt;/define>
+...</codeblock>
+              </stentry>
+              <stentry>
+                <codeblock>...
+&lt;define name="topichead.attributes">
+        &lt;optional>
+          &lt;attribute name="navtitle"/>
+        &lt;/optional>
+        &lt;optional>
+          &lt;attribute name="outputclass"/>
+        &lt;/optional>
+        &lt;optional>
+          &lt;attribute name="keys"/>
+        &lt;/optional>
+        <line-through>&lt;optional>
+          &lt;attribute name="copy-to"/>
+        &lt;/optional></line-through>
+        &lt;ref name="topicref-atts"/>
+        &lt;ref name="univ-atts"/>
+      &lt;/define>
+...</codeblock>
+              </stentry>
+            </strow>
+            <strow>
+              <stentry>
+                <codeblock>...
+      &lt;define name="anchorref.attributes">
+        &lt;optional>
+          &lt;attribute name="navtitle"/>
+        &lt;/optional>
+        &lt;optional>
+          &lt;attribute name="href"/>
+        &lt;/optional>
+        &lt;optional>
+          &lt;attribute name="keyref"/>
+        &lt;/optional>
+        &lt;optional>
+          &lt;attribute name="keys"/>
+        &lt;/optional>
+        &lt;optional>
+          &lt;attribute name="keyscope" dita:since="1.3"/>
+        &lt;/optional>
+        &lt;optional>
+          &lt;attribute name="query"/>
+        &lt;/optional>
+        &lt;optional>
+          &lt;attribute name="copy-to"/>
+        &lt;/optional>
+        &lt;optional>
+          &lt;attribute name="outputclass"/>
+        &lt;/optional>
+...</codeblock>
+              </stentry>
+              <stentry>
+                <codeblock>...
+      &lt;define name="anchorref.attributes">
+        &lt;optional>
+          &lt;attribute name="navtitle"/>
+        &lt;/optional>
+        &lt;optional>
+          &lt;attribute name="href"/>
+        &lt;/optional>
+        &lt;optional>
+          &lt;attribute name="keyref"/>
+        &lt;/optional>
+        &lt;optional>
+          &lt;attribute name="keys"/>
+        &lt;/optional>
+        &lt;optional>
+          &lt;attribute name="keyscope" dita:since="1.3"/>
+        &lt;/optional>
+        &lt;optional>
+          &lt;attribute name="query"/>
+        &lt;/optional>
+<line-through>        &lt;optional>
+          &lt;attribute name="copy-to"/>
+        &lt;/optional></line-through>
+        &lt;optional>
+          &lt;attribute name="outputclass"/>
+        &lt;/optional>
+...</codeblock>
+              </stentry>
+            </strow>
+            <strow>
+              <stentry>
+                <codeblock>...
+      &lt;define name="mapref.attributes">
+        &lt;optional>
+          &lt;attribute name="navtitle"/>
+        &lt;/optional>
+        &lt;optional>
+          &lt;attribute name="href"/>
+        &lt;/optional>
+        &lt;optional>
+          &lt;attribute name="keyref"/>
+        &lt;/optional>
+        &lt;optional>
+          &lt;attribute name="keys"/>
+        &lt;/optional>
+        &lt;optional>
+          &lt;attribute name="query"/>
+        &lt;/optional>
+        &lt;optional>
+          &lt;attribute name="copy-to"/>
+        &lt;/optional>
+        &lt;optional>
+          &lt;attribute name="outputclass"/>
+        &lt;/optional>
+        &lt;optional>
+          &lt;attribute name="format" a:defaultValue="ditamap"/>
+        &lt;/optional>
+        &lt;ref name="topicref-atts-without-format"/>
+        &lt;ref name="univ-atts"/>
+      &lt;/define>
+...</codeblock>
+              </stentry>
+              <stentry>
+                <codeblock>...
+      &lt;define name="mapref.attributes">
+        &lt;optional>
+          &lt;attribute name="navtitle"/>
+        &lt;/optional>
+        &lt;optional>
+          &lt;attribute name="href"/>
+        &lt;/optional>
+        &lt;optional>
+          &lt;attribute name="keyref"/>
+        &lt;/optional>
+        &lt;optional>
+          &lt;attribute name="keys"/>
+        &lt;/optional>
+        &lt;optional>
+          &lt;attribute name="query"/>
+        &lt;/optional>
+<line-through>        &lt;optional>
+          &lt;attribute name="copy-to"/>
+        &lt;/optional>
+</line-through>        &lt;optional>
+          &lt;attribute name="outputclass"/>
+        &lt;/optional>
+        &lt;optional>
+          &lt;attribute name="format" a:defaultValue="ditamap"/>
+        &lt;/optional>
+        &lt;ref name="topicref-atts-without-format"/>
+        &lt;ref name="univ-atts"/>
+      &lt;/define>
+...</codeblock>
+              </stentry>
+            </strow>
+            <strow>
+              <stentry>
+                <codeblock>...
+      &lt;define name="topicset.attributes">
+        &lt;optional>
+          &lt;attribute name="navtitle"/>
+        &lt;/optional>
+        &lt;optional>
+          &lt;attribute name="href"/>
+        &lt;/optional>
+        &lt;optional>
+          &lt;attribute name="keyref"/>
+        &lt;/optional>
+        &lt;optional>
+          &lt;attribute name="keys"/>
+        &lt;/optional>
+        &lt;optional>
+          &lt;attribute name="keyscope" dita:since="1.3"/>
+        &lt;/optional>
+        &lt;optional>
+          &lt;attribute name="query"/>
+        &lt;/optional>
+        &lt;optional>
+          &lt;attribute name="copy-to"/>
+        &lt;/optional>
+        &lt;optional>
+          &lt;attribute name="outputclass"/>
+        &lt;/optional>
+...</codeblock>
+              </stentry>
+              <stentry>
+                <codeblock>...
+      &lt;define name="topicset.attributes">
+        &lt;optional>
+          &lt;attribute name="navtitle"/>
+        &lt;/optional>
+        &lt;optional>
+          &lt;attribute name="href"/>
+        &lt;/optional>
+        &lt;optional>
+          &lt;attribute name="keyref"/>
+        &lt;/optional>
+        &lt;optional>
+          &lt;attribute name="keys"/>
+        &lt;/optional>
+        &lt;optional>
+          &lt;attribute name="keyscope" dita:since="1.3"/>
+        &lt;/optional>
+        &lt;optional>
+          &lt;attribute name="query"/>
+        &lt;/optional>
+<line-through>        &lt;optional>
+          &lt;attribute name="copy-to"/>
+        &lt;/optional>
+</line-through>        &lt;optional>
+          &lt;attribute name="outputclass"/>
+        &lt;/optional>
+...</codeblock>
+              </stentry>
+            </strow>
+            <strow>
+              <stentry>
+                <codeblock>...
+      &lt;define name="topicsetref.attributes">
+        &lt;optional>
+          &lt;attribute name="navtitle"/>
+        &lt;/optional>
+        &lt;optional>
+          &lt;attribute name="href"/>
+        &lt;/optional>
+        &lt;optional>
+          &lt;attribute name="keyref"/>
+        &lt;/optional>
+        &lt;optional>
+          &lt;attribute name="keys"/>
+        &lt;/optional>
+        &lt;optional>
+          &lt;attribute name="keyscope" dita:since="1.3"/>
+        &lt;/optional>
+        &lt;optional>
+          &lt;attribute name="query"/>
+        &lt;/optional>
+        &lt;optional>
+          &lt;attribute name="copy-to"/>
+        &lt;/optional>
+        &lt;optional>
+          &lt;attribute name="outputclass"/>
+        &lt;/optional>
+...</codeblock>
+              </stentry>
+              <stentry>
+                <codeblock>...
+      &lt;define name="topicsetref.attributes">
+        &lt;optional>
+          &lt;attribute name="navtitle"/>
+        &lt;/optional>
+        &lt;optional>
+          &lt;attribute name="href"/>
+        &lt;/optional>
+        &lt;optional>
+          &lt;attribute name="keyref"/>
+        &lt;/optional>
+        &lt;optional>
+          &lt;attribute name="keys"/>
+        &lt;/optional>
+        &lt;optional>
+          &lt;attribute name="keyscope" dita:since="1.3"/>
+        &lt;/optional>
+        &lt;optional>
+          &lt;attribute name="query"/>
+        &lt;/optional>
+<line-through>        &lt;optional>
+          &lt;attribute name="copy-to"/>
+        &lt;/optional>
+</line-through>        &lt;optional>
+          &lt;attribute name="outputclass"/>
+        &lt;/optional>
+...</codeblock>
+              </stentry>
+            </strow>
+            <strow>
+              <stentry>
+                <codeblock>...
+      &lt;define name="keydef.attributes">
+        &lt;optional>
+          &lt;attribute name="navtitle"/>
+        &lt;/optional>
+        &lt;optional>
+          &lt;attribute name="href"/>
+        &lt;/optional>
+        &lt;optional>
+          &lt;attribute name="keyref"/>
+        &lt;/optional>
+        &lt;attribute name="keys"/>
+        &lt;optional>
+          &lt;attribute name="keyscope" dita:since="1.3"/>
+        &lt;/optional>
+        &lt;optional>
+          &lt;attribute name="query"/>
+        &lt;/optional>
+        &lt;optional>
+          &lt;attribute name="copy-to"/>
+        &lt;/optional>
+        &lt;optional>
+          &lt;attribute name="outputclass"/>
+        &lt;/optional>
+...</codeblock>
+              </stentry>
+              <stentry>
+                <codeblock>...
+      &lt;define name="keydef.attributes">
+        &lt;optional>
+          &lt;attribute name="navtitle"/>
+        &lt;/optional>
+        &lt;optional>
+          &lt;attribute name="href"/>
+        &lt;/optional>
+        &lt;optional>
+          &lt;attribute name="keyref"/>
+        &lt;/optional>
+        &lt;attribute name="keys"/>
+        &lt;optional>
+          &lt;attribute name="keyscope" dita:since="1.3"/>
+        &lt;/optional>
+        &lt;optional>
+          &lt;attribute name="query"/>
+        &lt;/optional>
+<line-through>        &lt;optional>
+          &lt;attribute name="copy-to"/>
+        &lt;/optional>
+</line-through>        &lt;optional>
+          &lt;attribute name="outputclass"/>
+        &lt;/optional>
+...</codeblock>
+              </stentry>
+            </strow>
+          </simpletable>
+          <simpletable frame="all" relcolwidth="1* 1*" id="simpletable_c1l_5rp_54b">
+            <sthead>
+              <stentry><filepath>mapGroup.mod</filepath> (before)</stentry>
+              <stentry><filepath>mapGroup.mod</filepath> (after)</stentry>
+            </sthead>
+            <strow>
+              <stentry>
+                <codeblock>...
+&lt;!ENTITY % topichead.attributes
+              "navtitle
+                          CDATA
+                                    #IMPLIED
+               outputclass
+                          CDATA
+                                    #IMPLIED
+               keys
+                          CDATA
+                                    #IMPLIED
+               copy-to
+                          CDATA
+                                    #IMPLIED
+               %topicref-atts;
+               %univ-atts;"
+>
+...</codeblock>
+              </stentry>
+              <stentry>
+                <codeblock>...
+&lt;!ENTITY % topichead.attributes
+              "navtitle
+                          CDATA
+                                    #IMPLIED
+               outputclass
+                          CDATA
+                                    #IMPLIED
+               keys
+                          CDATA
+                                    #IMPLIED
+<line-through>               copy-to
+                          CDATA
+                                    #IMPLIED
+</line-through>               %topicref-atts;
+               %univ-atts;"
+>
+...</codeblock>
+              </stentry>
+            </strow>
+            <strow>
+              <stentry>
+                <codeblock>...
+&lt;!ENTITY % anchorref.attributes
+              "navtitle
+                          CDATA
+                                    #IMPLIED
+               href
+                          CDATA
+                                    #IMPLIED
+               keyref
+                          CDATA
+                                    #IMPLIED
+               keys
+                          CDATA
+                                    #IMPLIED
+               keyscope
+                          CDATA
+                                    #IMPLIED
+               query
+                          CDATA
+                                    #IMPLIED
+               copy-to
+                          CDATA
+                                    #IMPLIED
+               outputclass
+                          CDATA
+                                    #IMPLIED
+...</codeblock>
+              </stentry>
+              <stentry>
+                <codeblock>...
+&lt;!ENTITY % anchorref.attributes
+              "navtitle
+                          CDATA
+                                    #IMPLIED
+               href
+                          CDATA
+                                    #IMPLIED
+               keyref
+                          CDATA
+                                    #IMPLIED
+               keys
+                          CDATA
+                                    #IMPLIED
+               keyscope
+                          CDATA
+                                    #IMPLIED
+               query
+                          CDATA
+                                    #IMPLIED
+<line-through>               copy-to
+                          CDATA
+                                    #IMPLIED</line-through>
+               outputclass
+                          CDATA
+                                    #IMPLIED
+...</codeblock>
+              </stentry>
+            </strow>
+            <strow>
+              <stentry>
+                <codeblock>...
+&lt;!ENTITY % mapref.attributes
+              "navtitle
+                          CDATA
+                                    #IMPLIED
+               href
+                          CDATA
+                                    #IMPLIED
+               keyref
+                          CDATA
+                                    #IMPLIED
+               keys
+                          CDATA
+                                    #IMPLIED
+               query
+                          CDATA
+                                    #IMPLIED
+               copy-to
+                          CDATA
+                                    #IMPLIED
+               outputclass
+                          CDATA
+                                    #IMPLIED
+               format
+                          CDATA
+                                    'ditamap'
+               %topicref-atts-without-format;
+               %univ-atts;"
+>
+...</codeblock>
+              </stentry>
+              <stentry>
+                <codeblock>...
+&lt;!ENTITY % mapref.attributes
+              "navtitle
+                          CDATA
+                                    #IMPLIED
+               href
+                          CDATA
+                                    #IMPLIED
+               keyref
+                          CDATA
+                                    #IMPLIED
+               keys
+                          CDATA
+                                    #IMPLIED
+               query
+                          CDATA
+                                    #IMPLIED
+<line-through>               copy-to
+                          CDATA
+                                    #IMPLIED
+</line-through>               outputclass
+                          CDATA
+                                    #IMPLIED
+               format
+                          CDATA
+                                    'ditamap'
+               %topicref-atts-without-format;
+               %univ-atts;"
+>
+...</codeblock>
+              </stentry>
+            </strow>
+            <strow>
+              <stentry>
+                <codeblock>...
+&lt;!ENTITY % topicset.attributes
+              "navtitle
+                          CDATA
+                                    #IMPLIED
+               href
+                          CDATA
+                                    #IMPLIED
+               keyref
+                          CDATA
+                                    #IMPLIED
+               keys
+                          CDATA
+                                    #IMPLIED
+               keyscope
+                          CDATA
+                                    #IMPLIED
+               query
+                          CDATA
+                                    #IMPLIED
+               copy-to
+                          CDATA
+                                    #IMPLIED
+               outputclass
+                          CDATA
+                                    #IMPLIED
+...</codeblock>
+              </stentry>
+              <stentry>
+                <codeblock>...
+&lt;!ENTITY % topicset.attributes
+              "navtitle
+                          CDATA
+                                    #IMPLIED
+               href
+                          CDATA
+                                    #IMPLIED
+               keyref
+                          CDATA
+                                    #IMPLIED
+               keys
+                          CDATA
+                                    #IMPLIED
+               keyscope
+                          CDATA
+                                    #IMPLIED
+               query
+                          CDATA
+                                    #IMPLIED
+<line-through>               copy-to
+                          CDATA
+                                    #IMPLIED
+</line-through>               outputclass
+                          CDATA
+                                    #IMPLIED
+...</codeblock>
+              </stentry>
+            </strow>
+            <strow>
+              <stentry>
+                <codeblock>...
+&lt;!ENTITY % topicsetref.attributes
+              "navtitle
+                          CDATA
+                                    #IMPLIED
+               href
+                          CDATA
+                                    #IMPLIED
+               keyref
+                          CDATA
+                                    #IMPLIED
+               keys
+                          CDATA
+                                    #IMPLIED
+               keyscope
+                          CDATA
+                                    #IMPLIED
+               query
+                          CDATA
+                                    #IMPLIED
+               copy-to
+                          CDATA
+                                    #IMPLIED
+               outputclass
+                          CDATA
+                                    #IMPLIED
+...</codeblock>
+              </stentry>
+              <stentry>
+                <codeblock>...
+&lt;!ENTITY % topicsetref.attributes
+              "navtitle
+                          CDATA
+                                    #IMPLIED
+               href
+                          CDATA
+                                    #IMPLIED
+               keyref
+                          CDATA
+                                    #IMPLIED
+               keys
+                          CDATA
+                                    #IMPLIED
+               keyscope
+                          CDATA
+                                    #IMPLIED
+               query
+                          CDATA
+                                    #IMPLIED
+<line-through>               copy-to
+                          CDATA
+                                    #IMPLIED
+</line-through>               outputclass
+                          CDATA
+                                    #IMPLIED
+...</codeblock>
+              </stentry>
+            </strow>
+            <strow>
+              <stentry>
+                <codeblock>...
+&lt;!ENTITY % keydef.attributes
+              "navtitle
+                          CDATA
+                                    #IMPLIED
+               href
+                          CDATA
+                                    #IMPLIED
+               keyref
+                          CDATA
+                                    #IMPLIED
+               keys
+                          CDATA
+                                    #REQUIRED
+               keyscope
+                          CDATA
+                                    #IMPLIED
+               query
+                          CDATA
+                                    #IMPLIED
+               copy-to
+                          CDATA
+                                    #IMPLIED
+               outputclass
+                          CDATA
+                                    #IMPLIED
+...</codeblock>
+              </stentry>
+              <stentry>
+                <codeblock>...
+&lt;!ENTITY % keydef.attributes
+              "navtitle
+                          CDATA
+                                    #IMPLIED
+               href
+                          CDATA
+                                    #IMPLIED
+               keyref
+                          CDATA
+                                    #IMPLIED
+               keys
+                          CDATA
+                                    #REQUIRED
+               keyscope
+                          CDATA
+                                    #IMPLIED
+               query
+                          CDATA
+                                    #IMPLIED
+<line-through>               copy-to
+                          CDATA
+                                    #IMPLIED
+</line-through>               outputclass
+                          CDATA
+                                    #IMPLIED
+...</codeblock>
+              </stentry>
+            </strow>
+          </simpletable>
+          <simpletable frame="all" relcolwidth="1* 1*" id="simpletable_sj5_1rp_54b">
+            <sthead>
+              <stentry><filepath>mapMod.rng</filepath> (before)</stentry>
+              <stentry><filepath>mapMod.rng</filepath> (after)</stentry>
+            </sthead>
+            <strow>
+              <stentry>
+                <codeblock>...
+      &lt;define name="topicref.attributes">
+        &lt;optional>
+          &lt;attribute name="navtitle"/>
+        &lt;/optional>
+        &lt;optional>
+          &lt;attribute name="href"/>
+        &lt;/optional>
+        &lt;optional>
+          &lt;attribute name="keyref"/>
+        &lt;/optional>
+        &lt;optional>
+          &lt;attribute name="keys"/>
+        &lt;/optional>
+        &lt;optional>
+          &lt;attribute name="query"/>
+        &lt;/optional>
+        &lt;optional>
+          &lt;attribute name="copy-to"/>
+        &lt;/optional>
+        &lt;optional>
+          &lt;attribute name="outputclass"/>
+        &lt;/optional>
+        &lt;ref name="topicref-atts"/>
+        &lt;ref name="univ-atts"/>
+      &lt;/define>
+...</codeblock>
+              </stentry>
+              <stentry>
+                <codeblock>...
+      &lt;define name="topicref.attributes">
+        &lt;optional>
+          &lt;attribute name="navtitle"/>
+        &lt;/optional>
+        &lt;optional>
+          &lt;attribute name="href"/>
+        &lt;/optional>
+        &lt;optional>
+          &lt;attribute name="keyref"/>
+        &lt;/optional>
+        &lt;optional>
+          &lt;attribute name="keys"/>
+        &lt;/optional>
+        &lt;optional>
+          &lt;attribute name="query"/>
+        &lt;/optional>
+<line-through>        &lt;optional>
+          &lt;attribute name="copy-to"/>
+        &lt;/optional>
+</line-through>        &lt;optional>
+          &lt;attribute name="outputclass"/>
+        &lt;/optional>
+        &lt;ref name="topicref-atts"/>
+        &lt;ref name="univ-atts"/>
+      &lt;/define>
+...</codeblock>
+              </stentry>
+            </strow>
+          </simpletable>
+          <simpletable frame="all" relcolwidth="1* 1*" id="simpletable_dxq_xrp_54b">
+            <sthead>
+              <stentry><filepath>map.mod</filepath> (before)</stentry>
+              <stentry><filepath>map.mod</filepath> (after)</stentry>
+            </sthead>
+            <strow>
+              <stentry>
+                <codeblock>...
+&lt;!ENTITY % topicref.attributes
+              "navtitle
+                          CDATA
+                                    #IMPLIED
+               href
+                          CDATA
+                                    #IMPLIED
+               keyref
+                          CDATA
+                                    #IMPLIED
+               keys
+                          CDATA
+                                    #IMPLIED
+               query
+                          CDATA
+                                    #IMPLIED
+               copy-to
+                          CDATA
+                                    #IMPLIED
+               outputclass
+                          CDATA
+                                    #IMPLIED
+               %topicref-atts;
+               %univ-atts;"
+>
+...</codeblock>
+              </stentry>
+              <stentry>
+                <codeblock>...
+&lt;!ENTITY % topicref.attributes
+              "navtitle
+                          CDATA
+                                    #IMPLIED
+               href
+                          CDATA
+                                    #IMPLIED
+               keyref
+                          CDATA
+                                    #IMPLIED
+               keys
+                          CDATA
+                                    #IMPLIED
+               query
+                          CDATA
+                                    #IMPLIED
+<line-through>               copy-to
+                          CDATA
+                                    #IMPLIED
+</line-through>               outputclass
+                          CDATA
+                                    #IMPLIED
+               %topicref-atts;
+               %univ-atts;"
+>
+...</codeblock>
+              </stentry>
+            </strow>
+          </simpletable>
+          <simpletable frame="all" relcolwidth="1* 1*" id="simpletable_u3n_2rp_54b">
+            <sthead>
+              <stentry><filepath>subjectSchemeMod.rng</filepath> (before)</stentry>
+              <stentry><filepath>subjectSchemeMod.rng</filepath> (after_</stentry>
+            </sthead>
+            <strow>
+              <stentry>
+                <codeblock>...
+      &lt;define name="subjectdef.attributes">
+        &lt;optional>
+          &lt;attribute name="navtitle"/>
+        &lt;/optional>
+        &lt;optional>
+          &lt;attribute name="href"/>
+        &lt;/optional>
+        &lt;optional>
+          &lt;attribute name="keyref"/>
+        &lt;/optional>
+        &lt;optional>
+          &lt;attribute name="keys"/>
+        &lt;/optional>
+        &lt;optional>
+          &lt;attribute name="query"/>
+        &lt;/optional>
+        &lt;optional>
+          &lt;attribute name="copy-to"/>
+        &lt;/optional>
+        &lt;optional>
+          &lt;attribute name="outputclass"/>
+        &lt;/optional>
+...</codeblock>
+              </stentry>
+              <stentry>
+                <codeblock>...
+      &lt;define name="subjectdef.attributes">
+        &lt;optional>
+          &lt;attribute name="navtitle"/>
+        &lt;/optional>
+        &lt;optional>
+          &lt;attribute name="href"/>
+        &lt;/optional>
+        &lt;optional>
+          &lt;attribute name="keyref"/>
+        &lt;/optional>
+        &lt;optional>
+          &lt;attribute name="keys"/>
+        &lt;/optional>
+        &lt;optional>
+          &lt;attribute name="query"/>
+        &lt;/optional>
+<line-through>        &lt;optional>
+          &lt;attribute name="copy-to"/>
+        &lt;/optional>
+</line-through>        &lt;optional>
+          &lt;attribute name="outputclass"/>
+        &lt;/optional>
+...</codeblock>
+              </stentry>
+            </strow>
+            <strow>
+              <stentry>
+                <codeblock>...
+      &lt;define name="defaultSubject.attributes">
+        &lt;optional>
+          &lt;attribute name="navtitle"/>
+        &lt;/optional>
+        &lt;optional>
+          &lt;attribute name="href"/>
+        &lt;/optional>
+        &lt;optional>
+          &lt;attribute name="keyref"/>
+        &lt;/optional>
+        &lt;optional>
+          &lt;attribute name="keys"/>
+        &lt;/optional>
+        &lt;optional>
+          &lt;attribute name="query"/>
+        &lt;/optional>
+        &lt;optional>
+          &lt;attribute name="copy-to"/>
+        &lt;/optional>
+        &lt;optional>
+          &lt;attribute name="outputclass"/>
+        &lt;/optional>
+...</codeblock>
+              </stentry>
+              <stentry>
+                <codeblock>...
+      &lt;define name="defaultSubject.attributes">
+        &lt;optional>
+          &lt;attribute name="navtitle"/>
+        &lt;/optional>
+        &lt;optional>
+          &lt;attribute name="href"/>
+        &lt;/optional>
+        &lt;optional>
+          &lt;attribute name="keyref"/>
+        &lt;/optional>
+        &lt;optional>
+          &lt;attribute name="keys"/>
+        &lt;/optional>
+        &lt;optional>
+          &lt;attribute name="query"/>
+        &lt;/optional>
+<line-through>        &lt;optional>
+          &lt;attribute name="copy-to"/>
+        &lt;/optional>
+</line-through>        &lt;optional>
+          &lt;attribute name="outputclass"/>
+        &lt;/optional>
+...</codeblock>
+              </stentry>
+            </strow>
+          </simpletable>
+          <simpletable frame="all" relcolwidth="1* 1*" id="simpletable_ybz_xsp_54b">
+            <sthead>
+              <stentry><filepath>subjectScheme.mod</filepath> (before)</stentry>
+              <stentry><filepath>subjectScheme.mod</filepath> (after)</stentry>
+            </sthead>
+            <strow>
+              <stentry>
+                <codeblock>...
+&lt;!ENTITY % subjectdef.attributes
+              "navtitle
+                          CDATA
+                                    #IMPLIED
+               href
+                          CDATA
+                                    #IMPLIED
+               keyref
+                          CDATA
+                                    #IMPLIED
+               keys
+                          CDATA
+                                    #IMPLIED
+               query
+                          CDATA
+                                    #IMPLIED
+               copy-to
+                          CDATA
+                                    #IMPLIED
+...</codeblock>
+              </stentry>
+              <stentry>
+                <codeblock>...
+&lt;!ENTITY % subjectdef.attributes
+              "navtitle
+                          CDATA
+                                    #IMPLIED
+               href
+                          CDATA
+                                    #IMPLIED
+               keyref
+                          CDATA
+                                    #IMPLIED
+               keys
+                          CDATA
+                                    #IMPLIED
+               query
+                          CDATA
+                                    #IMPLIED
+<line-through>               copy-to
+                          CDATA
+                                    #IMPLIED
+</line-through>
+...</codeblock>
+              </stentry>
+            </strow>
+            <strow>
+              <stentry>
+                <codeblock>...
+&lt;!ENTITY % defaultSubject.attributes
+              "navtitle
+                          CDATA
+                                    #IMPLIED
+               href
+                          CDATA
+                                    #IMPLIED
+               keyref
+                          CDATA
+                                    #IMPLIED
+               keys
+                          CDATA
+                                    #IMPLIED
+               query
+                          CDATA
+                                    #IMPLIED
+               copy-to
+                          CDATA
+                                    #IMPLIED
+               outputclass
+                          CDATA
+                                    #IMPLIED
+...</codeblock>
+              </stentry>
+              <stentry>
+                <codeblock>...
+&lt;!ENTITY % defaultSubject.attributes
+              "navtitle
+                          CDATA
+                                    #IMPLIED
+               href
+                          CDATA
+                                    #IMPLIED
+               keyref
+                          CDATA
+                                    #IMPLIED
+               keys
+                          CDATA
+                                    #IMPLIED
+               query
+                          CDATA
+                                    #IMPLIED
+<line-through>               copy-to
+                          CDATA
+                                    #IMPLIED
+</line-through>               outputclass
+                          CDATA
+                                    #IMPLIED
+...</codeblock>
+              </stentry>
+            </strow>
+          </simpletable>
+          <simpletable frame="all" relcolwidth="1* 1*" id="simpletable_cwb_jrp_54b">
+            <sthead>
+              <stentry><filepath>metaDeclMod.rng</filepath> (before)</stentry>
+              <stentry><filepath>metaDeclMod.rng</filepath> (after)</stentry>
+            </sthead>
+            <strow>
+              <stentry>
+                <codeblock>...
+      &lt;define name="resourceid.attributes">
+        &lt;ref name="select-atts"/>
+        &lt;ref name="localization-atts"/>
+        &lt;optional dita:since="1.3">
+          &lt;attribute name="id"/>
+        &lt;/optional>
+        &lt;ref name="conref-atts"/>
+        &lt;optional>
+          &lt;attribute name="appname"/>
+        &lt;/optional>
+        &lt;optional>
+          &lt;attribute name="appid" dita:since="1.3"/>
+        &lt;/optional>
+        &lt;optional>
+          &lt;attribute name="ux-context-string" dita:since="1.3"/>
+        &lt;/optional>
+        &lt;optional>
+          &lt;attribute name="ux-source-priority" dita:since="1.3"
+                     a:defaultValue="topic-and-map"
+            >
+            &lt;choice>
+              &lt;value>topic-and-map&lt;/value>
+              &lt;value>topic-only&lt;/value>
+              &lt;value>map-only&lt;/value>
+              &lt;value>map-takes-priority&lt;/value>
+              &lt;value>topic-takes-priority&lt;/value>
+              &lt;value>-dita-use-conref-target&lt;/value>
+            &lt;/choice>
+          &lt;/attribute>
+        &lt;/optional>
+        &lt;optional>
+          &lt;attribute name="ux-windowref" dita:since="1.3"/>
+        &lt;/optional>
+      &lt;/define>
+...</codeblock>
+              </stentry>
+              <stentry>
+                <codeblock>...
+      &lt;define name="resourceid.attributes">
+        &lt;ref name="select-atts"/>
+        &lt;ref name="localization-atts"/>
+        &lt;optional dita:since="1.3">
+          &lt;attribute name="id"/>
+        &lt;/optional>
+        &lt;ref name="conref-atts"/>
+        &lt;optional>
+          &lt;attribute name="appname"/>
+        &lt;/optional>
+        &lt;optional>
+          &lt;attribute name="appid" dita:since="1.3"/>
+        &lt;/optional>
+<b>        &lt;optional>
+          &lt;attribute name="appid-role" dita:since="2.0"/>
+        &lt;/optional>
+</b>        &lt;optional>
+          &lt;attribute name="ux-context-string" dita:since="1.3"/>
+        &lt;/optional>
+        &lt;optional>
+          &lt;attribute name="ux-source-priority" dita:since="1.3"
+                     a:defaultValue="topic-and-map"
+            >
+            &lt;choice>
+              &lt;value>topic-and-map&lt;/value>
+              &lt;value>topic-only&lt;/value>
+              &lt;value>map-only&lt;/value>
+              &lt;value>map-takes-priority&lt;/value>
+              &lt;value>topic-takes-priority&lt;/value>
+              &lt;value>-dita-use-conref-target&lt;/value>
+            &lt;/choice>
+          &lt;/attribute>
+        &lt;/optional>
+        &lt;optional>
+          &lt;attribute name="ux-windowref" dita:since="1.3"/>
+        &lt;/optional>
+      &lt;/define>
+...</codeblock>
+              </stentry>
+            </strow>
+          </simpletable>
+          <simpletable frame="all" relcolwidth="1* 1*" id="simpletable_hn1_gtp_54b">
+            <sthead>
+              <stentry><filepath>metaDecl.mod</filepath> (before)</stentry>
+              <stentry><filepath>metaDecl.mod</filepath> (after)</stentry>
+            </sthead>
+            <strow>
+              <stentry>
+                <codeblock>...
+&lt;!ENTITY % resourceid.attributes
+              "%select-atts;
+               %localization-atts;
+               id
+                          CDATA
+                                    #IMPLIED
+               %conref-atts;
+               appname
+                          CDATA
+                                    #IMPLIED
+               appid
+                          CDATA
+                                    #IMPLIED
+               ux-context-string
+                          CDATA
+                                    #IMPLIED
+               ux-source-priority
+                          (topic-and-map |
+                           topic-only |
+                           map-only |
+                           map-takes-priority |
+                           topic-takes-priority |
+                           -dita-use-conref-target)
+                                    'topic-and-map'
+               ux-windowref
+                          CDATA
+                                    #IMPLIED"
+>
+...</codeblock>
+              </stentry>
+              <stentry>
+                <codeblock>...
+&lt;!ENTITY % resourceid.attributes
+              "%select-atts;
+               %localization-atts;
+               id
+                          CDATA
+                                    #IMPLIED
+               %conref-atts;
+               appname
+                          CDATA
+                                    #IMPLIED
+               appid
+                          CDATA
+                                    #IMPLIED
+<b>               appid-role
+                          CDATA
+                                    #IMPLIED
+</b>               ux-context-string
+                          CDATA
+                                    #IMPLIED
+               ux-source-priority
+                          (topic-and-map |
+                           topic-only |
+                           map-only |
+                           map-takes-priority |
+                           topic-takes-priority |
+                           -dita-use-conref-target)
+                                    'topic-and-map'
+               ux-windowref
+                          CDATA
+                                    #IMPLIED"
+>
+...</codeblock>
+              </stentry>
+            </strow>
+          </simpletable>
+        </p>
+      </section>
+      <section>
+        <title>Modified terminology</title>
+        <p>No new or modified terminology.</p>
+      </section>
+      <section>
+        <title>Modified specification documentation</title>
+        <table frame="all" rowsep="0" colsep="0" id="table_kll_f45_y4b">
+          <title>Modified Specification Documents</title>
+          <tgroup cols="3">
+            <colspec colname="newCol1" colnum="1" colwidth="1*"/>
+            <colspec colname="c1" colnum="2" colwidth="1*"/>
+            <colspec colname="c2" colnum="3" colwidth="1*"/>
+            <thead>
+              <row>
+                <entry>Source Document</entry>
+                <entry>Original</entry>
+                <entry>Changed</entry>
+              </row>
+            </thead>
+            <tbody>
+              <row>
+                <entry><filepath>ditamap-attributes.dita</filepath></entry>
+                <entry>
+                  <dl>
+                    <dlentry>
+                      <dt><xmlatt>copy-to</xmlatt>
+                      </dt>
+                      <dd>
+                        <p>In most situations, specifies whether a duplicate version of the topic is
+                          created when it is transformed. This duplicate version can be either
+                          literal or virtual. The value of the <xmlatt>copy-to</xmlatt> attribute
+                          specifies the uniform resource identifier (URI) by which the topic can be
+                          referenced by a <xmlatt>conref</xmlatt> attribute,
+                            <xmlelement>topicref</xmlelement> element, or
+                            <xmlelement>xref</xmlelement> element. <ph>The duplication is a
+                            convenience for output processors that use the URI of the topic to
+                            generate the base address of the output. The <xmlatt>keys</xmlatt> and
+                              <xmlatt>keyref</xmlatt> attributes provide an alternative mechanism;
+                            they enable references to topics in specific-use contexts.</ph>
+                        </p>
+                        <p>The <xmlatt>copy-to</xmlatt> attribute also can be used to specify the
+                          name of a new chunk when topics are being chunked; it also can be used to
+                          determine the name of the stub topic that is generated from a
+                            <xmlelement>topicref</xmlelement> element that contains a title but does
+                          not specify a target. In both of those cases, no duplicate version of the
+                          topic is generated. </p>
+                        <p>For information on how the <xmlatt>copy-to</xmlatt> attribute can be used
+                          with the <xmlatt>chunk</xmlatt> attribute, see <xref href="chunking.dita"
+                          />. </p>
+                      </dd>
+                    </dlentry>
+                  </dl>
+                </entry>
+                <entry>
+                  <dl>
+                    <dlentry>
+                      <dt><line-through><xmlatt>copy-to</xmlatt>
+                        </line-through></dt>
+                      <dd>
+                        <p><line-through>In most situations, specifies whether a duplicate version
+                            of the topic is created when it is transformed. This duplicate version
+                            can be either literal or virtual. The value of the
+                              <xmlatt>copy-to</xmlatt> attribute specifies the uniform resource
+                            identifier (URI) by which the topic can be referenced by a
+                              <xmlatt>conref</xmlatt> attribute, <xmlelement>topicref</xmlelement>
+                            element, or <xmlelement>xref</xmlelement> element. <ph>The duplication
+                              is a convenience for output processors that use the URI of the topic
+                              to generate the base address of the output. The <xmlatt>keys</xmlatt>
+                              and <xmlatt>keyref</xmlatt> attributes provide an alternative
+                              mechanism; they enable references to topics in specific-use
+                              contexts.</ph>
+                          </line-through></p>
+                        <p><line-through>The <xmlatt>copy-to</xmlatt> attribute also can be used to
+                            specify the name of a new chunk when topics are being chunked; it also
+                            can be used to determine the name of the stub topic that is generated
+                            from a <xmlelement>topicref</xmlelement> element that contains a title
+                            but does not specify a target. In both of those cases, no duplicate
+                            version of the topic is generated.</line-through>
+                        </p>
+                        <p><line-through>For information on how the <xmlatt>copy-to</xmlatt>
+                            attribute can be used with the <xmlatt>chunk</xmlatt> attribute, see
+                              <xref href="chunking.dita"/>. </line-through></p>
+                      </dd>
+                    </dlentry>
+                  </dl>
+                </entry>
+              </row>
+              <row>
+                <entry><filepath>dtd-coding-element-types.dita</filepath></entry>
+                <entry>
+                  <dl>
+                    <dlentry>
+                      <dt>Attribute-list parameter entity</dt>
+                      <dd>
+                        <p>For each element type, there must be a parameter entity that declares the
+                          attributes that are available on the element. The name of the parameter
+                          entity is <codeph><varname>tagname</varname>.attributes</codeph>, and the
+                          value is a list of the attributes that are used by the element type
+                          (except for <xmlatt>class</xmlatt>). Consistent use and naming of the
+                              <codeph><varname>tagname</varname>.attributes</codeph> parameter
+                          entity enables the use of constraint modules to restrict attributes.</p>
+                        <p otherprops="examples">For
+                          example:<codeblock id="codeblock_hbv_w45_y4b">&lt;!ENTITY % topichead.attributes
+ "keys CDATA #IMPLIED
+  copy-to CDATA #IMPLIED
+  %topicref-atts-no-locktitle;
+  %univ-atts;"
+></codeblock></p>
+                      </dd>
+                    </dlentry>
+                  </dl>
+                </entry>
+                <entry>
+                  <dl>
+                    <dlentry>
+                      <dt>Attribute-list parameter entity</dt>
+                      <dd>
+                        <p>For each element type, there must be a parameter entity that declares the
+                          attributes that are available on the element. The name of the parameter
+                          entity is <codeph><varname>tagname</varname>.attributes</codeph>, and the
+                          value is a list of the attributes that are used by the element type
+                          (except for <xmlatt>class</xmlatt>). Consistent use and naming of the
+                              <codeph><varname>tagname</varname>.attributes</codeph> parameter
+                          entity enables the use of constraint modules to restrict attributes.</p>
+                        <p otherprops="examples">For
+                          example:<codeblock id="codeblock_phc_x45_y4b">&lt;!ENTITY % topichead.attributes
+ "keys CDATA #IMPLIED
+<line-through>  copy-to CDATA #IMPLIED
+</line-through>  %topicref-atts-no-locktitle;
+  %univ-atts;"
+></codeblock></p>
+                      </dd>
+                    </dlentry>
+                  </dl>
+                </entry>
+              </row>
+              <row>
+                <entry><filepath>metadata-in-maps-and-topics.dita</filepath></entry>
+                <entry>A map can override or supplement everything about a topic except its primary
+                  title and body content. All the metadata elements that are available in a topic
+                  also are available in a map. In addition, a map can use <xmlatt>copy-to</xmlatt>
+                  provide alternate titles and a short description. The alternate titles can
+                  override their equivalent titles in the topic. </entry>
+                <entry>A map can override or supplement everything about a topic except its primary
+                  title and body content. All the metadata elements that are available in a topic
+                  also are available in a map.<line-through> In addition, a map can use
+                      <xmlatt>copy-to</xmlatt> provide alternate titles and a short description. The
+                    alternate titles can override their equivalent titles in the
+                    topic.</line-through>
+                </entry>
+              </row>
+              <row>
+                <entry><filepath>processing-key-references-general.dita</filepath></entry>
+                <entry>
+                  <p>If a topic that contains key references is reused in multiple key scopes within
+                    a given root map such that its references resolve differently in each use
+                    context, processors <term outputclass="RFC-2119">MUST</term> produce multiple
+                    copies of the source topic in resolved output for each distinct set of effective
+                    key definitions that are referenced by the topic. </p>
+                  <p>In such cases, authors can use the <xmlatt>copy-to</xmlatt> attribute to
+                    specify different source URIs for each reference to a topic.</p>
+                </entry>
+                <entry>
+                  <p>If a topic that contains key references is reused in multiple key scopes within
+                    a given root map such that its references resolve differently in each use
+                    context, processors <term outputclass="RFC-2119">MUST</term> produce multiple
+                    copies of the source topic in resolved output for each distinct set of effective
+                    key definitions that are referenced by the topic. </p>
+                  <p>In such cases, authors can use <b><xmlelement>resourceid</xmlelement> within
+                      topic references to specify distinct anchor components</b><line-through>the
+                        <xmlatt>copy-to</xmlatt> attribute to specify different source
+                      URIs</line-through> for each reference to a topic.</p>
+                </entry>
+              </row>
+              <row>
+                <entry><filepath>reconciling-topic-and-map-metadata.dita</filepath></entry>
+                <entry>Only added to the topic when the <xmlelement>topicref</xmlelement> element
+                  specifies a <xmlatt>copy-to</xmlatt> attribute. Otherwise, it applies only to
+                  links created based on this occurrence in the map.</entry>
+                <entry><line-through>Only added to the topic when the
+                      <xmlelement>topicref</xmlelement> element specifies a <xmlatt>copy-to</xmlatt>
+                    attribute. Otherwise, it a</line-through><b>A</b>pplies only to links created
+                  based on this occurrence in the map.</entry>
+              </row>
+              <row>
+                <entry><filepath>relax-ng-coding-element-types.dita</filepath></entry>
+                <entry>
+                  <codeblock otherprops="examples" id="codeblock_zck_mq5_y4b">&lt;div>
+  &lt;a:documentation>LONG NAME: Topic Head&lt;/a:documentation>
+  &lt;define name="topichead.content">
+    &lt;optional>
+      &lt;ref name="topicmeta"/>
+    &lt;/optional>
+    &lt;zeroOrMore>
+      &lt;choice>
+        &lt;ref name="anchor"/>
+        &lt;ref name="data.elements.incl"/>
+        &lt;ref name="navref"/>
+        &lt;ref name="topicref"/>
+      &lt;/choice>
+    &lt;/zeroOrMore>
+  &lt;/define>
+  &lt;define name="topichead.attributes">
+    &lt;optional>
+      &lt;attribute name="keys"/>
+    &lt;/optional>
+    &lt;optional>
+      &lt;attribute name="copy-to"/>
+    &lt;/optional>
+    &lt;ref name="topicref-atts-no-locktitle"/>
+    &lt;ref name="univ-atts"/>
+  &lt;/define>
+  &lt;define name="topichead.element">
+    &lt;element name="topichead" ditaarch:longName="Topic head">
+      &lt;a:documentation>The &amp;lt;topichead> element provides a title-only entry in a navigation map,
+        as an alternative to the fully-linked title provided by the &amp;lt;topicref> element. 
+        Category: Mapgroup elements&lt;/a:documentation>
+      &lt;ref name="topichead.attlist"/>
+      &lt;ref name="topichead.content"/>
+    &lt;/element>
+  &lt;/define>
+  &lt;define name="topichead.attlist" combine="interleave">
+    &lt;ref name="topichead.attributes"/>
+  &lt;/define>
+&lt;/div></codeblock>
+                </entry>
+                <entry>
+                  <codeblock otherprops="examples" id="codeblock_wjn_mq5_y4b">&lt;div>
+  &lt;a:documentation>LONG NAME: Topic Head&lt;/a:documentation>
+  &lt;define name="topichead.content">
+    &lt;optional>
+      &lt;ref name="topicmeta"/>
+    &lt;/optional>
+    &lt;zeroOrMore>
+      &lt;choice>
+        &lt;ref name="anchor"/>
+        &lt;ref name="data.elements.incl"/>
+        &lt;ref name="navref"/>
+        &lt;ref name="topicref"/>
+      &lt;/choice>
+    &lt;/zeroOrMore>
+  &lt;/define>
+  &lt;define name="topichead.attributes">
+    &lt;optional>
+      &lt;attribute name="keys"/>
+    &lt;/optional>
+<line-through>    &lt;optional>
+      &lt;attribute name="copy-to"/>
+    &lt;/optional></line-through>
+    &lt;ref name="topicref-atts-no-locktitle"/>
+    &lt;ref name="univ-atts"/>
+  &lt;/define>
+  &lt;define name="topichead.element">
+    &lt;element name="topichead" ditaarch:longName="Topic head">
+      &lt;a:documentation>The &amp;lt;topichead> element provides a title-only entry in a navigation map,
+        as an alternative to the fully-linked title provided by the &amp;lt;topicref> element. 
+        Category: Mapgroup elements&lt;/a:documentation>
+      &lt;ref name="topichead.attlist"/>
+      &lt;ref name="topichead.content"/>
+    &lt;/element>
+  &lt;/define>
+  &lt;define name="topichead.attlist" combine="interleave">
+    &lt;ref name="topichead.attributes"/>
+  &lt;/define>
+&lt;/div></codeblock>
+                </entry>
+              </row>
+              <row>
+                <entry morerows="1"><filepath>conref-attribute.dita</filepath></entry>
+                <entry>
+                  <p>Sectiondiv with ID "bookmap-booklist-attributes":</p>
+                  <p>The following attributes are available on this element: <xref
+                      keyref="attributes-universal"/>, <xref keyref="attributes-common/linkatts"/>
+                    (with a narrowed definition of <xmlatt>href</xmlatt>, given below), <xref
+                      keyref="attributes-common/commonmapatts"/>, and <xmlatt>copy-to</xmlatt> from
+                      <xref keyref="attributes-common/topicrefatts"/>, and <xref
+                      keyref="attributes-keyref"><xmlatt>keyref</xmlatt></xref>.</p>
+                </entry>
+                <entry>The following attributes are available on this element: <xref
+                    keyref="attributes-universal"/>, <xref keyref="attributes-common/linkatts"/>
+                  (with a narrowed definition of <xmlatt>href</xmlatt>, given below), <b>and
+                    </b><xref keyref="attributes-common/commonmapatts"/><line-through>, and
+                      <xmlatt>copy-to</xmlatt></line-through> from <xref
+                    keyref="attributes-common/topicrefatts"/>, and <xref keyref="attributes-keyref"
+                      ><xmlatt>keyref</xmlatt></xref>.</entry>
+              </row>
+              <row>
+                <entry>
+                  <p>Sectiondiv with ID "bookmap-topicrefs":</p>
+                  <p>The following attributes are available on this element: <xref
+                      keyref="attributes-universal"/>, <xref keyref="attributes-common/linkatts"/>
+                    (with a narrowed definition of <xmlatt>href</xmlatt>, given below), <xref
+                      keyref="attributes-common/commonmapatts"/>, and <xmlatt>copy-to</xmlatt> from
+                      <xref keyref="attributes-common/topicrefatts"/>, and <xref
+                      keyref="attributes-keyref"><xmlatt>keyref</xmlatt></xref>.</p>
+                </entry>
+                <entry>The following attributes are available on this element: <xref
+                    keyref="attributes-universal"/>, <xref keyref="attributes-common/linkatts"/>
+                  (with a narrowed definition of <xmlatt>href</xmlatt>, given below), <b>and
+                    </b><xref keyref="attributes-common/commonmapatts"/><line-through>, and
+                      <xmlatt>copy-to</xmlatt></line-through> from <xref
+                    keyref="attributes-common/topicrefatts"/>, and <xref keyref="attributes-keyref"
+                      ><xmlatt>keyref</xmlatt></xref>.</entry>
+              </row>
+              <row>
+                <entry><filepath>conref-file.dita</filepath></entry>
+                <entry>Phrase with ID "ditavalref-copyto":<p><ph id="ditavalref-copyto">If
+                        <xmlatt>copy-to</xmlatt> is specified on a topic reference where
+                        <xmlelement>dvrResourcePrefix</xmlelement> or
+                        <xmlelement>dvrResourceSuffix</xmlelement> based renaming is in effect, the
+                      prefixes or suffixes are applied to the resource name inside the
+                        <xmlatt>copy-to</xmlatt> attribute.</ph></p></entry>
+                <entry><line-through><ph>If <xmlatt>copy-to</xmlatt> is specified on a topic
+                      reference where <xmlelement>dvrResourcePrefix</xmlelement> or
+                        <xmlelement>dvrResourceSuffix</xmlelement> based renaming is in effect, the
+                      prefixes or suffixes are applied to the resource name inside the
+                        <xmlatt>copy-to</xmlatt> attribute.</ph></line-through></entry>
+              </row>
+              <row>
+                <entry morerows="1"><filepath>reuse-shortdesc.dita</filepath></entry>
+                <entry>
+                  <ul id="ul_pjs_4s5_y4b">
+                    <li>Override the short description located in the associated DITA topic, when
+                      the <xmlatt>copy-to</xmlatt> attribute is specified. Processors might not
+                      implement this behavior.<p>When a <xmlelement>shortdesc</xmlelement> element
+                        applies to an entire DITA map, it serves as description only.</p></li>
+                  </ul>
+                </entry>
+                <entry>
+                  <ul>
+                    <li><line-through>Override the short description located in the associated DITA
+                        topic, when the <xmlatt>copy-to</xmlatt> attribute is specified. Processors
+                        might not implement this behavior.</line-through><p>When a
+                          <xmlelement>shortdesc</xmlelement> element applies to an entire DITA map,
+                        it serves as description only.</p></li>
+                  </ul>
+                </entry>
+              </row>
+              <row>
+                <entry>
+                  <p>When processors generate link previews that are based on the map context, they
+                      <term outputclass="RFC-2119">SHOULD</term> use the content of the
+                      <xmlelement>shortdesc</xmlelement> that is located in the map rather than the
+                      <xmlelement>shortdesc</xmlelement> that is located in the DITA topic. However,
+                    when processors render the topic itself, they <term outputclass="RFC-2119"
+                      >SHOULD</term> use the content of the <xmlelement>shortdesc</xmlelement>
+                    element located in the DITA topic, unless the <xmlatt>copy-to</xmlatt> attribute
+                    is specified on the topic reference in the map.</p>
+                  <p>The short description in the map <term outputclass="RFC-2119">MAY</term>
+                    override the short description in the topic if the
+                      <xmlelement>topicref</xmlelement> element specifies a <xmlatt>copy-to</xmlatt>
+                    attribute.</p>
+                </entry>
+                <entry>
+                  <p>When processors generate link previews that are based on the map context, they
+                      <term outputclass="RFC-2119">SHOULD</term> use the content of the
+                      <xmlelement>shortdesc</xmlelement> that is located in the map rather than the
+                      <xmlelement>shortdesc</xmlelement> that is located in the DITA topic. However,
+                    when processors render the topic itself, they <term outputclass="RFC-2119"
+                      >SHOULD</term> use the content of the <xmlelement>shortdesc</xmlelement>
+                    element located in the DITA topic<line-through>, unless the
+                        <xmlatt>copy-to</xmlatt> attribute is specified on the topic reference in
+                      the map</line-through>.</p>
+                  <p><line-through>The short description in the map <term outputclass="RFC-2119"
+                        >MAY</term> override the short description in the topic if the
+                        <xmlelement>topicref</xmlelement> element specifies a
+                        <xmlatt>copy-to</xmlatt> attribute.</line-through></p>
+                </entry>
+              </row>
+              <row>
+                <entry morerows="1"><filepath>commonAttributes.dita</filepath></entry>
+                <entry>
+                  <dl>
+                    <dlentry id="topicrefatts">
+                      <dt>Topicref-element attributes</dt>
+                      <dd>Includes attributes defined on <xmlelement>topicref</xmlelement> and on
+                        most specializations of the <xmlelement>topicref</xmlelement> element:
+                          <xmlatt>copy-to</xmlatt>.</dd>
+                    </dlentry>
+                  </dl>
+                </entry>
+                <entry>
+                  <dl>
+                    <dlentry>
+                      <dt>Topicref-element attributes</dt>
+                      <dd>Includes attributes defined on
+                          <xmlelement>topicref</xmlelement><line-through> and on most
+                          specializations of the <xmlelement>topicref</xmlelement> element:
+                            <xmlatt>copy-to</xmlatt></line-through>.</dd>
+                    </dlentry>
+                  </dl>
+                </entry>
+              </row>
+              <row>
+                <entry>
+                  <dl>
+                    <dlentry id="copy-to" platform="dita">
+                      <dt><xmlatt>copy-to</xmlatt> (topicref-element attributes)</dt>
+                      <dd>
+                        <!--Updated based on TC meeting 1 April 2014, to allow references to non DITA, but disallow non local.-->
+                        <p>Use the <xmlatt>copy-to</xmlatt> attribute on the
+                            <xmlelement>topicref</xmlelement> element to provide a different
+                          resource name for a particular instance of a resource referenced by the
+                            <xmlelement>topicref</xmlelement> (for example, to separate out the
+                          different versions of the topic, rather than combining them on output). If
+                          applicable, the <xmlatt>copy-to</xmlatt> value can include path
+                          information. The links and navigation associated with that instance will
+                          point to a copy of the topic with the file name you specified. </p>
+                        <p>Applications <term outputclass="RFC-2119">MAY</term> support
+                            <xmlatt>copy-to</xmlatt> for references to local non-DITA resources.</p>
+                        <p>The <xmlatt>copy-to</xmlatt> attribute is not supported for references to
+                          resources where the effective value for <xmlatt>scope</xmlatt> is "peer"
+                          or "external".</p>
+                        <p>Use the <xmlelement>linktext</xmlelement> and
+                            <xmlelement>shortdesc</xmlelement> in the
+                            <xmlelement>topicref</xmlelement>'s <xmlelement>topicmeta</xmlelement>
+                          to provide a unique name and short description for the new copy. </p>
+                      </dd>
+                    </dlentry>
+                  </dl>
+                </entry>
+                <entry>
+                  <dl>
+                    <dlentry platform="dita">
+                      <dt><line-through><xmlatt>copy-to</xmlatt> (topicref-element
+                          attributes)</line-through></dt>
+                      <dd>
+                        <!--Updated based on TC meeting 1 April 2014, to allow references to non DITA, but disallow non local.-->
+                        <p><line-through>Use the <xmlatt>copy-to</xmlatt> attribute on the
+                              <xmlelement>topicref</xmlelement> element to provide a different
+                            resource name for a particular instance of a resource referenced by the
+                              <xmlelement>topicref</xmlelement> (for example, to separate out the
+                            different versions of the topic, rather than combining them on output).
+                            If applicable, the <xmlatt>copy-to</xmlatt> value can include path
+                            information. The links and navigation associated with that instance will
+                            point to a copy of the topic with the file name you specified.
+                          </line-through></p>
+                        <p><line-through>Applications <term outputclass="RFC-2119">MAY</term>
+                            support <xmlatt>copy-to</xmlatt> for references to local non-DITA
+                            resources.</line-through></p>
+                        <p><line-through>The <xmlatt>copy-to</xmlatt> attribute is not supported for
+                            references to resources where the effective value for
+                              <xmlatt>scope</xmlatt> is "peer" or "external".</line-through></p>
+                        <p><line-through>Use the <xmlelement>linktext</xmlelement> and
+                              <xmlelement>shortdesc</xmlelement> in the
+                              <xmlelement>topicref</xmlelement>'s <xmlelement>topicmeta</xmlelement>
+                            to provide a unique name and short description for the new copy.
+                          </line-through></p>
+                      </dd>
+                    </dlentry>
+                  </dl>
+                </entry>
+              </row>
+              <row>
+                <entry><filepath>abstract.dita</filepath></entry>
+                <entry>
+                  <p id="1.2.1">When a <xmlelement>shortdesc</xmlelement> element occurs in a DITA
+                    map, it overrides the short description provided in the topic for the purpose of
+                    generating link previews, but does not replace the
+                      <xmlelement>shortdesc</xmlelement> in the rendered topic itself. This means
+                    that generated links to this topic will use the short description from the map
+                    for purposes any link previews provided with the link, while the rendered topic
+                    continues to use the short description inside the topic. If the
+                      <xmlelement>topicref</xmlelement> element in the DITA map also specifies the
+                      <xmlatt>copy-to</xmlatt> attribute, the content of the
+                      <xmlelement>shortdesc</xmlelement> element in the DITA map also overrides the
+                    short description provided in the topic. In this case, the rendered topic itself
+                    will display the <xmlelement>shortdesc</xmlelement> contents from the map in
+                    place of the <xmlelement>shortdesc</xmlelement> originally specified in the
+                    topic. Processors might not implement this behavior.</p>
+                </entry>
+                <entry>
+                  <p>When a <xmlelement>shortdesc</xmlelement> element occurs in a DITA map, it
+                    overrides the short description provided in the topic for the purpose of
+                    generating link previews, but does not replace the
+                      <xmlelement>shortdesc</xmlelement> in the rendered topic itself. This means
+                    that generated links to this topic will use the short description from the map
+                    for purposes any link previews provided with the link, while the rendered topic
+                    continues to use the short description inside the topic.<line-through> If the
+                        <xmlelement>topicref</xmlelement> element in the DITA map also specifies the
+                        <xmlatt>copy-to</xmlatt> attribute, the content of the
+                        <xmlelement>shortdesc</xmlelement> element in the DITA map also overrides
+                      the short description provided in the topic. In this case, the rendered topic
+                      itself will display the <xmlelement>shortdesc</xmlelement> contents from the
+                      map in place of the <xmlelement>shortdesc</xmlelement> originally specified in
+                      the topic. Processors might not implement this behavior.</line-through></p>
+                </entry>
+              </row>
+              <row>
+                <entry morerows="2"><filepath>dvrResourcePrefix.dita</filepath></entry>
+                <entry>For map branches that are implied by <xmlelement>ditavalref</xmlelement>
+                  elements, the value of the <xmlelement>dvrResourcePrefix</xmlelement> element
+                  contributes to the effective file names of resources that are referenced within
+                  the branch. The effective resource file name starts with the value of the
+                    <xmlelement>dvrResourcePrefix</xmlelement> element. <ph
+                    conkeyref="reuse-general/ditavalref-copyto"/></entry>
+                <entry>For map branches that are implied by <xmlelement>ditavalref</xmlelement>
+                  elements, the value of the <xmlelement>dvrResourcePrefix</xmlelement> element
+                  contributes to the effective file names and effective resource IDs of resources
+                  that are referenced within the branch. The effective resource file name or
+                  resource <xmlatt>appid</xmlatt> value starts with the value of the
+                    <xmlelement>dvrResourcePrefix</xmlelement> element. </entry>
+              </row>
+              <row>
+                <entry>
+                  <codeblock id="codeblock_e1m_hs5_y4b"> &lt;ph conkeyref="reuse-general/ditavalref-copyto"/></codeblock>
+                  <p>Some resources are not eligible for renaming, such as those marked with
+                      <codeph>scope="external"</codeph>. Rules for which resources are eligible for
+                    renaming, and what names are allowed as valid resource names, are the same as
+                    those for the <xmlatt>copy-to</xmlatt> attribute defined in <xref
+                      keyref="attributes-common/topicrefatts"/>.</p>
+                </entry>
+                <entry>
+                  <codeblock id="codeblock_ops_hs5_y4b"><line-through> &lt;ph conkeyref="reuse-general/ditavalref-copyto"/></line-through></codeblock>
+                  <p>Some resources are not eligible for renaming, such as those marked with
+                      <codeph>scope="external"</codeph>.<line-through> Rules for which resources are
+                      eligible for renaming, and what names are allowed as valid resource names, are
+                      the same as those for the <xmlatt>copy-to</xmlatt> attribute defined in <xref
+                        keyref="attributes-common/topicrefatts"/>.</line-through><draft-comment
+                      author="ekimber">Note that the referenced text (also deleted by this
+                      specification) does not actually define any rules, so this statement, at least
+                      as it exists in the DITA 2.0 source, was not good in any
+                    case.</draft-comment></p>
+                </entry>
+              </row>
+              <row>
+                <entry>
+                  <p><b>Example</b></p>
+                  <p>If the <xmlelement>dvrResourcePrefix</xmlelement> is specified in the following
+                    way:<codeblock id="codeblock_dd1_s55_y4b">&lt;topicref href="branch-01.dita">
+  &lt;ditavalref href="condition-01.ditaval">
+    &lt;ditavalmeta>
+      &lt;dvrResourcePrefix>cond01-&lt;/dvrResourcePrefix>
+    &lt;/ditavalmeta>
+  &lt;/ditavalref>
+  &lt;topicref href="topics/subtopic-01.dita"/>
+&lt;/topicref></codeblock></p>
+                  <p>Then the effective file name of the resource
+                      <filepath>subtopic-01.dita</filepath> is
+                      <filepath>cond01-subtopic-01.dita</filepath>, as though the
+                      <xmlatt>copy-to</xmlatt> attribute had been specified with that value on the
+                      <xmlelement>topicref</xmlelement> element that references
+                      <filepath>subtopic-01.dita</filepath>. <ph>Similarly, the effective file name
+                      of resource <filepath>branch-01.dita</filepath> is
+                        <filepath>cond01-branch-01.dita</filepath>.</ph></p>
+                </entry>
+                <entry>
+                  <p><b>Example</b></p>
+                  <p>If the <xmlelement>dvrResourcePrefix</xmlelement> is specified in the following
+                    way:<codeblock id="codeblock_osb_t55_y4b">&lt;topicref href="branch-01.dita">
+  &lt;ditavalref href="condition-01.ditaval">
+    &lt;ditavalmeta>
+      &lt;dvrResourcePrefix>cond01-&lt;/dvrResourcePrefix>
+    &lt;/ditavalmeta>
+  &lt;/ditavalref>
+  &lt;topicref href="topics/subtopic-01.dita"/>
+&lt;/topicref></codeblock></p>
+                  <p>Then the effective file name of the resource
+                      <filepath>subtopic-01.dita</filepath> is
+                      <filepath>cond01-subtopic-01.dita</filepath><line-through>, as though the
+                        <xmlatt>copy-to</xmlatt> attribute had been specified with that value on the
+                        <xmlelement>topicref</xmlelement> element that references
+                        <filepath>subtopic-01.dita</filepath></line-through>. <ph>Similarly, the
+                      effective file name of resource <filepath>branch-01.dita</filepath> is
+                        <filepath>cond01-branch-01.dita</filepath>.</ph></p>
+                  <p>If a descendant topicref within the branch includes
+                      <xmlelement>resourceid</xmlelement>, the effective <xmlatt>appid</xmlatt>
+                    value includes the resource prefix:</p>
+                  <codeblock id="codeblock_em1_3tz_jpb">&lt;topicref href="branch-01.dita">
+  &lt;ditavalref href="condition-01.ditaval">
+    &lt;ditavalmeta>
+      &lt;dvrResourcePrefix>cond01-&lt;/dvrResourcePrefix>
+    &lt;/ditavalmeta>
+  &lt;/ditavalref>
+  &lt;topicref href="topics/subtopic-01.dita">
+    &lt;topicmeta>
+      &lt;resourceid appid="ae35-unit-fault"/>
+    &lt;/topicmeta>
+  &lt;/topicref>
+&lt;/topicref></codeblock>
+                  <p>In this example the effective value of the <xmlatt>appid</xmlatt> attribute for
+                    topic <filepath>subtopic-01.dita</filepath> in the branch produced by the
+                    condition-01 ditaval is "<codeph>cond01-ae35-unit-fault</codeph>"</p>
+                </entry>
+              </row>
+              <row>
+                <entry morerows="2"><filepath>dvrResourceSuffix.dita</filepath></entry>
+                <entry>For map branches that are implied by <xmlelement>ditavalref</xmlelement>
+                  elements, the value of the <xmlelement>dvrResourceSuffix</xmlelement> element
+                  contributes to the effective file names of the resources that are referenced
+                  within the branch. The base part of the effective resource file name ends with the
+                  value of the <xmlelement>dvrResourceSuffix</xmlelement> element. The base part of
+                  the resource file name consists of the portion of the file name after any
+                  directory information, and before any period followed by the file extension. For
+                  example, in the original file name <filepath>task/install.dita</filepath>, the
+                  base portion of the file name is "install". If <xmlatt>copy-to</xmlatt> is
+                  specified on a topic reference where <xmlelement>dvrResourcePrefix</xmlelement> or
+                    <xmlelement>dvrResourceSuffix</xmlelement> based renaming is in effect, the
+                  prefixes or suffixes are applied to the resource name inside the
+                    <xmlatt>copy-to</xmlatt> attribute.</entry>
+                <entry>For map branches that are implied by <xmlelement>ditavalref</xmlelement>
+                  elements, the value of the <xmlelement>dvrResourceSuffix</xmlelement> element
+                  contributes to the effective file names and effective resource IDs of the
+                  resources that are referenced within the branch. The base part of the effective
+                  resource file name or <xmlatt>appid</xmlatt> value ends with the value of the
+                    <xmlelement>dvrResourceSuffix</xmlelement> element. The base part of the
+                  resource file name consists of the portion of the file name after any directory
+                  information, and before any period followed by the file extension. For example, in
+                  the original file name <filepath>task/install.dita</filepath>, the base portion of
+                  the file name is "install".</entry>
+              </row>
+              <row>
+                <entry>
+                  <p>Some resources are not eligible for renaming, such as those marked with
+                      <codeph>scope="external"</codeph>. Rules for which resources are eligible for
+                    renaming, and what names are allowed as valid resource names, are the same as
+                    those for the <xmlatt>copy-to</xmlatt> attribute defined in <xref
+                      keyref="attributes-common/topicrefatts"/>, with one exception. Where
+                      <xmlatt>copy-to</xmlatt> and <xmlelement>dvrResourcePrefix</xmlelement>
+                    <ph>might</ph> include path information, path information is not valid in
+                      <xmlelement>dvrResourceSuffix</xmlelement>.</p>
+                </entry>
+                <entry>
+                  <p>Some resources are not eligible for renaming, such as those marked with
+                      <codeph>scope="external"</codeph>.<line-through> Rules for which resources are
+                      eligible for renaming, and what names are allowed as valid resource names, are
+                      the same as those for the <xmlatt>copy-to</xmlatt> attribute defined in <xref
+                        keyref="attributes-common/topicrefatts"/>, with one exception.
+                    </line-through>Where <line-through><xmlatt>copy-to</xmlatt> and
+                      </line-through><xmlelement>dvrResourcePrefix</xmlelement>
+                    <ph>might</ph> include path information, path information is not valid in
+                      <xmlelement>dvrResourceSuffix</xmlelement>.</p>
+                </entry>
+              </row>
+              <row>
+                <entry>
+                  <p><b>Example</b></p>
+                  <p>If the <xmlelement>dvrResourceSuffix</xmlelement> is specified in the following
+                    way:<codeblock id="codeblock_djb_gv5_y4b">&lt;topicref href="branch-01.dita">
+  &lt;ditavalref href="condition-01.ditaval">
+    &lt;ditavalmeta>
+      &lt;dvrResourceSuffix>-cond01&lt;/dvrResourceSuffix>
+    &lt;/ditavalmeta>
+  &lt;/ditavalref>
+  &lt;topicref href="topics/subtopic-01.dita"/>
+&lt;/topicref></codeblock></p>
+                  <p>Then the effective file name of resource
+                      <filepath>topics/subtopic-01.dita</filepath> is
+                      <filepath>topics/subtopic-01-cond01.dita</filepath>, as though the
+                      <xmlatt>copy-to</xmlatt> attribute had been specified with that value on the
+                      <xmlelement>topicref</xmlelement> to
+                      <filepath>topics/subtopic-01.dita</filepath>. Similarly, the effective file
+                    name of resource <filepath>branch-01.dita</filepath> is
+                      <filepath>branch-01-cond01.dita</filepath>.</p>
+                </entry>
+                <entry>
+                  <p><b>Example</b></p>
+                  <p>If the <xmlelement>dvrResourceSuffix</xmlelement> is specified in the following
+                    way:<codeblock id="codeblock_x5f_hv5_y4b">&lt;topicref href="branch-01.dita">
+  &lt;ditavalref href="condition-01.ditaval">
+    &lt;ditavalmeta>
+      &lt;dvrResourceSuffix>-cond01&lt;/dvrResourceSuffix>
+    &lt;/ditavalmeta>
+  &lt;/ditavalref>
+  &lt;topicref href="topics/subtopic-01.dita"/>
+&lt;/topicref></codeblock></p>
+                  <p>Then the effective file name of resource
+                      <filepath>topics/subtopic-01.dita</filepath> is
+                      <filepath>topics/subtopic-01-cond01.dita</filepath><line-through>, as though
+                      the <xmlatt>copy-to</xmlatt> attribute had been specified with that value on
+                      the <xmlelement>topicref</xmlelement> to
+                        <filepath>topics/subtopic-01.dita</filepath></line-through>. Similarly, the
+                    effective file name of resource <filepath>branch-01.dita</filepath> is
+                      <filepath>branch-01-cond01.dita</filepath>.</p>
+                  <p>If a descendant topicref within the branch includes
+                      <xmlelement>resourceid</xmlelement>, the effective <xmlatt>appid</xmlatt>
+                    value includes the resource suffix:</p>
+                  <codeblock id="codeblock_m5w_wtz_jpb">&lt;topicref href="branch-01.dita">
+  &lt;ditavalref href="condition-01.ditaval">
+    &lt;ditavalmeta>
+      &lt;dvrResourceSuffix>-cond01&lt;/dvrResourceSuffix>
+    &lt;/ditavalmeta>
+  &lt;/ditavalref>
+  &lt;topicref href="topics/subtopic-01.dita">
+    &lt;topicmeta>
+      &lt;resourceid appid="ae35-unit-fault"/>
+    &lt;/topicmeta>
+  &lt;/topicref>
+&lt;/topicref></codeblock>
+                  <p>In this example the effective value of the <xmlatt>appid</xmlatt> attribute for
+                    topic <filepath>subtopic-01.dita</filepath> in the branch produced by the
+                    condition-01 ditaval is "<codeph>ae35-unit-fault-cond01</codeph>"</p>
+                </entry>
+              </row>
+              <row>
+                <entry><filepath>topichead.dita</filepath></entry>
+                <entry>The following attributes are available on this element: <xref
+                    keyref="attributes-universal"/>, <xref keyref="attributes-common/commonmapatts"
+                  /> (except for <xmlatt>locktitle</xmlatt>), and <xmlatt>copy-to</xmlatt> from
+                    <xref keyref="attributes-common/topicrefatts"/>. This element also uses the
+                    <xmlatt>scope</xmlatt>, <xmlatt>format</xmlatt>, and <xmlatt>type</xmlatt>
+                  attributes from <xref keyref="attributes-common/linkatts"/>.</entry>
+                <entry>The following attributes are available on this element: <xref
+                    keyref="attributes-universal"/>, <xref keyref="attributes-common/commonmapatts"
+                  /> (except for <xmlatt>locktitle</xmlatt>)<line-through>, and
+                      <xmlatt>copy-to</xmlatt></line-through> from <xref
+                    keyref="attributes-common/topicrefatts"/>. This element also uses the
+                    <xmlatt>scope</xmlatt>, <xmlatt>format</xmlatt>, and <xmlatt>type</xmlatt>
+                  attributes from <xref keyref="attributes-common/linkatts"/>.</entry>
+              </row>
+              <row>
+                <entry><filepath>base-attributes-a-to-z.dita</filepath></entry>
+                <entry>
+                  <codeblock id="codeblock_pb4_rv5_y4b">&lt;sli>&lt;xref keyref="attributes-common/copy-to"/>&lt;/sli></codeblock>
+                </entry>
+                <entry>
+                  <codeblock id="codeblock_rrr_sv5_y4b"><line-through>&lt;sli>&lt;xref keyref="attributes-common/copy-to"/>&lt;/sli></line-through></codeblock>
+                </entry>
+              </row>
+              <row>
+                <entry><filepath>interoperability-considerations.dita</filepath></entry>
+                <entry>
+                  <p><b>Copy-To Processing</b></p>
+                  <p>If copy-to processing is done before filtering, two
+                      <xmlelement>topicref</xmlelement> elements, only one of which is applicable,
+                    could specify the same <xmlatt>copy-to</xmlatt> target, leading to a conflict
+                    and a potential ambiguity about which governs. If the
+                      <xmlelement>topicref</xmlelement> elements are filtered before
+                      <xmlatt>copy-to</xmlatt> processing, the conflict does not occur.</p>
+                </entry>
+                <entry>
+                  <p><b><line-through>Copy-To Processing</line-through></b></p>
+                  <p><line-through>If copy-to processing is done before filtering, two
+                        <xmlelement>topicref</xmlelement> elements, only one of which is applicable,
+                      could specify the same <xmlatt>copy-to</xmlatt> target, leading to a conflict
+                      and a potential ambiguity about which governs. If the
+                        <xmlelement>topicref</xmlelement> elements are filtered before
+                        <xmlatt>copy-to</xmlatt> processing, the conflict does not
+                      occur.</line-through></p>
+                </entry>
+              </row>
+              <row>
+                <entry morerows="1"><filepath>resourceid.dita</filepath></entry>
+                <entry>
+                  <p><b>Usage information</b></p>
+                  <p>The <xmlatt>appid</xmlatt> and <xmlatt>appname</xmlatt> attributes are
+                    available to associate an ID with an application. Multiple
+                      <xmlatt>appid</xmlatt> values can be associated with a single
+                      <xmlatt>appname</xmlatt> value, and multiple <xmlatt>appname</xmlatt> values
+                    can be associated with a single <xmlatt>appid</xmlatt> value. Because the values
+                    for the <xmlatt>appid</xmlatt> and <xmlatt>appname</xmlatt> attributes work in
+                    combination to specify a specific ID for a specific application, each
+                    combination of values for the <xmlatt>appid</xmlatt> and
+                      <xmlatt>appname</xmlatt> attributes should be unique within the context of a
+                    single root map.</p>
+                </entry>
+                <entry>
+                  <p><b>Usage information</b></p>
+                  <p>The <xmlatt>appid</xmlatt> and <xmlatt>appname</xmlatt> attributes are
+                    available to associate an ID with an application. Multiple
+                      <xmlatt>appid</xmlatt> values can be associated with a single
+                      <xmlatt>appname</xmlatt> value, and multiple <xmlatt>appname</xmlatt> values
+                    can be associated with a single <xmlatt>appid</xmlatt> value. Because the values
+                    for the <xmlatt>appid</xmlatt> and <xmlatt>appname</xmlatt> attributes work in
+                    combination to specify a specific ID for a specific application, each
+                    combination of values for the <xmlatt>appid</xmlatt> and
+                      <xmlatt>appname</xmlatt> attributes should be unique within the context of a
+                    single root map.</p>
+                </entry>
+              </row>
+              <row>
+                <entry/>
+                <entry>See revised reference entry for <xmlelement>resourceid</xmlelement>
+                  below.</entry>
+              </row>
+            </tbody>
+          </tgroup>
+        </table>
+      </section>
+      <section>
+        <title>Migration plans for backwards incompatibilities</title>
+        <p>Maps that use <xmlatt>copy-to</xmlatt> will need to be migrated. Migration actions may
+          include:</p>
+        <ul id="ul_vj5_s3p_xgb">
+          <li>The <xmlatt>copy-to</xmlatt> attributes must be removed.</li>
+          <li>
+            <p>Topicrefs that use <xmlatt>copy-to</xmlatt> will likely need to add one or more
+                <xmlelement>resourceid</xmlelement> elements with an <xmlatt>appid-role</xmlatt> of
+              "deliverable-anchor".</p>
+            <p>Alternatively, the topic to which the <xmlatt>copy-to</xmlatt> applied could be
+              literally copied in the source repository and the topicref updated to refer to the new
+              copy. This would allow existing direct URI references to the <xmlatt>copy-to</xmlatt>
+              value to continue to work as they have.</p>
+          </li>
+          <li>For uses of topics that are targets of direct URI cross references or content
+            references add one or more keys to the topic reference and replace the direct URI
+            references with references to the new keys. </li>
+          <li>Add <xmlelement>resourceid</xmlelement> elements to topic references or to topics in
+            order to assign deliverable anchors to the uses of a topic (when used within topic
+            references) or to a topic without regard to use context (when used within a topic's
+            prolog).</li>
+        </ul>
+      </section>
+      <p>Processors that depend on or expect the use of <xmlatt>copy-to</xmlatt>, for example to
+        signal the generation of distinct artifacts from that use of a topic, will need to implement
+        the new <xmlatt>appid-role</xmlatt> attribute.</p>
+      <p>Existing specialization and constrain modules that declare the <xmlatt>copy-to</xmlatt>
+        attribute will need to remove the attribute declaration.</p>
+      <p>Specialization and constraint modules that extend or constrain
+          <xmlelement>resourceid</xmlelement> may need to be updated to reflect the new
+          <xmlatt>appid-role</xmlatt> attribute.</p>
+      <p>Processors may need to provide new features by which their deliverable processes can be
+        configured and controlled to do the following:<ul id="ul_clk_dlm_tmb">
+          <li>Produce deliverable anchors that are consistent for deliverables generated from
+            different versions in time of the same root map (i.e., consistent HTML filenames in
+            HTML-based deliverables, consistent anchors in PDF documents, etc.)</li>
+          <li>Produce multiple or single deliverable artifacts for multiple uses of a given topic.
+            This could be a global setting (such as DITA Open Toolkit's "ensure unique" runtime
+            option), could be based on some convention applied to the use of key scopes, could use
+            private metadata set on topicrefs or topics, or some processor-specific configuration
+            facility separate from the DITA source.</li>
+          <li>Control how multi-part deliverables handle topicheads: as navigation-only or as though
+            they were title-only topics. Note that in monolithic deliverables such as PDF there is
+            normally no useful presentation distinction between topicheads and title-only topics
+            because both should contribute to the titled hierarchy reflected in the main content
+            flow of the deliverable.</li>
+          <li>Implement the use of <xmlelement>resourceid</xmlelement> with an
+              <xmlatt>appid-role</xmlatt> of "delivable-anchor" to determine deliverable URIs.</li>
+        </ul></p>
+    </body>
+    <reference id="resourceid" xml:lang="en-us">
+      <title><xmlelement>resourceid</xmlelement></title>
+      <shortdesc>A resource ID provides an identifier for applications that must use their own
+        identifier scheme, such as context-sensitive help systems and databases.</shortdesc>
+      <prolog>
+        <metadata>
+          <keywords>
+            <indexterm>elements<indexterm>prolog<indexterm><xmlelement>resourceid</xmlelement></indexterm></indexterm></indexterm>
+            <indexterm>prolog
+              elements<indexterm><xmlelement>resourceid</xmlelement></indexterm></indexterm>
+          </keywords>
+        </metadata>
+      </prolog>
+      <refbody>
+        <section id="usage-information">
+          <title>Usage information</title>
+          <p>The <xmlatt>appid</xmlatt> and <xmlatt>appname</xmlatt> attributes are available to
+            associate an ID or deliverable anchor component with an application. Multiple
+              <xmlatt>appid</xmlatt> values can be associated with a single <xmlatt>appname</xmlatt>
+            value, and multiple <xmlatt>appname</xmlatt> values can be associated with a single
+              <xmlatt>appid</xmlatt> value. Because the values for the <xmlatt>appid</xmlatt> and
+              <xmlatt>appname</xmlatt> attributes work in combination to specify a specific ID for a
+            specific application, each combination of values for the <xmlatt>appid</xmlatt> and
+              <xmlatt>appname</xmlatt> attributes should be unique within the context of a single
+            root map. The <xmlatt>appid</xmlatt> attribute <i>contributes</i> to deliverable anchors
+            while <xmlatt>ux-context-string</xmlatt> specifies an exact context-sensitive help
+            context identifier. Effective <xmlatt>appid</xmlatt> values reflect the application of
+            any resource prefix or suffix values from <xmlelement>ditavalref</xmlelement>
+            elements.</p>
+        </section>
+        <section id="section_zyn_l4v_y4b">
+          <title>Processing expectations </title>
+          <p>Processors determine which <xmlelement>resourceid</xmlelement> elements apply to them,
+            normally by examining the <xmlatt>appname</xmlatt> value, if present. Processors are
+            free to assume that a <xmlelement>resourceid</xmlelement> element with no
+              <xmlatt>appname</xmlatt> attribute applies to them. Normal filtering can also be used
+            to control which resource IDs are used for a given deliverable, i.e., filtering on
+              <xmlatt>deliveryTarget</xmlatt>.</p>
+          <p>When the <xmlatt>appid-role</xmlatt> value is "deliverable-anchor", the resource ID is
+            intended to contribute to the effective anchor URI of the resource as delivered in the
+            deliverables to which the resource ID applies, i.e., the base part of an HTML filename,
+            a URI fragment identifier, a PDF anchor name, etc. Processors MAY choose to use IDs with
+            the role "context-sensitive-help" to construct deliverable anchors in any kind of
+            deliverable. A given deliverable component MAY have any number of anchors associated
+            with it if the deliverable provides for multiple anchors (for example, a single topic
+            might get multiple anchors in a PDF and multiple <xmlelement>a</xmlelement> elements
+            with different <xmlatt>id</xmlatt> values in an HTML deliverable).</p>
+          <p>When <xmlatt>appid-role</xmlatt> is "deliverable-anchor", processors that accept the
+              <xmlelement>resourceid</xmlelement> element as applying to them SHOULD use the
+              <xmlatt>appid</xmlatt> value when constructing a delivery URI for the resource. The
+            details of how a processor uses <xmlatt>appid</xmlatt> values in the construction of
+            URIs is processor dependent. However the resulting URI SHOULD reflect as much as
+            possible the original <xmlatt>appid</xmlatt> in such a way that one can reasonably go
+            from the URI to the <xmlelement>resourceid</xmlelement> element that may have
+            contributed to it.</p>
+          <p>Processors MAY use other properties of the referenced resource or of the reference to
+            the resource to construct full deliverable anchors, for example, using key scope names,
+            key names, or source filenames to construct unique anchor values. Processors SHOULD
+            clearly document the algorithms used to construct anchors.</p>
+          <p>To the greatest degree possible, processors SHOULD ensure that a resource ID used for
+            the same resource and produced as the same deliverable type from the same DITA source,
+            filtering conditions, and processor settings, will result in the same deliverable URI.
+            This should always be true for the same version in time of the DITA source and should be
+            true for closely-related different versions in time of the same source. For example,
+            producing a deliverable from a new version of the DITA source where the source was
+            revised but large structural changes were not made should result in the same deliverable
+            URIs as for the previous version if at all possible.</p>
+          <p>The intent of these expectations is to encourage the stability of deliverable URIs over
+            time as well as to make it possible, if not easy, to correlate URIs in deliverables back
+            to the resource IDs from which they were derived.</p>
+        </section>
+        <section id="attributes">
+          <title>Attributes</title>
+          <p>The following attributes are available on this element: <xref
+              keyref="attributes-universal"/> and the attributes defined below.</p>
+          <dl id="dl_mfb_myv_y4b">
+            <dlentry id="appname">
+              <dt><xmlatt>appname</xmlatt></dt>
+              <dd><ph>Specifies a name for the external application that references the topic.</ph>
+              </dd>
+            </dlentry>
+            <dlentry id="appid">
+              <dt><xmlatt>appid</xmlatt></dt>
+              <dd>Specifies an ID used by an application to identify the topic. <p>The values used
+                  for <xmlatt>appid</xmlatt> when <xmlatt>appid-role</xmlatt> is
+                  "deliverable-anchor" SHOULD be limited to values that can contribute to any of the
+                  following URI components:<ul id="ul_nsk_b4f_l4b">
+                    <li>the last path component of any URI path</li>
+                    <li>fragment identifiers</li>
+                    <li>query parameters.</li>
+                  </ul><xmlatt>appid</xmlatt> values SHOULD NOT contain multiple URI path
+                  components.</p><p><xmlatt>appid</xmlatt> values should avoid specifying
+                  deliverable-specific aspects of URIs such as filename extensions. For example, for
+                  a targeted deliverable that produces HTML files as its primary deliverable
+                  component, <xmlatt>appid</xmlatt> values should specify only the base filename for
+                  the delivered files, i.e., "installation-guide" not
+                    "installation-guide.html".<note id="note_e35_t4v_y4b">In the general case, map
+                    authors cannot know or predict the full URIs of deliverables produced by a given
+                    deliverable producer. Therefore, deliverable-specific values such as relative
+                    paths ("../foo/bar") and filenames with extensions are very likely to be
+                    incorrect in the final deliverable. It is ultimately up to processors to manage
+                    the URI structure of the deliverable. There is no necessary relationship between
+                    either the source organization of topics and maps or the map-defined hierarchy
+                    of topics and the organizational structure of a given deliverable. Thus, making
+                    any assumption, as a map author, about where a given deliverable component will
+                    be relative to other components, especially in the face of the reuse of submaps,
+                    is risky. Even if the targeted processor produces a certain result today it may
+                    not do so tomorrow. Thus it is prudent to keep <xmlatt>appid</xmlatt> values as
+                    general-purpose as possible.</note></p></dd>
+            </dlentry>
+            <dlentry>
+              <dt><xmlatt>appid-role</xmlatt></dt>
+              <dd>Specifies the role the ID plays for the applications the ID is intended for. The
+                value is a single name token. Applications MAY define their own
+                  <xmlatt>appid-role</xmlatt> values, If not specified, the effective value of
+                  <xmlatt>appid-role</xmlatt> is "context-sensitive-help". Applications MUST
+                recognize the following values:<dl id="dl_xmd_hnv_y4b">
+                  <dlentry>
+                    <dt>deliverable-anchor</dt>
+                    <dd>The <xmlatt>appid</xmlatt> value SHOULD be used to construct anchors for the
+                      associated resource in any deliverables associated with the
+                        <xmlelement>resourceid</xmlelement>.</dd>
+                  </dlentry>
+                  <dlentry>
+                    <dt>context-sensitive-help</dt>
+                    <dd>The <xmlatt>appid</xmlatt> value SHOULD be used in connecting the associated
+                      resource with application components that use the resource as context
+                      sensitive help.</dd>
+                  </dlentry>
+                </dl></dd>
+            </dlentry>
+          </dl>
+          <dl id="dl_nfb_myv_y4b">
+            <dlentry>
+              <dt><xmlatt>ux-context-string</xmlatt></dt>
+              <dd>Specifies the value of a user-assistance context-string that is used to identify
+                the topic.</dd>
+            </dlentry>
+            <dlentry>
+              <dt><xmlatt>ux-source-priority</xmlatt></dt>
+              <dd>
+                <p>Specifies precedence for handling <xmlelement>resourceid</xmlelement> definitions
+                  that exist in both a map and a topic. This attribute only is valid when used
+                  within a <xmlelement>topicref</xmlelement> element in a map. <ph>The allowable
+                    values are <keyword>-dita-use-conref-target</keyword> and the
+                  following:</ph></p>
+                <dl id="dl_ofb_myv_y4b">
+                  <dlentry>
+                    <dt>topic-and-map</dt>
+                    <dd>Use IDs from both the topic and map.</dd>
+                  </dlentry>
+                  <dlentry>
+                    <dt>topic-only</dt>
+                    <dd>Use IDs from the topic only.</dd>
+                  </dlentry>
+                  <dlentry>
+                    <dt>map-only</dt>
+                    <dd>Use IDs from the map only.</dd>
+                  </dlentry>
+                  <dlentry>
+                    <dt>map-takes-priority</dt>
+                    <dd>Use the IDs from the map (if they exist); otherwise, use IDs from the
+                      topic.</dd>
+                  </dlentry>
+                  <dlentry>
+                    <dt>topic-takes-priority</dt>
+                    <dd>Use the IDs from the topic (if they exist); otherwise, use IDs from the
+                      map.</dd>
+                  </dlentry>
+                </dl>
+              </dd>
+            </dlentry>
+            <dlentry>
+              <dt><xmlatt>ux-windowref</xmlatt></dt>
+              <dd>References the <xmlatt>name</xmlatt> attribute on the
+                  <xmlelement>ux-window</xmlelement> element that is used to display the topic when
+                called from a help API.</dd>
+            </dlentry>
+          </dl>
+        </section>
+        <example id="example" otherprops="examples">
+          <title>Example</title>
+          <p>In the following example, user-assistance context hooks are applied to three topics
+            that are referenced from a DITA map. The second topic has two hooks for the same
+            topic.</p>
+          <codeblock id="codeblock_pfb_myv_y4b">&lt;map title="Widget Help">
+ &lt;topicref href="file_ops.dita" type="concept">
+   &lt;topicref href="saving.dita" type="task">
+     &lt;topicmeta>
+     <b>&lt;resourceid appname="ua" appid="1234" ux-context-string="idh_filesave"
+     ux-source-priority="topic-only" /></b>
+     &lt;/topicmeta>
+   &lt;/topicref>
+   &lt;topicref href="deleting.dita" type="task">
+     &lt;topicmeta>
+      <b>&lt;resourceid appname="ua" 
+           appid="2345" ux-context-string="idh_filedelete" /&gt;</b>
+      <b>&lt;resourceid appname="ua" 
+           appid="6789" ux-context-string="idh_filekill" /&gt;</b>
+     &lt;/topicmeta>
+   &lt;/topicref>
+   &lt;topicref href="editing.dita" type="task">
+     &lt;topicmeta>
+       <b>&lt;resourceid appname="ua" 
+            appid="5432" ux-context-string="idh_fileedit" ux-windowref="csh"  /&gt;</b>
+     &lt;/topicmeta>
+   &lt;/topicref>
+&lt;/topicref>
+&lt;/map></codeblock>
+          <p>In the following example, a user-assistance context hook is defined in the prolog of a
+            task topic. The context hook is made up of a context ID (value for
+              <xmlatt>appid</xmlatt> attribute) and a context string (value for
+              <xmlatt>ux-context-string</xmlatt> attribute). A user-assistance window profile also
+            is referenced for this topic. </p>
+          <codeblock id="codeblock_qfb_myv_y4b">&lt;task id="fedt">
+ &lt;title>Editing a File&lt;/title>
+ &lt;prolog>
+   <b>&lt;resourceid appname="ua" 
+         appid="5432" ux-context-string="idh_fileedit" ux-windowref="csh" /></b>
+ &lt;/prolog>
+ &lt;taskbody>
+  &lt;context>After you have created a new file, you can edit it.&lt;/context> 
+  &lt;steps>
+   &lt;step>&lt;cmd>Open...&lt;/cmd>&lt;/step>
+   &lt;step>&lt;cmd>Edit...&lt;/cmd>&lt;/step>
+   &lt;step>&lt;cmd>Save...&lt;/cmd>&lt;/step>
+  &lt;/steps>
+ &lt;/taskbody>
+&lt;/task></codeblock>
+          <p>In the following examples, intended anchor components are defined for two different
+            topicrefs to the same topic. The same topic is used in two different key scopes, where
+            each scope represents the documentation for a different model of the same base
+            device.<codeblock id="codeblock_sjb_qrv_y4b">&lt;map>
+  ...
+  &lt;topicref keyscope="model-01" keys="operation" keyref="topic-0100">
+    ...
+    &lt;topicref keys="replace-cartridge" keyref="topic-0014">
+      &lt;topicmeta>
+        <b>&lt;resourceid appid="replace_cartridge_model_01"</b>
+          <b>appid-role="deliverable-anchor"</b>
+        />
+      &lt;/topicmet>
+    &lt;/topicref>
+    ...
+  &lt;/topicref>
+  &lt;topicref keyscope="model-02" keys="operation" keyref="topic-0200">
+    ...
+    &lt;topicref keys="replace-cartridge" keyref="topic-0014">
+      &lt;topicmeta>
+        <b>&lt;resourceid appid="replace_cartridge_model_02"</b>
+          <b>appid-role="deliverable-anchor"</b>
+        />
+      &lt;/topicmet>
+    &lt;/topicref>
+    ...
+  &lt;/topicref>
+  ...
+&lt;/map></codeblock></p>
+          <p>For this content the HTML deliverable might generate two HTML files for the "replace
+            cartridge" topic with the names "replace_cartridge_model_01.html" and
+            "replace_cartridge_model_02.html" and for PDF the PDF anchors might just be the
+              <xmlatt>appid</xmlatt> values (as PDF anchors are just unique strings).</p>
+          <p>Because this map uses key scopes, the author could choose to let the key scopes
+            determine the full deliverable anchors, allowing the two topicrefs to use the same
+              <xmlatt>appid</xmlatt> values:<codeblock id="codeblock_zhx_ftv_y4b">&lt;map>
+  ...
+  &lt;topicref keyscope="model-01" keys="operation" keyref="topic-0100">
+    ...
+    &lt;topicref keys="replace-cartridge" keyref="topic-0014">
+      &lt;topicmeta>
+        <b>&lt;resourceid appid="replace_cartridge"</b>
+          <b>appid-role="deliverable-anchor"</b>
+        />
+      &lt;/topicmet>
+    &lt;/topicref>
+    ...
+  &lt;/topicref>
+  &lt;topicref keyscope="model-02" keys="operation" keyref="topic-0200">
+    ...
+    &lt;topicref keys="replace-cartridge" keyref="topic-0014">
+      &lt;topicmeta>
+        <b>&lt;resourceid appid="replace_cartridge"</b>
+          <b>appid-role="deliverable-anchor"</b>
+        />
+      &lt;/topicmet>
+    &lt;/topicref>
+    ...
+  &lt;/topicref>
+  ...
+&lt;/map></codeblock></p>
+          <p>This approach requires that the processors implement the use of key scope names to
+            construct deliverable anchors, making it less general over all but more convenient for
+            authors.</p>
+          <p>This example could be further simplified by moving the now-identical
+              <xmlelement>resourceid</xmlelement> elements from the topicrefs into the topic
+            itself:<codeblock id="codeblock_gml_ntv_y4b">&lt;topic id="topic-0200">
+  &lt;title>Replace the cartridge&lt;/title>
+  &lt;topicmeta>
+    <b>&lt;resourceid appid="replace_cartridge"</b>
+          <b>appid-role="deliverable-anchor"</b>
+     />
+  &lt;/topicmeta>
+  ...
+&lt;/topic></codeblock></p>
+          <p>The topic now specifies a base resource ID that, when combined with any applicable key
+            scopes, should result in use-specific deliverable anchors without the need to specify
+            the resource IDs in the referencing maps.</p>
+        </example>
+      </refbody>
+    </reference>
+  </topic>
+</dita>
+<?oxy_options track_changes="on"?>
