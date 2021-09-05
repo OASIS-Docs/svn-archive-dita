@@ -2,8 +2,7 @@
 <!DOCTYPE dita PUBLIC "-//OASIS//DTD DITA Composite//EN" "ditabase.dtd">
 <dita>
   <topic id="topic_aqh_5zt_3h">
-    <title>Stage three: #316 Add <xmlelement>diagnostics element</xmlelement> to troubleshooting
-      topic</title>
+    <title>Stage three: #316 Add <xmlelement>diagnostics</xmlelement> element to troubleshooting topic</title>
     <shortdesc>Add an optional <xmlelement>diagnostics</xmlelement> element to the troubleshooting
       topic. This element will provide a location for authors to provide information about how to
       determine the cause of a problem and thus apply the correct remedy.</shortdesc>
@@ -86,7 +85,7 @@
         </strow>
           <strow rev="01">
             <stentry>Revised stage 3 proposal submitted to reviewers</stentry>
-            <stentry/>
+            <stentry>September 7, 2021</stentry>
             <stentry/>
           </strow>
           <strow rev="01">
@@ -384,12 +383,7 @@
                           immediately followed by its remedy. Multiple cause-remedy pairs can
                           provide a series of successive fall-backs for resolving a
                           condition.</entry>
-                        <entry>For some conditions there could be more than one cause-remedy pair.
-                          The troubleshooting topic accommodates this. Typically, a cause is
-                          immediately followed by its remedy. Multiple cause-remedy pairs can
-                          provide a series of successive fall-backs for resolving a condition. An
-                          optional diagnostics section can be included to assist in determining
-                          which of the cause-remedy pairs applies to the specific situation.</entry>
+                        <entry>For some conditions there could be more than one cause-remedy pair. The troubleshooting topic accommodates this. Typically, a cause is immediately followed by its remedy. Multiple cause-remedy pairs can provide a series of successive fall-backs for resolving a condition. An optional diagnostics section can be included to point to the applicable cause-remedy pair or to other stand-alone topics that address the issue.</entry>
                       </row>
                     </tbody>
                   </tgroup>
@@ -400,22 +394,34 @@
                 <dl>
                   <dlentry>
                     <dt><xmlelement>diagnostics</xmlelement></dt>
-                    <dd>This optional element precedes <xmlelement>troubleSolution</xmlelement> and
-                      provides information used to determine which cause-remedy pair applies in a
-                      given situation.<p>The <xmlelement>diagnostics</xmlelement> element contains
-                        one of the following elements:<dl>
+                    <dd>This optional element precedes
+                        <xmlelement>troubleSolution</xmlelement> and
+                      provides information used to determine <ph rev="01"
+                        >which of multiple causes applies and to point to
+                        the appropriate remedy, either within a subsequent
+                          <xmlelement>troubleSolution</xmlelement> within
+                        the same topic or to another stand-alone
+                        topic</ph>.<p>The
+                          <xmlelement>diagnostics</xmlelement> element
+                        contains <ph rev="01">one or both</ph> of the
+                        following elements:<dl>
                           <dlentry>
                             <dt><xmlelement>diagnostics-general</xmlelement></dt>
-                            <dd>This element provides non-procedural diagnostic information, such as
-                              a flowchart diagram or a look-up table of symptoms. Results of the
-                              diagnostic may link to the specific cause-remedy section that applies
-                              to each result. </dd>
+                            <dd>This element provides non-procedural
+                              diagnostic information, such as a flowchart
+                              diagram or a look-up table of symptoms.
+                              Results of the diagnosis may link to the
+                              specific cause-remedy section <ph rev="01">or
+                                stand-alone topic</ph>  that applies to
+                              each result. </dd>
                           </dlentry>
                           <dlentry>
                             <dt><xmlelement>diagnostics-steps</xmlelement></dt>
-                            <dd>This element provides step-by-step instructions for diagnosing the
-                              problem. Step results may link to the specific cause-remedy section
-                              that applies.</dd>
+                            <dd>This element provides step-by-step
+                              instructions for diagnosing the problem. Step
+                              results may link to the specific cause-remedy
+                              section <ph rev="01">or stand-alone
+                                topic</ph>  that applies.</dd>
                           </dlentry>
                         </dl></p></dd>
                   </dlentry>
@@ -425,10 +431,7 @@
             </ul></li>
           <li>Update to section 3.10.4:<ul id="ul_khl_rqw_nlb">
               <li>New sections on the three new elements (see topics that follow)</li>
-            </ul><note>Updates to the example in section 3.10.4.1 were considered; however, because
-              the diagnostics section could contain two different approaches, it was decided to add
-              examples to those topics below, rather than attempt to make 3.10.4.1 comprehensive for
-              only one case.</note></li>
+            </ul><note>Updates to the example in section 3.10.4.1 were considered; however, because the diagnostics section could contain multiple approaches, it was decided to add examples to those topics below, rather than attempt to make 3.10.4.1 comprehensive for only one case.</note></li>
         </ul>
       </section>
 <section>
@@ -438,11 +441,14 @@
     </body>
 <reference id="diagnostics" xml:lang="en-us">
       <title><xmlelement>diagnostics</xmlelement></title>
-      <shortdesc>The <xmlelement>diagnostics</xmlelement> element is a container element for
-        diagnostic elements that help users determine which of several possible causes discussed
-        within the troubleshooting topic applies to the symptoms they are experiencing. Diagnostics
-        may be provided in text or table format within <xmlelement>diagnostics-general</xmlelement>
-        or in step-by-step format within <xmlelement>diagnostics-steps</xmlelement>.</shortdesc>
+      <shortdesc>The <xmlelement>diagnostics</xmlelement> element is a
+        container element for diagnostic elements that help users determine
+        which of several possible causes discussed within the
+        troubleshooting topic applies to the symptoms they are
+        experiencing. Diagnostics may be provided in text or table format
+        within <xmlelement>diagnostics-general</xmlelement>
+        <ph rev="01">and/or</ph> in step-by-step format within
+          <xmlelement>diagnostics-steps</xmlelement>.</shortdesc>
       <prolog>
         <metadata>
           <keywords>
@@ -473,25 +479,18 @@
               <xmlelement>diagnostics-general</xmlelement> and
               <xmlelement>diagnostics-steps</xmlelement> elements can be
             used in a troubleshooting topic.</p>
-          <p>In this scenario, the
-              <xmlelement>diagnostics-general</xmlelement> element contains
-            introductory information and a flow chart illustrates the
-            series of sequential troubleshooting steps that a user might
-            follow; the <xmlelement>diagnostics-steps</xmlelement> element
-            contains the actual procedure. Note that because the procedure
-            references external troubleshooting topics, the mandatory
-              <xmlelement>troublesolution</xmlelement> element is
-            empty.</p>
+          <p>In this scenario, the <xmlelement>diagnostics-general</xmlelement> element contains introductory information and a flow chart illustrates the series of sequential troubleshooting steps that a user might follow; the <xmlelement>diagnostics-steps</xmlelement> element contains the actual procedure. Note that because the procedure references external troubleshooting topics, the mandatory <xmlelement>troubleSolution</xmlelement> element is empty.</p>
           <codeblock><coderef href="issue316-diagnostics-element/ejol.dita"/></codeblock>
         </example>
       </refbody>
     </reference>
     <reference xml:lang="en-us" id="diagnostics-general">
       <title><xmlelement>diagnostics-general</xmlelement></title>
-      <shortdesc>The <xmlelement>diagnostics-general</xmlelement> element includes non-procedural
-        information that can help determine which of multiple cause-remedy pairs apply to a specific
-        situation. Results of the diagnostics may link to the specific cause-remedy section that
-        applies to each result. </shortdesc>
+      <shortdesc>The <xmlelement>diagnostics-general</xmlelement> element
+        includes non-procedural information that can help determine which
+        of multiple causes apply to a specific situation. Results of the
+        diagnosis may link to the specific cause-remedy section <ph
+          rev="01">or stand-alone topic</ph> that applies to each result. </shortdesc>
       <prolog>
         <metadata>
           <keywords/>
@@ -526,10 +525,11 @@
     </reference>
     <reference xml:lang="en-us" id="diagnostics-steps">
       <title><xmlelement>diagnostics-steps</xmlelement></title>
-      <shortdesc>The <xmlelement>diagnostics-steps</xmlelement> element includes step-by-step
-        information that can help determine which of multiple cause-remedy pairs apply to a specific
-        situation. Results of each diagnostic step may link to the specific cause-remedy section
-        that applies to each result. </shortdesc>
+      <shortdesc>The <xmlelement>diagnostics-steps</xmlelement> element
+        includes step-by-step information that can help determine which of
+        multiple causes apply to a specific situation. Results of each
+        diagnostic step may link to the specific cause-remedy section <ph
+          rev="01">or stand-alone topic</ph> that applies to each result. </shortdesc>
       <prolog>
         <metadata>
           <keywords/>
