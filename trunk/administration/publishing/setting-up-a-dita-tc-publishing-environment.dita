@@ -1,0 +1,95 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE task PUBLIC "-//OASIS//DTD DITA Task//EN" "task.dtd">
+<task id="setting-up-a-dita-tc-publishing-environment">
+    <title>Setting up a DITA TC publishing environment</title>
+    <shortdesc>To publish DITA-TC or OASIS styled documents, you need to
+    set up a publishing environment. You easily can do this using Oxygen
+    XML Editor.</shortdesc>
+    <taskbody>
+        <context>
+      <p>This procedure installs the DITA TC PDF stylesheets and sets up
+        transformation scenarios for generating the following PDFs:</p>
+      <ul>
+        <li>DITA TC PDF</li>
+        <li>DITA TC PDF with draft comments</li>
+        <li>OASIS committee note</li>
+        <li>OASIS committee note with draft comments</li>
+        <li>OASIS specification</li>
+        <li>OASIS specification with draft comments</li>
+      </ul>
+        </context>
+        <steps>
+            <step id="install-dita-ot">
+        <cmd>Download the latest version of DITA-OT from <xref
+            href="https://www.dita-ot.org/download" format="html"
+            scope="external"/>, and install it on your system.</cmd>
+      </step>
+      <step>
+        <cmd>Download and install the DITA TC stylesheets:</cmd>
+        <substeps>
+          <substep>
+            <cmd>Get the
+                <filepath>org.oasis-open.dita.publishing</filepath> plug-in
+              from the OASIS Open GitHub repository for DITA
+              stylesheets.</cmd>
+            <info>The URI for the repository is <xref
+                href="https://github.com/oasis-open/dita-stylesheets"
+                format="html" scope="external"/>. We suggest that you fork
+              the repository and create a local clone, but you can just
+              download the plug-in, if you want.</info>
+          </substep>
+          <substep>
+            <cmd>Copy the
+                <filepath>org.oasis-open.dita.publishing</filepath> plug-in
+              to the <filepath>plugins</filepath> directory of the DITA-OT
+              instance that you created in step <xref
+                href="#setting-up-a-dita-tc-publishing-environment/install-dita-ot"
+                format="dita"/>.</cmd>
+          </substep>
+          <substep>
+            <cmd>Integrate the plug-in.</cmd>
+          </substep>
+        </substeps>
+      </step>
+      <!--<step importance="optional"><cmd>Download the DITA 2.0 grammar files; use them to replace the grammar files in the relevant plug-ins shipped with DITA-OT.</cmd><choicetable frame="topbot" relcolwidth="1* 1*"><chhead><choptionhd>Plug-in</choptionhd><chdeschd>What it contains</chdeschd></chhead><chrow><choption><filepath>org.oasis-open.dita.v2_0</filepath></choption><chdesc>DITA 2.0 grammar files</chdesc></chrow><chrow><choption><filepath>org.oasis-open.dita.techcomm.v2_0</filepath></choption><chdesc>DITA Technical Content 2.0 grammar files</chdesc></chrow></choicetable><info>This step is necessary only if you want to work with the very latest DITA 2.0 grammar files.</info></step>-->
+      <step>
+        <cmd>Copy <filepath>DITA-TC-publishing.xpr</filepath> to the root
+          of the DITA-OT instance that you created in step <xref
+            href="#setting-up-a-dita-tc-publishing-environment/install-dita-ot"
+            format="dita"/>.</cmd>
+        <info>This Oxygen project file contains transformation scenarios.
+          It is located at <filepath>X</filepath>.</info>
+      </step>
+      <step>
+        <cmd>Open <filepath>DITA-TC-publishing.xpr</filepath> and edit it
+          to specify the following parameters</cmd>
+        <choicetable frame="topbot" relcolwidth="1* 1*">
+          <chhead>
+            <choptionhd>Option</choptionhd>
+            <chdeschd>Action</chdeschd>
+          </chhead>
+          <chrow>
+            <choption>Location of DITA-OT </choption>
+            <chdesc>Click <menucascade>
+                <uicontrol>Options</uicontrol>
+                <uicontrol>Preferences</uicontrol>
+              </menucascade>, and save the location of your DITA-OT to the
+              project.</chdesc>
+          </chrow>
+          <chrow>
+            <choption>Location of specification DITAVAL</choption>
+            <chdesc>Edit the specification transformation scenarios, and
+              specify the location of
+                <filepath>DITA2.0-spec.ditaval</filepath> on your
+              system.</chdesc>
+          </chrow>
+          <chrow>
+            <choption>PDF rendering engine</choption>
+            <chdesc>Edit the transformation scenarios, and specify the PDF
+              rendering engine that you want to use.</chdesc>
+          </chrow>
+        </choicetable>
+      </step>
+        </steps>
+    </taskbody>
+</task>
