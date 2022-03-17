@@ -1,0 +1,401 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE reference PUBLIC "-//OASIS//DTD DITA Reference//EN"
+ "reference.dtd">
+<reference id="IssueNumber00" xml:lang="en-us">
+  <title>Stage two: #647 Replace classification domain with new
+    attribute</title>
+  <shortdesc id="shortdesc">Replace the classification domain with a new
+    attribute: <xmlatt>subjectrefs</xmlatt></shortdesc>
+  <refbody>
+    <section>
+      <title>Champion</title>
+      <p>Kristen James Eberlein, Eberlein Consulting LLC</p>
+    </section>
+    <section>
+      <title>Tracking information</title>
+      <simpletable frame="all" relcolwidth="1.5* 1* 1.5*" id="stage-2">
+        <sthead>
+          <stentry>Event</stentry>
+          <stentry>Date</stentry>
+          <stentry>Links</stentry>
+        </sthead>
+        <strow>
+          <stentry>Initial suggestion</stentry>
+          <stentry><xref
+              href="https://lists.oasis-open.org/archives/dita/202112/msg00019.html"
+              format="html" scope="external">E-mail, 09 December
+              2021</xref></stentry>
+          <stentry><xref
+              href="https://lists.oasis-open.org/archives/dita/202201/msg00008.html"
+              format="html" scope="external">Minutes, 04 January
+              2022</xref></stentry>
+        </strow>
+        <strow>
+          <stentry>Stage 1 proposal accepted</stentry>
+          <stentry>11 January 2022</stentry>
+          <stentry>
+            <sl>
+              <sli><xref
+                  href="https://lists.oasis-open.org/archives/dita/202201/msg00020.html"
+                  format="html" scope="external">Minutes, 11 January
+                  2022</xref></sli>
+              <sli><xref
+                  href="https://github.com/oasis-tcs/dita/issues/647"
+                  format="html" scope="external">GitHub issue</xref></sli>
+            </sl>
+          </stentry>
+        </strow>
+        <strow>
+          <stentry>Stage 2 proposal submitted to TC for early feedback (not
+            applicable to all proposals)</stentry>
+          <stentry>Not applicable</stentry>
+          <stentry/>
+        </strow>
+        <strow>
+          <stentry>Stage 2 proposal submitted to reviewers</stentry>
+          <stentry><xref
+              href="https://lists.oasis-open.org/archives/dita/202203/msg00005.html"
+              format="html" scope="external">E-mail, 07 March
+            2022</xref></stentry>
+          <stentry>
+            <sl>
+              <sli>Carsten Brennecke, SAP</sli>
+              <sli>Gershon Joseph, Precision Content</sli>
+            </sl>
+            <p>I've also requested feedback from the following members of
+              the larger DITA community:</p>
+            <ul>
+              <li>Peyton Bentley, Kaplan</li>
+              <li>Joe Gelb, Zoomin Software</li>
+              <li>Pam Noreault, Ellucian</li>
+              <li>Shane Taylor, Cengage Group</li>
+            </ul>
+          </stentry>
+        </strow>
+        <strow>
+          <stentry>Stage 2 proposal submitted to TC</stentry>
+          <stentry><xref
+              href="https://lists.oasis-open.org/archives/dita/202203/msg00022.html"
+              format="html" scope="external">E-mail, 17 March
+            2022</xref></stentry>
+          <stentry/>
+        </strow>
+        <strow>
+          <stentry>Stage 2 proposal discussed by TC</stentry>
+          <stentry/>
+          <stentry/>
+        </strow>
+        <strow>
+          <stentry>Stage 2 proposal approved by TC</stentry>
+          <stentry/>
+          <stentry/>
+        </strow>
+      </simpletable>
+    </section>
+    <section>
+      <title>Original requirement or use case</title>
+      <p>The classification domain, introduced in DITA 1.2, is poorly
+        designed, difficult to use, and was never widely implemented.
+        However, it does provide the only mechanism for associating topic
+        references with subjects that are defined in a subject scheme map.
+        This proposal suggests removing the classification domain and
+        replacing it with a new attribute:
+        <xmlatt>subjectrefs</xmlatt>.</p>
+    </section>
+    <section>
+      <title>Use cases</title>
+      <p>The new attribute will enable authors to easily associate a topic
+        reference with a subject that is defined in a subject scheme
+        map.</p>
+    </section>
+    <section rev="2.0">
+      <title>New terminology</title>
+      <p>Not applicable</p>
+    </section>
+    <section id="proposed-solution">
+      <title>Proposed solution</title>
+      <div id="tech-requirements">
+        <p>Remove the classification domain and the classification map. Add
+          a new attribute to the <xmlelement>topicref</xmlelement> element
+          and certain specializations of
+          <xmlelement>topicref</xmlelement>.</p>
+        <p>Add a new attribute, <xmlatt>subjectrefs</xmlatt>, to the
+            <xmlelement>topicref</xmlelement> element and the following
+          specializations of <xmlelement>topicref</xmlelement>:</p>
+        <ul>
+          <li><xmlelement>keydef</xmlelement></li>
+          <li><xmlelement>mapref</xmlelement></li>
+          <li><xmlelement>topicgroup</xmlelement></li>
+          <li><xmlelement>topichead</xmlelement></li>
+        </ul>
+        <note>The <xmlatt>subjectrefs</xmlatt> attribute has no meaning if
+          it is specified on a key definition that defines variable text or
+          a key for an image.</note>
+        <p>The <xmlatt>subjectrefs</xmlatt> attribute will have the
+          following characteristics:</p>
+        <ul>
+          <li>It will cascade.</li>
+          <li>It will take multiple values, separated by white space. The
+            values are one or more keys, defined in a subject scheme
+            map.</li>
+        </ul>
+        <p>While the DITA TC does not want to introduce any processing
+          expectations for <xmlatt>subjectrefs</xmlatt> in the DITA 2.0
+          time frame, it is possible that we will introduce them in the
+          future.</p>
+      </div>
+    </section>
+    <section>
+      <title>Benefits</title>
+      <p>This proposal addresses the following questions:</p>
+      <dl>
+        <dlentry>
+          <dt>Who will benefit from this feature?</dt>
+          <dd>
+            <ul>
+              <li>Any implementation that wants to classify content using
+                subjects that are defined using a subject scheme map.</li>
+              <li>The DITA TC and DITA specification editors, who will not
+                have to maintain and support the classification
+                domain.</li>
+            </ul>
+          </dd>
+        </dlentry>
+        <dlentry>
+          <dt>What is the expected benefit?</dt>
+          <dd>This provides a significantly easier way to classify content
+            than using the markup that is provided with the classification
+            domain.</dd>
+        </dlentry>
+        <dlentry>
+          <dt>How many people probably will make use of this feature?</dt>
+          <dd>This is difficult to assess. It probably depends on whether
+            current processors implement some OOB processing or whether
+            early adopters contribute processing extensions to the DITA
+            users community.</dd>
+        </dlentry>
+        <dlentry>
+          <dt>How much of a positive impact is expected for the users who
+            will make use of the feature?</dt>
+          <dd>This is difficult to assess. Again, it depends on processor
+            support. However, it might open the way for small
+            implementations to develop simple approaches to faceted
+            browsing or metadata-driven user experiences.</dd>
+        </dlentry>
+      </dl>
+    </section>
+    <section>
+      <title>Technical requirements</title>
+      <p>See <xref href="#./proposed-solution" type="section"/> above. The
+        attribute will not contain translatable text, nor will it require
+        any particular set up for current users of DITA.</p>
+    </section>
+    <section rev="2.0">
+      <title>Backwards compatibility</title>
+      <p>This proposal removes the classification domain and the
+        classification map that was shipped with DITA 1.3. Implementing
+        this proposal will require the following changes to DITA 2.0:</p>
+      <dl>
+        <dlentry>
+          <dt>Removing the classification domain</dt>
+          <dd>
+            <ul>
+              <li><filepath>doctypes/dtd/subjectScheme/classifyDomain.ent</filepath></li>
+              <li><filepath>doctypes/dtd/subjectScheme/classifyDomain.mod</filepath></li>
+              <li><filepath>doctypes/rng/subjectScheme/classifyDomain.rng</filepath></li>
+            </ul>
+            <p>In addition, the catalog files that currently reference the
+              above files will need to be modified.</p>
+          </dd>
+        </dlentry>
+        <dlentry>
+          <dt>Removing the document-type shell for the classification
+            map</dt>
+          <dd>(From the technical content package)<ul>
+              <li>doctypes/dtd/classificationMap directory</li>
+              <li>doctypes/rng/classificationMap directory</li>
+            </ul></dd>
+          <dd>
+            <p>In addition, the catalog files that currently reference the
+              above files will need to be modified.</p>
+          </dd>
+        </dlentry>
+      </dl>
+      <p>The classification domain and the document-type shell for the
+        classification map will be loaded into the GitHub repository for
+        specializations that are removed from the DITA standard.</p>
+    </section>
+    <section rev="2.0">
+      <title>Migration plan</title>
+      <p>Implementations that use the classification domain and
+        classification map will need to do one of the following, if they
+        want to move to DITA 2.0:</p>
+      <ul>
+        <li>Download the classification domain from the GitHub repository
+          and integrate it into the relevant document-type shells. If the
+          implementation currently uses the OOB OASIS-provided
+          document-type shell for the classification map, they will need to
+          move to using a custom document-type shell.</li>
+        <li>Replace map markup that uses the classification domain with the
+          new <xmlatt>subjectrefs</xmlatt> attribute, as well as modifying
+          any processing that is based on the classification domain.</li>
+      </ul>
+    </section>
+    <section>
+      <title>Costs</title>
+      <p>This proposal will have an impact on the following groups:</p>
+      <dl>
+        <dlentry>
+          <dt>Maintainers of the grammar files</dt>
+          <dd>Small effort to move files from the current GitHub
+            repositories for the specification to the GitHub repository for
+            specializations removed from the DITA standard.</dd>
+        </dlentry>
+        <dlentry>
+          <dt>Editors of the DITA specification</dt>
+          <dd>
+            <ul>
+              <li>Remove the classification elements topics</li>
+              <li>Remove the "Classification maps" topic from the "DITA
+                maps processing" chapter</li>
+            </ul>
+          </dd>
+        </dlentry>
+        <dlentry>
+          <dt>Vendors of tools</dt>
+          <dd>Zoomin Software is the only company that uses the
+            classification domain, as far as the DITA TC is aware. They
+            will be affected in the same way as implementations that use
+            the classification domain.</dd>
+        </dlentry>
+        <dlentry>
+          <dt>DITA community-at-large</dt>
+          <dd>By removing the classification domain and replacing it with a
+            simple attribute, this change to the DITA specification should
+            reduce the complexity of the DITA standard. Given how few
+            companies have implemented the classification domain, the cost
+            of migration will be limited to a handful of companies. The
+            companies that currently use the classification domain, of
+            which the TC are aware, are Kaplan and Elucian. Cengage also
+            has expressed interest in deploying the classification domain,
+            although they have indicated that they thought the
+              <xmlatt>subjectrefs</xmlatt> attribute would be an acceptable
+            alternative.</dd>
+        </dlentry>
+        <dlentry>
+          <dt>Producing migration instructions or tools</dt>
+          <dd>These changes can be covered with minimal effort in the
+            planned committee note about migrating from DITA 1.x to DITA
+            2.0.</dd>
+        </dlentry>
+      </dl>
+    </section>
+    <section>
+      <title>Examples</title>
+      <p>This section contains examples of how the
+          <xmlatt>subjectrefs</xmlatt> attribute can be used. Each of the
+        following examples uses the following subject scheme map:</p>
+      <codeblock>&lt;subjectScheme>
+  &lt;subjectdef keys="content-types">
+    &lt;subjectdef keys="conceptual-material"/>
+    &lt;subjectdef keys="reference"/>
+    &lt;subjectdef keys="tutorial"/>
+  &lt;/subjectdef>
+  &lt;subjectdef keys="operating-systems">
+    &lt;subjectdef keys="linux"/>
+    &lt;subjectdef keys="macosx"/>
+    &lt;subjectdef keys="windows"/>
+  &lt;/subjectdef>
+  &lt;subjectdef keys="user-tasks">
+    &lt;subjectdef keys="administering"/>
+    &lt;subjectdef keys="developing"/>
+    &lt;subjectdef keys="installing"/>
+    &lt;subjectdef keys="troubleshooting"/>
+  &lt;/subjectdef>
+&lt;/subjectScheme></codeblock>
+      <fig>
+        <title>Example of the <xmlatt>subjectrefs</xmlatt> attribute
+          cascading</title>
+        <p>The following code sample shows how the
+            <xmlatt>subjectrefs</xmlatt> attribute cascades through a map
+          branch. It indicates that all the topic references in the branch
+          are associated with the subject of
+          <keyword>installing</keyword>.</p>
+        <codeblock>&lt;map>
+&lt;title>User assistance for the Acme Widget&lt;/title>
+&lt;!-- ... -->
+&lt;topicref keyref="install-overview" <b>subjectrefs="installing"</b>>
+  &lt;topicref keyref="install-linux"/>
+  &lt;topicref keyref="install-macosx"/>
+  &lt;topicref keyref="install-windows"/>
+&lt;/topicref>
+&lt;!-- ... -->
+&lt;/map></codeblock>
+        <p>Note that the key definitions for the topics in the above DITA
+          map are defined elsewhere.</p>
+      </fig>
+      <fig>
+        <title>Example of the <xmlatt>subjectrefs</xmlatt> cascading and
+          adding a value</title>
+        <p>The following code sample shows how the
+            <xmlatt>subjectrefs</xmlatt> attribute cascades through a map
+          branch and adds its value to an existing instance of the
+            <xmlatt>subjectrefs</xmlatt> attribute:</p>
+        <codeblock>&lt;map>
+&lt;title>User assistance for the Acme Widget&lt;/title>
+&lt;!-- ... -->
+&lt;topicref keyref="install-overview" <b>subjectrefs="installing"</b>>
+  &lt;topicref keyref="install-linux"/>
+  &lt;topicref keyref="install-macosx"/>
+  &lt;topicref keyref="install-windows"/>
+  &lt;topicref keyref="install-troubleshooting" <b>subjectrefs="troubleshooting"</b>/>
+&lt;/topicref>
+&lt;!-- ... -->
+&lt;/map></codeblock>
+        <p>The result is equivalent to the following markup:</p>
+        <codeblock>&lt;topicref keyref="install-troubleshooting" subjectrefs="installing troubleshooting"/></codeblock>
+      </fig>
+      <fig>
+        <title>Example of <xmlatt>subjectrefs</xmlatt> and
+            <xmlatt>cascade</xmlatt> attribute interacting</title>
+        <p>In the following code sample, the value for the
+            <xmlatt>subjectrefs</xmlatt> attribute cascades through a map
+          branch. However, the value of <keyword>installing</keyword> for
+          the <xmlatt>subjectrefs</xmlatt> attribute is not added to the
+          topic reference for the <filepath>troubleshooting.dita</filepath>
+          topic, since the topic reference specifies
+            <codeph>cascade="nomerge"</codeph>.</p>
+        <codeblock>&lt;map>
+&lt;title>User assistance for the Acme Widget&lt;/title>
+&lt;!-- ... -->
+&lt;topicref keyref="install-overview" <b>subjectrefs="installing"</b>>
+  &lt;topicref keyref="install-linux" subjectrefs="linux"/>
+  &lt;topicref keyref="install-macosx" subjectrefs="macosx"/>
+  &lt;topicref keyref="install-windows" subjectrefs="windows"/>
+  &lt;topicref href="troubleshooting.dita" <b>cascade="nomerge" subjectrefs="troubleshooting"</b>/>
+&lt;/topicref>
+&lt;!-- ... -->
+&lt;/map></codeblock>
+        <p>Note that if the topic reference to
+            <filepath>troubleshooting.dita</filepath> did not specify a
+          value for the <xmlatt>subjectrefs</xmlatt> attribute, then the
+          value of <keyword>installing</keyword> would cascade, since
+            <codeph>cascade="nomerge"</codeph> would have no meaning.</p>
+      </fig>
+      <fig>
+        <title>Example of <xmlatt>subjectrefs</xmlatt> specified on a key
+          definition</title>
+        <p>The following code sample shows a <xmlatt>subjectrefs</xmlatt>
+          attribute specified on a key definition:</p>
+        <codeblock>&lt;keydef href="../developing-code-samples.dita" keys="dev-samples" subjectrefs="developing"/></codeblock>
+        <p>Hopefully users will use such markup carefully, as it clearly
+          could introduce unexpected consequences if authors are unaware of
+            <xmlatt>subjectrefs</xmlatt> attributes that are specified on
+          the key definition.</p>
+      </fig>
+      <!--<p rev="2.0">If this proposal involves migration of existing DITA 1.3 content for compatibility with DITA 2.0, give examples of valid content before and after migration.</p>-->
+    </section>
+  </refbody>
+</reference>
+<?Pub Caret -3?>
+<?Pub *0000003625?>
