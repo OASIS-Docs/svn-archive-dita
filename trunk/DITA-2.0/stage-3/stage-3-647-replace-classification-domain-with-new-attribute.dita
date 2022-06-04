@@ -1,0 +1,522 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE dita PUBLIC "-//OASIS//DTD DITA Composite//EN" "ditabase.dtd">
+<dita>
+  <topic id="stage-3-647">
+    <title>Stage three: #647 Replace classification domain with a new
+      attribute</title>
+    <shortdesc>Replace classification domain with a new attribute:
+        <xmlatt>subjectrefs</xmlatt></shortdesc>
+    <body>
+      <section>
+        <title>Champion</title>
+        <p>Kristen James Eberlein, Eberlein Consulting LLC</p>
+      </section>
+      <section>
+        <title>Tracking information: Stage two</title>
+        <simpletable
+          conref="../stage-2/Stage-2-647-replace-classification-domain-with-new-attribute.dita#IssueNumber00/stage-2">
+          <strow/>
+        </simpletable>
+      </section>
+      <section>
+        <title>Tracking information: Stage three</title>
+        <!--<p>In the following table, insert cross references to e-mails to the TC list or meeting minutes:</p><ul><li>Be sure to use the public URL as the value of the <xmlatt>href</xmlatt> attribute</li><li>For link text for the cross references, use <q>E-mail, date month year</q>, <q>GitHub issue</q>, or <q>Minutes, date month year</q></li></ul>-->
+        <simpletable frame="all" relcolwidth="1.5* 1* 1.5*">
+          <sthead>
+            <stentry>Event</stentry>
+            <stentry>Date</stentry>
+            <stentry>Links or notes</stentry>
+          </sthead>
+          <strow>
+            <stentry>Stage 3 proposal submitted to reviewers</stentry>
+            <stentry><xref
+                href="https://lists.oasis-open.org/archives/dita/202206/msg00004.html"
+                format="html" scope="external">E-mail, 04 June
+              2022</xref></stentry>
+            <stentry>
+              <sl>
+                <sli>Robert Anderson, Oracle</sli>
+                <sli>Carsten Brennecke, SAP</sli>
+                <sli>Gershon Joseph, Precision Content</sli>
+                <sli>Eliot Kimber, ServiceNow</sli>
+              </sl>
+            </stentry>
+          </strow>
+          <strow>
+            <stentry>Stage 3 proposal submitted to TC</stentry>
+            <stentry>&lt;xref to e-mail sent to list></stentry>
+            <stentry/>
+          </strow>
+          <strow>
+            <stentry>Stage 3 proposal discussed</stentry>
+            <stentry>&lt;Date></stentry>
+            <stentry>&lt;xref to meeting minutes where discussed></stentry>
+          </strow>
+          <strow>
+            <stentry>Stage 3 proposal approved</stentry>
+            <stentry>&lt;Date></stentry>
+            <stentry>&lt;xref to meeting minutes where discussed></stentry>
+          </strow>
+          <!--<strow><stentry>Stage 3 proposal reopened</stentry><stentry/><stentry/></strow>-->
+          <!--<strow><stentry>Revised stage 3 proposal submitted to reviewer</stentry><stentry/><stentry/></strow>-->
+          <!--<strow><stentry>Revised stage 3 proposal submitted to TC</stentry><stentry/><stentry/></strow>-->
+          <!--<strow><stentry>Revised stage 3 proposal approved</stentry><stentry/><stentry/></strow>-->
+        </simpletable>
+      </section>
+      <section>
+        <title>Approved technical requirements</title>
+        <div
+          conref="../stage-2/Stage-2-647-replace-classification-domain-with-new-attribute.dita#IssueNumber00/tech-requirements"
+        />
+      </section>
+      <section>
+        <title>Dependencies or interrelated proposals</title>
+        <p>None.</p>
+      </section>
+      <section>
+        <title>Removed grammar files</title>
+        <p>The following grammar files need to be removed. In addition, the
+          catalog files that currently reference the following files will
+          need to be modified.</p>
+        <dl>
+          <dlentry>
+            <dt>Base</dt>
+            <dd>
+              <ul>
+                <li><filepath>doctypes/dtd/subjectScheme/classifyDomain.ent</filepath></li>
+                <li><filepath>doctypes/dtd/subjectScheme/classifyDomain.mod</filepath></li>
+                <li><filepath>doctypes/rng/subjectScheme/classifyDomain.rng</filepath></li>
+              </ul>
+            </dd>
+          </dlentry>
+          <dlentry>
+            <dt>Technical content</dt>
+            <dd>
+              <ul>
+                <li>doctypes/dtd/classificationMap directory</li>
+                <li>doctypes/rng/classificationMap directory</li>
+              </ul>
+            </dd>
+          </dlentry>
+        </dl>
+        <p>The classification domain and the document-type shell for a base
+          classification map will be loaded into the GitHub repository for
+          specializations that are removed from the DITA standard.</p>
+      </section>
+      <section>
+        <title>Modified grammar files</title>
+        <p>This proposal will require modifications to the following
+          files:</p>
+        <dl>
+          <dlentry>
+            <dt>Base edition</dt>
+            <dd>
+              <ul>
+                <li><filepath>dtd/base/map.mod</filepath></li>
+                <li><filepath>dtd/base/mapGroup.mod</filepath></li>
+                <li><filepath>rng/base/map.rng</filepath></li>
+                <li><filepath>rng/base/mapGroupDomain.rng</filepath></li>
+              </ul>
+            </dd>
+          </dlentry>
+          <dlentry>
+            <dt>Technical content edition</dt>
+            <dd>
+              <ul>
+                <li><filepath>dtd/technicalContent/glossrefDomain.mod</filepath></li>
+                <li><filepath>rng/technicalContent/glossrefDomain.mod</filepath></li>
+              </ul>
+              <p>No changes are required to the bookmap grammar files,
+                since the relevant attribute definitions reference the
+                topicref attribute entities that are defined in the base
+                grammar files.</p>
+            </dd>
+          </dlentry>
+        </dl>
+        <p>In the content below, the following conventions are used:</p>
+        <ul>
+          <li>Bold is used to indicate code to be added, for example,
+              <b>addition</b>.</li>
+          <li>Line-through and red text is used to indicate code to be
+            removed, for example,
+            <line-through>removal</line-through>.</li>
+          <li>Ellipses (…) indicate where code is snipped for brevity.</li>
+        </ul>
+        <fig>
+          <title>Changes to <filepath>map.mod</filepath></title>
+          <codeblock>&lt;!ENTITY % topicref-atts
+              "...
+               <b>subjectrefs
+                          CDATA
+                                    #IMPLIED</b>"
+>
+...
+&lt;!ENTITY % topicref-atts-without-format
+              "...
+               <b>subjectrefs
+                          CDATA
+                                    #IMPLIED"</b>
+></codeblock>
+        </fig>
+        <fig>
+          <title>Changes to <filepath>mapGroup.mod</filepath></title>
+          <codeblock>&lt;!ENTITY % keydef.attributes
+              "...
+               <b>subjectrefs
+                          CDATA
+                                    #IMPLIED</b>
+               %univ-atts;"
+></codeblock>
+        </fig>
+        <fig>
+          <title>Changes to <filepath>mapMod.rng</filepath><i/></title>
+          <codeblock>  &lt;div>
+    &lt;a:documentation>COMMON ATTRIBUTE SETS&lt;/a:documentation>
+
+    &lt;define name="topicref-atts">
+      ...
+      <b>&lt;optional>
+        &lt;attribute name="subjectrefs"/>
+      &lt;/optional></b>
+    &lt;/define>
+...
+    &lt;define name="topicref-atts-without-format">
+      ...    
+      <b>&lt;optional>
+        &lt;attribute name="subjectrefs"/>
+      &lt;/optional></b>
+    &lt;/define></codeblock>
+        </fig>
+        <fig>
+          <title>Changes to <filepath>mapGroupDomain.rng</filepath></title>
+          <codeblock>    &lt;div>
+      &lt;a:documentation>Key Definition&lt;/a:documentation>
+      ...
+      &lt;define name="keydef.attributes">
+      ...
+      <b>&lt;optional>
+        &lt;attribute name="subjectrefs"/>
+      &lt;/optional></b>
+        &lt;ref name="univ-atts"/>
+      &lt;/define></codeblock>
+        </fig>
+        <fig>
+          <title>Changes to <filepath>glossrefDomain.mod</filepath></title>
+          <codeblock>&lt;!ENTITY % glossref.attributes
+              "...
+               <b>subjectrefs
+                          CDATA
+                                    #IMPLIED</b>
+               %univ-atts;"
+></codeblock>
+        </fig>
+        <fig>
+          <title>Changes to <filepath>glossrefDomain.rng</filepath></title>
+          <codeblock>  &lt;div>
+    &lt;a:documentation>ELEMENT TYPE DECLARATIONS&lt;/a:documentation>
+
+    &lt;div>
+      &lt;a:documentation> LONG NAME: Glossary Reference &lt;/a:documentation>
+      ...
+      &lt;define name="glossref.attributes">
+        ...
+        <b>&lt;/optional>
+        &lt;optional>
+          &lt;attribute name="subjectrefs"/>
+        &lt;/optional></b>
+        &lt;ref name="univ-atts"/>
+      &lt;/define></codeblock>
+        </fig>
+      </section>
+      <section>
+        <title>Modified terminology</title>
+        <p>Not applicable</p>
+      </section>
+      <section>
+        <title>Modified specification documentation</title>
+        <p>The following topics need to be removed or modified:</p>
+        <dl>
+          <dlentry>
+            <dt>Topics and maps to be removed</dt>
+            <dd>
+              <ul>
+                <li><filepath>archSpec/base/classification-maps.dita</filepath></li>
+                <li><filepath>langRef/classification-domain-elements.ditamap</filepath></li>
+                <li><filepath>langRef/containers/classify-d.dita</filepath></li>
+                <li><filepath>langRef/base/subjectCell.dita</filepath></li>
+                <li><filepath>langRef/base/subjectref.dita</filepath></li>
+                <li><filepath>langRef/base/subjectref.dita</filepath></li>
+                <li><filepath>langRef/base/topicapply.dita</filepath></li>
+                <li><filepath>langRef/base/topicCell.dita</filepath></li>
+                <li><filepath>langRef/base/topicsubject.dita</filepath></li>
+                <li><filepath>langRef/base/topicSubjectHeader.dita</filepath></li>
+                <li><filepath>langRef/base/topicSubjectRow.dita</filepath></li>
+              </ul>
+            </dd>
+          </dlentry>
+          <dlentry>
+            <dt>Architectural topics and maps to be modified</dt>
+            <dd>
+              <simpletable relcolwidth="1* 1*">
+                <sthead>
+                  <stentry>File</stentry>
+                  <stentry>Modification</stentry>
+                </sthead>
+                <strow>
+                  <stentry><filepath>cascading-in-a-ditamap.dita</filepath></stentry>
+                  <stentry>Add <xmlatt>subjectrefs</xmlatt> to the list of
+                    attributes that cascade.</stentry>
+                </strow>
+                <strow>
+                  <stentry><filepath>cascading-of-attributes-from-map-to-map.dita</filepath></stentry>
+                  <stentry>Add <xmlatt>subjectrefs</xmlatt> to the list of
+                    attributes that cascade from map to map.</stentry>
+                </strow>
+                <strow>
+                  <stentry><filepath>subjectSchema.dita</filepath></stentry>
+                  <stentry>Remove the following sentence: "In conjunction
+                    with the classification domain, subject definitions can
+                    be used for retrieval and traversal of the content at
+                    run time when used with information viewing
+                    applications that provide such
+                    functionality."</stentry>
+                </strow>
+                <strow>
+                  <stentry><filepath>subject-scheme-maps.ditamap</filepath></stentry>
+                  <stentry>Remove reference to
+                      <filepath>classification-maps.dita</filepath>. Add
+                    references to new topics: <ul>
+                      <li><xref href="#subjectrefs-attribute" format="dita"
+                        /></li>
+                      <li><xref href="#subject-scheme-example"
+                          format="dita"/></li>
+                    </ul></stentry>
+                </strow>
+                <strow>
+                  <stentry><filepath>example-cascade-map-to-map-attributes.dita</filepath></stentry>
+                  <stentry>Modify the content as shown in <xref
+                      href="#example-how-attributes-cascade-from-maps"
+                      format="dita"/>. Modified content is marked with
+                      <codeph>rev="proposal-647"</codeph> and highlighted
+                    with blue in the PDF for this proposal.</stentry>
+                </strow>
+              </simpletable>
+            </dd>
+          </dlentry>
+          <dlentry>
+            <dt>Element-reference topics and maps to be modified</dt>
+            <dd>The following attribute definition for
+                <xmlatt>subjectrefs</xmlatt> will need to be added to the
+              appropriate attribute topic:<p>Specifies one or more subject
+                keys that are defined in a subject scheme map. Multiple
+                values are separated by white space.</p></dd>
+            <dd>
+              <dl>
+                <dlentry>
+                  <dt>Base edition</dt>
+                  <dd>The following topics will need to include the
+                      <xmlatt>subjectrefs</xmlatt> attribute:<ul>
+                      <li><xmlelement>keydef</xmlelement></li>
+                      <li><xmlelement>map</xmlelement></li>
+                      <li><xmlelement>mapref</xmlelement></li>
+                      <li><xmlelement>topichead</xmlelement></li>
+                      <li><xmlelement>topicgroup</xmlelement></li>
+                      <li><xmlelement>topicref</xmlelement></li>
+                    </ul><p>This might happen automatically depending on
+                      what attribute "grouping" the
+                        <xmlatt>subjectrefs</xmlatt> attribute is part
+                      of.</p><draft-comment author="Kristen J Eberlein"
+                      time="04 June 2022">
+                      <p>Robert, what (spec) attribute grouping will this
+                        be -- "common map attributes"?</p>
+                    </draft-comment></dd>
+                </dlentry>
+                <dlentry>
+                  <dt>Technical content edition</dt>
+                  <dd>The following topics will need to include the
+                      <xmlatt>subjectrefs</xmlatt> attribute:<ul>
+                      <li><xmlelement>glossref</xmlelement></li>
+                      <li>All bookmap elements that are defined with the
+                          <codeph>topicref-atts</codeph> entity</li>
+                    </ul><p>This might happen automatically depending on
+                      what attribute "grouping" the
+                        <xmlatt>subjectrefs</xmlatt> attribute is part
+                      of.</p></dd>
+                </dlentry>
+              </dl>
+            </dd>
+          </dlentry>
+          <dlentry>
+            <dt>Topics to be added</dt>
+            <dd>
+              <p>The following topics are to be added to the "DITA map
+                processing" chapter, in the "Subject scheme maps and their
+                usage" section:</p>
+              <ul>
+                <li><xref href="#subjectrefs-attribute" format="dita"
+                  /></li>
+                <li><xref href="#subject-scheme-example" format="dita"
+                  /></li>
+              </ul>
+            </dd>
+          </dlentry>
+        </dl>
+      </section>
+      <section>
+        <title>Migration plans for backwards incompatibilities</title>
+        <div
+          conref="../stage-2/Stage-2-647-replace-classification-domain-with-new-attribute.dita#IssueNumber00/migration-plan"
+        />
+      </section>
+    </body>
+    <concept id="subjectrefs-attribute">
+      <title>The <xmlatt>subjectrefs</xmlatt> attribute</title>
+      <shortdesc>The <xmlatt>subjectrefs</xmlatt> attribute specifies one
+        or more keys that are defined by a subject definition in a subject
+        scheme map. Multiple values are separated by white
+        space.</shortdesc>
+      <prolog>
+        <metadata>
+          <keywords>
+            <indexterm><xmlatt>subjectrefs</xmlatt><indexterm>overview</indexterm></indexterm>
+          </keywords>
+        </metadata>
+      </prolog>
+      <conbody>
+        <p>The <xmlatt>subjectrefs</xmlatt> attribute cascades. It can be
+          used on a <xmlelement>topicref</xmlelement> element to associate
+          the referenced topic with a subject defined in a subject scheme
+          map.</p>
+        <p>The <xmlatt>subjectrefs</xmlatt> attribute has no meaning if it
+          is specified on a key definition that does not reference a
+          resource.</p>
+      </conbody>
+    </concept>
+    <concept id="subject-scheme-example">
+      <title>Example: A subject scheme map used to define taxonomic
+        subjects</title>
+      <shortdesc>A subject scheme map can be used to define taxonomic
+        subjects. Once defined, the subjects can be referenced by applying
+        a <xmlatt>subjectrefs</xmlatt> attribute to a
+          <xmlelement>topicref</xmlelement> element.</shortdesc>
+      <prolog>
+        <metadata>
+          <keywords>
+            <indexterm>examples<indexterm>subject scheme
+                  maps<indexterm>defining taxonomic
+                subjects</indexterm></indexterm></indexterm>
+          </keywords>
+        </metadata>
+      </prolog>
+      <conbody>
+        <p>The following subject scheme map defines a set of subjects that
+          are used to classify content:</p>
+        <codeblock>&lt;subjectScheme>
+  &lt;subjectdef keys="content-types">
+    &lt;subjectdef keys="conceptual-material"/>
+    &lt;subjectdef keys="reference"/>
+    &lt;subjectdef keys="tutorial"/>
+  &lt;/subjectdef>
+  &lt;subjectdef keys="operating-systems">
+    &lt;subjectdef keys="linux"/>
+    &lt;subjectdef keys="macosx"/>
+    &lt;subjectdef keys="windows"/>
+  &lt;/subjectdef>
+  &lt;subjectdef keys="user-tasks">
+    &lt;subjectdef keys="administering"/>
+    &lt;subjectdef keys="developing"/>
+    &lt;subjectdef keys="installing"/>
+    &lt;subjectdef keys="troubleshooting"/>
+  &lt;/subjectdef>
+&lt;/subjectScheme></codeblock>
+        <p>The keys assigned to the subject definitions can be referenced
+          by specifying the <xmlatt>subjectrefs</xmlatt> attribute on topic
+          references in a navigation map:</p>
+        <codeblock>&lt;map>
+&lt;title>User assistance for the Acme Widget&lt;/title>
+&lt;!-- ... -->
+&lt;topicref keyref="install-overview" <b>subjectrefs="installing"</b>>
+  &lt;topicref keyref="install-linux"/>
+  &lt;topicref keyref="install-macosx"/>
+  &lt;topicref keyref="install-windows"/>
+  &lt;topicref keyref="install-troubleshooting" <b>subjectrefs="troubleshooting"</b>/>
+&lt;/topicref>
+&lt;!-- ... -->
+&lt;/map></codeblock>
+        <p>Because the <xmlatt>subjectrefs</xmlatt> attribute cascades, the
+          effective value of the above markup is the same as the following
+          markup:</p>
+        <codeblock>&lt;map>
+&lt;title>User assistance for the Acme Widget&lt;/title>
+&lt;!-- ... -->
+&lt;topicref keyref="install-overview" subjectrefs="installing">
+  &lt;topicref keyref="install-linux" subjectrefs="installing"/>
+  &lt;topicref keyref="install-macosx" subjectrefs="installing"/>
+  &lt;topicref keyref="install-windows" subjectrefs="installing"/>
+  &lt;topicref keyref="install-troubleshooting" subjectrefs="installing troubleshooting"/>
+&lt;/topicref>
+&lt;!-- ... -->
+&lt;/map></codeblock>
+      </conbody>
+    </concept>
+    <concept id="example-how-attributes-cascade-from-maps">
+      <title>Example: How attributes cascade from one map to
+        another</title>
+      <shortdesc>In this scenario, attributes in one map cascade to a
+        nested map.</shortdesc>
+      <prolog>
+        <metadata>
+          <keywords>
+            <indexterm>cascading
+                  metadata<indexterm>example<indexterm>cascading attributes
+                  between maps</indexterm></indexterm></indexterm>
+            <indexterm>examples<indexterm><indexterm>cascading
+                    metadata<indexterm>cascading attributes between
+                    maps</indexterm></indexterm></indexterm></indexterm>
+          </keywords>
+        </metadata>
+      </prolog>
+      <conbody>
+        <p>Assume the following references in
+            <filepath>test.ditamap</filepath>:<codeblock>&lt;map>
+  &lt;topicref href="a.ditamap" format="ditamap" toc="no"/>
+  &lt;mapref href="b.ditamap" audience="developer"/>
+  &lt;mapref href="c.ditamap#branch2" platform="myPlatform"/>
+  <ph rev="proposal-647">&lt;mapref> href="d.ditamap" subjectrefs="puzzles"/></ph>
+&lt;/map></codeblock></p>
+        <ul>
+          <li>The map <filepath>a.ditamap</filepath> is treated as if
+              <codeph>toc="no"</codeph> is specified on the root
+              <xmlelement>map</xmlelement> element. This means that the
+            topics that are referenced by <filepath>a.ditamap</filepath> do
+            not appear in the navigation generated by
+              <filepath>test.ditamap</filepath>, except for branches within
+            the map that explicitly set <codeph>toc="yes"</codeph>.</li>
+          <li>The map <filepath>b.ditamap</filepath> is treated as if
+              <codeph>audience="developer"</codeph> is set on the root
+              <xmlelement>map</xmlelement> element. If the
+              <xmlatt>audience</xmlatt> attribute is already set on the
+            root <xmlelement>map</xmlelement> element within
+              <filepath>b.ditamap</filepath>, the value
+              <keyword>developer</keyword> is added to any existing
+            values.</li>
+          <li>The element with <codeph>id="branch2"</codeph> within the map
+              <filepath>c.ditamap</filepath> is treated as if
+              <codeph>platform="myPlatform"</codeph> is specified on that
+            element. If the <xmlatt>platform</xmlatt> attribute is already
+            specified on the element with <codeph>id="branch"</codeph>, the
+              value<keyword>myPlatform</keyword> is added to existing
+            values.</li>
+          <li rev="proposal-647">The map <filepath>d.ditamap</filepath> is
+            treated as if <codeph>subjectrefs="puzzles"</codeph> is set on
+            the root <xmlelement>map</xmlelement> element. If the
+              <xmlatt>subjectrefs</xmlatt> attribute is already set on the
+            root <xmlelement>map</xmlelement> element within
+              <filepath>d.ditamap</filepath>, the value
+              <keyword>puzzles</keyword> is added to any existing
+            values.</li>
+        </ul>
+      </conbody>
+    </concept>
+  </topic>
+</dita>
