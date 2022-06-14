@@ -1,0 +1,285 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE reference PUBLIC "-//OASIS//DTD DITA Reference//EN"
+ "reference.dtd">
+<reference xml:lang="en-us" id="reference_jmn_wvg_wtb">
+ <title>DITA 2.0 proposed feature #670 Impose map role</title>
+ <shortdesc>Define a new attribute <xmlatt>imposerole</xmlatt> that can be used on topicref
+  elements. When specified on a topicref element with a value of <keyword>overridetarget</keyword>,
+  and the topicref element is a reference to a map, this indicates that the role of the topicref
+  overrides the role of the referenced map or topicref.</shortdesc>
+ <refbody>
+  <section id="section_kmn_wvg_wtb">
+   <title>Date and version information</title>
+   <p>Include the following information:<dl>
+     <dlentry>
+      <dt>Date that this feature proposal was completed</dt>
+      <dd>June 14, 2022</dd>
+     </dlentry>
+     <dlentry>
+      <dt>Champion of the proposal</dt>
+      <dd>Robert D Anderson</dd>
+     </dlentry>
+     <dlentry>
+      <dt>Links to any previous versions of the proposal</dt>
+      <dd>n/a</dd>
+     </dlentry>
+     <dlentry>
+      <dt>Links to minutes where this proposal was discussed at stage 1 and moved to stage 2</dt>
+      <dd><xref href="https://lists.oasis-open.org/archives/dita/202203/msg00024.html" format="html"
+        scope="external"/></dd>
+     </dlentry>
+     <dlentry>
+      <dt>Reviewers for Stage 2 proposal</dt>
+      <dd>Gershon Joseph, Carsten Brennecke</dd>
+     </dlentry>
+     <dlentry>
+      <dt>Links to e-mail discussion that resulted in new versions of the proposal</dt>
+      <dd>xxx</dd>
+     </dlentry>
+     <dlentry>
+      <dt>Link to the GitHub issue</dt>
+      <dd><xref href="https://github.com/oasis-tcs/dita/issues/670" format="html" scope="external"
+       /></dd>
+     </dlentry>
+    </dl></p>
+  </section>
+  <section id="section_lmn_wvg_wtb">
+   <title>Original requirement or use case</title>
+   <p>Raised in discussion March 15, 2022 during review of metadata elements about Cascading of
+    "roles" from map to map: <xref
+     href="https://lists.oasis-open.org/archives/dita/202202/msg00030.html" format="html"
+     scope="external"/></p>
+   <p>From DITA 1.0, the specification has contained a section on cascading of "roles" from one map
+    to another when a <xmlelement>topicref</xmlelement> is used as a reference to another map. The
+    specific and most common example is the <xmlelement>chapter</xmlelement> element, which can be
+    used to reference other maps or branches in other maps, effectively imposing its own role of
+    "chapter" on the referenced branches. This is described here: <xref
+     href="http://docs.oasis-open.org/dita/dita/v1.3/errata02/os/complete/part1-base/archSpec/base/cascading-of-roles-in-specialized-maps.html#cascading-of-roles-in-specialized-maps"
+     format="html" scope="external">Cascading of roles from map to map</xref>.</p>
+   <p>The biggest problem with this is that behavior is that the specification says that it happens
+    with specialized elements "unless otherwise instructed" – but there is no way to instruct a
+    processor when this behavior is desired. It also says any non-default behavior "should be
+    clearly specified", but we do not provide a way to specify it. From the spec:<lq>Unless
+     otherwise instructed, a specialized <codeph>&lt;topicref></codeph> element that references a
+     map supplies a role for the referenced content. This means that, in effect, the
+      <codeph>@class</codeph> attribute of the referencing element cascades to top-level topicref
+     elements in the referenced map. In situations where this should not happen - such as all
+     elements from the mapgroup domain - the non-default behavior should be clearly
+    specified.</lq></p>
+   <p>This feature request for DITA 2.0 is meant to fill that gap, allowing the vocabulary to
+    specify this behavior, so that processors can identify how they are supposed to handle the
+    imposition of roles.</p>
+  </section>
+  <section id="section_mmn_wvg_wtb">
+   <title>Use cases</title>
+   <p>When used, the new <xmlatt>imposerole</xmlatt> attribute will most often be set up as a
+    default attribute value in a vocabulary module, and will not be set or seen by content
+    authors.</p>
+   <p>When a topic reference does not refer to a map or map branch, the attribute will be ignored.
+    For all other cases, the attribute will serve to indicate whether the map reference pushes its
+    role onto the target when resolving that reference, as described in the spec today for the
+     <xmlelement>chapter</xmlelement> element.</p>
+   <p>As a specific example, the <xmlelement>chapter</xmlelement> element will be defined with this
+    attribute set to a default value of <keyword>overridetarget</keyword>. This means that when the
+     <xmlelement>chapter</xmlelement> element refers to a map or map branch, the referenced content
+    should itself be treated as a chapter - effectively imposing the role of <codeph>- map/topicref
+     bookmap/chapter </codeph> onto the referenced content.</p>
+   <p id="codeexample">In the following example, because of the new <xmlatt>imposerole</xmlatt>
+    attribute set for <xmlelement>chapter</xmlelement> in the bookmap grammar module, a processor
+    would know:<ul id="ul_isf_xxg_wtb">
+     <li>To treat each top-level topic reference in <filepath>othermap.ditamap</filepath> as a
+      chapter on its own, whtether or not they are already <xmlelement>chapter</xmlelement>
+      elements.</li>
+     <li>To treat the referenced branch <codeph>thirdmap.ditamap#reusebranch</codeph> as a chapter
+      on its own, whether or not it is already a <xmlelement>chapter</xmlelement> element.</li>
+     <li>To pull in references from <filepath>summary.ditmap</filepath> using normal processing,
+      without imposing any special role.<codeblock>&lt;bookmap>
+    &lt;booktitle>
+        &lt;mainbooktitle>Sample book map&lt;/mainbooktitle>
+    &lt;/booktitle>
+    &lt;chapter href="othermap.ditamap" format="ditamap"/>
+    &lt;chapter href="thirdmap.ditamap#reusebranch" format="ditamap"/>
+    &lt;chapter href="closing-chapter.dita">
+        &lt;topicref href="summary.ditamap" format="ditamap"/>
+    &lt;/chapter>
+&lt;/bookmap></codeblock></li>
+    </ul></p>
+  </section>
+  <section rev="2.0" id="section_nmn_wvg_wtb">
+   <title>New terminology</title>
+   <p>n/a</p>
+  </section>
+  <section id="section_omn_wvg_wtb">
+   <title>Proposed solution</title>
+   <p>We will define a new attribute on <xmlelement>topicref</xmlelement> and each of its
+    specializations. The attribute will be named <xmlatt>imposerole</xmlatt> and will have the
+    following values:<ul id="ul_pm5_qyg_wtb">
+     <li><keyword>keeptarget</keyword>: when the reference is to a map or map branch, this reference
+      does not impose any role on the target. This is the processing default and equivalent to not
+      specifying the attribute.</li>
+     <li><keyword>overridetarget</keyword>: when the reference is to a map or map branch, this
+      reference imposes its own role on the target.</li>
+     <li><keyword>-dita-use-conref-target</keyword> the usual conref token</li>
+    </ul></p>
+   <p>The attribute will be specified on each <xmlelement>topicref</xmlelement> in our vocabulary
+    with one of the two values. It will be set to <keyword>keeptarget</keyword> for the base
+     <xmlelement>topicref</xmlelement> element and for all specializations in the map group domain.
+    It will also be set to this value for each <xmlelement>topicref</xmlelement> in the subject
+    scheme map. It will be set to <keyword>overridetarget</keyword> for each
+     <xmlelement>topicref</xmlelement> in the bookmap module.</p>
+   <p>The attribute does not cascade.</p>
+   <p>The attribute does not resolve as part of a key reference. For example, the
+     <xmlelement>keydef</xmlelement> attribute will have a default value of
+     <keyword>keeptarget</keyword>, which should not override the default that is already set up on
+    a <xmlelement>chapter</xmlelement> or other <xmlelement>topicref</xmlelement> that happens to
+    refer to the key.</p>
+  </section>
+  <section id="section_pmn_wvg_wtb">
+   <title>Benefits</title>
+   <p>Address the following questions:<dl>
+     <dlentry>
+      <dt>Who will benefit from this feature?</dt>
+      <dd>Information architects have a clear way to declare a behavior that is currently described,
+       but impossible to define.<p>Processors will know what to do and will not require
+        customizations or one-off code as needed today for bookmaps.</p></dd>
+     </dlentry>
+     <dlentry>
+      <dt>What is the expected benefit?</dt>
+      <dd>More consistent processing, clearer specification behavior, and ability to use an
+       already-defined DITA feature that is not really available outside of bookmaps today.</dd>
+     </dlentry>
+     <dlentry>
+      <dt>How many people probably will make use of this feature?</dt>
+      <dd>Many, although most will do so unknowingly because it will largely be based on default
+       attributes in grammar files.</dd>
+     </dlentry>
+     <dlentry>
+      <dt>How much of a positive impact is expected for the users who will make use of the
+       feature?</dt>
+      <dd>Minor.</dd>
+     </dlentry>
+    </dl></p>
+  </section>
+  <section id="section_qmn_wvg_wtb">
+   <title>Technical requirements</title>
+   <p>Provide a detailed description of how the solution will work. Be sure to include the following details:<dl>
+     <dlentry>
+      <dt>Adding new elements or attributes</dt>
+      <dd>
+       <dl>
+        <dlentry>
+         <dt>Adding an attribute</dt>
+         <dd>
+          <ul id="ul_smn_wvg_wtb">
+           <li>Name of the attribute: <xmlatt>imposerole</xmlatt></li>
+           <li>Elements for which the attributes will apply: <xmlelement>topicref</xmlelement> and
+            all specializations of <xmlelement>topicref</xmlelement></li>
+           <li>Processing expectations that are associated with the new attribute: when set to
+             <keyword>overriderole</keyword>, it declares the processing that is already described
+            in <xref
+             href="http://docs.oasis-open.org/dita/dita/v1.3/errata02/os/complete/part1-base/archSpec/base/cascading-of-roles-in-specialized-maps.html#cascading-of-roles-in-specialized-maps"
+             format="html" scope="external">2.2.4.6.3 Cascading of roles from map to map</xref></li>
+           <li>Does the attribute contain translatable text? No</li>
+          </ul>
+         </dd>
+        </dlentry>
+       </dl>
+      </dd>
+     </dlentry>
+     <dlentry>
+      <dt>Processing impact</dt>
+      <dd>
+       <ul id="ul_vmn_wvg_wtb">
+        <li>How will the feature work?<p>When set to <keyword>overriderole</keyword>, the new
+           <xmlatt>imposerole</xmlatt> attribute declares that a processor should implement the
+          processing that is already described in <xref
+           href="http://docs.oasis-open.org/dita/dita/v1.3/errata02/os/complete/part1-base/archSpec/base/cascading-of-roles-in-specialized-maps.html#cascading-of-roles-in-specialized-maps"
+           format="html" scope="external">2.2.4.6.3 Cascading of roles from map to
+         map</xref></p></li>
+        <li>Will the feature have an impact on other processing features? For example, will the
+         proposed feature have an impact on key resolution? No</li>
+        <li>Will the feature have to be evaluated before or after any existing features? No</li>
+        <li>What edge cases need to be considered? No</li>
+       </ul>
+      </dd>
+     </dlentry>
+    </dl><dl>
+     <dlentry>
+      <dt>Overall usability</dt>
+      <dd>Most DITA users will not notice this attribute, as it is set up as a default within
+       grammar files. <p>Information architects that was this behavior will now be able to declare
+        this behavior in a clear and logical way when defining their own maps.</p></dd>
+     </dlentry>
+    </dl></p>
+  </section>
+  <section rev="2.0" id="section_wmn_wvg_wtb">
+   <title>Backwards compatibility</title>
+   <p>No impact on backwards compatibility.</p>
+  </section>
+  <section rev="2.0" id="section_xmn_wvg_wtb">
+   <title>Migration plan</title>
+   <p>N/A</p>
+  </section>
+  <section id="section_ann_wvg_wtb">
+   <title>Costs</title>
+   <p>Outline the impact (time and effort) of the feature on the following groups.</p>
+   <dl>
+    <dlentry>
+     <dt>Maintainers of the grammar files</dt>
+     <dd>Small cost, declaring the attribute.</dd>
+    </dlentry>
+    <dlentry>
+     <dt>Editors of the DITA specification</dt>
+     <dd>
+      <ul id="ul_bnn_wvg_wtb">
+       <li>How many new topics will be required? This will require reworking the existing topic:
+         <xref
+         href="http://docs.oasis-open.org/dita/dita/v1.3/errata02/os/complete/part1-base/archSpec/base/cascading-of-roles-in-specialized-maps.html#cascading-of-roles-in-specialized-maps"
+         format="html" scope="external">2.2.4.6.3 Cascading of roles from map to map</xref>, it will
+        also require extensive reworking the example topic on cascading of roles (new topic already
+        present in DITA 2.0 draft).</li>
+       <li>How many existing topics will need to be edited? <ul id="ul_cwp_v1h_wtb">
+         <li>The "common attributes" topic will need to declare this attribute</li>
+         <li>Each <xmlelement>topicref</xmlelement> will need to refer to it, with many using the
+          default but bookmap using the override value</li>
+        </ul></li>
+       <li>Will the feature require substantial changes to the information architecture of the DITA
+        specification? No</li>
+       <li rev="2.0">If there is new terminology, is it likely to conflict with any usage of those
+        terms in the existing specification? No</li>
+      </ul>
+     </dd>
+    </dlentry>
+    <dlentry>
+     <dt>Vendors of tools</dt>
+     <dd>Tools that follow the spec behavior for <xmlelement>chapter</xmlelement> today likely have
+      overrides that already set up this sort of processing; those can be simplified to rely on the
+      attribute and use a common behavior.</dd>
+    </dlentry>
+    <dlentry>
+     <dt>DITA community-at-large</dt>
+     <dd>
+      <ul id="ul_cnn_wvg_wtb">
+       <li>Will this feature add to the perception that DITA is becoming too complex? No</li>
+       <li>Will it be simple for end users to understand? Probably not, but they will generally not
+        encounter it directly</li>
+       <li rev="2.0">If the feature breaks backwards compatibility, how many documents are likely to
+        be affected, and what is the cost of migration? N/A</li>
+      </ul>
+     </dd>
+    </dlentry>
+    <dlentry>
+     <dt>Producing migration instructions or tools</dt>
+     <dd>N/A</dd>
+    </dlentry>
+   </dl>
+  </section>
+  <section id="section_enn_wvg_wtb">
+   <title>Examples</title>
+   <p>Provide examples of the proposed feature. Include an example for each of the use cases. Be
+    sure to include edge cases, if known.</p>
+   <p conref="#./codeexample"/>
+  </section>
+ </refbody>
+</reference><?Pub Caret -3?>
+<?Pub *0000003625?>
