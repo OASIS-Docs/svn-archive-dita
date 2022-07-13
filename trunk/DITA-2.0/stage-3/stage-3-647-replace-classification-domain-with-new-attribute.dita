@@ -40,11 +40,17 @@
                 <sli>Gershon Joseph, Precision Content</sli>
                 <sli>Eliot Kimber, ServiceNow</sli>
               </sl>
+              <p>This proposal was reviewed in Content Fusion, June 2022.
+                In addition, reviewers held two phone calls to resolve
+                differences.</p>
             </stentry>
           </strow>
           <strow>
             <stentry>Stage 3 proposal submitted to TC</stentry>
-            <stentry>&lt;xref to e-mail sent to list></stentry>
+            <stentry><xref
+                href="https://lists.oasis-open.org/archives/dita/202207/msg00009.html"
+                format="html" scope="external">E-mail, 13 July
+              2022</xref></stentry>
             <stentry/>
           </strow>
           <strow>
@@ -64,15 +70,14 @@
         </simpletable>
       </section>
       <section>
-        <title>Approved technical requirements</title>
+        <title>Approved technical requirements: Stage two</title>
         <p rev="02">The following is the content that was approved at stage
           two:</p>
         <div
-          conref="../stage-2/Stage-2-647-replace-classification-domain-with-new-attribute.dita#IssueNumber00/tech-requirements"
-        />
-        <p rev="02">For stage three, I have amended the content. Changes
-          are marked with red highlighting and deletions indicated with
-          strikethrough (also highlighted in red):</p>
+          conref="../stage-2/Stage-2-647-replace-classification-domain-with-new-attribute.dita#IssueNumber00/tech-requirements"/>
+      </section>
+      <section>
+        <title>Technical requirements: Stage three</title>
         <div id="tech-requirements">
           <p>Remove the classification domain and the classification map.
             Add a new attribute, <xmlatt>subjectrefs</xmlatt>, to the
@@ -81,9 +86,6 @@
               <xmlelement>map</xmlelement> and specializations of
               <xmlelement>map</xmlelement>. This includes both elements in
             the base and the technical content edition.</p>
-          <note><line-through>The <xmlatt>subjectrefs</xmlatt> attribute
-              has no meaning if it is specified on a key definition that
-              does not reference a resource.</line-through></note>
           <p>The <xmlatt>subjectrefs</xmlatt> attribute <ph rev="02"
               >has</ph> the following characteristics:</p>
           <ul>
@@ -326,9 +328,7 @@
                   <stentry><filepath>example-cascade-map-to-map-attributes.dita</filepath></stentry>
                   <stentry>Modify the content as shown in <xref
                       href="#example-how-attributes-cascade-from-maps"
-                      format="dita"/>. Modified content is marked with
-                      <codeph>rev="proposal-647"</codeph> and highlighted
-                    with blue in the PDF for this proposal.</stentry>
+                      format="dita"/>.</stentry>
                 </strow>
               </simpletable>
             </dd>
@@ -386,14 +386,19 @@
                   /></li>
               </ul>
             </dd>
+            <dd>
+              <p rev="02">The following content, which has not been edited,
+                is to be considered for inclusion in the keys topic cluster
+                of the "DITA processing" chapter: <xref
+                  href="#eliot-examples" format="dita"/></p>
+            </dd>
           </dlentry>
         </dl>
       </section>
       <section>
         <title>Migration plans for backwards incompatibilities</title>
         <div
-          conref="../stage-2/Stage-2-647-replace-classification-domain-with-new-attribute.dita#IssueNumber00/migration-plan"
-        />
+          conref="../stage-2/Stage-2-647-replace-classification-domain-with-new-attribute.dita#IssueNumber00/migration-plan"/>
       </section>
     </body>
     <concept id="subjectrefs-attribute">
@@ -415,6 +420,10 @@
               <xmlatt>subjectrefs</xmlatt> attribute associates the
             referenced resource with subjects that are defined in subject
             scheme maps.</ph></p>
+        <p rev="02">The DITA 2.0 specification does not indicate processing
+          expectations for the <xmlatt>subjectrefs</xmlatt> attribute. The
+          DITA Technical Committee expects to specify such expectations in
+          the future.</p>
         <!--<p>The <xmlatt>subjectrefs</xmlatt> attribute has no meaning if it is specified on a key definition that does not reference a resource.</p>-->
       </conbody>
     </concept>
@@ -509,7 +518,7 @@
   &lt;topicref href="a.ditamap" format="ditamap" toc="no"/>
   &lt;mapref href="b.ditamap" audience="developer"/>
   &lt;mapref href="c.ditamap#branch2" platform="myPlatform"/>
-  <ph rev="proposal-647">&lt;mapref href="d.ditamap" subjectrefs="puzzles"/></ph>
+  <ph rev="02">&lt;mapref href="d.ditamap" subjectrefs="puzzles"/></ph>
 &lt;/map></codeblock></p>
         <ul>
           <li>The map <filepath>a.ditamap</filepath> is treated as if
@@ -534,15 +543,78 @@
             specified on the element with <codeph>id="branch"</codeph>, the
               value<keyword>myPlatform</keyword> is added to existing
             values.</li>
-          <li rev="proposal-647">The map <filepath>d.ditamap</filepath> is
-            treated as if <codeph>subjectrefs="puzzles"</codeph> is set on
-            the root <xmlelement>map</xmlelement> element. If the
+          <li rev="02">The map <filepath>d.ditamap</filepath> is treated as
+            if <codeph>subjectrefs="puzzles"</codeph> is set on the root
+              <xmlelement>map</xmlelement> element. If the
               <xmlatt>subjectrefs</xmlatt> attribute is already set on the
             root <xmlelement>map</xmlelement> element within
               <filepath>d.ditamap</filepath>, the value
               <keyword>puzzles</keyword> is added to any existing
             values.</li>
         </ul>
+      </conbody>
+    </concept>
+    <concept id="eliot-examples" rev="02">
+      <title>Additional examples with key scopes</title>
+      <shortdesc/>
+      <conbody>
+        <draft-comment author="Kristen J Eberlein" time="13 July 2022">
+          <p>The following is content that Eliot Kimber suggested be
+            included in the DITA 2.0 specification. It has not been edited.
+            It will be edited as part of the DITA 2.0 editorial process,
+            and this content is slated for inclusion in the chapter on
+            "DITA processing," not the chapter on "DITA map
+            processing".</p>
+        </draft-comment>
+        <p>A subject scheme map may be included in a map as either a normal
+          sub map or as a peer root map and associated with a key scope on
+          the map reference.</p>
+        <fig>
+          <title>A subject scheme map included as a sub map with a key
+            scope: </title>
+          <codeblock>&lt;map>
+ &lt;title>User assistance for the Acme Widget&lt;/title>
+ &lt;!-- ... -->
+ &lt;mapref keyscope="subjects" href="subjectschemes/subject-scheme-01.ditamap"/>
+ &lt;topicref keyref="install-overview" subjectrefs="subjects.installing">
+   &lt;topicref keyref="install-linux"/>
+   &lt;topicref keyref="install-macosx"/>
+   &lt;topicref keyref="install-windows"/>
+   &lt;topicref keyref="install-troubleshooting" subjectrefs="subjects.troubleshooting"/>
+ &lt;/topicref>
+ &lt;!-- ... --> 
+&lt;/map></codeblock>
+        </fig>
+        <p> The keys defined in referenced subject scheme map are included
+          in the referencing map's key space. References to the subject
+          keys must be scope qualified (i.e., "subjects.installing").
+          Putting the subject scheme keys in a key scope ensures that the
+          keys defined in the subject scheme do not conflict with any keys
+          defined elsewhere in the referencing map (although the
+          referencing map could still override any keys defined in the
+          subject scheme map).</p>
+        <p>The subject scheme map can also be referenced as a peer-scope
+          root map in a key scope:</p>
+        <codeblock>&lt;map>
+ &lt;title>User assistance for the Acme Widget&lt;/title>
+ &lt;!-- ... -->
+ &lt;mapref keyscope="subjects" scope="peer" href="subjectschemes/subject-scheme-01.ditamap"/>
+ &lt;topicref keyref="install-overview" subjectrefs="subjects.installing">
+   &lt;topicref keyref="install-linux"/>
+   &lt;topicref keyref="install-macosx"/>
+   &lt;topicref keyref="install-windows"/>
+   &lt;topicref keyref="install-troubleshooting" subjectrefs="subjects.troubleshooting"/>
+ &lt;/topicref>
+ &lt;!-- ... --> 
+&lt;/map></codeblock>
+        <p>As a peer map, the keys defined in the subject scheme map are
+          not included in the referencing map's key space but may be
+          resolved using normal cross-deliverable key reference resolution.
+          Processors that support cross-deliverable linking may also choose
+          to resolve references from @"subjectrefs" to keys in peer subject
+          scheme maps, for example to report keys specified on
+          @"subjectrefs" that cannot be found in the peer subject scheme
+          map.</p>
       </conbody>
     </concept>
   </topic>
