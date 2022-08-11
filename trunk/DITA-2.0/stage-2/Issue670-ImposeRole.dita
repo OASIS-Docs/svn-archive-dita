@@ -3,50 +3,83 @@
  "reference.dtd">
 <reference xml:lang="en-us" id="reference_jmn_wvg_wtb">
  <title>DITA 2.0 proposed feature #670 Impose map role</title>
- <shortdesc>Define a new attribute <xmlatt>imposerole</xmlatt> that can be used on topicref
-  elements. When specified on a topicref element with a value of <keyword>overridetarget</keyword>,
-  and the topicref element is a reference to a map, this indicates that the role of the topicref
-  overrides the role of the referenced map or topicref.</shortdesc>
+ <shortdesc>Define a new attribute <xmlatt>impose-role</xmlatt> that can be used on topicref
+  elements. When specified on a topicref element with a value of <keyword>impose</keyword>, and the
+  topicref element is a reference to a map, this indicates that the role of the topicref overrides
+  the role of the referenced map or topicref.</shortdesc>
  <refbody>
-  <section id="section_kmn_wvg_wtb">
-   <title>Date and version information</title>
-   <p>Include the following information:<dl>
-     <dlentry>
-      <dt>Date that this feature proposal was completed</dt>
-      <dd>June 14, 2022</dd>
-     </dlentry>
-     <dlentry>
-      <dt>Champion of the proposal</dt>
-      <dd>Robert D Anderson</dd>
-     </dlentry>
-     <dlentry>
-      <dt>Links to any previous versions of the proposal</dt>
-      <dd>n/a</dd>
-     </dlentry>
-     <dlentry>
-      <dt>Links to minutes where this proposal was discussed at stage 1 and moved to stage 2</dt>
-      <dd><xref href="https://lists.oasis-open.org/archives/dita/202203/msg00024.html" format="html"
-        scope="external"/></dd>
-     </dlentry>
-     <dlentry>
-      <dt>Reviewers for Stage 2 proposal</dt>
-      <dd>Gershon Joseph, Carsten Brennecke</dd>
-     </dlentry>
-     <dlentry>
-      <dt>Links to e-mail discussion that resulted in new versions of the proposal</dt>
-      <dd>xxx</dd>
-     </dlentry>
-     <dlentry>
-      <dt>Link to the GitHub issue</dt>
-      <dd><xref href="https://github.com/oasis-tcs/dita/issues/670" format="html" scope="external"
-       /></dd>
-     </dlentry>
-    </dl></p>
+  <section id="section_fhn_yv2_ztb">
+   <title>Tracking information</title>
+   <p>In the following table, insert cross references to e-mails to the TC list or meeting
+    minutes:</p>
+   <ul id="ul_ghn_yv2_ztb">
+    <li>Be sure to use the public URL as the value of the <xmlatt>href</xmlatt> attribute</li>
+    <li>For link text for the cross references, use <q>E-mail, date month year</q>, <q>GitHub
+      issue</q>, or <q>Minutes, date month year</q></li>
+   </ul>
+   <simpletable frame="all" relcolwidth="1.5* 1* 1.5*" id="stage-2">
+    <sthead>
+     <stentry>Event</stentry>
+     <stentry>Date</stentry>
+     <stentry>Links</stentry>
+    </sthead>
+    <strow>
+     <stentry>Initial suggestion</stentry>
+     <stentry>01 March 2022</stentry>
+     <stentry><xref href="https://lists.oasis-open.org/archives/dita/202203/msg00004.html"
+       format="html" scope="external">Minutes, 01 March 2022</xref></stentry>
+    </strow>
+    <strow>
+     <stentry>Stage 1 proposal accepted</stentry>
+     <stentry>15 March 2022</stentry>
+     <stentry>
+      <sl>
+       <sli><xref href="https://lists.oasis-open.org/archives/dita/202203/msg00024.html"
+         format="html" scope="external">Minutes, 15 March 2022</xref></sli>
+       <sli><xref href="https://github.com/oasis-tcs/dita/issues/670" format="html" scope="external"
+        /></sli>
+      </sl>
+     </stentry>
+    </strow>
+    <strow>
+     <stentry>Stage 2 proposal submitted to TC for early feedback (not applicable to all
+      proposals)</stentry>
+     <stentry>24 June 2022</stentry>
+     <stentry><xref href="https://lists.oasis-open.org/archives/dita/202206/msg00057.html"
+       format="html" scope="external"/></stentry>
+    </strow>
+    <strow>
+     <stentry>Stage 2 proposal submitted to reviewers</stentry>
+     <stentry><xref href="https://lists.oasis-open.org/archives/dita/202206/msg00070.html"
+       format="html" scope="external">28 June 2022</xref></stentry>
+     <stentry>
+      <sl>
+       <sli>Carsten Brennecke, SAP</sli>
+       <sli>Gershon Joseph, Precision Content</sli>
+      </sl>
+     </stentry>
+    </strow>
+    <strow>
+     <stentry>Stage 2 proposal submitted to TC</stentry>
+     <stentry>&lt;xref to e-mail sent to list></stentry>
+     <stentry/>
+    </strow>
+    <strow>
+     <stentry>Stage 2 proposal discussed by TC</stentry>
+     <stentry>&lt;date></stentry>
+     <stentry>&lt;xref to meeting minutes where discussed></stentry>
+    </strow>
+    <strow>
+     <stentry>Stage 2 proposal approved by TC</stentry>
+     <stentry>&lt;date></stentry>
+     <stentry>&lt;xref to meeting minutes where approved></stentry>
+    </strow>
+   </simpletable>
   </section>
   <section id="section_lmn_wvg_wtb">
    <title>Original requirement or use case</title>
-   <p>Raised in discussion March 15, 2022 during review of metadata elements about Cascading of
-    "roles" from map to map: <xref
+   <p>The idea for this proposal emerged at the DITA TC meeting on 01 March 2022, as a result of a
+    discussion of open items from DITA 2.0 review K: "Metadata and cascading metadata". See: s<xref
      href="https://lists.oasis-open.org/archives/dita/202202/msg00030.html" format="html"
      scope="external"/></p>
    <p>From DITA 1.0, the specification has contained a section on cascading of "roles" from one map
@@ -56,23 +89,22 @@
     "chapter" on the referenced branches. This is described here: <xref
      href="http://docs.oasis-open.org/dita/dita/v1.3/errata02/os/complete/part1-base/archSpec/base/cascading-of-roles-in-specialized-maps.html#cascading-of-roles-in-specialized-maps"
      format="html" scope="external">Cascading of roles from map to map</xref>.</p>
-   <p>The biggest problem with this is that behavior is that the specification says that it happens
-    with specialized elements "unless otherwise instructed" – but there is no way to instruct a
-    processor when this behavior is desired. It also says any non-default behavior "should be
-    clearly specified", but we do not provide a way to specify it. From the spec:<lq>Unless
-     otherwise instructed, a specialized <codeph>&lt;topicref></codeph> element that references a
-     map supplies a role for the referenced content. This means that, in effect, the
-      <codeph>@class</codeph> attribute of the referencing element cascades to top-level topicref
-     elements in the referenced map. In situations where this should not happen - such as all
-     elements from the mapgroup domain - the non-default behavior should be clearly
-    specified.</lq></p>
+   <p>The biggest problem with this is that the specification says that it happens with specialized
+    elements "unless otherwise instructed" – but there is no way to instruct a processor when this
+    behavior is desired. It also says any non-default behavior "should be clearly specified", but we
+    do not provide a way to specify it. From the spec:<lq>Unless otherwise instructed, a specialized
+      <codeph>&lt;topicref></codeph> element that references a map supplies a role for the
+     referenced content. This means that, in effect, the <codeph>@class</codeph> attribute of the
+     referencing element cascades to top-level topicref elements in the referenced map. In
+     situations where this should not happen - such as all elements from the mapgroup domain - the
+     non-default behavior should be clearly specified.</lq></p>
    <p>This feature request for DITA 2.0 is meant to fill that gap, allowing the vocabulary to
     specify this behavior, so that processors can identify how they are supposed to handle the
     imposition of roles.</p>
   </section>
   <section id="section_mmn_wvg_wtb">
    <title>Use cases</title>
-   <p>When used, the new <xmlatt>imposerole</xmlatt> attribute will most often be set up as a
+   <p>When used, the new <xmlatt>impose-role</xmlatt> attribute will most often be set up as a
     default attribute value in a vocabulary module, and will not be set or seen by content
     authors.</p>
    <p>When a topic reference does not refer to a map or map branch, the attribute will be ignored.
@@ -80,15 +112,15 @@
     role onto the target when resolving that reference, as described in the spec today for the
      <xmlelement>chapter</xmlelement> element.</p>
    <p>As a specific example, the <xmlelement>chapter</xmlelement> element will be defined with this
-    attribute set to a default value of <keyword>overridetarget</keyword>. This means that when the
+    attribute set to a default value of <keyword>impose</keyword>. This means that when the
      <xmlelement>chapter</xmlelement> element refers to a map or map branch, the referenced content
     should itself be treated as a chapter - effectively imposing the role of <codeph>- map/topicref
      bookmap/chapter </codeph> onto the referenced content.</p>
-   <p id="codeexample">In the following example, because of the new <xmlatt>imposerole</xmlatt>
+   <p id="codeexample">In the following example, because of the new <xmlatt>impose-role</xmlatt>
     attribute set for <xmlelement>chapter</xmlelement> in the bookmap grammar module, a processor
     would know:<ul id="ul_isf_xxg_wtb">
      <li>To treat each top-level topic reference in <filepath>othermap.ditamap</filepath> as a
-      chapter on its own, whtether or not they are already <xmlelement>chapter</xmlelement>
+      chapter on its own, whether or not they are already <xmlelement>chapter</xmlelement>
       elements.</li>
      <li>To treat the referenced branch <codeph>thirdmap.ditamap#reusebranch</codeph> as a chapter
       on its own, whether or not it is already a <xmlelement>chapter</xmlelement> element.</li>
@@ -112,20 +144,20 @@
   <section id="section_omn_wvg_wtb">
    <title>Proposed solution</title>
    <p>We will define a new attribute on <xmlelement>topicref</xmlelement> and each of its
-    specializations. The attribute will be named <xmlatt>imposerole</xmlatt> and will have the
+    specializations. The attribute will be named <xmlatt>impose-role</xmlatt> and will have the
     following values:<ul id="ul_pm5_qyg_wtb">
      <li><keyword>keeptarget</keyword>: when the reference is to a map or map branch, this reference
       does not impose any role on the target. This is the processing default and equivalent to not
       specifying the attribute.</li>
-     <li><keyword>overridetarget</keyword>: when the reference is to a map or map branch, this
-      reference imposes its own role on the target.</li>
+     <li><keyword>impose</keyword>: when the reference is to a map or map branch, this reference
+      imposes its own role on the target.</li>
      <li><keyword>-dita-use-conref-target</keyword> the usual conref token</li>
     </ul></p>
    <p>The attribute will be specified on each <xmlelement>topicref</xmlelement> in our vocabulary
     with one of the two values. It will be set to <keyword>keeptarget</keyword> for the base
      <xmlelement>topicref</xmlelement> element and for all specializations in the map group domain.
     It will also be set to this value for each <xmlelement>topicref</xmlelement> in the subject
-    scheme map. It will be set to <keyword>overridetarget</keyword> for each
+    scheme map. It will be set to <keyword>impose</keyword> for each
      <xmlelement>topicref</xmlelement> in the bookmap module.</p>
    <p>The attribute does not cascade.</p>
    <p>The attribute does not resolve as part of a key reference. For example, the
@@ -171,14 +203,19 @@
          <dt>Adding an attribute</dt>
          <dd>
           <ul id="ul_smn_wvg_wtb">
-           <li>Name of the attribute: <xmlatt>imposerole</xmlatt></li>
+           <li>Name of the attribute: <xmlatt>impose-role</xmlatt></li>
            <li>Elements for which the attributes will apply: <xmlelement>topicref</xmlelement> and
             all specializations of <xmlelement>topicref</xmlelement></li>
-           <li>Processing expectations that are associated with the new attribute: when set to
-             <keyword>overriderole</keyword>, it declares the processing that is already described
-            in <xref
-             href="http://docs.oasis-open.org/dita/dita/v1.3/errata02/os/complete/part1-base/archSpec/base/cascading-of-roles-in-specialized-maps.html#cascading-of-roles-in-specialized-maps"
-             format="html" scope="external">2.2.4.6.3 Cascading of roles from map to map</xref></li>
+           <li>Processing expectations that are associated with the new attribute:<ul
+             id="ul_y4f_cg4_m5b">
+             <li>When set to <keyword>impose</keyword>, it declares the processing that is already
+              described in <xref
+               href="http://docs.oasis-open.org/dita/dita/v1.3/errata02/os/complete/part1-base/archSpec/base/cascading-of-roles-in-specialized-maps.html#cascading-of-roles-in-specialized-maps"
+               format="html" scope="external">2.2.4.6.3 Cascading of roles from map to
+              map</xref></li>
+             <li>When set to <keyword>keeptarget</keyword>, processors do not change the role of the
+              referenced map or <xmlelement>topicref</xmlelement>.</li>
+            </ul></li>
            <li>Does the attribute contain translatable text? No</li>
           </ul>
          </dd>
@@ -191,7 +228,7 @@
       <dd>
        <ul id="ul_vmn_wvg_wtb">
         <li>How will the feature work?<p>When set to <keyword>overriderole</keyword>, the new
-           <xmlatt>imposerole</xmlatt> attribute declares that a processor should implement the
+           <xmlatt>impose-role</xmlatt> attribute declares that a processor should implement the
           processing that is already described in <xref
            href="http://docs.oasis-open.org/dita/dita/v1.3/errata02/os/complete/part1-base/archSpec/base/cascading-of-roles-in-specialized-maps.html#cascading-of-roles-in-specialized-maps"
            format="html" scope="external">2.2.4.6.3 Cascading of roles from map to
@@ -207,8 +244,8 @@
      <dlentry>
       <dt>Overall usability</dt>
       <dd>Most DITA users will not notice this attribute, as it is set up as a default within
-       grammar files. <p>Information architects that was this behavior will now be able to declare
-        this behavior in a clear and logical way when defining their own maps.</p></dd>
+       grammar files. <p>Information architects that want this behavior will now be able to declare
+        this behavior in a clear and logical way when defining their own specialized maps.</p></dd>
      </dlentry>
     </dl></p>
   </section>
