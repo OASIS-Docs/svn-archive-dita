@@ -1,0 +1,164 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE dita PUBLIC "-//OASIS//DTD DITA Composite//EN" "ditabase.dtd">
+<dita>
+  <topic id="topic_aqh_5zt_3h">
+    <title>Stage 3: #670 Add impose-role attribute to topic references</title>
+    <shortdesc>Define a new attribute <xmlatt>impose-role</xmlatt> that can be used on topicref
+      elements. When specified on a topicref element with a value of <keyword>impose</keyword>, and
+      the topicref element is a reference to a map, this indicates that the role of the topicref
+      overrides the role of the referenced map or topicref.</shortdesc>
+    <body>
+      <section>
+        <title>Champion</title>
+        <p>Provide information about the champion. If the proposal is submitted by a subcommittee,
+          include the name of the point person. He or she should have prepared this proposal and
+          thoroughly understand all of the content. The point person must be present at the TC calls
+          when this proposal is discussed.</p>
+      </section>
+      <section>
+        <title>Tracking information: Stage two</title>
+        <simpletable relcolwidth="1*" id="simpletable_cmb_kwj_fvb"
+          conref="../stage-2/Issue670-ImposeRole.dita#reference_jmn_wvg_wtb/stage-2">
+          <sthead>
+            <stentry/>
+          </sthead>
+          <strow>
+            <stentry/>
+          </strow>
+        </simpletable>
+      </section>
+      <section id="section_bcj_mwj_fvb">
+        <title>Tracking information: Stage three</title>
+        <p>In the following table, insert cross references to e-mails to the TC list or meeting
+          minutes:</p>
+        <ul id="ul_ccj_mwj_fvb">
+          <li>Be sure to use the public URL as the value of the <xmlatt>href</xmlatt> attribute</li>
+          <li>For link text for the cross references, use <q>E-mail, date month year</q>, <q>GitHub
+              issue</q>, or <q>Minutes, date month year</q></li>
+        </ul>
+        <simpletable frame="all" relcolwidth="1.5* 1* 1.5*" id="simpletable_dcj_mwj_fvb">
+          <sthead>
+            <stentry>Event</stentry>
+            <stentry>Date</stentry>
+            <stentry>Links</stentry>
+          </sthead>
+          <strow>
+            <stentry>Stage 3 proposal submitted to reviewers</stentry>
+            <stentry>&lt;xref to e-mail sent to reviewers and cc'd to list></stentry>
+            <stentry>&lt;xref to e-mail sent to reviewers and cc'd to list></stentry>
+          </strow>
+          <strow>
+            <stentry>Stage 3 proposal submitted to TC</stentry>
+            <stentry>&lt;xref to e-mail sent to list></stentry>
+            <stentry/>
+          </strow>
+          <strow>
+            <stentry>Stage 3 proposal discussed</stentry>
+            <stentry>&lt;Date></stentry>
+            <stentry>&lt;xref to meeting minutes where discussed></stentry>
+          </strow>
+          <strow>
+            <stentry>Stage 3 proposal approved</stentry>
+            <stentry>&lt;Date></stentry>
+            <stentry>&lt;xref to meeting minutes where discussed></stentry>
+          </strow>
+        </simpletable>
+      </section>
+      <section>
+        <title>Approved technical requirements</title>
+        <p>Synopsis of the technical requirements as presented in the stage 2 proposal:<ul
+            id="ul_j1c_x5j_fvb">
+            <li>Define a new <xmlatt>impose-role</xmlatt> attribute that is available on
+                <xmlelement>topicref</xmlelement> and its specializations</li>
+            <li>Processing expectations that are associated with the new attribute:<ul
+                id="ul_y4f_cg4_m5b">
+                <li>When set to <keyword>impose</keyword>, it declares the processing that is
+                  already described in <xref
+                    href="http://docs.oasis-open.org/dita/dita/v1.3/errata02/os/complete/part1-base/archSpec/base/cascading-of-roles-in-specialized-maps.html#cascading-of-roles-in-specialized-maps"
+                    format="html" scope="external">2.2.4.6.3 Cascading of roles from map to
+                    map</xref></li>
+                <li>When set to <keyword>keeptarget</keyword>, processors do not change the role of
+                  the referenced map or <xmlelement>topicref</xmlelement>.</li>
+              </ul></li>
+            <li>The attribute will typically have a default value set by the specialization</li>
+          </ul></p>
+      </section>
+      <section>
+        <title>Dependencies or interrelated proposals</title>
+        <p>N/A</p>
+      </section>
+      <section>
+        <title>Modified grammar files</title>
+        <p>This proposal will add the <xmlatt>impose-role</xmlatt> attribute to
+            <xmlelement>topicref</xmlelement> and every specialization of
+          <xmlatt>topicref</xmlatt>.</p>
+        <p>Changes in base DTDs: <xref
+            href="https://github.com/oasis-tcs/dita/commit/cca6897ae802fe6fd4b2709f4781b21c1dc1027f"
+            format="html" scope="external"/><ul id="ul_r4s_2tn_fvb">
+            <li>Adds attribute to <codeph>map</codeph> module as an entity for easy reuse, with
+              default set to <keyword>keeptarget</keyword></li>
+            <li>Fix the attribute as <keyword>keeptarget</keyword> for elemeents where
+                <keyword>impose</keyword> makes no sense: <xmlelement>ditavalref</xmlelement>,
+                <xmlelement>topicsubject</xmlelement>, <xmlelement>topicapply</xmlelement>,
+                <xmlelement>subjectref</xmlelement>, <xmlelement>keydef</xmlelement>,
+                <xmlelement>mapref</xmlelement></li>
+          </ul></p>
+      </section>
+      <section id="section_sss_swj_fvb">
+        <title>Modified terminology</title>
+        <p>List any new or modified terms that are or should be part of the terminology topic: <xref
+            href="http://docs.oasis-open.org/dita/dita/v1.3/errata01/os/complete/part1-base/archSpec/base/dita-terminology.html"
+            format="html" scope="external"/>.</p>
+        <p>The exact definitions should be part of the following section.</p>
+      </section>
+      <section id="section_tss_swj_fvb">
+        <title>Modified specification documentation</title>
+        <p>Provide a listing of new or modified topics. For existing topics, provide the location of
+          the DITA 1.3 topic; for new topics, suggest where you think the topic should be located in
+          the TOC.</p>
+        <p>List the exact language suggested for the topics. For existing topics, you can use a
+          table to compare the DITA 1.3 text and the proposed text for DITA 2.0. For new topics, use
+          the templates nested within this topic. </p>
+      </section>
+      <section id="section_uss_swj_fvb">
+        <title>Migration plans for backwards incompatibilities</title>
+        <p>If the stage 2 proposal includes any backwards incompatible changes, describe how those
+          will be addressed, or describe the tools that can automate this change.</p>
+      </section>
+    </body>
+    <concept id="concept_aqh_5zt_3h">
+      <title>New architectural topic (not specifically for a new element)</title>
+      <shortdesc/>
+      <conbody/>
+    </concept>
+    <reference id="element-name" xml:lang="en-us">
+      <title>Element reference topic: <xmlelement>element-name</xmlelement></title>
+      <shortdesc/>
+      <prolog>
+        <metadata>
+          <keywords/>
+        </metadata>
+      </prolog>
+      <refbody>
+        <section id="usage-information">
+          <title>Usage information</title>
+        </section>
+        <section id="rendering-expectations">
+          <title>Rendering expectations</title>
+        </section>
+        <section id="processing-expectations">
+          <title>Processing expectations</title>
+        </section>
+        <section id="specialization-hierarchy">
+          <title>Specialization hierarchy</title>
+        </section>
+        <section id="attributes">
+          <title>Attributes</title>
+        </section>
+        <example id="example" otherprops="examples">
+          <title>Example</title>
+        </example>
+      </refbody>
+    </reference>
+  </topic>
+</dita>
