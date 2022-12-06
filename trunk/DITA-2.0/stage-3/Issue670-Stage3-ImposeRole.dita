@@ -69,18 +69,18 @@
         <p>Synopsis of the technical requirements as presented in the stage 2 proposal:<ul
             id="ul_j1c_x5j_fvb">
             <li>Define a new <xmlatt>impose-role</xmlatt> attribute that is available on
-                <xmlelement>topicref</xmlelement> and its specializations</li>
+                <xmlelement>topicref</xmlelement> and its specializations.</li>
             <li>Processing expectations that are associated with the new attribute:<ul
                 id="ul_y4f_cg4_m5b">
                 <li>When set to <keyword>impose</keyword>, it declares the processing that is
                   already described in <xref
                     href="http://docs.oasis-open.org/dita/dita/v1.3/errata02/os/complete/part1-base/archSpec/base/cascading-of-roles-in-specialized-maps.html#cascading-of-roles-in-specialized-maps"
                     format="html" scope="external">2.2.4.6.3 Cascading of roles from map to
-                    map</xref></li>
+                    map</xref>.</li>
                 <li>When set to <keyword>keeptarget</keyword>, processors do not change the role of
                   the referenced map or <xmlelement>topicref</xmlelement>.</li>
               </ul></li>
-            <li>The attribute will typically have a default value set by the specialization</li>
+            <li>The attribute will typically have a default value set by the specialization.</li>
           </ul></p>
       </section>
       <section>
@@ -175,9 +175,14 @@
         <p>Creates the following mostly-new topic, and revises the "example" topic that shows
           several examples of how chapter references would resolve. This is moving from the
           "cascading metadata" section in to the "Dita maps and their usage" section. Reflected in
-          the following commit: <xref
-            href="https://github.com/oasis-tcs/dita/commit/bababb4c1647457a555f7116b37db7769095c2fb"
-            format="html" scope="external"/></p>
+          the following commits: <ul id="ul_tyg_p3h_tvb">
+            <li><xref
+                href="https://github.com/oasis-tcs/dita/commit/bababb4c1647457a555f7116b37db7769095c2fb"
+                format="html" scope="external"/></li>
+            <li>Updated from review comments: <xref
+                href="https://github.com/oasis-tcs/dita/commit/5efc5168467b40cb1bd5760555610aa18a79c3bb"
+                format="html" scope="external"/></li>
+          </ul></p>
         <p>Ideally the <xmlelement>example</xmlelement> sections in the main architectural topic
           here would be moved to example topics; however that's a little difficult to integrate
           before we rework the "dita maps and their usage" section so they are currently part of the
@@ -214,12 +219,13 @@
             reference a map, which in turn references content. When resolving those references,
             processors need to know which roles created by the <xmlelement>topicref</xmlelement>
             elements need to be preserved for the content.</p>
-          <p>For example, assume that a specialized <xmlelement>setupProject</xmlelement> element
-            indicates that the referenced content plays the "setup a project" role in a publication.
-            This might result in special formatting or generated headings when the content is
-            rendered. If that element refers to a map instead of a topic, that specialized role
-            still needs to be passed on to topics in the referenced map - regardless of what
-              <xmlelement>topicref</xmlelement> elements might be used in that referenced map.</p>
+          <p>For example, assume a <xmlelement>setupProject</xmlelement> element that is specialized
+            from <xmlelement>topicref</xmlelement> indicates that the referenced content plays the
+            "setup a project" role in a publication. This might result in special formatting or
+            generated headings when the content is rendered. If that element refers to a map instead
+            of a topic, that specialized role still needs to be passed on to topics in the
+            referenced map - regardless of what <xmlelement>topicref</xmlelement> elements might be
+            used in that referenced map.</p>
           <p>The <xmlatt>impose-role</xmlatt> attribute provides a way for specialized elements to
             declare whether processors should use this behavior. This attribute is only evaluated
             when a <xmlelement>topicref</xmlelement> element refers to a map or branch of a map. In
@@ -243,7 +249,9 @@
             role is imposed only on the root element of that branch. If a
               <xmlelement>topicref</xmlelement> refers to an entire map, the role is imposed only on
             the highest-level topic references within that map. The role does not cascade to other
-            nested referencs within the map.</p>
+            nested referencs within the map. For example, if a <xmlelement>chapter</xmlelement>
+            element applied that role to every reference in another map, that map would be made up
+            only of chapters nested within chapters.</p>
           <p>For elements that do not create a role for the referenced content, the
               <xmlatt>impose-role</xmlatt> attribute is defined with a default value indicating that
             the target of the reference keeps its original role:
@@ -330,7 +338,7 @@
           </example>
           <example>
             <title>Imposing a role on a referenced map</title>
-            <p>In this scenario, a specialized <xmlelement>chapter</xmlelement> element refers an
+            <p>In this scenario, a specialized <xmlelement>chapter</xmlelement> element refers to an
               entire submap. The chapter element does not need to set the
                 <xmlatt>impose-role</xmlatt> attribute directly, because it is defined with a
               default value in the XML grammar files. The element itself sets the
@@ -340,7 +348,7 @@
   &lt;chapter href="nestedmap.ditamap" format="ditamap"/>
   &lt;!-- additional content -->
 &lt;/bookmap></codeblock></p>
-            <p>The referenced map contains three branches as children of of the root
+            <p>The referenced map contains three branches as children of the root
                 <xmlelement>map</xmlelement> element:<codeblock>&lt;map>
   &lt;title>Reusable map branches&lt;/title>
   &lt;topicref href="branch1.dita"> &lt;!-- ... --> &lt;/topicref>
